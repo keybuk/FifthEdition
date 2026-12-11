@@ -32,7 +32,7 @@ struct AdventuresCodableTests {
                 ]
             }
             """,
-            value: Adventures(adventure: [
+            value: Adventures([
                 Adventure(name: "Lost Mine of Phandelver",
                           id: "LMoP",
                           source: "LMoP",

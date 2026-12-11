@@ -5,7 +5,7 @@
 //  Created by Scott James Remnant on 12/27/25.
 //
 
-extension Ordinal: CustomStringConvertible {
+extension Page: CustomStringConvertible {
     public var description: String {
         switch self {
         case let .number(number): "\(number)"

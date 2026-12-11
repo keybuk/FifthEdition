@@ -27,7 +27,7 @@ struct BooksCodableTests {
                 ]
             }
             """,
-            value: Books(book: [
+            value: Books([
                 Book(name: "Player's Handbook",
                      id: "PHB",
                      source: "PHB",

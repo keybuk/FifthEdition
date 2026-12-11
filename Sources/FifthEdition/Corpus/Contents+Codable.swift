@@ -1,11 +1,11 @@
 //
-//  Corpus+Codable.swift
+//  Contents+Codable.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 5/2/26.
 //
 
-extension CorpusContents: Codable {
+extension Contents: Codable {
     enum CodingKeys: String, CodingKey {
         case name
         case headers
@@ -15,8 +15,8 @@ extension CorpusContents: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
-        headers = try container.decodeIfPresent([CorpusHeader].self, forKey: .headers) ?? []
-        ordinal = try container.decodeIfPresent(CorpusOrdinal.self, forKey: .ordinal)
+        headers = try container.decodeIfPresent([Header].self, forKey: .headers) ?? []
+        ordinal = try container.decodeIfPresent(Ordinal.self, forKey: .ordinal)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -27,7 +27,7 @@ extension CorpusContents: Codable {
     }
 }
 
-extension CorpusHeader: Codable {
+extension Header: Codable {
     enum CodingKeys: String, CodingKey {
         case header
         case depth
@@ -59,7 +59,7 @@ extension CorpusHeader: Codable {
     }
 }
 
-extension CorpusOrdinal: Codable {
+extension Ordinal: Codable {
     enum CodingKeys: String, CodingKey {
         case type
         case identifier
@@ -77,7 +77,7 @@ extension CorpusOrdinal: Codable {
     public init(from decoder: any Decoder) throws {
         // Value is an object mapped to an enum.
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        let identifier = try container.decodeIfPresent(Ordinal.self, forKey: .identifier)
+        let identifier = try container.decodeIfPresent(Page.self, forKey: .identifier)
 
         self = switch try container.decode(TypeCodingValues.self, forKey: .type) {
         case .chapter: .chapter(identifier)

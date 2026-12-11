@@ -77,16 +77,14 @@ struct BookCodableTests {
                         author: "Wizards RPG Team",
                         cover: .path("covers/XDMG.webp"),
                         contents: [
-                            CorpusContents("The Basics",
-                                           headers: [
-                                               CorpusHeader("What Does a DM Do?"),
-                                               CorpusHeader("Things You Need"),
-                                               CorpusHeader("Preparing a Session"),
-                                               CorpusHeader("How to Run a Session"),
-                                               CorpusHeader("Example of Play"),
-                                               CorpusHeader("Every DM Is Unique"),
-                                               CorpusHeader("Ensuring Fun for All"),
-                                           ]),
+                            Contents("The Basics",
+                                     headers: Header("What Does a DM Do?"),
+                                     Header("Things You Need"),
+                                     Header("Preparing a Session"),
+                                     Header("How to Run a Session"),
+                                     Header("Example of Play"),
+                                     Header("Every DM Is Unique"),
+                                     Header("Ensuring Fun for All")),
                         ]),
         )
     }
@@ -154,8 +152,8 @@ struct BookCodableTests {
 }
 
 struct BookGroupCodableTests {
-    @Test(arguments: BookGroup.allCases)
-    func `book groups`(bookGroup: BookGroup) throws {
+    @Test(arguments: Book.Group.allCases)
+    func `book groups`(bookGroup: Book.Group) throws {
         try testCodable(
             json: """
             "\(bookGroup.rawValue)"
