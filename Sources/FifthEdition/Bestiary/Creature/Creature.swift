@@ -83,6 +83,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     // MARK: Stats
 
     /// Sidekick role.
+    ///
+    /// ## Formatting
+    /// ``Sidekick/FormatStyle`` formats ``sidekick`` in the representation used in stat blocks:
+    /// ```swift
+    /// Sidekick(level: 2, type: .spellcaster, tags: ["wizard"])
+    ///     .formatted()
+    /// // "7th-Level Spellcaster (Wizard)"
+    /// ```
     public var sidekick: Sidekick?
 
     /// Size.
@@ -94,6 +102,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// For convenience, ``size`` may be specified as an array of ``Size``:
     /// ```swift
     /// creature.size = [.small, .medium]
+    /// ```
+    ///
+    /// ## Formatting
+    /// ``Sizes/FormatStyle`` formats ``size`` in the representation used in stat blocks:
+    /// ```swift
+    /// Creature.Sizes([.medium, .large])
+    ///     .formatted()
+    /// // "Medium or Large"
     /// ```
     public var size: Sizes = []
 
@@ -107,6 +123,18 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// ```swift
     /// creature.type = [.fey, .monstrosity]
     /// ```
+    ///
+    /// ## Formatting
+    /// ``Types/FormatStyle`` formats ``type`` in the representation used in stat blocks:
+    /// ```swift
+    /// Creature.Types(.dragon, tags: ["chromatic"])
+    ///     .formatted()
+    /// // "Dragon (Chromatic)"
+    ///
+    /// Creature.Types(.beast, swarmSize: .tiny)
+    ///     .formatted()
+    /// // "swarm of Tiny Beasts"
+    /// ```
     public var type: Types = []
 
     /// Alignment.
@@ -119,6 +147,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// for common sets.
     /// ```swift
     /// creature.alignment = [.lawfulGood]
+    /// ```
+    ///
+    /// ## Formatting
+    /// ``Alignments/FormatStyle`` formats ``alignment`` in the representation used in stat blocks:
+    /// ```swift
+    /// Creature.Alignments([.lawfulGood, .chaoticGood])
+    ///     .formatted()
+    /// // "Lawful Good or Chaotic Good"
     /// ```
     public var alignment: Alignments = []
 
@@ -134,6 +170,22 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// For convenience, ``ArmorClass`` values may be specified as integer and string literals:
     /// ```swift
     /// creature.armorClass = [17]
+    /// ```
+    ///
+    /// ## Formatting
+    /// ``ArmorClass/FormatStyle`` formats ``ArmorClass`` in the representation used in stat blocks, and
+    /// ``ArmorClass/ListFormatStyle`` formats the ``armorClass`` list:
+    /// ```swift
+    /// ArmorClass.ac(12, from: ["natural armor"])
+    ///     .formatted()
+    /// // "12 (natural armor)"
+    ///
+    /// [
+    ///     ArmorClass.ac(12, from: ["natural armor"]),
+    ///     ArmorClass.ac(14, condition: "while in bear form", inParens: true),
+    /// ]
+    /// .formatted(.armorClasses())
+    /// // "12 (natural armor; 14 while in bear form)"
     /// ```
     public var armorClass: [ArmorClass] = []
 
@@ -152,6 +204,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// ```swift
     /// creature.hitPoints = "4d6 + 10"
     /// ```
+    ///
+    /// ## Formatting
+    /// ``HitPoints/FormatStyle`` formats ``hitPoints`` in the representation used in stat blocks:
+    /// ```swift
+    /// HitPoints.hp("4d6 + 10")
+    ///     .formatted()
+    /// // "24 (4d6 + 10)"
+    /// ```
     public var hitPoints: HitPoints?
 
     /// Speeds.
@@ -168,6 +228,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     ///     .walk: 30,
     ///     .fly: 45,
     /// ]
+    /// ```
+    ///
+    /// ## Formatting
+    /// ``Speeds/FormatStyle`` formats ``speeds`` in the representation used in stat blocks:
+    /// ```swift
+    /// Speeds([.walk: [30], .fly: [45]])
+    ///     .formatted()
+    /// // "30 ft., Fly: 40 ft."
     /// ```
     public var speeds: Speeds = [:]
 
@@ -212,6 +280,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     ///     // Cannot fail the save.
     /// }
     /// ```
+    ///
+    /// ## Formatting
+    /// ``SavingThrows/FormatStyle`` formats ``savingThrows`` in the representation used in stat blocks:
+    /// ```swift
+    /// SavingThrows([.dexterity: 4, .wisdom: 2])
+    ///     .formatted()
+    /// // "Dex +4, Wis +2"
+    /// ```
     public var savingThrows: SavingThrows = [:]
 
     /// Skills.
@@ -235,12 +311,28 @@ public struct Creature: Equatable, Hashable, Sendable {
     ///     // Always fails.
     /// }
     /// ```
+    ///
+    /// ## Formatting
+    /// ``Skills/FormatStyle`` formats ``skills`` in the representation used in stat blocks:
+    /// ```swift
+    /// Skills([.deception: 4, .sleightOfHand: 3])
+    ///     .formatted()
+    /// // "Deception +4, Sleight Of Hand +3"
+    /// ```
     public var skills: Skills = [:]
 
     /// Tools.
     ///
     /// If a creature has proficiency with a tool, it can add its Proficiency Bonus to any ability check made using the
     /// tool. The ``AbilityModifier`` for any such checks the creature can make is provided here.
+    ///
+    /// ## Formatting
+    /// ``Tools/FormatStyle`` formats ``tools`` in the representation used in stat blocks:
+    /// ```swift
+    /// Tools([.brewersSupplies: 2, .theivesTools: 4])
+    ///     .formatted()
+    /// // "Brewer's Supplies +2, Thieves' Tools: +4"
+    /// ```
     public var tools: Tools = [:]
 
     /// How an initiative roll is made.
@@ -264,27 +356,111 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Types of damage the creature is vulnerable to.
     ///
     /// If a creature has Vulnerability to a damage type, damage of that type is doubled against it.
+    ///
+    /// ## Formatting
+    /// ``Susceptible/FormatStyle`` formats ``Susceptible`` in the representation used in stat blocks, and
+    /// ``Susceptible/ListFormatStyle`` formats the ``damageVulnerabilities`` set:
+    /// ```swift
+    /// Suspectible.damage(.bludgeoning)
+    ///     .formatted()
+    /// // "Bludgeoning"
+    ///
+    /// [
+    ///     Suspectible.damage(.bludgeoning),
+    ///     Suspectible.damage(.piercing),
+    ///     Suspectible.damage(.slashing),
+    /// ]
+    /// .formatted(.susceptibles())
+    /// // "Blugeoning, Piercing, Slashing"
+    /// ```
     public var damageVulnerabilities: Set<Susceptible> = []
 
     /// Types of damage the creature is resistant to.
     ///
     /// If a creature has Resistance to a damage type, damage of that type is halved against it (round down).
+    ///
+    /// ## Formatting
+    /// ``Susceptible/FormatStyle`` formats ``Susceptible`` in the representation used in stat blocks, and
+    /// ``Susceptible/ListFormatStyle`` formats the ``damageVulnerabilities`` set:
+    /// ```swift
+    /// Suspectible.damage(.bludgeoning)
+    ///     .formatted()
+    /// // "Bludgeoning"
+    ///
+    /// [
+    ///     Suspectible.damage(.bludgeoning),
+    ///     Suspectible.damage(.piercing),
+    ///     Suspectible.damage(.slashing),
+    /// ]
+    /// .formatted(.susceptibles())
+    /// // "Blugeoning, Piercing, Slashing"
+    /// ```
     public var damageResistances: Set<Susceptible> = []
 
     /// Types of damage the creature is immune to.
     ///
     /// Immunity to a damage type means creatures don’t take damage of that type.
+    ///
+    /// ## Formatting
+    /// ``Susceptible/FormatStyle`` formats ``Susceptible`` in the representation used in stat blocks, and
+    /// ``Susceptible/ListFormatStyle`` formats the ``damageVulnerabilities`` set:
+    /// ```swift
+    /// Suspectible.damage(.bludgeoning)
+    ///     .formatted()
+    /// // "Bludgeoning"
+    ///
+    /// [
+    ///     Suspectible.damage(.bludgeoning),
+    ///     Suspectible.damage(.piercing),
+    ///     Suspectible.damage(.slashing),
+    /// ]
+    /// .formatted(.susceptibles())
+    /// // "Blugeoning, Piercing, Slashing"
+    /// ```
     public var damageImmunities: Set<Susceptible> = []
 
     /// Conditions the creature is immune to.
     ///
     /// Immunity to a condition means creatures aren’t affected by it.
+    ///
+    /// ## Formatting
+    /// ``Susceptible/FormatStyle`` formats ``Susceptible`` in the representation used in stat blocks, and
+    /// ``Susceptible/ListFormatStyle`` formats the ``damageVulnerabilities`` set:
+    /// ```swift
+    /// Suspectible.condition(.blinded)
+    ///     .formatted()
+    /// // "Blinded"
+    ///
+    /// [
+    ///     Suspectible.condition(.blinded),
+    ///     Suspectible.condition(.paralyzed),
+    ///     Suspectible.condition(.stunned),
+    /// ]
+    /// .formatted(.susceptibles())
+    /// // "Blinded, Paralyzed, Stunned"
+    /// ```
     public var conditionImmunities: Set<Susceptible> = []
 
     /// Gear
     ///
     /// Monsters have proficiency with their equipment. If a monster has equipment that can be given away or retrieved,
     /// the items are given here.
+    ///
+    /// ## Formatting
+    /// ``Gear/FormatStyle`` formats ``Gear`` in the representation used in stat blocks, and
+    /// ``Gear/ListFormatStyle`` formats the ``gear`` set:
+    /// ```swift
+    /// Gear(name: "Longbow", source: "XPHB", quantity: 2)
+    ///     .formatted()
+    /// // "Longbows (2)"
+    ///
+    /// [
+    ///     Gear(name: "Longbow", source: "XPHB", quantity: 2),
+    ///     Gear(name: "Manacles", source: "XPHB"),
+    /// ]
+    /// .formatted(.gears())
+    /// // "Manacles, Longbows (2)"
+    /// ```
     public var gear: Set<Gear> = []
 
     /// Senses.
@@ -294,6 +470,22 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// provides additional optional human-readable text.
     ///
     /// Special rules are given as human-readable text in the associated value of ``Sense/special(_:)``.
+    ///
+    /// ## Formatting
+    /// ``Sense/FormatStyle`` formats ``Sense`` in the representation used in stat blocks, and
+    /// ``Sense/ListFormatStyle`` formats the ``senses`` set:
+    /// ```swift
+    /// Creature.Sense(.darkvision, range: 60)
+    ///     .formatted()
+    /// // "Darkvision 60 ft."
+    ///
+    /// [
+    ///     Creature.Sense(.darkvision, range: 60),
+    ///     Creature,Sense(.tremorsense, range: 15),
+    /// ]
+    /// .formatted(.senses())
+    /// // "Darkvision 60 ft., Tremorsense 15 ft."
+    /// ```
     public var senses: Set<Sense> = []
 
     /// Passive perception.
@@ -312,6 +504,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     ///     // Notices the trap.
     /// }
     /// ```
+    ///
+    /// ## Formatting
+    /// ``Passive/FormatStyle`` formats ``passivePerception`` in the representation used in stat blocks:
+    /// ```swift
+    /// Passive.passive(13)
+    ///     .formatted()
+    /// // "13"
+    /// ```
     public var passivePerception: Passive?
 
     /// Languages spoken and understood.
@@ -322,6 +522,18 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// For convenience, ``languages`` may be specified as an array of ``Language``:
     /// ```swift
     /// creature.languages = [.common, .draconic]
+    /// ```
+    ///
+    /// ## Formatting
+    /// ``Languages/FormatStyle`` formats ``languages`` in the representation used in stat blocks:
+    /// ```swift
+    /// Languages([.common, draconic])
+    ///     .formatted()
+    /// // "Common, Draconic"
+    ///
+    /// Languages(understood: [.abyssal, .infernal])
+    ///     .formatted()
+    /// // "Understands Abyssal and Infernal but can't speak"
     /// ```
     public var languages: Languages = []
 
@@ -339,6 +551,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     ///     // Can outright kill low-level players.
     /// }
     /// ```
+    ///
+    /// ## Formatting
+    /// ``Challenge/FormatStyle`` formats ``challenge`` in the representation used in stat blocks:
+    /// ```swift
+    /// Challenge(15)
+    ///     .formatted()
+    /// // "15 (XP 13,000; PB +5)"
+    /// ```
     public var challenge: Challenge?
 
     /// Expendable resources.
@@ -353,6 +573,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// For convenience ``Resource`` values may be specified as integer and string literals:
     /// ```swift
     /// creature.resources = ["Souls": "2d4", "Mana": 8]
+    /// ```
+    ///
+    /// ## Formatting
+    /// ``Resources/FormatStyle`` formats ``resources`` in the representation used in stat blocks:
+    /// ```swift
+    /// Resources(["Souls": "2d4"])
+    ///     .formatted()
+    /// // "Souls 5 (2d4)"
     /// ```
     public var resources: Resources = [:]
 
@@ -387,9 +615,41 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var footer: [Entry] = []
 
     /// Environments the creature may be found in.
+    ///
+    /// ## Formatting
+    /// ``Habitat/FormatStyle`` formats ``Habitat`` in the representation used in stat blocks, and
+    /// ``Habitat/ListFormatStyle`` formats the ``habitat`` set:
+    /// ```swift
+    /// Habitat.underdark
+    ///     .formatted()
+    /// // "Underdark"
+    ///
+    /// [
+    ///     Habitat.coastal,
+    ///     Habitat.desert,
+    /// ]
+    /// .formatted(.habitats())
+    /// // "Coastal, Desert"
+    /// ```
     public var habitat: Set<Habitat> = []
 
     /// Treasure awarded for defeating the creature.
+    ///
+    /// ## Formatting
+    /// ``Treasure/FormatStyle`` formats ``Treasure`` in the representation used in stat blocks, and
+    /// ``Treasure/ListFormatStyle`` formats the ``treasure`` set:
+    /// ```swift
+    /// Treasure.arcana
+    ///     .formatted()
+    /// // "Arcana"
+    ///
+    /// [
+    ///     Treasure.arcana,
+    ///     Treasure.relics,
+    /// ]
+    /// .formatted(.treasures())
+    /// // "Arcana, Relics"
+    /// ```
     public var treasure: Set<Treasure> = []
 
     // TODO: brew externalSources - array of {entry: Entry}

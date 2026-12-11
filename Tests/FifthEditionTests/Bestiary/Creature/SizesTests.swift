@@ -9,6 +9,64 @@
 import Foundation
 import Testing
 
+struct CreatureSizesFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `sizes() returns list of capitalized names`() throws {
+        let sizes = Creature.Sizes([.medium, .small])
+
+        let formatter = Creature.Sizes.FormatStyle().locale(Self.locale)
+        let description = formatter.format(sizes)
+        #expect(description == "Small or Medium")
+
+        let attributed = formatter.attributed.format(sizes)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.sizes == sizes)
+
+        var range = try #require(attributed.range(of: "Small"))
+        #expect(attributed[range].size == .small)
+
+        range = try #require(attributed.range(of: "Medium"))
+        #expect(attributed[range].size == .medium)
+    }
+
+    @Test
+    func `sizes(case:) returns list of lowercased names`() throws {
+        let sizes = Creature.Sizes([.medium, .small])
+
+        let formatter = Creature.Sizes.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(sizes)
+        #expect(description == "small or medium")
+
+        let attributed = formatter.attributed.format(sizes)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.sizes == sizes)
+
+        var range = try #require(attributed.range(of: "small"))
+        #expect(attributed[range].size == .small)
+
+        range = try #require(attributed.range(of: "medium"))
+        #expect(attributed[range].size == .medium)
+    }
+
+    @Test
+    func `sizes() returns with note appended`() throws {
+        let sizes = Creature.Sizes(.medium, note: "or smaller")
+
+        let formatter = Creature.Sizes.FormatStyle().locale(Self.locale)
+        let description = formatter.format(sizes)
+        #expect(description == "Medium or smaller")
+
+        let attributed = formatter.attributed.format(sizes)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.sizes == sizes)
+
+        let range = try #require(attributed.range(of: "Medium"))
+        #expect(attributed[range].size == .medium)
+    }
+}
+
 struct CreatureSizesInitTests {
     @Test
     func `init(_:) sets single size`() {
