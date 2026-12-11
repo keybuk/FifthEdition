@@ -9,7 +9,7 @@
 import Foundation
 import Testing
 
-struct CorpusContentsCodableTests {
+struct ContentsCodableTests {
     @Test
     func `Contents with name only`() throws {
         try testCodable(
@@ -18,7 +18,7 @@ struct CorpusContentsCodableTests {
                 "name": "The Basics"
             }
             """,
-            value: CorpusContents("The Basics"),
+            value: Contents("The Basics"),
         )
     }
 
@@ -39,16 +39,14 @@ struct CorpusContentsCodableTests {
                 ]
             }
             """,
-            value: CorpusContents("The Basics",
-                                  headers: [
-                                      CorpusHeader("What Does a DM Do?"),
-                                      CorpusHeader("Things You Need"),
-                                      CorpusHeader("Preparing a Session"),
-                                      CorpusHeader("How to Run a Session"),
-                                      CorpusHeader("Example of Play"),
-                                      CorpusHeader("Every DM Is Unique"),
-                                      CorpusHeader("Ensuring Fun for All"),
-                                  ]),
+            value: Contents("The Basics",
+                            headers: Header("What Does a DM Do?"),
+                            Header("Things You Need"),
+                            Header("Preparing a Session"),
+                            Header("How to Run a Session"),
+                            Header("Example of Play"),
+                            Header("Every DM Is Unique"),
+                            Header("Ensuring Fun for All")),
         )
     }
 
@@ -67,11 +65,9 @@ struct CorpusContentsCodableTests {
                 ]
             }
             """,
-            value: CorpusContents("Growing Your Franchise",
-                                  headers: [
-                                      CorpusHeader("Company Positions"),
-                                      CorpusHeader("Cartographer", depth: 1),
-                                  ]),
+            value: Contents("Growing Your Franchise",
+                            headers: Header("Company Positions"),
+                            Header("Cartographer", depth: 1)),
         )
     }
 
@@ -89,10 +85,8 @@ struct CorpusContentsCodableTests {
                 ]
             }
             """,
-            value: CorpusContents("Equipment",
-                                  headers: [
-                                      CorpusHeader("Trade Goods", index: 1),
-                                  ]),
+            value: Contents("Equipment",
+                            headers: Header("Trade Goods", index: 1)),
         )
     }
 
@@ -107,8 +101,8 @@ struct CorpusContentsCodableTests {
                 }
             }
             """,
-            value: CorpusContents("The Colors of Magic",
-                                  ordinal: .appendix()),
+            value: Contents("The Colors of Magic",
+                            ordinal: .appendix()),
         )
     }
 
@@ -124,8 +118,8 @@ struct CorpusContentsCodableTests {
                 }
             }
             """,
-            value: CorpusContents("Backgrounds",
-                                  ordinal: .chapter(.number(5))),
+            value: Contents("Backgrounds",
+                            ordinal: .chapter(.number(5))),
         )
     }
 
@@ -141,16 +135,16 @@ struct CorpusContentsCodableTests {
                 }
             }
             """,
-            value: CorpusContents("Miscellaneous Creatures",
-                                  ordinal: .appendix(.numeral("A"))),
+            value: Contents("Miscellaneous Creatures",
+                            ordinal: .appendix(.numeral("A"))),
         )
     }
 }
 
-struct CorpusHeaderInitTests {
+struct HeaderInitTests {
     @Test
     func `init(stringLiteral:) sets header`() {
-        let header: CorpusHeader = "Introduction"
+        let header: Header = "Introduction"
         #expect(header.header == "Introduction")
     }
 }

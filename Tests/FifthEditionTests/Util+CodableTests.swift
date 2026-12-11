@@ -69,14 +69,14 @@ struct AlignmentCodableTests {
     }
 }
 
-struct OrdinalCodableTests {
+struct PageCodableTests {
     @Test
     func `Numeric page`() throws {
         try testCodable(
             json: """
             42
             """,
-            value: Ordinal.number(42),
+            value: Page.number(42),
         )
     }
 
@@ -86,7 +86,7 @@ struct OrdinalCodableTests {
             json: """
             "xxxxii"
             """,
-            value: Ordinal.numeral("xxxxii"),
+            value: Page.numeral("xxxxii"),
         )
     }
 }

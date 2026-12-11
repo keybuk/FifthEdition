@@ -5,13 +5,13 @@
 //  Created by Scott James Remnant on 12/27/25.
 //
 
-extension Ordinal: ExpressibleByIntegerLiteral {
+extension Page: ExpressibleByIntegerLiteral {
     public init(integerLiteral value: Int) {
         self = .number(value)
     }
 }
 
-extension Ordinal: ExpressibleByStringLiteral {
+extension Page: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) {
         self = .numeral(value)
     }
