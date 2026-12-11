@@ -53,13 +53,17 @@ struct ParseTool: ParsableCommand {
     }
 
     func run() throws {
-        try parseDataDirectory()
-        try parseHomebrewDirectory()
-        try parseHomebrewFile()
+        let failures = parseDataDirectory() + parseHomebrewDirectory() + parseHomebrewFile()
+        if failures > 0 {
+            fputs("\(failures) file(s) failed to decode\n", stderr)
+            throw ExitCode.failure
+        }
     }
 
-    func parseDataDirectory() throws {
+    /// Returns the number of files that failed to decode.
+    func parseDataDirectory() -> Int {
         let decoder = JSONDecoder()
+        var failures = 0
 
         do {
             let adventuresURL = dataDirectory.appending(path: Adventures.jsonPath)
@@ -71,6 +75,7 @@ struct ParseTool: ParsableCommand {
             }
         } catch {
             fputs("\(Adventures.jsonPath): \(error)\n", stderr)
+            failures += 1
         }
 
         do {
@@ -83,6 +88,7 @@ struct ParseTool: ParsableCommand {
             }
         } catch {
             fputs("\(Books.jsonPath): \(error)\n", stderr)
+            failures += 1
         }
 
         do {
@@ -104,17 +110,23 @@ struct ParseTool: ParsableCommand {
                     }
                 } catch {
                     fputs("\(path): \(error)\n", stderr)
+                    failures += 1
                 }
             }
         } catch {
             fputs("\(Bestiary.jsonIndexPath) \(error)\n", stderr)
+            failures += 1
         }
+
+        return failures
     }
 
-    func parseHomebrewDirectory() throws {
-        guard let homebrewDirectory else { return }
+    /// Returns the number of files that failed to decode.
+    func parseHomebrewDirectory() -> Int {
+        guard let homebrewDirectory else { return 0 }
 
         let decoder = JSONDecoder()
+        var failures = 0
 
         do {
             let homebrewIndexURL = homebrewDirectory.appending(path: "_generated/index-sources.json")
@@ -133,15 +145,20 @@ struct ParseTool: ParsableCommand {
                     checkHomebrew(homebrew)
                 } catch {
                     fputs("\(path): \(error)\n", stderr)
+                    failures += 1
                 }
             }
         } catch {
             fputs("index-sources.json: \(error)\n", stderr)
+            failures += 1
         }
+
+        return failures
     }
 
-    func parseHomebrewFile() throws {
-        guard let homebrewFile else { return }
+    /// Returns the number of files that failed to decode.
+    func parseHomebrewFile() -> Int {
+        guard let homebrewFile else { return 0 }
 
         let decoder = JSONDecoder()
 
@@ -152,7 +169,10 @@ struct ParseTool: ParsableCommand {
             checkHomebrew(homebrew)
         } catch {
             fputs("\(homebrewFile.lastPathComponent): \(error)\n", stderr)
+            return 1
         }
+
+        return 0
     }
 
     func checkHomebrew(_ homebrew: Homebrew) {
