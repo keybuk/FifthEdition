@@ -5,9 +5,9 @@
 //  Created by Scott James Remnant on 12/11/26.
 //
 
+@testable import FifthEdition
 import Foundation
 import Testing
-@testable import FifthEdition
 
 /// Name of the environment variable giving the location of a 5etools source checkout.
 private let dataEnvironmentVariable = "FIFTHEDITION_DATA"

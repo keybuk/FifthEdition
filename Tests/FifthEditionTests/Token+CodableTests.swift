@@ -5,8 +5,8 @@
 //  Created by Scott James Remnant on 12/28/25.
 //
 
-import Testing
 @testable import FifthEdition
+import Testing
 
 struct ArtItemCodableTests {
     @Test

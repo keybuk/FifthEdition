@@ -14,7 +14,9 @@ extension Date: @retroactive CodableWithConfiguration {
     }
 
     static let formatStyle = Date.ISO8601FormatStyle(timeZone: .current)
-        .year().month().day()
+        .year()
+        .month()
+        .day()
 
     public init(from decoder: any Decoder, configuration _: CodingConfiguration) throws {
         let container = try decoder.singleValueContainer()

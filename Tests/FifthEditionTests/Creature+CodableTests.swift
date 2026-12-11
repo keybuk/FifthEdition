@@ -5,8 +5,8 @@
 //  Created by Scott James Remnant on 12/25/25.
 //
 
-import Testing
 @testable import FifthEdition
+import Testing
 
 struct CreatureCodableTests {
     @Test
@@ -1518,7 +1518,7 @@ struct CreatureInitiativeCodableTests {
     }
 }
 
-class CreaturePassiveCodableTests {
+struct CreaturePassiveCodableTests {
     @Test
     func `Passive score`() throws {
         try testCodable(

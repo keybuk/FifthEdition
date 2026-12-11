@@ -5,8 +5,8 @@
 //  Created by Scott James Remnant on 5/7/26.
 //
 
-import Testing
 @testable import FifthEdition
+import Testing
 
 struct SizeComparableTests {
     static let testValues: [Bool] = [
