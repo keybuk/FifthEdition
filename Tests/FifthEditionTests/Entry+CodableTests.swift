@@ -5,9 +5,9 @@
 //  Created by Scott James Remnant on 12/28/25.
 //
 
+@testable import FifthEdition
 import Foundation
 import Testing
-@testable import FifthEdition
 
 struct MediaHrefCodableTests {
     @Test

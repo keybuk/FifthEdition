@@ -5,8 +5,8 @@
 //  Created by Scott James Remnant on 12/27/25.
 //
 
-import Testing
 @testable import FifthEdition
+import Testing
 
 struct AlignmentCodableTests {
     static let testAlignments: [Alignment: [String]] = [

@@ -5,9 +5,9 @@
 //  Created by Scott James Remnant on 12/26/25.
 //
 
+@testable import FifthEdition
 import Foundation
 import Testing
-@testable import FifthEdition
 
 struct DateCodingTests {
     @Test
@@ -239,7 +239,7 @@ struct TagSetCodableTests {
     }
 
     @Test
-    func `Unknown tag in set`() throws {
+    func `Unknown tag in set`() {
         let json = """
         [
             "X"
@@ -299,7 +299,7 @@ struct TaggedCodableTests {
     }
 
     @Test
-    func `Unknown tag`() throws {
+    func `Unknown tag`() {
         let json = """
         "X"
         """

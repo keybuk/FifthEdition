@@ -5,8 +5,8 @@
 //  Created by Scott James Remnant on 5/25/26.
 //
 
-import Testing
 @testable import FifthEdition
+import Testing
 
 struct MetaCodableTests {
     @Test

@@ -5,9 +5,9 @@
 //  Created by Scott James Remnant on 12/25/25.
 //
 
+@testable import FifthEdition
 import Foundation
 import Testing
-@testable import FifthEdition
 
 struct DieTests {
     static let expectedSides: [(Die, Int)] = [
@@ -177,7 +177,7 @@ struct DiceNotationCodableTests {
     }
 
     @Test
-    func `init(from:) throws error when decoding unparseable format`() throws {
+    func `init(from:) throws error when decoding unparseable format`() {
         let json = """
         "NOT VALID"
         """

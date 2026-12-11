@@ -19,9 +19,9 @@ public extension Creature {
 
         return String(
             name
-                .replacingOccurrences(of: "Æ", with: "AE")
-                .replacingOccurrences(of: "æ", with: "ae")
-                .replacingOccurrences(of: "\"", with: "")
+                .replacing("Æ", with: "AE")
+                .replacing("æ", with: "ae")
+                .replacing("\"", with: "")
                 .decomposedStringWithCanonicalMapping
                 .unicodeScalars
                 .filter(\.isASCII),

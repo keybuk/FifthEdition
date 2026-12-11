@@ -5,9 +5,9 @@
 //  Created by Scott James Remnant on 5/2/26.
 //
 
+@testable import FifthEdition
 import Foundation
 import Testing
-@testable import FifthEdition
 
 struct AdventureCodableTests {
     @Test
