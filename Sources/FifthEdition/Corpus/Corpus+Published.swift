@@ -24,6 +24,6 @@ private let modernEditionStartDate = DateComponents(calendar: Calendar(identifie
 public extension PublishedCorpus {
     /// 5th edition ruleset content applies to.
     var edition: Edition {
-        published < modernEditionStartDate ? .legacy : .modern
+        if published < modernEditionStartDate { .legacy } else { .modern }
     }
 }

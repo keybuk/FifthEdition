@@ -177,7 +177,7 @@ struct DiceNotationCodableTests {
     }
 
     @Test
-    func `init(from:) throws error when decoding unparseable format`() throws {
+    func `init(from:) throws error when decoding unparseable format`() {
         let json = """
         "NOT VALID"
         """

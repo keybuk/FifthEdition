@@ -1518,7 +1518,7 @@ struct CreatureInitiativeCodableTests {
     }
 }
 
-class CreaturePassiveCodableTests {
+struct CreaturePassiveCodableTests {
     @Test
     func `Passive score`() throws {
         try testCodable(
