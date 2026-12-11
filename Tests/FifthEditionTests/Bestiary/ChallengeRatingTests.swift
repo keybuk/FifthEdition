@@ -124,34 +124,6 @@ struct ChallengeRatingInitTests {
     }
 }
 
-struct CreatureChallengeRatingTests {
-    @Test
-    func `challengeRating returns challengeRating`() {
-        let creature = Creature(name: "Zombie Kitten",
-                                source: "XMM",
-                                type: [.undead],
-                                challenge: 1)
-        #expect(creature.challengeRating == .cr(1))
-    }
-
-    @Test
-    func `challengeRating returns special`() {
-        let creature = Creature(name: "Zombie Kitten",
-                                source: "XMM",
-                                type: [.undead],
-                                challenge: "equal to your PB")
-        #expect(creature.challengeRating == .special("equal to your PB"))
-    }
-
-    @Test
-    func `challengeRating returns nil if no challenge rating`() {
-        let creature = Creature(name: "Zombie Kitten",
-                                source: "XMM",
-                                type: [.undead])
-        #expect(creature.challengeRating == nil)
-    }
-}
-
 struct ExperiencePointsCodableTests {
     @Test
     func `ExperiencePoints encodes xp as integer`() throws {
@@ -221,18 +193,6 @@ struct ExperiencePointsInitTests {
     func `init?(_:) returns xp for challenge rating`(cr: Double, xp: Int) {
         let challengeRating = ChallengeRating.cr(cr)
         #expect(ExperiencePoints(challengeRating) == .xp(xp))
-    }
-
-    @Test
-    func `init?(_:) returns xp in encounter`() {
-        let encounter = Creature.Challenge.Encounter(experiencePoints: .xp(13000))
-        #expect(ExperiencePoints(encounter) == .xp(13000))
-    }
-
-    @Test(arguments: expectedExperience)
-    func `init?(_:) returns xp from challenge rating in encounter`(cr: Double, xp: Int) {
-        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(cr))
-        #expect(ExperiencePoints(encounter) == .xp(xp))
     }
 
     @Test
@@ -381,12 +341,6 @@ struct ProficiencyBonusInitTests {
     func `init?(_:) returns expected bonus from challenge rating`(cr: Double, pb: Int) {
         let challengeRating = ChallengeRating.cr(cr)
         #expect(ProficiencyBonus(challengeRating) == .bonus(pb))
-    }
-
-    @Test(arguments: expectedBonus)
-    func `init?(_:) returns expected bonus from challenge rating in encounter`(cr: Double, pb: Int) {
-        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(cr))
-        #expect(ProficiencyBonus(encounter) == .bonus(pb))
     }
 
     @Test
