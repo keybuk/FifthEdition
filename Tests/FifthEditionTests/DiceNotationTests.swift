@@ -9,7 +9,21 @@
 import Foundation
 import Testing
 
-struct DieTests {
+struct DieComparableTests {
+    @Test(arguments: zip(Die.allCases, Die.allCases.dropFirst()))
+    func `Die compares smaller by next`(a: Die, b: Die) {
+        #expect(a < b)
+    }
+}
+
+struct DieDescriptionTests {
+    @Test(arguments: Die.allCases)
+    func `description returns sides`(die: Die) {
+        #expect(String(describing: die) == "d\(die.rawValue)")
+    }
+}
+
+struct DieRawRepresentableTests {
     static let expectedSides: [(Die, Int)] = [
         (.d1, 1),
         (.d2, 2),
@@ -22,6 +36,13 @@ struct DieTests {
         (.d100, 100),
     ]
 
+    @Test(arguments: expectedSides)
+    func `rawValue is number of sides`(die: Die, sides: Int) {
+        #expect(die.rawValue == sides)
+    }
+}
+
+struct DieRollableTests {
     static let expectedAverages: [(Die, Int)] = [
         (.d1, 1),
         (.d2, 1),
@@ -33,16 +54,6 @@ struct DieTests {
         (.d20, 10),
         (.d100, 50),
     ]
-
-    @Test(arguments: expectedSides)
-    func `rawValue is number of sides`(die: Die, sides: Int) {
-        #expect(die.rawValue == sides)
-    }
-
-    @Test(arguments: zip(Die.allCases, Die.allCases.dropFirst()))
-    func `Die is comparable`(a: Die, b: Die) {
-        #expect(a < b)
-    }
 
     @Test(arguments: expectedAverages)
     func `average has expected values`(die: Die, average: Int) {
@@ -72,36 +83,31 @@ struct DieTests {
         var generator = CheatingRandomNumberGenerator()
         #expect(die.roll(using: &generator) == die.rawValue)
     }
-
-    @Test(arguments: Die.allCases)
-    func `description is the die name`(die: Die) {
-        #expect(die.description == "d\(die.rawValue.formatted(.number))")
-    }
 }
 
-struct DiceTests {
+struct DiceDescriptionTests {
     @Test
-    func `description is count and die`() {
+    func `description returns count and die`() {
         let dice = Dice.die(.d6, count: 4)
-        #expect(dice.description == "4d6")
+        #expect(String(describing: dice) == "4d6")
     }
 
     @Test
-    func `description of negative count and die`() {
+    func `description returns negative count and die`() {
         let dice = Dice.die(.d6, count: -4)
-        #expect(dice.description == "-4d6")
+        #expect(String(describing: dice) == "-4d6")
     }
 
     @Test
-    func `description of positive modifier`() {
+    func `description returns positive modifier without sign`() {
         let dice = Dice.modifier(10)
-        #expect(dice.description == "10")
+        #expect(String(describing: dice) == "10")
     }
 
     @Test
-    func `description of negative modifier`() {
+    func `description reutrns negative modifier with sign`() {
         let dice = Dice.modifier(-10)
-        #expect(dice.description == "-10")
+        #expect(String(describing: dice) == "-10")
     }
 }
 
@@ -177,9 +183,9 @@ struct DiceNotationCodableTests {
     }
 
     @Test
-    func `init(from:) throws error when decoding unparseable format`() {
+    func `DiceNotation throws error when formula not parseable`() {
         let json = """
-        "NOT VALID"
+        "coin toss"
         """
         #expect(throws: DecodingError.self) {
             try JSONDecoder().decode(DiceNotation.self, from: #require(json.data(using: .utf8)))
@@ -187,14 +193,115 @@ struct DiceNotationCodableTests {
     }
 }
 
+struct DiceNotationDescriptionTests {
+    @Test
+    func `description returns die only`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+        ])
+        #expect(String(describing: diceNotation) == "4d6")
+    }
+
+    @Test
+    func `description returns die of negative count only`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: -4),
+        ])
+        #expect(String(describing: diceNotation) == "-4d6")
+    }
+
+    @Test
+    func `description returns modifier only`() {
+        let diceNotation = DiceNotation([
+            .modifier(10),
+        ])
+        #expect(String(describing: diceNotation) == "10")
+    }
+
+    @Test
+    func `description returns negative modifier only`() {
+        let diceNotation = DiceNotation([
+            .modifier(-10),
+        ])
+        #expect(String(describing: diceNotation) == "-10")
+    }
+
+    @Test
+    func `description returns die and added modifier`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .modifier(10),
+        ])
+        #expect(String(describing: diceNotation) == "4d6 + 10")
+    }
+
+    @Test
+    func `description returns die and subtracted modifier`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .modifier(-10),
+        ])
+        #expect(String(describing: diceNotation) == "4d6 - 10")
+    }
+
+    @Test
+    func `description returns die added`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .die(.d8, count: 2),
+        ])
+        #expect(String(describing: diceNotation) == "4d6 + 2d8")
+    }
+
+    @Test
+    func `description returns die subtracted`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .die(.d8, count: -2),
+        ])
+        #expect(String(describing: diceNotation) == "4d6 - 2d8")
+    }
+
+    @Test
+    func `description returns modifier added`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .modifier(10),
+            .modifier(6),
+        ])
+        #expect(String(describing: diceNotation) == "4d6 + 10 + 6")
+    }
+
+    @Test
+    func `description returns modifier subtracted`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .modifier(10),
+            .modifier(-6),
+        ])
+        #expect(String(describing: diceNotation) == "4d6 + 10 - 6")
+    }
+
+    @Test
+    func `description returns mixed dice and modifiers`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .modifier(10),
+            .die(.d8, count: -2),
+            .modifier(-2),
+        ])
+        #expect(String(describing: diceNotation) == "4d6 + 10 - 2d8 - 2")
+    }
+}
+
 struct DiceNotationInitTests {
     @Test
     func `init(_:) with dice list`() {
-        let notation = DiceNotation([
+        let diceNotation = DiceNotation([
             .die(.d4, count: 4),
             .modifier(10),
         ])
-        #expect(notation.dice == [
+        #expect(diceNotation.dice == [
             .die(.d4, count: 4),
             .modifier(10),
         ])
@@ -202,11 +309,11 @@ struct DiceNotationInitTests {
 
     @Test
     func `init(arrayLiteral:) with dice list`() {
-        let notation: DiceNotation = [
+        let diceNotation: DiceNotation = [
             .die(.d4, count: 4),
             .modifier(10),
         ]
-        #expect(notation.dice == [
+        #expect(diceNotation.dice == [
             .die(.d4, count: 4),
             .modifier(10),
         ])
@@ -214,238 +321,240 @@ struct DiceNotationInitTests {
 
     @Test
     func `init(_:) with raw die`() {
-        let notation = DiceNotation(.d6)
-        #expect(notation.dice == [
+        let diceNotation = DiceNotation(.d6)
+        #expect(diceNotation.dice == [
             .die(.d6, count: 1),
         ])
     }
 
     @Test
     func `init(_:count:)`() {
-        let notation = DiceNotation(.d6, count: 4)
-        #expect(notation.dice == [
+        let diceNotation = DiceNotation(.d6, count: 4)
+        #expect(diceNotation.dice == [
             .die(.d6, count: 4),
         ])
     }
 
     @Test
     func `init(_:count:modifier:)`() {
-        let notation = DiceNotation(.d6, count: 4, modifier: 10)
-        #expect(notation.dice == [
+        let diceNotation = DiceNotation(.d6, count: 4, modifier: 10)
+        #expect(diceNotation.dice == [
             .die(.d6, count: 4),
             .modifier(10),
         ])
     }
+}
 
+struct DiceNotationInitStringTests {
     @Test
-    func `init(_:) with count and die`() {
-        let notation = DiceNotation("4d6")
-        #expect(notation?.dice == [
+    func `init(string:) with count and die`() {
+        let diceNotation = DiceNotation(string: "4d6")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
         ])
     }
 
     @Test
-    func `init(_:) with negative die count`() {
-        let notation = DiceNotation("- 2d8")
-        #expect(notation?.dice == [
+    func `init(string:) with negative die count`() {
+        let diceNotation = DiceNotation(string: "- 2d8")
+        #expect(diceNotation?.dice == [
             .die(.d8, count: -2),
         ])
     }
 
     @Test
-    func `init(_:) with negative die count and no spaces`() {
-        let notation = DiceNotation("-2d8")
-        #expect(notation?.dice == [
+    func `init(string:) with negative die count and no spaces`() {
+        let diceNotation = DiceNotation(string: "-2d8")
+        #expect(diceNotation?.dice == [
             .die(.d8, count: -2),
         ])
     }
 
     @Test
-    func `init(_:) with positive die count`() {
-        let notation = DiceNotation("+ 3d12")
-        #expect(notation?.dice == [
+    func `init(string:) with positive die count`() {
+        let diceNotation = DiceNotation(string: "+ 3d12")
+        #expect(diceNotation?.dice == [
             .die(.d12, count: 3),
         ])
     }
 
     @Test
-    func `init(_:) with positive die count and no spaces`() {
-        let notation = DiceNotation("+3d12")
-        #expect(notation?.dice == [
+    func `init(string:) with positive die count and no spaces`() {
+        let diceNotation = DiceNotation(string: "+3d12")
+        #expect(diceNotation?.dice == [
             .die(.d12, count: 3),
         ])
     }
 
     @Test
-    func `init(_:) with die only`() {
-        let notation = DiceNotation("d10")
-        #expect(notation?.dice == [
+    func `init(string:) with die only`() {
+        let diceNotation = DiceNotation(string: "d10")
+        #expect(diceNotation?.dice == [
             .die(.d10, count: 1),
         ])
     }
 
     @Test(arguments: Die.allCases)
-    func `init(_:) with each die`(die: Die) {
+    func `init(string:) with each die`(die: Die) {
         let count: Int = .random(in: 1...20)
-        let notation = DiceNotation("\(count)\(die)")
-        #expect(notation?.dice == [
+        let diceNotation = DiceNotation(string: "\(count)\(die)")
+        #expect(diceNotation?.dice == [
             .die(die, count: count),
         ])
     }
 
     @Test
-    func `init(_:) with modifier only`() {
-        let notation = DiceNotation("10")
-        #expect(notation?.dice == [
+    func `init(string:) with modifier only`() {
+        let diceNotation = DiceNotation(string: "10")
+        #expect(diceNotation?.dice == [
             .modifier(10),
         ])
     }
 
     @Test
-    func `init(_:) with negative modifier only`() {
-        let notation = DiceNotation("- 10")
-        #expect(notation?.dice == [
+    func `init(string:) with negative modifier only`() {
+        let diceNotation = DiceNotation(string: "- 10")
+        #expect(diceNotation?.dice == [
             .modifier(-10),
         ])
     }
 
     @Test
-    func `init(_:) with negative modifier and no spaces only`() {
-        let notation = DiceNotation("-10")
-        #expect(notation?.dice == [
+    func `init(string:) with negative modifier and no spaces only`() {
+        let diceNotation = DiceNotation(string: "-10")
+        #expect(diceNotation?.dice == [
             .modifier(-10),
         ])
     }
 
     @Test
-    func `init(_:) with positive modifier only`() {
-        let notation = DiceNotation("+ 10")
-        #expect(notation?.dice == [
+    func `init(string:) with positive modifier only`() {
+        let diceNotation = DiceNotation(string: "+ 10")
+        #expect(diceNotation?.dice == [
             .modifier(10),
         ])
     }
 
     @Test
-    func `init(_:) with positive modifier and no spaces only`() {
-        let notation = DiceNotation("+ 10")
-        #expect(notation?.dice == [
+    func `init(string:) with positive modifier and no spaces only`() {
+        let diceNotation = DiceNotation(string: "+ 10")
+        #expect(diceNotation?.dice == [
             .modifier(10),
         ])
     }
 
     @Test
-    func `init(_:) with die and modifier`() {
-        let notation = DiceNotation("4d6 + 10")
-        #expect(notation?.dice == [
-            .die(.d6, count: 4),
-            .modifier(10),
-        ])
-    }
-
-    @Test
-    func `init(_:) with die and modifier without spaces`() {
-        let notation = DiceNotation("4d6+10")
-        #expect(notation?.dice == [
+    func `init(string:) with die and modifier`() {
+        let diceNotation = DiceNotation(string: "4d6 + 10")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .modifier(10),
         ])
     }
 
     @Test
-    func `init(_:) with die and negative modifier`() {
-        let notation = DiceNotation("4d6 - 10")
-        #expect(notation?.dice == [
+    func `init(string:) with die and modifier without spaces`() {
+        let diceNotation = DiceNotation(string: "4d6+10")
+        #expect(diceNotation?.dice == [
+            .die(.d6, count: 4),
+            .modifier(10),
+        ])
+    }
+
+    @Test
+    func `init(string:) with die and negative modifier`() {
+        let diceNotation = DiceNotation(string: "4d6 - 10")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .modifier(-10),
         ])
     }
 
     @Test
-    func `init(_:) with die and negative modifier without spaces`() {
-        let notation = DiceNotation("4d6-10")
-        #expect(notation?.dice == [
+    func `init(string:) with die and negative modifier without spaces`() {
+        let diceNotation = DiceNotation(string: "4d6-10")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .modifier(-10),
         ])
     }
 
     @Test
-    func `init(_:) with die and negative modifier using figure dash`() {
-        let notation = DiceNotation("4d6 \u{2012} 10")
-        #expect(notation?.dice == [
+    func `init(string:) with die and negative modifier using figure dash`() {
+        let diceNotation = DiceNotation(string: "4d6 \u{2012} 10")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .modifier(-10),
         ])
     }
 
     @Test
-    func `init(_:) with die and negative modifier using minus sign`() {
-        let notation = DiceNotation("4d6 \u{2212} 10")
-        #expect(notation?.dice == [
+    func `init(string:) with die and negative modifier using minus sign`() {
+        let diceNotation = DiceNotation(string: "4d6 \u{2212} 10")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .modifier(-10),
         ])
     }
 
     @Test
-    func `init(_:) with die added`() {
-        let notation = DiceNotation("4d6 + 2d8")
-        #expect(notation?.dice == [
+    func `init(string:) with die added`() {
+        let diceNotation = DiceNotation(string: "4d6 + 2d8")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .die(.d8, count: 2),
         ])
     }
 
     @Test
-    func `init(_:) with die added without spaces`() {
-        let notation = DiceNotation("4d6+2d8")
-        #expect(notation?.dice == [
+    func `init(string:) with die added without spaces`() {
+        let diceNotation = DiceNotation(string: "4d6+2d8")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .die(.d8, count: 2),
         ])
     }
 
     @Test
-    func `init(_:) with die subtracted`() {
-        let notation = DiceNotation("4d6 - 2d8")
-        #expect(notation?.dice == [
+    func `init(string:) with die subtracted`() {
+        let diceNotation = DiceNotation(string: "4d6 - 2d8")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .die(.d8, count: -2),
         ])
     }
 
     @Test
-    func `init(_:) with die subtracted without spaces`() {
-        let notation = DiceNotation("4d6-2d8")
-        #expect(notation?.dice == [
+    func `init(string:) with die subtracted without spaces`() {
+        let diceNotation = DiceNotation(string: "4d6-2d8")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .die(.d8, count: -2),
         ])
     }
 
     @Test
-    func `init(_:) with die subtracted using figure dash`() {
-        let notation = DiceNotation("4d6 \u{2012} 2d8")
-        #expect(notation?.dice == [
+    func `init(string:) with die subtracted using figure dash`() {
+        let diceNotation = DiceNotation(string: "4d6 \u{2012} 2d8")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .die(.d8, count: -2),
         ])
     }
 
     @Test
-    func `init(_:) with die subtracted using minus sign`() {
-        let notation = DiceNotation("4d6 \u{2212} 2d8")
-        #expect(notation?.dice == [
+    func `init(string:) with die subtracted using minus sign`() {
+        let diceNotation = DiceNotation(string: "4d6 \u{2212} 2d8")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .die(.d8, count: -2),
         ])
     }
 
     @Test
-    func `init(_:) with modifier added`() {
-        let notation = DiceNotation("4d6 + 10 + 6")
-        #expect(notation?.dice == [
+    func `init(string:) with modifier added`() {
+        let diceNotation = DiceNotation(string: "4d6 + 10 + 6")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .modifier(10),
             .modifier(6),
@@ -453,9 +562,9 @@ struct DiceNotationInitTests {
     }
 
     @Test
-    func `init(_:) with modifier subtracted`() {
-        let notation = DiceNotation("4d6 + 10 - 6")
-        #expect(notation?.dice == [
+    func `init(string:) with modifier subtracted`() {
+        let diceNotation = DiceNotation(string: "4d6 + 10 - 6")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .modifier(10),
             .modifier(-6),
@@ -463,13 +572,22 @@ struct DiceNotationInitTests {
     }
 
     @Test
-    func `init(_:) with mixed dice and modifiers`() {
-        let notation = DiceNotation("4d6 + 10 - 2d8 - 2")
-        #expect(notation?.dice == [
+    func `init(string:) with mixed dice and modifiers`() {
+        let diceNotation = DiceNotation(string: "4d6 + 10 - 2d8 - 2")
+        #expect(diceNotation?.dice == [
             .die(.d6, count: 4),
             .modifier(10),
             .die(.d8, count: -2),
             .modifier(-2),
+        ])
+    }
+
+    @Test
+    func `init(stringLiteral:) parses string as dice diceNotation`() {
+        let diceNotation: DiceNotation = "4d6 + 10"
+        #expect(diceNotation.dice == [
+            .die(.d6, count: 4),
+            .modifier(10),
         ])
     }
 }
@@ -478,27 +596,27 @@ struct DiceNotationRollableTests {
     @Test
     func `average is die average`() {
         let dice = Dice.die(.d6, count: 2)
-        let notation = DiceNotation([dice])
-        #expect(notation.average == dice.average)
+        let diceNotation = DiceNotation([dice])
+        #expect(diceNotation.average == dice.average)
     }
 
     @Test
     func `average is negative die average`() {
         let dice = Dice.die(.d6, count: -2)
-        let notation = DiceNotation([dice])
-        #expect(notation.average == dice.average)
+        let diceNotation = DiceNotation([dice])
+        #expect(diceNotation.average == dice.average)
     }
 
     @Test
     func `average is modifier value`() {
-        let notation = DiceNotation([.modifier(10)])
-        #expect(notation.average == 10)
+        let diceNotation = DiceNotation([.modifier(10)])
+        #expect(diceNotation.average == 10)
     }
 
     @Test
     func `average is negative modifier value`() {
-        let notation = DiceNotation([.modifier(-10)])
-        #expect(notation.average == -10)
+        let diceNotation = DiceNotation([.modifier(-10)])
+        #expect(diceNotation.average == -10)
     }
 
     @Test
@@ -507,8 +625,8 @@ struct DiceNotationRollableTests {
             .die(.d6, count: 4),
             .die(.d8, count: 2),
         ]
-        let notation = DiceNotation(dice)
-        #expect(notation.average == dice[0].average + dice[1].average)
+        let diceNotation = DiceNotation(dice)
+        #expect(diceNotation.average == dice[0].average + dice[1].average)
     }
 
     @Test
@@ -517,59 +635,59 @@ struct DiceNotationRollableTests {
             .die(.d6, count: 4),
             .die(.d8, count: -2),
         ]
-        let notation = DiceNotation(dice)
-        #expect(notation.average == dice[0].average + dice[1].average)
+        let diceNotation = DiceNotation(dice)
+        #expect(diceNotation.average == dice[0].average + dice[1].average)
     }
 
     @Test
     func `average is sum of modifiers`() {
-        let notation = DiceNotation([
+        let diceNotation = DiceNotation([
             .modifier(10),
             .modifier(6),
         ])
-        #expect(notation.average == 16)
+        #expect(diceNotation.average == 16)
     }
 
     @Test
     func `average subtracts negative modifier`() {
-        let notation = DiceNotation([
+        let diceNotation = DiceNotation([
             .modifier(10),
             .modifier(-6),
         ])
-        #expect(notation.average == 4)
+        #expect(diceNotation.average == 4)
     }
 
     @Test
     func `average is sum of die and modifier`() {
         let dice = Dice.die(.d6, count: 2)
-        let notation = DiceNotation([dice, .modifier(10)])
-        #expect(notation.average == dice.average + 10)
+        let diceNotation = DiceNotation([dice, .modifier(10)])
+        #expect(diceNotation.average == dice.average + 10)
     }
 
     @Test
     func `range is die range`() {
         let dice = Dice.die(.d6, count: 2)
-        let notation = DiceNotation([dice])
-        #expect(notation.range == dice.range)
+        let diceNotation = DiceNotation([dice])
+        #expect(diceNotation.range == dice.range)
     }
 
     @Test
     func `range is negative die range`() {
         let dice = Dice.die(.d6, count: -2)
-        let notation = DiceNotation([dice])
-        #expect(notation.range == dice.range)
+        let diceNotation = DiceNotation([dice])
+        #expect(diceNotation.range == dice.range)
     }
 
     @Test
     func `range is modifier value`() {
-        let notation = DiceNotation([.modifier(10)])
-        #expect(notation.range == 10...10)
+        let diceNotation = DiceNotation([.modifier(10)])
+        #expect(diceNotation.range == 10...10)
     }
 
     @Test
     func `range is negative modifier value`() {
-        let notation = DiceNotation([.modifier(-10)])
-        #expect(notation.range == -10 ... -10)
+        let diceNotation = DiceNotation([.modifier(-10)])
+        #expect(diceNotation.range == -10 ... -10)
     }
 
     @Test
@@ -578,8 +696,8 @@ struct DiceNotationRollableTests {
             .die(.d6, count: 4),
             .die(.d8, count: 2),
         ]
-        let notation = DiceNotation(dice)
-        #expect(notation.range ==
+        let diceNotation = DiceNotation(dice)
+        #expect(diceNotation.range ==
             (dice[0].range.lowerBound + dice[1].range.lowerBound)
             ... (dice[0].range.upperBound + dice[1].range.upperBound))
     }
@@ -590,86 +708,86 @@ struct DiceNotationRollableTests {
             .die(.d6, count: 4),
             .die(.d8, count: -2),
         ]
-        let notation = DiceNotation(dice)
-        #expect(notation.range ==
+        let diceNotation = DiceNotation(dice)
+        #expect(diceNotation.range ==
             (dice[0].range.lowerBound + dice[1].range.lowerBound)
             ... (dice[0].range.upperBound + dice[1].range.upperBound))
     }
 
     @Test
     func `range is sum of modifiers`() {
-        let notation = DiceNotation([
+        let diceNotation = DiceNotation([
             .modifier(10),
             .modifier(6),
         ])
-        #expect(notation.range == 16...16)
+        #expect(diceNotation.range == 16...16)
     }
 
     @Test
     func `range subtracts negative modifier`() {
-        let notation = DiceNotation([
+        let diceNotation = DiceNotation([
             .modifier(10),
             .modifier(-6),
         ])
-        #expect(notation.range == 4...4)
+        #expect(diceNotation.range == 4...4)
     }
 
     @Test
     func `range is sum of die and modifier`() {
         let dice = Dice.die(.d6, count: 2)
-        let notation = DiceNotation([dice, .modifier(10)])
-        #expect(notation.range == (dice.range.lowerBound + 10)...(dice.range.upperBound + 10))
+        let diceNotation = DiceNotation([dice, .modifier(10)])
+        #expect(diceNotation.range == (dice.range.lowerBound + 10)...(dice.range.upperBound + 10))
     }
 
     @Test(arguments: Die.allCases)
     func `roll()`(die: Die) {
         for _ in 0..<100 {
-            let notation = DiceNotation([
+            let diceNotation = DiceNotation([
                 .die(die, count: .random(in: 1...20)),
                 .modifier(.random(in: 1...20)),
             ])
-            #expect(notation.range.contains(notation.roll()))
+            #expect(diceNotation.range.contains(diceNotation.roll()))
         }
     }
 
     @Test(arguments: Die.allCases)
     func `roll() with negative count`(die: Die) {
         for _ in 0..<100 {
-            let notation = DiceNotation([
+            let diceNotation = DiceNotation([
                 .die(die, count: .random(in: -20 ... -1)),
                 .modifier(.random(in: 1...20)),
             ])
-            #expect(notation.range.contains(notation.roll()))
+            #expect(diceNotation.range.contains(diceNotation.roll()))
         }
     }
 
     @Test(arguments: Die.allCases)
     func `roll() with negative modifier`(die: Die) {
         for _ in 0..<100 {
-            let notation = DiceNotation([
+            let diceNotation = DiceNotation([
                 .die(die, count: .random(in: 1...20)),
                 .modifier(.random(in: -20 ... -1)),
             ])
-            #expect(notation.range.contains(notation.roll()))
+            #expect(diceNotation.range.contains(diceNotation.roll()))
         }
     }
 
     @Test
     func `roll() with die added`() {
-        let notation = DiceNotation([
+        let diceNotation = DiceNotation([
             .die(.d6, count: 4),
             .die(.d8, count: 2),
         ])
-        #expect(notation.range.contains(notation.roll()))
+        #expect(diceNotation.range.contains(diceNotation.roll()))
     }
 
     @Test
     func `roll() with die subtracted`() {
-        let notation = DiceNotation([
+        let diceNotation = DiceNotation([
             .die(.d6, count: 4),
             .die(.d8, count: -2),
         ])
-        #expect(notation.range.contains(notation.roll()))
+        #expect(diceNotation.range.contains(diceNotation.roll()))
     }
 
     struct CheatingRandomNumberGenerator: RandomNumberGenerator {
@@ -681,111 +799,10 @@ struct DiceNotationRollableTests {
     @Test(arguments: Die.allCases)
     func `roll(using:)`(die: Die) {
         var generator = CheatingRandomNumberGenerator()
-        let notation = DiceNotation([
+        let diceNotation = DiceNotation([
             .die(die, count: 2),
             .modifier(4),
         ])
-        #expect(notation.roll(using: &generator) == die.rawValue * 2 + 4)
-    }
-}
-
-struct DiceNotationStringTests {
-    @Test
-    func `description with die only`() {
-        let notation = DiceNotation([
-            .die(.d6, count: 4),
-        ])
-        #expect(notation.description == "4d6")
-    }
-
-    @Test
-    func `description with die of negative count only`() {
-        let notation = DiceNotation([
-            .die(.d6, count: -4),
-        ])
-        #expect(notation.description == "-4d6")
-    }
-
-    @Test
-    func `description with modifier only`() {
-        let notation = DiceNotation([
-            .modifier(10),
-        ])
-        #expect(notation.description == "10")
-    }
-
-    @Test
-    func `description with negative modifier only`() {
-        let notation = DiceNotation([
-            .modifier(-10),
-        ])
-        #expect(notation.description == "-10")
-    }
-
-    @Test
-    func `description with die and added modifier`() {
-        let notation = DiceNotation([
-            .die(.d6, count: 4),
-            .modifier(10),
-        ])
-        #expect(notation.description == "4d6 + 10")
-    }
-
-    @Test
-    func `description with die and subtracted`() {
-        let notation = DiceNotation([
-            .die(.d6, count: 4),
-            .modifier(-10),
-        ])
-        #expect(notation.description == "4d6 - 10")
-    }
-
-    @Test
-    func `description with die added`() {
-        let notation = DiceNotation([
-            .die(.d6, count: 4),
-            .die(.d8, count: 2),
-        ])
-        #expect(notation.description == "4d6 + 2d8")
-    }
-
-    @Test
-    func `description with die subtracted`() {
-        let notation = DiceNotation([
-            .die(.d6, count: 4),
-            .die(.d8, count: -2),
-        ])
-        #expect(notation.description == "4d6 - 2d8")
-    }
-
-    @Test
-    func `description with modifier added`() {
-        let notation = DiceNotation([
-            .die(.d6, count: 4),
-            .modifier(10),
-            .modifier(6),
-        ])
-        #expect(notation.description == "4d6 + 10 + 6")
-    }
-
-    @Test
-    func `description with modifier subtracted`() {
-        let notation = DiceNotation([
-            .die(.d6, count: 4),
-            .modifier(10),
-            .modifier(-6),
-        ])
-        #expect(notation.description == "4d6 + 10 - 6")
-    }
-
-    @Test
-    func `description with mixed dice and modifiers`() {
-        let notation = DiceNotation([
-            .die(.d6, count: 4),
-            .modifier(10),
-            .die(.d8, count: -2),
-            .modifier(-2),
-        ])
-        #expect(notation.description == "4d6 + 10 - 2d8 - 2")
+        #expect(diceNotation.roll(using: &generator) == die.rawValue * 2 + 4)
     }
 }
