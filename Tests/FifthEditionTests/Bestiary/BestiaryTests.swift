@@ -6,12 +6,11 @@
 //
 
 @testable import FifthEdition
-import Foundation
 import Testing
 
 struct BestiaryCodableTests {
     @Test
-    func `Bestiary with monsters`() throws {
+    func `Bestiary encoders monster list`() throws {
         try testCodable(
             json: """
             {
@@ -33,29 +32,23 @@ struct BestiaryCodableTests {
                 ]
             }
             """,
-            value: Bestiary(
-                monster: [
-                    Creature(
-                        name: "Amber Golem",
-                        source: "CoS",
-                        page: .number(186),
-                        type: Creature.CreatureType(.type(.construct)),
-                    ),
-                    Creature(
-                        name: "Anastrasya Karelova",
-                        source: "CoS",
-                        page: .number(93),
-                        type: Creature.CreatureType(.type(.undead)),
-                        isNamedCreature: true,
-                        isNPC: true,
-                    ),
-                ],
-            ),
+            value: Bestiary([
+                Creature(name: "Amber Golem",
+                         source: "CoS",
+                         page: .number(186),
+                         type: Creature.Types(.construct)),
+                Creature(name: "Anastrasya Karelova",
+                         isNamedCreature: true,
+                         isNPC: true,
+                         source: "CoS",
+                         page: .number(93),
+                         type: Creature.Types(.undead)),
+            ]),
         )
     }
 
     @Test
-    func `Bestiary with meta block`() throws {
+    func `Bestiary encodes meta block`() throws {
         try testCodable(
             json: """
             {
@@ -84,18 +77,14 @@ struct BestiaryCodableTests {
             }
             """,
             value: Bestiary(
-                monster: [
-                    Creature(
-                        name: "Amber Golem",
-                        source: "CoS",
-                        page: .number(186),
-                        type: Creature.CreatureType(.type(.construct)),
-                    ),
+                [
+                    Creature(name: "Amber Golem",
+                             source: "CoS",
+                             page: .number(186),
+                             type: Creature.Types(.construct)),
                 ],
-                meta: Meta(
-                    dependencies: [.monster: ["MM", "VRGR"]],
-                    otherSources: [.monster: ["MM": "CoS", "VRGR": "CoS"]],
-                ),
+                meta: Meta(dependencies: [.monster: ["MM", "VRGR"]],
+                           otherSources: [.monster: ["MM": "CoS", "VRGR": "CoS"]]),
             ),
         )
     }
