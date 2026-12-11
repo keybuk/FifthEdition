@@ -1,0 +1,527 @@
+//
+//  Creature.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/25/25.
+//
+
+import Foundation
+import MemberwiseInit
+
+/// Monster or other creature.
+///
+/// ## Parsing
+/// The collection of creatures in the 5etools data is obtained by parsing ``Bestiary`` and
+/// iterating the ``Bestiary/monster`` collection.
+@MemberwiseInit(.public, _optionalsDefaultNil: true)
+public struct Creature: Equatable, Hashable, Sendable {
+    // MARK: Name
+
+    /// Name of the creature.
+    public var name: String
+
+    /// How to generate the shortened form of the creature name.
+    public var shortNameForm: ShortName?
+
+    /// Creature's name is their proper name.
+    public var isNamedCreature: Bool = false
+
+    /// Creature is an NPC.
+    public var isNPC: Bool = false
+
+    /// Other names the creature is known by.
+    ///
+    /// Used for searching.
+    public var alias: Set<String> = []
+
+    /// Groups creature is a member of.
+    ///
+    /// Used for searching, otherwise `"Lycanthrope"` would fail to find anything.
+    public var group: Set<String> = []
+
+    // MARK: Source
+
+    /// Source identifier this creature comes from.
+    public var source: String
+
+    /// Human-readable hover text for ``source``.
+    public var sourceHover: String?
+
+    /// Page number in ``source``.
+    public var page: Page?
+
+    /// Whether this creature is present in SRD 5.1
+    public var srd: Reference?
+
+    /// Whether this creature is present in SRD 5.2
+    public var srd52: Reference?
+
+    /// Whether this creature is present in 5e/2014 Basic Rules.
+    public var basicRules: Reference?
+
+    /// Whether this creature is present in 5.5e/2024 Basic Rules
+    public var basicRules2024: Reference?
+
+    /// Other sources that the creature comes from.
+    public var otherSources: Set<Source> = []
+
+    /// Sources that provide additional information about the creature.
+    public var additionalSources: Set<Source> = []
+
+    /// Sources that reference the creature.
+    public var referenceSources: Set<String> = []
+
+    /// External sources for the creature.
+    public var externalSources: [Entry] = []
+
+    /// Where the creature is reprinted.
+    public var reprintedAs: Set<Reprint> = []
+
+    /// Whether the creature has been reprinted.
+    public var hasReprint: Bool = false
+
+    // MARK: Stats
+
+    /// Sidekick role.
+    public var sidekick: Sidekick?
+
+    /// Size.
+    ///
+    /// A creature's size determines the area on a map that it effectively controls in combat and the area it needs to
+    /// fight effectively. Where a creature has multiple possible sizes, each are given here, with the method of choice
+    /// provided in human-readable text in the ``Sizes/note`` property.
+    ///
+    /// For convenience, ``size`` may be specified as an array of ``Size``:
+    /// ```swift
+    /// creature.size = [.small, .medium]
+    /// ```
+    public var size: Sizes = []
+
+    /// Type.
+    ///
+    /// Each creature has a type. Certain spells, magic items, class features, and other effects in the game interact in
+    /// special ways with creatures of a particular type. Where a creature has multiple possible types, each are given
+    /// here, with the method of choice provided in human-readable text in the ``Types/note`` property.
+    ///
+    /// For convenience, ``type`` may be specified as an array of ``CreatureType``:
+    /// ```swift
+    /// creature.type = [.fey, .monstrosity]
+    /// ```
+    public var type: Types = []
+
+    /// Alignment.
+    ///
+    /// A creature’s alignment broadly describes its ethical attitudes and ideals. Alignment is a combination of two
+    /// factors: one identifies morality (good, evil, or neutral), and the other describes attitudes toward order
+    /// (lawful, chaotic, or neutral).
+    ///
+    /// For convenience, ``alignment`` may be specified as an array of ``Alignment``, which provides static properties
+    /// for common sets.
+    /// ```swift
+    /// creature.alignment = [.lawfulGood]
+    /// ```
+    public var alignment: Alignments = []
+
+    /// Armor class.
+    ///
+    /// A creature’s Armor Class represents how well the creature avoids being wounded in combat, typically in the range
+    /// `10...25` given in the associated value of ``ArmorClass/ac(_:from:condition:inParens:)``. Where a creature has
+    /// multiple possible armor class values, each are given here, distinguished with human-readable text in the `from`
+    /// and `condition` associated values.
+    ///
+    /// Special rules are given as human-readable text in the associated value of ``ArmorClass/special(_:)``.
+    ///
+    /// For convenience, ``ArmorClass`` values may be specified as integer and string literals:
+    /// ```swift
+    /// creature.armorClass = [17]
+    /// ```
+    public var armorClass: [ArmorClass] = []
+
+    /// Hit Points.
+    ///
+    /// Hit Points represent durability and the will to live, usually provided as a ``DiceNotation`` formula given in
+    /// the associated value of ``HitPoints/hp(_:given:)``. The `given` associated value is `nil` if the creature's hit
+    /// points matches the ``DiceNotation/average``, otherwise provides the actual hit points value.
+    ///
+    /// In the event the formula is not parseable, the average and formula are given in the associated values of
+    /// ``HitPoints/other(_:formula:)``.
+    ///
+    /// Special rules are given as human-readable text in the associated value of ``HitPoints/special(_:)``.
+    ///
+    /// For convenience, ``HitPoints`` values may be specified as string literals:
+    /// ```swift
+    /// creature.hitPoints = "4d6 + 10"
+    /// ```
+    public var hitPoints: HitPoints?
+
+    /// Speeds.
+    ///
+    /// On its turn, a creature can move a distance equal to its Speed or less. These different modes of movement can be
+    /// combined, or they can constitute its entire move.
+    ///
+    /// For convenience, ``Speeds`` and ``Speed`` values may be specified as integer literals, and ``Speeds`` with a
+    /// dictionary literal.
+    /// ```swift
+    /// creature.speeds = 30  // Walking speed
+    ///
+    /// creature.speeds = [
+    ///     .walk: 30,
+    ///     .fly: 45,
+    /// ]
+    /// ```
+    public var speeds: Speeds = [:]
+
+    /// Ability scores.
+    ///
+    /// All creatures have six abilities that measure physical and mental characteristics, given as a score from
+    /// `1...30` in the associated value of ``AbilityScore/score(_:)`` for that ``Ability``.
+    ///
+    /// Special rules are given as human-readable text in the associated value of ``AbilityScore/special(_:)``.
+    ///
+    /// For convenience, ``AbilityScore`` values may be specified as integer and string literals:
+    /// ```swift
+    /// creature.abilities[.strength] = 13
+    /// ```
+    ///
+    /// Use ``Creature/subscript(_:)-(Ability)`` to obtain the derived ``AbilityModifier`` value:
+    /// ```swift
+    /// if (creature[.intelligence] < -3) {
+    ///     // Cannot comprehend languages.
+    /// }
+    /// ```
+    public var abilities: [Ability: AbilityScore] = [:]
+
+    /// Saving throws.
+    ///
+    /// A saving throw—also called a save—represents an attempt to evade or or resist a threat. Where the
+    /// ``AbilityModifier`` for a save is not the same as that derived from its ``abilities`` score, the alternate
+    /// value is provided here.
+    ///
+    /// For convenience, ``AbilityModifier`` values may be specified as integer and string literals, and
+    /// ``SavingThrows`` with a dictionary literal:
+    /// ```swift
+    /// creature.savingThrows = [
+    ///     .dexterity: 4,
+    ///     .wisdom: 2,
+    /// ]
+    /// ```
+    ///
+    /// Use ``Creature/subscript(savingThrow:)`` to obtain the provided or derived value:
+    /// ```swift
+    /// if (creature[savingThrow: .dexterity] > 5) {
+    ///     // Cannot fail the save.
+    /// }
+    /// ```
+    public var savingThrows: SavingThrows = [:]
+
+    /// Skills.
+    ///
+    /// Most ``Ability`` checks involve using a skill, which represents a category of things creatures try to do with an
+    /// ability check. Where the ``AbilityModifier`` for such a check is not the same as that derived from its
+    /// ``abilities`` score, the alternate value is provided here.
+    ///
+    /// For convenience, ``AbilityModifier`` values may be specified as integer and string literals, and ``Skills``
+    /// with a dictionary literal:
+    /// ```swift
+    /// creature.skills = [
+    ///     .deception: 4,
+    ///     .sleightOfHand: 3,
+    /// ]
+    /// ```
+    ///
+    /// Use ``Creature/subscript(_:)-(Skill)`` to obtain the provided or derived value:
+    /// ```swift
+    /// if (creature[.sleightOfHand] < 2) {
+    ///     // Always fails.
+    /// }
+    /// ```
+    public var skills: Skills = [:]
+
+    /// Tools.
+    ///
+    /// If a creature has proficiency with a tool, it can add its Proficiency Bonus to any ability check made using the
+    /// tool. The ``AbilityModifier`` for any such checks the creature can make is provided here.
+    public var tools: Tools = [:]
+
+    /// How an initiative roll is made.
+    ///
+    /// Initiative determines the order of turns during combat. Where such a check is not made using the creature's
+    /// ``Ability/dexterity`` modifier, alternate modifier or rules are provided here.
+    ///
+    /// Use ``Creature/subscript(_:)-(InitiativeCheck)`` to obtain the provided or derived modifier value and
+    /// ``Creature/subscript(passive:)-(InitiativeCheck)`` to obtain the derived passive score:
+    /// ```swift
+    /// if (creature[.initiative] < -1) {
+    ///     // Low modifier.
+    /// }
+    ///
+    /// if (creature[passive: .initiative] > 15) {
+    ///     // High roll.
+    /// }
+    /// ```
+    public var initiative: Initiative?
+
+    /// Types of damage the creature is vulnerable to.
+    ///
+    /// If a creature has Vulnerability to a damage type, damage of that type is doubled against it.
+    public var damageVulnerabilities: Set<Susceptible> = []
+
+    /// Types of damage the creature is resistant to.
+    ///
+    /// If a creature has Resistance to a damage type, damage of that type is halved against it (round down).
+    public var damageResistances: Set<Susceptible> = []
+
+    /// Types of damage the creature is immune to.
+    ///
+    /// Immunity to a damage type means creatures don’t take damage of that type.
+    public var damageImmunities: Set<Susceptible> = []
+
+    /// Conditions the creature is immune to.
+    ///
+    /// Immunity to a condition means creatures aren’t affected by it.
+    public var conditionImmunities: Set<Susceptible> = []
+
+    /// Gear
+    ///
+    /// Monsters have proficiency with their equipment. If a monster has equipment that can be given away or retrieved,
+    /// the items are given here.
+    public var gear: Set<Gear> = []
+
+    /// Senses.
+    ///
+    /// Some creatures have special senses that help them perceive things in certain situations, given in the associated
+    /// values of ``Sense/sense(_:range:note:)`` where `range` provides the range of the sense in feet and `note`
+    /// provides additional optional human-readable text.
+    ///
+    /// Special rules are given as human-readable text in the associated value of ``Sense/special(_:)``.
+    public var senses: Set<Sense> = []
+
+    /// Passive perception.
+    ///
+    /// Passive Perception is a score that reflects a general awareness of surroundings. Where that score is not derived
+    /// from the creature's ``Skill/perception`` modifier, the alternate score is provided here.
+    ///
+    /// For convenience, ``Passive`` values may be specified as integer and string literals:
+    /// ```swift
+    /// creature.passivePerception = 13
+    /// ```
+    ///
+    /// Use ``Creature/subscript(passive:)-(Skill)`` to obtain the provided or derived value:
+    /// ```swift
+    /// if (creature[passive: .perception] > 15) {
+    ///     // Notices the trap.
+    /// }
+    /// ```
+    public var passivePerception: Passive?
+
+    /// Languages spoken and understood.
+    ///
+    /// Knowledge of a language means the creature can communicate in it, either or both by speaking it or read ing and
+    /// writing it.
+    ///
+    /// For convenience, ``languages`` may be specified as an array of ``Language``:
+    /// ```swift
+    /// creature.languages = [.common, .draconic]
+    /// ```
+    public var languages: Languages = []
+
+    /// Challenge of defeating the creature.
+    ///
+    /// For convenience ``Challenge`` values may be specified as integer and string literals:
+    /// ```swift
+    /// creature.challenge = 17
+    /// ```
+    ///
+    /// Use ``Creature/challengeRating`` to obtain the provided value, or ``Creature/proficiencyBonus`` to obtain the
+    /// provided or derived proficiency bonus:
+    /// ```swift
+    /// if (creature.challengeRating > 7) {
+    ///     // Can outright kill low-level players.
+    /// }
+    /// ```
+    public var challenge: Challenge?
+
+    /// Expendable resources.
+    ///
+    /// Usually provided as a ``DiceNotation`` formula given in the associated value of ``Resource/resource(_:value:)``.
+    /// The `value` associated value is `nil` if the initial value matches the ``DiceNotation/average``, otherwise
+    /// provides the initial value.
+    ///
+    /// In the event the formula is not parseable, or only a value is given, the value and formula are given in the
+    /// associated values of ``Resource/value(_:formula:)``.
+    ///
+    /// For convenience ``Resource`` values may be specified as integer and string literals:
+    /// ```swift
+    /// creature.resources = ["Souls": "2d4", "Mana": 8]
+    /// ```
+    public var resources: Resources = [:]
+
+    // MARK: Entry
+
+    // MARK: Here
+
+    public var spellcasting: [Spellcasting] = []
+    public var trait: [Trait] = []
+
+    public var actionNote: String?
+    public var actionHeader: [Entry] = []
+    public var action: [Action] = []
+
+    public var bonusNote: String?
+    public var bonusHeader: [Entry] = []
+    public var bonus: [Action] = []
+
+    public var reactionNote: String?
+    public var reactionHeader: [Entry] = []
+    public var reaction: [Action] = []
+
+    public var legendaryGroup: LegendaryGroup? // FIXME: Name + Source
+    public var legendaryActions: Int?
+    public var legendaryActionsLair: Int?
+    public var legendaryHeader: [Entry] = []
+    public var legendary: [Action] = []
+
+    public var mythicHeader: [Entry] = []
+    public var mythic: [Action] = []
+
+    public var footer: [Entry] = []
+
+    /// Environments the creature may be found in.
+    public var habitat: Set<Habitat> = []
+
+    /// Treasure awarded for defeating the creature.
+    public var treasure: Set<Treasure> = []
+
+    // TODO: brew externalSources - array of {entry: Entry}
+
+    // MARK: Tags
+
+    /// Creature can summoned as a familiar.
+    public var canBeFamiliar: Bool = false
+
+    public var summonedBySpell: String?
+    public var summonedBySpellLevel: Int?
+    public var summonedByClass: String?
+    public var summonedScaleByPlayerLevel: Bool = false
+
+    /// Age, if creature is a dragon.
+    public var dragonAge: DragonAge?
+
+    /// Color, if creature is a dragon.
+    public var dragonColor: DragonColor?
+
+    public var spellcastingTags: Set<SpellcastingTag> = []
+    public var traitTags: Set<TraitTag> = []
+    public var actionTags: Set<ActionTag> = []
+
+    public var senseTags: Set<FifthEdition.Sense> = []
+    public var languageTags: Set<LanguageTag> = []
+    public var miscTags: Set<MiscTag> = []
+
+    public var damageDealt: Set<Damage> = []
+    public var damageDealtSpell: Set<Damage> = []
+    public var damageDealtLegendary: Set<Damage> = []
+
+    public var conditionInflict: Set<Condition> = []
+    public var conditionInflictLegendary: Set<Condition> = []
+    public var conditionInflictSpell: Set<Condition> = []
+
+    public var savingThrowForced: Set<Ability> = []
+    public var savingThrowForcedLegendary: Set<Ability> = []
+    public var savingThrowForcedSpell: Set<Ability> = []
+
+    /// Equipment carried.
+    public var equipment: Set<Gear> = []
+
+    // MARK: Media
+
+    // TODO: brew foundryImg
+    // TODO: brew foundryAdvice
+    // TODO: brew foundryPrototypeToken
+
+    // TODO: brew tokenUrl
+    // TODO: brew tokenHref
+    // TODO: brew tokenHref3d
+    // TODO: brew foundryTokenSubjectHref
+    // TODO: brew foundryTokenSubjectScale
+
+    // Href {
+    //   case local(name: String, source: String)
+    //   case path(String)
+    //   case url(URL)
+    // }
+
+    // token: {name, source} pair
+    // tokenUrl: URL
+    // tokenHref -> mediaHref -> {internal: path} or {external: string}
+    // tokenHref3d -> as tokenHref
+    // foundryTokenSubjectHref -> as tokenHref
+    // foundryTokenSubjectScale: Float
+
+    // foundryImg: String
+    // foundryAdvice: Entry
+    // foundryPrototypeToken: {...}
+
+    // altArt: site (name, source, page, credit, custom, tags)
+    //      or url (URL + site + foundryScale)
+    //      or token or href
+
+    /// Whether the creature has a token image.
+    public var hasToken: Bool = false
+
+    /// Token image creator.
+    public var tokenCredit: String?
+
+    /// Whether token image is custom or otherwise unofficial.
+    public var isTokenCustom: Bool = false
+
+    public var token: CreatureToken?
+    public var tokenHref: MediaHref?
+
+    /// Scale applied to token in Foundry.
+    public var foundryTokenScale: Float?
+
+    public var art: [ArtItem] = [] // TODO: HERE
+    public var soundClip: MediaHref?
+
+    // TODO: brew fluff
+
+    public var hasFluff: Bool = false
+    public var hasFluffImages: Bool = false
+
+    // TODO: _copy
+    // TODO: variant
+    // TODO: _versions
+}
+
+// MARK: - Here
+
+public extension Creature {
+    @MemberwiseInit(.public)
+    struct Action: Codable, Equatable, Hashable, Sendable {
+        @Init(label: "_")
+        public var name: String
+        public var entries: [Entry]
+    }
+
+    @MemberwiseInit(.public)
+    struct LegendaryGroup: Codable, Equatable, Hashable, Sendable {
+        public var name: String
+        public var source: String
+    }
+
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Trait: Codable, Equatable, Hashable, Sendable {
+        public enum TraitType: String, Codable, Sendable {
+            case entries
+            case inset
+        }
+
+        @Init(label: "_")
+        public var name: String
+        public var entries: [Entry]
+
+        public var type: TraitType?
+        public var sort: Int?
+    }
+}

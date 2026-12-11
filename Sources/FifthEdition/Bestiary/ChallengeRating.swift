@@ -112,6 +112,22 @@ extension ExperiencePoints {
         default: return nil
         }
     }
+
+    /// Initialize from a challenge encounter.
+    /// - Parameter encounter: Challenge encounter to derive from.
+    /// - Returns: ``Challenge/Encounter/experiencePoints``, or experience points derived from
+    /// ``Challenge/Encounter/challengeRating``, or `nil`.
+    init?(_ encounter: Creature.Challenge.Encounter) {
+        if let experiencePoints = encounter.experiencePoints {
+            self = experiencePoints
+        } else if let challengeRating = encounter.challengeRating,
+                  let experiencePoints = Self(challengeRating)
+        {
+            self = experiencePoints
+        } else {
+            return nil
+        }
+    }
 }
 
 extension ExperiencePoints: ExpressibleByIntegerLiteral {
@@ -159,6 +175,19 @@ public extension ProficiencyBonus {
     init?(_ challengeRating: ChallengeRating) {
         guard case let .cr(cr) = challengeRating else { return nil }
         self = .bonus(max(2, Int((cr / 4).rounded(.up)) + 1))
+    }
+
+    /// Initialize from a challenge encounter.
+    /// - Parameter encounter: Challenge encounter to derive bonus from.
+    /// - Returns: Proficiency bonus derived from ``Creature/Challenge/Encounter/challengeRating``, or `nil`.
+    init?(_ encounter: Creature.Challenge.Encounter) {
+        if let challengeRating = encounter.challengeRating,
+           let proficiencyBonus = Self(challengeRating)
+        {
+            self = proficiencyBonus
+        } else {
+            return nil
+        }
     }
 }
 
