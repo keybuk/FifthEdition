@@ -92,13 +92,11 @@ struct AdventureCodableTests {
                              storyline: "Essentials Kit",
                              cover: .path("covers/DIP.webp"),
                              contents: [
-                                 CorpusContents("Running the Adventure",
-                                                headers: [
-                                                    CorpusHeader("Overview"),
-                                                    CorpusHeader("The Forgotten Realms"),
-                                                    CorpusHeader("First Session: Character Creation"),
-                                                    CorpusHeader("The Adventure Begins"),
-                                                ]),
+                                 Contents("Running the Adventure",
+                                          headers: Header("Overview"),
+                                          Header("The Forgotten Realms"),
+                                          Header("First Session: Character Creation"),
+                                          Header("The Adventure Begins")),
                              ]),
         )
     }
@@ -261,8 +259,8 @@ struct AdventureCodableTests {
 }
 
 struct AdventureGroupCodableTests {
-    @Test(arguments: AdventureGroup.allCases)
-    func `adventure groups`(adventureGroup: AdventureGroup) throws {
+    @Test(arguments: Adventure.Group.allCases)
+    func `adventure groups`(adventureGroup: Adventure.Group) throws {
         try testCodable(
             json: """
             "\(adventureGroup.rawValue)"
@@ -282,7 +280,7 @@ struct AdventureLevelCodableTests {
                 "end": 5
             }
             """,
-            value: AdventureLevel.range(1...5),
+            value: Adventure.Level.range(1...5),
         )
     }
 
@@ -294,7 +292,7 @@ struct AdventureLevelCodableTests {
                 "custom": "Players use monster stat blocks",
             }
             """,
-            value: AdventureLevel.special("Players use monster stat blocks"),
+            value: Adventure.Level.special("Players use monster stat blocks"),
         )
     }
 }
@@ -302,7 +300,7 @@ struct AdventureLevelCodableTests {
 struct AdventureLevelInitTests {
     @Test
     func `init(stringLiteral:) sets .special`() {
-        let level: AdventureLevel = "Players use monster stat blocks"
+        let level: Adventure.Level = "Players use monster stat blocks"
         #expect(level == .special("Players use monster stat blocks"))
     }
 }
@@ -310,13 +308,13 @@ struct AdventureLevelInitTests {
 struct AdventureLevelStringTests {
     @Test
     func `description for range`() {
-        let level = AdventureLevel.range(3...15)
-        #expect(level.description == "3–15")
+        let level = Adventure.Level.range(3...15)
+        #expect(String(describing: level) == "3–15")
     }
 
     @Test
     func `description for special`() {
-        let level = AdventureLevel.special("Players use monster stat blocks")
-        #expect(level.description == "Players use monster stat blocks")
+        let level = Adventure.Level.special("Players use monster stat blocks")
+        #expect(String(describing: level) == "Players use monster stat blocks")
     }
 }
