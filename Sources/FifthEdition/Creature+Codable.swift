@@ -112,6 +112,21 @@ extension Creature: Codable {
         case soundClip
     }
 
+    enum TypeCodingKeys: String, CodingKey {
+        case type
+        case isHidden = "typeHidden"
+        case swarmSize
+        case tags
+        case sidekickType
+        case sidekickTags
+        case sidekickHidden
+        case note
+    }
+
+    enum ChooseCodingKeys: String, CodingKey {
+        case choose
+    }
+
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decodeIfPresent(String.self, forKey: .name)
@@ -131,13 +146,53 @@ extension Creature: Codable {
         inBasicRules = try container.decodeIfPresent(Bool.self, forKey: .inBasicRules)
         inBasicRules2024 = try container.decodeIfPresent(Bool.self, forKey: .inBasicRules2024)
         isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy)
-        level = try container.decodeIfPresent(Int.self, forKey: .level)
-        size = try container.decodeIfPresent(TagSet<Size>.self, forKey: .size)
-        sizeNote = try container.decodeIfPresent(String.self, forKey: .sizeNote)
-        type = try container.decodeIfPresent(CreatureType.self, forKey: .type)
+        size.sizes = try container.decodeIfPresent(Set<Size>.self, forKey: .size) ?? []
+        size.note = try container.decodeIfPresent(String.self, forKey: .sizeNote)
+
+        // type is an object or a CreatureType string, initializing both type and sidekick properties.
+        if let _ = try? container.decode(String.self, forKey: .type) {
+            type = try Types(container.decode(CreatureType.self, forKey: .type))
+        } else if container.contains(.type) {
+            let nestedContainer = try container.nestedContainer(keyedBy: TypeCodingKeys.self, forKey: .type)
+            // type is an object containing an array of CreatureType or a CreatureType string.
+            if let value = try? nestedContainer.decode(CreatureType.self, forKey: .type) {
+                type = Types(value)
+            } else {
+                let chooseContainer = try nestedContainer.nestedContainer(keyedBy: ChooseCodingKeys.self, forKey: .type)
+                type = try Types(chooseContainer.decode(
+                    Set<CreatureType>.self,
+                    forKey: .choose,
+                ))
+            }
+
+            type.isHidden = try nestedContainer.decodeIfPresent(Bool.self, forKey: .isHidden) ?? false
+            type.swarmSize = try nestedContainer.decodeIfPresent(Size.self, forKey: .swarmSize)
+            type.tags = try nestedContainer.decodeIfPresent(Set<Tag>.self, forKey: .tags) ?? []
+            type.note = try nestedContainer.decodeIfPresent(String.self, forKey: .note)
+
+            // sidekick fields set Sidekick properties.
+            if nestedContainer.contains(.sidekickType) || nestedContainer.contains(.sidekickTags) || nestedContainer
+                .contains(.sidekickHidden)
+            {
+                sidekick = try Sidekick(type: nestedContainer.decodeIfPresent(SidekickType.self, forKey: .sidekickType),
+                                        isHidden: nestedContainer
+                                            .decodeIfPresent(Bool.self, forKey: .sidekickHidden) ?? false)
+                sidekick!.tags = try nestedContainer.decodeIfPresent(Set<Tag>.self, forKey: .sidekickTags) ?? []
+            }
+        }
+
+        // level is a value stored in the Sidekick type.
+        if let level = try container.decodeIfPresent(Int.self, forKey: .level) {
+            if sidekick != nil {
+                sidekick?.level = level
+            } else {
+                sidekick = Sidekick(level: level)
+            }
+        }
+
         typeNote = try container.decodeIfPresent(String.self, forKey: .typeNote)
-        alignment = try container.decodeIfPresent(Alignment.self, forKey: .alignment)
-        alignmentPrefix = try container.decodeIfPresent(String.self, forKey: .alignmentPrefix)
+        alignment = try container.decodeIfPresent(Alignments.self, forKey: .alignment) ?? []
+        alignment.prefix = try container.decodeIfPresent(String.self, forKey: .alignmentPrefix)
         armorClass = try container.decodeIfPresent([ArmorClass].self, forKey: .armorClass)
         hitPoints = try container.decodeIfPresent(HitPoints.self, forKey: .hitPoints)
         speed = try container.decodeIfPresent(Speed.self, forKey: .speed)
@@ -247,13 +302,47 @@ extension Creature: Codable {
         try container.encodeIfPresent(inBasicRules, forKey: .inBasicRules)
         try container.encodeIfPresent(inBasicRules2024, forKey: .inBasicRules2024)
         try container.encodeIfPresent(isLegacy, forKey: .isLegacy)
-        try container.encodeIfPresent(level, forKey: .level)
-        try container.encodeIfPresent(size, forKey: .size)
-        try container.encodeIfPresent(sizeNote, forKey: .sizeNote)
-        try container.encodeIfPresent(type, forKey: .type)
+        try container.encodeIfPresent(sidekick?.level, forKey: .level)
+        try container.encodeIfPresent(!size.sizes.isEmpty ? size.sizes : nil, forKey: .size)
+        try container.encodeIfPresent(size.note, forKey: .sizeNote)
+
+        // CreatureType is encoded as a single CreatureType, or together with Sidekick in the type object.
+        if type.types.count == 1,
+           !type.isHidden,
+           type.swarmSize == nil,
+           type.tags.isEmpty,
+           type.note == nil,
+           sidekick?.type == nil,
+           sidekick?.tags.isEmpty ?? true,
+           !(sidekick?.isHidden == true)
+        {
+            try container.encode(type.types.first, forKey: .type)
+        } else if !type.types.isEmpty {
+            var nestedContainer = container.nestedContainer(keyedBy: TypeCodingKeys.self, forKey: .type)
+            // type is encoded as a single CreatureType, or an object containing an array of CreatureType.
+            if type.types.count == 1 {
+                try nestedContainer.encode(type.types.first, forKey: .type)
+            } else {
+                var chooseContainer = nestedContainer.nestedContainer(keyedBy: ChooseCodingKeys.self, forKey: .type)
+                try chooseContainer.encode(type.types, forKey: .choose)
+            }
+
+            try nestedContainer.encodeIfPresent(type.isHidden ? true : nil, forKey: .isHidden)
+            try nestedContainer.encodeIfPresent(type.swarmSize, forKey: .swarmSize)
+            try nestedContainer.encodeIfPresent(!type.tags.isEmpty ? type.tags : nil, forKey: .tags)
+            try nestedContainer.encodeIfPresent(type.note, forKey: .note)
+
+            // Sidekick fields are encoded in type object,
+            if let sidekick {
+                try nestedContainer.encodeIfPresent(sidekick.type, forKey: .sidekickType)
+                try nestedContainer.encodeIfPresent(!sidekick.tags.isEmpty ? sidekick.tags : nil, forKey: .sidekickTags)
+                try nestedContainer.encodeIfPresent(sidekick.isHidden ? true : nil, forKey: .sidekickHidden)
+            }
+        }
+
         try container.encodeIfPresent(typeNote, forKey: .typeNote)
-        try container.encodeIfPresent(alignment, forKey: .alignment)
-        try container.encodeIfPresent(alignmentPrefix, forKey: .alignmentPrefix)
+        try container.encodeIfPresent(!alignment.isEmpty ? alignment : nil, forKey: .alignment)
+        try container.encodeIfPresent(alignment.prefix, forKey: .alignmentPrefix)
         try container.encodeIfPresent(armorClass, forKey: .armorClass)
         try container.encodeIfPresent(hitPoints, forKey: .hitPoints)
         try container.encodeIfPresent(speed, forKey: .speed)
@@ -357,39 +446,6 @@ extension Creature.AbilityScore: Codable {
             try container.encode(score)
         case let .special(special):
             var container = encoder.container(keyedBy: SpecialCodingKeys.self)
-            try container.encode(special, forKey: .special)
-        }
-    }
-}
-
-extension Creature.Alignment: Codable {
-    enum SpecialCodingKeys: String, CodingKey {
-        case special
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let value = try? decoder.singleValueContainer().decode(Alignment.self) {
-            self = .alignment(value)
-        } else if let value = try? decoder.singleValueContainer().decode([Choice].self) {
-            self = .choice(value)
-        } else {
-            var array = try decoder.unkeyedContainer()
-            let container = try array.nestedContainer(keyedBy: SpecialCodingKeys.self)
-            self = try .special(container.decode(String.self, forKey: .special))
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        switch self {
-        case let .alignment(options):
-            var container = encoder.singleValueContainer()
-            try container.encode(options)
-        case let .choice(choices):
-            var container = encoder.singleValueContainer()
-            try container.encode(choices)
-        case let .special(special):
-            var array = encoder.unkeyedContainer()
-            var container = array.nestedContainer(keyedBy: SpecialCodingKeys.self)
             try container.encode(special, forKey: .special)
         }
     }
@@ -531,86 +587,6 @@ extension Creature.ConditionImmunity: Codable {
             try container.encodeIfPresent(preNote, forKey: .preNote)
             try container.encodeIfPresent(note, forKey: .note)
             try container.encodeIfPresent(cond, forKey: .conditional)
-        }
-    }
-}
-
-extension Creature.CreatureType.Choice: Codable {
-    enum ChoiceCodingKeys: String, CodingKey {
-        case choose
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let value = try? decoder.singleValueContainer().decode(CreatureType.self) {
-            self = .type(value)
-        } else {
-            let values = try decoder.container(keyedBy: ChoiceCodingKeys.self)
-            self = try .choice(values.decode(Set<CreatureType>.self, forKey: .choose))
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        switch self {
-        case let .type(value):
-            var container = encoder.singleValueContainer()
-            try container.encode(value)
-        case let .choice(value):
-            var values = encoder.container(keyedBy: ChoiceCodingKeys.self)
-            try values.encode(value, forKey: .choose)
-        }
-    }
-}
-
-extension Creature.CreatureType: Codable {
-    enum CodingKeys: String, CodingKey {
-        case type
-        case typeHidden
-        case swarmSize
-        case tags
-        case sidekickType
-        case sidekickTags
-        case sidekickHidden
-        case note
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let value = try? decoder.singleValueContainer().decode(CreatureType.self) {
-            type = .type(value)
-        } else {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            type = try container.decode(Choice.self, forKey: .type)
-            typeHidden = try container.decodeIfPresent(Bool.self, forKey: .typeHidden)
-            swarmSize = try container.decodeIfPresent(Tagged<Size>.self, forKey: .swarmSize)?.value
-            tags = try container.decodeIfPresent(Set<Tag>.self, forKey: .tags)
-            sidekickType = try container.decodeIfPresent(SidekickType.self, forKey: .sidekickType)
-            sidekickTags = try container.decodeIfPresent(Set<Tag>.self, forKey: .sidekickTags)
-            sidekickHidden = try container.decodeIfPresent(Bool.self, forKey: .sidekickHidden)
-            note = try container.decodeIfPresent(String.self, forKey: .note)
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        if case let .type(value) = type,
-           typeHidden == nil,
-           swarmSize == nil,
-           tags == nil,
-           sidekickType == nil,
-           sidekickTags == nil,
-           sidekickHidden == nil,
-           note == nil
-        {
-            var container = encoder.singleValueContainer()
-            try container.encode(value)
-        } else {
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(type, forKey: .type)
-            try container.encodeIfPresent(typeHidden, forKey: .typeHidden)
-            try container.encodeIfPresent(Tagged(swarmSize), forKey: .swarmSize)
-            try container.encodeIfPresent(tags, forKey: .tags)
-            try container.encodeIfPresent(sidekickType, forKey: .sidekickType)
-            try container.encodeIfPresent(sidekickTags, forKey: .sidekickTags)
-            try container.encodeIfPresent(sidekickHidden, forKey: .sidekickHidden)
-            try container.encodeIfPresent(note, forKey: .note)
         }
     }
 }

@@ -6,13 +6,6 @@
 //
 
 public extension Creature {
-    /// Number of grid squares for this creature.
-    ///
-    /// Where the creature has multiple sizes, the smallest is returned.
-    var gridSquares: Int {
-        size?.min()?.gridSquares ?? 1
-    }
-
     /// Returns the expected token name.
     var tokenName: String? {
         guard let name = token?.name ?? name else { return nil }
