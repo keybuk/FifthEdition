@@ -17,6 +17,7 @@ extension Creature: Codable {
         case otherSources
         case referenceSources
         case additionalSources
+        case externalSources
         case reprintedAs
         case hasReprint = "isReprinted"
         case srd
@@ -104,6 +105,7 @@ extension Creature: Codable {
         case isNPC = "isNpc"
         case hasToken
         case token
+        case tokenHref
         case tokenCredit
         case isTokenCustom = "tokenCustom"
         case foundryTokenScale
@@ -140,6 +142,8 @@ extension Creature: Codable {
         otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         additionalSources = try container.decodeIfPresent(Set<Source>.self, forKey: .additionalSources) ?? []
+        externalSources = try container.decodeIfPresent([ExternalSource].self, forKey: .externalSources)?
+            .map(\.entry) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         hasReprint = try container.decodeIfPresent(Bool.self, forKey: .hasReprint) ?? false
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
@@ -295,6 +299,7 @@ extension Creature: Codable {
         isNPC = try container.decodeIfPresent(Bool.self, forKey: .isNPC) ?? false
         hasToken = try container.decodeIfPresent(Bool.self, forKey: .hasToken) ?? false
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
+        tokenHref = try container.decodeIfPresent(MediaHref.self, forKey: .tokenHref)
         tokenCredit = try container.decodeIfPresent(String.self, forKey: .tokenCredit)
         isTokenCustom = try container.decodeIfPresent(Bool.self, forKey: .isTokenCustom) ?? false
         foundryTokenScale = try container.decodeIfPresent(Float.self, forKey: .foundryTokenScale)
@@ -316,6 +321,10 @@ extension Creature: Codable {
         try container.encodeIfPresent(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)
         try container.encodeIfPresent(!referenceSources.isEmpty ? referenceSources : nil, forKey: .referenceSources)
         try container.encodeIfPresent(!additionalSources.isEmpty ? additionalSources : nil, forKey: .additionalSources)
+        try container.encodeIfPresent(
+            !externalSources.isEmpty ? externalSources.map(ExternalSource.init(entry:)) : nil,
+            forKey: .externalSources,
+        )
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try container.encodeIfPresent(hasReprint ? true : nil, forKey: .hasReprint)
         try container.encodeIfPresent(srd, forKey: .srd)
@@ -474,6 +483,7 @@ extension Creature: Codable {
         try container.encodeIfPresent(isNPC ? true : nil, forKey: .isNPC)
         try container.encodeIfPresent(hasToken ? true : nil, forKey: .hasToken)
         try container.encodeIfPresent(token, forKey: .token)
+        try container.encodeIfPresent(tokenHref, forKey: .tokenHref)
         try container.encodeIfPresent(tokenCredit, forKey: .tokenCredit)
         try container.encodeIfPresent(isTokenCustom ? true : nil, forKey: .isTokenCustom)
         try container.encodeIfPresent(foundryTokenScale, forKey: .foundryTokenScale)
@@ -482,4 +492,9 @@ extension Creature: Codable {
         try container.encodeIfPresent(!art.isEmpty ? art : nil, forKey: .art)
         try container.encodeIfPresent(soundClip, forKey: .soundClip)
     }
+}
+
+/// An item of `externalSources`, which the schema gives as an object holding a single entry.
+private struct ExternalSource: Codable {
+    var entry: Entry
 }

@@ -74,6 +74,11 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Sources that reference the creature.
     public var referenceSources: Set<String> = []
 
+    /// External sources for the creature.
+    ///
+    /// For homebrew use only.
+    public var externalSources: [Entry] = []
+
     /// Where the creature is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
@@ -656,8 +661,6 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// ```
     public var treasure: Set<Treasure> = []
 
-    // TODO: brew externalSources - array of {entry: Entry}
-
     // MARK: Tags
 
     /// Creature can summoned as a familiar.
@@ -704,7 +707,6 @@ public struct Creature: Equatable, Hashable, Sendable {
     // TODO: brew foundryPrototypeToken
 
     // TODO: brew tokenUrl
-    // TODO: brew tokenHref
     // TODO: brew tokenHref3d
     // TODO: brew foundryTokenSubjectHref
     // TODO: brew foundryTokenSubjectScale
@@ -717,7 +719,6 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     // token: {name, source} pair
     // tokenUrl: URL
-    // tokenHref -> mediaHref -> {internal: path} or {external: string}
     // tokenHref3d -> as tokenHref
     // foundryTokenSubjectHref -> as tokenHref
     // foundryTokenSubjectScale: Float
@@ -740,6 +741,11 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var isTokenCustom: Bool = false
 
     public var token: CreatureToken?
+
+    /// Token image, as a path or URL.
+    ///
+    /// For homebrew use only.
+    public var tokenHref: MediaHref?
 
     /// Scale applied to token in Foundry.
     public var foundryTokenScale: Float?
