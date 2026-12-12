@@ -49,6 +49,7 @@ extension Creature: Codable {
         case languages
         case proficiencyBonus = "pbNote"
         case challenge = "cr"
+        case resources = "resource"
         case damageVulnerabilities = "vulnerable"
         case damageResistances = "resist"
         case damageImmunities = "immune"
@@ -220,6 +221,8 @@ extension Creature: Codable {
             }
         }
 
+        resources = try container.decodeIfPresent(Resources.self, forKey: .resources) ?? [:]
+
         damageVulnerabilities = try (container.decodeIfPresent(Set<Susceptible>?.self,
                                                                forKey: .damageVulnerabilities,
                                                                configuration: .damageVulnerability) ?? []) ?? []
@@ -380,6 +383,7 @@ extension Creature: Codable {
         if challenge?.encounter != nil || challenge?.lair != nil || challenge?.coven != nil {
             try container.encodeIfPresent(challenge, forKey: .challenge)
         }
+        try container.encodeIfPresent(!resources.isEmpty ? resources : nil, forKey: .resources)
         try container.encodeIfPresent(!damageVulnerabilities.isEmpty ? damageVulnerabilities : nil,
                                       forKey: .damageVulnerabilities,
                                       configuration: .damageVulnerability)

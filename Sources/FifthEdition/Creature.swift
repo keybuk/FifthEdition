@@ -85,6 +85,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var passivePerception: Passive?
     public var languages: Languages = []
     public var challenge: Challenge?
+    public var resources: Resources = [:]
 
     public var damageVulnerabilities: Set<Susceptible> = []
     public var damageResistances: Set<Susceptible> = []
