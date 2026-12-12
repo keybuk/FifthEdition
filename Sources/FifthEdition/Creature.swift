@@ -8,22 +8,22 @@
 import MemberwiseInit
 
 @MemberwiseInit(.public, _optionalsDefaultNil: true)
-public struct Creature: Codable, Equatable, Sendable {
-    public enum AbilityScore: Equatable, Sendable {
+public struct Creature: Codable, Equatable, Hashable, Sendable {
+    public enum AbilityScore: Equatable, Hashable, Sendable {
         case score(Int)
         case special(String)
     }
 
     @MemberwiseInit(.public)
-    public struct Action: Codable, Equatable, Sendable {
+    public struct Action: Codable, Equatable, Hashable, Sendable {
         @Init(label: "_")
         public var name: String
         public var entries: [Entry]
     }
 
-    public enum Alignment: Equatable, Sendable {
+    public enum Alignment: Equatable, Hashable, Sendable {
         @MemberwiseInit(.public, _optionalsDefaultNil: true)
-        public struct Choice: Codable, Equatable, Sendable {
+        public struct Choice: Codable, Equatable, Hashable, Sendable {
             public var alignment: FifthEdition.Alignment
             public var chance: Int?
             public var note: String?
@@ -34,14 +34,14 @@ public struct Creature: Codable, Equatable, Sendable {
         case special(String)
     }
 
-    public enum ArmorClass: Equatable, Sendable {
+    public enum ArmorClass: Equatable, Hashable, Sendable {
         case ac(Int)
         case obtained(Int, from: [String]? = nil, condition: String? = nil, braces: Bool? = nil)
         case special(String)
     }
 
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct ChallengeRating: Equatable, Sendable {
+    public struct ChallengeRating: Equatable, Hashable, Sendable {
         @Init(label: "_")
         public var cr: String
 
@@ -59,8 +59,8 @@ public struct Creature: Codable, Equatable, Sendable {
     }
 
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct CreatureType: Equatable, Sendable {
-        public enum Choice: Equatable, Sendable {
+    public struct CreatureType: Equatable, Hashable, Sendable {
+        public enum Choice: Equatable, Hashable, Sendable {
             case type(FifthEdition.CreatureType)
             case choice(Set<FifthEdition.CreatureType>)
         }
@@ -101,7 +101,7 @@ public struct Creature: Codable, Equatable, Sendable {
     }
 
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Gear: Equatable, Sendable {
+    public struct Gear: Equatable, Hashable, Sendable {
         @Init(label: "_")
         public var item: String
 
@@ -109,15 +109,15 @@ public struct Creature: Codable, Equatable, Sendable {
         public var displayName: String?
     }
 
-    public enum HitPoints: Equatable, Sendable {
+    public enum HitPoints: Equatable, Hashable, Sendable {
         case hp(DiceNotation, givenAverage: Int? = nil, isTemporary: Bool = false)
         case unrollable(formula: String, average: Int, isTemporary: Bool = false)
         case special(String, isTemporary: Bool = false)
     }
 
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Initiative: Equatable, Sendable {
-        public enum Advantage: Equatable, Sendable {
+    public struct Initiative: Equatable, Hashable, Sendable {
+        public enum Advantage: Equatable, Hashable, Sendable {
             case advantage
             case disadvantage
         }
@@ -128,18 +128,18 @@ public struct Creature: Codable, Equatable, Sendable {
     }
 
     @MemberwiseInit(.public)
-    public struct LegendaryGroup: Codable, Equatable, Sendable {
+    public struct LegendaryGroup: Codable, Equatable, Hashable, Sendable {
         public var name: String
         public var source: String
     }
 
-    public enum Passive: Equatable, Sendable {
+    public enum Passive: Equatable, Hashable, Sendable {
         case score(Int)
         case special(String)
     }
 
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Save: Codable, Equatable, Sendable {
+    public struct Save: Codable, Equatable, Hashable, Sendable {
         // FIXME: Convert this into a SavingThrow-indexed dictionary like skills.
         public var str: String?
         public var dex: String?
@@ -149,13 +149,13 @@ public struct Creature: Codable, Equatable, Sendable {
         public var cha: String?
     }
 
-    public enum ShortName: Equatable, Sendable {
+    public enum ShortName: Equatable, Hashable, Sendable {
         case name(String)
         case useName
     }
 
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct SkillSet: Equatable, Sendable {
+    public struct SkillSet: Equatable, Hashable, Sendable {
         @Init(label: "_")
         public var skills: [Skill: String] = [:]
 
@@ -166,14 +166,14 @@ public struct Creature: Codable, Equatable, Sendable {
     }
 
     @MemberwiseInit(.public)
-    public struct ToolSet: Equatable, Sendable {
+    public struct ToolSet: Equatable, Hashable, Sendable {
         @Init(label: "_")
         public var tools: [Tool: String] = [:]
     }
 
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Trait: Codable, Equatable, Sendable {
-        public enum TraitType: String, Codable, Equatable, Sendable {
+    public struct Trait: Codable, Equatable, Hashable, Sendable {
+        public enum TraitType: String, Codable, Equatable, Hashable, Sendable {
             case entries
             case inset
         }
