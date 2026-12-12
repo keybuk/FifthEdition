@@ -1,0 +1,107 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+      "comment" : "Empty text used when a creature has no sidekick details or no alignment."
+    },
+    ", %@" : {
+      "comment" : "A creature's alignment, placed after its size and type. The argument is the formatted alignment."
+    },
+    "%@" : {
+      "comment" : "A formatted value on its own, such as a creature's name or an ability score. The argument is the formatted value."
+    },
+    "%@ %@" : {
+      "comment" : "A stat in a creature's stat block. The first argument is the title of the stat. The second argument is its formatted value.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@; " : {
+      "comment" : "A sidekick's level and type, placed before the creature's size and type. The argument is the formatted sidekick details."
+    },
+    "AC" : {
+      "comment" : "Title of the armor class stat in a creature's stat block."
+    },
+    "Armor Class" : {
+      "comment" : "Title of the armor class stat in a creature's legacy stat block."
+    },
+    "Challenge" : {
+      "comment" : "Title of the challenge rating stat in a creature's legacy stat block."
+    },
+    "Condition Immunities" : {
+      "comment" : "Title of the condition immunities stat in a creature's legacy stat block."
+    },
+    "CR" : {
+      "comment" : "Title of the challenge rating stat in a creature's stat block."
+    },
+    "Damage Immunities" : {
+      "comment" : "Title of the damage immunities stat in a creature's legacy stat block."
+    },
+    "Damage Resistances" : {
+      "comment" : "Title of the damage resistances stat in a creature's legacy stat block."
+    },
+    "Damage Vulnerabilities" : {
+      "comment" : "Title of the damage vulnerabilities stat in a creature's legacy stat block."
+    },
+    "Gear" : {
+      "comment" : "Title of the gear stat in a creature's stat block."
+    },
+    "Hit Points" : {
+      "comment" : "Title of the hit points stat in a creature's legacy stat block."
+    },
+    "HP" : {
+      "comment" : "Title of the hit points stat in a creature's stat block."
+    },
+    "Immunities" : {
+      "comment" : "Title of the damage and condition immunities stat in a creature's stat block."
+    },
+    "Initiative" : {
+      "comment" : "Title of the initiative stat in a creature's stat block."
+    },
+    "Languages" : {
+      "comment" : "Title of the languages stat in a creature's stat block."
+    },
+    "MOD" : {
+      "comment" : "Heading of the ability modifier column in a creature's ability scores."
+    },
+    "None" : {
+      "comment" : "Value of the languages stat for a creature that has no languages."
+    },
+    "Proficiency Bonus" : {
+      "comment" : "Title of the proficiency bonus stat in a creature's legacy stat block."
+    },
+    "Resistances" : {
+      "comment" : "Title of the damage resistances stat in a creature's stat block."
+    },
+    "Resources" : {
+      "comment" : "Title of the resources stat in a creature's stat block."
+    },
+    "SAVE" : {
+      "comment" : "Heading of the saving throw column in a creature's ability scores."
+    },
+    "Saving Throws" : {
+      "comment" : "Title of the saving throws stat in a creature's stat block."
+    },
+    "Senses" : {
+      "comment" : "Title of the senses stat in a creature's stat block."
+    },
+    "Skills" : {
+      "comment" : "Title of the skills stat in a creature's stat block."
+    },
+    "Speed" : {
+      "comment" : "Title of the speed stat in a creature's stat block."
+    },
+    "Tools" : {
+      "comment" : "Title of the tools stat in a creature's stat block."
+    },
+    "Vulnerabilities" : {
+      "comment" : "Title of the damage vulnerabilities stat in a creature's stat block."
+    }
+  },
+  "version" : "1.3"
+}
