@@ -17,12 +17,12 @@ extension Creature.AbilityScore: CustomStringConvertible {
 extension Creature.HitPoints: CustomStringConvertible {
     public var description: String {
         switch self {
-        case .hp(let notation, nil): "\(notation.average) (\(notation))"
-        case let .hp(notation, givenAverage):
+        case .hp(let notation, nil, _): "\(notation.average) (\(notation))"
+        case let .hp(notation, givenAverage, _):
             "\(givenAverage!) (\(notation))"
-        case let .unrollable(formula, average):
+        case let .unrollable(formula, average, _):
             "\(average) (\(formula))"
-        case let .special(special): special
+        case let .special(special, _): special
         }
     }
 }
