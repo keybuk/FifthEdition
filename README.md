@@ -1,5 +1,5 @@
 # FifthEdition
-![Build Status](https://img.shields.io/github/actions/workflow/status/keybuk/FifthEdition/swift.yml)
+[![5etools](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkeybuk%2FFifthEdition%2Fbadges%2F5etools.json)](https://github.com/keybuk/FifthEdition/actions/workflows/swift.yml)
 
 Swift support for 5eTools schema
 
