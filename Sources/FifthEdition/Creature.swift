@@ -274,6 +274,7 @@ public struct Creature: Codable, Equatable, Sendable {
     public var legendaryGroup: LegendaryGroup?
     public var legendaryActions: Int?
     public var legendaryActionsLair: Int?
+    public var legendaryActionsLairCondition: String?
     public var legendaryHeader: [Entry]?
     public var legendary: [Action]?
 
