@@ -41,6 +41,17 @@
         }
       }
     },
+    "%@ (%@)" : {
+      "comment" : "A value followed by a detail in parentheses, such as hit points and their dice. The first argument is the formatted value. The second argument is the formatted detail.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
     "%@ %@" : {
       "comment" : "A name followed by its value, such as a skill and its modifier. The first argument is the formatted name. The second argument is the formatted value.",
       "localizations" : {
@@ -62,6 +73,9 @@
           }
         }
       }
+    },
+    "%@ ft." : {
+      "comment" : "A speed in feet. The argument is the formatted number of feet."
     },
     "%@ in lair" : {
       "comment" : "Experience points for a creature encountered in its lair. The argument is the formatted experience points."
@@ -133,6 +147,9 @@
     },
     "d%@" : {
       "comment" : "A string that describes a die roll. The argument is the value of the die, formatted as a number."
+    },
+    "equal to your walking speed" : {
+      "comment" : "A speed that is the same as the walking speed of the character the creature accompanies."
     },
     "None" : {
       "comment" : "Challenge rating shown for a creature that has none."
