@@ -41,6 +41,17 @@
         }
       }
     },
+    "%@ %@" : {
+      "comment" : "A name followed by its value, such as a skill and its modifier. The first argument is the formatted name. The second argument is the formatted value.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
     "%@ + %@" : {
       "comment" : "A string that represents a die roll with a positive modifier. The first argument is the formatted die. The second argument is the modifier.",
       "localizations" : {
@@ -125,6 +136,9 @@
     },
     "None" : {
       "comment" : "Challenge rating shown for a creature that has none."
+    },
+    "plus one of the following: %@" : {
+      "comment" : "Skills of which a creature has one of its choice. The argument is the formatted list of skills and their modifiers."
     },
     "swarm of %@ " : {
       "comment" : "Text placed before the type of a creature that is a swarm. The argument is the formatted size of the creatures in the swarm."
