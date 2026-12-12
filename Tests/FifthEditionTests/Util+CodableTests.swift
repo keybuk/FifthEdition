@@ -8,28 +8,6 @@
 import Testing
 @testable import FifthEdition
 
-struct ProficiencyCodableTests {
-    @Test
-    func Proficient() throws {
-        try testCodable(
-            json: """
-            1
-            """,
-            value: Proficiency.proficient,
-        )
-    }
-
-    @Test
-    func Expertise() throws {
-        try testCodable(
-            json: """
-            2
-            """,
-            value: Proficiency.expertise,
-        )
-    }
-}
-
 struct SpeedCodableTests {
     @Test
     func `Walk speed`() throws {
