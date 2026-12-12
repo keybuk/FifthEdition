@@ -33,7 +33,7 @@ extension Creature: Codable {
         case alignmentPrefix
         case armorClass = "ac"
         case hitPoints = "hp"
-        case speed
+        case speeds = "speed"
         case initiative
         case str
         case dex
@@ -193,9 +193,9 @@ extension Creature: Codable {
         typeNote = try container.decodeIfPresent(String.self, forKey: .typeNote)
         alignment = try container.decodeIfPresent(Alignments.self, forKey: .alignment) ?? []
         alignment.prefix = try container.decodeIfPresent(String.self, forKey: .alignmentPrefix)
-        armorClass = try container.decodeIfPresent([ArmorClass].self, forKey: .armorClass)
+        armorClass = try container.decodeIfPresent([ArmorClass].self, forKey: .armorClass) ?? []
         hitPoints = try container.decodeIfPresent(HitPoints.self, forKey: .hitPoints)
-        speed = try container.decodeIfPresent(Speed.self, forKey: .speed)
+        speeds = try container.decodeIfPresent(Speeds.self, forKey: .speeds) ?? [:]
         initiative = try container.decodeIfPresent(Initiative.self, forKey: .initiative)
         abilities[.strength] = try container.decodeIfPresent(AbilityScore.self, forKey: .str)
         abilities[.dexterity] = try container.decodeIfPresent(AbilityScore.self, forKey: .dex)
@@ -350,9 +350,9 @@ extension Creature: Codable {
         try container.encodeIfPresent(typeNote, forKey: .typeNote)
         try container.encodeIfPresent(!alignment.isEmpty ? alignment : nil, forKey: .alignment)
         try container.encodeIfPresent(alignment.prefix, forKey: .alignmentPrefix)
-        try container.encodeIfPresent(armorClass, forKey: .armorClass)
+        try container.encodeIfPresent(!armorClass.isEmpty ? armorClass : nil, forKey: .armorClass)
         try container.encodeIfPresent(hitPoints, forKey: .hitPoints)
-        try container.encodeIfPresent(speed, forKey: .speed)
+        try container.encodeIfPresent(speeds != [:] ? speeds : nil, forKey: .speeds)
         try container.encodeIfPresent(initiative, forKey: .initiative)
         try container.encodeIfPresent(abilities[.strength], forKey: .str)
         try container.encodeIfPresent(abilities[.dexterity], forKey: .dex)
@@ -437,54 +437,6 @@ extension Creature: Codable {
         try container.encodeIfPresent(hasFluffImages, forKey: .hasFluffImages)
         try container.encodeIfPresent(art, forKey: .art)
         try container.encodeIfPresent(soundClip, forKey: .soundClip)
-    }
-}
-
-extension Creature.ArmorClass: Codable {
-    enum ObtainedCodingKeys: String, CodingKey {
-        case ac
-        case from
-        case condition
-        case braces
-    }
-
-    enum SpecialCodingKeys: String, CodingKey {
-        case special
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let value = try? decoder.singleValueContainer().decode(Int.self) {
-            self = .ac(value)
-        } else if let values = try? decoder.container(keyedBy: SpecialCodingKeys.self),
-                  let value = try? values.decode(String.self, forKey: .special)
-        {
-            self = .special(value)
-        } else {
-            let container = try decoder.container(keyedBy: ObtainedCodingKeys.self)
-            self = try .obtained(
-                container.decode(Int.self, forKey: .ac),
-                from: container.decodeIfPresent([String].self, forKey: .from),
-                condition: container.decodeIfPresent(String.self, forKey: .condition),
-                braces: container.decodeIfPresent(Bool.self, forKey: .braces),
-            )
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        switch self {
-        case let .ac(value):
-            var container = encoder.singleValueContainer()
-            try container.encode(value)
-        case let .special(value):
-            var container = encoder.container(keyedBy: SpecialCodingKeys.self)
-            try container.encode(value, forKey: .special)
-        case let .obtained(ac, from, condition, braces):
-            var container = encoder.container(keyedBy: ObtainedCodingKeys.self)
-            try container.encode(ac, forKey: .ac)
-            try container.encodeIfPresent(from, forKey: .from)
-            try container.encodeIfPresent(condition, forKey: .condition)
-            try container.encodeIfPresent(braces, forKey: .braces)
-        }
     }
 }
 
@@ -717,62 +669,6 @@ extension Creature.Gear: Codable {
             try container.encode(item, forKey: .item)
             try container.encodeIfPresent(quantity, forKey: .quantity)
             try container.encodeIfPresent(displayName, forKey: .displayName)
-        }
-    }
-}
-
-extension Creature.HitPoints: Codable {
-    enum CodingKeys: String, CodingKey {
-        case average
-        case formula
-        case isTemporary
-    }
-
-    enum SpecialCodingKeys: String, CodingKey {
-        case special
-        case isTemporary
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let container = try? decoder.container(keyedBy: SpecialCodingKeys.self),
-           let value = try? container.decode(String.self, forKey: .special)
-        {
-            let isTemporary = try container.decodeIfPresent(Bool.self, forKey: .isTemporary) ?? false
-            self = .special(value, isTemporary: isTemporary)
-        } else {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            let formula = try container.decode(String.self, forKey: .formula)
-            let average = try container.decode(Int.self, forKey: .average)
-            let isTemporary = try container.decodeIfPresent(Bool.self, forKey: .isTemporary) ?? false
-
-            if let notation = DiceNotation(string: formula) {
-                if average == notation.average {
-                    self = .hp(notation, isTemporary: isTemporary)
-                } else {
-                    self = .hp(notation, givenAverage: average, isTemporary: isTemporary)
-                }
-            } else {
-                self = .unrollable(formula: formula, average: average, isTemporary: isTemporary)
-            }
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        switch self {
-        case let .hp(notation, givenAverage, isTemporary):
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode("\(notation)", forKey: .formula)
-            try container.encode(givenAverage ?? notation.average, forKey: .average)
-            try container.encodeIfPresent(isTemporary ? true : nil, forKey: .isTemporary)
-        case let .unrollable(formula, average, isTemporary):
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(formula, forKey: .formula)
-            try container.encode(average, forKey: .average)
-            try container.encodeIfPresent(isTemporary ? true : nil, forKey: .isTemporary)
-        case let .special(special, isTemporary):
-            var container = encoder.container(keyedBy: SpecialCodingKeys.self)
-            try container.encode(special, forKey: .special)
-            try container.encodeIfPresent(isTemporary ? true : nil, forKey: .isTemporary)
         }
     }
 }

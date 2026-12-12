@@ -176,10 +176,10 @@ struct CreatureCodableTests {
                 alignment: [.chaoticEvil],
                 armorClass: [.ac(20)],
                 hitPoints: .hp(DiceNotation(.d8, count: 10, modifier: 10)),
-                speed: .init(
+                speeds: .init(
                     [
-                        .walk: .speed(60),
-                        .fly: .conditional(60, condition: "(hover)"),
+                        .walk: [60],
+                        .fly: [.speed(60, condition: "(hover)")],
                     ],
                     canHover: true,
                 ),
@@ -352,9 +352,9 @@ struct CreatureCodableTests {
                 size: .init(.large, note: "from eating"),
                 type: .init(.humanoid, tags: ["human"]),
                 alignment: .init(.neutral, prefix: "usually"),
-                armorClass: [.obtained(16, from: ["racing suit"])],
+                armorClass: [.ac(16, from: ["racing suit"])],
                 hitPoints: .special("some say he is immortal"),
-                speed: .varies,
+                speeds: .varies,
                 tool: .init([
                     .vehicles: "proficient",
                     .vehiclesLand: "expertise",
@@ -429,7 +429,7 @@ struct CreatureCodableTests {
                 alignment: [.chaoticEvil],
                 armorClass: [.ac(15)],
                 hitPoints: .hp(DiceNotation(.d6, count: 2, modifier: 10)),
-                speed: .init([.walk: .speed(0)]),
+                speeds: [.walk: [0]],
                 languages: ["Common"],
                 summonedBySpell: "Animate Toaster|RD",
                 summonedBySpellLevel: 6,
@@ -733,84 +733,6 @@ struct CreatureCodableTests {
                             size: Creature.Sizes(.small),
                             type: Creature.Types(.monstrosity),
                             challenge: Creature.Challenge(proficiencyBonus: .bonus(2))),
-        )
-    }
-}
-
-struct CreatureArmorClassCodableTests {
-    @Test
-    func `Armor class`() throws {
-        try testCodable(
-            json: """
-            [
-                15
-            ]
-            """,
-            value: [
-                Creature.ArmorClass.ac(15),
-            ],
-        )
-    }
-
-    @Test
-    func `Obtained armor class`() throws {
-        try testCodable(
-            json: """
-            [
-                {
-                    "ac": 16,
-                    "from": [
-                        "natural armor"
-                    ]
-                }
-            ]
-            """,
-            value: [
-                Creature.ArmorClass.obtained(
-                    16,
-                    from: ["natural armor"],
-                ),
-            ],
-        )
-    }
-
-    @Test
-    func `Conditional armor class`() throws {
-        try testCodable(
-            json: """
-            [
-                13,
-                {
-                    "ac": 17,
-                    "condition": "with {@spell mage armor}",
-                    "braces": true
-                }
-            ]
-            """,
-            value: [
-                Creature.ArmorClass.ac(13),
-                Creature.ArmorClass.obtained(
-                    17,
-                    condition: "with {@spell mage armor}",
-                    braces: true,
-                ),
-            ],
-        )
-    }
-
-    @Test
-    func `Special armor class`() throws {
-        try testCodable(
-            json: """
-            [
-                {
-                    "special": "12 + your Intelligence modifier"
-                }
-            ]
-            """,
-            value: [
-                Creature.ArmorClass.special("12 + your Intelligence modifier"),
-            ],
         )
     }
 }
@@ -1267,89 +1189,6 @@ struct CreatureGearCodableTests {
             }
             """,
             value: Creature.Gear("dagger|xphb", displayName: "Unsilvered Dagger"),
-        )
-    }
-}
-
-struct CreatureHitPointsCodableTests {
-    @Test
-    func `Hit points`() throws {
-        try testCodable(
-            json: """
-            {
-                "formula": "2d8 + 3",
-                "average": 12
-            }
-            """,
-            value: Creature.HitPoints.hp(DiceNotation(.d8, count: 2, modifier: 3)),
-        )
-    }
-
-    @Test
-    func `Hit points with wrong average`() throws {
-        try testCodable(
-            json: """
-            {
-                "formula": "2d8 + 3",
-                "average": 14
-            }
-            """,
-            value: Creature.HitPoints.hp(
-                DiceNotation(.d8, count: 2, modifier: 3),
-                givenAverage: 14,
-            ),
-        )
-    }
-
-    @Test
-    func `Hit points with unparseable formula`() throws {
-        try testCodable(
-            json: """
-            {
-                "formula": "fixed",
-                "average": 50
-            }
-            """,
-            value: Creature.HitPoints.unrollable(formula: "fixed", average: 50),
-        )
-    }
-
-    @Test
-    func Special() throws {
-        try testCodable(
-            json: """
-            {
-                "special": "as summoner"
-            }
-            """,
-            value: Creature.HitPoints.special("as summoner"),
-        )
-    }
-
-    @Test
-    func `Temporary hit points`() throws {
-        try testCodable(
-            json: """
-            {
-                "formula": "2d8 + 3",
-                "average": 12,
-                "isTemporary": true
-            }
-            """,
-            value: Creature.HitPoints.hp(DiceNotation(.d8, count: 2, modifier: 3), isTemporary: true),
-        )
-    }
-
-    @Test
-    func `Temporary special hit points`() throws {
-        try testCodable(
-            json: """
-            {
-                "special": "3 times your Druid level",
-                "isTemporary": true
-            }
-            """,
-            value: Creature.HitPoints.special("3 times your Druid level", isTemporary: true),
         )
     }
 }
