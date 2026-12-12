@@ -20,36 +20,14 @@ struct ActionTagCodableTests {
     }
 }
 
-struct ConditionCodableTests {
-    @Test(arguments: Condition.allCases)
-    func conditions(_ condition: Condition) throws {
-        try testCodable(
-            json: """
-            "\(condition.rawValue)"
-            """,
-            value: condition,
-        )
-    }
-}
-
-struct DamageTypeCodableTests {
-    @Test(arguments: DamageType.allCases)
-    func `Damage types`(_ damageType: DamageType) throws {
-        try testCodable(
-            json: """
-            "\(damageType.rawValue)"
-            """,
-            value: damageType,
-        )
-    }
-
-    @Test(arguments: DamageType.tags)
-    func `Tagged damage types`(damageType: DamageType, tag: String) throws {
+struct DamageTagCodableTests {
+    @Test(arguments: Damage.tags)
+    func `Tagged damage types`(damage: Damage, tag: String) throws {
         try testCodable(
             json: """
             "\(tag)"
             """,
-            value: Tagged(damageType),
+            value: Tagged(damage),
         )
     }
 
@@ -62,7 +40,7 @@ struct DamageTypeCodableTests {
                 "S"
             ]
             """,
-            value: TagSet<DamageType>([
+            value: TagSet<Damage>([
                 .bludgeoning,
                 .slashing,
             ]),

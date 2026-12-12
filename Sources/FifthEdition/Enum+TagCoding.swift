@@ -5,8 +5,8 @@
 //  Created by Scott James Remnant on 12/29/25.
 //
 
-extension DamageType: TagCoding {
-    public static let tags: [(DamageType, String)] = [
+extension Damage: TagCoding {
+    public static let tags: [(Damage, String)] = [
         (.acid, "A"),
         (.bludgeoning, "B"),
         (.cold, "C"),
