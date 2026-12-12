@@ -26,3 +26,18 @@ jobs:
         run: swift test -v
         env:
           FIFTHEDITION_DATA: ${{ runner.temp }}/5etools-src
+
+  badge:
+    if: ${{ !cancelled() && github.event_name == 'push' }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Publish 5etools badge
+        run: .github/scripts/publish-badge.sh "$RESULT"
+        env:
+          RESULT: ${{ needs.build.result }}
