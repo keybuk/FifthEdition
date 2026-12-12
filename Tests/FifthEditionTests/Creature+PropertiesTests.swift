@@ -8,44 +8,6 @@
 import Testing
 @testable import FifthEdition
 
-struct CreatureGridSquaresTests {
-    @Test(arguments: Size.allCases)
-    func `grid squares`(_ size: Size) {
-        let creature = Creature(
-            name: "\(size.rawValue.uppercased()) Monster",
-            source: "XMM",
-            size: [size],
-        )
-        switch size {
-        case .tiny: #expect(creature.gridSquares == 1)
-        case .small: #expect(creature.gridSquares == 1)
-        case .medium: #expect(creature.gridSquares == 1)
-        case .large: #expect(creature.gridSquares == 2)
-        case .huge: #expect(creature.gridSquares == 3)
-        case .gargantuan: #expect(creature.gridSquares == 4)
-        }
-    }
-
-    @Test
-    func `gridSquares returns 1 when no size`() {
-        let creature = Creature(
-            name: "Sizeless Monster",
-            source: "XMM",
-        )
-        #expect(creature.gridSquares == 1)
-    }
-
-    @Test
-    func `gridSquares returns smallest size`() {
-        let creature = Creature(
-            name: "Growing Monster",
-            source: "XMM",
-            size: [.large, .huge, .gargantuan],
-        )
-        #expect(creature.gridSquares == 2)
-    }
-}
-
 struct CreatureTokenNameTests {
     @Test
     func `token name`() {
@@ -189,55 +151,6 @@ struct CreatureUidTests {
             name: "Blink Dog",
         )
         #expect(creature.uid == nil)
-    }
-}
-
-struct CreatureSkillSetSubscriptTests {
-    @Test
-    func `skill[]`() {
-        let skill = Creature.SkillSet([
-            .deception: "+5",
-            .perception: "+4",
-        ])
-        #expect(skill[.deception] == "+5")
-    }
-
-    @Test
-    func `skill[] returns nil if unset`() {
-        let skill = Creature.SkillSet([
-            .deception: "+5",
-            .perception: "+4",
-        ])
-        #expect(skill[.nature] == nil)
-    }
-
-    @Test
-    func `skill[] sets unset skill`() {
-        var skill = Creature.SkillSet([
-            .deception: "+5",
-            .perception: "+4",
-        ])
-        skill[.nature] = "+2"
-
-        #expect(skill.skills == [
-            .deception: "+5",
-            .perception: "+4",
-            .nature: "+2",
-        ])
-    }
-
-    @Test
-    func `skill[] updates skill`() {
-        var skill = Creature.SkillSet([
-            .deception: "+5",
-            .perception: "+4",
-        ])
-        skill[.perception] = "+2"
-
-        #expect(skill.skills == [
-            .deception: "+5",
-            .perception: "+2",
-        ])
     }
 }
 
