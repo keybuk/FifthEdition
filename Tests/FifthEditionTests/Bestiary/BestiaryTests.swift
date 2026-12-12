@@ -43,11 +43,11 @@ struct BestiaryCodableTests {
                     ),
                     Creature(
                         name: "Anastrasya Karelova",
+                        isNamedCreature: true,
+                        isNPC: true,
                         source: "CoS",
                         page: .number(93),
                         type: [.undead],
-                        isNamedCreature: true,
-                        isNPC: true,
                     ),
                 ],
             ),

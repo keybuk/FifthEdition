@@ -353,7 +353,9 @@ struct CreatureCodableTests {
             """,
             value: Creature(
                 name: "Fat Stig",
-                shortName: .name("Stig"),
+                shortNameForm: .custom("Stig"),
+                isNamedCreature: true,
+                isNPC: true,
                 source: "TG",
                 sidekick: .init(level: 9, type: .expert, tags: ["driver"]),
                 size: .init(.large, note: "from eating"),
@@ -385,8 +387,6 @@ struct CreatureCodableTests {
                 attachedItems: [
                     "racing suit|TG",
                 ],
-                isNamedCreature: true,
-                isNPC: true,
                 hasToken: true,
                 token: .init(name: "The Stig", source: "TG"),
                 tokenCredit: "BBC",
@@ -430,6 +430,8 @@ struct CreatureCodableTests {
             """,
             value: Creature(
                 name: "Talkie Toaster",
+                isNamedCreature: true,
+                isNPC: true,
                 source: "RD",
                 size: [.tiny],
                 type: [.construct],
@@ -442,8 +444,6 @@ struct CreatureCodableTests {
                 summonedBySpellLevel: 6,
                 summonedByClass: "Artificer|EFA",
                 summonedScaleByPlayerLevel: true,
-                isNamedCreature: true,
-                isNPC: true,
             ),
         )
     }
@@ -740,28 +740,6 @@ struct CreatureCodableTests {
                             size: Creature.Sizes(.small),
                             type: Creature.Types(.monstrosity),
                             challenge: Creature.Challenge(proficiencyBonus: .bonus(2))),
-        )
-    }
-}
-
-struct CreatureShortNameCodableTests {
-    @Test
-    func Name() throws {
-        try testCodable(
-            json: """
-            "name"
-            """,
-            value: Creature.ShortName.name("name"),
-        )
-    }
-
-    @Test
-    func `Use (full) name`() throws {
-        try testCodable(
-            json: """
-            true
-            """,
-            value: Creature.ShortName.useName,
         )
     }
 }

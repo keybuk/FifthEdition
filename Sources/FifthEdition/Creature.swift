@@ -22,11 +22,6 @@ public struct Creature: Equatable, Hashable, Sendable {
         public var source: String
     }
 
-    public enum ShortName: Equatable, Hashable, Sendable {
-        case name(String)
-        case useName
-    }
-
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
     public struct Trait: Codable, Equatable, Hashable, Sendable {
         public enum TraitType: String, Codable, Equatable, Hashable, Sendable {
@@ -42,25 +37,27 @@ public struct Creature: Equatable, Hashable, Sendable {
         public var sort: Int?
     }
 
-    public var name: String?
-    public var shortName: ShortName?
+    public var name: String
+    public var shortNameForm: ShortName?
+    public var isNamedCreature: Bool = false
+    public var isNPC: Bool = false
     public var alias: Set<String> = []
     public var group: Set<String> = []
 
-    public var source: String?
-    public var sourceNote: String?
+    public var source: String
+    public var sourceHover: String?
     public var page: Page?
     public var otherSources: Set<Source> = []
     public var referenceSources: Set<String> = []
     public var additionalSources: Set<Source> = []
-    public var inSrd: Reference?
-    public var inSrd52: Reference?
-    public var inBasicRules: Bool = false
-    public var inBasicRules2024: Bool = false
+    public var srd: Reference?
+    public var srd52: Reference?
+    public var basicRules: Reference?
+    public var basicRules2024: Reference?
     public var isLegacy: Bool = false
 
     public var reprintedAs: Set<Reprint> = []
-    public var isReprinted: Bool = false
+    public var hasReprint: Bool = false
 
     public var sidekick: Sidekick?
 
@@ -144,7 +141,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var spellcastingTags: Set<SpellcastingTag> = []
     public var traitTags: Set<TraitTag> = []
 
-    public var dragonCastingColor: DragonColor?
+    public var dragonColor: DragonColor?
     public var dragonAge: DragonAge?
 
     public var summonedBySpell: String?
@@ -153,8 +150,6 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var summonedScaleByPlayerLevel: Bool = false
 
     public var canBeFamiliar: Bool = false
-    public var isNamedCreature: Bool = false
-    public var isNPC: Bool = false
 
     public var hasToken: Bool = false
     public var token: CreatureToken?

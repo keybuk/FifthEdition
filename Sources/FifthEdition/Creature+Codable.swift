@@ -8,21 +8,21 @@
 extension Creature: Codable {
     enum CodingKeys: String, CodingKey {
         case name
-        case shortName
+        case shortNameForm = "shortName"
         case alias
         case group
         case source
-        case sourceNote = "sourceSub"
+        case sourceHover = "sourceSub"
         case page
         case otherSources
         case referenceSources
         case additionalSources
         case reprintedAs
-        case isReprinted
-        case inSrd = "srd"
-        case inSrd52 = "srd52"
-        case inBasicRules = "basicRules"
-        case inBasicRules2024 = "basicRules2024"
+        case hasReprint = "isReprinted"
+        case srd
+        case srd52
+        case basicRules
+        case basicRules2024
         case isLegacy = "legacy"
         case level
         case size
@@ -93,7 +93,7 @@ extension Creature: Codable {
         case senseTags
         case spellcastingTags
         case traitTags
-        case dragonCastingColor
+        case dragonColor = "dragonCastingColor"
         case dragonAge
         case summonedBySpell
         case summonedBySpellLevel
@@ -130,22 +130,22 @@ extension Creature: Codable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        name = try container.decodeIfPresent(String.self, forKey: .name)
-        shortName = try container.decodeIfPresent(ShortName.self, forKey: .shortName)
+        name = try container.decodeIfPresent(String.self, forKey: .name) ?? ""
+        shortNameForm = try container.decodeIfPresent(ShortName.self, forKey: .shortNameForm)
         alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
         group = try container.decodeIfPresent(Set<String>.self, forKey: .group) ?? []
-        source = try container.decodeIfPresent(String.self, forKey: .source)
-        sourceNote = try container.decodeIfPresent(String.self, forKey: .sourceNote)
+        source = try container.decodeIfPresent(String.self, forKey: .source) ?? ""
+        sourceHover = try container.decodeIfPresent(String.self, forKey: .sourceHover)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         additionalSources = try container.decodeIfPresent(Set<Source>.self, forKey: .additionalSources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
-        isReprinted = try container.decodeIfPresent(Bool.self, forKey: .isReprinted) ?? false
-        inSrd = try container.decodeIfPresent(Reference.self, forKey: .inSrd)
-        inSrd52 = try container.decodeIfPresent(Reference.self, forKey: .inSrd52)
-        inBasicRules = try container.decodeIfPresent(Bool.self, forKey: .inBasicRules) ?? false
-        inBasicRules2024 = try container.decodeIfPresent(Bool.self, forKey: .inBasicRules2024) ?? false
+        hasReprint = try container.decodeIfPresent(Bool.self, forKey: .hasReprint) ?? false
+        srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
+        srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
+        basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
+        basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
         size.sizes = try container.decodeIfPresent(Set<Size>.self, forKey: .size) ?? []
         size.note = try container.decodeIfPresent(String.self, forKey: .sizeNote)
@@ -283,7 +283,7 @@ extension Creature: Codable {
         spellcastingTags = try container.decodeIfPresent(AlternateSetCoding<SpellcastingTag>.self,
                                                          forKey: .spellcastingTags)?.value ?? []
         traitTags = try container.decodeIfPresent(Set<TraitTag>.self, forKey: .traitTags) ?? []
-        dragonCastingColor = try container.decodeIfPresent(DragonColor.self, forKey: .dragonCastingColor)
+        dragonColor = try container.decodeIfPresent(DragonColor.self, forKey: .dragonColor)
         dragonAge = try container.decodeIfPresent(DragonAge.self, forKey: .dragonAge)
         summonedBySpell = try container.decodeIfPresent(String.self, forKey: .summonedBySpell)
         summonedBySpellLevel = try container.decodeIfPresent(Int.self, forKey: .summonedBySpellLevel)
@@ -306,22 +306,22 @@ extension Creature: Codable {
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(name, forKey: .name)
-        try container.encodeIfPresent(shortName, forKey: .shortName)
+        try container.encodeIfPresent(!name.isEmpty ? name : nil, forKey: .name)
+        try container.encodeIfPresent(shortNameForm, forKey: .shortNameForm)
         try container.encodeIfPresent(!alias.isEmpty ? alias : nil, forKey: .alias)
         try container.encodeIfPresent(!group.isEmpty ? group : nil, forKey: .group)
-        try container.encodeIfPresent(source, forKey: .source)
-        try container.encodeIfPresent(sourceNote, forKey: .sourceNote)
+        try container.encodeIfPresent(!source.isEmpty ? source : nil, forKey: .source)
+        try container.encodeIfPresent(sourceHover, forKey: .sourceHover)
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)
         try container.encodeIfPresent(!referenceSources.isEmpty ? referenceSources : nil, forKey: .referenceSources)
         try container.encodeIfPresent(!additionalSources.isEmpty ? additionalSources : nil, forKey: .additionalSources)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
-        try container.encodeIfPresent(isReprinted ? true : nil, forKey: .isReprinted)
-        try container.encodeIfPresent(inSrd, forKey: .inSrd)
-        try container.encodeIfPresent(inSrd52, forKey: .inSrd52)
-        try container.encodeIfPresent(inBasicRules ? true : nil, forKey: .inBasicRules)
-        try container.encodeIfPresent(inBasicRules2024 ? true : nil, forKey: .inBasicRules2024)
+        try container.encodeIfPresent(hasReprint ? true : nil, forKey: .hasReprint)
+        try container.encodeIfPresent(srd, forKey: .srd)
+        try container.encodeIfPresent(srd52, forKey: .srd52)
+        try container.encodeIfPresent(basicRules, forKey: .basicRules)
+        try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
         try container.encodeIfPresent(isLegacy ? true : nil, forKey: .isLegacy)
         try container.encodeIfPresent(sidekick?.level, forKey: .level)
         try container.encodeIfPresent(!size.sizes.isEmpty ? size.sizes : nil, forKey: .size)
@@ -463,7 +463,7 @@ extension Creature: Codable {
             forKey: .spellcastingTags,
         )
         try container.encodeIfPresent(!traitTags.isEmpty ? traitTags : nil, forKey: .traitTags)
-        try container.encodeIfPresent(dragonCastingColor, forKey: .dragonCastingColor)
+        try container.encodeIfPresent(dragonColor, forKey: .dragonColor)
         try container.encodeIfPresent(dragonAge, forKey: .dragonAge)
         try container.encodeIfPresent(summonedBySpell, forKey: .summonedBySpell)
         try container.encodeIfPresent(summonedBySpellLevel, forKey: .summonedBySpellLevel)
@@ -481,24 +481,5 @@ extension Creature: Codable {
         try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
         try container.encodeIfPresent(!art.isEmpty ? art : nil, forKey: .art)
         try container.encodeIfPresent(soundClip, forKey: .soundClip)
-    }
-}
-
-extension Creature.ShortName: Codable {
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        if let value = try? container.decode(Bool.self), value {
-            self = .useName
-        } else {
-            self = try .name(container.decode(String.self))
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.singleValueContainer()
-        switch self {
-        case let .name(value): try container.encode(value)
-        case .useName: try container.encode(true)
-        }
     }
 }
