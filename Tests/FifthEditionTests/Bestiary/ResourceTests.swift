@@ -31,6 +31,34 @@ struct HabitatCodableTests {
     }
 }
 
+struct HabitatFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test(arguments: Habitat.allCases)
+    func `habitat() formats capitalized name`(habitat: Habitat) {
+        let formatter = Habitat.FormatStyle().locale(Self.locale)
+        let description = formatter.format(habitat)
+        #expect(description == habitat.rawValue.capitalized(with: Self.locale))
+
+        let attributed = formatter.attributed.format(habitat)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.habitat == habitat)
+    }
+
+    @Test
+    func `habitat() formats capitalized unknown name`() {
+        let habitat = Habitat(rawValue: "interstellar")
+
+        let formatter = Habitat.FormatStyle().locale(Self.locale)
+        let description = formatter.format(habitat)
+        #expect(description == "Interstellar")
+
+        let attributed = formatter.attributed.format(habitat)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.habitat == habitat)
+    }
+}
+
 struct HabitatRawRepresentableTests {
     static let expectedValues: [(Habitat, String)] = [
         (.any, "any"),
@@ -152,6 +180,70 @@ struct ResourceComparableTests {
     }
 }
 
+struct ResourceFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `resource() formats notation and average value`() throws {
+        let notation = DiceNotation(.d12, count: 19, modifier: 133)
+        let resource = Resource.resource(notation)
+
+        let formatter = Resource.FormatStyle().locale(Self.locale)
+        let description = formatter.format(resource)
+        #expect(description == "256 (19d12 + 133)")
+
+        let attributed = formatter.attributed.format(resource)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.resource == resource)
+
+        let range = try #require(attributed.range(of: "19d12 + 133"))
+        #expect(attributed[range].diceNotation == notation)
+    }
+
+    @Test
+    func `resource() formats notation and given value`() throws {
+        let notation = DiceNotation(.d12, count: 19, modifier: 133)
+        let resource = Resource.resource(notation, value: 128)
+
+        let formatter = Resource.FormatStyle().locale(Self.locale)
+        let description = formatter.format(resource)
+        #expect(description == "128 (19d12 + 133)")
+
+        let attributed = formatter.attributed.format(resource)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.resource == resource)
+
+        let range = try #require(attributed.range(of: "19d12 + 133"))
+        #expect(attributed[range].diceNotation == notation)
+    }
+
+    @Test
+    func `resource() formats value with formula`() {
+        let resource = Resource.value(2, formula: "coin toss")
+
+        let formatter = Resource.FormatStyle().locale(Self.locale)
+        let description = formatter.format(resource)
+        #expect(description == "2 (coin toss)")
+
+        let attributed = formatter.attributed.format(resource)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.resource == resource)
+    }
+
+    @Test
+    func `resource() formats value`() {
+        let resource = Resource.value(10)
+
+        let formatter = Resource.FormatStyle().locale(Self.locale)
+        let description = formatter.format(resource)
+        #expect(description == "10")
+
+        let attributed = formatter.attributed.format(resource)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.resource == resource)
+    }
+}
+
 struct ResourceInitTests {
     @Test
     func `init(integerLiteral:) sets value`() {
@@ -185,6 +277,34 @@ struct TreasureCodableTests {
             """,
             value: Treasure(rawValue: "friends met"),
         )
+    }
+}
+
+struct TreasureFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test(arguments: Treasure.allCases)
+    func `treasure() formats capitalized name`(treasure: Treasure) {
+        let formatter = Treasure.FormatStyle().locale(Self.locale)
+        let description = formatter.format(treasure)
+        #expect(description == treasure.rawValue.capitalized(with: Self.locale))
+
+        let attributed = formatter.attributed.format(treasure)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.treasure == treasure)
+    }
+
+    @Test
+    func `treasure() formats capitalized unknown name`() {
+        let treasure = Treasure(rawValue: "friends met")
+
+        let formatter = Treasure.FormatStyle().locale(Self.locale)
+        let description = formatter.format(treasure)
+        #expect(description == "Friends Met")
+
+        let attributed = formatter.attributed.format(treasure)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.treasure == treasure)
     }
 }
 
