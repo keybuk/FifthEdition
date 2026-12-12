@@ -132,6 +132,11 @@ public extension AttributeScopes {
             public static let name = "ChallengeRating"
         }
 
+        public enum ColorAttribute: AttributedStringKey {
+            public typealias Value = String
+            public static let name = "Color"
+        }
+
         public enum ConditionAttribute: AttributedStringKey {
             public typealias Value = Condition
             public static let name = "Condition"
@@ -162,9 +167,24 @@ public extension AttributeScopes {
             public static let name = "Die"
         }
 
+        public enum DifficultyClassAttribute: AttributedStringKey {
+            public typealias Value = MarkupDifficultyClass
+            public static let name = "MarkupDifficultyClass"
+        }
+
         public enum ExperiencePointsAttribute: AttributedStringKey {
             public typealias Value = ExperiencePoints
             public static let name = "ExperiencePoints"
+        }
+
+        public enum FontAttribute: AttributedStringKey {
+            public typealias Value = String
+            public static let name = "Font"
+        }
+
+        public enum FootnoteAttribute: AttributedStringKey {
+            public typealias Value = MarkupFootnote
+            public static let name = "MarkupFootnote"
         }
 
         public enum GearAttribute: AttributedStringKey {
@@ -177,9 +197,24 @@ public extension AttributeScopes {
             public static let name = "Habitat"
         }
 
+        public enum HighlightColorAttribute: AttributedStringKey {
+            public typealias Value = String
+            public static let name = "HighlightColor"
+        }
+
         public enum HitPointsAttribute: AttributedStringKey {
             public typealias Value = HitPoints
             public static let name = "HitPoints"
+        }
+
+        public enum HomebrewAttribute: AttributedStringKey {
+            public typealias Value = MarkupHomebrew
+            public static let name = "MarkupHomebrew"
+        }
+
+        public enum LabelAttribute: AttributedStringKey {
+            public typealias Value = MarkupLabel
+            public static let name = "MarkupLabel"
         }
 
         public enum LanguageAttribute: AttributedStringKey {
@@ -202,9 +237,19 @@ public extension AttributeScopes {
             public static let name = "ProficiencyBonus"
         }
 
+        public enum ReferenceAttribute: AttributedStringKey {
+            public typealias Value = MarkupReference
+            public static let name = "MarkupReference"
+        }
+
         public enum ResourceAttribute: AttributedStringKey {
             public typealias Value = Resource
             public static let name = "Resource"
+        }
+
+        public enum RollAttribute: AttributedStringKey {
+            public typealias Value = MarkupRoll
+            public static let name = "MarkupRoll"
         }
 
         public enum SenseAttribute: AttributedStringKey {
@@ -247,14 +292,34 @@ public extension AttributeScopes {
             public static let name = "Telepathy"
         }
 
+        public enum TextStyleAttribute: AttributedStringKey {
+            public typealias Value = MarkupTextStyle
+            public static let name = "MarkupTextStyle"
+        }
+
         public enum ToolAttribute: AttributedStringKey {
             public typealias Value = Tool
             public static let name = "Tool"
         }
 
+        public enum TooltipAttribute: AttributedStringKey {
+            public typealias Value = String
+            public static let name = "Tooltip"
+        }
+
         public enum TreasureAttribute: AttributedStringKey {
             public typealias Value = Treasure
             public static let name = "Treasure"
+        }
+
+        public enum UnitAttribute: AttributedStringKey {
+            public typealias Value = MarkupUnit
+            public static let name = "MarkupUnit"
+        }
+
+        public enum VariableAttribute: AttributedStringKey {
+            public typealias Value = String
+            public static let name = "Variable"
         }
 
         public let ability: AbilityAttribute
@@ -263,21 +328,30 @@ public extension AttributeScopes {
         public let alignment: AlignmentAttribute
         public let armorClass: ArmorClassAttribute
         public let challengeRating: ChallengeRatingAttribute
+        public let color: ColorAttribute
         public let condition: ConditionAttribute
         public let creatureType: CreatureTypeAttribute
         public let damage: DamageAttribute
         public let dice: DiceAttribute
         public let diceNotation: DiceNotationAttribute
         public let die: DieAttribute
+        public let difficultyClass: DifficultyClassAttribute
         public let experiencePoints: ExperiencePointsAttribute
+        public let font: FontAttribute
+        public let footnote: FootnoteAttribute
         public let gear: GearAttribute
         public let habitat: HabitatAttribute
+        public let highlightColor: HighlightColorAttribute
         public let hitPoints: HitPointsAttribute
+        public let homebrew: HomebrewAttribute
+        public let label: LabelAttribute
         public let language: LanguageAttribute
         public let movement: MovementAttribute
         public let passive: PassiveAttribute
         public let proficiencyBonus: ProficiencyBonusAttribute
+        public let reference: ReferenceAttribute
         public let resource: ResourceAttribute
+        public let roll: RollAttribute
         public let sense: SenseAttribute
         public let sidekickType: SidekickTypeAttribute
         public let size: SizeAttribute
@@ -286,8 +360,12 @@ public extension AttributeScopes {
         public let susceptible: SusceptibleAttribute
         public let tag: TagAttribute
         public let telepathy: TelepathyAttribute
+        public let textStyle: TextStyleAttribute
         public let tool: ToolAttribute
+        public let tooltip: TooltipAttribute
         public let treasure: TreasureAttribute
+        public let unit: UnitAttribute
+        public let variable: VariableAttribute
     }
 
     var fifthEditionAttributes: FifthEditionAttributes.Type {

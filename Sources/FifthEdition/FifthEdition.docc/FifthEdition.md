@@ -35,3 +35,16 @@ Swift support for 5etools schema.
 - ``Skill/Rules``
 - ``Status/Rules``
 - ``Table``
+
+### Inline Markup
+
+- <doc:Markup>
+- ``MarkupDifficultyClass``
+- ``MarkupError``
+- ``MarkupFootnote``
+- ``MarkupHomebrew``
+- ``MarkupLabel``
+- ``MarkupReference``
+- ``MarkupRoll``
+- ``MarkupTextStyle``
+- ``MarkupUnit``
