@@ -199,7 +199,7 @@ struct CreatureCodableTests {
                 senses: ["darkvision 60 ft."],
                 passive: .score(16),
                 languages: ["Common", "Undercommon"],
-                challengeRating: .init("5"),
+                challenge: 5,
                 damageImmunity: [
                     .damage(.cold),
                     .damage(.poison),
@@ -359,7 +359,7 @@ struct CreatureCodableTests {
                     .vehiclesLand: "expertise",
                 ]),
                 passive: .special("10 + (PB × 2)"),
-                proficiencyBonus: "+10",
+                challenge: .init(proficiencyBonus: 10),
                 damageVulnerability: [
                     .damage(.poison),
                 ],
@@ -687,6 +687,52 @@ struct CreatureCodableTests {
                             alignment: Creature.Alignments([.chaoticEvil], prefix: "Typically ")),
         )
     }
+
+    @Test
+    func `Creature encodes proficiency bonus in challenge`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "XMM",
+                "size": [
+                    "S"
+                ],
+                "type": "monstrosity",
+                "cr": "5",
+                "pbNote": "+2",
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "XMM",
+                            size: Creature.Sizes(.small),
+                            type: Creature.Types(.monstrosity),
+                            challenge: Creature.Challenge(.cr(5),
+                                                          proficiencyBonus: .bonus(2))),
+        )
+    }
+
+    @Test
+    func `Creature encodes proficiency bonus without challenge`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "XMM",
+                "size": [
+                    "S"
+                ],
+                "type": "monstrosity",
+                "pbNote": "+2",
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "XMM",
+                            size: Creature.Sizes(.small),
+                            type: Creature.Types(.monstrosity),
+                            challenge: Creature.Challenge(proficiencyBonus: .bonus(2))),
+        )
+    }
 }
 
 struct CreatureAbilityScoreCodableTests {
@@ -788,98 +834,6 @@ struct CreatureArmorClassCodableTests {
             value: [
                 Creature.ArmorClass.special("12 + your Intelligence modifier"),
             ],
-        )
-    }
-}
-
-struct CreatureChallengeRatingCodableTests {
-    @Test
-    func `Challenge rating`() throws {
-        try testCodable(
-            json: """
-            "17"
-            """,
-            value: Creature.ChallengeRating("17"),
-        )
-    }
-
-    @Test
-    func `Challenge rating with XP`() throws {
-        try testCodable(
-            json: """
-            {
-                "cr": "1",
-                "xp": 100
-            }
-            """,
-            value: Creature.ChallengeRating(
-                "1",
-                xp: 100,
-            ),
-        )
-    }
-
-    @Test
-    func `Challenge rating with lair`() throws {
-        try testCodable(
-            json: """
-            {
-                "cr": "5",
-                "lair": "6"
-            }
-            """,
-            value: Creature.ChallengeRating(
-                "5",
-                lair: "6",
-            ),
-        )
-    }
-
-    @Test
-    func `Challenge rating with lair XP`() throws {
-        try testCodable(
-            json: """
-            {
-                "cr": "14",
-                "xpLair": 13000
-            }
-            """,
-            value: Creature.ChallengeRating(
-                "14",
-                xpLair: 13000,
-            ),
-        )
-    }
-
-    @Test
-    func `Challenge rating with mythic XP`() throws {
-        try testCodable(
-            json: """
-            {
-                "cr": "13",
-                "xpMythic": 30000
-            }
-            """,
-            value: Creature.ChallengeRating(
-                "13",
-                xpMythic: 30000,
-            ),
-        )
-    }
-
-    @Test
-    func `Challenge rating with coven`() throws {
-        try testCodable(
-            json: """
-            {
-                "cr": "5",
-                "coven": "6"
-            }
-            """,
-            value: Creature.ChallengeRating(
-                "5",
-                coven: "6",
-            ),
         )
     }
 }
