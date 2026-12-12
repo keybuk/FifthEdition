@@ -383,6 +383,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     ///     // Can outright kill low-level players.
     /// }
     /// ```
+    ///
+    /// ## Formatting
+    /// ``Challenge/FormatStyle`` formats ``challenge`` in the representation used in stat blocks:
+    /// ```swift
+    /// Challenge(15)
+    ///     .formatted()
+    /// // "15 (XP 13,000; PB +5)"
+    /// ```
     public var challenge: Challenge?
 
     /// Expendable resources.

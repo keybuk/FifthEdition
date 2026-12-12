@@ -110,6 +110,75 @@ struct ChallengeRatingDescriptionTests {
     }
 }
 
+struct ChallengeRatingFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `challengeRating() returns cr`() {
+        let challengeRating = ChallengeRating.cr(15)
+
+        let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
+        let description = formatter.format(challengeRating)
+        #expect(description == "15")
+
+        let attributed = formatter.attributed.format(challengeRating)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.challengeRating == challengeRating)
+    }
+
+    @Test
+    func `challengeRating() returns cr of 1/8`() {
+        let challengeRating = ChallengeRating.cr(1 / 8)
+
+        let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
+        let description = formatter.format(challengeRating)
+        #expect(description == "1/8")
+
+        let attributed = formatter.attributed.format(challengeRating)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.challengeRating == challengeRating)
+    }
+
+    @Test
+    func `challengeRating() returns cr of 1/4`() {
+        let challengeRating = ChallengeRating.cr(1 / 4)
+
+        let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
+        let description = formatter.format(challengeRating)
+        #expect(description == "1/4")
+
+        let attributed = formatter.attributed.format(challengeRating)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.challengeRating == challengeRating)
+    }
+
+    @Test
+    func `challengeRating() returns cr of 1/2`() {
+        let challengeRating = ChallengeRating.cr(1 / 2)
+
+        let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
+        let description = formatter.format(challengeRating)
+        #expect(description == "1/2")
+
+        let attributed = formatter.attributed.format(challengeRating)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.challengeRating == challengeRating)
+    }
+
+    @Test
+    func `challengeRating() returns special`() {
+        let challengeRating = ChallengeRating.special("equal to lowest level party member")
+
+        let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
+        let description = formatter.format(challengeRating)
+        #expect(description == "equal to lowest level party member")
+
+        let attributed = formatter.attributed.format(challengeRating)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.challengeRating == challengeRating)
+    }
+}
+
 struct ChallengeRatingInitTests {
     @Test
     func `init(integerLiteral:) sets cr`() {
@@ -176,6 +245,23 @@ struct ExperiencePointsDescriptionTests {
     func `description returns xp`() {
         let experiencePoints = ExperiencePoints.xp(13000)
         #expect(String(describing: experiencePoints) == "13,000")
+    }
+}
+
+struct ExperiencePointsFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `experiencePoints formats xp`() {
+        let experiencePoints = ExperiencePoints.xp(13000)
+
+        let formatter = ExperiencePoints.FormatStyle().locale(Self.locale)
+        let description = formatter.format(experiencePoints)
+        #expect(description == "13,000")
+
+        let attributed = formatter.attributed.format(experiencePoints)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.experiencePoints == experiencePoints)
     }
 }
 
@@ -336,6 +422,62 @@ struct ProficiencyBonusDescriptionTests {
     func `description returns special`() {
         let proficiencyBonus = ProficiencyBonus.special("equal to your PB")
         #expect(String(describing: proficiencyBonus) == "equal to your PB")
+    }
+}
+
+struct ProficiencyBonusFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `proficiencyBonus() formats positive bonus with sign`() {
+        let proficiencyBonus = ProficiencyBonus.bonus(2)
+
+        let formatter = ProficiencyBonus.FormatStyle().locale(Self.locale)
+        let description = formatter.format(proficiencyBonus)
+        #expect(description == "+2")
+
+        let attributed = formatter.attributed.format(proficiencyBonus)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.proficiencyBonus == proficiencyBonus)
+    }
+
+    @Test
+    func `proficiencyBonus() formats zero bonus with sign`() {
+        let proficiencyBonus = ProficiencyBonus.bonus(0)
+
+        let formatter = ProficiencyBonus.FormatStyle().locale(Self.locale)
+        let description = formatter.format(proficiencyBonus)
+        #expect(description == "+0")
+
+        let attributed = formatter.attributed.format(proficiencyBonus)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.proficiencyBonus == proficiencyBonus)
+    }
+
+    @Test
+    func `proficiencyBonus() formats negative bonus with sign`() {
+        let proficiencyBonus = ProficiencyBonus.bonus(-2)
+
+        let formatter = ProficiencyBonus.FormatStyle().locale(Self.locale)
+        let description = formatter.format(proficiencyBonus)
+        #expect(description == "-2")
+
+        let attributed = formatter.attributed.format(proficiencyBonus)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.proficiencyBonus == proficiencyBonus)
+    }
+
+    @Test
+    func `proficiencyBonus() formats special`() {
+        let proficiencyBonus = ProficiencyBonus.special("equal to your PB")
+
+        let formatter = ProficiencyBonus.FormatStyle().locale(Self.locale)
+        let description = formatter.format(proficiencyBonus)
+        #expect(description == "equal to your PB")
+
+        let attributed = formatter.attributed.format(proficiencyBonus)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.proficiencyBonus == proficiencyBonus)
     }
 }
 
