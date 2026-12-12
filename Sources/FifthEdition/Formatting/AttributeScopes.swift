@@ -30,6 +30,11 @@ extension AttributeScopes {
                 static let name = "Creature.Challenge.Encounter"
             }
 
+            enum SavingThrowsAttribute: AttributedStringKey {
+                typealias Value = Creature.SavingThrows
+                static let name = "Creature.SavingThrows"
+            }
+
             enum SidekickAttribute: AttributedStringKey {
                 typealias Value = Creature.Sidekick
                 static let name = "Creature.Sidekick"
@@ -45,6 +50,11 @@ extension AttributeScopes {
                 static let name = "Creature.Sizes"
             }
 
+            enum SkillsAttribute: AttributedStringKey {
+                typealias Value = Creature.Skills
+                static let name = "Creature.Skills"
+            }
+
             enum TypesAttribute: AttributedStringKey {
                 typealias Value = Creature.Types
                 static let name = "Creature.Types"
@@ -54,10 +64,27 @@ extension AttributeScopes {
             let alignments: AlignmentsAttribute
             let challenge: ChallengeAttribute
             let challengeEncounter: ChallengeEncounterAttribute
+            let savingThrows: SavingThrowsAttribute
             let sidekick: SidekickAttribute
             let sidekickLevel: SidekickLevelAttribute
             let sizes: SizesAttribute
+            let skills: SkillsAttribute
             let types: TypesAttribute
+        }
+
+        enum AbilityAttribute: AttributedStringKey {
+            typealias Value = Ability
+            static let name = "Ability"
+        }
+
+        enum AbilityModifierAttribute: AttributedStringKey {
+            typealias Value = AbilityModifier
+            static let name = "AbilityModifier"
+        }
+
+        enum AbilityScoreAttribute: AttributedStringKey {
+            typealias Value = AbilityScore
+            static let name = "AbilityScore"
         }
 
         enum AlignmentAttribute: AttributedStringKey {
@@ -95,6 +122,11 @@ extension AttributeScopes {
             static let name = "ExperiencePoints"
         }
 
+        enum PassiveAttribute: AttributedStringKey {
+            typealias Value = Passive
+            static let name = "Passive"
+        }
+
         enum ProficiencyBonusAttribute: AttributedStringKey {
             typealias Value = ProficiencyBonus
             static let name = "ProficiencyBonus"
@@ -110,11 +142,19 @@ extension AttributeScopes {
             static let name = "Size"
         }
 
+        enum SkillAttribute: AttributedStringKey {
+            typealias Value = Skill
+            static let name = "Skill"
+        }
+
         enum TagAttribute: AttributedStringKey {
             typealias Value = Tag
             static let name = "Tag"
         }
 
+        let ability: AbilityAttribute
+        let abilityModifier: AbilityModifierAttribute
+        let abilityScore: AbilityScoreAttribute
         let alignment: AlignmentAttribute
         let challengeRating: ChallengeRatingAttribute
         let creatureType: CreatureTypeAttribute
@@ -122,9 +162,11 @@ extension AttributeScopes {
         let diceNotation: DiceNotationAttribute
         let die: DieAttribute
         let experiencePoints: ExperiencePointsAttribute
+        let passive: PassiveAttribute
         let proficiencyBonus: ProficiencyBonusAttribute
         let sidekickType: SidekickTypeAttribute
         let size: SizeAttribute
+        let skill: SkillAttribute
         let tag: TagAttribute
     }
 
