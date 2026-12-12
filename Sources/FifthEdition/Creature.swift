@@ -125,9 +125,9 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var skills: Skills = [:]
     public var tool: ToolSet?
     public var initiative: Initiative?
-    public var senses: [String]?
+    public var senses: Set<Sense> = []
     public var passivePerception: Passive?
-    public var languages: Set<String>?
+    public var languages: Languages = []
     public var challenge: Challenge?
 
     public var damageVulnerability: Set<DamageVulnerability>?
@@ -183,7 +183,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var actionTags: Set<ActionTag>?
     public var languageTags: TagSet<LanguageTag>?
     public var miscTags: TagSet<MiscTag>?
-    public var senseTags: TagSet<Sense>?
+    public var senseTags: Set<FifthEdition.Sense> = []
     public var spellcastingTags: TagSet<SpellcastingType>?
     public var traitTags: Set<TraitTag>?
 

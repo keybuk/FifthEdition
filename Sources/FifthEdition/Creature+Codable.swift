@@ -206,9 +206,9 @@ extension Creature: Codable {
         savingThrows = try container.decodeIfPresent(SavingThrows.self, forKey: .savingThrows) ?? [:]
         skills = try container.decodeIfPresent(Skills.self, forKey: .skills) ?? [:]
         tool = try container.decodeIfPresent(ToolSet.self, forKey: .tool)
-        senses = try container.decodeIfPresent([String].self, forKey: .senses)
+        senses = try container.decodeIfPresent(Set<Sense>.self, forKey: .senses) ?? []
         passivePerception = try container.decodeIfPresent(Passive.self, forKey: .passivePerception)
-        languages = try container.decodeIfPresent(Set<String>.self, forKey: .languages)
+        languages = try container.decodeIfPresent(Languages.self, forKey: .languages) ?? []
         challenge = try container.decodeIfPresent(Challenge.self, forKey: .challenge)
 
         // pbNote is a value stored in the Challenge type.
@@ -267,7 +267,7 @@ extension Creature: Codable {
         actionTags = try container.decodeIfPresent(Set<ActionTag>.self, forKey: .actionTags)
         languageTags = try container.decodeIfPresent(TagSet<LanguageTag>.self, forKey: .languageTags)
         miscTags = try container.decodeIfPresent(TagSet<MiscTag>.self, forKey: .miscTags)
-        senseTags = try container.decodeIfPresent(TagSet<Sense>.self, forKey: .senseTags)
+        senseTags = try container.decodeIfPresent(Set<FifthEdition.Sense>.self, forKey: .senseTags) ?? []
         spellcastingTags = try container.decodeIfPresent(TagSet<SpellcastingType>.self, forKey: .spellcastingTags)
         traitTags = try container.decodeIfPresent(Set<TraitTag>.self, forKey: .traitTags)
         dragonCastingColor = try container.decodeIfPresent(DragonColor.self, forKey: .dragonCastingColor)
@@ -363,9 +363,9 @@ extension Creature: Codable {
         try container.encodeIfPresent(!savingThrows.isEmpty ? savingThrows : nil, forKey: .savingThrows)
         try container.encodeIfPresent(!skills.isEmpty ? skills : nil, forKey: .skills)
         try container.encodeIfPresent(tool, forKey: .tool)
-        try container.encodeIfPresent(senses, forKey: .senses)
+        try container.encodeIfPresent(!senses.isEmpty ? senses : nil, forKey: .senses)
         try container.encodeIfPresent(passivePerception, forKey: .passivePerception)
-        try container.encodeIfPresent(languages, forKey: .languages)
+        try container.encodeIfPresent(languages != [] ? languages : nil, forKey: .languages)
         try container.encodeIfPresent(challenge?.proficiencyBonus, forKey: .proficiencyBonus)
         if challenge?.encounter != nil || challenge?.lair != nil || challenge?.coven != nil {
             try container.encodeIfPresent(challenge, forKey: .challenge)
@@ -416,7 +416,7 @@ extension Creature: Codable {
         try container.encodeIfPresent(actionTags, forKey: .actionTags)
         try container.encodeIfPresent(languageTags, forKey: .languageTags)
         try container.encodeIfPresent(miscTags, forKey: .miscTags)
-        try container.encodeIfPresent(senseTags, forKey: .senseTags)
+        try container.encodeIfPresent(!senseTags.isEmpty ? senseTags : nil, forKey: .senseTags)
         try container.encodeIfPresent(spellcastingTags, forKey: .spellcastingTags)
         try container.encodeIfPresent(traitTags, forKey: .traitTags)
         try container.encodeIfPresent(dragonCastingColor, forKey: .dragonCastingColor)
