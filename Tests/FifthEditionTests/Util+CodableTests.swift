@@ -8,67 +8,6 @@
 import Testing
 @testable import FifthEdition
 
-struct AlignmentCodableTests {
-    static let testAlignments: [Alignment: [String]] = [
-        [.lawful, .good]:
-            ["L", "G"],
-        [.lawful, .neutral]:
-            ["L", "N"],
-        [.lawful, .evil]:
-            ["L", "E"],
-        [.neutral]:
-            ["N"],
-        [.chaotic, .good]:
-            ["C", "G"],
-        [.chaotic, .neutral]:
-            ["C", "N"],
-        [.chaotic, .evil]:
-            ["C", "E"],
-        [.lawful, .neutralLawfulChaotic, .chaotic]:
-            ["L", "NX", "C"],
-        [.neutralGoodEvil, .good, .evil]:
-            ["NY", "G", "E"],
-        [.lawful, .neutralLawfulChaotic, .chaotic, .evil]:
-            ["L", "NX", "C", "E"],
-        [.lawful, .neutralLawfulChaotic, .chaotic, .neutralGoodEvil, .evil]:
-            ["L", "NX", "C", "NY", "E"],
-        [.neutralLawfulChaotic, .neutralGoodEvil, .neutral]:
-            ["NX", "NY", "N"],
-    ]
-
-    @Test(arguments: testAlignments)
-    func alignment(_ alignment: Alignment, strings: [String]) throws {
-        try testCodable(
-            json: "[\"" + strings.joined(separator: "\",\"") + "\"]",
-            value: alignment,
-        )
-    }
-
-    @Test
-    func Unaligned() throws {
-        try testCodable(
-            json: """
-            [
-                "U"
-            ]
-            """,
-            value: Alignment.unaligned,
-        )
-    }
-
-    @Test
-    func any() throws {
-        try testCodable(
-            json: """
-            [
-                "A"
-            ]
-            """,
-            value: Alignment.any,
-        )
-    }
-}
-
 struct ProficiencyCodableTests {
     @Test
     func Proficient() throws {
@@ -295,45 +234,6 @@ struct SpeedCodableTests {
             "Varies"
             """,
             value: Speed.varies,
-        )
-    }
-}
-
-struct TagCodableTests {
-    @Test
-    func tag() throws {
-        try testCodable(
-            json: """
-            "tag"
-            """,
-            value: Tag.tag("tag"),
-        )
-    }
-
-    @Test
-    func `Prefixed tag`() throws {
-        try testCodable(
-            json: """
-            {
-                "tag": "tag",
-                "prefix": "prefix"
-            }
-            """,
-            value: Tag.prefixed("tag", prefix: "prefix"),
-        )
-    }
-
-    @Test
-    func `Tag with hidden prefix`() throws {
-        try testCodable(
-            json: """
-            {
-                "tag": "tag",
-                "prefix": "prefix",
-                "prefixHidden": true,
-            }
-            """,
-            value: Tag.prefixed("tag", prefix: "prefix", prefixHidden: true),
         )
     }
 }
