@@ -136,12 +136,12 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var gear: Set<Gear> = []
     public var treasure: Set<Treasure> = []
 
-    public var actionTags: Set<ActionTag>?
-    public var languageTags: TagSet<LanguageTag>?
-    public var miscTags: TagSet<MiscTag>?
+    public var actionTags: Set<ActionTag> = []
+    public var languageTags: Set<LanguageTag> = []
+    public var miscTags: Set<MiscTag> = []
     public var senseTags: Set<FifthEdition.Sense> = []
-    public var spellcastingTags: TagSet<SpellcastingType>?
-    public var traitTags: Set<TraitTag>?
+    public var spellcastingTags: Set<SpellcastingTag> = []
+    public var traitTags: Set<TraitTag> = []
 
     public var dragonCastingColor: DragonColor?
     public var dragonAge: DragonAge?

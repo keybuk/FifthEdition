@@ -18,35 +18,86 @@ public enum ActionTag: String, CaseIterable, Codable, Sendable {
 
 public enum LanguageTag: String, CaseIterable, Codable, Sendable {
     case any = "Any (Choose)"
+    // all
     case all
     case cantSpeakKnownLanguages = "Can't Speak Known Languages"
+    // "Any languages it knew in life"
+    // "the languages it knew in life"
     case languagesKnownInLife = "Languages Known in Life"
     case telepathy
     case other
+    // Aarakocra
+    // Aartuk
     case abyssal
     case aquan
     case auran
-    case common
+    // Bullywug
     case celestial
+    case common
     case commonSignLanguage = "Common Sign Language"
-    case dwarvish
-    case draconic
+    // deep crow
+    // demodand
     case deepSpeech = "Deep Speech"
+    case draconic
     case druidic
+    case dwarvish
     case elvish
-    case gnomish
+    // giant owl
     case giant
-    case goblin
     case gith
+    // gnoll
+    case gnomish
+    case goblin
+    /// grung
     case halfling
-    case infernal
+    // homarid
     case ignan
+    case infernal
+    /// kruthik
+    /// modron
     case orc
+    /// "Primordial (Aquan)"
+    /// "Primordial (Auran)"
     case primordial
+    // quori
     case sylvan
     case terran
+    // thayan
     case thievesCant = "Thieves' cant"
     case undercommon
+    // yeti
+
+    // {language}
+    // {language} plus any {four} languages
+    // {language} plus {one} {more,other} language
+    // {language} plus {two,three} {more,other} languages
+    // {language} + telepathy(range inc mile)
+    // telepathy(range inc mile)
+    // telepathy(range inc mile) but can't speak
+    // understands {language}
+    // understands {language} but can't speak[ it]
+    // understands {language} and {language} but can't speak[ it]
+    // understands {language} plus {one} {more,other} language but can't speak[ it]
+    // understands {language} plus {two} {more,other} languages but can't speak[ it]
+    // [and ]any {one} language"
+    // [and ]any {one} language (usually {language}"
+    // [and ]any {two,four} languages"
+
+    // understands all languages it spoke in life but can't speak
+    // understands the languages it knew in life but can't speak
+
+    // understands one language of its creator but can't speak
+    // understands the languages of its creator but can't speak
+
+    // "Understands the languages you know"
+    // "Understands the languages you speak"
+    // "all languages known to its summoner"
+    // "one language of its creator's choice"
+    // "plus one of your choice"
+
+    // "all languages known by any creature within 30 feet of it"
+    // "and any languages it knew before becoming a vargouille"
+    // "but it can't speak"
 }
 
 public enum MiscTag: String, CaseIterable, Codable, Sendable {
@@ -64,7 +115,7 @@ public enum MiscTag: String, CaseIterable, Codable, Sendable {
     case hasThrownWeapons = "Has Thrown Weapons"
 }
 
-public enum SpellcastingType: String, CaseIterable, Codable, Sendable {
+public enum SpellcastingTag: String, CaseIterable, Codable, Sendable {
     case psionics
     case innate
     case formOnly = "Form Only"

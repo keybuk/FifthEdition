@@ -272,12 +272,14 @@ extension Creature: Codable {
         attachedItems = try container.decodeIfPresent(Set<String>.self, forKey: .attachedItems)
         gear = try container.decodeIfPresent(Set<Gear>.self, forKey: .gear) ?? []
         treasure = try container.decodeIfPresent(Set<Treasure>.self, forKey: .treasure) ?? []
-        actionTags = try container.decodeIfPresent(Set<ActionTag>.self, forKey: .actionTags)
-        languageTags = try container.decodeIfPresent(TagSet<LanguageTag>.self, forKey: .languageTags)
-        miscTags = try container.decodeIfPresent(TagSet<MiscTag>.self, forKey: .miscTags)
+        actionTags = try container.decodeIfPresent(Set<ActionTag>.self, forKey: .actionTags) ?? []
+        languageTags = try container.decodeIfPresent(AlternateSetCoding<LanguageTag>.self, forKey: .languageTags)?
+            .value ?? []
+        miscTags = try container.decodeIfPresent(AlternateSetCoding<MiscTag>.self, forKey: .miscTags)?.value ?? []
         senseTags = try container.decodeIfPresent(Set<FifthEdition.Sense>.self, forKey: .senseTags) ?? []
-        spellcastingTags = try container.decodeIfPresent(TagSet<SpellcastingType>.self, forKey: .spellcastingTags)
-        traitTags = try container.decodeIfPresent(Set<TraitTag>.self, forKey: .traitTags)
+        spellcastingTags = try container.decodeIfPresent(AlternateSetCoding<SpellcastingTag>.self,
+                                                         forKey: .spellcastingTags)?.value ?? []
+        traitTags = try container.decodeIfPresent(Set<TraitTag>.self, forKey: .traitTags) ?? []
         dragonCastingColor = try container.decodeIfPresent(DragonColor.self, forKey: .dragonCastingColor)
         dragonAge = try container.decodeIfPresent(DragonAge.self, forKey: .dragonAge)
         summonedBySpell = try container.decodeIfPresent(String.self, forKey: .summonedBySpell)
@@ -444,12 +446,18 @@ extension Creature: Codable {
         try container.encodeIfPresent(attachedItems, forKey: .attachedItems)
         try container.encodeIfPresent(!gear.isEmpty ? gear : nil, forKey: .gear)
         try container.encodeIfPresent(!treasure.isEmpty ? treasure : nil, forKey: .treasure)
-        try container.encodeIfPresent(actionTags, forKey: .actionTags)
-        try container.encodeIfPresent(languageTags, forKey: .languageTags)
-        try container.encodeIfPresent(miscTags, forKey: .miscTags)
+        try container.encodeIfPresent(!actionTags.isEmpty ? actionTags : nil, forKey: .actionTags)
+        try container.encodeIfPresent(
+            !languageTags.isEmpty ? AlternateSetCoding(languageTags) : nil,
+            forKey: .languageTags,
+        )
+        try container.encodeIfPresent(!miscTags.isEmpty ? AlternateSetCoding(miscTags) : nil, forKey: .miscTags)
         try container.encodeIfPresent(!senseTags.isEmpty ? senseTags : nil, forKey: .senseTags)
-        try container.encodeIfPresent(spellcastingTags, forKey: .spellcastingTags)
-        try container.encodeIfPresent(traitTags, forKey: .traitTags)
+        try container.encodeIfPresent(
+            !spellcastingTags.isEmpty ? AlternateSetCoding(spellcastingTags) : nil,
+            forKey: .spellcastingTags,
+        )
+        try container.encodeIfPresent(!traitTags.isEmpty ? traitTags : nil, forKey: .traitTags)
         try container.encodeIfPresent(dragonCastingColor, forKey: .dragonCastingColor)
         try container.encodeIfPresent(dragonAge, forKey: .dragonAge)
         try container.encodeIfPresent(summonedBySpell, forKey: .summonedBySpell)

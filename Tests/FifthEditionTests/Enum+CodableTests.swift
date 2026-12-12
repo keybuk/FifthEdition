@@ -10,7 +10,7 @@ import Testing
 
 struct ActionTagCodableTests {
     @Test(arguments: ActionTag.allCases)
-    func `Action tags`(_ actionTag: ActionTag) throws {
+    func `Action tags`(actionTag: ActionTag) throws {
         try testCodable(
             json: """
             "\(actionTag.rawValue)"
@@ -50,7 +50,7 @@ struct DamageTagCodableTests {
 
 struct LanguageTagCodableTests {
     @Test(arguments: LanguageTag.allCases)
-    func `Language tag`(_ languageTag: LanguageTag) throws {
+    func `Language tag`(languageTag: LanguageTag) throws {
         try testCodable(
             json: """
             "\(languageTag.rawValue)"
@@ -59,18 +59,18 @@ struct LanguageTagCodableTests {
         )
     }
 
-    @Test(arguments: LanguageTag.tags)
-    func `Tagged language tags`(languageTag: LanguageTag, tag: String) throws {
+    @Test(arguments: LanguageTag.codingValues)
+    func `Language tag alternate coding`(languageTag: LanguageTag, codingValue: String) throws {
         try testCodable(
             json: """
-            "\(tag)"
+            "\(codingValue)"
             """,
-            value: Tagged(languageTag),
+            value: AlternateCoding(languageTag),
         )
     }
 
     @Test
-    func `Tagged language tags set`() throws {
+    func `Language tag set alternate coding`() throws {
         try testCodable(
             json: """
             [
@@ -78,7 +78,7 @@ struct LanguageTagCodableTests {
                 "TP"
             ]
             """,
-            value: TagSet<LanguageTag>([
+            value: AlternateSetCoding<LanguageTag>([
                 .languagesKnownInLife,
                 .telepathy,
             ]),
@@ -88,7 +88,7 @@ struct LanguageTagCodableTests {
 
 struct MiscTagCodableTests {
     @Test(arguments: MiscTag.allCases)
-    func `Misc tag`(_ miscTag: MiscTag) throws {
+    func `Misc tag`(miscTag: MiscTag) throws {
         try testCodable(
             json: """
             "\(miscTag.rawValue)"
@@ -97,18 +97,18 @@ struct MiscTagCodableTests {
         )
     }
 
-    @Test(arguments: MiscTag.tags)
-    func `Tagged misc tags`(miscTag: MiscTag, tag: String) throws {
+    @Test(arguments: MiscTag.codingValues)
+    func `Misc tag alternate coding`(miscTag: MiscTag, codingValue: String) throws {
         try testCodable(
             json: """
-            "\(tag)"
+            "\(codingValue)"
             """,
-            value: Tagged(miscTag),
+            value: AlternateCoding(miscTag),
         )
     }
 
     @Test
-    func `Tagged misc tags set`() throws {
+    func `Misc tag set alternate coding`() throws {
         try testCodable(
             json: """
             [
@@ -116,7 +116,7 @@ struct MiscTagCodableTests {
                 "CUR"
             ]
             """,
-            value: TagSet<MiscTag>([
+            value: AlternateSetCoding<MiscTag>([
                 .hasAreasOfEffect,
                 .inflictsCurse,
             ]),
@@ -124,29 +124,29 @@ struct MiscTagCodableTests {
     }
 }
 
-struct SpellcastingTypeCodableTests {
-    @Test(arguments: SpellcastingType.allCases)
-    func `Spellcasting types`(_ spellcastingType: SpellcastingType) throws {
+struct SpellcastingTagCodableTests {
+    @Test(arguments: SpellcastingTag.allCases)
+    func `Spellcasting types`(spellcastingTag: SpellcastingTag) throws {
         try testCodable(
             json: """
-            "\(spellcastingType.rawValue)"
+            "\(spellcastingTag.rawValue)"
             """,
-            value: spellcastingType,
+            value: spellcastingTag,
         )
     }
 
-    @Test(arguments: SpellcastingType.tags)
-    func `Tagged spellcasting types`(spellcastingType: SpellcastingType, tag: String) throws {
+    @Test(arguments: SpellcastingTag.codingValues)
+    func `Spellcasting type alternate coding`(spellcastingTag: SpellcastingTag, codingValue: String) throws {
         try testCodable(
             json: """
-            "\(tag)"
+            "\(codingValue)"
             """,
-            value: Tagged(spellcastingType),
+            value: AlternateCoding(spellcastingTag),
         )
     }
 
     @Test
-    func `Tagged spellcasting types set`() throws {
+    func `Spellcasting type set alternate coding`() throws {
         try testCodable(
             json: """
             [
@@ -154,7 +154,7 @@ struct SpellcastingTypeCodableTests {
                 "I",
             ]
             """,
-            value: TagSet<SpellcastingType>([
+            value: AlternateSetCoding<SpellcastingTag>([
                 .innate,
                 .psionics,
             ]),
@@ -164,7 +164,7 @@ struct SpellcastingTypeCodableTests {
 
 struct TraitTagCodableTests {
     @Test(arguments: TraitTag.allCases)
-    func `Trait tags`(_ traitTag: TraitTag) throws {
+    func `Trait tags`(traitTag: TraitTag) throws {
         try testCodable(
             json: """
             "\(traitTag.rawValue)"
