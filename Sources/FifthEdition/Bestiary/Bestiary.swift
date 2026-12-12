@@ -9,8 +9,6 @@ import MemberwiseInit
 
 /// Bestiary of monsters published in an adventure or source book.
 ///
-/// Each monster in the bestiary is parsed as a ``Creature`` and available through the ``monster`` property.
-///
 /// ## Parsing
 /// The collection of bestiaries in the 5etools data can be iterated by parsing ``jsonIndexPath`` using ``Index``. Each
 /// entry in the index maps a source identifier to the filename under ``jsonBasePath`` for the individual bestiary.
@@ -41,9 +39,6 @@ public struct Bestiary: Codable, Equatable, Sendable {
     /// Relative path of the index data file within the 5etools source archive.
     public static let jsonIndexPath: String = "\(jsonBasePath)/index.json"
 
-    /// Creatures in the bestiary.
-    public var monster: [Creature] = []
-
-    /// Metadata about the bestiary..
+    /// Metadata.
     public var meta: Meta?
 }

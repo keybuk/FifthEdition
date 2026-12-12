@@ -10,7 +10,6 @@ let package = Package(
         .macOS(.v15),
     ],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
             name: "FifthEdition",
             targets: ["FifthEdition"],
@@ -18,15 +17,13 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-docc-plugin", from: "1.1.0"),
-        .package(url: "https://github.com/gohanlon/swift-memberwise-init-macro.git", .upToNextMajor(from: "0.6.0")),
-        .package(url: "https://github.com/DnV1eX/EnumOptionSet.git", .upToNextMajor(from: "2.0.0")),
+        .package(url: "https://github.com/gohanlon/swift-memberwise-init-macro", from: "0.6.0"),
         .package(url: "https://github.com/keybuk/RawRepresentableOptions", from: "0.1.0"),
     ],
     targets: [
         .target(
             name: "FifthEdition",
             dependencies: [
-                "EnumOptionSet",
                 .product(name: "MemberwiseInit", package: "swift-memberwise-init-macro"),
                 .product(name: "RawRepresentableOptions", package: "RawRepresentableOptions"),
             ],
