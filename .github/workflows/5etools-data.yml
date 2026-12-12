@@ -1,7 +1,7 @@
 # This workflow decodes the latest upstream 5etools data, so that schema drift is noticed before the pinned version
 # in .github/5etools-version is bumped.
 
-name: 5eTools Data
+name: 5etools Data
 
 on:
   schedule:

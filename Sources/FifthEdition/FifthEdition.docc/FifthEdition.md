@@ -1,6 +1,6 @@
 # ``FifthEdition``
 
-Swift support for 5eTools schema.
+Swift support for 5etools schema.
 
 ## Topics
 
