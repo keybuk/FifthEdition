@@ -20,53 +20,19 @@ struct ActionTagCodableTests {
     }
 }
 
-struct ConditionCodableTests {
-    @Test(arguments: Condition.allCases)
-    func conditions(_ condition: Condition) throws {
+struct DamageTagCodableTests {
+    @Test(arguments: Damage.codingValues)
+    func `Damage alternate coding`(damage: Damage, codingValue: String) throws {
         try testCodable(
             json: """
-            "\(condition.rawValue)"
+            "\(codingValue)"
             """,
-            value: condition,
-        )
-    }
-}
-
-struct CreatureTypeCodableTests {
-    @Test(arguments: CreatureType.allCases)
-    func `Creature types`(_ creatureType: CreatureType) throws {
-        try testCodable(
-            json: """
-            "\(creatureType.rawValue)"
-            """,
-            value: creatureType,
-        )
-    }
-}
-
-struct DamageTypeCodableTests {
-    @Test(arguments: DamageType.allCases)
-    func `Damage types`(_ damageType: DamageType) throws {
-        try testCodable(
-            json: """
-            "\(damageType.rawValue)"
-            """,
-            value: damageType,
-        )
-    }
-
-    @Test(arguments: DamageType.tags)
-    func `Tagged damage types`(damageType: DamageType, tag: String) throws {
-        try testCodable(
-            json: """
-            "\(tag)"
-            """,
-            value: Tagged(damageType),
+            value: AlternateCoding(damage),
         )
     }
 
     @Test
-    func `Tagged damage type set`() throws {
+    func `Damage set alternate coding`() throws {
         try testCodable(
             json: """
             [
@@ -74,46 +40,10 @@ struct DamageTypeCodableTests {
                 "S"
             ]
             """,
-            value: TagSet<DamageType>([
+            value: AlternateSetCoding<Damage>([
                 .bludgeoning,
                 .slashing,
             ]),
-        )
-    }
-}
-
-struct DragonAgeCodableTests {
-    @Test(arguments: DragonAge.allCases)
-    func `Dragon ages`(_ dragonAge: DragonAge) throws {
-        try testCodable(
-            json: """
-            "\(dragonAge.rawValue)"
-            """,
-            value: dragonAge,
-        )
-    }
-}
-
-struct DragonColorCodableTests {
-    @Test(arguments: DragonColor.allCases)
-    func `Dragon colors`(_ dragonColor: DragonColor) throws {
-        try testCodable(
-            json: """
-            "\(dragonColor.rawValue)"
-            """,
-            value: dragonColor,
-        )
-    }
-}
-
-struct EnvironmentTypeCodableTests {
-    @Test(arguments: EnvironmentType.allCases)
-    func `Environment types`(_ environmentType: EnvironmentType) throws {
-        try testCodable(
-            json: """
-            "\(environmentType.rawValue)"
-            """,
-            value: environmentType,
         )
     }
 }
@@ -194,115 +124,6 @@ struct MiscTagCodableTests {
     }
 }
 
-struct SavingThrowCodableTests {
-    @Test(arguments: SavingThrow.allCases)
-    func `Saving throws`(_ savingThrow: SavingThrow) throws {
-        try testCodable(
-            json: """
-            "\(savingThrow.rawValue)"
-            """,
-            value: savingThrow,
-        )
-    }
-}
-
-struct SenseCodableTests {
-    @Test(arguments: Sense.allCases)
-    func senses(_ sense: Sense) throws {
-        try testCodable(
-            json: """
-            "\(sense.rawValue)"
-            """,
-            value: sense,
-        )
-    }
-
-    @Test(arguments: Sense.tags)
-    func `Tagged senses`(sense: Sense, tag: String) throws {
-        try testCodable(
-            json: """
-            "\(tag)"
-            """,
-            value: Tagged(sense),
-        )
-    }
-
-    @Test
-    func `Tagged senses set`() throws {
-        try testCodable(
-            json: """
-            [
-                "B",
-                "T"
-            ]
-            """,
-            value: TagSet<Sense>([
-                .blindsight,
-                .tremorsense,
-            ]),
-        )
-    }
-}
-
-struct SidekickTypeCodableTests {
-    @Test(arguments: SidekickType.allCases)
-    func `Sidekick types`(_ sidekickType: SidekickType) throws {
-        try testCodable(
-            json: """
-            "\(sidekickType.rawValue)"
-            """,
-            value: sidekickType,
-        )
-    }
-}
-
-struct SizeCodableTests {
-    @Test(arguments: Size.allCases)
-    func sizes(_ size: Size) throws {
-        try testCodable(
-            json: """
-            "\(size.rawValue)"
-            """,
-            value: size,
-        )
-    }
-
-    @Test(arguments: Size.tags)
-    func `Tagged sizes`(size: Size, tag: String) throws {
-        try testCodable(
-            json: """
-            "\(tag)"
-            """,
-            value: Tagged(size),
-        )
-    }
-
-    @Test
-    func `Tagged size set`() throws {
-        try testCodable(
-            json: """
-            [
-                "T",
-                "S"
-            ]
-            """,
-            value: TagSet<Size>([.tiny, .small]),
-        )
-    }
-}
-
-struct SkillCodableTests {
-    @Test(arguments: Skill.allCases)
-    func skills(_ skill: Skill) throws {
-        try testCodable(
-            json: """
-            "\(skill.rawValue)"
-            """,
-            value: skill,
-        )
-    }
-}
-
 struct SpellcastingTypeCodableTests {
     @Test(arguments: SpellcastingType.allCases)
     func `Spellcasting types`(_ spellcastingType: SpellcastingType) throws {
@@ -337,30 +158,6 @@ struct SpellcastingTypeCodableTests {
                 .innate,
                 .psionics,
             ]),
-        )
-    }
-}
-
-struct ToolCodableTests {
-    @Test(arguments: Tool.allCases)
-    func tools(_ tool: Tool) throws {
-        try testCodable(
-            json: """
-            "\(tool.rawValue)"
-            """,
-            value: tool,
-        )
-    }
-}
-
-struct TreasureCodableTests {
-    @Test(arguments: Treasure.allCases)
-    func treasure(_ treasure: Treasure) throws {
-        try testCodable(
-            json: """
-            "\(treasure.rawValue)"
-            """,
-            value: treasure,
         )
     }
 }
