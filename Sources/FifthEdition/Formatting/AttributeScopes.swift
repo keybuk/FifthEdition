@@ -20,6 +20,16 @@ extension AttributeScopes {
                 static let name = "Creature.Alignments"
             }
 
+            enum ChallengeAttribute: AttributedStringKey {
+                typealias Value = Creature.Challenge
+                static let name = "Creature.Challenge"
+            }
+
+            enum ChallengeEncounterAttribute: AttributedStringKey {
+                typealias Value = Creature.Challenge.Encounter
+                static let name = "Creature.Challenge.Encounter"
+            }
+
             enum SidekickAttribute: AttributedStringKey {
                 typealias Value = Creature.Sidekick
                 static let name = "Creature.Sidekick"
@@ -42,6 +52,8 @@ extension AttributeScopes {
 
             let alignment: AlignmentAttribute
             let alignments: AlignmentsAttribute
+            let challenge: ChallengeAttribute
+            let challengeEncounter: ChallengeEncounterAttribute
             let sidekick: SidekickAttribute
             let sidekickLevel: SidekickLevelAttribute
             let sizes: SizesAttribute
@@ -51,6 +63,11 @@ extension AttributeScopes {
         enum AlignmentAttribute: AttributedStringKey {
             typealias Value = Alignment
             static let name = "Alignment"
+        }
+
+        enum ChallengeRatingAttribute: AttributedStringKey {
+            typealias Value = ChallengeRating
+            static let name = "ChallengeRating"
         }
 
         enum CreatureTypeAttribute: AttributedStringKey {
@@ -73,6 +90,16 @@ extension AttributeScopes {
             static let name = "Die"
         }
 
+        enum ExperiencePointsAttribute: AttributedStringKey {
+            typealias Value = ExperiencePoints
+            static let name = "ExperiencePoints"
+        }
+
+        enum ProficiencyBonusAttribute: AttributedStringKey {
+            typealias Value = ProficiencyBonus
+            static let name = "ProficiencyBonus"
+        }
+
         enum SidekickTypeAttribute: AttributedStringKey {
             typealias Value = SidekickType
             static let name = "SidekickType"
@@ -89,10 +116,13 @@ extension AttributeScopes {
         }
 
         let alignment: AlignmentAttribute
+        let challengeRating: ChallengeRatingAttribute
         let creatureType: CreatureTypeAttribute
         let dice: DiceAttribute
         let diceNotation: DiceNotationAttribute
         let die: DieAttribute
+        let experiencePoints: ExperiencePointsAttribute
+        let proficiencyBonus: ProficiencyBonusAttribute
         let sidekickType: SidekickTypeAttribute
         let size: SizeAttribute
         let tag: TagAttribute
