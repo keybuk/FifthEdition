@@ -5,6 +5,16 @@
 //  Created by Scott James Remnant on 12/29/25.
 //
 
+/// Ability score.
+public enum Ability: String, CaseIterable, Codable, Sendable {
+    case strength = "str"
+    case dexterity = "dex"
+    case constitution = "con"
+    case intelligence = "int"
+    case wisdom = "wis"
+    case charisma = "cha"
+}
+
 public enum ActionTag: String, CaseIterable, Codable, Sendable {
     case breathWeapon = "Breath Weapon"
     case frightfulPresence = "Frightful Presence"
@@ -249,6 +259,67 @@ public enum Skill: String, CaseIterable, Codable, Sendable {
     case sleightOfHand = "sleight of hand"
     case stealth
     case survival
+}
+
+public enum AreaTag: String, CaseIterable, Codable, Sendable {
+    case singleTarget
+    case multipleTargets
+    case circle
+    case cone
+    case cube
+    case cylinder
+    case hemisphere
+    case emanation
+    case line
+    case sphere
+    case square
+    case wall
+}
+
+public enum SpellAttack: String, CaseIterable, Codable, Sendable {
+    case melee
+    case ranged
+    case other
+}
+
+public enum SpellMiscTag: String, CaseIterable, Codable, Sendable {
+    case additionalAttackDamage
+    case grantsAdvantage
+    case targetsAllies
+    case burnsObjects
+    case difficultTerrain
+    case forcedMovement
+    case healing
+    case createsLight
+    case createsSunlight
+    case modifiesAC
+    case affectsObjects
+    case obscuresVision
+    case permanentIfRepeated
+    case permanentEffects
+    case planeShifting
+    case rollableEffects
+    case scalingEffects
+    case scalingTargets
+    case summonsCreature
+    case requiresSight
+    case grantsTemporaryHitPoints
+    case teleportation
+    case usesAction
+    case usesBonusAction
+    case targetsWillingCreatures
+}
+
+public enum SpellSchool: String, CaseIterable, Codable, Sendable {
+    case abjuration
+    case conjuration
+    case divination
+    case enchantment
+    case evocation
+    case illusion
+    case necromancy
+    case transmutation
+    case psionic
 }
 
 public enum SpellcastingType: String, CaseIterable, Codable, Sendable {

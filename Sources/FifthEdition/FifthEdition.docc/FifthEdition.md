@@ -10,8 +10,11 @@ Swift support for 5etools schema.
 - ``Bestiary``
 - ``Books``
 - ``Index``
+- ``SpellCompendium``
+- ``SpellSources``
 
 ### Parsed Data
 
 - ``Adventure``
 - ``Book``
+- ``Spell``
