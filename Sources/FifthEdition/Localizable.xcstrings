@@ -1,0 +1,15 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "(%@)" : {
+      "comment" : "String formatted with group type of .parens"
+    },
+    "[%@]" : {
+      "comment" : "String formatted with group type of .brackets"
+    },
+    "{%@}" : {
+      "comment" : "String formatted with group type of .braces"
+    }
+  },
+  "version" : "1.3"
+}
