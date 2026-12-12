@@ -356,21 +356,89 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Types of damage the creature is vulnerable to.
     ///
     /// If a creature has Vulnerability to a damage type, damage of that type is doubled against it.
+    ///
+    /// ## Formatting
+    /// ``Susceptible/FormatStyle`` formats ``Susceptible`` in the representation used in stat blocks, and
+    /// ``Susceptible/ListFormatStyle`` formats the ``damageVulnerabilities`` set:
+    /// ```swift
+    /// Suspectible.damage(.bludgeoning)
+    ///     .formatted()
+    /// // "Bludgeoning"
+    ///
+    /// [
+    ///     Suspectible.damage(.bludgeoning),
+    ///     Suspectible.damage(.piercing),
+    ///     Suspectible.damage(.slashing),
+    /// ]
+    /// .formatted(.susceptibles())
+    /// // "Blugeoning, Piercing, Slashing"
+    /// ```
     public var damageVulnerabilities: Set<Susceptible> = []
 
     /// Types of damage the creature is resistant to.
     ///
     /// If a creature has Resistance to a damage type, damage of that type is halved against it (round down).
+    ///
+    /// ## Formatting
+    /// ``Susceptible/FormatStyle`` formats ``Susceptible`` in the representation used in stat blocks, and
+    /// ``Susceptible/ListFormatStyle`` formats the ``damageVulnerabilities`` set:
+    /// ```swift
+    /// Suspectible.damage(.bludgeoning)
+    ///     .formatted()
+    /// // "Bludgeoning"
+    ///
+    /// [
+    ///     Suspectible.damage(.bludgeoning),
+    ///     Suspectible.damage(.piercing),
+    ///     Suspectible.damage(.slashing),
+    /// ]
+    /// .formatted(.susceptibles())
+    /// // "Blugeoning, Piercing, Slashing"
+    /// ```
     public var damageResistances: Set<Susceptible> = []
 
     /// Types of damage the creature is immune to.
     ///
     /// Immunity to a damage type means creatures don’t take damage of that type.
+    ///
+    /// ## Formatting
+    /// ``Susceptible/FormatStyle`` formats ``Susceptible`` in the representation used in stat blocks, and
+    /// ``Susceptible/ListFormatStyle`` formats the ``damageVulnerabilities`` set:
+    /// ```swift
+    /// Suspectible.damage(.bludgeoning)
+    ///     .formatted()
+    /// // "Bludgeoning"
+    ///
+    /// [
+    ///     Suspectible.damage(.bludgeoning),
+    ///     Suspectible.damage(.piercing),
+    ///     Suspectible.damage(.slashing),
+    /// ]
+    /// .formatted(.susceptibles())
+    /// // "Blugeoning, Piercing, Slashing"
+    /// ```
     public var damageImmunities: Set<Susceptible> = []
 
     /// Conditions the creature is immune to.
     ///
     /// Immunity to a condition means creatures aren’t affected by it.
+    ///
+    /// ## Formatting
+    /// ``Susceptible/FormatStyle`` formats ``Susceptible`` in the representation used in stat blocks, and
+    /// ``Susceptible/ListFormatStyle`` formats the ``damageVulnerabilities`` set:
+    /// ```swift
+    /// Suspectible.condition(.blinded)
+    ///     .formatted()
+    /// // "Blinded"
+    ///
+    /// [
+    ///     Suspectible.condition(.blinded),
+    ///     Suspectible.condition(.paralyzed),
+    ///     Suspectible.condition(.stunned),
+    /// ]
+    /// .formatted(.susceptibles())
+    /// // "Blinded, Paralyzed, Stunned"
+    /// ```
     public var conditionImmunities: Set<Susceptible> = []
 
     /// Gear
