@@ -66,6 +66,56 @@ public struct Habitat: CaseIterable, Codable, Equatable, Hashable, Sendable {
     }
 }
 
+/// Expendable resource.
+///
+/// Usually provided as a ``DiceNotation`` formula given in the associated value of ``resource(_:value:)``. The `value`
+/// associated value is `nil` if the initial value matches the ``DiceNotation/average``, otherwise provides the initial
+/// value.
+///
+/// In the event the formula is not parseable, the value and formula are given in the associated values of
+/// ``value(_:formula:)``.
+///
+/// For convenience, ``init(integerLiteral:)`` and ``init(stringLiteral:)`` permit ``Resource`` values to be
+/// specified as integer and string literals.
+public enum Resource: Equatable, Hashable, Sendable {
+    case resource(DiceNotation, value: Int? = nil)
+    case value(Int, formula: String? = nil)
+}
+
+extension Resource: ExpressibleByIntegerLiteral, ExpressibleByStringLiteral {
+    /// Initialize from an integer literal.
+    ///
+    /// Sets ``value(_:formula:)``.
+    public init(integerLiteral value: IntegerLiteralType) {
+        self = .value(value)
+    }
+
+    /// Initialize from a string literal.
+    ///
+    /// Sets ``resource(_:value:)`` to `value` parsed as a ``DiceNotation``.
+    public init(stringLiteral value: StringLiteralType) {
+        guard let diceNotation = DiceNotation(string: value) else {
+            fatalError("String literal must be a dice notation")
+        }
+        self = .resource(diceNotation)
+    }
+}
+
+extension Resource: Comparable {
+    public static func < (lhs: Self, rhs: Self) -> Bool {
+        switch (lhs, rhs) {
+        case let (.resource(lhsFormula, lhsValue), .resource(rhsFormula, rhsValue)):
+            (lhsValue ?? lhsFormula.average) < (rhsValue ?? rhsFormula.average)
+        case let (.value(lhsValue, _), .value(rhsValue, _)):
+            lhsValue < rhsValue
+        case let (.resource(lhsFormula, lhsValue), .value(rhsValue, _)):
+            (lhsValue ?? lhsFormula.average) < rhsValue
+        case let (.value(lhsValue, _), .resource(rhsFormula, rhsValue)):
+            lhsValue < (rhsValue ?? rhsFormula.average)
+        }
+    }
+}
+
 /// Treasure awarded for defeating the creature.
 @RawRepresentableOptions
 public struct Treasure: CaseIterable, Codable, Equatable, Hashable, Sendable {
