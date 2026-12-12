@@ -6,6 +6,7 @@ import PackageDescription
 
 let package = Package(
     name: "FifthEdition",
+    defaultLocalization: "en",
     platforms: [
         .macOS(.v15),
     ],
@@ -30,6 +31,7 @@ let package = Package(
             ],
             resources: [
                 .copy("FifthEdition.docc"),
+                .copy("Localizable.xcstrings"),
             ],
         ),
         .testTarget(
