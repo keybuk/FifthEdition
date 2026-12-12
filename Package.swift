@@ -52,6 +52,7 @@ let package = Package(
             ],
             resources: [
                 .copy("FifthEditionUI.docc"),
+                .copy("Localizable.xcstrings"),
             ],
         ),
         .executableTarget(
