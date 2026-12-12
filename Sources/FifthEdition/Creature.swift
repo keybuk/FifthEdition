@@ -27,18 +27,6 @@ public struct Creature: Equatable, Hashable, Sendable {
         case special(String)
     }
 
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct ChallengeRating: Equatable, Hashable, Sendable {
-        @Init(label: "_")
-        public var cr: String
-
-        public var lair: String?
-        public var coven: String?
-        public var xp: Int?
-        public var xpLair: Int?
-        public var xpMythic: Int?
-    }
-
     public enum ConditionImmunity: Equatable, Hashable, Sendable {
         case condition(Condition)
         case conditional(Set<ConditionImmunity>, preNote: String? = nil, note: String? = nil, conditional: Bool? = nil)
@@ -201,8 +189,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var senses: [String]?
     public var passive: Passive?
     public var languages: Set<String>?
-    public var proficiencyBonus: String?
-    public var challengeRating: ChallengeRating?
+    public var challenge: Challenge?
 
     public var damageVulnerability: Set<DamageVulnerability>?
     public var damageResistance: Set<DamageResistance>?

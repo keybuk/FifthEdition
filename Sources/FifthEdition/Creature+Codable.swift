@@ -48,7 +48,7 @@ extension Creature: Codable {
         case passive
         case languages
         case proficiencyBonus = "pbNote"
-        case challengeRating = "cr"
+        case challenge = "cr"
         case damageVulnerability = "vulnerable"
         case damageResistance = "resist"
         case damageImmunity = "immune"
@@ -209,8 +209,17 @@ extension Creature: Codable {
         senses = try container.decodeIfPresent([String].self, forKey: .senses)
         passive = try container.decodeIfPresent(Passive.self, forKey: .passive)
         languages = try container.decodeIfPresent(Set<String>.self, forKey: .languages)
-        proficiencyBonus = try container.decodeIfPresent(String.self, forKey: .proficiencyBonus)
-        challengeRating = try container.decodeIfPresent(ChallengeRating.self, forKey: .challengeRating)
+        challenge = try container.decodeIfPresent(Challenge.self, forKey: .challenge)
+
+        // pbNote is a value stored in the Challenge type.
+        if let proficiencyBonus = try container.decodeIfPresent(ProficiencyBonus.self, forKey: .proficiencyBonus) {
+            if challenge != nil {
+                challenge?.proficiencyBonus = proficiencyBonus
+            } else {
+                challenge = Challenge(proficiencyBonus: proficiencyBonus)
+            }
+        }
+
         damageVulnerability = try container.decodeIfPresent(Set<DamageVulnerability>.self, forKey: .damageVulnerability)
         damageResistance = try container.decodeIfPresent(Set<DamageResistance>.self, forKey: .damageResistance)
         damageImmunity = try container.decodeIfPresent(Set<DamageImmunity>.self, forKey: .damageImmunity)
@@ -359,8 +368,10 @@ extension Creature: Codable {
         try container.encodeIfPresent(senses, forKey: .senses)
         try container.encodeIfPresent(passive, forKey: .passive)
         try container.encodeIfPresent(languages, forKey: .languages)
-        try container.encodeIfPresent(proficiencyBonus, forKey: .proficiencyBonus)
-        try container.encodeIfPresent(challengeRating, forKey: .challengeRating)
+        try container.encodeIfPresent(challenge?.proficiencyBonus, forKey: .proficiencyBonus)
+        if challenge?.encounter != nil || challenge?.lair != nil || challenge?.coven != nil {
+            try container.encodeIfPresent(challenge, forKey: .challenge)
+        }
         try container.encodeIfPresent(damageVulnerability, forKey: .damageVulnerability)
         try container.encodeIfPresent(damageResistance, forKey: .damageResistance)
         try container.encodeIfPresent(damageImmunity, forKey: .damageImmunity)
@@ -495,48 +506,6 @@ extension Creature.ArmorClass: Codable {
             try container.encodeIfPresent(from, forKey: .from)
             try container.encodeIfPresent(condition, forKey: .condition)
             try container.encodeIfPresent(braces, forKey: .braces)
-        }
-    }
-}
-
-extension Creature.ChallengeRating: Codable {
-    enum CodingKeys: String, CodingKey {
-        case cr
-        case lair
-        case coven
-        case xp
-        case xpLair
-        case xpMythic
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let container = try? decoder.singleValueContainer(),
-           let value = try? container.decode(String.self)
-        {
-            cr = value
-        } else {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            cr = try container.decode(String.self, forKey: .cr)
-            lair = try? container.decodeIfPresent(String.self, forKey: .lair)
-            coven = try? container.decodeIfPresent(String.self, forKey: .coven)
-            xp = try container.decodeIfPresent(Int.self, forKey: .xp)
-            xpLair = try? container.decodeIfPresent(Int.self, forKey: .xpLair)
-            xpMythic = try container.decodeIfPresent(Int.self, forKey: .xpMythic)
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        if lair == nil, coven == nil, xp == nil, xpLair == nil, xpMythic == nil {
-            var container = encoder.singleValueContainer()
-            try container.encode(cr)
-        } else {
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(cr, forKey: .cr)
-            try container.encodeIfPresent(lair, forKey: .lair)
-            try container.encodeIfPresent(coven, forKey: .coven)
-            try container.encodeIfPresent(xp, forKey: .xp)
-            try container.encodeIfPresent(xpLair, forKey: .xpLair)
-            try container.encodeIfPresent(xpMythic, forKey: .xpMythic)
         }
     }
 }
