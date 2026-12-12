@@ -67,6 +67,7 @@ public struct Creature: Codable, Equatable, Sendable {
         @Init(label: "_")
         public var type: Choice
 
+        public var typeHidden: Bool?
         public var swarmSize: Size?
         public var tags: Set<Tag>?
         public var sidekickType: SidekickType?
@@ -108,9 +109,9 @@ public struct Creature: Codable, Equatable, Sendable {
     }
 
     public enum HitPoints: Equatable, Sendable {
-        case hp(DiceNotation, givenAverage: Int? = nil)
-        case unrollable(formula: String, average: Int)
-        case special(String)
+        case hp(DiceNotation, givenAverage: Int? = nil, isTemporary: Bool = false)
+        case unrollable(formula: String, average: Int, isTemporary: Bool = false)
+        case special(String, isTemporary: Bool = false)
     }
 
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
@@ -158,6 +159,9 @@ public struct Creature: Codable, Equatable, Sendable {
         public var skills: [Skill: String] = [:]
 
         public var other: [[Skill: String]]?
+
+        // TODO: The schema allows any Entry here, but Entry can't decode strings yet.
+        public var special: String?
     }
 
     @MemberwiseInit(.public)
@@ -207,6 +211,7 @@ public struct Creature: Codable, Equatable, Sendable {
     public var sizeNote: String?
 
     public var type: CreatureType?
+    public var typeNote: String?
 
     public var alignment: Alignment?
     public var alignmentPrefix: String?

@@ -28,6 +28,7 @@ extension Creature {
         case size
         case sizeNote
         case type
+        case typeNote
         case alignment
         case alignmentPrefix
         case armorClass = "ac"
@@ -336,6 +337,7 @@ extension Creature.CreatureType.Choice: Codable {
 extension Creature.CreatureType: Codable {
     enum CodingKeys: String, CodingKey {
         case type
+        case typeHidden
         case swarmSize
         case tags
         case sidekickType
@@ -350,6 +352,7 @@ extension Creature.CreatureType: Codable {
         } else {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             type = try container.decode(Choice.self, forKey: .type)
+            typeHidden = try container.decodeIfPresent(Bool.self, forKey: .typeHidden)
             swarmSize = try container.decodeIfPresent(Tagged<Size>.self, forKey: .swarmSize)?.value
             tags = try container.decodeIfPresent(Set<Tag>.self, forKey: .tags)
             sidekickType = try container.decodeIfPresent(SidekickType.self, forKey: .sidekickType)
@@ -361,6 +364,7 @@ extension Creature.CreatureType: Codable {
 
     public func encode(to encoder: any Encoder) throws {
         if case let .type(value) = type,
+           typeHidden == nil,
            swarmSize == nil,
            tags == nil,
            sidekickType == nil,
@@ -373,6 +377,7 @@ extension Creature.CreatureType: Codable {
         } else {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(type, forKey: .type)
+            try container.encodeIfPresent(typeHidden, forKey: .typeHidden)
             try container.encodeIfPresent(Tagged(swarmSize), forKey: .swarmSize)
             try container.encodeIfPresent(tags, forKey: .tags)
             try container.encodeIfPresent(sidekickType, forKey: .sidekickType)
@@ -570,47 +575,54 @@ extension Creature.HitPoints: Codable {
     enum CodingKeys: String, CodingKey {
         case average
         case formula
+        case isTemporary
     }
 
     enum SpecialCodingKeys: String, CodingKey {
         case special
+        case isTemporary
     }
 
     public init(from decoder: any Decoder) throws {
         if let container = try? decoder.container(keyedBy: SpecialCodingKeys.self),
            let value = try? container.decode(String.self, forKey: .special)
         {
-            self = .special(value)
+            let isTemporary = try container.decodeIfPresent(Bool.self, forKey: .isTemporary) ?? false
+            self = .special(value, isTemporary: isTemporary)
         } else {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             let formula = try container.decode(String.self, forKey: .formula)
             let average = try container.decode(Int.self, forKey: .average)
+            let isTemporary = try container.decodeIfPresent(Bool.self, forKey: .isTemporary) ?? false
 
             if let notation = DiceNotation(formula) {
                 if average == notation.average {
-                    self = .hp(notation)
+                    self = .hp(notation, isTemporary: isTemporary)
                 } else {
-                    self = .hp(notation, givenAverage: average)
+                    self = .hp(notation, givenAverage: average, isTemporary: isTemporary)
                 }
             } else {
-                self = .unrollable(formula: formula, average: average)
+                self = .unrollable(formula: formula, average: average, isTemporary: isTemporary)
             }
         }
     }
 
     public func encode(to encoder: any Encoder) throws {
         switch self {
-        case let .hp(notation, givenAverage):
+        case let .hp(notation, givenAverage, isTemporary):
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode("\(notation)", forKey: .formula)
             try container.encode(givenAverage ?? notation.average, forKey: .average)
-        case let .unrollable(formula, average):
+            try container.encodeIfPresent(isTemporary ? true : nil, forKey: .isTemporary)
+        case let .unrollable(formula, average, isTemporary):
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(formula, forKey: .formula)
             try container.encode(average, forKey: .average)
-        case let .special(special):
+            try container.encodeIfPresent(isTemporary ? true : nil, forKey: .isTemporary)
+        case let .special(special, isTemporary):
             var container = encoder.container(keyedBy: SpecialCodingKeys.self)
             try container.encode(special, forKey: .special)
+            try container.encodeIfPresent(isTemporary ? true : nil, forKey: .isTemporary)
         }
     }
 }
@@ -721,7 +733,7 @@ extension Creature.SkillSet: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         for key in container.allKeys {
-            if key.stringValue == "other" {
+            if key.stringValue == "other" || key.stringValue == "special" {
                 continue
             }
 
@@ -748,6 +760,8 @@ extension Creature.SkillSet: Codable {
                 )
             }
         }
+
+        special = try container.decodeIfPresent(String.self, forKey: CodingKeys(stringValue: "special"))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -767,6 +781,8 @@ extension Creature.SkillSet: Codable {
                 }
             }
         }
+
+        try container.encodeIfPresent(special, forKey: CodingKeys(stringValue: "special"))
     }
 }
 
