@@ -5,6 +5,7 @@
 //  Created by Scott James Remnant on 12/25/25.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
@@ -353,7 +354,9 @@ struct CreatureCodableTests {
             """,
             value: Creature(
                 name: "Fat Stig",
-                shortName: .name("Stig"),
+                shortNameForm: .custom("Stig"),
+                isNamedCreature: true,
+                isNPC: true,
                 source: "TG",
                 sidekick: .init(level: 9, type: .expert, tags: ["driver"]),
                 size: .init(.large, note: "from eating"),
@@ -385,8 +388,6 @@ struct CreatureCodableTests {
                 attachedItems: [
                     "racing suit|TG",
                 ],
-                isNamedCreature: true,
-                isNPC: true,
                 hasToken: true,
                 token: .init(name: "The Stig", source: "TG"),
                 tokenCredit: "BBC",
@@ -430,6 +431,8 @@ struct CreatureCodableTests {
             """,
             value: Creature(
                 name: "Talkie Toaster",
+                isNamedCreature: true,
+                isNPC: true,
                 source: "RD",
                 size: [.tiny],
                 type: [.construct],
@@ -442,8 +445,6 @@ struct CreatureCodableTests {
                 summonedBySpellLevel: 6,
                 summonedByClass: "Artificer|EFA",
                 summonedScaleByPlayerLevel: true,
-                isNamedCreature: true,
-                isNPC: true,
             ),
         )
     }
@@ -742,26 +743,28 @@ struct CreatureCodableTests {
                             challenge: Creature.Challenge(proficiencyBonus: .bonus(2))),
         )
     }
-}
 
-struct CreatureShortNameCodableTests {
     @Test
-    func Name() throws {
-        try testCodable(
-            json: """
-            "name"
-            """,
-            value: Creature.ShortName.name("name"),
-        )
+    func `Creature without name throws`() {
+        let json = """
+        {
+            "source": "XMM"
+        }
+        """
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Creature.self, from: #require(json.data(using: .utf8)))
+        }
     }
 
     @Test
-    func `Use (full) name`() throws {
-        try testCodable(
-            json: """
-            true
-            """,
-            value: Creature.ShortName.useName,
-        )
+    func `Creature without source throws`() {
+        let json = """
+        {
+            "name": "Gremlin"
+        }
+        """
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Creature.self, from: #require(json.data(using: .utf8)))
+        }
     }
 }
