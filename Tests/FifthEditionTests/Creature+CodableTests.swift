@@ -100,6 +100,12 @@ struct CreatureCodableTests {
                     "Undercommon"
                 ],
                 "cr": "5",
+                "resource": [
+                    {
+                        "name": "Sorcery Points",
+                        "value": 5
+                    }
+                ],
                 "initiative": {
                     "proficiency": 1
                 },
@@ -202,6 +208,7 @@ struct CreatureCodableTests {
                 passivePerception: 16,
                 languages: [.common, .undercommon],
                 challenge: 5,
+                resources: ["Sorcery Points": 5],
                 damageImmunities: [
                     .damage(.cold),
                     .damage(.poison),

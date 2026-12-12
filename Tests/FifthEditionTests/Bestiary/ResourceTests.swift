@@ -109,6 +109,63 @@ struct HabitatRawRepresentableTests {
     }
 }
 
+struct ResourceComparableTests {
+    @Test
+    func `resource(:_) compare by average`() {
+        #expect(Resource.resource(DiceNotation(.d6, count: 4, modifier: 10))
+            < Resource.resource(DiceNotation(.d8, count: 4, modifier: 10)))
+    }
+
+    @Test
+    func `resource(:_) compare by average uses value`() {
+        #expect(Resource.resource(DiceNotation(.d6, count: 4, modifier: 10), value: 14)
+            < Resource.resource(DiceNotation(.d6, count: 4, modifier: 10)))
+    }
+
+    @Test
+    func `value(:_) compare by average`() {
+        #expect(Resource.value(14, formula: "coin toss") < Resource.value(15, formula: "coin toss"))
+    }
+
+    @Test
+    func `resource(:_) compare to value(:_) by average`() {
+        #expect(Resource.resource(DiceNotation(.d6, count: 4, modifier: 10))
+            < Resource.value(25, formula: "coin toss"))
+    }
+
+    @Test
+    func `resource(:_) compare to value(:_) by given value`() {
+        #expect(Resource.resource(DiceNotation(.d6, count: 4, modifier: 10), value: 14)
+            < Resource.value(15, formula: "coin toss"))
+    }
+
+    @Test
+    func `value(:_) compare to resource(:_) by average`() {
+        #expect(Resource.value(20, formula: "coin toss") <
+            Resource.resource(DiceNotation(.d6, count: 4, modifier: 10)))
+    }
+
+    @Test
+    func `value(:_) compare to resource(:_) by given value`() {
+        #expect(Resource.value(10, formula: "coin toss") <
+            Resource.resource(DiceNotation(.d6, count: 4, modifier: 10), value: 14))
+    }
+}
+
+struct ResourceInitTests {
+    @Test
+    func `init(integerLiteral:) sets value`() {
+        let resource: Resource = 10
+        #expect(resource == .value(10))
+    }
+
+    @Test
+    func `init(stringLiteral:) sets resource`() {
+        let resource: Resource = "4d6 + 10"
+        #expect(resource == .resource(DiceNotation(.d6, count: 4, modifier: 10)))
+    }
+}
+
 struct TreasureCodableTests {
     @Test(arguments: Treasure.allCases)
     func `Treasure encodes rawValue`(treasure: Treasure) throws {
