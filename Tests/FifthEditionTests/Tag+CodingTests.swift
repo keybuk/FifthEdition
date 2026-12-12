@@ -1,5 +1,5 @@
 //
-//  Enum+CodableTests.swift
+//  Tag+CodingTests.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 12/29/25.
@@ -27,7 +27,8 @@ struct DamageTagCodableTests {
             json: """
             "\(tag)"
             """,
-            value: Tagged(damage),
+            value: damage,
+            configuration: .tag,
         )
     }
 
@@ -40,10 +41,11 @@ struct DamageTagCodableTests {
                 "S"
             ]
             """,
-            value: TagSet<Damage>([
+            value: Set<Damage>([
                 .bludgeoning,
                 .slashing,
             ]),
+            configuration: .tag,
         )
     }
 }
@@ -65,7 +67,8 @@ struct LanguageTagCodableTests {
             json: """
             "\(tag)"
             """,
-            value: Tagged(languageTag),
+            value: languageTag,
+            configuration: .tag,
         )
     }
 
@@ -78,10 +81,11 @@ struct LanguageTagCodableTests {
                 "TP"
             ]
             """,
-            value: TagSet<LanguageTag>([
+            value: Set<LanguageTag>([
                 .languagesKnownInLife,
                 .telepathy,
             ]),
+            configuration: .tag,
         )
     }
 }
@@ -103,7 +107,8 @@ struct MiscTagCodableTests {
             json: """
             "\(tag)"
             """,
-            value: Tagged(miscTag),
+            value: miscTag,
+            configuration: .tag,
         )
     }
 
@@ -116,37 +121,39 @@ struct MiscTagCodableTests {
                 "CUR"
             ]
             """,
-            value: TagSet<MiscTag>([
+            value: Set<MiscTag>([
                 .hasAreasOfEffect,
                 .inflictsCurse,
             ]),
+            configuration: .tag,
         )
     }
 }
 
-struct SpellcastingTypeCodableTests {
-    @Test(arguments: SpellcastingType.allCases)
-    func `Spellcasting types`(_ spellcastingType: SpellcastingType) throws {
+struct SpellcastingTagCodableTests {
+    @Test(arguments: SpellcastingTag.allCases)
+    func `Spellcasting tags`(_ spellcastingTag: SpellcastingTag) throws {
         try testCodable(
             json: """
-            "\(spellcastingType.rawValue)"
+            "\(spellcastingTag.rawValue)"
             """,
-            value: spellcastingType,
+            value: spellcastingTag,
         )
     }
 
-    @Test(arguments: SpellcastingType.tags)
-    func `Tagged spellcasting types`(spellcastingType: SpellcastingType, tag: String) throws {
+    @Test(arguments: SpellcastingTag.tags)
+    func `Tagged spellcasting tags`(spellcastingTag: SpellcastingTag, tag: String) throws {
         try testCodable(
             json: """
             "\(tag)"
             """,
-            value: Tagged(spellcastingType),
+            value: spellcastingTag,
+            configuration: .tag,
         )
     }
 
     @Test
-    func `Tagged spellcasting types set`() throws {
+    func `Tagged spellcasting tags set`() throws {
         try testCodable(
             json: """
             [
@@ -154,10 +161,11 @@ struct SpellcastingTypeCodableTests {
                 "I",
             ]
             """,
-            value: TagSet<SpellcastingType>([
+            value: Set<SpellcastingTag>([
                 .innate,
                 .psionics,
             ]),
+            configuration: .tag,
         )
     }
 }

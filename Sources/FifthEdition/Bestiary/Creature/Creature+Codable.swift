@@ -271,15 +271,23 @@ extension Creature: Codable {
         soundClip = try container.decodeIfPresent(MediaHref.self, forKey: .soundClip)
         dragonColor = try container.decodeIfPresent(DragonColor.self, forKey: .dragonColor)
         dragonAge = try container.decodeIfPresent(DragonAge.self, forKey: .dragonAge)
-        traitTags = try container.decodeIfPresent(Set<TraitTag>.self, forKey: .traitTags)
-        actionTags = try container.decodeIfPresent(Set<ActionTag>.self, forKey: .actionTags)
-        languageTags = try container.decodeIfPresent(TagSet<LanguageTag>.self, forKey: .languageTags)
+        traitTags = try container.decodeIfPresent(Set<TraitTag>.self, forKey: .traitTags) ?? []
+        actionTags = try container.decodeIfPresent(Set<ActionTag>.self, forKey: .actionTags) ?? []
+        languageTags = try container.decodeIfPresent(Set<LanguageTag>.self,
+                                                     forKey: .languageTags,
+                                                     configuration: .tag) ?? []
         senseTags = try container.decodeIfPresent(Set<FifthEdition.Sense>.self, forKey: .senseTags) ?? []
-        spellcastingTags = try container.decodeIfPresent(TagSet<SpellcastingType>.self, forKey: .spellcastingTags)
-        damageDealt = try container.decodeIfPresent(TagSet<Damage>.self, forKey: .damageDealt)
-        damageDealtSpell = try container.decodeIfPresent(TagSet<Damage>.self, forKey: .damageDealtSpell)
-        damageDealtLegendary = try container.decodeIfPresent(TagSet<Damage>.self, forKey: .damageDealtLegendary)
-        miscTags = try container.decodeIfPresent(TagSet<MiscTag>.self, forKey: .miscTags)
+        spellcastingTags = try container.decodeIfPresent(Set<SpellcastingTag>.self,
+                                                         forKey: .spellcastingTags,
+                                                         configuration: .tag) ?? []
+        damageDealt = try container.decodeIfPresent(Set<Damage>.self, forKey: .damageDealt, configuration: .tag) ?? []
+        damageDealtSpell = try container.decodeIfPresent(Set<Damage>.self,
+                                                         forKey: .damageDealtSpell,
+                                                         configuration: .tag) ?? []
+        damageDealtLegendary = try container.decodeIfPresent(Set<Damage>.self,
+                                                             forKey: .damageDealtLegendary,
+                                                             configuration: .tag) ?? []
+        miscTags = try container.decodeIfPresent(Set<MiscTag>.self, forKey: .miscTags, configuration: .tag) ?? []
         attachedItems = try container.decodeIfPresent(Set<String>.self, forKey: .attachedItems) ?? []
         conditionInflict = try container.decodeIfPresent(Set<Condition>.self, forKey: .conditionInflict) ?? []
         conditionInflictLegendary = try container.decodeIfPresent(Set<Condition>.self,
@@ -431,15 +439,25 @@ extension Creature: Codable {
         try container.encodeIfPresent(soundClip, forKey: .soundClip)
         try container.encodeIfPresent(dragonColor, forKey: .dragonColor)
         try container.encodeIfPresent(dragonAge, forKey: .dragonAge)
-        try container.encodeIfPresent(traitTags, forKey: .traitTags)
-        try container.encodeIfPresent(actionTags, forKey: .actionTags)
-        try container.encodeIfPresent(languageTags, forKey: .languageTags)
+        try container.encodeIfPresent(!traitTags.isEmpty ? traitTags : nil, forKey: .traitTags)
+        try container.encodeIfPresent(!actionTags.isEmpty ? actionTags : nil, forKey: .actionTags)
+        try container.encodeIfPresent(!languageTags.isEmpty ? languageTags : nil,
+                                      forKey: .languageTags,
+                                      configuration: .tag)
         try container.encodeIfPresent(!senseTags.isEmpty ? senseTags : nil, forKey: .senseTags)
-        try container.encodeIfPresent(spellcastingTags, forKey: .spellcastingTags)
-        try container.encodeIfPresent(damageDealt, forKey: .damageDealt)
-        try container.encodeIfPresent(damageDealtSpell, forKey: .damageDealtSpell)
-        try container.encodeIfPresent(damageDealtLegendary, forKey: .damageDealtLegendary)
-        try container.encodeIfPresent(miscTags, forKey: .miscTags)
+        try container.encodeIfPresent(!spellcastingTags.isEmpty ? spellcastingTags : nil,
+                                      forKey: .spellcastingTags,
+                                      configuration: .tag)
+        try container.encodeIfPresent(!damageDealt.isEmpty ? damageDealt : nil,
+                                      forKey: .damageDealt,
+                                      configuration: .tag)
+        try container.encodeIfPresent(!damageDealtSpell.isEmpty ? damageDealtSpell : nil,
+                                      forKey: .damageDealtSpell,
+                                      configuration: .tag)
+        try container.encodeIfPresent(!damageDealtLegendary.isEmpty ? damageDealtLegendary : nil,
+                                      forKey: .damageDealtLegendary,
+                                      configuration: .tag)
+        try container.encodeIfPresent(!miscTags.isEmpty ? miscTags : nil, forKey: .miscTags, configuration: .tag)
         try container.encodeIfPresent(!attachedItems.isEmpty ? attachedItems : nil, forKey: .attachedItems)
         try container.encodeIfPresent(!conditionInflict.isEmpty ? conditionInflict : nil, forKey: .conditionInflict)
         try container.encodeIfPresent(

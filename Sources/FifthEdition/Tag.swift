@@ -1,5 +1,5 @@
 //
-//  Enum.swift
+//  Tag.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 12/29/25.
@@ -26,21 +26,21 @@ public enum LanguageTag: String, CaseIterable, Codable, Sendable {
     case abyssal
     case aquan
     case auran
-    case common
     case celestial
+    case common
     case commonSignLanguage = "Common Sign Language"
-    case dwarvish
-    case draconic
     case deepSpeech = "Deep Speech"
+    case draconic
     case druidic
+    case dwarvish
     case elvish
-    case gnomish
     case giant
-    case goblin
     case gith
+    case gnomish
+    case goblin
     case halfling
-    case infernal
     case ignan
+    case infernal
     case orc
     case primordial
     case sylvan
@@ -64,7 +64,7 @@ public enum MiscTag: String, CaseIterable, Codable, Sendable {
     case hasThrownWeapons = "Has Thrown Weapons"
 }
 
-public enum SpellcastingType: String, CaseIterable, Codable, Sendable {
+public enum SpellcastingTag: String, CaseIterable, Codable, Sendable {
     case psionics
     case innate
     case formOnly = "Form Only"

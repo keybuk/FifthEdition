@@ -708,17 +708,17 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Color, if creature is a dragon.
     public var dragonColor: DragonColor?
 
-    public var spellcastingTags: TagSet<SpellcastingType>?
-    public var traitTags: Set<TraitTag>?
-    public var actionTags: Set<ActionTag>?
+    public var spellcastingTags: Set<SpellcastingTag> = []
+    public var traitTags: Set<TraitTag> = []
+    public var actionTags: Set<ActionTag> = []
 
     public var senseTags: Set<FifthEdition.Sense> = []
-    public var languageTags: TagSet<LanguageTag>?
-    public var miscTags: TagSet<MiscTag>?
+    public var languageTags: Set<LanguageTag> = []
+    public var miscTags: Set<MiscTag> = []
 
-    public var damageDealt: TagSet<Damage>?
-    public var damageDealtSpell: TagSet<Damage>?
-    public var damageDealtLegendary: TagSet<Damage>?
+    public var damageDealt: Set<Damage> = []
+    public var damageDealtSpell: Set<Damage> = []
+    public var damageDealtLegendary: Set<Damage> = []
 
     public var conditionInflict: Set<Condition> = []
     public var conditionInflictLegendary: Set<Condition> = []
