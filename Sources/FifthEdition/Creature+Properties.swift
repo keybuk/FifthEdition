@@ -43,13 +43,6 @@ public extension Creature {
     }
 }
 
-public extension Creature.SkillSet {
-    subscript(_ skill: Skill) -> String? {
-        get { skills[skill] }
-        set { skills[skill] = newValue }
-    }
-}
-
 public extension Creature.ToolSet {
     subscript(_ tool: Tool) -> String? {
         get { tools[tool] }

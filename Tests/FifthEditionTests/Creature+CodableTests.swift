@@ -183,21 +183,23 @@ struct CreatureCodableTests {
                     ],
                     canHover: true,
                 ),
-                initiative: .init(proficiency: .proficient),
-                str: .score(16),
-                dex: .score(16),
-                con: .score(16),
-                int: .score(16),
-                wis: .score(16),
-                cha: .score(16),
-                save: .init(str: "+4", cha: "+5"),
-                skill: .init([
-                    .arcana: "+3",
-                    .nature: "+5",
-                    .perception: "+7",
-                ]),
+                abilities: [
+                    .strength: 16,
+                    .dexterity: 16,
+                    .constitution: 16,
+                    .intelligence: 16,
+                    .wisdom: 16,
+                    .charisma: 16,
+                ],
+                savingThrows: [.strength: 4, .charisma: 5],
+                skills: [
+                    .arcana: 3,
+                    .nature: 5,
+                    .perception: 7,
+                ],
+                initiative: .proficiency(.proficient),
                 senses: ["darkvision 60 ft."],
-                passive: .score(16),
+                passivePerception: 16,
                 languages: ["Common", "Undercommon"],
                 challenge: 5,
                 damageImmunity: [
@@ -353,12 +355,12 @@ struct CreatureCodableTests {
                 armorClass: [.obtained(16, from: ["racing suit"])],
                 hitPoints: .special("some say he is immortal"),
                 speed: .varies,
-                initiative: .init(advantage: .advantage),
                 tool: .init([
                     .vehicles: "proficient",
                     .vehiclesLand: "expertise",
                 ]),
-                passive: .special("10 + (PB × 2)"),
+                initiative: .advantage(.advantage),
+                passivePerception: "10 + (PB × 2)",
                 challenge: .init(proficiencyBonus: 10),
                 damageVulnerability: [
                     .damage(.poison),
@@ -731,31 +733,6 @@ struct CreatureCodableTests {
                             size: Creature.Sizes(.small),
                             type: Creature.Types(.monstrosity),
                             challenge: Creature.Challenge(proficiencyBonus: .bonus(2))),
-        )
-    }
-}
-
-struct CreatureAbilityScoreCodableTests {
-    @Test
-    func `Ability score`() throws {
-        try testCodable(
-            json: """
-            16
-            """,
-            value: Creature.AbilityScore.score(16),
-        )
-    }
-
-    @Test
-    func `Special ability score`() throws {
-        // This doesn't appear anywhere in the bestiary, but is valid in the schema.
-        try testCodable(
-            json: """
-            {
-                "special": "same as player"
-            }
-            """,
-            value: Creature.AbilityScore.special("same as player"),
         )
     }
 }
@@ -1377,118 +1354,6 @@ struct CreatureHitPointsCodableTests {
     }
 }
 
-struct CreatureInitiativeCodableTests {
-    @Test
-    func `Initiative value`() throws {
-        try testCodable(
-            json: """
-            {
-                "initiative": 12
-            }
-            """,
-            value: Creature.Initiative(
-                initiative: 12,
-            ),
-        )
-    }
-
-    @Test
-    func `Proficiency value`() throws {
-        try testCodable(
-            json: """
-            {
-                "proficiency": 1
-            }
-            """,
-            value: Creature.Initiative(
-                proficiency: .proficient,
-            ),
-        )
-    }
-
-    @Test
-    func Advantage() throws {
-        try testCodable(
-            json: """
-            {
-                "advantageMode": "adv"
-            }
-            """,
-            value: Creature.Initiative(
-                advantage: .advantage,
-            ),
-        )
-    }
-
-    @Test
-    func Disadvantage() throws {
-        try testCodable(
-            json: """
-            {
-                "advantageMode": "dis"
-            }
-            """,
-            value: Creature.Initiative(
-                advantage: .disadvantage,
-            ),
-        )
-    }
-
-    @Test
-    func `Raw value`() throws {
-        // This doesn't appear anywhere in the bestiary, but is valid in the schema.
-        try testCodable(
-            json: """
-            12
-            """,
-            value: Creature.Initiative(
-                initiative: 12,
-            ),
-        )
-    }
-}
-
-struct CreaturePassiveCodableTests {
-    @Test
-    func `Passive score`() throws {
-        try testCodable(
-            json: """
-            16
-            """,
-            value: Creature.Passive.score(16),
-        )
-    }
-
-    @Test
-    func `Special passive score`() throws {
-        // Unlike other specials, this is just a string instead of an integer.
-        try testCodable(
-            json: """
-            "can't see"
-            """,
-            value: Creature.Passive.special("can't see"),
-        )
-    }
-}
-
-struct CreatureSaveCodableTests {
-    @Test
-    func `Saving throws`() throws {
-        try testCodable(
-            json: """
-            {
-                "str": "+5",
-                "con": "+3",
-            }
-            """,
-            value: Creature.Save(
-                str: "+5",
-                con: "+3",
-            ),
-        )
-    }
-}
-
 struct CreatureShortNameCodableTests {
     @Test
     func Name() throws {
@@ -1507,74 +1372,6 @@ struct CreatureShortNameCodableTests {
             true
             """,
             value: Creature.ShortName.useName,
-        )
-    }
-}
-
-struct CreatureSkillSetCodableTests {
-    @Test
-    func `Skill set`() throws {
-        try testCodable(
-            json: """
-            {
-                "deception": "+5",
-                "perception": "+4",
-                "stealth": "+3"
-            }
-            """,
-            value: Creature.SkillSet([
-                .deception: "+5",
-                .perception: "+4",
-                .stealth: "+3",
-            ]),
-        )
-    }
-
-    @Test
-    func `Skill set with choices`() throws {
-        try testCodable(
-            json: """
-            {
-                "deception": "+5",
-                "perception": "+4",
-                "other": [
-                    {
-                        "oneOf": {
-                            "arcana": "+7",
-                            "history": "+7",
-                            "nature": "+7",
-                            "religion": "+7"
-                        }
-                    }
-                ]
-            }
-            """,
-            value: Creature.SkillSet(
-                [
-                    .deception: "+5",
-                    .perception: "+4",
-                ],
-                other: [
-                    [
-                        .arcana: "+7",
-                        .history: "+7",
-                        .nature: "+7",
-                        .religion: "+7",
-                    ],
-                ],
-            ),
-        )
-    }
-
-    @Test
-    func `Special skill set`() throws {
-        try testCodable(
-            json: """
-            {
-                "special": "You have proficiency in {@skill Stealth|XPHB}."
-            }
-            """,
-            value: Creature.SkillSet(special: "You have proficiency in {@skill Stealth|XPHB}."),
         )
     }
 }

@@ -154,55 +154,6 @@ struct CreatureUidTests {
     }
 }
 
-struct CreatureSkillSetSubscriptTests {
-    @Test
-    func `skill[]`() {
-        let skill = Creature.SkillSet([
-            .deception: "+5",
-            .perception: "+4",
-        ])
-        #expect(skill[.deception] == "+5")
-    }
-
-    @Test
-    func `skill[] returns nil if unset`() {
-        let skill = Creature.SkillSet([
-            .deception: "+5",
-            .perception: "+4",
-        ])
-        #expect(skill[.nature] == nil)
-    }
-
-    @Test
-    func `skill[] sets unset skill`() {
-        var skill = Creature.SkillSet([
-            .deception: "+5",
-            .perception: "+4",
-        ])
-        skill[.nature] = "+2"
-
-        #expect(skill.skills == [
-            .deception: "+5",
-            .perception: "+4",
-            .nature: "+2",
-        ])
-    }
-
-    @Test
-    func `skill[] updates skill`() {
-        var skill = Creature.SkillSet([
-            .deception: "+5",
-            .perception: "+4",
-        ])
-        skill[.perception] = "+2"
-
-        #expect(skill.skills == [
-            .deception: "+5",
-            .perception: "+2",
-        ])
-    }
-}
-
 struct CreatureToolSetSubscriptTests {
     @Test
     func `tool[]`() {

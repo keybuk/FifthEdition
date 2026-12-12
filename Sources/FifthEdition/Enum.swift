@@ -154,42 +154,12 @@ public enum MiscTag: String, CaseIterable, Codable, Sendable {
     case hasThrownWeapons = "Has Thrown Weapons"
 }
 
-public enum SavingThrow: String, CaseIterable, Codable, Sendable {
-    case strength
-    case constitution
-    case dexterity
-    case intelligence
-    case wisdom
-    case charisma
-}
-
 public enum Sense: String, CaseIterable, Codable, Sendable {
     case blindsight
     case darkvision
     case superiorDarkvision
     case tremorsense
     case truesight
-}
-
-public enum Skill: String, CaseIterable, Codable, Sendable {
-    case acrobatics
-    case animalHandling = "animal handling"
-    case arcana
-    case athletics
-    case deception
-    case history
-    case insight
-    case intimidation
-    case investigation
-    case medicine
-    case nature
-    case perception
-    case performance
-    case persuasion
-    case religion
-    case sleightOfHand = "sleight of hand"
-    case stealth
-    case survival
 }
 
 public enum SpellcastingType: String, CaseIterable, Codable, Sendable {
