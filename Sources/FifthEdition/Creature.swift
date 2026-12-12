@@ -8,7 +8,7 @@
 import MemberwiseInit
 
 @MemberwiseInit(.public, _optionalsDefaultNil: true)
-public struct Creature: Codable, Equatable, Hashable, Sendable {
+public struct Creature: Equatable, Hashable, Sendable {
     public enum AbilityScore: Equatable, Hashable, Sendable {
         case score(Int)
         case special(String)
