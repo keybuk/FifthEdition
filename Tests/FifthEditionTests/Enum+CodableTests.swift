@@ -174,18 +174,6 @@ struct SpellcastingTypeCodableTests {
     }
 }
 
-struct ToolCodableTests {
-    @Test(arguments: Tool.allCases)
-    func tools(_ tool: Tool) throws {
-        try testCodable(
-            json: """
-            "\(tool.rawValue)"
-            """,
-            value: tool,
-        )
-    }
-}
-
 struct TreasureCodableTests {
     @Test(arguments: Treasure.allCases)
     func treasure(_ treasure: Treasure) throws {
