@@ -1,5 +1,5 @@
 //
-//  Enum+TagCoding.swift
+//  Tag+Coding.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 12/29/25.
@@ -75,8 +75,8 @@ extension MiscTag: TagCoding {
     ]
 }
 
-extension SpellcastingType: TagCoding {
-    public static let tags: [(SpellcastingType, String)] = [
+extension SpellcastingTag: TagCoding {
+    public static let tags: [(SpellcastingTag, String)] = [
         (.psionics, "P"),
         (.innate, "I"),
         (.formOnly, "F"),
