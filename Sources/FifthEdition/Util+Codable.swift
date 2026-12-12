@@ -7,65 +7,6 @@
 //  Derived from schema/site/util.json
 //  Version: 1.17.37
 
-extension Alignment: Codable {
-    public init(from decoder: any Decoder) throws {
-        var alignment = Self()
-
-        let container = try decoder.singleValueContainer()
-        for value in try container.decode([String].self) {
-            switch value {
-            case "L": alignment.insert(.lawful)
-            case "C": alignment.insert(.chaotic)
-            case "NX": alignment.insert(.neutralLawfulChaotic)
-            case "NY": alignment.insert(.neutralGoodEvil)
-            case "N": alignment.insert(.neutral)
-            case "G": alignment.insert(.good)
-            case "E": alignment.insert(.evil)
-            case "U": alignment = .unaligned
-            case "A": alignment = .any
-            default:
-                throw DecodingError.dataCorruptedError(
-                    in: container,
-                    debugDescription: "Unexpected alignment '\(value)'",
-                )
-            }
-        }
-
-        rawValue = alignment.rawValue
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.unkeyedContainer()
-        if self == .any {
-            try container.encode("A")
-        } else if self == .unaligned {
-            try container.encode("U")
-        } else {
-            if contains(.lawful) {
-                try container.encode("L")
-            }
-            if contains(.chaotic) {
-                try container.encode("C")
-            }
-            if contains(.neutralLawfulChaotic) {
-                try container.encode("NX")
-            }
-            if contains(.neutralGoodEvil) {
-                try container.encode("NY")
-            }
-            if contains(.neutral) {
-                try container.encode("N")
-            }
-            if contains(.good) {
-                try container.encode("G")
-            }
-            if contains(.evil) {
-                try container.encode("E")
-            }
-        }
-    }
-}
-
 extension Proficiency: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -205,40 +146,6 @@ extension Speed: Codable {
             try container.encodeIfPresent(choose, forKey: .choose)
             try container.encodeIfPresent(alternate, forKey: .alternate)
             try container.encodeIfPresent(hidden, forKey: .hidden)
-        }
-    }
-}
-
-extension Tag: Codable {
-    enum CodingKeys: String, CodingKey {
-        case tag
-        case prefix
-        case prefixHidden
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let value = try? decoder.singleValueContainer().decode(String.self) {
-            self = .tag(value)
-        } else {
-            let values = try decoder.container(keyedBy: CodingKeys.self)
-            self = try .prefixed(
-                values.decode(String.self, forKey: .tag),
-                prefix: values.decode(String.self, forKey: .prefix),
-                prefixHidden: values.decodeIfPresent(Bool.self, forKey: .prefixHidden),
-            )
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        switch self {
-        case let .tag(value):
-            var container = encoder.singleValueContainer()
-            try container.encode(value)
-        case let .prefixed(tag, prefix, prefixHidden):
-            var values = encoder.container(keyedBy: CodingKeys.self)
-            try values.encode(tag, forKey: .tag)
-            try values.encode(prefix, forKey: .prefix)
-            try values.encodeIfPresent(prefixHidden, forKey: .prefixHidden)
         }
     }
 }

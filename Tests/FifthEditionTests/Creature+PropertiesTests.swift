@@ -8,44 +8,6 @@
 import Testing
 @testable import FifthEdition
 
-struct CreatureGridSquaresTests {
-    @Test(arguments: Size.allCases)
-    func `grid squares`(_ size: Size) {
-        let creature = Creature(
-            name: "\(size.rawValue.uppercased()) Monster",
-            source: "XMM",
-            size: [size],
-        )
-        switch size {
-        case .tiny: #expect(creature.gridSquares == 1)
-        case .small: #expect(creature.gridSquares == 1)
-        case .medium: #expect(creature.gridSquares == 1)
-        case .large: #expect(creature.gridSquares == 2)
-        case .huge: #expect(creature.gridSquares == 3)
-        case .gargantuan: #expect(creature.gridSquares == 4)
-        }
-    }
-
-    @Test
-    func `gridSquares returns 1 when no size`() {
-        let creature = Creature(
-            name: "Sizeless Monster",
-            source: "XMM",
-        )
-        #expect(creature.gridSquares == 1)
-    }
-
-    @Test
-    func `gridSquares returns smallest size`() {
-        let creature = Creature(
-            name: "Growing Monster",
-            source: "XMM",
-            size: [.large, .huge, .gargantuan],
-        )
-        #expect(creature.gridSquares == 2)
-    }
-}
-
 struct CreatureTokenNameTests {
     @Test
     func `token name`() {

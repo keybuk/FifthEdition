@@ -26,7 +26,7 @@ struct CreatureCodableTests {
                 name: "Gremlin",
                 source: "XDMG",
                 size: [.small],
-                type: .init(.type(.monstrosity)),
+                type: [.monstrosity],
             ),
         )
     }
@@ -172,8 +172,8 @@ struct CreatureCodableTests {
                 otherSources: [.init("MM", page: .number(38))],
                 referenceSources: ["XMM"],
                 size: [.huge],
-                type: .init(.type(.undead)),
-                alignment: .alignment([.chaotic, .evil]),
+                type: [.undead],
+                alignment: [.chaoticEvil],
                 armorClass: [.ac(20)],
                 hitPoints: .hp(DiceNotation(.d8, count: 10, modifier: 10)),
                 speed: .init(
@@ -346,17 +346,10 @@ struct CreatureCodableTests {
                 name: "Fat Stig",
                 shortName: .name("Stig"),
                 source: "TG",
-                level: 9,
-                size: [.large],
-                sizeNote: "from eating",
-                type: .init(
-                    .type(.humanoid),
-                    tags: [.tag("human")],
-                    sidekickType: .expert,
-                    sidekickTags: [.tag("driver")],
-                ),
-                alignment: .alignment([.neutral]),
-                alignmentPrefix: "usually",
+                sidekick: .init(level: 9, type: .expert, tags: ["driver"]),
+                size: .init(.large, note: "from eating"),
+                type: .init(.humanoid, tags: ["human"]),
+                alignment: .init(.neutral, prefix: "usually"),
                 armorClass: [.obtained(16, from: ["racing suit"])],
                 hitPoints: .special("some say he is immortal"),
                 speed: .varies,
@@ -430,8 +423,8 @@ struct CreatureCodableTests {
                 name: "Talkie Toaster",
                 source: "RD",
                 size: [.tiny],
-                type: .init(.type(.construct)),
-                alignment: .alignment([.chaotic, .evil]),
+                type: [.construct],
+                alignment: [.chaoticEvil],
                 armorClass: [.ac(15)],
                 hitPoints: .hp(DiceNotation(.d6, count: 2, modifier: 10)),
                 speed: .init([.walk: .speed(0)]),
@@ -443,6 +436,255 @@ struct CreatureCodableTests {
                 isNamedCreature: true,
                 isNPC: true,
             ),
+        )
+    }
+
+    @Test
+    func `Creature encodes multiple sizes in array`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "XMM",
+                "size": [
+                    "S",
+                    "M"
+                ],
+                "type": "monstrosity"
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "XMM",
+                            size: Creature.Sizes([.small, .medium]),
+                            type: Creature.Types(.monstrosity)),
+        )
+    }
+
+    @Test
+    func `Creature encodes size note`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "XMM",
+                "size": [
+                    "S"
+                ],
+                "sizeNote": "or larger",
+                "type": "monstrosity"
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "XMM",
+                            size: Creature.Sizes(.small,
+                                                 note: "or larger"),
+                            type: Creature.Types(.monstrosity)),
+        )
+    }
+
+    @Test
+    func `Creature encodes choice of type in object`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "XMM",
+                "size": [
+                    "S"
+                ],
+                "type": {
+                    "type": {
+                        "choose": [
+                            "fiend",
+                            "monstrosity"
+                        ]
+                    }
+                }
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "XMM",
+                            size: Creature.Sizes(.small),
+                            type: Creature.Types([.fiend, .monstrosity])),
+        )
+    }
+
+    @Test
+    func `Creature encodes type tags in object`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "XMM",
+                "size": [
+                    "S"
+                ],
+                "type": {
+                    "type": "monstrosity",
+                    "tags": [
+                        "mogwai"
+                    ]
+                }
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "XMM",
+                            size: Creature.Sizes(.small),
+                            type: Creature.Types(.monstrosity,
+                                                 tags: [Tag("mogwai")])),
+        )
+    }
+
+    @Test
+    func `Creature encodes type note in object`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "XMM",
+                "size": [
+                    "S"
+                ],
+                "type": {
+                    "type": "fiend",
+                    "note": "only when hungry"
+                }
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "XMM",
+                            size: Creature.Sizes(.small),
+                            type: Creature.Types(.fiend,
+                                                 note: "only when hungry")),
+        )
+    }
+
+    @Test
+    func `Creature encodes hidden type in object`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Bear Form",
+                "source": "XPHB",
+                "size": [
+                    "L"
+                ],
+                "type": {
+                    "type": "special",
+                    "typeHidden": true
+                },
+                "typeNote": "(Your Creature Type Doesn't Change)"
+            }
+            """,
+            value: Creature(name: "Bear Form",
+                            source: "XPHB",
+                            size: Creature.Sizes(.large),
+                            type: Creature.Types(.special, isHidden: true),
+                            typeNote: "(Your Creature Type Doesn't Change)"),
+        )
+    }
+
+    @Test
+    func `Creature encodes sidekick level and type together`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "XMM",
+                "level": 2,
+                "size": [
+                    "S"
+                ],
+                "type": {
+                    "type": "monstrosity",
+                    "sidekickType": "expert",
+                }
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "XMM",
+                            sidekick: Creature.Sidekick(level: 2,
+                                                        type: .expert),
+                            size: Creature.Sizes(.small),
+                            type: Creature.Types(.monstrosity)),
+        )
+    }
+
+    @Test
+    func `Creature encodes sidekick level without sidekick`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "XMM",
+                "level": 2,
+                "size": [
+                    "S"
+                ],
+                "type": "monstrosity",
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "XMM",
+                            sidekick: Creature.Sidekick(level: 2),
+                            size: Creature.Sizes(.small),
+                            type: Creature.Types(.monstrosity)),
+        )
+    }
+
+    @Test
+    func `Creature encodes sidekick in type`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "XMM",
+                "size": [
+                    "S"
+                ],
+                "type": {
+                    "type": "monstrosity",
+                    "sidekickType": "spellcaster",
+                    "sidekickTags": [
+                        "attacker"
+                    ],
+                    "sidekickHidden": true
+                }
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "XMM",
+                            sidekick: Creature.Sidekick(type: .spellcaster,
+                                                        tags: [Tag("attacker")],
+                                                        isHidden: true),
+                            size: Creature.Sizes(.small),
+                            type: Creature.Types(.monstrosity)),
+        )
+    }
+
+    @Test
+    func `Creature encodes alignment prefix in alignment`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "XMM",
+                "size": [
+                    "S"
+                ],
+                "type": "monstrosity",
+                "alignment": [
+                    "C",
+                    "E"
+                ],
+                "alignmentPrefix": "Typically ",
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "XMM",
+                            size: Creature.Sizes(.small),
+                            type: Creature.Types(.monstrosity),
+                            alignment: Creature.Alignments([.chaoticEvil], prefix: "Typically ")),
         )
     }
 }
@@ -468,131 +710,6 @@ struct CreatureAbilityScoreCodableTests {
             }
             """,
             value: Creature.AbilityScore.special("same as player"),
-        )
-    }
-}
-
-struct CreatureAlignmentCodableTests {
-    @Test
-    func `Simple alignment`() throws {
-        try testCodable(
-            json: """
-            [
-                "C",
-                "G"
-            ]
-            """,
-            value: Creature.Alignment.alignment([.chaotic, .good]),
-        )
-    }
-
-    @Test
-    func `Alignment in object`() throws {
-        try testCodable(
-            json: """
-            [
-                {
-                    "alignment": [
-                        "L",
-                        "G"
-                    ]
-                }
-            ]
-            """,
-            value: Creature.Alignment.choice([
-                .init(alignment: [.lawful, .good]),
-            ]),
-        )
-    }
-
-    @Test
-    func `Alignment with note`() throws {
-        try testCodable(
-            json: """
-            [
-                {
-                    "alignment": [
-                        "C",
-                        "G"
-                    ],
-                    "note": "chaotic evil when hungry"
-                }
-            ]
-            """,
-            value: Creature.Alignment.choice([
-                .init(
-                    alignment: [.chaotic, .good],
-                    note: "chaotic evil when hungry",
-                ),
-            ]),
-        )
-    }
-
-    @Test
-    func `Choice of alignment`() throws {
-        try testCodable(
-            json: """
-            [
-                {
-                    "alignment": [
-                        "L",
-                        "G"
-                    ]
-                },
-                {
-                    "alignment": [
-                        "C",
-                        "E"
-                    ]
-                }
-            ]
-            """,
-            value: Creature.Alignment.choice([
-                .init(alignment: [.lawful, .good]),
-                .init(alignment: [.chaotic, .evil]),
-            ]),
-        )
-    }
-
-    @Test
-    func `Alignments with random chance`() throws {
-        try testCodable(
-            json: """
-            [
-                {
-                    "alignment": [
-                        "L",
-                        "G"
-                    ],
-                    "chance": 60
-                },
-                {
-                    "alignment": [
-                        "C",
-                        "E"
-                    ],
-                    "chance": 40
-                }
-            ]
-            """,
-            value: Creature.Alignment.choice([
-                .init(alignment: [.lawful, .good], chance: 60),
-                .init(alignment: [.chaotic, .evil], chance: 40),
-            ]),
-        )
-    }
-
-    @Test
-    func `Special alignment`() throws {
-        try testCodable(
-            json: """
-            [
-                {
-                    "special": "player's alignment"
-                }
-            ]
-            """,
-            value: Creature.Alignment.special("player's alignment"),
         )
     }
 }
@@ -870,147 +987,6 @@ struct CreatureConditionImmunityCodableTests {
                     ),
                 ],
                 preNote: "While hooded:",
-            ),
-        )
-    }
-}
-
-struct CreatureCreatureTypeCodableTests {
-    @Test
-    func `Creature type`() throws {
-        try testCodable(
-            json: """
-            "undead"
-            """,
-            value: Creature.CreatureType(.type(.undead)),
-        )
-    }
-
-    @Test
-    func `Creature type in object`() throws {
-        // This doesn't appear anywhere in the bestiary, but is valid in the schema.
-        try testCodable(
-            json: """
-            {
-                "type": "undead"
-            }
-            """,
-            value: Creature.CreatureType(.type(.undead)),
-        )
-    }
-
-    @Test
-    func `Hidden special creature type`() throws {
-        try testCodable(
-            json: """
-            {
-                "type": "special",
-                "typeHidden": true
-            }
-            """,
-            value: Creature.CreatureType(.type(.special), typeHidden: true),
-        )
-    }
-
-    @Test
-    func `Choice of creature type`() throws {
-        try testCodable(
-            json: """
-            {
-                "type": {
-                    "choose": [
-                        "celestial",
-                        "fiend"
-                    ]
-                }
-            }
-            """,
-            value: Creature.CreatureType(
-                .choice([.celestial, .fiend]),
-            ),
-        )
-    }
-
-    @Test
-    func `Tagged creature type`() throws {
-        try testCodable(
-            json: """
-            {
-                "type": "undead",
-                "tags": [
-                    "wizard",
-                    {
-                        "tag": "elf",
-                        "prefix": "Dusk"
-                    }
-                ]
-            }
-            """,
-            value: Creature.CreatureType(
-                .type(.undead),
-                tags: [
-                    .tag("wizard"),
-                    .prefixed("elf", prefix: "Dusk"),
-                ],
-            ),
-        )
-    }
-
-    @Test
-    func `Creature with swarm size`() throws {
-        try testCodable(
-            json: """
-            {
-                "type": "aberration",
-                "swarmSize": "T"
-            }
-            """,
-            value: Creature.CreatureType(
-                .type(.aberration),
-                swarmSize: .tiny,
-            ),
-        )
-    }
-
-    @Test
-    func sidekick() throws {
-        try testCodable(
-            json: """
-            {
-                "type": "humanoid",
-                "tags": [
-                    "dwarf"
-                ],
-                "sidekickType": "spellcaster",
-                "sidekickTags": [
-                    "attacker"
-                ],
-                "sidekickHidden": true
-            }
-            """,
-            value: Creature.CreatureType(
-                .type(.humanoid),
-                tags: [.tag("dwarf")],
-                sidekickType: .spellcaster,
-                sidekickTags: [.tag("attacker")],
-                sidekickHidden: true,
-            ),
-        )
-    }
-
-    @Test
-    func `Creature type with note`() throws {
-        // Doesn't appear in the bestiary, but implement/test anyway.
-        try testCodable(
-            json: """
-            {
-                "type": "fiend",
-                "note": "only when hungry"
-            }
-            """,
-            value: Creature.CreatureType(
-                .type(.fiend),
-                note: "only when hungry",
             ),
         )
     }

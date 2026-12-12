@@ -5,25 +5,7 @@
 //  Created by Scott James Remnant on 12/27/25.
 //
 
-import EnumOptionSet
 import MemberwiseInit
-
-@EnumOptionSet
-public enum AlignmentAxis: Sendable {
-    case lawful
-    case chaotic
-    case neutralLawfulChaotic
-    case neutralGoodEvil
-    case neutral
-    case good
-    case evil
-}
-
-public typealias Alignment = AlignmentAxis.Set
-extension Alignment: Hashable {
-    static let unaligned: Self = []
-    static let any: Self = .all
-}
 
 public enum Proficiency: Equatable, Hashable, Sendable {
     case proficient
@@ -71,9 +53,4 @@ public struct Speed: Equatable, Hashable, Sendable {
     public static var varies: Speed {
         Speed()
     }
-}
-
-public enum Tag: Equatable, Hashable, Sendable {
-    case tag(String)
-    case prefixed(String, prefix: String, prefixHidden: Bool? = nil)
 }

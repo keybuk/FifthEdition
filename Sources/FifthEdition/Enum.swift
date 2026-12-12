@@ -35,25 +35,6 @@ public enum Condition: String, CaseIterable, Codable, Sendable {
     case disease
 }
 
-public enum CreatureType: String, CaseIterable, Codable, Sendable {
-    case aberration
-    case beast
-    case celestial
-    case construct
-    case dragon
-    case elemental
-    case fey
-    case fiend
-    case giant
-    case humanoid
-    case monstrosity
-    case ooze
-    case plant
-    case undead
-    case vehicle
-    case special
-}
-
 public enum DamageType: String, CaseIterable, Codable, Sendable {
     case acid
     case bludgeoning
@@ -68,30 +49,6 @@ public enum DamageType: String, CaseIterable, Codable, Sendable {
     case radiant
     case slashing
     case thunder
-}
-
-public enum DragonAge: String, CaseIterable, Codable, Sendable {
-    case young
-    case adult
-    case wyrmling
-    case greatwyrm
-    case ancient
-    case aspect
-}
-
-public enum DragonColor: String, CaseIterable, Codable, Sendable {
-    case black
-    case blue
-    case green
-    case red
-    case white
-    case brass
-    case bronze
-    case copper
-    case gold
-    case silver
-    case deep
-    case spirit
 }
 
 public enum EnvironmentType: String, CaseIterable, Codable, Sendable {
@@ -212,22 +169,6 @@ public enum Sense: String, CaseIterable, Codable, Sendable {
     case superiorDarkvision
     case tremorsense
     case truesight
-}
-
-public enum SidekickType: String, CaseIterable, Codable, Sendable {
-    case expert
-    case spellcaster
-    case warrior
-}
-
-/// Creature size.
-public enum Size: String, CaseIterable, Codable, Sendable {
-    case tiny
-    case small
-    case medium
-    case large
-    case huge
-    case gargantuan
 }
 
 public enum Skill: String, CaseIterable, Codable, Sendable {
