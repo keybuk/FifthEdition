@@ -16,12 +16,6 @@ public struct Creature: Equatable, Hashable, Sendable {
         public var entries: [Entry]
     }
 
-    public enum ArmorClass: Equatable, Hashable, Sendable {
-        case ac(Int)
-        case obtained(Int, from: [String]? = nil, condition: String? = nil, braces: Bool? = nil)
-        case special(String)
-    }
-
     public enum ConditionImmunity: Equatable, Hashable, Sendable {
         case condition(Condition)
         case conditional(Set<ConditionImmunity>, preNote: String? = nil, note: String? = nil, conditional: Bool? = nil)
@@ -58,12 +52,6 @@ public struct Creature: Equatable, Hashable, Sendable {
 
         public var quantity: Int?
         public var displayName: String?
-    }
-
-    public enum HitPoints: Equatable, Hashable, Sendable {
-        case hp(DiceNotation, givenAverage: Int? = nil, isTemporary: Bool = false)
-        case unrollable(formula: String, average: Int, isTemporary: Bool = false)
-        case special(String, isTemporary: Bool = false)
     }
 
     @MemberwiseInit(.public)
@@ -127,9 +115,9 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     public var alignment: Alignments = []
 
-    public var armorClass: [ArmorClass]?
+    public var armorClass: [ArmorClass] = []
     public var hitPoints: HitPoints?
-    public var speed: Speed?
+    public var speeds: Speeds = [:]
 
     public var abilities: [Ability: AbilityScore] = [:]
 
