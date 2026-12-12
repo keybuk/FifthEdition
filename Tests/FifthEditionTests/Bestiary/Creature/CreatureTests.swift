@@ -1,5 +1,5 @@
 //
-//  Creature+CodableTests.swift
+//  CreatureTests.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 12/25/25.
@@ -205,11 +205,6 @@ struct CreatureCodableTests {
                     .perception: 7,
                 ],
                 initiative: .proficiency(.proficient),
-                senses: [.sense(.darkvision, range: 60)],
-                passivePerception: 16,
-                languages: [.common, .undercommon],
-                challenge: 5,
-                resources: ["Sorcery Points": 5],
                 damageImmunities: [
                     .damage(.cold),
                     .damage(.poison),
@@ -227,29 +222,33 @@ struct CreatureCodableTests {
                     .condition(.charmed),
                     .condition(.frightened),
                 ],
-                conditionInflict: [
-                    .frightened,
-                ],
-                savingThrowForced: [
-                    .wisdom,
-                ],
-                damageDealt: [
-                    .bludgeoning,
-                ],
-                damageDealtSpell: [
-                    .psychic,
-                ],
-                habitat: [
-                    .underdark,
-                    .planarLower,
-                ],
                 gear: [
                     .init(name: "Dagger", source: "XPHB", quantity: 6),
                     .init(name: "Studded Leather Armor", source: "XPHB"),
                 ],
+                senses: [.sense(.darkvision, range: 60)],
+                passivePerception: 16,
+                languages: [.common, .undercommon],
+                challenge: 5,
+                resources: ["Sorcery Points": 5],
+                habitat: [
+                    .underdark,
+                    .planarLower,
+                ],
                 treasure: [.arcana],
+                canBeFamiliar: true,
+                spellcastingTags: [
+                    .innate,
+                ],
+                traitTags: [
+                    .falseAppearance,
+                    .unusualNature,
+                ],
                 actionTags: [
                     .frightfulPresence,
+                ],
+                senseTags: [
+                    .darkvision,
                 ],
                 languageTags: [
                     .common,
@@ -258,17 +257,18 @@ struct CreatureCodableTests {
                     .inflictsCurse,
                     .inflictsDisease,
                 ],
-                senseTags: [
-                    .darkvision,
+                damageDealt: [
+                    .bludgeoning,
                 ],
-                spellcastingTags: [
-                    .innate,
+                damageDealtSpell: [
+                    .psychic,
                 ],
-                traitTags: [
-                    .falseAppearance,
-                    .unusualNature,
+                conditionInflict: [
+                    .frightened,
                 ],
-                canBeFamiliar: true,
+                savingThrowForced: [
+                    .wisdom,
+                ],
                 hasToken: true,
                 hasFluff: true,
                 hasFluffImages: true,
@@ -370,8 +370,6 @@ struct CreatureCodableTests {
                     .vehiclesLand: "expertise",
                 ],
                 initiative: .advantage(.advantage),
-                passivePerception: "10 + (PB × 2)",
-                challenge: .init(proficiencyBonus: 10),
                 damageVulnerabilities: [
                     .damage(.poison),
                 ],
@@ -385,13 +383,15 @@ struct CreatureCodableTests {
                         preNote: "While wearing racing suit:",
                     ),
                 ],
+                passivePerception: "10 + (PB × 2)",
+                challenge: .init(proficiencyBonus: 10),
                 attachedItems: [
                     "racing suit|TG",
                 ],
                 hasToken: true,
-                token: .init(name: "The Stig", source: "TG"),
                 tokenCredit: "BBC",
                 isTokenCustom: true,
+                token: .init(name: "The Stig", source: "TG"),
             ),
         )
     }
