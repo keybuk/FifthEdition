@@ -735,6 +735,22 @@ struct CreatureChallengeRatingCodableTests {
     }
 
     @Test
+    func `Challenge rating with mythic XP`() throws {
+        try testCodable(
+            json: """
+            {
+                "cr": "13",
+                "xpMythic": 30000
+            }
+            """,
+            value: Creature.ChallengeRating(
+                "13",
+                xpMythic: 30000,
+            ),
+        )
+    }
+
+    @Test
     func `Challenge rating with coven`() throws {
         try testCodable(
             json: """
