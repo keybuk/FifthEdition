@@ -6,13 +6,6 @@
 //
 
 public extension Creature {
-    /// Number of grid squares for this creature.
-    ///
-    /// Where the creature has multiple sizes, the smallest is returned.
-    var gridSquares: Int {
-        size?.min()?.gridSquares ?? 1
-    }
-
     /// Returns the expected token name.
     var tokenName: String? {
         guard let name = token?.name ?? name else { return nil }
@@ -47,13 +40,6 @@ public extension Creature {
         }
 
         return "\(name.localizedLowercase)|\(source.localizedLowercase)"
-    }
-}
-
-public extension Creature.SkillSet {
-    subscript(_ skill: Skill) -> String? {
-        get { skills[skill] }
-        set { skills[skill] = newValue }
     }
 }
 
