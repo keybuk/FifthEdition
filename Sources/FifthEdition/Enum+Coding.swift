@@ -1,12 +1,12 @@
 //
-//  Enum+TagCoding.swift
+//  Enum+Coding.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 12/29/25.
 //
 
-extension DamageType: TagCoding {
-    public static let tags: [(DamageType, String)] = [
+extension Damage: AlternativeCodingMap {
+    static let codingValues: [(Damage, String)] = [
         (.acid, "A"),
         (.bludgeoning, "B"),
         (.cold, "C"),
@@ -23,8 +23,8 @@ extension DamageType: TagCoding {
     ]
 }
 
-extension LanguageTag: TagCoding {
-    public static let tags: [(LanguageTag, String)] = [
+extension LanguageTag: AlternativeCodingMap {
+    static let codingValues: [(LanguageTag, String)] = [
         (.any, "X"),
         (.all, "XX"),
         (.cantSpeakKnownLanguages, "CS"),
@@ -58,8 +58,8 @@ extension LanguageTag: TagCoding {
     ]
 }
 
-extension MiscTag: TagCoding {
-    public static let tags: [(MiscTag, String)] = [
+extension MiscTag: AlternativeCodingMap {
+    static let codingValues: [(MiscTag, String)] = [
         (.hasAreasOfEffect, "AOE"),
         (.inflictsCurse, "CUR"),
         (.inflictsDisease, "DIS"),
@@ -75,29 +75,8 @@ extension MiscTag: TagCoding {
     ]
 }
 
-extension Sense: TagCoding {
-    public static let tags: [(Sense, String)] = [
-        (.blindsight, "B"),
-        (.darkvision, "D"),
-        (.superiorDarkvision, "SD"),
-        (.tremorsense, "T"),
-        (.truesight, "U"),
-    ]
-}
-
-extension Size: TagCoding {
-    public static let tags: [(Size, String)] = [
-        (.tiny, "T"),
-        (.small, "S"),
-        (.medium, "M"),
-        (.large, "L"),
-        (.huge, "H"),
-        (.gargantuan, "G"),
-    ]
-}
-
-extension SpellcastingType: TagCoding {
-    public static let tags: [(SpellcastingType, String)] = [
+extension SpellcastingTag: AlternativeCodingMap {
+    static let codingValues: [(SpellcastingTag, String)] = [
         (.psionics, "P"),
         (.innate, "I"),
         (.formOnly, "F"),
