@@ -23,6 +23,21 @@ struct DieDescriptionTests {
     }
 }
 
+struct DieFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test(arguments: Die.allCases)
+    func `die() formats die name with sides`(die: Die) {
+        let formatter = Die.FormatStyle().locale(Self.locale)
+        let description = formatter.format(die)
+        #expect(description == "d\(die.rawValue.formatted(.number))")
+
+        let attributed = formatter.attributed.format(die)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.die == die)
+    }
+}
+
 struct DieRawRepresentableTests {
     static let expectedSides: [(Die, Int)] = [
         (.d1, 1),
@@ -108,6 +123,68 @@ struct DiceDescriptionTests {
     func `description reutrns negative modifier with sign`() {
         let dice = Dice.modifier(-10)
         #expect(String(describing: dice) == "-10")
+    }
+}
+
+struct DiceFormatStringTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `dice() formats count and die`() throws {
+        let dice = Dice.die(.d6, count: 4)
+
+        let formatter = Dice.FormatStyle().locale(Self.locale)
+        let description = formatter.format(dice)
+        #expect(description == "4d6")
+
+        let attributed = formatter.attributed.format(dice)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.dice == dice)
+
+        let range = try #require(attributed.range(of: "d6"))
+        #expect(attributed[range].die == .d6)
+    }
+
+    @Test
+    func `dice() formats negative count and die`() throws {
+        let dice = Dice.die(.d6, count: -4)
+
+        let formatter = Dice.FormatStyle().locale(Self.locale)
+        let description = formatter.format(dice)
+        #expect(description == "-4d6")
+
+        let attributed = formatter.attributed.format(dice)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.dice == dice)
+
+        let range = try #require(attributed.range(of: "d6"))
+        #expect(attributed[range].die == .d6)
+    }
+
+    @Test
+    func `dice() formats positive modifier`() {
+        let dice = Dice.modifier(10)
+
+        let formatter = Dice.FormatStyle().locale(Self.locale)
+        let description = formatter.format(dice)
+        #expect(description == "10")
+
+        let attributed = formatter.attributed.format(dice)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.dice == dice)
+    }
+
+    @Test
+    func `dice() formats negative modifier`() {
+        let dice = Dice.modifier(-10)
+
+        let formatter = Dice.FormatStyle().locale(Self.locale)
+        let description = formatter.format(dice)
+        #expect(description == "-10")
+
+        let attributed = formatter.attributed.format(dice)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.dice == dice)
     }
 }
 
@@ -291,6 +368,280 @@ struct DiceNotationDescriptionTests {
             .modifier(-2),
         ])
         #expect(String(describing: diceNotation) == "4d6 + 10 - 2d8 - 2")
+    }
+}
+
+struct DiceNotationFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `diceNotation() formats die only`() throws {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+        ])
+
+        let formatter = DiceNotation.FormatStyle().locale(Self.locale)
+        let description = formatter.format(diceNotation)
+        #expect(description == "4d6")
+
+        let attributed = formatter.attributed.format(diceNotation)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.diceNotation == diceNotation)
+        #expect(attributed.dice == diceNotation.dice[0])
+
+        let range = try #require(attributed.range(of: "d6"))
+        #expect(attributed[range].die == .d6)
+    }
+
+    @Test
+    func `diceNotation() formats die of negative count only`() throws {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: -4),
+        ])
+
+        let formatter = DiceNotation.FormatStyle().locale(Self.locale)
+        let description = formatter.format(diceNotation)
+        #expect(description == "-4d6")
+
+        let attributed = formatter.attributed.format(diceNotation)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.diceNotation == diceNotation)
+        #expect(attributed.dice == diceNotation.dice[0])
+
+        let range = try #require(attributed.range(of: "d6"))
+        #expect(attributed[range].die == .d6)
+    }
+
+    @Test
+    func `diceNotation() formats modifier only`() {
+        let diceNotation = DiceNotation([
+            .modifier(10),
+        ])
+
+        let formatter = DiceNotation.FormatStyle().locale(Self.locale)
+        let description = formatter.format(diceNotation)
+        #expect(description == "10")
+
+        let attributed = formatter.attributed.format(diceNotation)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.diceNotation == diceNotation)
+        #expect(attributed.dice == diceNotation.dice[0])
+    }
+
+    @Test
+    func `diceNotation() formats negative modifier only`() {
+        let diceNotation = DiceNotation([
+            .modifier(-10),
+        ])
+
+        let formatter = DiceNotation.FormatStyle().locale(Self.locale)
+        let description = formatter.format(diceNotation)
+        #expect(description == "-10")
+
+        let attributed = formatter.attributed.format(diceNotation)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.diceNotation == diceNotation)
+        #expect(attributed.dice == diceNotation.dice[0])
+    }
+
+    @Test
+    func `diceNotation() formats die and added modifier`() throws {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .modifier(10),
+        ])
+
+        let formatter = DiceNotation.FormatStyle().locale(Self.locale)
+        let description = formatter.format(diceNotation)
+        #expect(description == "4d6 + 10")
+
+        let attributed = formatter.attributed.format(diceNotation)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.diceNotation == diceNotation)
+
+        var range = try #require(attributed.range(of: "4d6"))
+        #expect(attributed[range].dice == diceNotation.dice[0])
+
+        range = try #require(attributed.range(of: "d6"))
+        #expect(attributed[range].die == .d6)
+
+        range = try #require(attributed.range(of: "10"))
+        #expect(attributed[range].dice == diceNotation.dice[1])
+    }
+
+    @Test
+    func `diceNotation() formats die and subtracted modifier`() throws {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .modifier(-10),
+        ])
+
+        let formatter = DiceNotation.FormatStyle().locale(Self.locale)
+        let description = formatter.format(diceNotation)
+        #expect(description == "4d6 - 10")
+
+        let attributed = formatter.attributed.format(diceNotation)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.diceNotation == diceNotation)
+
+        var range = try #require(attributed.range(of: "4d6"))
+        #expect(attributed[range].dice == diceNotation.dice[0])
+
+        range = try #require(attributed.range(of: "d6"))
+        #expect(attributed[range].die == .d6)
+
+        range = try #require(attributed.range(of: "10"))
+        #expect(attributed[range].dice == diceNotation.dice[1])
+    }
+
+    @Test
+    func `diceNotation() formats die added`() throws {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .die(.d8, count: 2),
+        ])
+
+        let formatter = DiceNotation.FormatStyle().locale(Self.locale)
+        let description = formatter.format(diceNotation)
+        #expect(description == "4d6 + 2d8")
+
+        let attributed = formatter.attributed.format(diceNotation)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.diceNotation == diceNotation)
+
+        var range = try #require(attributed.range(of: "4d6"))
+        #expect(attributed[range].dice == diceNotation.dice[0])
+
+        range = try #require(attributed.range(of: "d6"))
+        #expect(attributed[range].die == .d6)
+
+        range = try #require(attributed.range(of: "2d8"))
+        #expect(attributed[range].dice == diceNotation.dice[1])
+
+        range = try #require(attributed.range(of: "d8"))
+        #expect(attributed[range].die == .d8)
+    }
+
+    @Test
+    func `diceNotation() formats die subtracted`() throws {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .die(.d8, count: -2),
+        ])
+
+        let formatter = DiceNotation.FormatStyle().locale(Self.locale)
+        let description = formatter.format(diceNotation)
+        #expect(description == "4d6 - 2d8")
+
+        let attributed = formatter.attributed.format(diceNotation)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.diceNotation == diceNotation)
+
+        var range = try #require(attributed.range(of: "4d6"))
+        #expect(attributed[range].dice == diceNotation.dice[0])
+
+        range = try #require(attributed.range(of: "d6"))
+        #expect(attributed[range].die == .d6)
+
+        range = try #require(attributed.range(of: "2d8"))
+        #expect(attributed[range].dice == diceNotation.dice[1])
+
+        range = try #require(attributed.range(of: "d8"))
+        #expect(attributed[range].die == .d8)
+    }
+
+    @Test
+    func `diceNotation() formats modifier added`() throws {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .modifier(10),
+            .modifier(6),
+        ])
+
+        let formatter = DiceNotation.FormatStyle().locale(Self.locale)
+        let description = formatter.format(diceNotation)
+        #expect(description == "4d6 + 10 + 6")
+
+        let attributed = formatter.attributed.format(diceNotation)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.diceNotation == diceNotation)
+
+        var range = try #require(attributed.range(of: "4d6"))
+        #expect(attributed[range].dice == diceNotation.dice[0])
+
+        range = try #require(attributed.range(of: "d6"))
+        #expect(attributed[range].die == .d6)
+
+        range = try #require(attributed.range(of: "10"))
+        #expect(attributed[range].dice == diceNotation.dice[1])
+
+        range = try #require(attributed.range(of: "6", options: .backwards))
+        #expect(attributed[range].dice == diceNotation.dice[2])
+    }
+
+    @Test
+    func `diceNotation() formats modifier subtracted`() throws {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .modifier(10),
+            .modifier(-6),
+        ])
+
+        let formatter = DiceNotation.FormatStyle().locale(Self.locale)
+        let description = formatter.format(diceNotation)
+        #expect(description == "4d6 + 10 - 6")
+
+        let attributed = formatter.attributed.format(diceNotation)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.diceNotation == diceNotation)
+
+        var range = try #require(attributed.range(of: "4d6"))
+        #expect(attributed[range].dice == diceNotation.dice[0])
+
+        range = try #require(attributed.range(of: "d6"))
+        #expect(attributed[range].die == .d6)
+
+        range = try #require(attributed.range(of: "10"))
+        #expect(attributed[range].dice == diceNotation.dice[1])
+
+        range = try #require(attributed.range(of: "6", options: .backwards))
+        #expect(attributed[range].dice == diceNotation.dice[2])
+    }
+
+    @Test
+    func `diceNotation() formats mixed dice and modifiers`() throws {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .modifier(10),
+            .die(.d8, count: -2),
+            .modifier(-2),
+        ])
+
+        let formatter = DiceNotation.FormatStyle().locale(Self.locale)
+        let description = formatter.format(diceNotation)
+        #expect(description == "4d6 + 10 - 2d8 - 2")
+
+        let attributed = formatter.attributed.format(diceNotation)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.diceNotation == diceNotation)
+
+        var range = try #require(attributed.range(of: "4d6"))
+        #expect(attributed[range].dice == diceNotation.dice[0])
+
+        range = try #require(attributed.range(of: "d6"))
+        #expect(attributed[range].die == .d6)
+
+        range = try #require(attributed.range(of: "10"))
+        #expect(attributed[range].dice == diceNotation.dice[1])
+
+        range = try #require(attributed.range(of: "2d8"))
+        #expect(attributed[range].dice == diceNotation.dice[2])
+
+        range = try #require(attributed.range(of: "d8"))
+        #expect(attributed[range].die == .d8)
+
+        range = try #require(attributed.range(of: "2", options: .backwards))
+        #expect(attributed[range].dice == diceNotation.dice[3])
     }
 }
 
