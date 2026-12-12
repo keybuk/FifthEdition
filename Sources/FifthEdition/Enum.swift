@@ -16,84 +16,6 @@ public enum ActionTag: String, CaseIterable, Codable, Sendable {
     case tentacles = "Tentacles"
 }
 
-public enum Condition: String, CaseIterable, Codable, Sendable {
-    case blinded
-    case charmed
-    case deafened
-    case exhaustion
-    case frightened
-    case grappled
-    case incapacitated
-    case invisible
-    case paralyzed
-    case petrified
-    case poisoned
-    case prone
-    case restrained
-    case stunned
-    case unconscious
-    case disease
-}
-
-public enum CreatureType: String, CaseIterable, Codable, Sendable {
-    case aberration
-    case beast
-    case celestial
-    case construct
-    case dragon
-    case elemental
-    case fey
-    case fiend
-    case giant
-    case humanoid
-    case monstrosity
-    case ooze
-    case plant
-    case undead
-    case vehicle
-    case special
-}
-
-public enum DamageType: String, CaseIterable, Codable, Sendable {
-    case acid
-    case bludgeoning
-    case cold
-    case fire
-    case force
-    case lightning
-    case necrotic
-    case piercing
-    case poison
-    case psychic
-    case radiant
-    case slashing
-    case thunder
-}
-
-public enum DragonAge: String, CaseIterable, Codable, Sendable {
-    case young
-    case adult
-    case wyrmling
-    case greatwyrm
-    case ancient
-    case aspect
-}
-
-public enum DragonColor: String, CaseIterable, Codable, Sendable {
-    case black
-    case blue
-    case green
-    case red
-    case white
-    case brass
-    case bronze
-    case copper
-    case gold
-    case silver
-    case deep
-    case spirit
-}
-
 public enum EnvironmentType: String, CaseIterable, Codable, Sendable {
     case any
     case underwater
@@ -197,60 +119,6 @@ public enum MiscTag: String, CaseIterable, Codable, Sendable {
     case hasThrownWeapons = "Has Thrown Weapons"
 }
 
-public enum SavingThrow: String, CaseIterable, Codable, Sendable {
-    case strength
-    case constitution
-    case dexterity
-    case intelligence
-    case wisdom
-    case charisma
-}
-
-public enum Sense: String, CaseIterable, Codable, Sendable {
-    case blindsight
-    case darkvision
-    case superiorDarkvision
-    case tremorsense
-    case truesight
-}
-
-public enum SidekickType: String, CaseIterable, Codable, Sendable {
-    case expert
-    case spellcaster
-    case warrior
-}
-
-/// Creature size.
-public enum Size: String, CaseIterable, Codable, Sendable {
-    case tiny
-    case small
-    case medium
-    case large
-    case huge
-    case gargantuan
-}
-
-public enum Skill: String, CaseIterable, Codable, Sendable {
-    case acrobatics
-    case animalHandling = "animal handling"
-    case arcana
-    case athletics
-    case deception
-    case history
-    case insight
-    case intimidation
-    case investigation
-    case medicine
-    case nature
-    case perception
-    case performance
-    case persuasion
-    case religion
-    case sleightOfHand = "sleight of hand"
-    case stealth
-    case survival
-}
-
 public enum SpellcastingType: String, CaseIterable, Codable, Sendable {
     case psionics
     case innate
@@ -266,54 +134,6 @@ public enum SpellcastingType: String, CaseIterable, Codable, Sendable {
     case sorcerer = "Class, Sorcerer"
     case warlock = "Class, Warlock"
     case wizard = "Class, Wizard"
-}
-
-public enum Tool: String, CaseIterable, Codable, Sendable {
-    case artisansTools = "artisan's tools"
-    case alchemistsSupplies = "alchemist's supplies"
-    case brewersSupplies = "brewer's supplies"
-    case calligraphersSupplies = "calligrapher's supplies"
-    case carpentersTools = "carpenter's tools"
-    case cartographersTools = "cartographer's tools"
-    case cobblersTools = "cobbler's tools"
-    case cooksUtensils = "cook's utensils"
-    case glassblowersTools = "glassblower's tools"
-    case jewelersTools = "jeweler's tools"
-    case leatherworkersTools = "leatherworker's tools"
-    case masonsTools = "mason's tools"
-    case paintersSupplies = "painter's supplies"
-    case pottersTools = "potter's tools"
-    case smithsTools = "smith's tools"
-    case tinkersTools = "tinker's tools"
-    case weaversTools = "weaver's tools"
-    case woodcarversTools = "woodcarver's tools"
-    case disguisKit = "disguise kit"
-    case forgeryKit = "forgery kit"
-    case gamingSet = "gaming set"
-    case dragonchessSet = "dragonchess set"
-    case diceSet = "dice set"
-    case threeDragonAnteSet = "three-dragon ante set"
-    case playingCardSet = "playing card set"
-    case herbalismKit = "herbalism kit"
-    case musicalInstrument = "musical instrument"
-    case bagpipes
-    case drum
-    case dulcimer
-    case flute
-    case horn
-    case lute
-    case lyre
-    case panFlute = "pan flute"
-    case shawm
-    case viol
-    case navigatorsTools = "navigator's tools"
-    case thievesTools = "thieves' tools"
-    case poisonersKit = "poisoner's kit"
-    case vehicles
-    case vehiclesAir = "vehicles (air)"
-    case vehiclesLand = "vehicles (land)"
-    case vehiclesWater = "vehicles (water)"
-    case vehiclesSpace = "vehicles (space)"
 }
 
 public enum TraitTag: String, CaseIterable, Codable, Sendable {

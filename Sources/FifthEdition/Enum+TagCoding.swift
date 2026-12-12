@@ -5,24 +5,6 @@
 //  Created by Scott James Remnant on 12/29/25.
 //
 
-extension DamageType: TagCoding {
-    public static let tags: [(DamageType, String)] = [
-        (.acid, "A"),
-        (.bludgeoning, "B"),
-        (.cold, "C"),
-        (.fire, "F"),
-        (.force, "O"),
-        (.lightning, "L"),
-        (.necrotic, "N"),
-        (.piercing, "P"),
-        (.poison, "I"),
-        (.psychic, "Y"),
-        (.radiant, "R"),
-        (.slashing, "S"),
-        (.thunder, "T"),
-    ]
-}
-
 extension LanguageTag: TagCoding {
     public static let tags: [(LanguageTag, String)] = [
         (.any, "X"),
@@ -72,27 +54,6 @@ extension MiscTag: TagCoding {
         (.hasMeleeWeapons, "MLW"),
         (.hasRangedWeapons, "RNG"),
         (.hasThrownWeapons, "THW"),
-    ]
-}
-
-extension Sense: TagCoding {
-    public static let tags: [(Sense, String)] = [
-        (.blindsight, "B"),
-        (.darkvision, "D"),
-        (.superiorDarkvision, "SD"),
-        (.tremorsense, "T"),
-        (.truesight, "U"),
-    ]
-}
-
-extension Size: TagCoding {
-    public static let tags: [(Size, String)] = [
-        (.tiny, "T"),
-        (.small, "S"),
-        (.medium, "M"),
-        (.large, "L"),
-        (.huge, "H"),
-        (.gargantuan, "G"),
     ]
 }
 
