@@ -179,6 +179,22 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// ```swift
     /// creature.armorClass = [17]
     /// ```
+    ///
+    /// ## Formatting
+    /// ``ArmorClass/FormatStyle`` formats ``ArmorClass`` in the representation used in stat blocks, and
+    /// ``ArmorClass/ListFormatStyle`` formats the ``armorClass`` list:
+    /// ```swift
+    /// ArmorClass.ac(12, from: ["natural armor"])
+    ///     .formatted()
+    /// // "12 (natural armor)"
+    ///
+    /// [
+    ///     ArmorClass.ac(12, from: ["natural armor"]),
+    ///     ArmorClass.ac(14, condition: "while in bear form", inParens: true),
+    /// ]
+    /// .formatted(.armorClasses())
+    /// // "12 (natural armor; 14 while in bear form)"
+    /// ```
     public var armorClass: [ArmorClass] = []
 
     /// Hit Points.
@@ -196,6 +212,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// ```swift
     /// creature.hitPoints = "4d6 + 10"
     /// ```
+    ///
+    /// ## Formatting
+    /// ``HitPoints/FormatStyle`` formats ``hitPoints`` in the representation used in stat blocks:
+    /// ```swift
+    /// HitPoints.hp("4d6 + 10")
+    ///     .formatted()
+    /// // "24 (4d6 + 10)"
+    /// ```
     public var hitPoints: HitPoints?
 
     /// Speeds.
@@ -212,6 +236,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     ///     .walk: 30,
     ///     .fly: 45,
     /// ]
+    /// ```
+    ///
+    /// ## Formatting
+    /// ``Speeds/FormatStyle`` formats ``speeds`` in the representation used in stat blocks:
+    /// ```swift
+    /// Speeds([.walk: [30], .fly: [45]])
+    ///     .formatted()
+    /// // "30 ft., Fly: 40 ft."
     /// ```
     public var speeds: Speeds = [:]
 

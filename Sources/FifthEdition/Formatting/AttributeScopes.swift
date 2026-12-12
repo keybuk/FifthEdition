@@ -55,6 +55,11 @@ extension AttributeScopes {
                 static let name = "Creature.Skills"
             }
 
+            enum SpeedsAttribute: AttributedStringKey {
+                typealias Value = Creature.Speeds
+                static let name = "Creature.Speeds"
+            }
+
             enum TypesAttribute: AttributedStringKey {
                 typealias Value = Creature.Types
                 static let name = "Creature.Types"
@@ -69,6 +74,7 @@ extension AttributeScopes {
             let sidekickLevel: SidekickLevelAttribute
             let sizes: SizesAttribute
             let skills: SkillsAttribute
+            let speeds: SpeedsAttribute
             let types: TypesAttribute
         }
 
@@ -90,6 +96,11 @@ extension AttributeScopes {
         enum AlignmentAttribute: AttributedStringKey {
             typealias Value = Alignment
             static let name = "Alignment"
+        }
+
+        enum ArmorClassAttribute: AttributedStringKey {
+            typealias Value = ArmorClass
+            static let name = "ArmorClass"
         }
 
         enum ChallengeRatingAttribute: AttributedStringKey {
@@ -122,6 +133,16 @@ extension AttributeScopes {
             static let name = "ExperiencePoints"
         }
 
+        enum HitPointsAttribute: AttributedStringKey {
+            typealias Value = HitPoints
+            static let name = "HitPoints"
+        }
+
+        enum MovementAttribute: AttributedStringKey {
+            typealias Value = Movement
+            static let name = "Movement"
+        }
+
         enum PassiveAttribute: AttributedStringKey {
             typealias Value = Passive
             static let name = "Passive"
@@ -147,6 +168,11 @@ extension AttributeScopes {
             static let name = "Skill"
         }
 
+        enum SpeedAttribute: AttributedStringKey {
+            typealias Value = Speed
+            static let name = "Speed"
+        }
+
         enum TagAttribute: AttributedStringKey {
             typealias Value = Tag
             static let name = "Tag"
@@ -156,17 +182,21 @@ extension AttributeScopes {
         let abilityModifier: AbilityModifierAttribute
         let abilityScore: AbilityScoreAttribute
         let alignment: AlignmentAttribute
+        let armorClass: ArmorClassAttribute
         let challengeRating: ChallengeRatingAttribute
         let creatureType: CreatureTypeAttribute
         let dice: DiceAttribute
         let diceNotation: DiceNotationAttribute
         let die: DieAttribute
         let experiencePoints: ExperiencePointsAttribute
+        let hitPoints: HitPointsAttribute
+        let movement: MovementAttribute
         let passive: PassiveAttribute
         let proficiencyBonus: ProficiencyBonusAttribute
         let sidekickType: SidekickTypeAttribute
         let size: SizeAttribute
         let skill: SkillAttribute
+        let speed: SpeedAttribute
         let tag: TagAttribute
     }
 
