@@ -9,6 +9,55 @@ import Foundation
 
 extension AttributeScopes {
     struct FifthEditionAttributes: AttributeScope {
+        struct CreatureAttributes: AttributeScope {
+            enum AlignmentAttribute: AttributedStringKey {
+                typealias Value = Creature.Alignment
+                static let name = "Creature.Alignment"
+            }
+
+            enum AlignmentsAttribute: AttributedStringKey {
+                typealias Value = Creature.Alignments
+                static let name = "Creature.Alignments"
+            }
+
+            enum SidekickAttribute: AttributedStringKey {
+                typealias Value = Creature.Sidekick
+                static let name = "Creature.Sidekick"
+            }
+
+            enum SidekickLevelAttribute: AttributedStringKey {
+                typealias Value = Int
+                static let name = "SidekickLevel"
+            }
+
+            enum SizesAttribute: AttributedStringKey {
+                typealias Value = Creature.Sizes
+                static let name = "Creature.Sizes"
+            }
+
+            enum TypesAttribute: AttributedStringKey {
+                typealias Value = Creature.Types
+                static let name = "Creature.Types"
+            }
+
+            let alignment: AlignmentAttribute
+            let alignments: AlignmentsAttribute
+            let sidekick: SidekickAttribute
+            let sidekickLevel: SidekickLevelAttribute
+            let sizes: SizesAttribute
+            let types: TypesAttribute
+        }
+
+        enum AlignmentAttribute: AttributedStringKey {
+            typealias Value = Alignment
+            static let name = "Alignment"
+        }
+
+        enum CreatureTypeAttribute: AttributedStringKey {
+            typealias Value = CreatureType
+            static let name = "CreatureType"
+        }
+
         enum DiceAttribute: AttributedStringKey {
             typealias Value = Dice
             static let name = "Dice"
@@ -24,13 +73,37 @@ extension AttributeScopes {
             static let name = "Die"
         }
 
+        enum SidekickTypeAttribute: AttributedStringKey {
+            typealias Value = SidekickType
+            static let name = "SidekickType"
+        }
+
+        enum SizeAttribute: AttributedStringKey {
+            typealias Value = Size
+            static let name = "Size"
+        }
+
+        enum TagAttribute: AttributedStringKey {
+            typealias Value = Tag
+            static let name = "Tag"
+        }
+
+        let alignment: AlignmentAttribute
+        let creatureType: CreatureTypeAttribute
         let dice: DiceAttribute
         let diceNotation: DiceNotationAttribute
         let die: DieAttribute
+        let sidekickType: SidekickTypeAttribute
+        let size: SizeAttribute
+        let tag: TagAttribute
     }
 
     var fifthEditionAttributes: FifthEditionAttributes.Type {
         FifthEditionAttributes.self
+    }
+
+    var creature: FifthEditionAttributes.CreatureAttributes.Type {
+        FifthEditionAttributes.CreatureAttributes.self
     }
 }
 

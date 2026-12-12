@@ -88,6 +88,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     // MARK: Stats
 
     /// Sidekick role.
+    ///
+    /// ## Formatting
+    /// ``Sidekick/FormatStyle`` formats ``sidekick`` in the representation used in stat blocks:
+    /// ```swift
+    /// Sidekick(level: 2, type: .spellcaster, tags: ["wizard"])
+    ///     .formatted()
+    /// // "7th-Level Spellcaster (Wizard)"
+    /// ```
     public var sidekick: Sidekick?
 
     /// Size.
@@ -100,6 +108,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// ```swift
     /// creature.size = [.small, .medium]
     /// ```
+    ///
+    /// ## Formatting
+    /// ``Sizes/FormatStyle`` formats ``size`` in the representation used in stat blocks:
+    /// ```swift
+    /// Creature.Sizes([.medium, .large])
+    ///     .formatted()
+    /// // "Medium or Large"
+    /// ```
     public var size: Sizes = []
 
     /// Type.
@@ -111,6 +127,18 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// For convenience, ``type`` may be specified as an array of ``CreatureType``:
     /// ```swift
     /// creature.type = [.fey, .monstrosity]
+    /// ```
+    ///
+    /// ## Formatting
+    /// ``Types/FormatStyle`` formats ``type`` in the representation used in stat blocks:
+    /// ```swift
+    /// Creature.Types(.dragon, tags: ["chromatic"])
+    ///     .formatted()
+    /// // "Dragon (Chromatic)"
+    ///
+    /// Creature.Types(.beast, swarmSize: .tiny)
+    ///     .formatted()
+    /// // "swarm of Tiny Beasts"
     /// ```
     public var type: Types = []
 
@@ -127,6 +155,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// for common sets.
     /// ```swift
     /// creature.alignment = [.lawfulGood]
+    /// ```
+    ///
+    /// ## Formatting
+    /// ``Alignments/FormatStyle`` formats ``alignment`` in the representation used in stat blocks:
+    /// ```swift
+    /// Creature.Alignments([.lawfulGood, .chaoticGood])
+    ///     .formatted()
+    /// // "Lawful Good or Chaotic Good"
     /// ```
     public var alignment: Alignments = []
 
