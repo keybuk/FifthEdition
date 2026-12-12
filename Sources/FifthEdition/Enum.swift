@@ -50,6 +50,7 @@ public enum CreatureType: String, CaseIterable, Codable, Sendable {
     case ooze
     case plant
     case undead
+    case vehicle
 }
 
 public enum DamageType: String, CaseIterable, Codable, Sendable {
