@@ -15,3 +15,15 @@ Swift support for 5etools schema.
 
 - ``Adventure``
 - ``Book``
+
+### Inline Markup
+
+- ``MarkupDifficultyClass``
+- ``MarkupError``
+- ``MarkupFootnote``
+- ``MarkupHomebrew``
+- ``MarkupLabel``
+- ``MarkupReference``
+- ``MarkupRoll``
+- ``MarkupTextStyle``
+- ``MarkupUnit``

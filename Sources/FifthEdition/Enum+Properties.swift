@@ -22,3 +22,18 @@ public extension Size {
         }
     }
 }
+
+public extension SavingThrow {
+    /// Creates a saving throw from the three-letter abbreviation of its ability, such as `dex`.
+    init?(abbreviation: String) {
+        switch abbreviation.lowercased() {
+        case "str": self = .strength
+        case "dex": self = .dexterity
+        case "con": self = .constitution
+        case "int": self = .intelligence
+        case "wis": self = .wisdom
+        case "cha": self = .charisma
+        default: return nil
+        }
+    }
+}

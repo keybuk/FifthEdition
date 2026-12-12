@@ -19,7 +19,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
 
 ## Data tests
 
-`DataTests` decodes the adventures, books and bestiary files from a 5etools source checkout. The tests are skipped unless `FIFTHEDITION_DATA` points to one:
+`DataTests` decodes the adventures, books, bestiary and renderer demo files from a 5etools source checkout, and parses the inline markup of every string in the renderer demo. The tests are skipped unless `FIFTHEDITION_DATA` points to one:
 
 ```sh
 FIFTHEDITION_DATA=/path/to/5etools-src swift test --filter DataTests

@@ -62,6 +62,49 @@ struct DataTests {
         return Set(objects.flatMap(\.keys)).filter { Key(stringValue: $0) == nil }
     }
 
+    /// Returns every string value in the JSON file, at any depth.
+    static func strings(at url: URL) throws -> [String] {
+        func strings(in value: Any) -> [String] {
+            switch value {
+            case let string as String: [string]
+            case let array as [Any]: array.flatMap(strings(in:))
+            case let object as [String: Any]: object.values.flatMap(strings(in:))
+            default: []
+            }
+        }
+
+        let data = try Data(contentsOf: url)
+        return try strings(in: JSONSerialization.jsonObject(with: data))
+    }
+
+    @Test
+    func `Decode renderer demo`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: "data/renderdemo.json")
+        struct Demo: Decodable {
+            var name: String
+            var source: String
+            var entry: Entry
+        }
+
+        let demo = try Self.decode([String: [Demo]].self, at: url)
+        #expect(demo["renderdemo"]?.isEmpty == false)
+    }
+
+    @Test
+    func `Parse markup in renderer demo`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: "data/renderdemo.json")
+        let strings = try Self.strings(at: url)
+        #expect(!strings.isEmpty)
+
+        for string in strings {
+            #expect(throws: Never.self, "\(string)") {
+                try AttributedString(markup: string)
+            }
+        }
+    }
+
     @Test
     func `Decode adventures`() throws {
         let directory = try #require(Self.directory)
