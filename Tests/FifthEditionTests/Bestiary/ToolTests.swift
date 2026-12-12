@@ -62,6 +62,53 @@ struct GearComparableTests {
     }
 }
 
+struct GearFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `gear() formats name`() {
+        let gear = Gear(name: "Manacles", source: "XPHB")
+
+        let formatter = Gear.FormatStyle().locale(Self.locale)
+        let description = formatter.format(gear)
+        #expect(description == "Manacles")
+
+        let attributed = formatter.attributed.format(gear)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.gear == gear)
+    }
+
+    @Test
+    func `gear() formats display name`() {
+        let gear = Gear(name: "Manacles",
+                        source: "XPHB",
+                        displayName: "Leather Cuffs")
+
+        let formatter = Gear.FormatStyle().locale(Self.locale)
+        let description = formatter.format(gear)
+        #expect(description == "Leather Cuffs")
+
+        let attributed = formatter.attributed.format(gear)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.gear == gear)
+    }
+
+    @Test
+    func `gear() formats quantity with plural name`() {
+        let gear = Gear(name: "Longbow",
+                        source: "XPHB",
+                        quantity: 2)
+
+        let formatter = Gear.FormatStyle().locale(Self.locale)
+        let description = formatter.format(gear)
+        #expect(description == "Longbows (2)")
+
+        let attributed = formatter.attributed.format(gear)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.gear == gear)
+    }
+}
+
 struct GearInitTests {
     @Test
     func `init(name:source:) initializes name and source`() {
@@ -197,6 +244,85 @@ struct ToolCodingKeyTests {
                 Tool(rawValue: "sonic screwdriver"): 42,
             ],
         )
+    }
+}
+
+struct ToolFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test(arguments: Tool.allCases)
+    func `tool() formats capitalized rawValue for common tools`(tool: Tool) {
+        let formatter = Tool.FormatStyle().locale(Self.locale)
+        let description = formatter.format(tool)
+        #expect(description == tool.rawValue.capitalized(with: Self.locale))
+
+        let attributed = formatter.attributed.format(tool)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.tool == tool)
+    }
+
+    @Test(arguments: Tool.allCases)
+    func `tool(case:) formats lowercased rawValue for common tools`(tool: Tool) {
+        let formatter = Tool.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(tool)
+        #expect(description == tool.rawValue.lowercased(with: Self.locale))
+
+        let attributed = formatter.attributed.format(tool)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.tool == tool)
+    }
+
+    // FIXME: keep item?
+//    @Test
+//    func `tool() formats capitalized name for item`() {
+//        let tool = Tool.item(name: "Manacles", source: "XPHB")
+//
+//        let formatter = Tool.FormatStyle().locale(Self.locale)
+//        let description = formatter.format(tool)
+//        #expect(description == "Manacles")
+//
+//        let attributed = formatter.attributed.format(tool)
+//        #expect(String(attributed.characters) == description)
+//        #expect(attributed.tool == tool)
+//    }
+//
+//    @Test
+//    func `tool(case:) formats lowercased name for item`() {
+//        let tool = Tool.item(name: "Manacles", source: "XPHB")
+//
+//        let formatter = Tool.FormatStyle(case: .lowercased).locale(Self.locale)
+//        let description = formatter.format(tool)
+//        #expect(description == "manacles")
+//
+//        let attributed = formatter.attributed.format(tool)
+//        #expect(String(attributed.characters) == description)
+//        #expect(attributed.tool == tool)
+//    }
+
+    @Test
+    func `tool() formats capitalized name for unknown case`() {
+        let tool = Tool(rawValue: "sonic screwdriver")
+
+        let formatter = Tool.FormatStyle().locale(Self.locale)
+        let description = formatter.format(tool)
+        #expect(description == "Sonic Screwdriver")
+
+        let attributed = formatter.attributed.format(tool)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.tool == tool)
+    }
+
+    @Test
+    func `tool(case:) formats lowercased name for unknown case`() {
+        let tool = Tool(rawValue: "sonic screwdriver")
+
+        let formatter = Tool.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(tool)
+        #expect(description == "sonic screwdriver")
+
+        let attributed = formatter.attributed.format(tool)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.tool == tool)
     }
 }
 
