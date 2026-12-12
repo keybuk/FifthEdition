@@ -15,6 +15,10 @@ let package = Package(
             name: "FifthEdition",
             targets: ["FifthEdition"],
         ),
+        .library(
+            name: "FifthEditionUI",
+            targets: ["FifthEditionUI"],
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-algorithms", from: "1.2.0"),
@@ -38,6 +42,16 @@ let package = Package(
         .testTarget(
             name: "FifthEditionTests",
             dependencies: ["FifthEdition"],
+        ),
+        .target(
+            name: "FifthEditionUI",
+            dependencies: [
+                "FifthEdition",
+            ],
+            resources: [
+                .copy("FifthEditionUI.docc"),
+                .copy("Localizable.xcstrings"),
+            ],
         ),
     ],
 )
