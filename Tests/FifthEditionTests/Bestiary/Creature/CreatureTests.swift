@@ -767,4 +767,75 @@ struct CreatureCodableTests {
             try JSONDecoder().decode(Creature.self, from: #require(json.data(using: .utf8)))
         }
     }
+
+    @Test
+    func `Creature with external sources`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "Homebrew",
+                "externalSources": [
+                    {
+                        "entry": "Originally published on the author's blog."
+                    },
+                    {
+                        "entry": {
+                            "type": "entries",
+                            "name": "Errata",
+                            "entries": [
+                                "See the errata document."
+                            ]
+                        }
+                    }
+                ]
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "Homebrew",
+                            externalSources: [
+                                "Originally published on the author's blog.",
+                                .entries(.init(name: "Errata", entries: ["See the errata document."])),
+                            ]),
+        )
+    }
+
+    @Test
+    func `Creature with token path`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "Homebrew",
+                "tokenHref": {
+                    "type": "internal",
+                    "path": "bestiary/tokens/Homebrew/Gremlin.webp"
+                }
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "Homebrew",
+                            tokenHref: .path("bestiary/tokens/Homebrew/Gremlin.webp")),
+        )
+    }
+
+    @Test
+    func `Creature with token URL`() throws {
+        let url = try #require(URL(string: "https://example.com/gremlin.webp"))
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "Homebrew",
+                "tokenHref": {
+                    "type": "external",
+                    "url": "https://example.com/gremlin.webp"
+                }
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "Homebrew",
+                            tokenHref: .url(url)),
+        )
+    }
 }
