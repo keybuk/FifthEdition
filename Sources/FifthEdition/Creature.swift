@@ -8,12 +8,7 @@
 import MemberwiseInit
 
 @MemberwiseInit(.public, _optionalsDefaultNil: true)
-public struct Creature: Codable, Equatable, Hashable, Sendable {
-    public enum AbilityScore: Equatable, Hashable, Sendable {
-        case score(Int)
-        case special(String)
-    }
-
+public struct Creature: Equatable, Hashable, Sendable {
     @MemberwiseInit(.public)
     public struct Action: Codable, Equatable, Hashable, Sendable {
         @Init(label: "_")
@@ -21,154 +16,10 @@ public struct Creature: Codable, Equatable, Hashable, Sendable {
         public var entries: [Entry]
     }
 
-    public enum Alignment: Equatable, Hashable, Sendable {
-        @MemberwiseInit(.public, _optionalsDefaultNil: true)
-        public struct Choice: Codable, Equatable, Hashable, Sendable {
-            public var alignment: FifthEdition.Alignment
-            public var chance: Int?
-            public var note: String?
-        }
-
-        case alignment(FifthEdition.Alignment)
-        case choice([Choice])
-        case special(String)
-    }
-
-    public enum ArmorClass: Equatable, Hashable, Sendable {
-        case ac(Int)
-        case obtained(Int, from: [String]? = nil, condition: String? = nil, braces: Bool? = nil)
-        case special(String)
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct ChallengeRating: Equatable, Hashable, Sendable {
-        @Init(label: "_")
-        public var cr: String
-
-        public var lair: String?
-        public var coven: String?
-        public var xp: Int?
-        public var xpLair: Int?
-        public var xpMythic: Int?
-    }
-
-    public enum ConditionImmunity: Equatable, Hashable, Sendable {
-        case condition(Condition)
-        case conditional(Set<ConditionImmunity>, preNote: String? = nil, note: String? = nil, conditional: Bool? = nil)
-        case special(String)
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct CreatureType: Equatable, Hashable, Sendable {
-        public enum Choice: Equatable, Hashable, Sendable {
-            case type(FifthEdition.CreatureType)
-            case choice(Set<FifthEdition.CreatureType>)
-        }
-
-        @Init(label: "_")
-        public var type: Choice
-
-        public var typeHidden: Bool?
-        public var swarmSize: Size?
-        public var tags: Set<Tag>?
-        public var sidekickType: SidekickType?
-        public var sidekickTags: Set<Tag>?
-        public var sidekickHidden: Bool?
-        public var note: String?
-    }
-
-    public enum DamageImmunity: Equatable, Hashable, Sendable {
-        case damage(DamageType)
-        case conditional(Set<DamageImmunity>, preNote: String? = nil, note: String? = nil, conditional: Bool? = nil)
-        case special(String)
-    }
-
-    public enum DamageResistance: Equatable, Hashable, Sendable {
-        case damage(DamageType)
-        case conditional(Set<DamageResistance>, preNote: String? = nil, note: String? = nil, conditional: Bool? = nil)
-        case special(String)
-    }
-
-    public enum DamageVulnerability: Equatable, Hashable, Sendable {
-        case damage(DamageType)
-        case conditional(
-            Set<DamageVulnerability>,
-            preNote: String? = nil,
-            note: String? = nil,
-            conditional: Bool? = nil,
-        )
-        case special(String)
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Gear: Equatable, Hashable, Sendable {
-        @Init(label: "_")
-        public var item: String
-
-        public var quantity: Int?
-        public var displayName: String?
-    }
-
-    public enum HitPoints: Equatable, Hashable, Sendable {
-        case hp(DiceNotation, givenAverage: Int? = nil, isTemporary: Bool = false)
-        case unrollable(formula: String, average: Int, isTemporary: Bool = false)
-        case special(String, isTemporary: Bool = false)
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Initiative: Equatable, Hashable, Sendable {
-        public enum Advantage: Equatable, Hashable, Sendable {
-            case advantage
-            case disadvantage
-        }
-
-        public var initiative: Int?
-        public var proficiency: Proficiency?
-        public var advantage: Advantage?
-    }
-
     @MemberwiseInit(.public)
     public struct LegendaryGroup: Codable, Equatable, Hashable, Sendable {
         public var name: String
         public var source: String
-    }
-
-    public enum Passive: Equatable, Hashable, Sendable {
-        case score(Int)
-        case special(String)
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Save: Codable, Equatable, Hashable, Sendable {
-        // FIXME: Convert this into a SavingThrow-indexed dictionary like skills.
-        public var str: String?
-        public var dex: String?
-        public var con: String?
-        public var int: String?
-        public var wis: String?
-        public var cha: String?
-    }
-
-    public enum ShortName: Equatable, Hashable, Sendable {
-        case name(String)
-        case useName
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct SkillSet: Equatable, Hashable, Sendable {
-        @Init(label: "_")
-        public var skills: [Skill: String] = [:]
-
-        public var other: [[Skill: String]]?
-
-        // TODO: The schema allows any Entry here, but Entry can't decode strings yet.
-        public var special: String?
-    }
-
-    @MemberwiseInit(.public)
-    public struct ToolSet: Equatable, Hashable, Sendable {
-        @Init(label: "_")
-        public var tools: [Tool: String] = [:]
     }
 
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
@@ -186,135 +37,128 @@ public struct Creature: Codable, Equatable, Hashable, Sendable {
         public var sort: Int?
     }
 
-    public var name: String?
-    public var shortName: ShortName?
-    public var alias: [String]?
-    public var group: [String]?
+    public var name: String
+    public var shortNameForm: ShortName?
+    public var isNamedCreature: Bool = false
+    public var isNPC: Bool = false
+    public var alias: Set<String> = []
+    public var group: Set<String> = []
 
-    public var source: String?
-    public var sourceNote: String?
+    public var source: String
+    public var sourceHover: String?
     public var page: Page?
-    public var otherSources: Set<Source>?
-    public var referenceSources: Set<String>?
-    public var additionalSources: Set<Source>?
-    public var inSrd: Reference?
-    public var inSrd52: Reference?
-    public var inBasicRules: Bool?
-    public var inBasicRules2024: Bool?
-    public var isLegacy: Bool?
+    public var otherSources: Set<Source> = []
+    public var referenceSources: Set<String> = []
+    public var additionalSources: Set<Source> = []
+    public var srd: Reference?
+    public var srd52: Reference?
+    public var basicRules: Reference?
+    public var basicRules2024: Reference?
+    public var isLegacy: Bool = false
 
-    public var reprintedAs: Set<Reprint>?
-    public var isReprinted: Bool?
+    public var reprintedAs: Set<Reprint> = []
+    public var hasReprint: Bool = false
 
-    public var level: Int?
+    public var sidekick: Sidekick?
 
-    public var size: TagSet<Size>?
-    public var sizeNote: String?
+    public var size: Sizes = []
 
-    public var type: CreatureType?
+    public var type: Types = []
     public var typeNote: String?
 
-    public var alignment: Alignment?
-    public var alignmentPrefix: String?
+    public var alignment: Alignments = []
 
-    public var armorClass: [ArmorClass]?
+    public var armorClass: [ArmorClass] = []
     public var hitPoints: HitPoints?
-    public var speed: Speed?
+    public var speeds: Speeds = [:]
+
+    public var abilities: [Ability: AbilityScore] = [:]
+
+    public var savingThrows: SavingThrows = [:]
+    public var skills: Skills = [:]
+    public var tools: Tools = [:]
     public var initiative: Initiative?
+    public var senses: Set<Sense> = []
+    public var passivePerception: Passive?
+    public var languages: Languages = []
+    public var challenge: Challenge?
+    public var resources: Resources = [:]
 
-    public var str: AbilityScore?
-    public var dex: AbilityScore?
-    public var con: AbilityScore?
-    public var int: AbilityScore?
-    public var wis: AbilityScore?
-    public var cha: AbilityScore?
+    public var damageVulnerabilities: Set<Susceptible> = []
+    public var damageResistances: Set<Susceptible> = []
+    public var damageImmunities: Set<Susceptible> = []
+    public var conditionImmunities: Set<Susceptible> = []
 
-    public var save: Save?
-    public var skill: SkillSet?
-    public var tool: ToolSet?
-    public var senses: [String]?
-    public var passive: Passive?
-    public var languages: Set<String>?
-    public var proficiencyBonus: String?
-    public var challengeRating: ChallengeRating?
+    public var conditionInflict: Set<Condition> = []
+    public var conditionInflictLegendary: Set<Condition> = []
+    public var conditionInflictSpell: Set<Condition> = []
 
-    public var damageVulnerability: Set<DamageVulnerability>?
-    public var damageResistance: Set<DamageResistance>?
-    public var damageImmunity: Set<DamageImmunity>?
-    public var conditionImmunity: Set<ConditionImmunity>?
+    public var savingThrowForced: Set<Ability> = []
+    public var savingThrowForcedLegendary: Set<Ability> = []
+    public var savingThrowForcedSpell: Set<Ability> = []
 
-    public var conditionInflict: Set<Condition>?
-    public var conditionInflictLegendary: Set<Condition>?
-    public var conditionInflictSpell: Set<Condition>?
+    public var damageDealt: Set<Damage> = []
+    public var damageDealtLegendary: Set<Damage> = []
+    public var damageDealtSpell: Set<Damage> = []
 
-    public var savingThrowForced: Set<SavingThrow>?
-    public var savingThrowForcedLegendary: Set<SavingThrow>?
-    public var savingThrowForcedSpell: Set<SavingThrow>?
+    public var habitat: Set<Habitat> = []
 
-    public var damageDealt: TagSet<DamageType>?
-    public var damageDealtLegendary: TagSet<DamageType>?
-    public var damageDealtSpell: TagSet<DamageType>?
-
-    public var environment: Set<EnvironmentType>?
-
-    public var spellcasting: [Spellcasting]?
-    public var trait: [Trait]?
+    public var spellcasting: [Spellcasting] = []
+    public var trait: [Trait] = []
 
     public var actionNote: String?
-    public var actionHeader: [Entry]?
-    public var action: [Action]?
+    public var actionHeader: [Entry] = []
+    public var action: [Action] = []
 
     public var bonusNote: String?
-    public var bonusHeader: [Entry]?
-    public var bonus: [Action]?
+    public var bonusHeader: [Entry] = []
+    public var bonus: [Action] = []
 
     public var reactionNote: String?
-    public var reactionHeader: [Entry]?
-    public var reaction: [Action]?
+    public var reactionHeader: [Entry] = []
+    public var reaction: [Action] = []
 
     public var legendaryGroup: LegendaryGroup?
     public var legendaryActions: Int?
     public var legendaryActionsLair: Int?
     public var legendaryActionsLairCondition: String?
-    public var legendaryHeader: [Entry]?
-    public var legendary: [Action]?
+    public var legendaryHeader: [Entry] = []
+    public var legendary: [Action] = []
 
-    public var mythicHeader: [Entry]?
-    public var mythic: [Action]?
+    public var mythicHeader: [Entry] = []
+    public var mythic: [Action] = []
 
-    public var footer: [Entry]?
+    public var footer: [Entry] = []
 
-    public var attachedItems: Set<String>?
-    public var gear: [Gear]?
-    public var treasure: Set<Treasure>?
+    public var attachedItems: Set<String> = []
+    public var gear: Set<Gear> = []
+    public var treasure: Set<Treasure> = []
 
-    public var actionTags: Set<ActionTag>?
-    public var languageTags: TagSet<LanguageTag>?
-    public var miscTags: TagSet<MiscTag>?
-    public var senseTags: TagSet<Sense>?
-    public var spellcastingTags: TagSet<SpellcastingType>?
-    public var traitTags: Set<TraitTag>?
+    public var actionTags: Set<ActionTag> = []
+    public var languageTags: Set<LanguageTag> = []
+    public var miscTags: Set<MiscTag> = []
+    public var senseTags: Set<FifthEdition.Sense> = []
+    public var spellcastingTags: Set<SpellcastingTag> = []
+    public var traitTags: Set<TraitTag> = []
 
-    public var dragonCastingColor: DragonColor?
+    public var dragonColor: DragonColor?
     public var dragonAge: DragonAge?
 
     public var summonedBySpell: String?
     public var summonedBySpellLevel: Int?
     public var summonedByClass: String?
-    public var summonedScaleByPlayerLevel: Bool?
+    public var summonedScaleByPlayerLevel: Bool = false
 
-    public var canBeFamiliar: Bool?
-    public var isNamedCreature: Bool?
-    public var isNPC: Bool?
+    public var canBeFamiliar: Bool = false
 
-    public var hasToken: Bool?
+    public var hasToken: Bool = false
     public var token: CreatureToken?
     public var tokenCredit: String?
-    public var isTokenCustom: Bool?
+    public var isTokenCustom: Bool = false
     public var foundryTokenScale: Float?
-    public var hasFluff: Bool?
-    public var hasFluffImages: Bool?
-    public var art: [ArtItem]?
+    public var hasFluff: Bool = false
+    public var hasFluffImages: Bool = false
+    public var art: [ArtItem] = []
     public var soundClip: MediaHref?
 
     // TODO: variant, ? defs/entryVariantBestiary
