@@ -197,8 +197,8 @@ public struct Creature: Codable, Equatable, Hashable, Sendable {
     public var otherSources: Set<Source>?
     public var referenceSources: Set<String>?
     public var additionalSources: Set<Source>?
-    public var inSrd: SrdReference?
-    public var inSrd52: SrdReference?
+    public var inSrd: Reference?
+    public var inSrd52: Reference?
     public var inBasicRules: Bool?
     public var inBasicRules2024: Bool?
     public var isLegacy: Bool?

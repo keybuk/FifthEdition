@@ -284,10 +284,10 @@ extension Entry {
         var page: Page? { get set }
 
         /// Whether, or under which name, the entry is in the 5.1 SRD.
-        var inSrd: SrdReference? { get set }
+        var inSrd: Reference? { get set }
 
         /// Whether, or under which name, the entry is in the 5.2 SRD.
-        var inSrd52: SrdReference? { get set }
+        var inSrd52: Reference? { get set }
 
         /// Whether the entry is in the 2014 Basic Rules.
         var inBasicRules: Bool? { get set }
@@ -310,8 +310,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -334,8 +334,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -358,8 +358,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -391,8 +391,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -430,8 +430,8 @@ public extension Entry {
             public var name: String?
             public var source: String?
             public var page: Page?
-            public var inSrd: SrdReference?
-            public var inSrd52: SrdReference?
+            public var inSrd: Reference?
+            public var inSrd52: Reference?
             public var inBasicRules: Bool?
             public var inBasicRules2024: Bool?
             public var id: String?
@@ -449,8 +449,8 @@ public extension Entry {
             public var name: String?
             public var source: String?
             public var page: Page?
-            public var inSrd: SrdReference?
-            public var inSrd52: SrdReference?
+            public var inSrd: Reference?
+            public var inSrd52: Reference?
             public var inBasicRules: Bool?
             public var inBasicRules2024: Bool?
             public var id: String?
@@ -477,8 +477,8 @@ public extension Entry {
             public var name: String?
             public var source: String?
             public var page: Page?
-            public var inSrd: SrdReference?
-            public var inSrd52: SrdReference?
+            public var inSrd: Reference?
+            public var inSrd52: Reference?
             public var inBasicRules: Bool?
             public var inBasicRules2024: Bool?
             public var id: String?
@@ -496,8 +496,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -550,8 +550,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -568,8 +568,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -595,8 +595,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -629,8 +629,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -650,8 +650,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -668,8 +668,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -746,8 +746,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -767,8 +767,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -790,8 +790,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -817,8 +817,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -908,8 +908,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -983,8 +983,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -1007,8 +1007,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -1069,8 +1069,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -1188,8 +1188,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -1206,8 +1206,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -1224,8 +1224,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?
@@ -1247,8 +1247,8 @@ public extension Entry {
         public var name: String?
         public var source: String?
         public var page: Page?
-        public var inSrd: SrdReference?
-        public var inSrd52: SrdReference?
+        public var inSrd: Reference?
+        public var inSrd52: Reference?
         public var inBasicRules: Bool?
         public var inBasicRules2024: Bool?
         public var id: String?

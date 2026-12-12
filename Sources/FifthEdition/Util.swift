@@ -25,28 +25,9 @@ extension Alignment: Hashable {
     static let any: Self = .all
 }
 
-/// Reference to page or chapter.
-public enum Page: Equatable, Hashable, Sendable {
-    case number(Int)
-    case numeral(String)
-}
-
 public enum Proficiency: Equatable, Hashable, Sendable {
     case proficient
     case expertise
-}
-
-@MemberwiseInit(.public, _optionalsDefaultNil: true)
-public struct Reprint: Equatable, Hashable, Sendable {
-    public var uid: String
-    public var tag: String?
-    public var edition: Edition?
-}
-
-@MemberwiseInit(.public, _optionalsDefaultNil: true)
-public struct Source: Codable, Equatable, Hashable, Sendable {
-    public var source: String
-    public var page: Page?
 }
 
 @MemberwiseInit(.public, _optionalsDefaultNil: true)
@@ -90,11 +71,6 @@ public struct Speed: Equatable, Hashable, Sendable {
     public static var varies: Speed {
         Speed()
     }
-}
-
-public enum SrdReference: Equatable, Hashable, Sendable {
-    case present(Bool)
-    case presentAs(String)
 }
 
 public enum Tag: Equatable, Hashable, Sendable {

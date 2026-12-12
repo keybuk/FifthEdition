@@ -169,7 +169,7 @@ struct CreatureCodableTests {
                 name: "Evil Monkey",
                 source: "XMM",
                 page: .number(42),
-                otherSources: [.init(source: "MM", page: .number(38))],
+                otherSources: [.init("MM", page: .number(38))],
                 referenceSources: ["XMM"],
                 size: [.huge],
                 type: .init(.type(.undead)),

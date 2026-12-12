@@ -66,25 +66,6 @@ extension Alignment: Codable {
     }
 }
 
-extension Page: Codable {
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        if let value = try? container.decode(Int.self) {
-            self = .number(value)
-        } else {
-            self = try .numeral(container.decode(String.self))
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.singleValueContainer()
-        switch self {
-        case let .number(value): try container.encode(value)
-        case let .numeral(value): try container.encode(value)
-        }
-    }
-}
-
 extension Proficiency: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -106,39 +87,6 @@ extension Proficiency: Codable {
         switch self {
         case .proficient: try container.encode(1)
         case .expertise: try container.encode(2)
-        }
-    }
-}
-
-extension Reprint: Codable {
-    enum CodingKeys: String, CodingKey {
-        case uid
-        case tag
-        case edition
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let container = try? decoder.singleValueContainer(),
-           let value = try? container.decode(String.self)
-        {
-            uid = value
-        } else {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            uid = try container.decode(String.self, forKey: .uid)
-            tag = try container.decodeIfPresent(String.self, forKey: .tag)
-            edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        if tag == nil, edition == nil {
-            var container = encoder.singleValueContainer()
-            try container.encode(uid)
-        } else {
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(uid, forKey: .uid)
-            try container.encodeIfPresent(tag, forKey: .tag)
-            try container.encodeIfPresent(edition, forKey: .edition)
         }
     }
 }
@@ -257,25 +205,6 @@ extension Speed: Codable {
             try container.encodeIfPresent(choose, forKey: .choose)
             try container.encodeIfPresent(alternate, forKey: .alternate)
             try container.encodeIfPresent(hidden, forKey: .hidden)
-        }
-    }
-}
-
-extension SrdReference: Codable {
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        if let value = try? container.decode(String.self) {
-            self = .presentAs(value)
-        } else {
-            self = try .present(container.decode(Bool.self))
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.singleValueContainer()
-        switch self {
-        case let .present(value): try container.encode(value)
-        case let .presentAs(value): try container.encode(value)
         }
     }
 }
