@@ -158,44 +158,6 @@ struct MiscTagCodableTests {
     }
 }
 
-struct SenseCodableTests {
-    @Test(arguments: Sense.allCases)
-    func senses(_ sense: Sense) throws {
-        try testCodable(
-            json: """
-            "\(sense.rawValue)"
-            """,
-            value: sense,
-        )
-    }
-
-    @Test(arguments: Sense.tags)
-    func `Tagged senses`(sense: Sense, tag: String) throws {
-        try testCodable(
-            json: """
-            "\(tag)"
-            """,
-            value: Tagged(sense),
-        )
-    }
-
-    @Test
-    func `Tagged senses set`() throws {
-        try testCodable(
-            json: """
-            [
-                "B",
-                "T"
-            ]
-            """,
-            value: TagSet<Sense>([
-                .blindsight,
-                .tremorsense,
-            ]),
-        )
-    }
-}
-
 struct SpellcastingTypeCodableTests {
     @Test(arguments: SpellcastingType.allCases)
     func `Spellcasting types`(_ spellcastingType: SpellcastingType) throws {

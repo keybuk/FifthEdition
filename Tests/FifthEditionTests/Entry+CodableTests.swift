@@ -1121,7 +1121,7 @@ struct EntryCodableTests {
     }
 
     @Test
-    func `Unknown entry type`() throws {
+    func `Unknown entry type`() {
         #expect(throws: DecodingError.self) {
             try JSONDecoder().decode(Entry.self, from: Data("""
             {
