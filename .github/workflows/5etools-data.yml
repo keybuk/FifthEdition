@@ -1,0 +1,30 @@
+# This workflow decodes the latest upstream 5etools data, so that schema drift is noticed before the pinned version
+# in .github/5etools-version is bumped.
+
+name: 5eTools Data
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "5etools-src ref to decode"
+        default: "HEAD"
+
+jobs:
+  decode:
+    runs-on: xcode-27
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Fetch 5etools data
+        run: .github/scripts/fetch-5etools.sh "$RUNNER_TEMP/5etools-src" "$REF"
+        env:
+          REF: ${{ inputs.ref || 'HEAD' }}
+
+      - name: Decode 5etools data
+        run: swift test --filter DataTests
+        env:
+          FIFTHEDITION_DATA: ${{ runner.temp }}/5etools-src
