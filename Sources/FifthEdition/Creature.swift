@@ -49,6 +49,7 @@ public struct Creature: Codable, Equatable, Sendable {
         public var coven: String?
         public var xp: Int?
         public var xpLair: Int?
+        public var xpMythic: Int?
     }
 
     public enum ConditionImmunity: Equatable, Hashable, Sendable {

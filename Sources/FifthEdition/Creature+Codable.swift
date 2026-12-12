@@ -227,6 +227,7 @@ extension Creature.ChallengeRating: Codable {
         case coven
         case xp
         case xpLair
+        case xpMythic
     }
 
     public init(from decoder: any Decoder) throws {
@@ -241,11 +242,12 @@ extension Creature.ChallengeRating: Codable {
             coven = try? container.decodeIfPresent(String.self, forKey: .coven)
             xp = try container.decodeIfPresent(Int.self, forKey: .xp)
             xpLair = try? container.decodeIfPresent(Int.self, forKey: .xpLair)
+            xpMythic = try container.decodeIfPresent(Int.self, forKey: .xpMythic)
         }
     }
 
     public func encode(to encoder: any Encoder) throws {
-        if lair == nil, coven == nil, xp == nil, xpLair == nil {
+        if lair == nil, coven == nil, xp == nil, xpLair == nil, xpMythic == nil {
             var container = encoder.singleValueContainer()
             try container.encode(cr)
         } else {
@@ -255,6 +257,7 @@ extension Creature.ChallengeRating: Codable {
             try container.encodeIfPresent(coven, forKey: .coven)
             try container.encodeIfPresent(xp, forKey: .xp)
             try container.encodeIfPresent(xpLair, forKey: .xpLair)
+            try container.encodeIfPresent(xpMythic, forKey: .xpMythic)
         }
     }
 }
