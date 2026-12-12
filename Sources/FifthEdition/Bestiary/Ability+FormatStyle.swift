@@ -93,7 +93,7 @@ public extension Ability.FormatStyle {
         public func format(_ value: Ability) -> AttributedString {
             let rawValue = switch style.width {
             case .standard: value.rawValue
-            case .short: String(value.rawValue.prefix(3))
+            case .short: value.abbreviation
             }
 
             // Capitalization of English game term not localized.
