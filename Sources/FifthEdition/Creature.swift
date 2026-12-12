@@ -16,15 +16,6 @@ public struct Creature: Equatable, Hashable, Sendable {
         public var entries: [Entry]
     }
 
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Gear: Equatable, Hashable, Sendable {
-        @Init(label: "_")
-        public var item: String
-
-        public var quantity: Int?
-        public var displayName: String?
-    }
-
     @MemberwiseInit(.public)
     public struct LegendaryGroup: Codable, Equatable, Hashable, Sendable {
         public var name: String
@@ -34,12 +25,6 @@ public struct Creature: Equatable, Hashable, Sendable {
     public enum ShortName: Equatable, Hashable, Sendable {
         case name(String)
         case useName
-    }
-
-    @MemberwiseInit(.public)
-    public struct ToolSet: Equatable, Hashable, Sendable {
-        @Init(label: "_")
-        public var tools: [Tool: String] = [:]
     }
 
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
@@ -94,7 +79,7 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     public var savingThrows: SavingThrows = [:]
     public var skills: Skills = [:]
-    public var tool: ToolSet?
+    public var tools: Tools = [:]
     public var initiative: Initiative?
     public var senses: Set<Sense> = []
     public var passivePerception: Passive?
@@ -148,7 +133,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var footer: [Entry]?
 
     public var attachedItems: Set<String>?
-    public var gear: [Gear]?
+    public var gear: Set<Gear> = []
     public var treasure: Set<Treasure>?
 
     public var actionTags: Set<ActionTag>?
