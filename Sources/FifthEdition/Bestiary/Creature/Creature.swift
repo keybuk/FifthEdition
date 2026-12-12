@@ -256,6 +256,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     ///     // Cannot fail the save.
     /// }
     /// ```
+    ///
+    /// ## Formatting
+    /// ``SavingThrows/FormatStyle`` formats ``savingThrows`` in the representation used in stat blocks:
+    /// ```swift
+    /// SavingThrows([.dexterity: 4, .wisdom: 2])
+    ///     .formatted()
+    /// // "Dex +4, Wis +2"
+    /// ```
     public var savingThrows: SavingThrows = [:]
 
     /// Skills.
@@ -278,6 +286,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// if (creature[.sleightOfHand] < 2) {
     ///     // Always fails.
     /// }
+    /// ```
+    ///
+    /// ## Formatting
+    /// ``Skills/FormatStyle`` formats ``skills`` in the representation used in stat blocks:
+    /// ```swift
+    /// Skills([.deception: 4, .sleightOfHand: 3])
+    ///     .formatted()
+    /// // "Deception +4, Sleight Of Hand +3"
     /// ```
     public var skills: Skills = [:]
 
@@ -355,6 +371,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// if (creature[passive: .perception] > 15) {
     ///     // Notices the trap.
     /// }
+    /// ```
+    ///
+    /// ## Formatting
+    /// ``Passive/FormatStyle`` formats ``passivePerception`` in the representation used in stat blocks:
+    /// ```swift
+    /// Passive.passive(13)
+    ///     .formatted()
+    /// // "13"
     /// ```
     public var passivePerception: Passive?
 
