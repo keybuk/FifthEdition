@@ -13,6 +13,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/books.json`: 1.2.21
  * `schema-template/corpus-shared.json`: 1.0.2
  * `schema-template/entry.json`: 1.12.3
+ * `schema-template/homebrew.json`: 1.12.0
  * `schema-template/util.json`: 1.18.2
  * `schema-template/util-edition.json`: 1.0.1
  * `schema-template/util-token.json`: 1.0.3
