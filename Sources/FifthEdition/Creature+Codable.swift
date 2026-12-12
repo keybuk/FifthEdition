@@ -132,21 +132,21 @@ extension Creature: Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decodeIfPresent(String.self, forKey: .name)
         shortName = try container.decodeIfPresent(ShortName.self, forKey: .shortName)
-        alias = try container.decodeIfPresent([String].self, forKey: .alias)
-        group = try container.decodeIfPresent([String].self, forKey: .group)
+        alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
+        group = try container.decodeIfPresent(Set<String>.self, forKey: .group) ?? []
         source = try container.decodeIfPresent(String.self, forKey: .source)
         sourceNote = try container.decodeIfPresent(String.self, forKey: .sourceNote)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
-        otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources)
-        referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources)
-        additionalSources = try container.decodeIfPresent(Set<Source>.self, forKey: .additionalSources)
-        reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs)
-        isReprinted = try container.decodeIfPresent(Bool.self, forKey: .isReprinted)
+        otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources) ?? []
+        referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
+        additionalSources = try container.decodeIfPresent(Set<Source>.self, forKey: .additionalSources) ?? []
+        reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
+        isReprinted = try container.decodeIfPresent(Bool.self, forKey: .isReprinted) ?? false
         inSrd = try container.decodeIfPresent(Reference.self, forKey: .inSrd)
         inSrd52 = try container.decodeIfPresent(Reference.self, forKey: .inSrd52)
-        inBasicRules = try container.decodeIfPresent(Bool.self, forKey: .inBasicRules)
-        inBasicRules2024 = try container.decodeIfPresent(Bool.self, forKey: .inBasicRules2024)
-        isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy)
+        inBasicRules = try container.decodeIfPresent(Bool.self, forKey: .inBasicRules) ?? false
+        inBasicRules2024 = try container.decodeIfPresent(Bool.self, forKey: .inBasicRules2024) ?? false
+        isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
         size.sizes = try container.decodeIfPresent(Set<Size>.self, forKey: .size) ?? []
         size.note = try container.decodeIfPresent(String.self, forKey: .sizeNote)
 
@@ -249,17 +249,17 @@ extension Creature: Codable {
         damageDealtSpell = try container.decodeIfPresent(AlternateSetCoding<Damage>.self,
                                                          forKey: .damageDealtSpell)?.value ?? []
         habitat = try container.decodeIfPresent(Set<Habitat>.self, forKey: .habitat) ?? []
-        spellcasting = try container.decodeIfPresent([Spellcasting].self, forKey: .spellcasting)
-        trait = try container.decodeIfPresent([Trait].self, forKey: .trait)
+        spellcasting = try container.decodeIfPresent([Spellcasting].self, forKey: .spellcasting) ?? []
+        trait = try container.decodeIfPresent([Trait].self, forKey: .trait) ?? []
         actionNote = try container.decodeIfPresent(String.self, forKey: .actionNote)
-        actionHeader = try container.decodeIfPresent([Entry].self, forKey: .actionHeader)
-        action = try container.decodeIfPresent([Action].self, forKey: .action)
+        actionHeader = try container.decodeIfPresent([Entry].self, forKey: .actionHeader) ?? []
+        action = try container.decodeIfPresent([Action].self, forKey: .action) ?? []
         bonusNote = try container.decodeIfPresent(String.self, forKey: .bonusNote)
-        bonusHeader = try container.decodeIfPresent([Entry].self, forKey: .bonusHeader)
-        bonus = try container.decodeIfPresent([Action].self, forKey: .bonus)
+        bonusHeader = try container.decodeIfPresent([Entry].self, forKey: .bonusHeader) ?? []
+        bonus = try container.decodeIfPresent([Action].self, forKey: .bonus) ?? []
         reactionNote = try container.decodeIfPresent(String.self, forKey: .reactionNote)
-        reactionHeader = try container.decodeIfPresent([Entry].self, forKey: .reactionHeader)
-        reaction = try container.decodeIfPresent([Action].self, forKey: .reaction)
+        reactionHeader = try container.decodeIfPresent([Entry].self, forKey: .reactionHeader) ?? []
+        reaction = try container.decodeIfPresent([Action].self, forKey: .reaction) ?? []
         legendaryGroup = try container.decodeIfPresent(LegendaryGroup.self, forKey: .legendaryGroup)
         legendaryActions = try container.decodeIfPresent(Int.self, forKey: .legendaryActions)
         legendaryActionsLair = try container.decodeIfPresent(Int.self, forKey: .legendaryActionsLair)
@@ -267,12 +267,12 @@ extension Creature: Codable {
             String.self,
             forKey: .legendaryActionsLairCondition,
         )
-        legendaryHeader = try container.decodeIfPresent([Entry].self, forKey: .legendaryHeader)
-        legendary = try container.decodeIfPresent([Action].self, forKey: .legendary)
-        mythicHeader = try container.decodeIfPresent([Entry].self, forKey: .mythicHeader)
-        mythic = try container.decodeIfPresent([Action].self, forKey: .mythic)
-        footer = try container.decodeIfPresent([Entry].self, forKey: .footer)
-        attachedItems = try container.decodeIfPresent(Set<String>.self, forKey: .attachedItems)
+        legendaryHeader = try container.decodeIfPresent([Entry].self, forKey: .legendaryHeader) ?? []
+        legendary = try container.decodeIfPresent([Action].self, forKey: .legendary) ?? []
+        mythicHeader = try container.decodeIfPresent([Entry].self, forKey: .mythicHeader) ?? []
+        mythic = try container.decodeIfPresent([Action].self, forKey: .mythic) ?? []
+        footer = try container.decodeIfPresent([Entry].self, forKey: .footer) ?? []
+        attachedItems = try container.decodeIfPresent(Set<String>.self, forKey: .attachedItems) ?? []
         gear = try container.decodeIfPresent(Set<Gear>.self, forKey: .gear) ?? []
         treasure = try container.decodeIfPresent(Set<Treasure>.self, forKey: .treasure) ?? []
         actionTags = try container.decodeIfPresent(Set<ActionTag>.self, forKey: .actionTags) ?? []
@@ -288,18 +288,19 @@ extension Creature: Codable {
         summonedBySpell = try container.decodeIfPresent(String.self, forKey: .summonedBySpell)
         summonedBySpellLevel = try container.decodeIfPresent(Int.self, forKey: .summonedBySpellLevel)
         summonedByClass = try container.decodeIfPresent(String.self, forKey: .summonedByClass)
-        summonedScaleByPlayerLevel = try container.decodeIfPresent(Bool.self, forKey: .summonedScaleByPlayerLevel)
-        canBeFamiliar = try container.decodeIfPresent(Bool.self, forKey: .canBeFamiliar)
-        isNamedCreature = try container.decodeIfPresent(Bool.self, forKey: .isNamedCreature)
-        isNPC = try container.decodeIfPresent(Bool.self, forKey: .isNPC)
-        hasToken = try container.decodeIfPresent(Bool.self, forKey: .hasToken)
+        summonedScaleByPlayerLevel = try container.decodeIfPresent(Bool.self,
+                                                                   forKey: .summonedScaleByPlayerLevel) ?? false
+        canBeFamiliar = try container.decodeIfPresent(Bool.self, forKey: .canBeFamiliar) ?? false
+        isNamedCreature = try container.decodeIfPresent(Bool.self, forKey: .isNamedCreature) ?? false
+        isNPC = try container.decodeIfPresent(Bool.self, forKey: .isNPC) ?? false
+        hasToken = try container.decodeIfPresent(Bool.self, forKey: .hasToken) ?? false
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
         tokenCredit = try container.decodeIfPresent(String.self, forKey: .tokenCredit)
-        isTokenCustom = try container.decodeIfPresent(Bool.self, forKey: .isTokenCustom)
+        isTokenCustom = try container.decodeIfPresent(Bool.self, forKey: .isTokenCustom) ?? false
         foundryTokenScale = try container.decodeIfPresent(Float.self, forKey: .foundryTokenScale)
-        hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff)
-        hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages)
-        art = try container.decodeIfPresent([ArtItem].self, forKey: .art)
+        hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
+        hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
+        art = try container.decodeIfPresent([ArtItem].self, forKey: .art) ?? []
         soundClip = try container.decodeIfPresent(MediaHref.self, forKey: .soundClip)
     }
 
@@ -307,21 +308,21 @@ extension Creature: Codable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(shortName, forKey: .shortName)
-        try container.encodeIfPresent(alias, forKey: .alias)
-        try container.encodeIfPresent(group, forKey: .group)
+        try container.encodeIfPresent(!alias.isEmpty ? alias : nil, forKey: .alias)
+        try container.encodeIfPresent(!group.isEmpty ? group : nil, forKey: .group)
         try container.encodeIfPresent(source, forKey: .source)
         try container.encodeIfPresent(sourceNote, forKey: .sourceNote)
         try container.encodeIfPresent(page, forKey: .page)
-        try container.encodeIfPresent(otherSources, forKey: .otherSources)
-        try container.encodeIfPresent(referenceSources, forKey: .referenceSources)
-        try container.encodeIfPresent(additionalSources, forKey: .additionalSources)
-        try container.encodeIfPresent(reprintedAs, forKey: .reprintedAs)
-        try container.encodeIfPresent(isReprinted, forKey: .isReprinted)
+        try container.encodeIfPresent(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)
+        try container.encodeIfPresent(!referenceSources.isEmpty ? referenceSources : nil, forKey: .referenceSources)
+        try container.encodeIfPresent(!additionalSources.isEmpty ? additionalSources : nil, forKey: .additionalSources)
+        try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
+        try container.encodeIfPresent(isReprinted ? true : nil, forKey: .isReprinted)
         try container.encodeIfPresent(inSrd, forKey: .inSrd)
         try container.encodeIfPresent(inSrd52, forKey: .inSrd52)
-        try container.encodeIfPresent(inBasicRules, forKey: .inBasicRules)
-        try container.encodeIfPresent(inBasicRules2024, forKey: .inBasicRules2024)
-        try container.encodeIfPresent(isLegacy, forKey: .isLegacy)
+        try container.encodeIfPresent(inBasicRules ? true : nil, forKey: .inBasicRules)
+        try container.encodeIfPresent(inBasicRules2024 ? true : nil, forKey: .inBasicRules2024)
+        try container.encodeIfPresent(isLegacy ? true : nil, forKey: .isLegacy)
         try container.encodeIfPresent(sidekick?.level, forKey: .level)
         try container.encodeIfPresent(!size.sizes.isEmpty ? size.sizes : nil, forKey: .size)
         try container.encodeIfPresent(size.note, forKey: .sizeNote)
@@ -427,27 +428,27 @@ extension Creature: Codable {
             forKey: .damageDealtSpell,
         )
         try container.encodeIfPresent(!habitat.isEmpty ? habitat : nil, forKey: .habitat)
-        try container.encodeIfPresent(spellcasting, forKey: .spellcasting)
-        try container.encodeIfPresent(trait, forKey: .trait)
+        try container.encodeIfPresent(!spellcasting.isEmpty ? spellcasting : nil, forKey: .spellcasting)
+        try container.encodeIfPresent(!trait.isEmpty ? trait : nil, forKey: .trait)
         try container.encodeIfPresent(actionNote, forKey: .actionNote)
-        try container.encodeIfPresent(actionHeader, forKey: .actionHeader)
-        try container.encodeIfPresent(action, forKey: .action)
+        try container.encodeIfPresent(!actionHeader.isEmpty ? actionHeader : nil, forKey: .actionHeader)
+        try container.encodeIfPresent(!action.isEmpty ? action : nil, forKey: .action)
         try container.encodeIfPresent(bonusNote, forKey: .bonusNote)
-        try container.encodeIfPresent(bonusHeader, forKey: .bonusHeader)
-        try container.encodeIfPresent(bonus, forKey: .bonus)
+        try container.encodeIfPresent(!bonusHeader.isEmpty ? bonusHeader : nil, forKey: .bonusHeader)
+        try container.encodeIfPresent(!bonus.isEmpty ? bonus : nil, forKey: .bonus)
         try container.encodeIfPresent(reactionNote, forKey: .reactionNote)
-        try container.encodeIfPresent(reactionHeader, forKey: .reactionHeader)
-        try container.encodeIfPresent(reaction, forKey: .reaction)
+        try container.encodeIfPresent(!reactionHeader.isEmpty ? reactionHeader : nil, forKey: .reactionHeader)
+        try container.encodeIfPresent(!reaction.isEmpty ? reaction : nil, forKey: .reaction)
         try container.encodeIfPresent(legendaryGroup, forKey: .legendaryGroup)
         try container.encodeIfPresent(legendaryActions, forKey: .legendaryActions)
         try container.encodeIfPresent(legendaryActionsLair, forKey: .legendaryActionsLair)
         try container.encodeIfPresent(legendaryActionsLairCondition, forKey: .legendaryActionsLairCondition)
-        try container.encodeIfPresent(legendaryHeader, forKey: .legendaryHeader)
-        try container.encodeIfPresent(legendary, forKey: .legendary)
-        try container.encodeIfPresent(mythicHeader, forKey: .mythicHeader)
-        try container.encodeIfPresent(mythic, forKey: .mythic)
-        try container.encodeIfPresent(footer, forKey: .footer)
-        try container.encodeIfPresent(attachedItems, forKey: .attachedItems)
+        try container.encodeIfPresent(!legendaryHeader.isEmpty ? legendaryHeader : nil, forKey: .legendaryHeader)
+        try container.encodeIfPresent(!legendary.isEmpty ? legendary : nil, forKey: .legendary)
+        try container.encodeIfPresent(!mythicHeader.isEmpty ? mythicHeader : nil, forKey: .mythicHeader)
+        try container.encodeIfPresent(!mythic.isEmpty ? mythic : nil, forKey: .mythic)
+        try container.encodeIfPresent(!footer.isEmpty ? footer : nil, forKey: .footer)
+        try container.encodeIfPresent(!attachedItems.isEmpty ? attachedItems : nil, forKey: .attachedItems)
         try container.encodeIfPresent(!gear.isEmpty ? gear : nil, forKey: .gear)
         try container.encodeIfPresent(!treasure.isEmpty ? treasure : nil, forKey: .treasure)
         try container.encodeIfPresent(!actionTags.isEmpty ? actionTags : nil, forKey: .actionTags)
@@ -467,18 +468,18 @@ extension Creature: Codable {
         try container.encodeIfPresent(summonedBySpell, forKey: .summonedBySpell)
         try container.encodeIfPresent(summonedBySpellLevel, forKey: .summonedBySpellLevel)
         try container.encodeIfPresent(summonedByClass, forKey: .summonedByClass)
-        try container.encodeIfPresent(summonedScaleByPlayerLevel, forKey: .summonedScaleByPlayerLevel)
-        try container.encodeIfPresent(canBeFamiliar, forKey: .canBeFamiliar)
-        try container.encodeIfPresent(isNamedCreature, forKey: .isNamedCreature)
-        try container.encodeIfPresent(isNPC, forKey: .isNPC)
-        try container.encodeIfPresent(hasToken, forKey: .hasToken)
+        try container.encodeIfPresent(summonedScaleByPlayerLevel ? true : nil, forKey: .summonedScaleByPlayerLevel)
+        try container.encodeIfPresent(canBeFamiliar ? true : nil, forKey: .canBeFamiliar)
+        try container.encodeIfPresent(isNamedCreature ? true : nil, forKey: .isNamedCreature)
+        try container.encodeIfPresent(isNPC ? true : nil, forKey: .isNPC)
+        try container.encodeIfPresent(hasToken ? true : nil, forKey: .hasToken)
         try container.encodeIfPresent(token, forKey: .token)
         try container.encodeIfPresent(tokenCredit, forKey: .tokenCredit)
-        try container.encodeIfPresent(isTokenCustom, forKey: .isTokenCustom)
+        try container.encodeIfPresent(isTokenCustom ? true : nil, forKey: .isTokenCustom)
         try container.encodeIfPresent(foundryTokenScale, forKey: .foundryTokenScale)
-        try container.encodeIfPresent(hasFluff, forKey: .hasFluff)
-        try container.encodeIfPresent(hasFluffImages, forKey: .hasFluffImages)
-        try container.encodeIfPresent(art, forKey: .art)
+        try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
+        try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
+        try container.encodeIfPresent(!art.isEmpty ? art : nil, forKey: .art)
         try container.encodeIfPresent(soundClip, forKey: .soundClip)
     }
 }
