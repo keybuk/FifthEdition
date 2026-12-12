@@ -599,7 +599,7 @@ extension Creature.HitPoints: Codable {
             let average = try container.decode(Int.self, forKey: .average)
             let isTemporary = try container.decodeIfPresent(Bool.self, forKey: .isTemporary) ?? false
 
-            if let notation = DiceNotation(formula) {
+            if let notation = DiceNotation(string: formula) {
                 if average == notation.average {
                     self = .hp(notation, isTemporary: isTemporary)
                 } else {
