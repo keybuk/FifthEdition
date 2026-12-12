@@ -62,6 +62,71 @@ struct CreatureSenseComparableTests {
     }
 }
 
+struct CreatureSenseFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `sense() formats capitalized name and range`() throws {
+        let creatureSense = Creature.Sense.sense(.blindsight, range: 60)
+
+        let formatter = Creature.Sense.FormatStyle().locale(Self.locale)
+        let description = formatter.format(creatureSense)
+        #expect(description == "Blindsight 60 ft.")
+
+        let attributed = formatter.attributed.format(creatureSense)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.sense == creatureSense)
+
+        let range = try #require(attributed.range(of: "Blindsight"))
+        #expect(attributed[range].sense == .blindsight)
+    }
+
+    @Test
+    func `sense(case:) formats lowercased name and range`() throws {
+        let creatureSense = Creature.Sense.sense(.blindsight, range: 60)
+
+        let formatter = Creature.Sense.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(creatureSense)
+        #expect(description == "blindsight 60 ft.")
+
+        let attributed = formatter.attributed.format(creatureSense)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.sense == creatureSense)
+
+        let range = try #require(attributed.range(of: "blindsight"))
+        #expect(attributed[range].sense == .blindsight)
+    }
+
+    @Test
+    func `sense() formats capitalized name and range with note`() throws {
+        let creatureSense = Creature.Sense.sense(.darkvision, range: 300, note: "(including magical darkness)")
+
+        let formatter = Creature.Sense.FormatStyle().locale(Self.locale)
+        let description = formatter.format(creatureSense)
+        #expect(description == "Darkvision 300 ft. (including magical darkness)")
+
+        let attributed = formatter.attributed.format(creatureSense)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.sense == creatureSense)
+
+        let range = try #require(attributed.range(of: "Darkvision"))
+        #expect(attributed[range].sense == .darkvision)
+    }
+
+    @Test
+    func `sense() formats special`() {
+        let creatureSense = Creature.Sense.special("custardsense 60 ft.")
+
+        let formatter = Creature.Sense.FormatStyle().locale(Self.locale)
+        let description = formatter.format(creatureSense)
+        #expect(description == "custardsense 60 ft.")
+
+        let attributed = formatter.attributed.format(creatureSense)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.sense == creatureSense)
+    }
+}
+
 struct CreatureSenseInitTests {
     @Test(arguments: Sense.allCases.filter { $0 != .superiorDarkvision })
     func `init(string:) parses sense with range`(sense: Sense) {
@@ -129,5 +194,55 @@ struct CreatureSenseStringTests {
     func `string returns special`() {
         let creatureSense = Creature.Sense.special("custardsense 60 ft.")
         #expect(creatureSense.string == "custardsense 60 ft.")
+    }
+}
+
+struct CreatureSenseListFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `senses() returns sorted list of capitalized names`() throws {
+        let creatureSense: [Creature.Sense] = [
+            .sense(.darkvision, range: 300, note: "(including magical darkness)"),
+            .sense(.blindsight, range: 60),
+        ]
+
+        let formatter: Creature.Sense.ListFormatStyle<[Creature.Sense]> = .senses().locale(Self.locale)
+        let description = formatter.format(creatureSense)
+        #expect(description == "Blindsight 60 ft., Darkvision 300 ft. (including magical darkness)")
+
+        let attributed = formatter.attributed.format(creatureSense)
+        #expect(String(attributed.characters) == description)
+
+        var range = try #require(attributed.range(of: "Blindsight"))
+        #expect(attributed[range].creature.sense == creatureSense[1])
+        #expect(attributed[range].sense == .blindsight)
+
+        range = try #require(attributed.range(of: "Darkvision"))
+        #expect(attributed[range].creature.sense == creatureSense[0])
+        #expect(attributed[range].sense == .darkvision)
+    }
+
+    @Test
+    func `senses(case:) returns sorted list of lowercased names`() throws {
+        let creatureSense: [Creature.Sense] = [
+            .sense(.darkvision, range: 300, note: "(including magical darkness)"),
+            .sense(.blindsight, range: 60),
+        ]
+
+        let formatter: Creature.Sense.ListFormatStyle<[Creature.Sense]> = .senses(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(creatureSense)
+        #expect(description == "blindsight 60 ft., darkvision 300 ft. (including magical darkness)")
+
+        let attributed = formatter.attributed.format(creatureSense)
+        #expect(String(attributed.characters) == description)
+
+        var range = try #require(attributed.range(of: "blindsight"))
+        #expect(attributed[range].creature.sense == creatureSense[1])
+        #expect(attributed[range].sense == .blindsight)
+
+        range = try #require(attributed.range(of: "darkvision"))
+        #expect(attributed[range].creature.sense == creatureSense[0])
+        #expect(attributed[range].sense == .darkvision)
     }
 }
