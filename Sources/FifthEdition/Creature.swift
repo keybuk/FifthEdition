@@ -44,23 +44,23 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     public var name: String?
     public var shortName: ShortName?
-    public var alias: [String]?
-    public var group: [String]?
+    public var alias: Set<String> = []
+    public var group: Set<String> = []
 
     public var source: String?
     public var sourceNote: String?
     public var page: Page?
-    public var otherSources: Set<Source>?
-    public var referenceSources: Set<String>?
-    public var additionalSources: Set<Source>?
+    public var otherSources: Set<Source> = []
+    public var referenceSources: Set<String> = []
+    public var additionalSources: Set<Source> = []
     public var inSrd: Reference?
     public var inSrd52: Reference?
-    public var inBasicRules: Bool?
-    public var inBasicRules2024: Bool?
-    public var isLegacy: Bool?
+    public var inBasicRules: Bool = false
+    public var inBasicRules2024: Bool = false
+    public var isLegacy: Bool = false
 
-    public var reprintedAs: Set<Reprint>?
-    public var isReprinted: Bool?
+    public var reprintedAs: Set<Reprint> = []
+    public var isReprinted: Bool = false
 
     public var sidekick: Sidekick?
 
@@ -106,34 +106,34 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     public var habitat: Set<Habitat> = []
 
-    public var spellcasting: [Spellcasting]?
-    public var trait: [Trait]?
+    public var spellcasting: [Spellcasting] = []
+    public var trait: [Trait] = []
 
     public var actionNote: String?
-    public var actionHeader: [Entry]?
-    public var action: [Action]?
+    public var actionHeader: [Entry] = []
+    public var action: [Action] = []
 
     public var bonusNote: String?
-    public var bonusHeader: [Entry]?
-    public var bonus: [Action]?
+    public var bonusHeader: [Entry] = []
+    public var bonus: [Action] = []
 
     public var reactionNote: String?
-    public var reactionHeader: [Entry]?
-    public var reaction: [Action]?
+    public var reactionHeader: [Entry] = []
+    public var reaction: [Action] = []
 
     public var legendaryGroup: LegendaryGroup?
     public var legendaryActions: Int?
     public var legendaryActionsLair: Int?
     public var legendaryActionsLairCondition: String?
-    public var legendaryHeader: [Entry]?
-    public var legendary: [Action]?
+    public var legendaryHeader: [Entry] = []
+    public var legendary: [Action] = []
 
-    public var mythicHeader: [Entry]?
-    public var mythic: [Action]?
+    public var mythicHeader: [Entry] = []
+    public var mythic: [Action] = []
 
-    public var footer: [Entry]?
+    public var footer: [Entry] = []
 
-    public var attachedItems: Set<String>?
+    public var attachedItems: Set<String> = []
     public var gear: Set<Gear> = []
     public var treasure: Set<Treasure> = []
 
@@ -150,20 +150,20 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var summonedBySpell: String?
     public var summonedBySpellLevel: Int?
     public var summonedByClass: String?
-    public var summonedScaleByPlayerLevel: Bool?
+    public var summonedScaleByPlayerLevel: Bool = false
 
-    public var canBeFamiliar: Bool?
-    public var isNamedCreature: Bool?
-    public var isNPC: Bool?
+    public var canBeFamiliar: Bool = false
+    public var isNamedCreature: Bool = false
+    public var isNPC: Bool = false
 
-    public var hasToken: Bool?
+    public var hasToken: Bool = false
     public var token: CreatureToken?
     public var tokenCredit: String?
-    public var isTokenCustom: Bool?
+    public var isTokenCustom: Bool = false
     public var foundryTokenScale: Float?
-    public var hasFluff: Bool?
-    public var hasFluffImages: Bool?
-    public var art: [ArtItem]?
+    public var hasFluff: Bool = false
+    public var hasFluffImages: Bool = false
+    public var art: [ArtItem] = []
     public var soundClip: MediaHref?
 
     // TODO: variant, ? defs/entryVariantBestiary

@@ -23,7 +23,7 @@ public extension Creature {
 
     /// Returns the expected token path.
     var tokenPath: String? {
-        guard hasToken ?? false,
+        guard hasToken,
               let tokenName,
               let source = token?.source ?? source
         else {
