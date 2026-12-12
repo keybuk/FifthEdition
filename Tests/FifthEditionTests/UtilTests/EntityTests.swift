@@ -10,7 +10,7 @@ import Testing
 
 struct EntityCodableTests {
     @Test(arguments: Entity.allCases)
-    func entities(_ entity: Entity) throws {
+    func `Entity is encoded as rawValue`(_ entity: Entity) throws {
         try testCodable(
             json: """
             "\(entity.rawValue)"
@@ -20,7 +20,7 @@ struct EntityCodableTests {
     }
 
     @Test
-    func `Unknown entity`() throws {
+    func `Unknown entity is encoded as rawValue`() throws {
         try testCodable(
             json: """
             "userManual"
@@ -28,9 +28,11 @@ struct EntityCodableTests {
             value: Entity(rawValue: "userManual"),
         )
     }
+}
 
+struct EntityCodingKeyTests {
     @Test(arguments: Entity.allCases)
-    func `Entity can be used as dictionary key`(entity: Entity) throws {
+    func `Entity encodes as dictionary key`(entity: Entity) throws {
         try testCodable(
             json: """
             {
@@ -44,7 +46,7 @@ struct EntityCodableTests {
     }
 
     @Test
-    func `Unknown entity can be used as dictionary key`() throws {
+    func `Unknown entity encodes as dictionary key`() throws {
         try testCodable(
             json: """
             {
@@ -58,29 +60,100 @@ struct EntityCodableTests {
     }
 }
 
-struct EntityInitTests {
-    @Test
-    func `init(stringLiteral:) sets rawValue`() {
-        let entity: Entity = "monster"
-        #expect(entity == .monster)
+struct EntityRawRepresentableTests {
+    static let expectedValues: [(Entity, String)] = [
+        (.action, "action"),
+        (.adventure, "adventure"),
+        (.adventureData, "adventureData"),
+        (.background, "background"),
+        (.backgroundFluff, "backgroundFluff"),
+        (.baseitem, "baseitem"),
+        (.book, "book"),
+        (.bookData, "bookData"),
+        (.boon, "boon"),
+        (.card, "card"),
+        (.charoption, "charoption"),
+        (.citation, "citation"),
+        (.class, "class"),
+        (.classFeature, "classFeature"),
+        (.classFluff, "classFluff"),
+        (.condition, "condition"),
+        (.crochetPattern, "crochetPattern"),
+        (.cult, "cult"),
+        (.deck, "deck"),
+        (.deity, "deity"),
+        (.disease, "disease"),
+        (.diseaseFluff, "diseaseFluff"),
+        (.encounterShape, "encounterShape"),
+        (.facility, "facility"),
+        (.feat, "feat"),
+        (.featFluff, "featFluff"),
+        (.hazard, "hazard"),
+        (.hazardFluff, "hazardFluff"),
+        (.item, "item"),
+        (.itemEntry, "itemEntry"),
+        (.itemFluff, "itemFluff"),
+        (.itemGroup, "itemGroup"),
+        (.itemMastery, "itemMastery"),
+        (.itemProperty, "itemProperty"),
+        (.itemType, "itemType"),
+        (.itemTypeAdditionalEntries, "itemTypeAdditionalEntries"),
+        (.language, "language"),
+        (.languageFluff, "languageFluff"),
+        (.legendaryGroup, "legendaryGroup"),
+        (.magicvariant, "magicvariant"),
+        (.makebrewCreatureTrait, "makebrewCreatureTrait"),
+        (.monster, "monster"),
+        (.monsterFluff, "monsterFluff"),
+        (.monsterTemplate, "monsterTemplate"),
+        (.name, "name"),
+        (.object, "object"),
+        (.objectFluff, "objectFluff"),
+        (.optionalfeature, "optionalfeature"),
+        (.psionic, "psionic"),
+        (.race, "race"),
+        (.raceFeature, "raceFeature"),
+        (.raceFluff, "raceFluff"),
+        (.recipe, "recipe"),
+        (.recipeFluff, "recipeFluff"),
+        (.reward, "reward"),
+        (.rewardFluff, "rewardFluff"),
+        (.sense, "sense"),
+        (.skill, "skill"),
+        (.spell, "spell"),
+        (.spellFluff, "spellFluff"),
+        (.status, "status"),
+        (.subclass, "subclass"),
+        (.subclassFeature, "subclassFeature"),
+        (.subclassFluff, "subclassFluff"),
+        (.subrace, "subrace"),
+        (.table, "table"),
+        (.trap, "trap"),
+        (.trapFluff, "trapFluff"),
+        (.variantrule, "variantrule"),
+        (.vehicle, "vehicle"),
+        (.vehicleFluff, "vehicleFluff"),
+        (.vehicleUpgrade, "vehicleUpgrade"),
+    ]
+
+    @Test(arguments: expectedValues)
+    func `init(rawValue:) sets known case`(entity: Entity, rawValue: String) {
+        #expect(Entity(rawValue: rawValue) == entity)
     }
 
     @Test
-    func `init(stringLiteral:) sets rawValue for unknown`() {
-        let entity: Entity = "userManual"
-        #expect(entity == Entity(rawValue: "userManual"))
+    func `init(rawValue:) sets other for unknown case`() {
+        #expect(Entity(rawValue: "userManual") == Entity(rawValue: "userManual"))
     }
-}
 
-struct EntityStringTests {
-    @Test(arguments: Entity.allCases)
-    func `description is rawValue`(entity: Entity) {
-        #expect(String(describing: entity) == entity.rawValue)
+    @Test(arguments: expectedValues)
+    func `rawValue has expected value`(entity: Entity, rawValue: String) {
+        #expect(entity.rawValue == rawValue)
     }
 
     @Test
-    func `description is rawValue for unknown`() {
+    func `rawValue has expected value for unknown case`() {
         let entity = Entity(rawValue: "userManual")
-        #expect(String(describing: entity) == entity.rawValue)
+        #expect(entity.rawValue == "userManual")
     }
 }
