@@ -33,7 +33,7 @@ public enum Ordinal: Equatable, Hashable, Sendable {
 
 public typealias Page = Ordinal
 
-public enum Proficiency: Equatable, Sendable {
+public enum Proficiency: Equatable, Hashable, Sendable {
     case proficient
     case expertise
 }
@@ -52,15 +52,15 @@ public struct Source: Codable, Equatable, Hashable, Sendable {
 }
 
 @MemberwiseInit(.public, _optionalsDefaultNil: true)
-public struct Speed: Equatable, Sendable {
+public struct Speed: Equatable, Hashable, Sendable {
     @MemberwiseInit(.public)
-    public struct Alternate: Equatable, Sendable {
+    public struct Alternate: Equatable, Hashable, Sendable {
         @Init(label: "_")
         public var speeds: [Mode: Set<Value>] = [:]
     }
 
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Choice: Equatable, Codable, Sendable {
+    public struct Choice: Equatable, Codable, Hashable, Sendable {
         public var from: Set<Mode>
         public var amount: Int
         public var note: String?
