@@ -884,6 +884,19 @@ struct CreatureCreatureTypeCodableTests {
     }
 
     @Test
+    func `Hidden special creature type`() throws {
+        try testCodable(
+            json: """
+            {
+                "type": "special",
+                "typeHidden": true
+            }
+            """,
+            value: Creature.CreatureType(.type(.special), typeHidden: true),
+        )
+    }
+
+    @Test
     func `Choice of creature type`() throws {
         try testCodable(
             json: """
@@ -1389,6 +1402,33 @@ struct CreatureHitPointsCodableTests {
             value: Creature.HitPoints.special("as summoner"),
         )
     }
+
+    @Test
+    func `Temporary hit points`() throws {
+        try testCodable(
+            json: """
+            {
+                "formula": "2d8 + 3",
+                "average": 12,
+                "isTemporary": true
+            }
+            """,
+            value: Creature.HitPoints.hp(DiceNotation(.d8, count: 2, modifier: 3), isTemporary: true),
+        )
+    }
+
+    @Test
+    func `Temporary special hit points`() throws {
+        try testCodable(
+            json: """
+            {
+                "special": "3 times your Druid level",
+                "isTemporary": true
+            }
+            """,
+            value: Creature.HitPoints.special("3 times your Druid level", isTemporary: true),
+        )
+    }
 }
 
 struct CreatureInitiativeCodableTests {
@@ -1577,6 +1617,18 @@ struct CreatureSkillSetCodableTests {
                     ],
                 ],
             ),
+        )
+    }
+
+    @Test
+    func `Special skill set`() throws {
+        try testCodable(
+            json: """
+            {
+                "special": "You have proficiency in {@skill Stealth|XPHB}."
+            }
+            """,
+            value: Creature.SkillSet(special: "You have proficiency in {@skill Stealth|XPHB}."),
         )
     }
 }
