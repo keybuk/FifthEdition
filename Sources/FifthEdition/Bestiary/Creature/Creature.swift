@@ -386,6 +386,22 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// provides additional optional human-readable text.
     ///
     /// Special rules are given as human-readable text in the associated value of ``Sense/special(_:)``.
+    ///
+    /// ## Formatting
+    /// ``Sense/FormatStyle`` formats ``Sense`` in the representation used in stat blocks, and
+    /// ``Sense/ListFormatStyle`` formats the ``senses`` set:
+    /// ```swift
+    /// Creature.Sense(.darkvision, range: 60)
+    ///     .formatted()
+    /// // "Darkvision 60 ft."
+    ///
+    /// [
+    ///     Creature.Sense(.darkvision, range: 60),
+    ///     Creature,Sense(.tremorsense, range: 15),
+    /// ]
+    /// .formatted(.senses())
+    /// // "Darkvision 60 ft., Tremorsense 15 ft."
+    /// ```
     public var senses: Set<Sense> = []
 
     /// Passive perception.
@@ -422,6 +438,18 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// For convenience, ``languages`` may be specified as an array of ``Language``:
     /// ```swift
     /// creature.languages = [.common, .draconic]
+    /// ```
+    ///
+    /// ## Formatting
+    /// ``Languages/FormatStyle`` formats ``languages`` in the representation used in stat blocks:
+    /// ```swift
+    /// Languages([.common, draconic])
+    ///     .formatted()
+    /// // "Common, Draconic"
+    ///
+    /// Languages(understood: [.abyssal, .infernal])
+    ///     .formatted()
+    /// // "Understands Abyssal and Infernal but can't speak"
     /// ```
     public var languages: Languages = []
 

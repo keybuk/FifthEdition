@@ -30,9 +30,19 @@ extension AttributeScopes {
                 static let name = "Creature.Challenge.Encounter"
             }
 
+            enum LanguagesAttribute: AttributedStringKey {
+                typealias Value = Creature.Languages
+                static let name = "Creature.Languages"
+            }
+
             enum SavingThrowsAttribute: AttributedStringKey {
                 typealias Value = Creature.SavingThrows
                 static let name = "Creature.SavingThrows"
+            }
+
+            enum SenseAttribute: AttributedStringKey {
+                typealias Value = Creature.Sense
+                static let name = "Creature.Sense"
             }
 
             enum SidekickAttribute: AttributedStringKey {
@@ -69,7 +79,9 @@ extension AttributeScopes {
             let alignments: AlignmentsAttribute
             let challenge: ChallengeAttribute
             let challengeEncounter: ChallengeEncounterAttribute
+            let languages: LanguagesAttribute
             let savingThrows: SavingThrowsAttribute
+            let sense: SenseAttribute
             let sidekick: SidekickAttribute
             let sidekickLevel: SidekickLevelAttribute
             let sizes: SizesAttribute
@@ -138,6 +150,11 @@ extension AttributeScopes {
             static let name = "HitPoints"
         }
 
+        enum LanguageAttribute: AttributedStringKey {
+            typealias Value = Language
+            static let name = "Language"
+        }
+
         enum MovementAttribute: AttributedStringKey {
             typealias Value = Movement
             static let name = "Movement"
@@ -151,6 +168,11 @@ extension AttributeScopes {
         enum ProficiencyBonusAttribute: AttributedStringKey {
             typealias Value = ProficiencyBonus
             static let name = "ProficiencyBonus"
+        }
+
+        enum SenseAttribute: AttributedStringKey {
+            typealias Value = Sense
+            static let name = "Sense"
         }
 
         enum SidekickTypeAttribute: AttributedStringKey {
@@ -178,6 +200,11 @@ extension AttributeScopes {
             static let name = "Tag"
         }
 
+        enum TelepathyAttribute: AttributedStringKey {
+            typealias Value = Telepathy
+            static let name = "Telepathy"
+        }
+
         let ability: AbilityAttribute
         let abilityModifier: AbilityModifierAttribute
         let abilityScore: AbilityScoreAttribute
@@ -190,14 +217,17 @@ extension AttributeScopes {
         let die: DieAttribute
         let experiencePoints: ExperiencePointsAttribute
         let hitPoints: HitPointsAttribute
+        let language: LanguageAttribute
         let movement: MovementAttribute
         let passive: PassiveAttribute
         let proficiencyBonus: ProficiencyBonusAttribute
+        let sense: SenseAttribute
         let sidekickType: SidekickTypeAttribute
         let size: SizeAttribute
         let skill: SkillAttribute
         let speed: SpeedAttribute
         let tag: TagAttribute
+        let telepathy: TelepathyAttribute
     }
 
     var fifthEditionAttributes: FifthEditionAttributes.Type {

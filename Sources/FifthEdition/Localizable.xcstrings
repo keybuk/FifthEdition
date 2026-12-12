@@ -12,6 +12,9 @@
         }
       }
     },
+    " plus %@ other language" : {
+      "comment" : "Additional languages of a creature's choice, placed after its other languages. The argument is the number of languages spelled out. The word language is inflected to agree with the number."
+    },
     "; PB %@" : {
       "comment" : "Proficiency bonus placed after the experience points of a challenge. The argument is the formatted proficiency bonus."
     },
@@ -59,6 +62,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ %@ ft." : {
+      "comment" : "A sense and its range in feet. The first argument is the formatted sense. The second argument is the formatted number of feet.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ ft."
           }
         }
       }
@@ -115,6 +129,9 @@
     "1/8" : {
       "comment" : "Challenge rating of one eighth."
     },
+    "any %@ language" : {
+      "comment" : "Languages of a creature's choice. The argument is the number of languages spelled out. The word language is inflected to agree with the number."
+    },
     "any alignment" : {
       "comment" : "Alignment of a creature that may have any alignment."
     },
@@ -160,8 +177,20 @@
     "swarm of %@ " : {
       "comment" : "Text placed before the type of a creature that is a swarm. The argument is the formatted size of the creatures in the swarm."
     },
+    "telepathy %@ ft." : {
+      "comment" : "Telepathy and its range in feet. The argument is the formatted number of feet."
+    },
     "unaligned" : {
       "comment" : "Alignment of a creature that has no alignment."
+    },
+    "understands %@ but can't speak" : {
+      "comment" : "Languages a creature understands when it speaks none. The argument is the formatted list of languages."
+    },
+    "understands %@ but can't speak it" : {
+      "comment" : "A single language a creature understands but can't speak, when it speaks others. The argument is the formatted language."
+    },
+    "understands %@ but can't speak them" : {
+      "comment" : "Several languages a creature understands but can't speak, when it speaks others. The argument is the formatted list of languages."
     },
     "XP %@" : {
       "comment" : "Experience points of a challenge. The argument is the formatted experience points."

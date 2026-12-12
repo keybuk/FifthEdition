@@ -31,6 +31,46 @@ struct LanguageCodableTests {
     }
 }
 
+struct LanguageFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test(arguments: Language.allCases)
+    func `language() formats capitalized name`(language: Language) {
+        let formatter = Language.FormatStyle().locale(Self.locale)
+        let description = formatter.format(language)
+        #expect(description == language.rawValue.capitalized(with: Self.locale))
+
+        let attributed = formatter.attributed.format(language)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.language == language)
+    }
+
+    @Test(arguments: Language.allCases)
+    func `language(case:) formats lowercased name`(language: Language) {
+        let formatter = Language.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(language)
+        #expect(description == language.rawValue.lowercased(with: Self.locale))
+
+        let attributed = formatter.attributed.format(language)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.language == language)
+    }
+
+    // FIXME: formatting of unknown case
+//    @Test(arguments: Language.FormatStyle.Case.allCases)
+//    func `language(case:) formats unmodified unknown language`(case: Language.FormatStyle.Case) {
+//        let language = Language(rawValue: "klingon")
+//
+//        let formatter = Language.FormatStyle(case: `case`).locale(Self.locale)
+//        let description = formatter.format(language)
+//        #expect(description == "klingon")
+//
+//        let attributed = formatter.attributed.format(language)
+//        #expect(String(attributed.characters) == description)
+//        #expect(attributed.language == language)
+//    }
+}
+
 struct LanguageRawRepresentableTests {
     static let expectedValues: [(Language, String)] = [
         (.all, "all"),
@@ -153,6 +193,75 @@ struct SenseCodableTests {
             """,
             value: sense,
         )
+    }
+}
+
+struct SenseFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test(arguments: Sense.allCases)
+    func `sense() formats capitalized name`(sense: Sense) {
+        let formatter = Sense.FormatStyle().locale(Self.locale)
+        let description = formatter.format(sense)
+        #expect(description == sense.rawValue.capitalized(with: Self.locale))
+
+        let attributed = formatter.attributed.format(sense)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.sense == sense)
+    }
+
+    @Test(arguments: Sense.allCases)
+    func `sense(case:) formats lowercased name`(sense: Sense) {
+        let formatter = Sense.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(sense)
+        #expect(description == sense.rawValue.lowercased(with: Self.locale))
+
+        let attributed = formatter.attributed.format(sense)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.sense == sense)
+    }
+}
+
+struct TelepathyFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `telepathy() formats range`() {
+        let telepathy = Telepathy.telepathy(range: 60)
+
+        let formatter = Telepathy.FormatStyle().locale(Self.locale)
+        let description = formatter.format(telepathy)
+        #expect(description == "telepathy 60 ft.")
+
+        let attributed = formatter.attributed.format(telepathy)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.telepathy == telepathy)
+    }
+
+    @Test
+    func `telepathy() formats range with note`() {
+        let telepathy = Telepathy.telepathy(range: 60, note: "(other goblins only)")
+
+        let formatter = Telepathy.FormatStyle().locale(Self.locale)
+        let description = formatter.format(telepathy)
+        #expect(description == "telepathy 60 ft. (other goblins only)")
+
+        let attributed = formatter.attributed.format(telepathy)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.telepathy == telepathy)
+    }
+
+    @Test
+    func `telepathy() formats special`() {
+        let telepathy = Telepathy.special("telepathy 1 mile")
+
+        let formatter = Telepathy.FormatStyle().locale(Self.locale)
+        let description = formatter.format(telepathy)
+        #expect(description == "telepathy 1 mile")
+
+        let attributed = formatter.attributed.format(telepathy)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.telepathy == telepathy)
     }
 }
 

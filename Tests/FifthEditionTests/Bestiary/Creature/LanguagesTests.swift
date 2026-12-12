@@ -53,6 +53,289 @@ struct CreatureLanguagesCollectionTests {
     }
 }
 
+struct CreatureLanguagesFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `languages() formats sorted capitalized spoken languages`() throws {
+        let languages = Creature.Languages([.common, .draconic])
+
+        let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "Common, Draconic")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        var range = try #require(attributed.range(of: "Common"))
+        #expect(attributed[range].language == .common)
+
+        range = try #require(attributed.range(of: "Draconic"))
+        #expect(attributed[range].language == .draconic)
+    }
+
+    @Test
+    func `languages(case:) formats sorted lowercased spoken languages`() throws {
+        let languages = Creature.Languages([.common, .draconic])
+
+        let formatter = Creature.Languages.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "common, draconic")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        var range = try #require(attributed.range(of: "common"))
+        #expect(attributed[range].language == .common)
+
+        range = try #require(attributed.range(of: "draconic"))
+        #expect(attributed[range].language == .draconic)
+    }
+
+    @Test
+    func `languages() formats sorted capitalized understood languages`() throws {
+        let languages = Creature.Languages(understood: [.common, .draconic])
+
+        let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "Understands Common and Draconic but can't speak")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        var range = try #require(attributed.range(of: "Common"))
+        #expect(attributed[range].language == .common)
+
+        range = try #require(attributed.range(of: "Draconic"))
+        #expect(attributed[range].language == .draconic)
+    }
+
+    @Test
+    func `languages(case:) formats sorted lowercased understood languages`() throws {
+        let languages = Creature.Languages(understood: [.common, .draconic])
+
+        let formatter = Creature.Languages.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "understands common and draconic but can't speak")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        var range = try #require(attributed.range(of: "common"))
+        #expect(attributed[range].language == .common)
+
+        range = try #require(attributed.range(of: "draconic"))
+        #expect(attributed[range].language == .draconic)
+    }
+
+    @Test
+    func `languages() formats sorted capitalized spoken and understood language`() throws {
+        let languages = Creature.Languages([.common, .draconic], understood: [.thievesCant])
+
+        let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "Common, Draconic; Understands Thieves' Cant but can't speak it")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        var range = try #require(attributed.range(of: "Common"))
+        #expect(attributed[range].language == .common)
+
+        range = try #require(attributed.range(of: "Draconic"))
+        #expect(attributed[range].language == .draconic)
+
+        range = try #require(attributed.range(of: "Thieves' Cant"))
+        #expect(attributed[range].language == .thievesCant)
+    }
+
+    @Test
+    func `languages(case:) formats sorted capitalized spoken and understood language`() throws {
+        let languages = Creature.Languages([.common, .draconic], understood: [.thievesCant])
+
+        let formatter = Creature.Languages.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "common, draconic; understands thieves' cant but can't speak it")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        var range = try #require(attributed.range(of: "common"))
+        #expect(attributed[range].language == .common)
+
+        range = try #require(attributed.range(of: "draconic"))
+        #expect(attributed[range].language == .draconic)
+
+        range = try #require(attributed.range(of: "thieves' cant"))
+        #expect(attributed[range].language == .thievesCant)
+    }
+
+    @Test
+    func `languages() formats sorted capitalized spoken and understood languages`() throws {
+        let languages = Creature.Languages([.common, .draconic], understood: [.abyssal, .infernal])
+
+        let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "Common, Draconic; Understands Abyssal and Infernal but can't speak them")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        var range = try #require(attributed.range(of: "Common"))
+        #expect(attributed[range].language == .common)
+
+        range = try #require(attributed.range(of: "Draconic"))
+        #expect(attributed[range].language == .draconic)
+
+        range = try #require(attributed.range(of: "Abyssal"))
+        #expect(attributed[range].language == .abyssal)
+
+        range = try #require(attributed.range(of: "Infernal"))
+        #expect(attributed[range].language == .infernal)
+    }
+
+    @Test
+    func `languages(case:) formats sorted capitalized spoken and understood languages`() throws {
+        let languages = Creature.Languages([.common, .draconic], understood: [.abyssal, .infernal])
+
+        let formatter = Creature.Languages.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "common, draconic; understands abyssal and infernal but can't speak them")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        var range = try #require(attributed.range(of: "common"))
+        #expect(attributed[range].language == .common)
+
+        range = try #require(attributed.range(of: "draconic"))
+        #expect(attributed[range].language == .draconic)
+
+        range = try #require(attributed.range(of: "abyssal"))
+        #expect(attributed[range].language == .abyssal)
+
+        range = try #require(attributed.range(of: "infernal"))
+        #expect(attributed[range].language == .infernal)
+    }
+
+    @Test
+    func `languages() formats additional spoken count after languages`() throws {
+        let languages = Creature.Languages([.common], plus: 2)
+
+        let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "Common plus two other languages")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        let range = try #require(attributed.range(of: "Common"))
+        #expect(attributed[range].language == .common)
+    }
+
+    @Test
+    func `languages() formats additional spoken count with note`() throws {
+        let languages = Creature.Languages([.draconic], plus: 1, note: "usually Common")
+
+        let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "Draconic plus one other language (usually Common)")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        let range = try #require(attributed.range(of: "Draconic"))
+        #expect(attributed[range].language == .draconic)
+    }
+
+    @Test
+    func `languages() formats spoken count on own`() {
+        let languages = Creature.Languages(spoken: 2)
+
+        let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "any two languages")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+    }
+
+    @Test
+    func `languages() formats additional understood count after languages`() throws {
+        let languages = Creature.Languages(understood: [.common], plus: 1)
+
+        let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "Understands Common plus one other language but can't speak")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        let range = try #require(attributed.range(of: "Common"))
+        #expect(attributed[range].language == .common)
+    }
+
+    @Test
+    func `languages() formats additional understood count with note`() throws {
+        let languages = Creature.Languages(understood: [.common], plus: 2, note: "usually Draconic")
+
+        let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "Understands Common plus two other languages (usually Draconic) but can't speak")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        let range = try #require(attributed.range(of: "Common"))
+        #expect(attributed[range].language == .common)
+    }
+
+    @Test
+    func `languages() formats understood count on own`() {
+        let languages = Creature.Languages(understood: 2)
+
+        let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "Understands any two languages but can't speak")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+    }
+
+    @Test
+    func `languages() formats telepathy`() throws {
+        let languages = Creature.Languages([.common], telepathy: .telepathy(range: 60))
+
+        let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
+        let description = formatter.format(languages)
+        #expect(description == "Common; telepathy 60 ft.")
+
+        let attributed = formatter.attributed.format(languages)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.languages == languages)
+
+        var range = try #require(attributed.range(of: "Common"))
+        #expect(attributed[range].language == .common)
+
+        range = try #require(attributed.range(of: "telepathy 60 ft."))
+        #expect(attributed[range].telepathy == .telepathy(range: 60))
+    }
+}
+
 struct CreatureLanguagesInitTests {
     @Test
     func `init(_:) sets languages spoken`() {
