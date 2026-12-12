@@ -41,11 +41,11 @@ extension Creature: Codable {
         case int
         case wis
         case cha
-        case save
-        case skill
+        case savingThrows = "save"
+        case skills = "skill"
         case tool
         case senses
-        case passive
+        case passivePerception = "passive"
         case languages
         case proficiencyBonus = "pbNote"
         case challenge = "cr"
@@ -197,17 +197,17 @@ extension Creature: Codable {
         hitPoints = try container.decodeIfPresent(HitPoints.self, forKey: .hitPoints)
         speed = try container.decodeIfPresent(Speed.self, forKey: .speed)
         initiative = try container.decodeIfPresent(Initiative.self, forKey: .initiative)
-        str = try container.decodeIfPresent(AbilityScore.self, forKey: .str)
-        dex = try container.decodeIfPresent(AbilityScore.self, forKey: .dex)
-        con = try container.decodeIfPresent(AbilityScore.self, forKey: .con)
-        int = try container.decodeIfPresent(AbilityScore.self, forKey: .int)
-        wis = try container.decodeIfPresent(AbilityScore.self, forKey: .wis)
-        cha = try container.decodeIfPresent(AbilityScore.self, forKey: .cha)
-        save = try container.decodeIfPresent(Save.self, forKey: .save)
-        skill = try container.decodeIfPresent(SkillSet.self, forKey: .skill)
+        abilities[.strength] = try container.decodeIfPresent(AbilityScore.self, forKey: .str)
+        abilities[.dexterity] = try container.decodeIfPresent(AbilityScore.self, forKey: .dex)
+        abilities[.constitution] = try container.decodeIfPresent(AbilityScore.self, forKey: .con)
+        abilities[.intelligence] = try container.decodeIfPresent(AbilityScore.self, forKey: .int)
+        abilities[.wisdom] = try container.decodeIfPresent(AbilityScore.self, forKey: .wis)
+        abilities[.charisma] = try container.decodeIfPresent(AbilityScore.self, forKey: .cha)
+        savingThrows = try container.decodeIfPresent(SavingThrows.self, forKey: .savingThrows) ?? [:]
+        skills = try container.decodeIfPresent(Skills.self, forKey: .skills) ?? [:]
         tool = try container.decodeIfPresent(ToolSet.self, forKey: .tool)
         senses = try container.decodeIfPresent([String].self, forKey: .senses)
-        passive = try container.decodeIfPresent(Passive.self, forKey: .passive)
+        passivePerception = try container.decodeIfPresent(Passive.self, forKey: .passivePerception)
         languages = try container.decodeIfPresent(Set<String>.self, forKey: .languages)
         challenge = try container.decodeIfPresent(Challenge.self, forKey: .challenge)
 
@@ -230,12 +230,10 @@ extension Creature: Codable {
             forKey: .conditionInflictLegendary,
         )
         conditionInflictSpell = try container.decodeIfPresent(Set<Condition>.self, forKey: .conditionInflictSpell)
-        savingThrowForced = try container.decodeIfPresent(Set<SavingThrow>.self, forKey: .savingThrowForced)
-        savingThrowForcedLegendary = try container.decodeIfPresent(
-            Set<SavingThrow>.self,
-            forKey: .savingThrowForcedLegendary,
-        )
-        savingThrowForcedSpell = try container.decodeIfPresent(Set<SavingThrow>.self, forKey: .savingThrowForcedSpell)
+        savingThrowForced = try container.decodeIfPresent(Set<Ability>.self, forKey: .savingThrowForced) ?? []
+        savingThrowForcedLegendary = try container.decodeIfPresent(Set<Ability>.self,
+                                                                   forKey: .savingThrowForcedLegendary) ?? []
+        savingThrowForcedSpell = try container.decodeIfPresent(Set<Ability>.self, forKey: .savingThrowForcedSpell) ?? []
         damageDealt = try container.decodeIfPresent(TagSet<DamageType>.self, forKey: .damageDealt)
         damageDealtLegendary = try container.decodeIfPresent(TagSet<DamageType>.self, forKey: .damageDealtLegendary)
         damageDealtSpell = try container.decodeIfPresent(TagSet<DamageType>.self, forKey: .damageDealtSpell)
@@ -356,17 +354,17 @@ extension Creature: Codable {
         try container.encodeIfPresent(hitPoints, forKey: .hitPoints)
         try container.encodeIfPresent(speed, forKey: .speed)
         try container.encodeIfPresent(initiative, forKey: .initiative)
-        try container.encodeIfPresent(str, forKey: .str)
-        try container.encodeIfPresent(dex, forKey: .dex)
-        try container.encodeIfPresent(con, forKey: .con)
-        try container.encodeIfPresent(int, forKey: .int)
-        try container.encodeIfPresent(wis, forKey: .wis)
-        try container.encodeIfPresent(cha, forKey: .cha)
-        try container.encodeIfPresent(save, forKey: .save)
-        try container.encodeIfPresent(skill, forKey: .skill)
+        try container.encodeIfPresent(abilities[.strength], forKey: .str)
+        try container.encodeIfPresent(abilities[.dexterity], forKey: .dex)
+        try container.encodeIfPresent(abilities[.constitution], forKey: .con)
+        try container.encodeIfPresent(abilities[.intelligence], forKey: .int)
+        try container.encodeIfPresent(abilities[.wisdom], forKey: .wis)
+        try container.encodeIfPresent(abilities[.charisma], forKey: .cha)
+        try container.encodeIfPresent(!savingThrows.isEmpty ? savingThrows : nil, forKey: .savingThrows)
+        try container.encodeIfPresent(!skills.isEmpty ? skills : nil, forKey: .skills)
         try container.encodeIfPresent(tool, forKey: .tool)
         try container.encodeIfPresent(senses, forKey: .senses)
-        try container.encodeIfPresent(passive, forKey: .passive)
+        try container.encodeIfPresent(passivePerception, forKey: .passivePerception)
         try container.encodeIfPresent(languages, forKey: .languages)
         try container.encodeIfPresent(challenge?.proficiencyBonus, forKey: .proficiencyBonus)
         if challenge?.encounter != nil || challenge?.lair != nil || challenge?.coven != nil {
@@ -379,9 +377,15 @@ extension Creature: Codable {
         try container.encodeIfPresent(conditionInflict, forKey: .conditionInflict)
         try container.encodeIfPresent(conditionInflictLegendary, forKey: .conditionInflictLegendary)
         try container.encodeIfPresent(conditionInflictSpell, forKey: .conditionInflictSpell)
-        try container.encodeIfPresent(savingThrowForced, forKey: .savingThrowForced)
-        try container.encodeIfPresent(savingThrowForcedLegendary, forKey: .savingThrowForcedLegendary)
-        try container.encodeIfPresent(savingThrowForcedSpell, forKey: .savingThrowForcedSpell)
+        try container.encodeIfPresent(!savingThrowForced.isEmpty ? savingThrowForced : nil, forKey: .savingThrowForced)
+        try container.encodeIfPresent(
+            !savingThrowForcedLegendary.isEmpty ? savingThrowForcedLegendary : nil,
+            forKey: .savingThrowForcedLegendary,
+        )
+        try container.encodeIfPresent(
+            !savingThrowForcedSpell.isEmpty ? savingThrowForcedSpell : nil,
+            forKey: .savingThrowForcedSpell,
+        )
         try container.encodeIfPresent(damageDealt, forKey: .damageDealt)
         try container.encodeIfPresent(damageDealtLegendary, forKey: .damageDealtLegendary)
         try container.encodeIfPresent(damageDealtSpell, forKey: .damageDealtSpell)
@@ -433,32 +437,6 @@ extension Creature: Codable {
         try container.encodeIfPresent(hasFluffImages, forKey: .hasFluffImages)
         try container.encodeIfPresent(art, forKey: .art)
         try container.encodeIfPresent(soundClip, forKey: .soundClip)
-    }
-}
-
-extension Creature.AbilityScore: Codable {
-    enum SpecialCodingKeys: String, CodingKey {
-        case special
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let value = try? decoder.singleValueContainer().decode(Int.self) {
-            self = .score(value)
-        } else {
-            let container = try decoder.container(keyedBy: SpecialCodingKeys.self)
-            self = try .special(container.decode(String.self, forKey: .special))
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        switch self {
-        case let .score(score):
-            var container = encoder.singleValueContainer()
-            try container.encode(score)
-        case let .special(special):
-            var container = encoder.container(keyedBy: SpecialCodingKeys.self)
-            try container.encode(special, forKey: .special)
-        }
     }
 }
 
@@ -799,83 +777,6 @@ extension Creature.HitPoints: Codable {
     }
 }
 
-extension Creature.Initiative.Advantage: Codable {
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        let value = try container.decode(String.self)
-
-        switch value {
-        case "adv": self = .advantage
-        case "dis": self = .disadvantage
-        default:
-            throw DecodingError.dataCorruptedError(
-                in: container,
-                debugDescription: "Unknown value: \(value)",
-            )
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.singleValueContainer()
-        switch self {
-        case .advantage: try container.encode("adv")
-        case .disadvantage: try container.encode("dis")
-        }
-    }
-}
-
-extension Creature.Initiative: Codable {
-    enum CodingKeys: String, CodingKey {
-        case initiative
-        case proficiency
-        case advantage = "advantageMode"
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let value = try? decoder.singleValueContainer().decode(Int.self) {
-            initiative = value
-        } else {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            initiative = try container.decodeIfPresent(Int.self, forKey: .initiative)
-            proficiency = try container.decodeIfPresent(Proficiency.self, forKey: .proficiency)
-            advantage = try container.decodeIfPresent(Advantage.self, forKey: .advantage)
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        if let initiative, proficiency == nil, advantage == nil {
-            var container = encoder.singleValueContainer()
-            try container.encode(initiative)
-        } else {
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encodeIfPresent(initiative, forKey: .initiative)
-            try container.encodeIfPresent(proficiency, forKey: .proficiency)
-            try container.encodeIfPresent(advantage, forKey: .advantage)
-        }
-    }
-}
-
-extension Creature.Passive: Codable {
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        if let value = try? container.decode(String.self) {
-            self = .special(value)
-        } else {
-            self = try .score(container.decode(Int.self))
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.singleValueContainer()
-        switch self {
-        case let .score(score):
-            try container.encode(score)
-        case let .special(special):
-            try container.encode(special)
-        }
-    }
-}
-
 extension Creature.ShortName: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -892,69 +793,6 @@ extension Creature.ShortName: Codable {
         case let .name(value): try container.encode(value)
         case .useName: try container.encode(true)
         }
-    }
-}
-
-extension Creature.SkillSet: Codable {
-    typealias CodingKeys = EnumCodingKey<Skill>
-
-    enum OtherCodingKeys: String, CodingKey {
-        case oneOf
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        for key in container.allKeys {
-            if key.stringValue == "other" || key.stringValue == "special" {
-                continue
-            }
-
-            guard let value = key.value else {
-                throw DecodingError.dataCorruptedError(
-                    forKey: key,
-                    in: container,
-                    debugDescription: "Unknown skill: \(key)",
-                )
-            }
-            skills[value] = try container.decodeIfPresent(String.self, forKey: key)
-        }
-
-        if var array = try? container.nestedUnkeyedContainer(forKey: CodingKeys(stringValue: "other")) {
-            other = []
-            while let nested = try? array.nestedContainer(keyedBy: OtherCodingKeys.self) {
-                // If we try and decode [Skill: String] here, it looks for Array<Any>.
-                let oneOf = try nested.nestedContainer(keyedBy: CodingKeys.self, forKey: .oneOf)
-                try other?.append(
-                    CodingKeys.allCases
-                        .reduce(into: [Skill: String]()) { result, key in
-                            result[key.value!] = try oneOf.decodeIfPresent(String.self, forKey: key)
-                        },
-                )
-            }
-        }
-
-        special = try container.decodeIfPresent(String.self, forKey: CodingKeys(stringValue: "special"))
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        for key in CodingKeys.allCases {
-            try container.encodeIfPresent(skills[key.value!], forKey: key)
-        }
-
-        if let other {
-            var array = container.nestedUnkeyedContainer(forKey: CodingKeys(stringValue: "other"))
-            for choice in other {
-                var nested = array.nestedContainer(keyedBy: OtherCodingKeys.self)
-                // If we encode choice here, it encodes it as an Array.
-                var oneOf = nested.nestedContainer(keyedBy: CodingKeys.self, forKey: .oneOf)
-                for key in CodingKeys.allCases {
-                    try oneOf.encodeIfPresent(choice[key.value!], forKey: key)
-                }
-            }
-        }
-
-        try container.encodeIfPresent(special, forKey: CodingKeys(stringValue: "special"))
     }
 }
 

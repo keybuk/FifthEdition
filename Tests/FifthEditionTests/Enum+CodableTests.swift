@@ -158,18 +158,6 @@ struct MiscTagCodableTests {
     }
 }
 
-struct SavingThrowCodableTests {
-    @Test(arguments: SavingThrow.allCases)
-    func `Saving throws`(_ savingThrow: SavingThrow) throws {
-        try testCodable(
-            json: """
-            "\(savingThrow.rawValue)"
-            """,
-            value: savingThrow,
-        )
-    }
-}
-
 struct SenseCodableTests {
     @Test(arguments: Sense.allCases)
     func senses(_ sense: Sense) throws {
@@ -204,18 +192,6 @@ struct SenseCodableTests {
                 .blindsight,
                 .tremorsense,
             ]),
-        )
-    }
-}
-
-struct SkillCodableTests {
-    @Test(arguments: Skill.allCases)
-    func skills(_ skill: Skill) throws {
-        try testCodable(
-            json: """
-            "\(skill.rawValue)"
-            """,
-            value: skill,
         )
     }
 }

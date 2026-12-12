@@ -7,31 +7,6 @@
 //  Derived from schema/site/util.json
 //  Version: 1.17.37
 
-extension Proficiency: Codable {
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        let value = try container.decode(Int.self)
-
-        switch value {
-        case 1: self = .proficient
-        case 2: self = .expertise
-        default:
-            throw DecodingError.dataCorruptedError(
-                in: container,
-                debugDescription: "Unknown value: \(value)",
-            )
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.singleValueContainer()
-        switch self {
-        case .proficient: try container.encode(1)
-        case .expertise: try container.encode(2)
-        }
-    }
-}
-
 extension Speed.Alternate: Codable {
     typealias CodingKeys = EnumCodingKey<Speed.Mode>
 

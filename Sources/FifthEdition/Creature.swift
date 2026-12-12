@@ -9,11 +9,6 @@ import MemberwiseInit
 
 @MemberwiseInit(.public, _optionalsDefaultNil: true)
 public struct Creature: Equatable, Hashable, Sendable {
-    public enum AbilityScore: Equatable, Hashable, Sendable {
-        case score(Int)
-        case special(String)
-    }
-
     @MemberwiseInit(.public)
     public struct Action: Codable, Equatable, Hashable, Sendable {
         @Init(label: "_")
@@ -71,54 +66,15 @@ public struct Creature: Equatable, Hashable, Sendable {
         case special(String, isTemporary: Bool = false)
     }
 
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Initiative: Equatable, Hashable, Sendable {
-        public enum Advantage: Equatable, Hashable, Sendable {
-            case advantage
-            case disadvantage
-        }
-
-        public var initiative: Int?
-        public var proficiency: Proficiency?
-        public var advantage: Advantage?
-    }
-
     @MemberwiseInit(.public)
     public struct LegendaryGroup: Codable, Equatable, Hashable, Sendable {
         public var name: String
         public var source: String
     }
 
-    public enum Passive: Equatable, Hashable, Sendable {
-        case score(Int)
-        case special(String)
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Save: Codable, Equatable, Hashable, Sendable {
-        // FIXME: Convert this into a SavingThrow-indexed dictionary like skills.
-        public var str: String?
-        public var dex: String?
-        public var con: String?
-        public var int: String?
-        public var wis: String?
-        public var cha: String?
-    }
-
     public enum ShortName: Equatable, Hashable, Sendable {
         case name(String)
         case useName
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct SkillSet: Equatable, Hashable, Sendable {
-        @Init(label: "_")
-        public var skills: [Skill: String] = [:]
-
-        public var other: [[Skill: String]]?
-
-        // TODO: The schema allows any Entry here, but Entry can't decode strings yet.
-        public var special: String?
     }
 
     @MemberwiseInit(.public)
@@ -174,20 +130,15 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var armorClass: [ArmorClass]?
     public var hitPoints: HitPoints?
     public var speed: Speed?
-    public var initiative: Initiative?
 
-    public var str: AbilityScore?
-    public var dex: AbilityScore?
-    public var con: AbilityScore?
-    public var int: AbilityScore?
-    public var wis: AbilityScore?
-    public var cha: AbilityScore?
+    public var abilities: [Ability: AbilityScore] = [:]
 
-    public var save: Save?
-    public var skill: SkillSet?
+    public var savingThrows: SavingThrows = [:]
+    public var skills: Skills = [:]
     public var tool: ToolSet?
+    public var initiative: Initiative?
     public var senses: [String]?
-    public var passive: Passive?
+    public var passivePerception: Passive?
     public var languages: Set<String>?
     public var challenge: Challenge?
 
@@ -200,9 +151,9 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var conditionInflictLegendary: Set<Condition>?
     public var conditionInflictSpell: Set<Condition>?
 
-    public var savingThrowForced: Set<SavingThrow>?
-    public var savingThrowForcedLegendary: Set<SavingThrow>?
-    public var savingThrowForcedSpell: Set<SavingThrow>?
+    public var savingThrowForced: Set<Ability> = []
+    public var savingThrowForcedLegendary: Set<Ability> = []
+    public var savingThrowForcedSpell: Set<Ability> = []
 
     public var damageDealt: TagSet<DamageType>?
     public var damageDealtLegendary: TagSet<DamageType>?

@@ -7,11 +7,6 @@
 
 import MemberwiseInit
 
-public enum Proficiency: Equatable, Hashable, Sendable {
-    case proficient
-    case expertise
-}
-
 @MemberwiseInit(.public, _optionalsDefaultNil: true)
 public struct Speed: Equatable, Hashable, Sendable {
     @MemberwiseInit(.public)
