@@ -154,14 +154,6 @@ public enum MiscTag: String, CaseIterable, Codable, Sendable {
     case hasThrownWeapons = "Has Thrown Weapons"
 }
 
-public enum Sense: String, CaseIterable, Codable, Sendable {
-    case blindsight
-    case darkvision
-    case superiorDarkvision
-    case tremorsense
-    case truesight
-}
-
 public enum SpellcastingType: String, CaseIterable, Codable, Sendable {
     case psionics
     case innate
