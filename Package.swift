@@ -18,6 +18,7 @@ let package = Package(
         ),
     ],
     dependencies: [
+        .package(url: "https://github.com/apple/swift-algorithms", from: "1.2.0"),
         .package(url: "https://github.com/swiftlang/swift-docc-plugin", from: "1.1.0"),
         .package(url: "https://github.com/gohanlon/swift-memberwise-init-macro.git", .upToNextMajor(from: "0.6.0")),
         .package(url: "https://github.com/keybuk/RawRepresentableOptions", from: "0.1.0"),
@@ -26,6 +27,7 @@ let package = Package(
         .target(
             name: "FifthEdition",
             dependencies: [
+                .product(name: "Algorithms", package: "swift-algorithms"),
                 .product(name: "MemberwiseInit", package: "swift-memberwise-init-macro"),
                 .product(name: "RawRepresentableOptions", package: "RawRepresentableOptions"),
             ],

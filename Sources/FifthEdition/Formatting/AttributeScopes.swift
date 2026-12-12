@@ -120,9 +120,19 @@ extension AttributeScopes {
             static let name = "ChallengeRating"
         }
 
+        enum ConditionAttribute: AttributedStringKey {
+            typealias Value = Condition
+            static let name = "Condition"
+        }
+
         enum CreatureTypeAttribute: AttributedStringKey {
             typealias Value = CreatureType
             static let name = "CreatureType"
+        }
+
+        enum DamageAttribute: AttributedStringKey {
+            typealias Value = Damage
+            static let name = "Damage"
         }
 
         enum DiceAttribute: AttributedStringKey {
@@ -195,6 +205,11 @@ extension AttributeScopes {
             static let name = "Speed"
         }
 
+        enum SusceptibleAttribute: AttributedStringKey {
+            typealias Value = Susceptible
+            static let name = "Susceptible"
+        }
+
         enum TagAttribute: AttributedStringKey {
             typealias Value = Tag
             static let name = "Tag"
@@ -211,7 +226,9 @@ extension AttributeScopes {
         let alignment: AlignmentAttribute
         let armorClass: ArmorClassAttribute
         let challengeRating: ChallengeRatingAttribute
+        let condition: ConditionAttribute
         let creatureType: CreatureTypeAttribute
+        let damage: DamageAttribute
         let dice: DiceAttribute
         let diceNotation: DiceNotationAttribute
         let die: DieAttribute
@@ -226,6 +243,7 @@ extension AttributeScopes {
         let size: SizeAttribute
         let skill: SkillAttribute
         let speed: SpeedAttribute
+        let susceptible: SusceptibleAttribute
         let tag: TagAttribute
         let telepathy: TelepathyAttribute
     }

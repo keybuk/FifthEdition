@@ -31,6 +31,58 @@ struct ConditionCodableTests {
     }
 }
 
+struct ConditionFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test(arguments: Condition.allCases)
+    func `condition() formats capitalized name`(condition: Condition) {
+        let formatter = Condition.FormatStyle().locale(Self.locale)
+        let description = formatter.format(condition)
+        #expect(description == condition.rawValue.capitalized(with: Self.locale))
+
+        let attributed = formatter.attributed.format(condition)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.condition == condition)
+    }
+
+    @Test(arguments: Condition.allCases)
+    func `condition(case:) formats lowercased name`(condition: Condition) {
+        let formatter = Condition.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(condition)
+        #expect(description == condition.rawValue.lowercased(with: Self.locale))
+
+        let attributed = formatter.attributed.format(condition)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.condition == condition)
+    }
+
+    @Test
+    func `condition() formats capitalized unknown name`() {
+        let condition = Condition(rawValue: "hungry")
+
+        let formatter = Condition.FormatStyle().locale(Self.locale)
+        let description = formatter.format(condition)
+        #expect(description == "Hungry")
+
+        let attributed = formatter.attributed.format(condition)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.condition == condition)
+    }
+
+    @Test
+    func `condition(case:) formats lowercased unknown name`() {
+        let condition = Condition(rawValue: "hungry")
+
+        let formatter = Condition.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(condition)
+        #expect(description == "hungry")
+
+        let attributed = formatter.attributed.format(condition)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.condition == condition)
+    }
+}
+
 struct ConditionRawRepresentableTests {
     static let expectedValues: [(Condition, String)] = [
         (.blinded, "blinded"),
@@ -470,6 +522,404 @@ struct SusceptibleComparableTests {
     }
 }
 
+struct SusceptibleFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `susceptible() formats capitalized condition name`() {
+        let susceptible = Susceptible.condition(.charmed)
+
+        let formatter = Susceptible.FormatStyle().locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "Charmed")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.susceptible == susceptible)
+        #expect(attributed.condition == .charmed)
+    }
+
+    @Test
+    func `susceptible(case:) formats lowercased condition name`() {
+        let susceptible = Susceptible.condition(.charmed)
+
+        let formatter = Susceptible.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "charmed")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.susceptible == susceptible)
+        #expect(attributed.condition == .charmed)
+    }
+
+    @Test
+    func `susceptible() formats capitalized damage`() {
+        let susceptible = Susceptible.damage(.necrotic)
+
+        let formatter = Susceptible.FormatStyle().locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "Necrotic")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.susceptible == susceptible)
+        #expect(attributed.damage == .necrotic)
+    }
+
+    @Test
+    func `susceptible(case:) formats lowercased damage`() {
+        let susceptible = Susceptible.damage(.necrotic)
+
+        let formatter = Susceptible.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "necrotic")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.susceptible == susceptible)
+        #expect(attributed.damage == .necrotic)
+    }
+
+    @Test
+    func `susceptible() formats special`() {
+        let susceptible = Susceptible.special("immune to hunger")
+
+        let formatter = Susceptible.FormatStyle().locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "immune to hunger")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.susceptible == susceptible)
+    }
+
+    @Test
+    func `susceptible() formats list of capitalized condition names`() throws {
+        let susceptible = Susceptible.susceptible([
+            .condition(.charmed),
+            .condition(.frightened),
+        ])
+
+        let formatter = Susceptible.FormatStyle().locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "Charmed, Frightened")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.susceptible == susceptible)
+
+        var range = try #require(attributed.range(of: "Charmed"))
+        #expect(attributed[range].condition == .charmed)
+
+        range = try #require(attributed.range(of: "Frightened"))
+        #expect(attributed[range].condition == .frightened)
+    }
+
+    @Test
+    func `susceptible(case:) formats list of lowercased condition names`() throws {
+        let susceptible = Susceptible.susceptible([
+            .condition(.charmed),
+            .condition(.frightened),
+        ])
+
+        let formatter = Susceptible.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "charmed, frightened")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.susceptible == susceptible)
+
+        var range = try #require(attributed.range(of: "charmed"))
+        #expect(attributed[range].condition == .charmed)
+
+        range = try #require(attributed.range(of: "frightened"))
+        #expect(attributed[range].condition == .frightened)
+    }
+
+    @Test
+    func `susceptible() formats list of capitalized damage`() throws {
+        let susceptible = Susceptible.susceptible([
+            .damage(.bludgeoning),
+            .damage(.piercing),
+        ])
+
+        let formatter = Susceptible.FormatStyle().locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "Bludgeoning, Piercing")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.susceptible == susceptible)
+
+        var range = try #require(attributed.range(of: "Bludgeoning"))
+        #expect(attributed[range].damage == .bludgeoning)
+
+        range = try #require(attributed.range(of: "Piercing"))
+        #expect(attributed[range].damage == .piercing)
+    }
+
+    @Test
+    func `susceptible(case:) formats list of lowercased damages`() throws {
+        let susceptible = Susceptible.susceptible([
+            .damage(.bludgeoning),
+            .damage(.piercing),
+        ])
+
+        let formatter = Susceptible.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "bludgeoning, piercing")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.susceptible == susceptible)
+
+        var range = try #require(attributed.range(of: "bludgeoning"))
+        #expect(attributed[range].damage == .bludgeoning)
+
+        range = try #require(attributed.range(of: "piercing"))
+        #expect(attributed[range].damage == .piercing)
+    }
+
+    @Test
+    func `susceptible() formats note appended to list`() throws {
+        let susceptible = Susceptible.susceptible(
+            [
+                .condition(.charmed),
+                .condition(.frightened),
+            ],
+            note: "when raging",
+            isConditional: true,
+        )
+
+        let formatter = Susceptible.FormatStyle().locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "Charmed and Frightened when raging")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.susceptible == susceptible)
+
+        var range = try #require(attributed.range(of: "Charmed"))
+        #expect(attributed[range].condition == .charmed)
+
+        range = try #require(attributed.range(of: "Frightened"))
+        #expect(attributed[range].condition == .frightened)
+    }
+
+    @Test
+    func `susceptible() formats preNote prepended to list`() throws {
+        let susceptible = Susceptible.susceptible(
+            [
+                .condition(.blinded),
+                .condition(.deafened),
+            ],
+            preNote: "While wearing hood:",
+        )
+
+        let formatter = Susceptible.FormatStyle().locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "While wearing hood: Blinded, Deafened")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.susceptible == susceptible)
+
+        var range = try #require(attributed.range(of: "Blinded"))
+        #expect(attributed[range].condition == .blinded)
+
+        range = try #require(attributed.range(of: "Deafened"))
+        #expect(attributed[range].condition == .deafened)
+    }
+}
+
+struct SusceptibleListFormatStyleAttributedTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `susceptibles() formats semi-colon separated capitalized lists`() throws {
+        let susceptible: [Susceptible] = [
+            .condition(.charmed),
+            .condition(.frightened),
+            .damage(.force),
+            .damage(.radiant),
+        ]
+
+        let formatter: Susceptible.ListFormatStyle<[Susceptible]> = .susceptibles().locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "Force, Radiant; Charmed, Frightened")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+
+        var range = try #require(attributed.range(of: "Force"))
+        #expect(attributed[range].damage == .force)
+
+        range = try #require(attributed.range(of: "Radiant"))
+        #expect(attributed[range].damage == .radiant)
+
+        range = try #require(attributed.range(of: "Charmed"))
+        #expect(attributed[range].condition == .charmed)
+
+        range = try #require(attributed.range(of: "Frightened"))
+        #expect(attributed[range].condition == .frightened)
+    }
+
+    @Test
+    func `susceptibles(case:) formats semi-colon separated lowercased lists`() throws {
+        let susceptible: [Susceptible] = [
+            .condition(.charmed),
+            .condition(.frightened),
+            .damage(.force),
+            .damage(.radiant),
+        ]
+
+        let formatter: Susceptible.ListFormatStyle<[Susceptible]> = .susceptibles(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "force, radiant; charmed, frightened")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+
+        var range = try #require(attributed.range(of: "force"))
+        #expect(attributed[range].damage == .force)
+
+        range = try #require(attributed.range(of: "radiant"))
+        #expect(attributed[range].damage == .radiant)
+
+        range = try #require(attributed.range(of: "charmed"))
+        #expect(attributed[range].condition == .charmed)
+
+        range = try #require(attributed.range(of: "frightened"))
+        #expect(attributed[range].condition == .frightened)
+    }
+
+    @Test
+    func `susceptibles() formats semi-colon separated susceptible lists`() throws {
+        let susceptible: [Susceptible] = [
+            .susceptible(
+                [
+                    .condition(.charmed),
+                    .condition(.frightened),
+                ],
+                note: "when raging",
+                isConditional: true,
+            ),
+            .susceptible(
+                [
+                    .damage(.bludgeoning),
+                    .damage(.piercing),
+                    .damage(.slashing),
+                ],
+                note: "from nonmagical weapons that aren't silvered",
+                isConditional: true,
+            ),
+        ]
+
+        let formatter: Susceptible.ListFormatStyle<[Susceptible]> = .susceptibles().locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description ==
+            "Bludgeoning, Piercing, and Slashing from nonmagical weapons that aren't silvered; Charmed and Frightened when raging")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+
+        var range = try #require(attributed
+            .range(of: "Bludgeoning, Piercing, and Slashing from nonmagical weapons that aren't silvered"))
+        #expect(attributed[range].susceptible == susceptible[1])
+
+        range = try #require(attributed.range(of: "Bludgeoning"))
+        #expect(attributed[range].damage == .bludgeoning)
+
+        range = try #require(attributed.range(of: "Piercing"))
+        #expect(attributed[range].damage == .piercing)
+
+        range = try #require(attributed.range(of: "Slashing"))
+        #expect(attributed[range].damage == .slashing)
+
+        range = try #require(attributed.range(of: "Charmed and Frightened when raging"))
+        #expect(attributed[range].susceptible == susceptible[0])
+
+        range = try #require(attributed.range(of: "Charmed"))
+        #expect(attributed[range].condition == .charmed)
+
+        range = try #require(attributed.range(of: "Frightened"))
+        #expect(attributed[range].condition == .frightened)
+    }
+
+    @Test
+    func `susceptibles() formats semi-colon separated specials`() throws {
+        let susceptible: [Susceptible] = [
+            .special("immune to hunger"),
+            .special("immune to custard damage"),
+        ]
+
+        let formatter: Susceptible.ListFormatStyle<[Susceptible]> = .susceptibles().locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description == "immune to custard damage; immune to hunger")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+
+        var range = try #require(attributed.range(of: "immune to custard damage"))
+        #expect(attributed[range].susceptible == susceptible[1])
+
+        range = try #require(attributed.range(of: "immune to hunger"))
+        #expect(attributed[range].susceptible == susceptible[0])
+    }
+
+    @Test
+    func `susceptibles() formats semi-colon separated mixed types`() throws {
+        let susceptible: [Susceptible] = [
+            .susceptible(
+                [
+                    .damage(.bludgeoning),
+                    .damage(.piercing),
+                    .damage(.slashing),
+                ],
+                note: "from nonmagical weapons that aren't silvered",
+                isConditional: true,
+            ),
+            .special("immune to hunger"),
+            .condition(.charmed),
+            .damage(.necrotic),
+        ]
+
+        let formatter: Susceptible.ListFormatStyle<[Susceptible]> = .susceptibles().locale(Self.locale)
+        let description = formatter.format(susceptible)
+        #expect(description ==
+            "Necrotic; Charmed; Bludgeoning, Piercing, and Slashing from nonmagical weapons that aren't silvered; immune to hunger")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == description)
+
+        var range = try #require(attributed.range(of: "Necrotic"))
+        #expect(attributed[range].susceptible == susceptible[3])
+        #expect(attributed[range].damage == .necrotic)
+
+        range = try #require(attributed.range(of: "Charmed"))
+        #expect(attributed[range].susceptible == susceptible[2])
+        #expect(attributed[range].condition == .charmed)
+
+        range = try #require(attributed
+            .range(of: "Bludgeoning, Piercing, and Slashing from nonmagical weapons that aren't silvered"))
+        #expect(attributed[range].susceptible == susceptible[0])
+
+        range = try #require(attributed.range(of: "Bludgeoning"))
+        #expect(attributed[range].damage == .bludgeoning)
+
+        range = try #require(attributed.range(of: "Piercing"))
+        #expect(attributed[range].damage == .piercing)
+
+        range = try #require(attributed.range(of: "Slashing"))
+        #expect(attributed[range].damage == .slashing)
+
+        range = try #require(attributed.range(of: "immune to hunger"))
+        #expect(attributed[range].susceptible == susceptible[1])
+    }
+}
+
 struct DamageCodableTests {
     @Test(arguments: Damage.allCases)
     func `Damage is encoded as rawValue`(damage: Damage) throws {
@@ -489,6 +939,32 @@ struct DamageCodableTests {
             """,
             value: Damage(rawValue: "custard"),
         )
+    }
+}
+
+struct DamageFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test(arguments: Damage.allCases)
+    func `damage() formats capitalized name`(damage: Damage) {
+        let formatter = Damage.FormatStyle().locale(Self.locale)
+        let description = formatter.format(damage)
+        #expect(description == damage.rawValue.capitalized(with: Self.locale))
+
+        let attributed = formatter.attributed.format(damage)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.damage == damage)
+    }
+
+    @Test(arguments: Damage.allCases)
+    func `damage(case:) formats lowercased name`(damage: Damage) {
+        let formatter = Damage.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(damage)
+        #expect(description == damage.rawValue.lowercased(with: Self.locale))
+
+        let attributed = formatter.attributed.format(damage)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.damage == damage)
     }
 }
 
