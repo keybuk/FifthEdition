@@ -85,17 +85,6 @@ extension Sense: TagCoding {
     ]
 }
 
-extension Size: TagCoding {
-    public static let tags: [(Size, String)] = [
-        (.tiny, "T"),
-        (.small, "S"),
-        (.medium, "M"),
-        (.large, "L"),
-        (.huge, "H"),
-        (.gargantuan, "G"),
-    ]
-}
-
 extension SpellcastingType: TagCoding {
     public static let tags: [(SpellcastingType, String)] = [
         (.psionics, "P"),
