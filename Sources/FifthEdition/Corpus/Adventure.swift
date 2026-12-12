@@ -83,6 +83,9 @@ public struct Adventure: Equatable, Sendable {
     /// Preferred sizes are 300 × 300px or 600 × 600px.
     public var cover: MediaHref?
 
+    /// Artist credited for the cover image.
+    public var coverCredit: String?
+
     /// Table of contents.
     public var contents: [CorpusContents] = []
 }
