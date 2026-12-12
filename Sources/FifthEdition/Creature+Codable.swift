@@ -98,7 +98,7 @@ extension Creature {
         case summonedScaleByPlayerLevel
         case canBeFamiliar = "familiar"
         case isNamedCreature
-        case isNPC
+        case isNPC = "isNpc"
         case hasToken
         case token
         case tokenCredit

@@ -27,7 +27,7 @@ struct BestiaryCodableTests {
                         "source": "CoS",
                         "type": "undead",
                         "page": 93,
-                        "isNPC": true,
+                        "isNpc": true,
                         "isNamedCreature": true,
                     }
                 ]

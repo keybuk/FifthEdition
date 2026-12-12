@@ -332,7 +332,7 @@ struct CreatureCodableTests {
                     "racing suit|TG"
                 ],
                 "isNamedCreature": true,
-                "isNPC": true,
+                "isNpc": true,
                 "hasToken": true,
                 "tokenCustom": true,
                 "tokenCredit": "BBC",
@@ -423,7 +423,7 @@ struct CreatureCodableTests {
                 "summonedByClass": "Artificer|EFA",
                 "summonedScaleByPlayerLevel": true,
                 "isNamedCreature": true,
-                "isNPC": true
+                "isNpc": true
             }
             """,
             value: Creature(
