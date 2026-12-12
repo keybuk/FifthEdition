@@ -50,6 +50,7 @@ public enum CreatureType: String, CaseIterable, Codable, Sendable {
     case ooze
     case plant
     case undead
+    case vehicle
 }
 
 public enum DamageType: String, CaseIterable, Codable, Sendable {
@@ -143,6 +144,8 @@ public enum EnvironmentType: String, CaseIterable, Codable, Sendable {
     case planarLimbo = "planar, limbo"
     case planarMechanus = "planar, mechanus"
     case planarOutlands = "planar, outlands"
+    case planarEmeraldDream = "planar, emerald dream"
+    case planarTwistingNether = "planar, twisting nether"
 }
 
 public enum LanguageTag: String, CaseIterable, Codable, Sendable {
