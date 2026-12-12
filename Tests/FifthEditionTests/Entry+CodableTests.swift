@@ -785,7 +785,7 @@ struct EntryCodableTests {
                     name: "Gremlin",
                     source: "XDMG",
                     size: [.small],
-                    type: .init(.type(.monstrosity)),
+                    type: [.monstrosity],
                 )),
                 dependencies: ["XDMG"],
                 style: "inset",
