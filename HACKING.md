@@ -16,3 +16,13 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/util.json`: 1.18.2
  * `schema-template/util-edition.json`: 1.0.1
  * `schema-template/util-token.json`: 1.0.3
+
+## Data tests
+
+`DataTests` decodes the adventures, books and bestiary files from a 5etools source checkout. The tests are skipped unless `FIFTHEDITION_DATA` points to one:
+
+```sh
+FIFTHEDITION_DATA=/path/to/5etools-src swift test --filter DataTests
+```
+
+As well as decoding each file, the tests check that every top-level key of each adventure, book and creature in the data has a coding key, since decoding silently ignores keys it doesn't know. Keys of nested objects are not checked, and nor is anything inside an `Entry`.

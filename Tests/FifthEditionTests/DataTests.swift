@@ -1,0 +1,126 @@
+//
+//  DataTests.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/11/26.
+//
+
+import Foundation
+import Testing
+@testable import FifthEdition
+
+/// Name of the environment variable giving the location of a 5etools source checkout.
+private let dataEnvironmentVariable = "FIFTHEDITION_DATA"
+
+/// Tests that decode the 5etools data itself, so that schema drift is caught.
+///
+/// These are skipped unless the `FIFTHEDITION_DATA` environment variable is set to the location of a 5etools source
+/// checkout, so that a plain `swift test` stays fast and works offline.
+@Suite(
+    .enabled(
+        if: ProcessInfo.processInfo.environment[dataEnvironmentVariable] != nil,
+        "Set \(dataEnvironmentVariable) to a 5etools checkout",
+    ),
+)
+struct DataTests {
+    static let directory: URL? = ProcessInfo.processInfo.environment[dataEnvironmentVariable].map {
+        URL(fileURLWithPath: $0, isDirectory: true)
+    }
+
+    static let bestiaryIndexURL: URL? = directory?.appending(path: Bestiary.jsonIndexPath)
+
+    /// Bestiary data files listed in the bestiary index, relative to the index.
+    ///
+    /// Empty when the data is not available; the bestiary index test fails in that case.
+    static let bestiaryPaths: [String] = {
+        guard let bestiaryIndexURL,
+              let data = try? Data(contentsOf: bestiaryIndexURL),
+              let index = try? JSONDecoder().decode(Index.self, from: data)
+        else { return [] }
+        return index.entries.values.sorted()
+    }()
+
+    /// Creature keys present in the data that ``Creature`` is known not to handle yet.
+    ///
+    /// Remove a key from here when implementing it.
+    static let unimplementedCreatureKeys: Set<String> = ["_copy", "_versions", "variant"]
+
+    static func decode<T: Decodable>(_ type: T.Type, at url: URL) throws -> T {
+        let data = try Data(contentsOf: url)
+        return try JSONDecoder().decode(type, from: data)
+    }
+
+    /// Returns the keys used by objects in the array at `arrayKey` of the file, that have no case in the coding keys.
+    ///
+    /// Decoding ignores keys it doesn't know about, so this is what catches fields added to the data that the
+    /// library silently drops. It only looks at the top-level keys of each object.
+    static func unknownKeys<Key: CodingKey>(in arrayKey: String, at url: URL, for _: Key.Type) throws -> Set<String> {
+        let data = try Data(contentsOf: url)
+        let json = try JSONSerialization.jsonObject(with: data)
+        let root = try #require(json as? [String: Any])
+        let objects = root[arrayKey] as? [[String: Any]] ?? []
+        return Set(objects.flatMap(\.keys)).filter { Key(stringValue: $0) == nil }
+    }
+
+    @Test
+    func `Decode adventures`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Adventures.jsonPath)
+        let adventures = try Self.decode(Adventures.self, at: url)
+        #expect(!adventures.adventure.isEmpty)
+    }
+
+    @Test
+    func `Adventure keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "adventure",
+            at: directory.appending(path: Adventures.jsonPath),
+            for: Adventure.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode books`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Books.jsonPath)
+        let books = try Self.decode(Books.self, at: url)
+        #expect(!books.book.isEmpty)
+    }
+
+    @Test
+    func `Book keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "book",
+            at: directory.appending(path: Books.jsonPath),
+            for: Book.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode bestiary index`() throws {
+        let bestiaryIndexURL = try #require(Self.bestiaryIndexURL)
+        let index = try Self.decode(Index.self, at: bestiaryIndexURL)
+        #expect(!index.entries.isEmpty)
+        #expect(Self.bestiaryPaths.count == index.entries.count)
+    }
+
+    @Test(arguments: DataTests.bestiaryPaths)
+    func `Decode bestiary`(path: String) throws {
+        let bestiaryIndexURL = try #require(Self.bestiaryIndexURL)
+        let url = bestiaryIndexURL.deletingLastPathComponent().appending(path: path)
+        // Some sources have an empty bestiary, so success is simply decoding without error.
+        _ = try Self.decode(Bestiary.self, at: url)
+    }
+
+    @Test(arguments: DataTests.bestiaryPaths)
+    func `Creature keys are all known`(path: String) throws {
+        let bestiaryIndexURL = try #require(Self.bestiaryIndexURL)
+        let url = bestiaryIndexURL.deletingLastPathComponent().appending(path: path)
+        let unknownKeys = try Self.unknownKeys(in: "monster", at: url, for: Creature.CodingKeys.self)
+        #expect(unknownKeys.subtracting(Self.unimplementedCreatureKeys) == [])
+    }
+}
