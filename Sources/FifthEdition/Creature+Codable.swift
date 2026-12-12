@@ -77,6 +77,7 @@ extension Creature {
         case legendaryGroup
         case legendaryActions
         case legendaryActionsLair
+        case legendaryActionsLairCondition
         case legendaryHeader
         case legendary
         case mythicHeader
