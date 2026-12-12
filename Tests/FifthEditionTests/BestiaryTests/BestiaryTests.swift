@@ -34,7 +34,7 @@ struct BestiaryCodableTests {
             }
             """,
             value: Bestiary(
-                monster: [
+                [
                     Creature(
                         name: "Amber Golem",
                         source: "CoS",
@@ -84,7 +84,7 @@ struct BestiaryCodableTests {
             }
             """,
             value: Bestiary(
-                monster: [
+                [
                     Creature(
                         name: "Amber Golem",
                         source: "CoS",
@@ -98,5 +98,14 @@ struct BestiaryCodableTests {
                 ),
             ),
         )
+    }
+
+    @Test
+    func `Bestiary from array literal`() {
+        let bestiary: Bestiary = [
+            Creature(name: "Amber Golem", source: "CoS"),
+        ]
+        #expect(bestiary.monster == [Creature(name: "Amber Golem", source: "CoS")])
+        #expect(bestiary.meta == nil)
     }
 }
