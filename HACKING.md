@@ -12,7 +12,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/bestiary/index.json`: 1.0.0
  * `schema-template/books.json`: 1.2.21
  * `schema-template/corpus-shared.json`: 1.0.2
- * `schema-template/entry.json`: 1.9.17
+ * `schema-template/entry.json`: 1.12.3
  * `schema-template/util.json`: 1.18.2
  * `schema-template/util-edition.json`: 1.0.1
  * `schema-template/util-token.json`: 1.0.3

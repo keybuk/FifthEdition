@@ -6,13 +6,1259 @@
 //
 
 import Foundation
+import MemberwiseInit
+import RawRepresentableOptions
 
-public struct Entry: Codable, Equatable, Hashable, Sendable {
-    // TODO:
+/// A recursively renderable object.
+///
+/// Entries are the building blocks of all descriptive text in 5etools data. An entry is either a plain string (which
+/// may contain `{@tag ...}` markup), an integer, or an object whose `type` determines its structure.
+public indirect enum Entry: Equatable, Hashable, Sendable {
+    /// Plain text, which may contain inline `{@tag ...}` markup.
+    case string(String)
+
+    /// Integer value.
+    case integer(Int)
+
+    /// Named section, rendered as a top-level heading.
+    case section(Entries)
+
+    /// Block of entries, with an optional heading.
+    case entries(Entries)
+
+    /// Homebrew modification marker.
+    case homebrew(Homebrew)
+
+    /// Quotation.
+    case quote(Quote)
+
+    /// Entries rendered inline, without separating paragraphs.
+    case inline(Entries)
+
+    /// Entries rendered inline, as a single block.
+    case inlineBlock(Entries)
+
+    /// Set of options from which some may be chosen.
+    case options(Options)
+
+    /// Group of related tables.
+    case tableGroup(TableGroup)
+
+    /// Table.
+    case table(Table)
+
+    /// Table row with styling.
+    case tableRow(Table.Row)
+
+    /// Table cell with roll or width information.
+    case tableCell(Table.Cell)
+
+    /// List of items.
+    case list(List)
+
+    /// Numeric bonus.
+    case bonus(Bonus)
+
+    /// Numeric bonus to speed.
+    case bonusSpeed(Bonus)
+
+    /// Dice roll.
+    case dice(Dice)
+
+    /// Ability save DC formula.
+    case abilityDc(AbilityFormula)
+
+    /// Ability attack modifier formula.
+    case abilityAttackMod(AbilityFormula)
+
+    /// Generic ability formula.
+    case abilityGeneric(AbilityGeneric)
+
+    /// Hyperlink.
+    case link(Link)
+
+    /// Optional feature with prerequisite text (deprecated).
+    case optFeature(OptFeature)
+
+    /// Inset box.
+    case inset(Entries)
+
+    /// Inset box of text to be read aloud.
+    case insetReadaloud(Entries)
+
+    /// Variant rule.
+    case variant(Entries)
+
+    /// Variant rule, nested within another entry.
+    case variantInner(Entries)
+
+    /// Variant rule sub-heading.
+    case variantSub(Entries)
+
+    /// List item.
+    case item(Item)
+
+    /// List sub-item.
+    case itemSub(Item)
+
+    /// List item for a spell.
+    case itemSpell(ItemSpell)
+
+    /// Image.
+    case image(Image)
+
+    /// Gallery of images.
+    case gallery(Gallery)
+
+    /// Named action.
+    case actions(Entries)
+
+    /// Attack.
+    case attack(Attack)
+
+    /// Inline statblock, with the data embedded.
+    case statblockInline(StatblockInline)
+
+    /// Statblock, by reference.
+    case statblock(Statblock)
+
+    /// Reference to a class feature.
+    case refClassFeature(RefClassFeature)
+
+    /// Reference to a subclass feature.
+    case refSubclassFeature(RefSubclassFeature)
+
+    /// Reference to an optional feature.
+    case refOptionalFeature(RefOptionalFeature)
+
+    /// Reference to a feat.
+    case refFeat(RefFeat)
+
+    /// Horizontal rule.
+    case hr
+
+    /// Spellcasting.
+    case spellcasting(Spellcasting)
+
+    /// Flowchart.
+    case flowchart(Flowchart)
+
+    /// Flowchart block.
+    case flowBlock(FlowBlock)
+
+    /// Recipe ingredient.
+    case ingredient(Ingredient)
+
+    /// Wrapper around other entries.
+    case wrapper(Wrapper)
 }
 
-public struct Spellcasting: Codable, Equatable, Hashable, Sendable {
-    // TODO:
+extension Entry: ExpressibleByStringLiteral {
+    public init(stringLiteral value: String) {
+        self = .string(value)
+    }
+}
+
+extension Entry: ExpressibleByIntegerLiteral {
+    public init(integerLiteral value: Int) {
+        self = .integer(value)
+    }
+}
+
+// @RawRepresentableOptions takes the access level of its members from the struct, so `public` must be explicit.
+// swiftformat:disable:next extensionAccessControl
+extension Entry {
+    /// Type of an entry object.
+    @RawRepresentableOptions
+    public struct EntryType: CaseIterable, Codable, Equatable, Hashable, Sendable {
+        private enum Options: String {
+            case section
+            case entries
+            case homebrew
+            case quote
+            case inline
+            case inlineBlock
+            case options
+            case tableGroup
+            case table
+            case tableRow = "row"
+            case tableCell = "cell"
+            case list
+            case bonus
+            case bonusSpeed
+            case dice
+            case abilityDc
+            case abilityAttackMod
+            case abilityGeneric
+            case link
+            case optFeature = "optfeature"
+            case inset
+            case insetReadaloud
+            case variant
+            case variantInner
+            case variantSub
+            case item
+            case itemSub
+            case itemSpell
+            case image
+            case gallery
+            case actions
+            case attack
+            case statblockInline
+            case statblock
+            case refClassFeature
+            case refSubclassFeature
+            case refOptionalFeature = "refOptionalfeature"
+            case refFeat
+            case hr
+            case spellcasting
+            case flowchart
+            case flowBlock
+            case ingredient
+            case wrapper
+        }
+    }
+
+    /// Type of the entry object, or `nil` for a string or integer.
+    public var type: EntryType? {
+        switch self {
+        case .integer, .string: nil
+        case .section: .section
+        case .entries: .entries
+        case .homebrew: .homebrew
+        case .quote: .quote
+        case .inline: .inline
+        case .inlineBlock: .inlineBlock
+        case .options: .options
+        case .tableGroup: .tableGroup
+        case .table: .table
+        case .tableRow: .tableRow
+        case .tableCell: .tableCell
+        case .list: .list
+        case .bonus: .bonus
+        case .bonusSpeed: .bonusSpeed
+        case .dice: .dice
+        case .abilityDc: .abilityDc
+        case .abilityAttackMod: .abilityAttackMod
+        case .abilityGeneric: .abilityGeneric
+        case .link: .link
+        case .optFeature: .optFeature
+        case .inset: .inset
+        case .insetReadaloud: .insetReadaloud
+        case .variant: .variant
+        case .variantInner: .variantInner
+        case .variantSub: .variantSub
+        case .item: .item
+        case .itemSub: .itemSub
+        case .itemSpell: .itemSpell
+        case .image: .image
+        case .gallery: .gallery
+        case .actions: .actions
+        case .attack: .attack
+        case .statblockInline: .statblockInline
+        case .statblock: .statblock
+        case .refClassFeature: .refClassFeature
+        case .refSubclassFeature: .refSubclassFeature
+        case .refOptionalFeature: .refOptionalFeature
+        case .refFeat: .refFeat
+        case .hr: .hr
+        case .spellcasting: .spellcasting
+        case .flowchart: .flowchart
+        case .flowBlock: .flowBlock
+        case .ingredient: .ingredient
+        case .wrapper: .wrapper
+        }
+    }
+}
+
+extension Entry {
+    /// Properties common to most entry objects.
+    protocol Common {
+        /// Name, or heading, of the entry.
+        var name: String? { get set }
+
+        /// Source the entry is from.
+        var source: String? { get set }
+
+        /// Page within the source.
+        var page: Page? { get set }
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
+        var inSrd: SrdReference? { get set }
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
+        var inSrd52: SrdReference? { get set }
+
+        /// Whether the entry is in the 2014 Basic Rules.
+        var inBasicRules: Bool? { get set }
+
+        /// Whether the entry is in the 2024 Basic Rules.
+        var inBasicRules2024: Bool? { get set }
+
+        /// Identifier of the entry.
+        var id: String? { get set }
+    }
+}
+
+public extension Entry {
+    /// Entries with an optional heading.
+    ///
+    /// Used for `section`, `entries`, `inline`, `inlineBlock`, `inset`, `insetReadaloud`, `variant`, `variantInner`,
+    /// `variantSub`, and `actions` entries.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Entries: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Child entries.
+        public var entries: [Entry]
+
+        /// Alternative names for the heading.
+        public var alias: [String]?
+
+        /// Rendering style.
+        public var style: String?
+    }
+}
+
+public extension Entry {
+    /// Homebrew modification marker, showing new and replaced content.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Homebrew: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// New entries added by the homebrew.
+        public var entries: [Entry]?
+
+        /// Entry to which the content was moved.
+        public var movedTo: Entry?
+
+        /// Original entries replaced by the homebrew.
+        public var oldEntries: [Entry]?
+    }
+}
+
+public extension Entry {
+    /// Quotation.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Quote: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Quoted text.
+        public var entries: [Entry]
+
+        /// People to whom the quote is attributed.
+        public var by: [String]?
+
+        /// Work the quote is taken from.
+        public var from: String?
+
+        /// Whether the automatically-inserted quotation marks should be skipped.
+        public var skipMarks: Bool?
+
+        /// Whether the quote should not be rendered in italics.
+        public var skipItalics: Bool?
+
+        /// Rendering style.
+        public var style: String?
+    }
+}
+
+public extension Entry {
+    /// Set of options from which some may be chosen.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Options: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Number of options that may be chosen as permanent features; `nil` for transient choices.
+        public var count: Int?
+
+        /// Rendering style.
+        public var style: String?
+
+        /// Options to choose from.
+        public var entries: [Entry]
+    }
+}
+
+public extension Entry {
+    /// Table.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Table: Common, Equatable, Hashable, Sendable {
+        /// Column label: either a plain string or a header cell.
+        public enum Label: Equatable, Hashable, Sendable {
+            case string(String)
+            case header(HeaderCell)
+        }
+
+        /// Table row: either a plain array of cells or a styled row.
+        public enum RowItem: Equatable, Hashable, Sendable {
+            case cells([Entry])
+            case row(Row)
+        }
+
+        /// Table row with styling.
+        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        public struct Row: Common, Equatable, Hashable, Sendable {
+            public var name: String?
+            public var source: String?
+            public var page: Page?
+            public var inSrd: SrdReference?
+            public var inSrd52: SrdReference?
+            public var inBasicRules: Bool?
+            public var inBasicRules2024: Bool?
+            public var id: String?
+
+            /// Rendering style.
+            public var style: String?
+
+            /// Cells of the row.
+            public var row: [Entry]
+        }
+
+        /// Column header cell.
+        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        public struct HeaderCell: Common, Equatable, Hashable, Sendable {
+            public var name: String?
+            public var source: String?
+            public var page: Page?
+            public var inSrd: SrdReference?
+            public var inSrd52: SrdReference?
+            public var inBasicRules: Bool?
+            public var inBasicRules2024: Bool?
+            public var id: String?
+
+            /// Header text.
+            public var entry: String
+
+            /// Number of columns spanned by the header.
+            public var width: Int?
+
+            /// Rendering style.
+            public var style: String?
+        }
+
+        /// Table cell with roll or width information.
+        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        public struct Cell: Common, Equatable, Hashable, Sendable {
+            /// Dice roll result matched by a cell.
+            public enum Roll: Equatable, Hashable, Sendable {
+                case range(min: Int, max: Int, pad: Bool? = nil)
+                case exact(Int, pad: Bool? = nil)
+            }
+
+            public var name: String?
+            public var source: String?
+            public var page: Page?
+            public var inSrd: SrdReference?
+            public var inSrd52: SrdReference?
+            public var inBasicRules: Bool?
+            public var inBasicRules2024: Bool?
+            public var id: String?
+
+            /// Cell content.
+            public var entry: Entry?
+
+            /// Number of columns spanned by the cell.
+            public var width: Int?
+
+            /// Dice roll result matched by the cell.
+            public var roll: Roll?
+        }
+
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Caption shown above the table.
+        public var caption: String?
+
+        /// Entries shown before the table (homebrew).
+        public var intro: [Entry]?
+
+        /// Entries shown after the table (homebrew).
+        public var outro: [Entry]?
+
+        /// Whether alternate rows are striped.
+        public var isStriped: Bool?
+
+        /// Whether a rolled result constructs a name from multiple columns.
+        public var isNameGenerator: Bool?
+
+        /// Rendering style.
+        public var style: String?
+
+        /// Column labels.
+        public var colLabels: [Label]?
+
+        /// Multiple rows of column labels.
+        public var colLabelRows: [[Label]]?
+
+        /// Column styles.
+        public var colStyles: [String]?
+
+        /// Row labels.
+        public var rowLabels: [String]?
+
+        /// Row styles.
+        public var rowStyles: [String]?
+
+        /// Rows of the table.
+        public var rows: [RowItem]
+
+        /// Footnotes shown below the table.
+        public var footnotes: [Entry]?
+    }
+}
+
+public extension Entry {
+    /// Group of related tables.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct TableGroup: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Tables in the group.
+        public var tables: [Table]
+    }
+}
+
+public extension Entry {
+    /// List of items.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct List: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Items in the list.
+        public var items: [Entry]
+
+        /// List style, such as `list-decimal` or `list-hang-notitle`.
+        public var style: String?
+
+        /// Number of columns to split the list into.
+        public var columns: Int?
+
+        /// Starting number for numbered lists.
+        public var start: Int?
+    }
+}
+
+public extension Entry {
+    /// Numeric bonus, used for `bonus` and `bonusSpeed` entries.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Bonus: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Bonus value.
+        public var value: Int
+    }
+}
+
+public extension Entry {
+    /// Dice roll.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Dice: Common, Equatable, Hashable, Sendable {
+        /// Dice to roll.
+        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        public struct Roll: Codable, Equatable, Hashable, Sendable {
+            /// Number of dice.
+            public var number: Int
+
+            /// Number of faces on each die.
+            public var faces: Int
+
+            /// Modifier added to the roll (unused).
+            public var modifier: Int?
+
+            /// Whether the modifier is hidden (unused).
+            public var hideModifier: Bool?
+        }
+
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Dice to roll.
+        public var toRoll: [Roll]?
+
+        /// Whether the dice can be rolled.
+        public var rollable: Bool?
+    }
+}
+
+public extension Entry {
+    /// Ability-based formula, used for `abilityDc` and `abilityAttackMod` entries.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct AbilityFormula: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Ability abbreviations (`str`, `dex`, etc.) or `spellcasting`.
+        public var attributes: [String]
+    }
+}
+
+public extension Entry {
+    /// Generic ability formula.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct AbilityGeneric: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Formula text.
+        public var entry: String
+
+        /// Ability abbreviations (`str`, `dex`, etc.) used in the formula.
+        public var attributes: [String]?
+    }
+}
+
+public extension Entry {
+    /// Hyperlink.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Link: Common, Equatable, Hashable, Sendable {
+        /// Link target.
+        public enum Href: Equatable, Hashable, Sendable {
+            /// Link to a page within 5etools.
+            case `internal`(Internal)
+
+            /// External URL.
+            case external(URL)
+        }
+
+        /// Link to a page within 5etools.
+        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        public struct Internal: Codable, Equatable, Hashable, Sendable {
+            /// Additional key-value pair appended to the hash.
+            @MemberwiseInit(.public, _optionalsDefaultNil: true)
+            public struct Subhash: Equatable, Hashable, Sendable {
+                /// Subhash key.
+                public var key: String
+
+                /// Subhash values.
+                public var values: [String]
+
+                /// Whether the values are already URL-encoded.
+                public var preEncoded: Bool?
+            }
+
+            /// Hover information for the link.
+            @MemberwiseInit(.public, _optionalsDefaultNil: true)
+            public struct Hover: Codable, Equatable, Hashable, Sendable {
+                /// Page of the hover target.
+                public var page: Page
+
+                /// Source of the hover target.
+                public var source: String
+
+                /// Hash overriding the link's hash for hover handlers.
+                public var hash: String?
+
+                /// Whether the hash is already URL-encoded.
+                public var hashPreEncoded: Bool?
+            }
+
+            /// Path of the page.
+            public var path: String
+
+            /// Hash within the page.
+            public var hash: String?
+
+            /// Whether the hash is already URL-encoded.
+            public var hashPreEncoded: Bool?
+
+            /// Additional key-value pairs appended to the hash.
+            public var subhashes: [Subhash]?
+
+            /// Hover information for the link.
+            public var hover: Hover?
+        }
+
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Link text.
+        public var entry: String
+
+        /// Link target.
+        public var href: Href
+    }
+}
+
+public extension Entry {
+    /// Optional feature with prerequisite text (deprecated).
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct OptFeature: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Prerequisite text.
+        public var prerequisite: String?
+
+        /// Description of the feature.
+        public var entries: [Entry]?
+    }
+}
+
+public extension Entry {
+    /// List item, used for `item` and `itemSub` entries.
+    ///
+    /// Exactly one of ``entry`` or ``entries`` should be present.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Item: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Single item content.
+        public var entry: Entry?
+
+        /// Multiple item contents.
+        public var entries: [Entry]?
+
+        /// Rendering style.
+        public var style: String?
+
+        /// Whether a period follows the name; `false` omits it.
+        public var nameDot: Bool?
+    }
+}
+
+public extension Entry {
+    /// List item for a spell.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct ItemSpell: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Item content.
+        public var entry: Entry
+    }
+}
+
+public extension Entry {
+    /// Image.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Image: Common, Equatable, Hashable, Sendable {
+        /// Kind of image.
+        public enum ImageType: String, Codable, Sendable {
+            case map
+            case mapPlayer
+        }
+
+        /// Map grid.
+        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        public struct Grid: Codable, Equatable, Hashable, Sendable {
+            /// Kind of grid.
+            public enum GridType: String, Codable, Sendable {
+                case gridless = "none"
+                case square
+                case hexRowsOdd
+                case hexRowsEven
+                case hexColsOdd
+                case hexColsEven
+            }
+
+            /// Kind of grid.
+            public var type: GridType?
+
+            /// Size of a single grid square or hex, in pixels.
+            public var size: Int?
+
+            /// Horizontal offset of the grid, in pixels.
+            public var offsetX: Int?
+
+            /// Vertical offset of the grid, in pixels.
+            public var offsetY: Int?
+
+            /// Map image scaling.
+            public var scale: Double?
+
+            /// Unit of measurement for the grid, such as `feet`.
+            public var units: String?
+
+            /// Number of units per grid square or hex.
+            public var distance: Double?
+        }
+
+        /// Labelled region of a map.
+        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        public struct MapRegion: Codable, Equatable, Hashable, Sendable {
+            /// Identifier of the area entry for the region.
+            public var area: String?
+
+            /// Polygon points bounding the region.
+            public var points: [[Int]]?
+        }
+
+        /// Position of a map within a parent map.
+        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        public struct MapParent: Codable, Equatable, Hashable, Sendable {
+            /// Identifier of the parent map.
+            public var id: String?
+
+            /// Horizontal position within the parent map.
+            public var offsetX: Int?
+
+            /// Vertical position within the parent map.
+            public var offsetY: Int?
+
+            /// Horizontal scaling to match the parent map.
+            public var scaleX: Double?
+
+            /// Vertical scaling to match the parent map.
+            public var scaleY: Double?
+
+            /// Whether scaling is derived from the size ratio of the two maps.
+            public var autoScale: Bool?
+        }
+
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Link to the image.
+        public var href: MediaHref
+
+        /// Link to a thumbnail of the image.
+        public var hrefThumbnail: MediaHref?
+
+        /// Title of the image.
+        public var title: String?
+
+        /// Credit for the image.
+        public var credit: String?
+
+        /// Alternative text for accessibility.
+        public var altText: String?
+
+        /// Kind of image.
+        public var imageType: ImageType?
+
+        /// Map grid.
+        public var grid: Grid?
+
+        /// Labelled regions of a map.
+        public var mapRegions: [MapRegion]?
+
+        /// Whether map regions should be labelled.
+        public var labelMapRegions: Bool?
+
+        /// Position of the map within a parent map.
+        public var mapParent: MapParent?
+
+        /// Name of the map.
+        public var mapName: String?
+
+        /// Actual width of the image, in pixels.
+        public var width: Int?
+
+        /// Actual height of the image, in pixels.
+        public var height: Int?
+
+        /// Maximum display width.
+        public var maxWidth: Int?
+
+        /// Maximum display height.
+        public var maxHeight: Int?
+
+        /// Units of the maximum display width.
+        public var maxWidthUnits: String?
+
+        /// Units of the maximum display height.
+        public var maxHeightUnits: String?
+
+        /// Rendering style.
+        public var style: String?
+
+        /// Whether the image is mostly transparent and expects a light background.
+        public var expectsLightBackground: Bool?
+
+        /// Whether the image is mostly transparent and expects a dark background.
+        public var expectsDarkBackground: Bool?
+    }
+}
+
+public extension Entry {
+    /// Gallery of images.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Gallery: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Images in the gallery.
+        public var images: [Image]
+    }
+}
+
+public extension Entry {
+    /// Attack.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Attack: Common, Equatable, Hashable, Sendable {
+        /// Kind of attack.
+        public enum AttackType: String, Codable, Sendable {
+            case melee = "MW"
+            case ranged = "RW"
+        }
+
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Kind of attack.
+        public var attackType: AttackType
+
+        /// Description of the attack roll.
+        public var attackEntries: [Entry]
+
+        /// Description of the effect on a hit.
+        public var hitEntries: [Entry]
+    }
+}
+
+public extension Entry {
+    /// Inline statblock, with the data embedded.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct StatblockInline: Equatable, Hashable, Sendable {
+        /// Embedded statblock data.
+        public enum Content: Equatable, Hashable, Sendable {
+            /// Creature statblock (`statblockType` of `monster`).
+            case creature(Creature)
+
+            // TODO: other statblock types, such as `spell`, `item` and `object`.
+
+            /// Statblock of any other type, with its data ignored.
+            case other(String)
+
+            /// Value of `statblockType` for the content.
+            public var statblockType: String {
+                switch self {
+                case .creature: "monster"
+                case let .other(type): type
+                }
+            }
+        }
+
+        /// Embedded statblock data.
+        @Init(label: "_")
+        public var statblock: Content
+
+        /// Sources the statblock depends on.
+        public var dependencies: [String]?
+
+        /// Rendering style.
+        public var style: String?
+
+        /// Whether the statblock is collapsed by default.
+        public var collapsed: Bool?
+    }
+}
+
+public extension Entry {
+    /// Statblock, by reference to its `tag` or `prop`.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Statblock: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Tag of the referenced statblock, such as `spell` or `creature`.
+        public var tag: String?
+
+        /// Property of the referenced statblock, such as `monsterFluff`.
+        public var prop: String?
+
+        /// Abbreviation of the referenced statblock, for tags referenced by abbreviation.
+        public var abbreviation: String?
+
+        /// Name to display in place of the statblock's name.
+        public var displayName: String?
+
+        /// Hash of the referenced statblock.
+        public var hash: String?
+
+        /// Rendering style.
+        public var style: String?
+
+        /// Size of the slot the statblock is rendered in.
+        public var slotSize: String?
+
+        /// Whether the statblock is collapsed by default.
+        public var collapsed: Bool?
+
+        /// Pantheon of a referenced deity.
+        public var pantheon: String?
+
+        /// Set of a referenced card.
+        public var set: String?
+
+        /// Short name of a referenced subclass.
+        public var shortName: String?
+
+        /// Class name of a referenced subclass.
+        public var className: String?
+
+        /// Class source of a referenced subclass.
+        public var classSource: String?
+    }
+}
+
+public extension Entry {
+    /// Reference to a class feature.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct RefClassFeature: Codable, Equatable, Hashable, Sendable {
+        /// UID of the class feature.
+        @Init(label: "_")
+        public var classFeature: String
+    }
+}
+
+public extension Entry {
+    /// Reference to a subclass feature.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct RefSubclassFeature: Codable, Equatable, Hashable, Sendable {
+        /// UID of the subclass feature.
+        @Init(label: "_")
+        public var subclassFeature: String
+    }
+}
+
+public extension Entry {
+    /// Reference to an optional feature.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct RefOptionalFeature: Codable, Equatable, Hashable, Sendable {
+        /// Parts of the optional feature to preserve when rendering.
+        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        public struct Preserve: Codable, Equatable, Hashable, Sendable {
+            /// Whether to preserve the prerequisite.
+            public var prerequisite: Bool?
+
+            /// Whether to preserve the resource consumption.
+            public var consumes: Bool?
+        }
+
+        /// UID of the optional feature.
+        @Init(label: "_")
+        public var optionalFeature: String
+
+        /// Name to display in place of the feature's name.
+        public var name: String?
+
+        /// Parts of the optional feature to preserve when rendering.
+        public var preserve: Preserve?
+
+        enum CodingKeys: String, CodingKey {
+            case optionalFeature = "optionalfeature"
+            case name
+            case preserve
+        }
+    }
+}
+
+public extension Entry {
+    /// Reference to a feat.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct RefFeat: Codable, Equatable, Hashable, Sendable {
+        /// UID of the feat.
+        @Init(label: "_")
+        public var feat: String
+
+        /// Name to display in place of the feat's name.
+        public var name: String?
+    }
+}
+
+public extension Entry {
+    /// Flowchart.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Flowchart: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Blocks of the flowchart.
+        public var blocks: [Entry]
+    }
+}
+
+public extension Entry {
+    /// Flowchart block.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct FlowBlock: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Content of the block.
+        public var entries: [Entry]?
+    }
+}
+
+public extension Entry {
+    /// Recipe ingredient.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Ingredient: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Ingredient text.
+        public var entry: Entry
+
+        /// Scalable amounts, keyed by the number in `amountN`.
+        public var amounts: [Int: Double]?
+    }
+}
+
+public extension Entry {
+    /// Wrapper around one or more entries.
+    ///
+    /// Exactly one of ``wrapped`` or ``wrappeds`` should be present.
+    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    struct Wrapper: Common, Equatable, Hashable, Sendable {
+        public var name: String?
+        public var source: String?
+        public var page: Page?
+        public var inSrd: SrdReference?
+        public var inSrd52: SrdReference?
+        public var inBasicRules: Bool?
+        public var inBasicRules2024: Bool?
+        public var id: String?
+
+        /// Single wrapped entry.
+        public var wrapped: Entry?
+
+        /// Multiple wrapped entries.
+        public var wrappeds: [Entry]?
+    }
 }
 
 /// Link to media.
