@@ -32,18 +32,6 @@ struct ConditionCodableTests {
     }
 }
 
-struct CreatureTypeCodableTests {
-    @Test(arguments: CreatureType.allCases)
-    func `Creature types`(_ creatureType: CreatureType) throws {
-        try testCodable(
-            json: """
-            "\(creatureType.rawValue)"
-            """,
-            value: creatureType,
-        )
-    }
-}
-
 struct DamageTypeCodableTests {
     @Test(arguments: DamageType.allCases)
     func `Damage types`(_ damageType: DamageType) throws {
@@ -78,30 +66,6 @@ struct DamageTypeCodableTests {
                 .bludgeoning,
                 .slashing,
             ]),
-        )
-    }
-}
-
-struct DragonAgeCodableTests {
-    @Test(arguments: DragonAge.allCases)
-    func `Dragon ages`(_ dragonAge: DragonAge) throws {
-        try testCodable(
-            json: """
-            "\(dragonAge.rawValue)"
-            """,
-            value: dragonAge,
-        )
-    }
-}
-
-struct DragonColorCodableTests {
-    @Test(arguments: DragonColor.allCases)
-    func `Dragon colors`(_ dragonColor: DragonColor) throws {
-        try testCodable(
-            json: """
-            "\(dragonColor.rawValue)"
-            """,
-            value: dragonColor,
         )
     }
 }
@@ -194,18 +158,6 @@ struct MiscTagCodableTests {
     }
 }
 
-struct SavingThrowCodableTests {
-    @Test(arguments: SavingThrow.allCases)
-    func `Saving throws`(_ savingThrow: SavingThrow) throws {
-        try testCodable(
-            json: """
-            "\(savingThrow.rawValue)"
-            """,
-            value: savingThrow,
-        )
-    }
-}
-
 struct SenseCodableTests {
     @Test(arguments: Sense.allCases)
     func senses(_ sense: Sense) throws {
@@ -240,65 +192,6 @@ struct SenseCodableTests {
                 .blindsight,
                 .tremorsense,
             ]),
-        )
-    }
-}
-
-struct SidekickTypeCodableTests {
-    @Test(arguments: SidekickType.allCases)
-    func `Sidekick types`(_ sidekickType: SidekickType) throws {
-        try testCodable(
-            json: """
-            "\(sidekickType.rawValue)"
-            """,
-            value: sidekickType,
-        )
-    }
-}
-
-struct SizeCodableTests {
-    @Test(arguments: Size.allCases)
-    func sizes(_ size: Size) throws {
-        try testCodable(
-            json: """
-            "\(size.rawValue)"
-            """,
-            value: size,
-        )
-    }
-
-    @Test(arguments: Size.tags)
-    func `Tagged sizes`(size: Size, tag: String) throws {
-        try testCodable(
-            json: """
-            "\(tag)"
-            """,
-            value: Tagged(size),
-        )
-    }
-
-    @Test
-    func `Tagged size set`() throws {
-        try testCodable(
-            json: """
-            [
-                "T",
-                "S"
-            ]
-            """,
-            value: TagSet<Size>([.tiny, .small]),
-        )
-    }
-}
-
-struct SkillCodableTests {
-    @Test(arguments: Skill.allCases)
-    func skills(_ skill: Skill) throws {
-        try testCodable(
-            json: """
-            "\(skill.rawValue)"
-            """,
-            value: skill,
         )
     }
 }

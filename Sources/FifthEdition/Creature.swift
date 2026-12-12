@@ -8,12 +8,7 @@
 import MemberwiseInit
 
 @MemberwiseInit(.public, _optionalsDefaultNil: true)
-public struct Creature: Codable, Equatable, Hashable, Sendable {
-    public enum AbilityScore: Equatable, Hashable, Sendable {
-        case score(Int)
-        case special(String)
-    }
-
+public struct Creature: Equatable, Hashable, Sendable {
     @MemberwiseInit(.public)
     public struct Action: Codable, Equatable, Hashable, Sendable {
         @Init(label: "_")
@@ -21,60 +16,10 @@ public struct Creature: Codable, Equatable, Hashable, Sendable {
         public var entries: [Entry]
     }
 
-    public enum Alignment: Equatable, Hashable, Sendable {
-        @MemberwiseInit(.public, _optionalsDefaultNil: true)
-        public struct Choice: Codable, Equatable, Hashable, Sendable {
-            public var alignment: FifthEdition.Alignment
-            public var chance: Int?
-            public var note: String?
-        }
-
-        case alignment(FifthEdition.Alignment)
-        case choice([Choice])
-        case special(String)
-    }
-
-    public enum ArmorClass: Equatable, Hashable, Sendable {
-        case ac(Int)
-        case obtained(Int, from: [String]? = nil, condition: String? = nil, braces: Bool? = nil)
-        case special(String)
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct ChallengeRating: Equatable, Hashable, Sendable {
-        @Init(label: "_")
-        public var cr: String
-
-        public var lair: String?
-        public var coven: String?
-        public var xp: Int?
-        public var xpLair: Int?
-        public var xpMythic: Int?
-    }
-
     public enum ConditionImmunity: Equatable, Hashable, Sendable {
         case condition(Condition)
         case conditional(Set<ConditionImmunity>, preNote: String? = nil, note: String? = nil, conditional: Bool? = nil)
         case special(String)
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct CreatureType: Equatable, Hashable, Sendable {
-        public enum Choice: Equatable, Hashable, Sendable {
-            case type(FifthEdition.CreatureType)
-            case choice(Set<FifthEdition.CreatureType>)
-        }
-
-        @Init(label: "_")
-        public var type: Choice
-
-        public var typeHidden: Bool?
-        public var swarmSize: Size?
-        public var tags: Set<Tag>?
-        public var sidekickType: SidekickType?
-        public var sidekickTags: Set<Tag>?
-        public var sidekickHidden: Bool?
-        public var note: String?
     }
 
     public enum DamageImmunity: Equatable, Hashable, Sendable {
@@ -109,60 +54,15 @@ public struct Creature: Codable, Equatable, Hashable, Sendable {
         public var displayName: String?
     }
 
-    public enum HitPoints: Equatable, Hashable, Sendable {
-        case hp(DiceNotation, givenAverage: Int? = nil, isTemporary: Bool = false)
-        case unrollable(formula: String, average: Int, isTemporary: Bool = false)
-        case special(String, isTemporary: Bool = false)
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Initiative: Equatable, Hashable, Sendable {
-        public enum Advantage: Equatable, Hashable, Sendable {
-            case advantage
-            case disadvantage
-        }
-
-        public var initiative: Int?
-        public var proficiency: Proficiency?
-        public var advantage: Advantage?
-    }
-
     @MemberwiseInit(.public)
     public struct LegendaryGroup: Codable, Equatable, Hashable, Sendable {
         public var name: String
         public var source: String
     }
 
-    public enum Passive: Equatable, Hashable, Sendable {
-        case score(Int)
-        case special(String)
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct Save: Codable, Equatable, Hashable, Sendable {
-        // FIXME: Convert this into a SavingThrow-indexed dictionary like skills.
-        public var str: String?
-        public var dex: String?
-        public var con: String?
-        public var int: String?
-        public var wis: String?
-        public var cha: String?
-    }
-
     public enum ShortName: Equatable, Hashable, Sendable {
         case name(String)
         case useName
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct SkillSet: Equatable, Hashable, Sendable {
-        @Init(label: "_")
-        public var skills: [Skill: String] = [:]
-
-        public var other: [[Skill: String]]?
-
-        // TODO: The schema allows any Entry here, but Entry can't decode strings yet.
-        public var special: String?
     }
 
     @MemberwiseInit(.public)
@@ -206,37 +106,29 @@ public struct Creature: Codable, Equatable, Hashable, Sendable {
     public var reprintedAs: Set<Reprint>?
     public var isReprinted: Bool?
 
-    public var level: Int?
+    public var sidekick: Sidekick?
 
-    public var size: TagSet<Size>?
-    public var sizeNote: String?
+    public var size: Sizes = []
 
-    public var type: CreatureType?
+    public var type: Types = []
     public var typeNote: String?
 
-    public var alignment: Alignment?
-    public var alignmentPrefix: String?
+    public var alignment: Alignments = []
 
-    public var armorClass: [ArmorClass]?
+    public var armorClass: [ArmorClass] = []
     public var hitPoints: HitPoints?
-    public var speed: Speed?
-    public var initiative: Initiative?
+    public var speeds: Speeds = [:]
 
-    public var str: AbilityScore?
-    public var dex: AbilityScore?
-    public var con: AbilityScore?
-    public var int: AbilityScore?
-    public var wis: AbilityScore?
-    public var cha: AbilityScore?
+    public var abilities: [Ability: AbilityScore] = [:]
 
-    public var save: Save?
-    public var skill: SkillSet?
+    public var savingThrows: SavingThrows = [:]
+    public var skills: Skills = [:]
     public var tool: ToolSet?
+    public var initiative: Initiative?
     public var senses: [String]?
-    public var passive: Passive?
+    public var passivePerception: Passive?
     public var languages: Set<String>?
-    public var proficiencyBonus: String?
-    public var challengeRating: ChallengeRating?
+    public var challenge: Challenge?
 
     public var damageVulnerability: Set<DamageVulnerability>?
     public var damageResistance: Set<DamageResistance>?
@@ -247,9 +139,9 @@ public struct Creature: Codable, Equatable, Hashable, Sendable {
     public var conditionInflictLegendary: Set<Condition>?
     public var conditionInflictSpell: Set<Condition>?
 
-    public var savingThrowForced: Set<SavingThrow>?
-    public var savingThrowForcedLegendary: Set<SavingThrow>?
-    public var savingThrowForcedSpell: Set<SavingThrow>?
+    public var savingThrowForced: Set<Ability> = []
+    public var savingThrowForcedLegendary: Set<Ability> = []
+    public var savingThrowForcedSpell: Set<Ability> = []
 
     public var damageDealt: TagSet<DamageType>?
     public var damageDealtLegendary: TagSet<DamageType>?
