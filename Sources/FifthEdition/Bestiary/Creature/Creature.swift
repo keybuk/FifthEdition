@@ -333,6 +333,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     ///
     /// If a creature has proficiency with a tool, it can add its Proficiency Bonus to any ability check made using the
     /// tool. The ``AbilityModifier`` for any such checks the creature can make is provided here.
+    ///
+    /// ## Formatting
+    /// ``Tools/FormatStyle`` formats ``tools`` in the representation used in stat blocks:
+    /// ```swift
+    /// Tools([.brewersSupplies: 2, .theivesTools: 4])
+    ///     .formatted()
+    /// // "Brewer's Supplies +2, Thieves' Tools: +4"
+    /// ```
     public var tools: Tools = [:]
 
     /// How an initiative roll is made.
@@ -445,6 +453,22 @@ public struct Creature: Equatable, Hashable, Sendable {
     ///
     /// Monsters have proficiency with their equipment. If a monster has equipment that can be given away or retrieved,
     /// the items are given here.
+    ///
+    /// ## Formatting
+    /// ``Gear/FormatStyle`` formats ``Gear`` in the representation used in stat blocks, and
+    /// ``Gear/ListFormatStyle`` formats the ``gear`` set:
+    /// ```swift
+    /// Gear(name: "Longbow", source: "XPHB", quantity: 2)
+    ///     .formatted()
+    /// // "Longbows (2)"
+    ///
+    /// [
+    ///     Gear(name: "Longbow", source: "XPHB", quantity: 2),
+    ///     Gear(name: "Manacles", source: "XPHB"),
+    /// ]
+    /// .formatted(.gears())
+    /// // "Manacles, Longbows (2)"
+    /// ```
     public var gear: Set<Gear> = []
 
     /// Senses.
@@ -558,6 +582,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// ```swift
     /// creature.resources = ["Souls": "2d4", "Mana": 8]
     /// ```
+    ///
+    /// ## Formatting
+    /// ``Resources/FormatStyle`` formats ``resources`` in the representation used in stat blocks:
+    /// ```swift
+    /// Resources(["Souls": "2d4"])
+    ///     .formatted()
+    /// // "Souls 5 (2d4)"
+    /// ```
     public var resources: Resources = [:]
 
     // MARK: Entry
@@ -623,9 +655,41 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var footer: [Entry] = []
 
     /// Environments the creature may be found in.
+    ///
+    /// ## Formatting
+    /// ``Habitat/FormatStyle`` formats ``Habitat`` in the representation used in stat blocks, and
+    /// ``Habitat/ListFormatStyle`` formats the ``habitat`` set:
+    /// ```swift
+    /// Habitat.underdark
+    ///     .formatted()
+    /// // "Underdark"
+    ///
+    /// [
+    ///     Habitat.coastal,
+    ///     Habitat.desert,
+    /// ]
+    /// .formatted(.habitats())
+    /// // "Coastal, Desert"
+    /// ```
     public var habitat: Set<Habitat> = []
 
     /// Treasure awarded for defeating the creature.
+    ///
+    /// ## Formatting
+    /// ``Treasure/FormatStyle`` formats ``Treasure`` in the representation used in stat blocks, and
+    /// ``Treasure/ListFormatStyle`` formats the ``treasure`` set:
+    /// ```swift
+    /// Treasure.arcana
+    ///     .formatted()
+    /// // "Arcana"
+    ///
+    /// [
+    ///     Treasure.arcana,
+    ///     Treasure.relics,
+    /// ]
+    /// .formatted(.treasures())
+    /// // "Arcana, Relics"
+    /// ```
     public var treasure: Set<Treasure> = []
 
     // MARK: Tags

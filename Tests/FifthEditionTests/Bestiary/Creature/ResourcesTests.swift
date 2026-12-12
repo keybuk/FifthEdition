@@ -109,6 +109,35 @@ struct CreatureResourcesCollectionTests {
     }
 }
 
+struct CreatureResourcesFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `resources() formats sorted list of capitalized name and value`() throws {
+        let resources = Creature.Resources([
+            "Souls": "4d6 + 10",
+            "Mana": 8,
+        ])
+
+        let formatter = Creature.Resources.FormatStyle().locale(Self.locale)
+        let description = formatter.format(resources)
+        #expect(description == "Mana 8, Souls 24 (4d6 + 10)")
+
+        let attributed = formatter.attributed.format(resources)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.resources == resources)
+
+        var range = try #require(attributed.range(of: "8"))
+        #expect(attributed[range].resource == resources["Mana"])
+
+        range = try #require(attributed.range(of: "24 (4d6 + 10)"))
+        #expect(attributed[range].resource == resources["Souls"])
+
+        range = try #require(attributed.range(of: "4d6 + 10"))
+        #expect(attributed[range].diceNotation == .init(.d6, count: 4, modifier: 10))
+    }
+}
+
 struct CreatureResourcesInitTests {
     @Test
     func `init(_:) sets resourcex`() {
