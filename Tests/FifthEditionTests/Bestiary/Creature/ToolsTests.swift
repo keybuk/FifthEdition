@@ -91,6 +91,66 @@ struct CreatureToolsCollectionTests {
     }
 }
 
+struct CreatureToolsFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `tools() formats sorted list of capitalized name and modifier`() throws {
+        let tools = Creature.Tools([
+            .brewersSupplies: .modifier(2),
+            .lute: .modifier(4),
+        ])
+
+        let formatter = Creature.Tools.FormatStyle().locale(Self.locale)
+        let description = formatter.format(tools)
+        #expect(description == "Brewer's Supplies +2, Lute +4")
+
+        let attributed = formatter.attributed.format(tools)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.tools == tools)
+
+        var range = try #require(attributed.range(of: "Brewer's Supplies"))
+        #expect(attributed[range].tool == .brewersSupplies)
+
+        range = try #require(attributed.range(of: "+2"))
+        #expect(attributed[range].abilityModifier == tools[.brewersSupplies])
+
+        range = try #require(attributed.range(of: "Lute"))
+        #expect(attributed[range].tool == .lute)
+
+        range = try #require(attributed.range(of: "+4"))
+        #expect(attributed[range].abilityModifier == tools[.lute])
+    }
+
+    @Test
+    func `tools() formats sorted list of lowercased name and modifier`() throws {
+        let tools = Creature.Tools([
+            .brewersSupplies: .modifier(2),
+            .lute: .modifier(4),
+        ])
+
+        let formatter = Creature.Tools.FormatStyle(case: .lowercased).locale(Self.locale)
+        let description = formatter.format(tools)
+        #expect(description == "brewer's supplies +2, lute +4")
+
+        let attributed = formatter.attributed.format(tools)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.creature.tools == tools)
+
+        var range = try #require(attributed.range(of: "brewer's supplies"))
+        #expect(attributed[range].tool == .brewersSupplies)
+
+        range = try #require(attributed.range(of: "+2"))
+        #expect(attributed[range].abilityModifier == tools[.brewersSupplies])
+
+        range = try #require(attributed.range(of: "lute"))
+        #expect(attributed[range].tool == .lute)
+
+        range = try #require(attributed.range(of: "+4"))
+        #expect(attributed[range].abilityModifier == tools[.lute])
+    }
+}
+
 struct CreatureToolsInitTests {
     @Test
     func `init(_:) sets tools`() {
