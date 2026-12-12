@@ -20,6 +20,7 @@ extension Book: Codable {
         case published
         case revised
         case cover
+        case coverCredit
         case contents
     }
 
@@ -35,6 +36,7 @@ extension Book: Codable {
         published = try container.decode(Date.self, forKey: .published, configuration: .iso8601)
         revised = try container.decodeIfPresent(Date.self, forKey: .revised, configuration: .iso8601)
         cover = try container.decodeIfPresent(MediaHref.self, forKey: .cover)
+        coverCredit = try container.decodeIfPresent(String.self, forKey: .coverCredit)
         contents = try container.decode([CorpusContents].self, forKey: .contents)
     }
 
@@ -50,6 +52,7 @@ extension Book: Codable {
         try container.encode(published, forKey: .published, configuration: .iso8601)
         try container.encodeIfPresent(revised, forKey: .revised, configuration: .iso8601)
         try container.encodeIfPresent(cover, forKey: .cover)
+        try container.encodeIfPresent(coverCredit, forKey: .coverCredit)
         try container.encode(contents, forKey: .contents)
     }
 }

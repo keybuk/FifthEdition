@@ -7,11 +7,11 @@
 
 Parses and generates data conforming to the 5etools schema <https://github.com/TheGiddyLimit/5etools-utils/> 0.15.15, up to the following versions:
 
- * `schema-template/adventures.json`: 1.10.34
+ * `schema-template/adventures.json`: 1.10.36
  * `schema-template/bestiary/bestiary.json`: 1.21.62
  * `schema-template/bestiary/index.json`: 1.0.0
- * `schema-template/books.json`: 1.2.19
- * `schema-template/corpus-shared.json`: 1.0.1
+ * `schema-template/books.json`: 1.2.21
+ * `schema-template/corpus-shared.json`: 1.0.2
  * `schema-template/entry.json`: 1.9.17
  * `schema-template/util.json`: 1.18.2
  * `schema-template/util-edition.json`: 1.0.1

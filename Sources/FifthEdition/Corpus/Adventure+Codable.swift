@@ -25,6 +25,7 @@ extension Adventure: Codable {
         case revised
         case publishedOrder
         case cover
+        case coverCredit
         case storyline
     }
 
@@ -63,6 +64,7 @@ extension Adventure: Codable {
         revised = try container.decodeIfPresent(Date.self, forKey: .revised, configuration: .iso8601)
         publishedOrder = try container.decodeIfPresent(Int.self, forKey: .publishedOrder)
         cover = try container.decodeIfPresent(MediaHref.self, forKey: .cover)
+        coverCredit = try container.decodeIfPresent(String.self, forKey: .coverCredit)
         storyline = try container.decode(String.self, forKey: .storyline)
     }
 
@@ -95,6 +97,7 @@ extension Adventure: Codable {
         try container.encodeIfPresent(revised, forKey: .revised, configuration: .iso8601)
         try container.encodeIfPresent(publishedOrder, forKey: .publishedOrder)
         try container.encodeIfPresent(cover, forKey: .cover)
+        try container.encodeIfPresent(coverCredit, forKey: .coverCredit)
         try container.encode(storyline, forKey: .storyline)
     }
 }
