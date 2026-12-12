@@ -16,41 +16,6 @@ public enum ActionTag: String, CaseIterable, Codable, Sendable {
     case tentacles = "Tentacles"
 }
 
-public enum Condition: String, CaseIterable, Codable, Sendable {
-    case blinded
-    case charmed
-    case deafened
-    case exhaustion
-    case frightened
-    case grappled
-    case incapacitated
-    case invisible
-    case paralyzed
-    case petrified
-    case poisoned
-    case prone
-    case restrained
-    case stunned
-    case unconscious
-    case disease
-}
-
-public enum DamageType: String, CaseIterable, Codable, Sendable {
-    case acid
-    case bludgeoning
-    case cold
-    case fire
-    case force
-    case lightning
-    case necrotic
-    case piercing
-    case poison
-    case psychic
-    case radiant
-    case slashing
-    case thunder
-}
-
 public enum EnvironmentType: String, CaseIterable, Codable, Sendable {
     case any
     case underwater

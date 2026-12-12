@@ -49,10 +49,10 @@ extension Creature: Codable {
         case languages
         case proficiencyBonus = "pbNote"
         case challenge = "cr"
-        case damageVulnerability = "vulnerable"
-        case damageResistance = "resist"
-        case damageImmunity = "immune"
-        case conditionImmunity = "conditionImmune"
+        case damageVulnerabilities = "vulnerable"
+        case damageResistances = "resist"
+        case damageImmunities = "immune"
+        case conditionImmunities = "conditionImmune"
         case conditionInflict
         case conditionInflictLegendary
         case conditionInflictSpell
@@ -220,23 +220,31 @@ extension Creature: Codable {
             }
         }
 
-        damageVulnerability = try container.decodeIfPresent(Set<DamageVulnerability>.self, forKey: .damageVulnerability)
-        damageResistance = try container.decodeIfPresent(Set<DamageResistance>.self, forKey: .damageResistance)
-        damageImmunity = try container.decodeIfPresent(Set<DamageImmunity>.self, forKey: .damageImmunity)
-        conditionImmunity = try container.decodeIfPresent(Set<ConditionImmunity>.self, forKey: .conditionImmunity)
-        conditionInflict = try container.decodeIfPresent(Set<Condition>.self, forKey: .conditionInflict)
-        conditionInflictLegendary = try container.decodeIfPresent(
-            Set<Condition>.self,
-            forKey: .conditionInflictLegendary,
-        )
-        conditionInflictSpell = try container.decodeIfPresent(Set<Condition>.self, forKey: .conditionInflictSpell)
+        damageVulnerabilities = try (container.decodeIfPresent(Set<Susceptible>?.self,
+                                                               forKey: .damageVulnerabilities,
+                                                               configuration: .damageVulnerability) ?? []) ?? []
+        damageResistances = try (container.decodeIfPresent(Set<Susceptible>?.self,
+                                                           forKey: .damageResistances,
+                                                           configuration: .damageResistance) ?? []) ?? []
+        damageImmunities = try (container.decodeIfPresent(Set<Susceptible>?.self,
+                                                          forKey: .damageImmunities,
+                                                          configuration: .damageImmunity) ?? []) ?? []
+        conditionImmunities = try (container.decodeIfPresent(Set<Susceptible>?.self,
+                                                             forKey: .conditionImmunities,
+                                                             configuration: .conditionImmunity) ?? []) ?? []
+        conditionInflict = try container.decodeIfPresent(Set<Condition>.self, forKey: .conditionInflict) ?? []
+        conditionInflictLegendary = try container.decodeIfPresent(Set<Condition>.self,
+                                                                  forKey: .conditionInflictLegendary) ?? []
+        conditionInflictSpell = try container.decodeIfPresent(Set<Condition>.self, forKey: .conditionInflictSpell) ?? []
         savingThrowForced = try container.decodeIfPresent(Set<Ability>.self, forKey: .savingThrowForced) ?? []
         savingThrowForcedLegendary = try container.decodeIfPresent(Set<Ability>.self,
                                                                    forKey: .savingThrowForcedLegendary) ?? []
         savingThrowForcedSpell = try container.decodeIfPresent(Set<Ability>.self, forKey: .savingThrowForcedSpell) ?? []
-        damageDealt = try container.decodeIfPresent(TagSet<DamageType>.self, forKey: .damageDealt)
-        damageDealtLegendary = try container.decodeIfPresent(TagSet<DamageType>.self, forKey: .damageDealtLegendary)
-        damageDealtSpell = try container.decodeIfPresent(TagSet<DamageType>.self, forKey: .damageDealtSpell)
+        damageDealt = try container.decodeIfPresent(AlternateSetCoding<Damage>.self, forKey: .damageDealt)?.value ?? []
+        damageDealtLegendary = try container.decodeIfPresent(AlternateSetCoding<Damage>.self,
+                                                             forKey: .damageDealtLegendary)?.value ?? []
+        damageDealtSpell = try container.decodeIfPresent(AlternateSetCoding<Damage>.self,
+                                                         forKey: .damageDealtSpell)?.value ?? []
         environment = try container.decodeIfPresent(Set<EnvironmentType>.self, forKey: .environment)
         spellcasting = try container.decodeIfPresent([Spellcasting].self, forKey: .spellcasting)
         trait = try container.decodeIfPresent([Trait].self, forKey: .trait)
@@ -370,13 +378,27 @@ extension Creature: Codable {
         if challenge?.encounter != nil || challenge?.lair != nil || challenge?.coven != nil {
             try container.encodeIfPresent(challenge, forKey: .challenge)
         }
-        try container.encodeIfPresent(damageVulnerability, forKey: .damageVulnerability)
-        try container.encodeIfPresent(damageResistance, forKey: .damageResistance)
-        try container.encodeIfPresent(damageImmunity, forKey: .damageImmunity)
-        try container.encodeIfPresent(conditionImmunity, forKey: .conditionImmunity)
-        try container.encodeIfPresent(conditionInflict, forKey: .conditionInflict)
-        try container.encodeIfPresent(conditionInflictLegendary, forKey: .conditionInflictLegendary)
-        try container.encodeIfPresent(conditionInflictSpell, forKey: .conditionInflictSpell)
+        try container.encodeIfPresent(!damageVulnerabilities.isEmpty ? damageVulnerabilities : nil,
+                                      forKey: .damageVulnerabilities,
+                                      configuration: .damageVulnerability)
+        try container.encodeIfPresent(!damageResistances.isEmpty ? damageResistances : nil,
+                                      forKey: .damageResistances,
+                                      configuration: .damageResistance)
+        try container.encodeIfPresent(!damageImmunities.isEmpty ? damageImmunities : nil,
+                                      forKey: .damageImmunities,
+                                      configuration: .damageImmunity)
+        try container.encodeIfPresent(!conditionImmunities.isEmpty ? conditionImmunities : nil,
+                                      forKey: .conditionImmunities,
+                                      configuration: .conditionImmunity)
+        try container.encodeIfPresent(!conditionInflict.isEmpty ? conditionInflict : nil, forKey: .conditionInflict)
+        try container.encodeIfPresent(
+            !conditionInflictLegendary.isEmpty ? conditionInflictLegendary : nil,
+            forKey: .conditionInflictLegendary,
+        )
+        try container.encodeIfPresent(
+            !conditionInflictSpell.isEmpty ? conditionInflictSpell : nil,
+            forKey: .conditionInflictSpell,
+        )
         try container.encodeIfPresent(!savingThrowForced.isEmpty ? savingThrowForced : nil, forKey: .savingThrowForced)
         try container.encodeIfPresent(
             !savingThrowForcedLegendary.isEmpty ? savingThrowForcedLegendary : nil,
@@ -386,9 +408,18 @@ extension Creature: Codable {
             !savingThrowForcedSpell.isEmpty ? savingThrowForcedSpell : nil,
             forKey: .savingThrowForcedSpell,
         )
-        try container.encodeIfPresent(damageDealt, forKey: .damageDealt)
-        try container.encodeIfPresent(damageDealtLegendary, forKey: .damageDealtLegendary)
-        try container.encodeIfPresent(damageDealtSpell, forKey: .damageDealtSpell)
+        try container.encodeIfPresent(
+            !damageDealt.isEmpty ? AlternateSetCoding(damageDealt) : nil,
+            forKey: .damageDealt,
+        )
+        try container.encodeIfPresent(
+            !damageDealtLegendary.isEmpty ? AlternateSetCoding(damageDealtLegendary) : nil,
+            forKey: .damageDealtLegendary,
+        )
+        try container.encodeIfPresent(
+            !damageDealtSpell.isEmpty ? AlternateSetCoding(damageDealtSpell) : nil,
+            forKey: .damageDealtSpell,
+        )
         try container.encodeIfPresent(environment, forKey: .environment)
         try container.encodeIfPresent(spellcasting, forKey: .spellcasting)
         try container.encodeIfPresent(trait, forKey: .trait)
@@ -437,206 +468,6 @@ extension Creature: Codable {
         try container.encodeIfPresent(hasFluffImages, forKey: .hasFluffImages)
         try container.encodeIfPresent(art, forKey: .art)
         try container.encodeIfPresent(soundClip, forKey: .soundClip)
-    }
-}
-
-extension Creature.ConditionImmunity: Codable {
-    enum CodingKeys: String, CodingKey {
-        case conditions = "conditionImmune"
-        case preNote
-        case note
-        case conditional = "cond"
-    }
-
-    enum SpecialCodingKeys: String, CodingKey {
-        case special
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let container = try? decoder.singleValueContainer(),
-           let value = try? container.decode(Condition.self)
-        {
-            self = .condition(value)
-        } else if let container = try? decoder.container(keyedBy: SpecialCodingKeys.self),
-                  let value = try? container.decode(String.self, forKey: .special)
-        {
-            self = .special(value)
-        } else {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            self = try .conditional(
-                container.decode(Set<Creature.ConditionImmunity>.self, forKey: .conditions),
-                preNote: container.decodeIfPresent(String.self, forKey: .preNote),
-                note: container.decodeIfPresent(String.self, forKey: .note),
-                conditional: container.decodeIfPresent(Bool.self, forKey: .conditional),
-            )
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        switch self {
-        case let .condition(value):
-            var container = encoder.singleValueContainer()
-            try container.encode(value)
-        case let .special(value):
-            var container = encoder.container(keyedBy: SpecialCodingKeys.self)
-            try container.encode(value, forKey: .special)
-        case let .conditional(conditions, preNote, note, cond):
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(conditions, forKey: .conditions)
-            try container.encodeIfPresent(preNote, forKey: .preNote)
-            try container.encodeIfPresent(note, forKey: .note)
-            try container.encodeIfPresent(cond, forKey: .conditional)
-        }
-    }
-}
-
-extension Creature.DamageImmunity: Codable {
-    enum CodingKeys: String, CodingKey {
-        case damageTypes = "immune"
-        case preNote
-        case note
-        case conditional = "cond"
-    }
-
-    enum SpecialCodingKeys: String, CodingKey {
-        case special
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let container = try? decoder.singleValueContainer(),
-           let value = try? container.decode(DamageType.self)
-        {
-            self = .damage(value)
-        } else if let container = try? decoder.container(keyedBy: SpecialCodingKeys.self),
-                  let value = try? container.decode(String.self, forKey: .special)
-        {
-            self = .special(value)
-        } else {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            self = try .conditional(
-                container.decode(Set<Creature.DamageImmunity>.self, forKey: .damageTypes),
-                preNote: container.decodeIfPresent(String.self, forKey: .preNote),
-                note: container.decodeIfPresent(String.self, forKey: .note),
-                conditional: container.decodeIfPresent(Bool.self, forKey: .conditional),
-            )
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        switch self {
-        case let .damage(value):
-            var container = encoder.singleValueContainer()
-            try container.encode(value)
-        case let .special(value):
-            var container = encoder.container(keyedBy: SpecialCodingKeys.self)
-            try container.encode(value, forKey: .special)
-        case let .conditional(damageTypes, preNote, note, cond):
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(damageTypes, forKey: .damageTypes)
-            try container.encodeIfPresent(preNote, forKey: .preNote)
-            try container.encodeIfPresent(note, forKey: .note)
-            try container.encodeIfPresent(cond, forKey: .conditional)
-        }
-    }
-}
-
-extension Creature.DamageResistance: Codable {
-    enum CodingKeys: String, CodingKey {
-        case damageTypes = "resist"
-        case preNote
-        case note
-        case conditional = "cond"
-    }
-
-    enum SpecialCodingKeys: String, CodingKey {
-        case special
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let container = try? decoder.singleValueContainer(),
-           let value = try? container.decode(DamageType.self)
-        {
-            self = .damage(value)
-        } else if let container = try? decoder.container(keyedBy: SpecialCodingKeys.self),
-                  let value = try? container.decode(String.self, forKey: .special)
-        {
-            self = .special(value)
-        } else {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            self = try .conditional(
-                container.decode(Set<Creature.DamageResistance>.self, forKey: .damageTypes),
-                preNote: container.decodeIfPresent(String.self, forKey: .preNote),
-                note: container.decodeIfPresent(String.self, forKey: .note),
-                conditional: container.decodeIfPresent(Bool.self, forKey: .conditional),
-            )
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        switch self {
-        case let .damage(value):
-            var container = encoder.singleValueContainer()
-            try container.encode(value)
-        case let .special(value):
-            var container = encoder.container(keyedBy: SpecialCodingKeys.self)
-            try container.encode(value, forKey: .special)
-        case let .conditional(damageTypes, preNote, note, cond):
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(damageTypes, forKey: .damageTypes)
-            try container.encodeIfPresent(preNote, forKey: .preNote)
-            try container.encodeIfPresent(note, forKey: .note)
-            try container.encodeIfPresent(cond, forKey: .conditional)
-        }
-    }
-}
-
-extension Creature.DamageVulnerability: Codable {
-    enum CodingKeys: String, CodingKey {
-        case damageTypes = "vulnerable"
-        case preNote
-        case note
-        case conditional = "cond"
-    }
-
-    enum SpecialCodingKeys: String, CodingKey {
-        case special
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let container = try? decoder.singleValueContainer(),
-           let value = try? container.decode(DamageType.self)
-        {
-            self = .damage(value)
-        } else if let container = try? decoder.container(keyedBy: SpecialCodingKeys.self),
-                  let value = try? container.decode(String.self, forKey: .special)
-        {
-            self = .special(value)
-        } else {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            self = try .conditional(
-                container.decode(Set<Creature.DamageVulnerability>.self, forKey: .damageTypes),
-                preNote: container.decodeIfPresent(String.self, forKey: .preNote),
-                note: container.decodeIfPresent(String.self, forKey: .note),
-                conditional: container.decodeIfPresent(Bool.self, forKey: .conditional),
-            )
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        switch self {
-        case let .damage(value):
-            var container = encoder.singleValueContainer()
-            try container.encode(value)
-        case let .special(value):
-            var container = encoder.container(keyedBy: SpecialCodingKeys.self)
-            try container.encode(value, forKey: .special)
-        case let .conditional(damageTypes, preNote, note, cond):
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(damageTypes, forKey: .damageTypes)
-            try container.encodeIfPresent(preNote, forKey: .preNote)
-            try container.encodeIfPresent(note, forKey: .note)
-            try container.encodeIfPresent(cond, forKey: .conditional)
-        }
     }
 }
 

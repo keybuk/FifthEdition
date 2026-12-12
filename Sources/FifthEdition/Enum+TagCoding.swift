@@ -5,24 +5,6 @@
 //  Created by Scott James Remnant on 12/29/25.
 //
 
-extension DamageType: TagCoding {
-    public static let tags: [(DamageType, String)] = [
-        (.acid, "A"),
-        (.bludgeoning, "B"),
-        (.cold, "C"),
-        (.fire, "F"),
-        (.force, "O"),
-        (.lightning, "L"),
-        (.necrotic, "N"),
-        (.piercing, "P"),
-        (.poison, "I"),
-        (.psychic, "Y"),
-        (.radiant, "R"),
-        (.slashing, "S"),
-        (.thunder, "T"),
-    ]
-}
-
 extension LanguageTag: TagCoding {
     public static let tags: [(LanguageTag, String)] = [
         (.any, "X"),

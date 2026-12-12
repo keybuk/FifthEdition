@@ -16,35 +16,6 @@ public struct Creature: Equatable, Hashable, Sendable {
         public var entries: [Entry]
     }
 
-    public enum ConditionImmunity: Equatable, Hashable, Sendable {
-        case condition(Condition)
-        case conditional(Set<ConditionImmunity>, preNote: String? = nil, note: String? = nil, conditional: Bool? = nil)
-        case special(String)
-    }
-
-    public enum DamageImmunity: Equatable, Hashable, Sendable {
-        case damage(DamageType)
-        case conditional(Set<DamageImmunity>, preNote: String? = nil, note: String? = nil, conditional: Bool? = nil)
-        case special(String)
-    }
-
-    public enum DamageResistance: Equatable, Hashable, Sendable {
-        case damage(DamageType)
-        case conditional(Set<DamageResistance>, preNote: String? = nil, note: String? = nil, conditional: Bool? = nil)
-        case special(String)
-    }
-
-    public enum DamageVulnerability: Equatable, Hashable, Sendable {
-        case damage(DamageType)
-        case conditional(
-            Set<DamageVulnerability>,
-            preNote: String? = nil,
-            note: String? = nil,
-            conditional: Bool? = nil,
-        )
-        case special(String)
-    }
-
     @MemberwiseInit(.public, _optionalsDefaultNil: true)
     public struct Gear: Equatable, Hashable, Sendable {
         @Init(label: "_")
@@ -130,22 +101,22 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var languages: Languages = []
     public var challenge: Challenge?
 
-    public var damageVulnerability: Set<DamageVulnerability>?
-    public var damageResistance: Set<DamageResistance>?
-    public var damageImmunity: Set<DamageImmunity>?
-    public var conditionImmunity: Set<ConditionImmunity>?
+    public var damageVulnerabilities: Set<Susceptible> = []
+    public var damageResistances: Set<Susceptible> = []
+    public var damageImmunities: Set<Susceptible> = []
+    public var conditionImmunities: Set<Susceptible> = []
 
-    public var conditionInflict: Set<Condition>?
-    public var conditionInflictLegendary: Set<Condition>?
-    public var conditionInflictSpell: Set<Condition>?
+    public var conditionInflict: Set<Condition> = []
+    public var conditionInflictLegendary: Set<Condition> = []
+    public var conditionInflictSpell: Set<Condition> = []
 
     public var savingThrowForced: Set<Ability> = []
     public var savingThrowForcedLegendary: Set<Ability> = []
     public var savingThrowForcedSpell: Set<Ability> = []
 
-    public var damageDealt: TagSet<DamageType>?
-    public var damageDealtLegendary: TagSet<DamageType>?
-    public var damageDealtSpell: TagSet<DamageType>?
+    public var damageDealt: Set<Damage> = []
+    public var damageDealtLegendary: Set<Damage> = []
+    public var damageDealtSpell: Set<Damage> = []
 
     public var environment: Set<EnvironmentType>?
 
