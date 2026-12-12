@@ -7,38 +7,24 @@
 
 public extension Creature {
     /// Returns the expected token name.
-    var tokenName: String? {
-        guard let name = token?.name ?? name else { return nil }
-
-        return String(
-            name
-                .replacing("Æ", with: "AE")
-                .replacing("æ", with: "ae")
-                .replacing("\"", with: "")
-                .decomposedStringWithCanonicalMapping
-                .unicodeScalars
-                .filter(\.isASCII),
-        )
+    var tokenName: String {
+        String((token?.name ?? name)
+            .replacing("Æ", with: "AE")
+            .replacing("æ", with: "ae")
+            .replacing("\"", with: "")
+            .decomposedStringWithCanonicalMapping
+            .unicodeScalars
+            .filter(\.isASCII))
     }
 
     /// Returns the expected token path.
     var tokenPath: String? {
-        guard hasToken,
-              let tokenName,
-              let source = token?.source ?? source
-        else {
-            return nil
-        }
-
-        return "bestiary/tokens/\(source)/\(tokenName).webp"
+        guard hasToken else { return nil }
+        return "bestiary/tokens/\(token?.source ?? source)/\(tokenName).webp"
     }
 
     /// Returns the uid used to reference this creature.
-    var uid: String? {
-        guard let name, let source else {
-            return nil
-        }
-
-        return "\(name.localizedLowercase)|\(source.localizedLowercase)"
+    var uid: String {
+        "\(name.localizedLowercase)|\(source.localizedLowercase)"
     }
 }
