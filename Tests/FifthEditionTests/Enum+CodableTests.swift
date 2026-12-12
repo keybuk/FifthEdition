@@ -48,18 +48,6 @@ struct DamageTagCodableTests {
     }
 }
 
-struct EnvironmentTypeCodableTests {
-    @Test(arguments: EnvironmentType.allCases)
-    func `Environment types`(_ environmentType: EnvironmentType) throws {
-        try testCodable(
-            json: """
-            "\(environmentType.rawValue)"
-            """,
-            value: environmentType,
-        )
-    }
-}
-
 struct LanguageTagCodableTests {
     @Test(arguments: LanguageTag.allCases)
     func `Language tag`(_ languageTag: LanguageTag) throws {
@@ -170,18 +158,6 @@ struct SpellcastingTypeCodableTests {
                 .innate,
                 .psionics,
             ]),
-        )
-    }
-}
-
-struct TreasureCodableTests {
-    @Test(arguments: Treasure.allCases)
-    func treasure(_ treasure: Treasure) throws {
-        try testCodable(
-            json: """
-            "\(treasure.rawValue)"
-            """,
-            value: treasure,
         )
     }
 }

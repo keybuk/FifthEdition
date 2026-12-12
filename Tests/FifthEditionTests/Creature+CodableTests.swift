@@ -231,7 +231,7 @@ struct CreatureCodableTests {
                 damageDealtSpell: [
                     .psychic,
                 ],
-                environment: [
+                habitat: [
                     .underdark,
                     .planarLower,
                 ],

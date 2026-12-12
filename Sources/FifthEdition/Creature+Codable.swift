@@ -62,7 +62,7 @@ extension Creature: Codable {
         case damageDealt = "damageTags"
         case damageDealtLegendary = "damageTagsLegendary"
         case damageDealtSpell = "damageTagsSpell"
-        case environment
+        case habitat = "environment"
         case spellcasting
         case trait
         case actionNote
@@ -245,7 +245,7 @@ extension Creature: Codable {
                                                              forKey: .damageDealtLegendary)?.value ?? []
         damageDealtSpell = try container.decodeIfPresent(AlternateSetCoding<Damage>.self,
                                                          forKey: .damageDealtSpell)?.value ?? []
-        environment = try container.decodeIfPresent(Set<EnvironmentType>.self, forKey: .environment)
+        habitat = try container.decodeIfPresent(Set<Habitat>.self, forKey: .habitat) ?? []
         spellcasting = try container.decodeIfPresent([Spellcasting].self, forKey: .spellcasting)
         trait = try container.decodeIfPresent([Trait].self, forKey: .trait)
         actionNote = try container.decodeIfPresent(String.self, forKey: .actionNote)
@@ -271,7 +271,7 @@ extension Creature: Codable {
         footer = try container.decodeIfPresent([Entry].self, forKey: .footer)
         attachedItems = try container.decodeIfPresent(Set<String>.self, forKey: .attachedItems)
         gear = try container.decodeIfPresent(Set<Gear>.self, forKey: .gear) ?? []
-        treasure = try container.decodeIfPresent(Set<Treasure>.self, forKey: .treasure)
+        treasure = try container.decodeIfPresent(Set<Treasure>.self, forKey: .treasure) ?? []
         actionTags = try container.decodeIfPresent(Set<ActionTag>.self, forKey: .actionTags)
         languageTags = try container.decodeIfPresent(TagSet<LanguageTag>.self, forKey: .languageTags)
         miscTags = try container.decodeIfPresent(TagSet<MiscTag>.self, forKey: .miscTags)
@@ -420,7 +420,7 @@ extension Creature: Codable {
             !damageDealtSpell.isEmpty ? AlternateSetCoding(damageDealtSpell) : nil,
             forKey: .damageDealtSpell,
         )
-        try container.encodeIfPresent(environment, forKey: .environment)
+        try container.encodeIfPresent(!habitat.isEmpty ? habitat : nil, forKey: .habitat)
         try container.encodeIfPresent(spellcasting, forKey: .spellcasting)
         try container.encodeIfPresent(trait, forKey: .trait)
         try container.encodeIfPresent(actionNote, forKey: .actionNote)
@@ -443,7 +443,7 @@ extension Creature: Codable {
         try container.encodeIfPresent(footer, forKey: .footer)
         try container.encodeIfPresent(attachedItems, forKey: .attachedItems)
         try container.encodeIfPresent(!gear.isEmpty ? gear : nil, forKey: .gear)
-        try container.encodeIfPresent(treasure, forKey: .treasure)
+        try container.encodeIfPresent(!treasure.isEmpty ? treasure : nil, forKey: .treasure)
         try container.encodeIfPresent(actionTags, forKey: .actionTags)
         try container.encodeIfPresent(languageTags, forKey: .languageTags)
         try container.encodeIfPresent(miscTags, forKey: .miscTags)

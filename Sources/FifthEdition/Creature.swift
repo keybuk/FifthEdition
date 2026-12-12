@@ -103,7 +103,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var damageDealtLegendary: Set<Damage> = []
     public var damageDealtSpell: Set<Damage> = []
 
-    public var environment: Set<EnvironmentType>?
+    public var habitat: Set<Habitat> = []
 
     public var spellcasting: [Spellcasting]?
     public var trait: [Trait]?
@@ -134,7 +134,7 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     public var attachedItems: Set<String>?
     public var gear: Set<Gear> = []
-    public var treasure: Set<Treasure>?
+    public var treasure: Set<Treasure> = []
 
     public var actionTags: Set<ActionTag>?
     public var languageTags: TagSet<LanguageTag>?
