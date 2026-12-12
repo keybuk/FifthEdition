@@ -8,7 +8,7 @@
 import MemberwiseInit
 
 @MemberwiseInit(.public, _optionalsDefaultNil: true)
-public struct Creature: Codable, Equatable, Hashable, Sendable {
+public struct Creature: Equatable, Hashable, Sendable {
     public enum AbilityScore: Equatable, Hashable, Sendable {
         case score(Int)
         case special(String)
@@ -19,19 +19,6 @@ public struct Creature: Codable, Equatable, Hashable, Sendable {
         @Init(label: "_")
         public var name: String
         public var entries: [Entry]
-    }
-
-    public enum Alignment: Equatable, Hashable, Sendable {
-        @MemberwiseInit(.public, _optionalsDefaultNil: true)
-        public struct Choice: Codable, Equatable, Hashable, Sendable {
-            public var alignment: FifthEdition.Alignment
-            public var chance: Int?
-            public var note: String?
-        }
-
-        case alignment(FifthEdition.Alignment)
-        case choice([Choice])
-        case special(String)
     }
 
     public enum ArmorClass: Equatable, Hashable, Sendable {
@@ -56,25 +43,6 @@ public struct Creature: Codable, Equatable, Hashable, Sendable {
         case condition(Condition)
         case conditional(Set<ConditionImmunity>, preNote: String? = nil, note: String? = nil, conditional: Bool? = nil)
         case special(String)
-    }
-
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
-    public struct CreatureType: Equatable, Hashable, Sendable {
-        public enum Choice: Equatable, Hashable, Sendable {
-            case type(FifthEdition.CreatureType)
-            case choice(Set<FifthEdition.CreatureType>)
-        }
-
-        @Init(label: "_")
-        public var type: Choice
-
-        public var typeHidden: Bool?
-        public var swarmSize: Size?
-        public var tags: Set<Tag>?
-        public var sidekickType: SidekickType?
-        public var sidekickTags: Set<Tag>?
-        public var sidekickHidden: Bool?
-        public var note: String?
     }
 
     public enum DamageImmunity: Equatable, Hashable, Sendable {
@@ -206,16 +174,14 @@ public struct Creature: Codable, Equatable, Hashable, Sendable {
     public var reprintedAs: Set<Reprint>?
     public var isReprinted: Bool?
 
-    public var level: Int?
+    public var sidekick: Sidekick?
 
-    public var size: TagSet<Size>?
-    public var sizeNote: String?
+    public var size: Sizes = []
 
-    public var type: CreatureType?
+    public var type: Types = []
     public var typeNote: String?
 
-    public var alignment: Alignment?
-    public var alignmentPrefix: String?
+    public var alignment: Alignments = []
 
     public var armorClass: [ArmorClass]?
     public var hitPoints: HitPoints?
