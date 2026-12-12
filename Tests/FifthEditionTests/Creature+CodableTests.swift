@@ -236,8 +236,8 @@ struct CreatureCodableTests {
                     .planarLower,
                 ],
                 gear: [
-                    .init("dagger|xphb", quantity: 6),
-                    .init("studded leather armor|xphb"),
+                    .init(name: "Dagger", source: "XPHB", quantity: 6),
+                    .init(name: "Studded Leather Armor", source: "XPHB"),
                 ],
                 treasure: [.arcana],
                 actionTags: [
@@ -355,10 +355,10 @@ struct CreatureCodableTests {
                 armorClass: [.ac(16, from: ["racing suit"])],
                 hitPoints: .special("some say he is immortal"),
                 speeds: .varies,
-                tool: .init([
+                tools: [
                     .vehicles: "proficient",
                     .vehiclesLand: "expertise",
-                ]),
+                ],
                 initiative: .advantage(.advantage),
                 passivePerception: "10 + (PB × 2)",
                 challenge: .init(proficiencyBonus: 10),
@@ -737,44 +737,6 @@ struct CreatureCodableTests {
     }
 }
 
-struct CreatureGearCodableTests {
-    @Test
-    func Gear() throws {
-        try testCodable(
-            json: """
-            "chain mail|xphb"
-            """,
-            value: Creature.Gear("chain mail|xphb"),
-        )
-    }
-
-    @Test
-    func `Gear with quantity`() throws {
-        try testCodable(
-            json: """
-            {
-                "item": "dagger|xphb",
-                "quantity": 4
-            }
-            """,
-            value: Creature.Gear("dagger|xphb", quantity: 4),
-        )
-    }
-
-    @Test
-    func `Gear with displayName`() throws {
-        try testCodable(
-            json: """
-            {
-                "item": "dagger|xphb",
-                "displayName": "Unsilvered Dagger"
-            }
-            """,
-            value: Creature.Gear("dagger|xphb", displayName: "Unsilvered Dagger"),
-        )
-    }
-}
-
 struct CreatureShortNameCodableTests {
     @Test
     func Name() throws {
@@ -793,24 +755,6 @@ struct CreatureShortNameCodableTests {
             true
             """,
             value: Creature.ShortName.useName,
-        )
-    }
-}
-
-struct CreatureToolSetTests {
-    @Test
-    func `Tool set`() throws {
-        try testCodable(
-            json: """
-            {
-                "cobbler's tools": "+1",
-                "smith's tools": "+2"
-            }
-            """,
-            value: Creature.ToolSet([
-                .cobblersTools: "+1",
-                .smithsTools: "+2",
-            ]),
         )
     }
 }

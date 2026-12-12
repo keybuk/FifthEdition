@@ -42,10 +42,3 @@ public extension Creature {
         return "\(name.localizedLowercase)|\(source.localizedLowercase)"
     }
 }
-
-public extension Creature.ToolSet {
-    subscript(_ tool: Tool) -> String? {
-        get { tools[tool] }
-        set { tools[tool] = newValue }
-    }
-}

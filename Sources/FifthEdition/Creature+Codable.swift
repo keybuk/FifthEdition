@@ -43,7 +43,7 @@ extension Creature: Codable {
         case cha
         case savingThrows = "save"
         case skills = "skill"
-        case tool
+        case tools = "tool"
         case senses
         case passivePerception = "passive"
         case languages
@@ -205,7 +205,7 @@ extension Creature: Codable {
         abilities[.charisma] = try container.decodeIfPresent(AbilityScore.self, forKey: .cha)
         savingThrows = try container.decodeIfPresent(SavingThrows.self, forKey: .savingThrows) ?? [:]
         skills = try container.decodeIfPresent(Skills.self, forKey: .skills) ?? [:]
-        tool = try container.decodeIfPresent(ToolSet.self, forKey: .tool)
+        tools = try container.decodeIfPresent(Tools.self, forKey: .tools) ?? [:]
         senses = try container.decodeIfPresent(Set<Sense>.self, forKey: .senses) ?? []
         passivePerception = try container.decodeIfPresent(Passive.self, forKey: .passivePerception)
         languages = try container.decodeIfPresent(Languages.self, forKey: .languages) ?? []
@@ -270,7 +270,7 @@ extension Creature: Codable {
         mythic = try container.decodeIfPresent([Action].self, forKey: .mythic)
         footer = try container.decodeIfPresent([Entry].self, forKey: .footer)
         attachedItems = try container.decodeIfPresent(Set<String>.self, forKey: .attachedItems)
-        gear = try container.decodeIfPresent([Gear].self, forKey: .gear)
+        gear = try container.decodeIfPresent(Set<Gear>.self, forKey: .gear) ?? []
         treasure = try container.decodeIfPresent(Set<Treasure>.self, forKey: .treasure)
         actionTags = try container.decodeIfPresent(Set<ActionTag>.self, forKey: .actionTags)
         languageTags = try container.decodeIfPresent(TagSet<LanguageTag>.self, forKey: .languageTags)
@@ -370,7 +370,7 @@ extension Creature: Codable {
         try container.encodeIfPresent(abilities[.charisma], forKey: .cha)
         try container.encodeIfPresent(!savingThrows.isEmpty ? savingThrows : nil, forKey: .savingThrows)
         try container.encodeIfPresent(!skills.isEmpty ? skills : nil, forKey: .skills)
-        try container.encodeIfPresent(tool, forKey: .tool)
+        try container.encodeIfPresent(!tools.isEmpty ? tools : nil, forKey: .tools)
         try container.encodeIfPresent(!senses.isEmpty ? senses : nil, forKey: .senses)
         try container.encodeIfPresent(passivePerception, forKey: .passivePerception)
         try container.encodeIfPresent(languages != [] ? languages : nil, forKey: .languages)
@@ -442,7 +442,7 @@ extension Creature: Codable {
         try container.encodeIfPresent(mythic, forKey: .mythic)
         try container.encodeIfPresent(footer, forKey: .footer)
         try container.encodeIfPresent(attachedItems, forKey: .attachedItems)
-        try container.encodeIfPresent(gear, forKey: .gear)
+        try container.encodeIfPresent(!gear.isEmpty ? gear : nil, forKey: .gear)
         try container.encodeIfPresent(treasure, forKey: .treasure)
         try container.encodeIfPresent(actionTags, forKey: .actionTags)
         try container.encodeIfPresent(languageTags, forKey: .languageTags)
@@ -471,39 +471,6 @@ extension Creature: Codable {
     }
 }
 
-extension Creature.Gear: Codable {
-    enum CodingKeys: String, CodingKey {
-        case item
-        case quantity
-        case displayName
-    }
-
-    public init(from decoder: any Decoder) throws {
-        if let container = try? decoder.singleValueContainer(),
-           let value = try? container.decode(String.self)
-        {
-            item = value
-        } else {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            item = try container.decode(String.self, forKey: .item)
-            quantity = try container.decodeIfPresent(Int.self, forKey: .quantity)
-            displayName = try container.decodeIfPresent(String.self, forKey: .displayName)
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        if quantity == nil, displayName == nil {
-            var container = encoder.singleValueContainer()
-            try container.encode(item)
-        } else {
-            var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(item, forKey: .item)
-            try container.encodeIfPresent(quantity, forKey: .quantity)
-            try container.encodeIfPresent(displayName, forKey: .displayName)
-        }
-    }
-}
-
 extension Creature.ShortName: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -519,31 +486,6 @@ extension Creature.ShortName: Codable {
         switch self {
         case let .name(value): try container.encode(value)
         case .useName: try container.encode(true)
-        }
-    }
-}
-
-extension Creature.ToolSet: Codable {
-    typealias CodingKeys = EnumCodingKey<Tool>
-
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        for key in container.allKeys {
-            guard let value = key.value else {
-                throw DecodingError.dataCorruptedError(
-                    forKey: key,
-                    in: container,
-                    debugDescription: "Unknown tool: \(key)",
-                )
-            }
-            tools[value] = try container.decodeIfPresent(String.self, forKey: key)
-        }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        for key in CodingKeys.allCases {
-            try container.encodeIfPresent(tools[key.value!], forKey: key)
         }
     }
 }
