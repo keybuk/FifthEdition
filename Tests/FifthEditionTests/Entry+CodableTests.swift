@@ -1005,21 +1005,18 @@ struct EntryCodableTests {
 
     @Test
     func `Spellcasting entry`() throws {
-        let entry = try JSONDecoder().decode(Entry.self, from: Data("""
-        {
-            "type": "spellcasting",
-            "name": "Spellcasting"
-        }
-        """.utf8))
-        let isSpellcasting = if case .spellcasting = entry {
-            true
-        } else {
-            false
-        }
-        #expect(isSpellcasting)
-
-        let encoded = try JSONSerialization.jsonObject(with: JSONEncoder().encode(entry)) as? [String: Any]
-        #expect(encoded?["type"] as? String == "spellcasting")
+        try testCodable(
+            json: """
+            {
+                "type": "spellcasting",
+                "name": "Spellcasting",
+                "will": [
+                    "{@spell Mage Hand|XPHB}"
+                ]
+            }
+            """,
+            value: Entry.spellcasting(Spellcasting("Spellcasting", will: ["{@spell Mage Hand|XPHB}"])),
+        )
     }
 
     @Test

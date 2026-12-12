@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Index of files.
 ///
-/// Used for the index of ``Bestiary`` files.
+/// Used for the index of ``Bestiary`` and ``SpellCompendium`` files.
 ///
 /// ## Parsing
 /// Each entry in the ``Index`` maps a source identifier to a filename relative to the index.

@@ -40,6 +40,19 @@ struct DataTests {
         return index.entries.values.sorted()
     }()
 
+    static let spellIndexURL: URL? = directory?.appending(path: SpellCompendium.jsonIndexPath)
+
+    /// Spell data files listed in the spell index, relative to the index.
+    ///
+    /// Empty when the data is not available; the spell index test fails in that case.
+    static let spellPaths: [String] = {
+        guard let spellIndexURL,
+              let data = try? Data(contentsOf: spellIndexURL),
+              let index = try? JSONDecoder().decode(Index.self, from: data)
+        else { return [] }
+        return index.entries.values.sorted()
+    }()
+
     /// Creature keys present in the data that ``Creature`` is known not to handle yet.
     ///
     /// Remove a key from here when implementing it.
@@ -122,5 +135,37 @@ struct DataTests {
         let url = bestiaryIndexURL.deletingLastPathComponent().appending(path: path)
         let unknownKeys = try Self.unknownKeys(in: "monster", at: url, for: Creature.CodingKeys.self)
         #expect(unknownKeys.subtracting(Self.unimplementedCreatureKeys) == [])
+    }
+
+    @Test
+    func `Decode spell index`() throws {
+        let spellIndexURL = try #require(Self.spellIndexURL)
+        let index = try Self.decode(Index.self, at: spellIndexURL)
+        #expect(!index.entries.isEmpty)
+        #expect(Self.spellPaths.count == index.entries.count)
+    }
+
+    @Test(arguments: DataTests.spellPaths)
+    func `Decode spells`(path: String) throws {
+        let spellIndexURL = try #require(Self.spellIndexURL)
+        let url = spellIndexURL.deletingLastPathComponent().appending(path: path)
+        let compendium = try Self.decode(SpellCompendium.self, at: url)
+        #expect(!compendium.spell.isEmpty)
+    }
+
+    @Test(arguments: DataTests.spellPaths)
+    func `Spell keys are all known`(path: String) throws {
+        let spellIndexURL = try #require(Self.spellIndexURL)
+        let url = spellIndexURL.deletingLastPathComponent().appending(path: path)
+        let unknownKeys = try Self.unknownKeys(in: "spell", at: url, for: Spell.CodingKeys.self)
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode spell sources`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: SpellSources.jsonPath)
+        let sources = try Self.decode(SpellSources.self, at: url)
+        #expect(!sources.spells.isEmpty)
     }
 }
