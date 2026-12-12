@@ -1,6 +1,23 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    " (%@%@)" : {
+      "comment" : "Experience points and proficiency bonus placed after a challenge rating. The first argument is the experience points part. The second argument is the proficiency bonus part, which may be empty.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : " (%1$@%2$@)"
+          }
+        }
+      }
+    },
+    "; PB %@" : {
+      "comment" : "Proficiency bonus placed after the experience points of a challenge. The argument is the formatted proficiency bonus."
+    },
+    "(%@ XP)" : {
+      "comment" : "Experience points of a challenge in parentheses. The argument is the formatted experience points."
+    },
     "(%@)" : {
       "comment" : "String formatted with group type of .parens"
     },
@@ -11,7 +28,7 @@
       "comment" : "String formatted with group type of .braces"
     },
     "%@" : {
-      "comment" : "A sidekick's type. The argument is the formatted type."
+      "comment" : "A formatted value on its own. The argument is the formatted value."
     },
     "%@ - %@" : {
       "comment" : "A string that represents a die roll with a negative modifier. The first argument is the formatted die. The second argument is the modifier.",
@@ -35,6 +52,15 @@
         }
       }
     },
+    "%@ in lair" : {
+      "comment" : "Experience points for a creature encountered in its lair. The argument is the formatted experience points."
+    },
+    "%@ when encountered in lair" : {
+      "comment" : "Challenge rating of a creature encountered in its lair. The argument is the formatted challenge rating."
+    },
+    "%@ when part of a coven" : {
+      "comment" : "Challenge rating or experience points of a creature that is part of a coven. The argument is the formatted challenge rating or experience points."
+    },
     "%@-level" : {
       "comment" : "A sidekick's level in lowercase. The argument is the level formatted as an ordinal number."
     },
@@ -54,6 +80,15 @@
     },
     "%@s" : {
       "comment" : "Plural form of the \"celestial\" creature type. The argument is the formatted creature type."
+    },
+    "1/2" : {
+      "comment" : "Challenge rating of one half."
+    },
+    "1/4" : {
+      "comment" : "Challenge rating of one quarter."
+    },
+    "1/8" : {
+      "comment" : "Challenge rating of one eighth."
     },
     "any alignment" : {
       "comment" : "Alignment of a creature that may have any alignment."
@@ -88,11 +123,17 @@
     "d%@" : {
       "comment" : "A string that describes a die roll. The argument is the value of the die, formatted as a number."
     },
+    "None" : {
+      "comment" : "Challenge rating shown for a creature that has none."
+    },
     "swarm of %@ " : {
       "comment" : "Text placed before the type of a creature that is a swarm. The argument is the formatted size of the creatures in the swarm."
     },
     "unaligned" : {
       "comment" : "Alignment of a creature that has no alignment."
+    },
+    "XP %@" : {
+      "comment" : "Experience points of a challenge. The argument is the formatted experience points."
     }
   },
   "version" : "1.3"
