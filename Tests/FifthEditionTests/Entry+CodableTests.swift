@@ -138,7 +138,7 @@ struct EntryCodableTests {
                 source: "PHB",
                 page: 241,
                 inSrd: .presentAs("Fire Ball"),
-                inSrd52: .present(true),
+                inSrd52: .present,
                 inBasicRules: true,
                 inBasicRules2024: true,
                 id: "001",

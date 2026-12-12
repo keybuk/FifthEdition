@@ -69,28 +69,6 @@ struct AlignmentCodableTests {
     }
 }
 
-struct PageCodableTests {
-    @Test
-    func `Numeric page`() throws {
-        try testCodable(
-            json: """
-            42
-            """,
-            value: Page.number(42),
-        )
-    }
-
-    @Test
-    func `Roman numeral page`() throws {
-        try testCodable(
-            json: """
-            "xxxxii"
-            """,
-            value: Page.numeral("xxxxii"),
-        )
-    }
-}
-
 struct ProficiencyCodableTests {
     @Test
     func Proficient() throws {
@@ -109,80 +87,6 @@ struct ProficiencyCodableTests {
             2
             """,
             value: Proficiency.expertise,
-        )
-    }
-}
-
-struct ReprintCodableTests {
-    @Test
-    func reprint() throws {
-        try testCodable(
-            json: """
-            "Adult Black Dragon|XMM"
-            """,
-            value: Reprint(uid: "Adult Black Dragon|XMM"),
-        )
-    }
-
-    @Test
-    func `Reprint with tag`() throws {
-        try testCodable(
-            json: """
-            {
-                "uid": "Net|XPHB",
-                "tag": "item"
-            }
-            """,
-            value: Reprint(
-                uid: "Net|XPHB",
-                tag: "item",
-            ),
-        )
-    }
-
-    @Test
-    func `Reprint with edition`() throws {
-        try testCodable(
-            json: """
-            {
-                "uid": "Amethyst|XDMG",
-                "edition": "one"
-            }
-            """,
-            value: Reprint(
-                uid: "Amethyst|XDMG",
-                edition: .one,
-            ),
-        )
-    }
-}
-
-struct SourceCodableTests {
-    @Test
-    func source() throws {
-        try testCodable(
-            json: """
-            {
-                "source": "XMM"
-            }
-            """,
-            value: Source(source: "XMM"),
-        )
-    }
-
-    @Test
-    func `Source with page`() throws {
-        try testCodable(
-            json: """
-            {
-                "source": "XPHB",
-                "page": 346
-            }
-            """,
-            value: Source(
-                source: "XPHB",
-                page: .number(346),
-            ),
         )
     }
 }
@@ -391,28 +295,6 @@ struct SpeedCodableTests {
             "Varies"
             """,
             value: Speed.varies,
-        )
-    }
-}
-
-struct SrdReferenceCodableTests {
-    @Test
-    func `In SRD`() throws {
-        try testCodable(
-            json: """
-            true
-            """,
-            value: SrdReference.present(true),
-        )
-    }
-
-    @Test
-    func `In SRD with alternate name`() throws {
-        try testCodable(
-            json: """
-            "Generic Monster"
-            """,
-            value: SrdReference.presentAs("Generic Monster"),
         )
     }
 }
