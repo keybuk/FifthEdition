@@ -13,7 +13,7 @@ extension Creature.Languages {
     /// - Parameter strings: Strings of desconstructed field.
     init(strings: [String]) {
         // This goes well beyond 5etools parsing, which treats languages as a list of strings to be joined by commas.
-        let languageReference = RegexBuilder.Reference(Language?.self)
+        let languageReference = RegexBuilder.Reference.synchronized(Language?.self)
         let languageRegex = Regex {
             TryCapture(as: languageReference) {
                 OneOrMore(.reluctant) {
@@ -30,7 +30,7 @@ extension Creature.Languages {
             }
         }
 
-        let languageListReference = RegexBuilder.Reference([Language].self)
+        let languageListReference = RegexBuilder.Reference.synchronized([Language].self)
         let languageListRegex = Regex {
             languageRegex
             ChoiceOf {
@@ -53,8 +53,8 @@ extension Creature.Languages {
         let formatter = NumberFormatter()
         formatter.numberStyle = .spellOut
 
-        let additionalCountReference = RegexBuilder.Reference(Int?.self)
-        let additionalNoteReference = RegexBuilder.Reference(String?.self)
+        let additionalCountReference = RegexBuilder.Reference.synchronized(Int?.self)
+        let additionalNoteReference = RegexBuilder.Reference.synchronized(String?.self)
         let additionalRegex = Regex {
             ChoiceOf {
                 "any"
@@ -98,7 +98,7 @@ extension Creature.Languages {
         }
         .ignoresCase()
 
-        let telepathyReference = RegexBuilder.Reference(Telepathy.self)
+        let telepathyReference = RegexBuilder.Reference.synchronized(Telepathy.self)
         let telepathyRegex = Regex {
             Capture(as: telepathyReference) {
                 "telepathy"
@@ -110,7 +110,7 @@ extension Creature.Languages {
         }
         .ignoresCase()
 
-        let understoodBeginReference = RegexBuilder.Reference(Bool?.self)
+        let understoodBeginReference = RegexBuilder.Reference.synchronized(Bool?.self)
         let understoodBeginRegex = Regex {
             Capture(as: understoodBeginReference) {
                 "understands"
@@ -118,7 +118,7 @@ extension Creature.Languages {
         }
         .ignoresCase()
 
-        let understoodEndReference = RegexBuilder.Reference(Bool?.self)
+        let understoodEndReference = RegexBuilder.Reference.synchronized(Bool?.self)
         let understoodEndRegex = Regex {
             Capture(as: understoodEndReference) {
                 "but"

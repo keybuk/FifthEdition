@@ -159,7 +159,7 @@ extension DiceNotation: ExpressibleByArrayLiteral, ExpressibleByStringLiteral {
     /// - Parameter string: The string representation of the dice notation.
     /// - Returns: `nil` if the string does not match the format of a dice notation.
     public init?(string: String) {
-        let signReference = RegexBuilder.Reference(Int.self)
+        let signReference = RegexBuilder.Reference.synchronized(Int.self)
         let signRegex = Regex {
             ZeroOrMore(.whitespace)
             Capture(as: signReference) {
@@ -170,8 +170,8 @@ extension DiceNotation: ExpressibleByArrayLiteral, ExpressibleByStringLiteral {
             ZeroOrMore(.whitespace)
         }
 
-        let diceCountReference = RegexBuilder.Reference(Int.self)
-        let dieReference = RegexBuilder.Reference(Die.self)
+        let diceCountReference = RegexBuilder.Reference.synchronized(Int.self)
+        let dieReference = RegexBuilder.Reference.synchronized(Die.self)
         let diceRegex = Regex {
             Capture(as: diceCountReference) {
                 ZeroOrMore(.digit)
@@ -186,7 +186,7 @@ extension DiceNotation: ExpressibleByArrayLiteral, ExpressibleByStringLiteral {
             }
         }
 
-        let modifierReference = RegexBuilder.Reference(Int.self)
+        let modifierReference = RegexBuilder.Reference.synchronized(Int.self)
         let modifierRegex = Regex {
             Capture(as: modifierReference) {
                 OneOrMore(.digit)
