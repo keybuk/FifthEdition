@@ -22,8 +22,18 @@ public extension Creature {
 extension Creature.Sense: Comparable {
     public static func < (lhs: Self, rhs: Self) -> Bool {
         switch (lhs, rhs) {
-        case let (.sense(lhsSense, _, _), .sense(rhsSense, _, _)):
-            lhsSense.rawValue < rhsSense.rawValue
+        case let (.sense(lhsSense, lhsRange, lhsNote), .sense(rhsSense, rhsRange, rhsNote)):
+            if lhsSense != rhsSense {
+                lhsSense.rawValue < rhsSense.rawValue
+            } else if lhsRange != rhsRange {
+                lhsRange < rhsRange
+            } else {
+                switch (lhsNote, rhsNote) {
+                case let (lhsNote?, rhsNote?): lhsNote < rhsNote
+                case (nil, _?): true
+                default: false
+                }
+            }
         case let (.special(lhsSpecial), .special(rhsSpecial)):
             lhsSpecial < rhsSpecial
         case (_, .special): true
