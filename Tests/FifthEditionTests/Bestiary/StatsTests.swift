@@ -714,7 +714,9 @@ struct SpeedComparableTests {
     static let ordered: [Speed] = [
         .speed(0),
         .speed(30),
-        .speed(35, condition: "a"),
+        .speed(30, condition: "a"),
+        .speed(30, condition: "b"),
+        .speed(35),
         .walkingSpeed,
     ]
 
