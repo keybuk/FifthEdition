@@ -1,0 +1,60 @@
+//
+//  EffectDistance+Codable.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/16/26.
+//
+
+extension EffectDistance: Codable {
+    enum CodingKeys: String, CodingKey {
+        case type
+        case amount
+    }
+
+    enum DistanceType: String, Codable {
+        case feet
+        case yards
+        case miles
+        case caster = "self"
+        case touch
+        case sight
+        case plane
+        case unlimited
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+
+        // Only the measured distances have an amount.
+        self = switch try container.decode(DistanceType.self, forKey: .type) {
+        case .feet: try .feet(container.decode(Int.self, forKey: .amount))
+        case .yards: try .yards(container.decode(Int.self, forKey: .amount))
+        case .miles: try .miles(container.decode(Int.self, forKey: .amount))
+        case .caster: .caster
+        case .touch: .touch
+        case .sight: .sight
+        case .plane: .plane
+        case .unlimited: .unlimited
+        }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        switch self {
+        case let .feet(amount):
+            try container.encode(DistanceType.feet, forKey: .type)
+            try container.encode(amount, forKey: .amount)
+        case let .yards(amount):
+            try container.encode(DistanceType.yards, forKey: .type)
+            try container.encode(amount, forKey: .amount)
+        case let .miles(amount):
+            try container.encode(DistanceType.miles, forKey: .type)
+            try container.encode(amount, forKey: .amount)
+        case .caster: try container.encode(DistanceType.caster, forKey: .type)
+        case .touch: try container.encode(DistanceType.touch, forKey: .type)
+        case .sight: try container.encode(DistanceType.sight, forKey: .type)
+        case .plane: try container.encode(DistanceType.plane, forKey: .type)
+        case .unlimited: try container.encode(DistanceType.unlimited, forKey: .type)
+        }
+    }
+}

@@ -5,6 +5,23 @@
 //  Created by Scott James Remnant on 12/29/25.
 //
 
+extension AreaTag: TagCoding {
+    public static let tags: [(AreaTag, String)] = [
+        (.singleTarget, "ST"),
+        (.multipleTargets, "MT"),
+        (.circle, "R"),
+        (.cone, "N"),
+        (.cube, "C"),
+        (.cylinder, "Y"),
+        (.hemisphere, "H"),
+        (.emanation, "E"),
+        (.line, "L"),
+        (.sphere, "S"),
+        (.square, "Q"),
+        (.wall, "W"),
+    ]
+}
+
 extension Damage: TagCoding {
     public static let tags: [(Damage, String)] = [
         (.acid, "A"),
@@ -85,6 +102,14 @@ extension Sense: TagCoding {
     ]
 }
 
+extension SpellAttack: TagCoding {
+    public static let tags: [(SpellAttack, String)] = [
+        (.melee, "M"),
+        (.ranged, "R"),
+        (.other, "O"),
+    ]
+}
+
 extension SpellcastingTag: TagCoding {
     public static let tags: [(SpellcastingTag, String)] = [
         (.psionics, "P"),
@@ -101,5 +126,49 @@ extension SpellcastingTag: TagCoding {
         (.sorcerer, "CS"),
         (.warlock, "CL"),
         (.wizard, "CW"),
+    ]
+}
+
+extension SpellMiscTag: TagCoding {
+    public static let tags: [(SpellMiscTag, String)] = [
+        (.additionalAttackDamage, "AAD"),
+        (.grantsAdvantage, "ADV"),
+        (.targetsAllies, "ALT"),
+        (.burnsObjects, "BO"),
+        (.difficultTerrain, "DFT"),
+        (.forcedMovement, "FMV"),
+        (.healing, "HL"),
+        (.createsLight, "LGT"),
+        (.createsSunlight, "LGTS"),
+        (.modifiesAC, "MAC"),
+        (.affectsObjects, "OBJ"),
+        (.obscuresVision, "OBS"),
+        (.permanentIfRepeated, "PIR"),
+        (.permanentEffects, "PRM"),
+        (.planeShifting, "PS"),
+        (.rollableEffects, "RO"),
+        (.scalingEffects, "SCL"),
+        (.scalingTargets, "SCT"),
+        (.summonsCreature, "SMN"),
+        (.requiresSight, "SGT"),
+        (.grantsTemporaryHitPoints, "THP"),
+        (.teleportation, "TP"),
+        (.usesAction, "UA"),
+        (.usesBonusAction, "UBA"),
+        (.targetsWillingCreatures, "WLT"),
+    ]
+}
+
+extension SpellSchool: TagCoding {
+    public static let tags: [(SpellSchool, String)] = [
+        (.abjuration, "A"),
+        (.conjuration, "C"),
+        (.divination, "D"),
+        (.enchantment, "E"),
+        (.evocation, "V"),
+        (.illusion, "I"),
+        (.necromancy, "N"),
+        (.transmutation, "T"),
+        (.psionic, "P"),
     ]
 }
