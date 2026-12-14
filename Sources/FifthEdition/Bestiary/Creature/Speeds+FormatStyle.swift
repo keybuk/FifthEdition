@@ -68,6 +68,7 @@ public extension Creature.Speeds.FormatStyle {
                     } else {
                         AttributedString(
                             localized: "\(movement, format: style.movement.attributed) \(speeds, format: .list(memberStyle: .speed.attributed, type: .and, width: .narrow))",
+                            bundle: .module,
                             locale: style.locale,
                         )
                     }
@@ -76,6 +77,7 @@ public extension Creature.Speeds.FormatStyle {
             if !value.chooseMovement.isEmpty, let choiceSpeed = value.choiceSpeed {
                 attributedSpeeds.append(AttributedString(
                     localized: "\(value.chooseMovement.sorted(), format: .list(memberStyle: style.movement.attributed, type: .or)) \(choiceSpeed, format: .speed.attributed)",
+                    bundle: .module,
                     locale: style.locale,
                 ))
             }

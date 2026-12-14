@@ -14,7 +14,7 @@ struct Stat: View {
     init(_ title: LocalizedStringKey,
          _ text: LocalizedStringKey,
          tableName: String? = nil,
-         bundle: Bundle? = nil,
+         bundle: Bundle? = .module,
          comment: StaticString? = nil)
     {
         self.title = Text(title, tableName: tableName, bundle: bundle, comment: comment)
@@ -24,7 +24,7 @@ struct Stat: View {
     }
 
     var body: some View {
-        Text("\(title) \(text)")
+        Text("\(title) \(text)", bundle: .module)
             .hangingIndent(10)
     }
 }

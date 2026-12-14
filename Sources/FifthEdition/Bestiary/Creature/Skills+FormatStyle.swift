@@ -60,6 +60,7 @@ public extension Creature.Skills.FormatStyle {
                 .map { skill, abilityModifier in
                     AttributedString(
                         localized: "\(skill, format: style.skill.attributed) \(abilityModifier, format: .abilityModifier.attributed)",
+                        bundle: .module,
                         locale: style.locale,
                     )
                 }
@@ -71,12 +72,14 @@ public extension Creature.Skills.FormatStyle {
                         .map { skill, abilityModifier in
                             AttributedString(
                                 localized: "\(skill, format: style.skill.attributed) \(abilityModifier, format: .abilityModifier.attributed)",
+                                bundle: .module,
                                 locale: style.locale,
                             )
                         }
                         .formatted(.list(type: .or, width: .standard).locale(style.locale))
 
                     return AttributedString(localized: "plus one of the following: \(attributed)",
+                                            bundle: .module,
                                             locale: style.locale)
                 })
 

@@ -237,10 +237,12 @@ public extension HitPoints.FormatStyle {
             case let .hp(notation, given, _):
                 AttributedString(
                     localized: "\(given ?? notation.average, format: .number.attributed) (\(notation, format: .diceNotation.attributed))",
+                    bundle: .module,
                     locale: style.locale,
                 )
             case let .other(average, formula, _):
                 AttributedString(localized: "\(average, format: .number.attributed) (\(formula))",
+                                 bundle: .module,
                                  locale: style.locale)
             case let .special(special, _):
                 // FIXME: MARKUP:
@@ -416,6 +418,7 @@ public extension Speed.FormatStyle {
             case let .speed(speed, condition):
                 attributed = AttributedString(
                     localized: "\(speed, format: .number.attributed) ft.",
+                    bundle: .module,
                     locale: style.locale,
                 )
 
@@ -425,7 +428,11 @@ public extension Speed.FormatStyle {
                     attributed += AttributedString(condition)
                 }
             case .walkingSpeed:
-                attributed = AttributedString(localized: "equal to your walking speed", locale: style.locale)
+                attributed = AttributedString(
+                    localized: "equal to your walking speed",
+                    bundle: .module,
+                    locale: style.locale,
+                )
             }
 
             attributed.speed = value

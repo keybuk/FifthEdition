@@ -311,7 +311,7 @@ public extension Susceptible.ListFormatStyle {
                 }
                 .reduce(into: AttributedString()) { partialResult, attributedSusceptible in
                     if !partialResult.characters.isEmpty {
-                        partialResult += AttributedString(localized: "; ", locale: style.locale)
+                        partialResult += AttributedString(localized: "; ", bundle: .module, locale: style.locale)
                     }
                     partialResult += attributedSusceptible
                 }

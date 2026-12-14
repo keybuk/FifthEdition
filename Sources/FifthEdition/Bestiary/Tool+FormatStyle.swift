@@ -54,6 +54,7 @@ public extension Gear.FormatStyle {
 
                 attributed = AttributedString(
                     localized: "\(name.inflected(locale: style.locale)) (\(value.quantity, format: .number.attributed))",
+                    bundle: .module,
                     locale: style.locale,
                 )
             } else {

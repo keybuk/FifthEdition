@@ -84,10 +84,10 @@ public struct CreatureAbilities: View {
             Color.clear
                 .gridCellColumns(2)
                 .gridCellUnsizedAxes([.horizontal, .vertical])
-            Text("MOD")
+            Text("MOD", bundle: .module)
                 .font(.caption)
                 .foregroundStyle(Color.secondary)
-            Text("SAVE")
+            Text("SAVE", bundle: .module)
                 .font(.caption)
                 .foregroundStyle(Color.secondary)
         }
@@ -95,7 +95,7 @@ public struct CreatureAbilities: View {
 
     func scores(for ability: Ability) -> some View {
         GridRow {
-            Text("\(ability, format: .ability(width: .short))")
+            Text("\(ability, format: .ability(width: .short))", bundle: .module)
                 .font(.body.lowercaseSmallCaps())
                 .fontWeight(.bold)
                 .foregroundStyle(.tint)
@@ -108,20 +108,20 @@ public struct CreatureAbilities: View {
             let abilityModifier = creature[ability]
             let isSpecial = (abilityScore != nil) != (abilityModifier != nil)
 
-            Text("\(abilityScore ?? "—")")
+            Text("\(abilityScore ?? "—")", bundle: .module)
                 .padding([.top, .bottom], 4)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(isSpecial ? ability.group.modifierBackground : ability.group.scoreBackground)
                 .gridCellColumns(isSpecial ? 2 : 1)
 
             if !isSpecial {
-                Text("\(abilityModifier ?? "—")")
+                Text("\(abilityModifier ?? "—")", bundle: .module)
                     .padding([.top, .bottom], 4)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(ability.group.modifierBackground)
             }
 
-            Text("\(creature[savingThrow: ability] ?? "—")")
+            Text("\(creature[savingThrow: ability] ?? "—")", bundle: .module)
                 .padding([.top, .bottom], 2)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(ability.group.modifierBackground)

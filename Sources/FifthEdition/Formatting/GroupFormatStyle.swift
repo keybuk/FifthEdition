@@ -53,9 +53,9 @@ public struct GroupFormatStyle<Style: FormatStyle, Base>: FormatStyle
     public func format(_ value: Base) -> String {
         let formattedValue = style.format(value)
         return switch groupType {
-        case .parens: String(localized: "(\(formattedValue))", locale: locale)
-        case .braces: String(localized: "{\(formattedValue)}", locale: locale)
-        case .brackets: String(localized: "[\(formattedValue)]", locale: locale)
+        case .parens: String(localized: "(\(formattedValue))", bundle: .module, locale: locale)
+        case .braces: String(localized: "{\(formattedValue)}", bundle: .module, locale: locale)
+        case .brackets: String(localized: "[\(formattedValue)]", bundle: .module, locale: locale)
         case .none: formattedValue
         }
     }
@@ -95,9 +95,9 @@ public struct AttributedGroupFormatStyle<Style: FormatStyle, Base>: FormatStyle
     public func format(_ value: Base) -> AttributedString {
         let formattedValue = style.format(value)
         return switch groupType {
-        case .parens: AttributedString(localized: "(\(formattedValue))", locale: locale)
-        case .braces: AttributedString(localized: "{\(formattedValue)}", locale: locale)
-        case .brackets: AttributedString(localized: "[\(formattedValue)]", locale: locale)
+        case .parens: AttributedString(localized: "(\(formattedValue))", bundle: .module, locale: locale)
+        case .braces: AttributedString(localized: "{\(formattedValue)}", bundle: .module, locale: locale)
+        case .brackets: AttributedString(localized: "[\(formattedValue)]", bundle: .module, locale: locale)
         case .none: formattedValue
         }
     }

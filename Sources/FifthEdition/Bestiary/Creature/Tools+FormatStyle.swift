@@ -58,6 +58,7 @@ public extension Creature.Tools.FormatStyle {
                 .map { tool, abilityModifier in
                     AttributedString(
                         localized: "\(tool, format: style.tool.attributed) \(abilityModifier, format: .abilityModifier.attributed)",
+                        bundle: .module,
                         locale: style.locale,
                     )
                 }

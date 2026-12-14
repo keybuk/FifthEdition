@@ -61,6 +61,7 @@ public extension Creature.SavingThrows.FormatStyle {
                 .map { ability, abilityModifier in
                     AttributedString(
                         localized: "\(ability, format: style.ability.attributed) \(abilityModifier, format: .abilityModifier.attributed)",
+                        bundle: .module,
                         locale: style.locale,
                     )
                 }

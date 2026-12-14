@@ -56,6 +56,7 @@ public extension Die.FormatStyle {
         public func format(_ value: Die) -> AttributedString {
             var attributed = AttributedString(
                 localized: "d\(value.rawValue, format: .number.attributed)",
+                bundle: .module,
                 locale: style.locale,
             )
             attributed.die = value
@@ -140,6 +141,7 @@ public extension Dice.FormatStyle {
             case let .die(die, count):
                 AttributedString(
                     localized: "\(count, format: .number.sign(strategy: style.signStrategy).attributed)\(die, format: .die.attributed)",
+                    bundle: .module,
                     locale: style.locale,
                 )
             case let .modifier(modifier):
@@ -226,11 +228,13 @@ public extension DiceNotation.FormatStyle {
                     } else if count < 0 {
                         AttributedString(
                             localized: "\(partialResult) - \(dice, format: .dice(sign: .never).attributed)",
+                            bundle: .module,
                             locale: style.locale,
                         )
                     } else {
                         AttributedString(
                             localized: "\(partialResult) + \(dice, format: .dice().attributed)",
+                            bundle: .module,
                             locale: style.locale,
                         )
                     }
@@ -240,11 +244,13 @@ public extension DiceNotation.FormatStyle {
                     } else if modifier < 0 {
                         AttributedString(
                             localized: "\(partialResult) - \(dice, format: .dice(sign: .never).attributed)",
+                            bundle: .module,
                             locale: style.locale,
                         )
                     } else {
                         AttributedString(
                             localized: "\(partialResult) + \(dice, format: .dice().attributed)",
+                            bundle: .module,
                             locale: style.locale,
                         )
                     }
