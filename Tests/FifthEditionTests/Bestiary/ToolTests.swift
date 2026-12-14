@@ -63,8 +63,13 @@ struct GearComparableTests {
 
     static let ordered: [Gear] = [
         Gear(name: "Breastplate", source: "XPHB"),
+        Gear(name: "Dagger", source: "PHB"),
+        Gear(name: "Dagger", source: "XPHB"),
+        Gear(name: "Dagger", source: "XPHB", quantity: 4),
+        Gear(name: "Dagger", source: "XPHB", displayName: "Dagger"),
+        Gear(name: "Knife", source: "XPHB", displayName: "Dagger"),
         Gear(name: "Manacles", source: "XPHB", displayName: "Leather Cuffs"),
-        Gear(name: "Longbow", source: "XPHB", quantity: 2),
+        Gear(name: "Longbow", source: "XPHB"),
     ]
 
     @Test(arguments: ordered)
