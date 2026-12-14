@@ -63,7 +63,10 @@ struct CreatureSenseComparableTests {
 
     static let ordered: [Creature.Sense] = [
         .sense(.blindsight, range: 60),
-        .sense(.darkvision, range: 120, note: "a"),
+        .sense(.darkvision, range: 60),
+        .sense(.darkvision, range: 60, note: "a"),
+        .sense(.darkvision, range: 60, note: "b"),
+        .sense(.darkvision, range: 120),
         .sense(.superiorDarkvision, range: 120),
         .sense(.tremorsense, range: 30),
         .sense(.truesight, range: 60),
