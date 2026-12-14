@@ -105,11 +105,29 @@ extension Resource: Comparable {
     public static func < (lhs: Self, rhs: Self) -> Bool {
         switch (lhs, rhs) {
         case let (.resource(lhsFormula, lhsValue), .resource(rhsFormula, rhsValue)):
-            (lhsValue ?? lhsFormula.average) < (rhsValue ?? rhsFormula.average)
-        case let (.value(lhsValue, _), .value(rhsValue, _)):
-            lhsValue < rhsValue
+            if (lhsValue ?? lhsFormula.average) != (rhsValue ?? rhsFormula.average) {
+                (lhsValue ?? lhsFormula.average) < (rhsValue ?? rhsFormula.average)
+            } else if lhsFormula != rhsFormula {
+                lhsFormula < rhsFormula
+            } else {
+                lhsValue == nil && rhsValue != nil
+            }
+        case let (.value(lhsValue, lhsFormula), .value(rhsValue, rhsFormula)):
+            if lhsValue != rhsValue {
+                lhsValue < rhsValue
+            } else {
+                switch (lhsFormula, rhsFormula) {
+                case let (lhsFormula?, rhsFormula?): lhsFormula < rhsFormula
+                case (nil, _?): true
+                default: false
+                }
+            }
         case let (.resource(lhsFormula, lhsValue), .value(rhsValue, _)):
-            (lhsValue ?? lhsFormula.average) < rhsValue
+            if (lhsValue ?? lhsFormula.average) != rhsValue {
+                (lhsValue ?? lhsFormula.average) < rhsValue
+            } else {
+                true
+            }
         case let (.value(lhsValue, _), .resource(rhsFormula, rhsValue)):
             lhsValue < (rhsValue ?? rhsFormula.average)
         }

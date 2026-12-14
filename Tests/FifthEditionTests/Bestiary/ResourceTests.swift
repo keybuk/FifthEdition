@@ -182,9 +182,12 @@ struct ResourceComparableTests {
     static let ordered: [Resource] = [
         .value(10),
         .resource(DiceNotation(.d6, count: 4, modifier: 10), value: 14),
-        .value(15, formula: "coin toss"),
+        .value(14),
+        .value(14, formula: "coin toss"),
+        .value(14, formula: "dice roll"),
         .resource(DiceNotation(.d6, count: 4, modifier: 10)),
-        .value(25, formula: "coin toss"),
+        .resource(DiceNotation(.d8, count: 4, modifier: 6)),
+        .value(24, formula: "coin toss"),
         .resource(DiceNotation(.d8, count: 4, modifier: 10)),
     ]
 
