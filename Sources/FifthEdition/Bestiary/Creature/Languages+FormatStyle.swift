@@ -125,7 +125,7 @@ public extension Creature.Languages.FormatStyle {
 
             if !attributedUnderstood.characters.isEmpty {
                 if !attributed.characters.isEmpty {
-                    attributed += "; "
+                    attributed += AttributedString(localized: "; ", bundle: .module, locale: style.locale)
                 }
 
                 attributedUnderstood = if value.spoken.isEmpty {
@@ -161,7 +161,7 @@ public extension Creature.Languages.FormatStyle {
 
             if let telepathy = value.telepathy {
                 if !attributed.characters.isEmpty {
-                    attributed += "; "
+                    attributed += AttributedString(localized: "; ", bundle: .module, locale: style.locale)
                 }
 
                 attributed += telepathy.formatted(.telepathy.locale(style.locale).attributed)
