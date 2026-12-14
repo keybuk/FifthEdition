@@ -7,287 +7,287 @@
 
 import Foundation
 
-extension AttributeScopes {
+public extension AttributeScopes {
     struct FifthEditionAttributes: AttributeScope {
-        struct CreatureAttributes: AttributeScope {
-            enum AlignmentAttribute: AttributedStringKey {
-                typealias Value = Creature.Alignment
-                static let name = "Creature.Alignment"
+        public struct CreatureAttributes: AttributeScope {
+            public enum AlignmentAttribute: AttributedStringKey {
+                public typealias Value = Creature.Alignment
+                public static let name = "Creature.Alignment"
             }
 
-            enum AlignmentsAttribute: AttributedStringKey {
-                typealias Value = Creature.Alignments
-                static let name = "Creature.Alignments"
+            public enum AlignmentsAttribute: AttributedStringKey {
+                public typealias Value = Creature.Alignments
+                public static let name = "Creature.Alignments"
             }
 
-            enum ChallengeAttribute: AttributedStringKey {
-                typealias Value = Creature.Challenge
-                static let name = "Creature.Challenge"
+            public enum ChallengeAttribute: AttributedStringKey {
+                public typealias Value = Creature.Challenge
+                public static let name = "Creature.Challenge"
             }
 
-            enum ChallengeEncounterAttribute: AttributedStringKey {
-                typealias Value = Creature.Challenge.Encounter
-                static let name = "Creature.Challenge.Encounter"
+            public enum ChallengeEncounterAttribute: AttributedStringKey {
+                public typealias Value = Creature.Challenge.Encounter
+                public static let name = "Creature.Challenge.Encounter"
             }
 
-            enum LanguagesAttribute: AttributedStringKey {
-                typealias Value = Creature.Languages
-                static let name = "Creature.Languages"
+            public enum LanguagesAttribute: AttributedStringKey {
+                public typealias Value = Creature.Languages
+                public static let name = "Creature.Languages"
             }
 
-            enum ResourcesAttribute: AttributedStringKey {
-                typealias Value = Creature.Resources
-                static let name = "Creature.Resources"
+            public enum ResourcesAttribute: AttributedStringKey {
+                public typealias Value = Creature.Resources
+                public static let name = "Creature.Resources"
             }
 
-            enum SavingThrowsAttribute: AttributedStringKey {
-                typealias Value = Creature.SavingThrows
-                static let name = "Creature.SavingThrows"
+            public enum SavingThrowsAttribute: AttributedStringKey {
+                public typealias Value = Creature.SavingThrows
+                public static let name = "Creature.SavingThrows"
             }
 
-            enum SenseAttribute: AttributedStringKey {
-                typealias Value = Creature.Sense
-                static let name = "Creature.Sense"
+            public enum SenseAttribute: AttributedStringKey {
+                public typealias Value = Creature.Sense
+                public static let name = "Creature.Sense"
             }
 
-            enum SidekickAttribute: AttributedStringKey {
-                typealias Value = Creature.Sidekick
-                static let name = "Creature.Sidekick"
+            public enum SidekickAttribute: AttributedStringKey {
+                public typealias Value = Creature.Sidekick
+                public static let name = "Creature.Sidekick"
             }
 
-            enum SidekickLevelAttribute: AttributedStringKey {
-                typealias Value = Int
-                static let name = "SidekickLevel"
+            public enum SidekickLevelAttribute: AttributedStringKey {
+                public typealias Value = Int
+                public static let name = "SidekickLevel"
             }
 
-            enum SizesAttribute: AttributedStringKey {
-                typealias Value = Creature.Sizes
-                static let name = "Creature.Sizes"
+            public enum SizesAttribute: AttributedStringKey {
+                public typealias Value = Creature.Sizes
+                public static let name = "Creature.Sizes"
             }
 
-            enum SkillsAttribute: AttributedStringKey {
-                typealias Value = Creature.Skills
-                static let name = "Creature.Skills"
+            public enum SkillsAttribute: AttributedStringKey {
+                public typealias Value = Creature.Skills
+                public static let name = "Creature.Skills"
             }
 
-            enum SpeedsAttribute: AttributedStringKey {
-                typealias Value = Creature.Speeds
-                static let name = "Creature.Speeds"
+            public enum SpeedsAttribute: AttributedStringKey {
+                public typealias Value = Creature.Speeds
+                public static let name = "Creature.Speeds"
             }
 
-            enum ToolsAttribute: AttributedStringKey {
-                typealias Value = Creature.Tools
-                static let name = "Creature.Tools"
+            public enum ToolsAttribute: AttributedStringKey {
+                public typealias Value = Creature.Tools
+                public static let name = "Creature.Tools"
             }
 
-            enum TypesAttribute: AttributedStringKey {
-                typealias Value = Creature.Types
-                static let name = "Creature.Types"
+            public enum TypesAttribute: AttributedStringKey {
+                public typealias Value = Creature.Types
+                public static let name = "Creature.Types"
             }
 
-            let alignment: AlignmentAttribute
-            let alignments: AlignmentsAttribute
-            let challenge: ChallengeAttribute
-            let challengeEncounter: ChallengeEncounterAttribute
-            let languages: LanguagesAttribute
-            let resources: ResourcesAttribute
-            let savingThrows: SavingThrowsAttribute
-            let sense: SenseAttribute
-            let sidekick: SidekickAttribute
-            let sidekickLevel: SidekickLevelAttribute
-            let sizes: SizesAttribute
-            let skills: SkillsAttribute
-            let speeds: SpeedsAttribute
-            let tools: ToolsAttribute
-            let types: TypesAttribute
+            public let alignment: AlignmentAttribute
+            public let alignments: AlignmentsAttribute
+            public let challenge: ChallengeAttribute
+            public let challengeEncounter: ChallengeEncounterAttribute
+            public let languages: LanguagesAttribute
+            public let resources: ResourcesAttribute
+            public let savingThrows: SavingThrowsAttribute
+            public let sense: SenseAttribute
+            public let sidekick: SidekickAttribute
+            public let sidekickLevel: SidekickLevelAttribute
+            public let sizes: SizesAttribute
+            public let skills: SkillsAttribute
+            public let speeds: SpeedsAttribute
+            public let tools: ToolsAttribute
+            public let types: TypesAttribute
         }
 
-        enum AbilityAttribute: AttributedStringKey {
-            typealias Value = Ability
-            static let name = "Ability"
+        public enum AbilityAttribute: AttributedStringKey {
+            public typealias Value = Ability
+            public static let name = "Ability"
         }
 
-        enum AbilityModifierAttribute: AttributedStringKey {
-            typealias Value = AbilityModifier
-            static let name = "AbilityModifier"
+        public enum AbilityModifierAttribute: AttributedStringKey {
+            public typealias Value = AbilityModifier
+            public static let name = "AbilityModifier"
         }
 
-        enum AbilityScoreAttribute: AttributedStringKey {
-            typealias Value = AbilityScore
-            static let name = "AbilityScore"
+        public enum AbilityScoreAttribute: AttributedStringKey {
+            public typealias Value = AbilityScore
+            public static let name = "AbilityScore"
         }
 
-        enum AlignmentAttribute: AttributedStringKey {
-            typealias Value = Alignment
-            static let name = "Alignment"
+        public enum AlignmentAttribute: AttributedStringKey {
+            public typealias Value = Alignment
+            public static let name = "Alignment"
         }
 
-        enum ArmorClassAttribute: AttributedStringKey {
-            typealias Value = ArmorClass
-            static let name = "ArmorClass"
+        public enum ArmorClassAttribute: AttributedStringKey {
+            public typealias Value = ArmorClass
+            public static let name = "ArmorClass"
         }
 
-        enum ChallengeRatingAttribute: AttributedStringKey {
-            typealias Value = ChallengeRating
-            static let name = "ChallengeRating"
+        public enum ChallengeRatingAttribute: AttributedStringKey {
+            public typealias Value = ChallengeRating
+            public static let name = "ChallengeRating"
         }
 
-        enum ConditionAttribute: AttributedStringKey {
-            typealias Value = Condition
-            static let name = "Condition"
+        public enum ConditionAttribute: AttributedStringKey {
+            public typealias Value = Condition
+            public static let name = "Condition"
         }
 
-        enum CreatureTypeAttribute: AttributedStringKey {
-            typealias Value = CreatureType
-            static let name = "CreatureType"
+        public enum CreatureTypeAttribute: AttributedStringKey {
+            public typealias Value = CreatureType
+            public static let name = "CreatureType"
         }
 
-        enum DamageAttribute: AttributedStringKey {
-            typealias Value = Damage
-            static let name = "Damage"
+        public enum DamageAttribute: AttributedStringKey {
+            public typealias Value = Damage
+            public static let name = "Damage"
         }
 
-        enum DiceAttribute: AttributedStringKey {
-            typealias Value = Dice
-            static let name = "Dice"
+        public enum DiceAttribute: AttributedStringKey {
+            public typealias Value = Dice
+            public static let name = "Dice"
         }
 
-        enum DiceNotationAttribute: AttributedStringKey {
-            typealias Value = DiceNotation
-            static let name = "DiceNotation"
+        public enum DiceNotationAttribute: AttributedStringKey {
+            public typealias Value = DiceNotation
+            public static let name = "DiceNotation"
         }
 
-        enum DieAttribute: AttributedStringKey {
-            typealias Value = Die
-            static let name = "Die"
+        public enum DieAttribute: AttributedStringKey {
+            public typealias Value = Die
+            public static let name = "Die"
         }
 
-        enum ExperiencePointsAttribute: AttributedStringKey {
-            typealias Value = ExperiencePoints
-            static let name = "ExperiencePoints"
+        public enum ExperiencePointsAttribute: AttributedStringKey {
+            public typealias Value = ExperiencePoints
+            public static let name = "ExperiencePoints"
         }
 
-        enum GearAttribute: AttributedStringKey {
-            typealias Value = Gear
-            static let name = "Gear"
+        public enum GearAttribute: AttributedStringKey {
+            public typealias Value = Gear
+            public static let name = "Gear"
         }
 
-        enum HabitatAttribute: AttributedStringKey {
-            typealias Value = Habitat
-            static let name = "Habitat"
+        public enum HabitatAttribute: AttributedStringKey {
+            public typealias Value = Habitat
+            public static let name = "Habitat"
         }
 
-        enum HitPointsAttribute: AttributedStringKey {
-            typealias Value = HitPoints
-            static let name = "HitPoints"
+        public enum HitPointsAttribute: AttributedStringKey {
+            public typealias Value = HitPoints
+            public static let name = "HitPoints"
         }
 
-        enum LanguageAttribute: AttributedStringKey {
-            typealias Value = Language
-            static let name = "Language"
+        public enum LanguageAttribute: AttributedStringKey {
+            public typealias Value = Language
+            public static let name = "Language"
         }
 
-        enum MovementAttribute: AttributedStringKey {
-            typealias Value = Movement
-            static let name = "Movement"
+        public enum MovementAttribute: AttributedStringKey {
+            public typealias Value = Movement
+            public static let name = "Movement"
         }
 
-        enum PassiveAttribute: AttributedStringKey {
-            typealias Value = Passive
-            static let name = "Passive"
+        public enum PassiveAttribute: AttributedStringKey {
+            public typealias Value = Passive
+            public static let name = "Passive"
         }
 
-        enum ProficiencyBonusAttribute: AttributedStringKey {
-            typealias Value = ProficiencyBonus
-            static let name = "ProficiencyBonus"
+        public enum ProficiencyBonusAttribute: AttributedStringKey {
+            public typealias Value = ProficiencyBonus
+            public static let name = "ProficiencyBonus"
         }
 
-        enum ResourceAttribute: AttributedStringKey {
-            typealias Value = Resource
-            static let name = "Resource"
+        public enum ResourceAttribute: AttributedStringKey {
+            public typealias Value = Resource
+            public static let name = "Resource"
         }
 
-        enum SenseAttribute: AttributedStringKey {
-            typealias Value = Sense
-            static let name = "Sense"
+        public enum SenseAttribute: AttributedStringKey {
+            public typealias Value = Sense
+            public static let name = "Sense"
         }
 
-        enum SidekickTypeAttribute: AttributedStringKey {
-            typealias Value = SidekickType
-            static let name = "SidekickType"
+        public enum SidekickTypeAttribute: AttributedStringKey {
+            public typealias Value = SidekickType
+            public static let name = "SidekickType"
         }
 
-        enum SizeAttribute: AttributedStringKey {
-            typealias Value = Size
-            static let name = "Size"
+        public enum SizeAttribute: AttributedStringKey {
+            public typealias Value = Size
+            public static let name = "Size"
         }
 
-        enum SkillAttribute: AttributedStringKey {
-            typealias Value = Skill
-            static let name = "Skill"
+        public enum SkillAttribute: AttributedStringKey {
+            public typealias Value = Skill
+            public static let name = "Skill"
         }
 
-        enum SpeedAttribute: AttributedStringKey {
-            typealias Value = Speed
-            static let name = "Speed"
+        public enum SpeedAttribute: AttributedStringKey {
+            public typealias Value = Speed
+            public static let name = "Speed"
         }
 
-        enum SusceptibleAttribute: AttributedStringKey {
-            typealias Value = Susceptible
-            static let name = "Susceptible"
+        public enum SusceptibleAttribute: AttributedStringKey {
+            public typealias Value = Susceptible
+            public static let name = "Susceptible"
         }
 
-        enum TagAttribute: AttributedStringKey {
-            typealias Value = Tag
-            static let name = "Tag"
+        public enum TagAttribute: AttributedStringKey {
+            public typealias Value = Tag
+            public static let name = "Tag"
         }
 
-        enum TelepathyAttribute: AttributedStringKey {
-            typealias Value = Telepathy
-            static let name = "Telepathy"
+        public enum TelepathyAttribute: AttributedStringKey {
+            public typealias Value = Telepathy
+            public static let name = "Telepathy"
         }
 
-        enum ToolAttribute: AttributedStringKey {
-            typealias Value = Tool
-            static let name = "Tool"
+        public enum ToolAttribute: AttributedStringKey {
+            public typealias Value = Tool
+            public static let name = "Tool"
         }
 
-        enum TreasureAttribute: AttributedStringKey {
-            typealias Value = Treasure
-            static let name = "Treasure"
+        public enum TreasureAttribute: AttributedStringKey {
+            public typealias Value = Treasure
+            public static let name = "Treasure"
         }
 
-        let ability: AbilityAttribute
-        let abilityModifier: AbilityModifierAttribute
-        let abilityScore: AbilityScoreAttribute
-        let alignment: AlignmentAttribute
-        let armorClass: ArmorClassAttribute
-        let challengeRating: ChallengeRatingAttribute
-        let condition: ConditionAttribute
-        let creatureType: CreatureTypeAttribute
-        let damage: DamageAttribute
-        let dice: DiceAttribute
-        let diceNotation: DiceNotationAttribute
-        let die: DieAttribute
-        let experiencePoints: ExperiencePointsAttribute
-        let gear: GearAttribute
-        let habitat: HabitatAttribute
-        let hitPoints: HitPointsAttribute
-        let language: LanguageAttribute
-        let movement: MovementAttribute
-        let passive: PassiveAttribute
-        let proficiencyBonus: ProficiencyBonusAttribute
-        let resource: ResourceAttribute
-        let sense: SenseAttribute
-        let sidekickType: SidekickTypeAttribute
-        let size: SizeAttribute
-        let skill: SkillAttribute
-        let speed: SpeedAttribute
-        let susceptible: SusceptibleAttribute
-        let tag: TagAttribute
-        let telepathy: TelepathyAttribute
-        let tool: ToolAttribute
-        let treasure: TreasureAttribute
+        public let ability: AbilityAttribute
+        public let abilityModifier: AbilityModifierAttribute
+        public let abilityScore: AbilityScoreAttribute
+        public let alignment: AlignmentAttribute
+        public let armorClass: ArmorClassAttribute
+        public let challengeRating: ChallengeRatingAttribute
+        public let condition: ConditionAttribute
+        public let creatureType: CreatureTypeAttribute
+        public let damage: DamageAttribute
+        public let dice: DiceAttribute
+        public let diceNotation: DiceNotationAttribute
+        public let die: DieAttribute
+        public let experiencePoints: ExperiencePointsAttribute
+        public let gear: GearAttribute
+        public let habitat: HabitatAttribute
+        public let hitPoints: HitPointsAttribute
+        public let language: LanguageAttribute
+        public let movement: MovementAttribute
+        public let passive: PassiveAttribute
+        public let proficiencyBonus: ProficiencyBonusAttribute
+        public let resource: ResourceAttribute
+        public let sense: SenseAttribute
+        public let sidekickType: SidekickTypeAttribute
+        public let size: SizeAttribute
+        public let skill: SkillAttribute
+        public let speed: SpeedAttribute
+        public let susceptible: SusceptibleAttribute
+        public let tag: TagAttribute
+        public let telepathy: TelepathyAttribute
+        public let tool: ToolAttribute
+        public let treasure: TreasureAttribute
     }
 
     var fifthEditionAttributes: FifthEditionAttributes.Type {
@@ -299,7 +299,7 @@ extension AttributeScopes {
     }
 }
 
-extension AttributeDynamicLookup {
+public extension AttributeDynamicLookup {
     subscript<T: AttributedStringKey>(dynamicMember _: KeyPath<AttributeScopes.FifthEditionAttributes, T>) -> T {
         self[T.self]
     }
