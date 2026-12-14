@@ -5,15 +5,52 @@
 //  Created by Scott James Remnant on 5/26/26.
 //
 
+import Foundation
+
+extension Ability {
+    /// Initialize from the three-letter abbreviation used in data files.
+    /// - Parameter abbreviation: Abbreviation such as `str` or `dex`.
+    init?(abbreviation: String) {
+        guard let ability = Ability.allCases.first(where: { $0.abbreviation == abbreviation }) else { return nil }
+        self = ability
+    }
+
+    /// Returns the three-letter abbreviation used in data files.
+    var abbreviation: String {
+        String(rawValue.prefix(3))
+    }
+}
+
 extension Ability: CodingKeyRepresentable {
     public var codingKey: any CodingKey {
-        DynamicCodingKey(stringValue: String(rawValue.prefix(3)))
+        DynamicCodingKey(stringValue: abbreviation)
     }
 
     public init?(codingKey: some CodingKey) {
-        guard let ability = Ability.allCases.first(where: { codingKey.stringValue == $0.rawValue.prefix(3) })
-        else { return nil }
+        self.init(abbreviation: codingKey.stringValue)
+    }
+}
+
+/// Extend Ability to support coding as the three-letter abbreviation, specified by configuration.
+extension Ability: CodableWithConfiguration {
+    public enum CodingConfiguration: Sendable {
+        case abbreviated
+    }
+
+    public init(from decoder: any Decoder, configuration _: CodingConfiguration) throws {
+        let container = try decoder.singleValueContainer()
+        let abbreviation = try container.decode(String.self)
+        guard let ability = Ability(abbreviation: abbreviation) else {
+            throw DecodingError.dataCorruptedError(in: container,
+                                                   debugDescription: "Unknown ability: \(abbreviation)")
+        }
+
         self = ability
+    }
+
+    public func encode(to encoder: any Encoder, configuration _: CodingConfiguration) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(abbreviation)
     }
 }
 

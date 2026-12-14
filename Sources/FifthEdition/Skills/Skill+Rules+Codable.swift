@@ -5,6 +5,8 @@
 //  Created by Scott James Remnant on 12/14/26.
 //
 
+import Foundation
+
 extension Skill.Rules: Codable {
     enum CodingKeys: String, CodingKey {
         case name
@@ -26,16 +28,7 @@ extension Skill.Rules: Codable {
         source = try container.decode(String.self, forKey: .source)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
-        if let abbreviation = try container.decodeIfPresent(String.self, forKey: .ability) {
-            guard let ability = Ability(codingKey: DynamicCodingKey(stringValue: abbreviation)) else {
-                throw DecodingError.dataCorruptedError(forKey: .ability,
-                                                       in: container,
-                                                       debugDescription: "Unknown ability")
-            }
-            self.ability = ability
-        } else {
-            ability = nil
-        }
+        ability = try container.decodeIfPresent(Ability.self, forKey: .ability, configuration: .abbreviated)
         entries = try container.decode([Entry].self, forKey: .entries)
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
@@ -49,7 +42,7 @@ extension Skill.Rules: Codable {
         try container.encode(source, forKey: .source)
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
-        try container.encodeIfPresent(ability?.codingKey.stringValue, forKey: .ability)
+        try container.encodeIfPresent(ability, forKey: .ability, configuration: .abbreviated)
         try container.encode(entries, forKey: .entries)
         try container.encodeIfPresent(srd, forKey: .srd)
         try container.encodeIfPresent(srd52, forKey: .srd52)
