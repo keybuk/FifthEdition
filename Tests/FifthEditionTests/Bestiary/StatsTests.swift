@@ -100,8 +100,15 @@ struct ArmorClassComparableTests {
 
     static let ordered: [ArmorClass] = [
         .ac(11),
-        .ac(12, from: ["natural armor"]),
-        .ac(13, condition: "with mage armor", inParens: true),
+        .ac(12),
+        .ac(12, inParens: true),
+        .ac(12, condition: "a"),
+        .ac(12, condition: "b"),
+        .ac(12, from: ["a"]),
+        .ac(12, from: ["a"], condition: "a"),
+        .ac(12, from: ["a", "b"]),
+        .ac(12, from: ["b"]),
+        .ac(13),
         .special("a"),
         .special("b"),
     ]
