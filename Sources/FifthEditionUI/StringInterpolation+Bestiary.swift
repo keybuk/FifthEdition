@@ -9,140 +9,175 @@ import FifthEdition
 import SwiftUI
 
 public extension LocalizedStringKey.StringInterpolation {
+    // Each interpolation has the semantics of those in SwiftUI, so that the compiler extracts a `%@` argument for
+    // it into the string catalog. An interpolation must append exactly one argument.
+
     // MARK: Ability
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ ability: Ability) {
         appendInterpolation(ability, format: .ability().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ ability: Ability, format: Ability.FormatStyle) {
         appendInterpolation(ability, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ abilityModifier: AbilityModifier) {
         appendInterpolation(abilityModifier, format: .abilityModifier.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ abilityModifier: AbilityModifier, format: AbilityModifier.FormatStyle) {
         appendInterpolation(abilityModifier, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ abilityScore: AbilityScore) {
         appendInterpolation(abilityScore, format: .abilityScore.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ abilityScore: AbilityScore, format: AbilityScore.FormatStyle) {
         appendInterpolation(abilityScore, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ passive: Passive) {
         appendInterpolation(passive, format: .passive.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ passive: Passive, format: Passive.FormatStyle) {
         appendInterpolation(passive, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ skill: Skill) {
         appendInterpolation(skill, format: .skill().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ skill: Skill, format: Skill.FormatStyle) {
         appendInterpolation(skill, format: format.attributed)
     }
 
     // MARK: ChallengeRating
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ challengeRating: ChallengeRating) {
         appendInterpolation(challengeRating, format: .challengeRating.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ challengeRating: ChallengeRating, format: ChallengeRating.FormatStyle) {
         appendInterpolation(challengeRating, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ experiencePoints: ExperiencePoints) {
         appendInterpolation(experiencePoints, format: .experiencePoints.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ experiencePoints: ExperiencePoints, format: ExperiencePoints.FormatStyle) {
         appendInterpolation(experiencePoints, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ proficiencyBonus: ProficiencyBonus) {
         appendInterpolation(proficiencyBonus, format: .proficiencyBonus.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ proficiencyBonus: ProficiencyBonus, format: ProficiencyBonus.FormatStyle) {
         appendInterpolation(proficiencyBonus, format: format.attributed)
     }
 
     // MARK: Sense
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ language: Language) {
         appendInterpolation(language, format: .language().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ language: Language, format: Language.FormatStyle) {
         appendInterpolation(language, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ sense: Sense) {
         appendInterpolation(sense, format: .sense().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ sense: Sense, format: Sense.FormatStyle) {
         appendInterpolation(sense, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ telepathy: Telepathy) {
         appendInterpolation(telepathy, format: .telepathy.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ telepathy: Telepathy, format: Telepathy.FormatStyle) {
         appendInterpolation(telepathy, format: format.attributed)
     }
 
     // MARK: Resource
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ habitat: Habitat) {
         appendInterpolation(habitat, format: .habitat.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ habitat: Habitat, format: Habitat.FormatStyle) {
         appendInterpolation(habitat, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ habitat: C) where C.Element == Habitat {
         appendInterpolation(habitat, format: .habitats().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ habitat: C, format: Habitat.ListFormatStyle<C>)
         where C.Element == Habitat
     {
         appendInterpolation(habitat, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ resource: Resource) {
         appendInterpolation(resource, format: .resource.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ resource: Resource, format: Resource.FormatStyle) {
         appendInterpolation(resource, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ treasure: Treasure) {
         appendInterpolation(treasure, format: .treasure.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ treasure: Treasure, format: Treasure.FormatStyle) {
         appendInterpolation(treasure, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ treasure: C) where C.Element == Treasure {
         appendInterpolation(treasure, format: .treasures().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ treasure: C, format: Treasure.ListFormatStyle<C>)
         where C.Element == Treasure
     {
@@ -151,78 +186,96 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Stats
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ armorClass: ArmorClass) {
         appendInterpolation(armorClass, format: .armorClass.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ armorClass: ArmorClass, format: ArmorClass.FormatStyle) {
         appendInterpolation(armorClass, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<S: Sequence & Equatable>(_ armorClass: S) where S.Element == ArmorClass {
         appendInterpolation(armorClass, format: .armorClasses().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<S: Sequence & Equatable>(_ armorClass: S, format: ArmorClass.ListFormatStyle<S>)
         where S.Element == ArmorClass
     {
         appendInterpolation(armorClass, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ hitPoints: HitPoints) {
         appendInterpolation(hitPoints, format: .hitPoints.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ hitPoints: HitPoints, format: HitPoints.FormatStyle) {
         appendInterpolation(hitPoints, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ movement: Movement) {
         appendInterpolation(movement, format: .movement().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ movement: Movement, format: Movement.FormatStyle) {
         appendInterpolation(movement, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ speed: Speed) {
         appendInterpolation(speed, format: .speed.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ speed: Speed, format: Speed.FormatStyle) {
         appendInterpolation(speed, format: format.attributed)
     }
 
     // MARK: Susceptible
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ condition: Condition) {
         appendInterpolation(condition, format: .condition().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ condition: Condition, format: Condition.FormatStyle) {
         appendInterpolation(condition, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ damage: Damage) {
         appendInterpolation(damage, format: .damage().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ damage: Damage, format: Damage.FormatStyle) {
         appendInterpolation(damage, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ susceptible: Susceptible) {
         appendInterpolation(susceptible, format: .susceptible().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ susceptible: Susceptible, format: Susceptible.FormatStyle) {
         appendInterpolation(susceptible, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ susceptible: C) where C.Element == Susceptible {
         appendInterpolation(susceptible, format: .susceptibles().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ susceptible: C,
                                                                  format: Susceptible.ListFormatStyle<C>)
         where C.Element == Susceptible
@@ -232,80 +285,98 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Tool
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ gear: Gear) {
         appendInterpolation(gear, format: .gear.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ gear: Gear, format: Gear.FormatStyle) {
         appendInterpolation(gear, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ gear: C) where C.Element == Gear {
         appendInterpolation(gear, format: .gears().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ gear: C, format: Gear.ListFormatStyle<C>)
         where C.Element == Gear
     {
         appendInterpolation(gear, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ tool: Tool) {
         appendInterpolation(tool, format: .tool().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ tool: Tool, format: Tool.FormatStyle) {
         appendInterpolation(tool, format: format.attributed)
     }
 
     // MARK: Type
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ alignment: FifthEdition.Alignment) {
         appendInterpolation(alignment, format: .alignment().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ alignment: FifthEdition.Alignment,
                                       format: FifthEdition.Alignment.FormatStyle)
     {
         appendInterpolation(alignment, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ creatureType: CreatureType) {
         appendInterpolation(creatureType, format: .creatureType().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ creatureType: CreatureType, format: CreatureType.FormatStyle) {
         appendInterpolation(creatureType, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ sidekickType: SidekickType) {
         appendInterpolation(sidekickType, format: .sidekickType().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ sidekickType: SidekickType, format: SidekickType.FormatStyle) {
         appendInterpolation(sidekickType, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ size: Size) {
         appendInterpolation(size, format: .size().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ size: Size, format: Size.FormatStyle) {
         appendInterpolation(size, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ tag: Tag) {
         appendInterpolation(tag, format: .tag().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ tag: Tag, format: Tag.FormatStyle) {
         appendInterpolation(tag, format: format.attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ tags: C) where C.Element == Tag {
         appendInterpolation(tags, format: .tags().attributed)
     }
 
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ tags: C, format: Tag.ListFormatStyle<C>)
         where C.Element == Tag
     {
