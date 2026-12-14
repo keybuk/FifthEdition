@@ -51,7 +51,7 @@ public struct GroupFormatStyle<Style: FormatStyle, Base>: FormatStyle
 
     /// Formats a value, using this style.
     public func format(_ value: Base) -> String {
-        let formattedValue = style.format(value)
+        let formattedValue = style.locale(locale).format(value)
         return switch groupType {
         case .parens: String(localized: "(\(formattedValue))", bundle: .module, locale: locale)
         case .braces: String(localized: "{\(formattedValue)}", bundle: .module, locale: locale)
@@ -93,7 +93,7 @@ public struct AttributedGroupFormatStyle<Style: FormatStyle, Base>: FormatStyle
 
     /// Formats a value, using this style.
     public func format(_ value: Base) -> AttributedString {
-        let formattedValue = style.format(value)
+        let formattedValue = style.locale(locale).format(value)
         return switch groupType {
         case .parens: AttributedString(localized: "(\(formattedValue))", bundle: .module, locale: locale)
         case .braces: AttributedString(localized: "{\(formattedValue)}", bundle: .module, locale: locale)

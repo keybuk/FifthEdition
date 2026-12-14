@@ -10,6 +10,8 @@ import Testing
 @testable import FifthEdition
 
 struct GroupFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
     @Test
     func `format(_:) returns value in parens`() {
         let formatter: GroupFormatStyle = .group(type: .parens)
@@ -37,7 +39,15 @@ struct GroupFormatStyleTests {
     @Test
     func `format(_:) uses value formatter`() {
         let formatter: GroupFormatStyle = .group(style: IntegerFormatStyle<Int>(), type: .parens)
+            .locale(Self.locale)
         #expect(formatter.format(42) == "(42)")
+    }
+
+    @Test
+    func `format(_:) uses locale for value formatter`() {
+        let formatter: GroupFormatStyle = .group(style: IntegerFormatStyle<Int>(), type: .parens)
+            .locale(Locale(identifier: "de_DE"))
+        #expect(formatter.format(1234) == "(1.234)")
     }
 
     @Test
@@ -48,12 +58,14 @@ struct GroupFormatStyleTests {
 
     @Test
     func `group(style:type:) returns formatter`() {
-        let formatted = 42.formatted(.group(style: .number, type: .parens))
+        let formatted = 42.formatted(.group(style: .number, type: .parens).locale(Self.locale))
         #expect(formatted == "(42)")
     }
 }
 
 struct AttributedGroupFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
     @Test
     func `format(_:) returns value in parens maintaining attributes`() throws {
         var attributed: AttributedString = "value"
@@ -122,7 +134,7 @@ struct AttributedGroupFormatStyleTests {
 
     @Test
     func `group(style:type:) returns attributed formatter`() throws {
-        let formatted = 42.formatted(.group(style: .number.attributed, type: .parens))
+        let formatted = 42.formatted(.group(style: .number.attributed, type: .parens).locale(Self.locale))
         #expect(String(formatted.characters) == "(42)")
 
         let range = try #require(formatted.range(of: "42"))

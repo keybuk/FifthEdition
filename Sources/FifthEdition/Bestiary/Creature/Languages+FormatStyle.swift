@@ -66,7 +66,7 @@ public extension Creature.Languages.FormatStyle {
             formatter.numberStyle = .spellOut
             formatter.locale = style.locale
 
-            let number = formatter.string(from: count as NSNumber) ?? count.formatted(.number)
+            let number = formatter.string(from: count as NSNumber) ?? count.formatted(.number.locale(style.locale))
 
             var morphology = Morphology()
             morphology.number = count == 1 ? .singular : .plural
@@ -152,7 +152,7 @@ public extension Creature.Languages.FormatStyle {
                     let idx = attributedUnderstood.characters.startIndex
                     attributedUnderstood.characters.replaceSubrange(
                         idx...idx,
-                        with: attributedUnderstood.characters[idx].uppercased(),
+                        with: String(attributedUnderstood.characters[idx]).uppercased(with: style.locale),
                     )
                 }
 
