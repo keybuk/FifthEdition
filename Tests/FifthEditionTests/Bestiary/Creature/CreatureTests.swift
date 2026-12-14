@@ -417,7 +417,9 @@ struct CreatureCodableTests {
                     "average": 17,
                     "formula": "2d6 + 10"
                 },
-                "speed": 0,
+                "speed": {
+                    "walk": 0
+                },
                 "languages": [
                     "Common"
                 ],

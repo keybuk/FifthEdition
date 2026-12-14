@@ -10,23 +10,28 @@ import Testing
 
 func testCodable<Value: Equatable & Codable>(json: String,
                                              value expectedValue: Value,
+                                             encodedJson expectedJson: String? = nil,
                                              sourceLocation: SourceLocation = #_sourceLocation)
     throws
 {
     let value = try JSONDecoder().decode(Value.self, from: json.data(using: .utf8)!)
     #expect(value == expectedValue, sourceLocation: sourceLocation)
 
-    // JSONEncoder isn't deterministic when dealing with Set<>, so rather than comparing for exact output, encode
-    // and decode the value, and make sure it stayed the same.
     let encodedJson = try String(data: JSONEncoder().encode(expectedValue), encoding: .utf8)!
     Attachment.record(encodedJson, named: "Encoded JSON")
+    let normalizedEncodedJson = try normalizedJSON(encodedJson)
+    let normalizedExpectedJson = try normalizedJSON(expectedJson ?? json)
+    #expect(normalizedEncodedJson == normalizedExpectedJson, sourceLocation: sourceLocation)
 
+    // The normalized comparison ignores the order of arrays, so also decode the encoded value, and make sure it
+    // stayed the same.
     let decodedValue = try JSONDecoder().decode(Value.self, from: encodedJson.data(using: .utf8)!)
     #expect(decodedValue == expectedValue, sourceLocation: sourceLocation)
 }
 
 func testCodable<Value: Equatable & CodableWithConfiguration>(json: String,
                                                               value expectedValue: Value,
+                                                              encodedJson expectedJson: String? = nil,
                                                               configuration: Value.DecodingConfiguration,
                                                               sourceLocation: SourceLocation = #_sourceLocation)
     throws
@@ -35,14 +40,41 @@ func testCodable<Value: Equatable & CodableWithConfiguration>(json: String,
     let value = try JSONDecoder().decode(Value.self, from: json.data(using: .utf8)!, configuration: configuration)
     #expect(value == expectedValue, sourceLocation: sourceLocation)
 
-    // JSONEncoder isn't deterministic when dealing with Set<>, so rather than comparing for exact output, encode
-    // and decode the value, and make sure it stayed the same.
     let encodedJson = try String(data: JSONEncoder().encode(expectedValue, configuration: configuration),
                                  encoding: .utf8)!
     Attachment.record(encodedJson, named: "Encoded JSON")
+    let normalizedEncodedJson = try normalizedJSON(encodedJson)
+    let normalizedExpectedJson = try normalizedJSON(expectedJson ?? json)
+    #expect(normalizedEncodedJson == normalizedExpectedJson, sourceLocation: sourceLocation)
+
+    // The normalized comparison ignores the order of arrays, so also decode the encoded value, and make sure it
+    // stayed the same.
 
     let decodedValue = try JSONDecoder().decode(Value.self,
                                                 from: encodedJson.data(using: .utf8)!,
                                                 configuration: configuration)
     #expect(decodedValue == expectedValue, sourceLocation: sourceLocation)
+}
+
+/// Returns a normalized form of a JSON string for comparison.
+///
+/// JSONEncoder isn't deterministic when dealing with Set<>, and doesn't keep the order of keys, so both the members
+/// of objects and the elements of arrays are sorted.
+private func normalizedJSON(_ json: String) throws -> String {
+    try normalizedJSON(object: JSONSerialization.jsonObject(with: json.data(using: .utf8)!, options: .fragmentsAllowed))
+}
+
+private func normalizedJSON(object: Any) throws -> String {
+    switch object {
+    case let dictionary as [String: Any]:
+        let members = try dictionary.map { key, value in
+            try "\(normalizedJSON(object: key)):\(normalizedJSON(object: value))"
+        }
+        return "{\(members.sorted().joined(separator: ","))}"
+    case let array as [Any]:
+        return try "[\(array.map(normalizedJSON(object:)).sorted().joined(separator: ","))]"
+    default:
+        let data = try JSONSerialization.data(withJSONObject: object, options: .fragmentsAllowed)
+        return String(data: data, encoding: .utf8)!
+    }
 }

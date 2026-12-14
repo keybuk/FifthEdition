@@ -32,6 +32,12 @@ struct MediaHrefCodableTests {
             }
             """,
             value: MediaHref.path("bestiary/aboleth.mp3"),
+            encodedJson: """
+            {
+                "type": "internal",
+                "path": "bestiary/aboleth.mp3"
+            }
+            """,
         )
     }
 
@@ -61,6 +67,12 @@ struct MediaHrefCodableTests {
             value: MediaHref.url(
                 #require(URL(string: "https://5e.tools/bestiary/aboleth.mp3")),
             ),
+            encodedJson: """
+            {
+                "type": "external",
+                "url": "https://5e.tools/bestiary/aboleth.mp3"
+            }
+            """,
         )
     }
 }
@@ -578,6 +590,33 @@ struct EntryCodableTests {
                     hover: .init(page: 241, source: "PHB"),
                 )),
             )),
+            encodedJson: """
+            {
+                "type": "link",
+                "entry": "Fireball",
+                "href": {
+                    "type": "internal",
+                    "path": "spells.html",
+                    "hash": "fireball_phb",
+                    "hashPreEncoded": true,
+                    "subhashes": [
+                        {
+                            "key": "filter",
+                            "values": ["a", "b"]
+                        },
+                        {
+                            "key": "page",
+                            "values": ["2"],
+                            "preEncoded": true
+                        }
+                    ],
+                    "hover": {
+                        "page": 241,
+                        "source": "PHB"
+                    }
+                }
+            }
+            """,
         )
     }
 
@@ -809,6 +848,13 @@ struct EntryCodableTests {
             }
             """,
             value: Entry.statblockInline(.init(.other("item"), style: "inset")),
+            encodedJson: """
+            {
+                "type": "statblockInline",
+                "statblockType": "item",
+                "style": "inset"
+            }
+            """,
         )
     }
 

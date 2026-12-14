@@ -118,6 +118,11 @@ struct CreatureSpeedsCodableTests {
             value: Creature.Speeds([
                 .walk: [.speed(30)],
             ]),
+            encodedJson: """
+            {
+                "walk": 30
+            }
+            """,
         )
     }
 

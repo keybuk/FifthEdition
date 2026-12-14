@@ -23,6 +23,13 @@ struct CreatureLanguagesCodableTests {
             value: Creature.Languages([.celestial],
                                       understood: [.common, .elvish, .sylvan],
                                       telepathy: .telepathy(range: 60)),
+            encodedJson: """
+            [
+                "Celestial; understands Common",
+                "Elvish",
+                "and Sylvan but can't speak them; telepathy 60 ft."
+            ]
+            """,
         )
     }
 }
