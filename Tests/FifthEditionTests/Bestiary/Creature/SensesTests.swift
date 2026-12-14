@@ -215,6 +215,12 @@ struct CreatureSenseInitTests {
         let creatureSense = Creature.Sense(string: "custardsense 60 ft.")
         #expect(creatureSense == .special("custardsense 60 ft."))
     }
+
+    @Test
+    func `init(string:) parses range too large for Int as special`() {
+        let creatureSense = Creature.Sense(string: "darkvision 99999999999999999999 ft.")
+        #expect(creatureSense == .special("darkvision 99999999999999999999 ft."))
+    }
 }
 
 struct CreatureSenseStringTests {

@@ -52,8 +52,10 @@ extension Creature.Alignments: Codable {
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
-        if alignments.count == 1, case .alignment(_, chance: nil, note: nil) = alignments.first {
-            try container.encode(alignments.first!.strings)
+        if alignments.count == 1, let alignment = alignments.first,
+           case .alignment(_, chance: nil, note: nil) = alignment
+        {
+            try container.encode(alignment.strings)
         } else {
             try container.encode(alignments)
         }

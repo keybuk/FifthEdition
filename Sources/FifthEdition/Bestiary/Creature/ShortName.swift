@@ -35,18 +35,19 @@ extension Creature {
         }
 
         // Separate "Given Name, the Description", then separate into words.
-        let givenName = name.split(separator: ",").first!
+        guard let givenName = name.split(separator: ",").first else { return name }
         let words = givenName.split(separator: " ")
+        guard let firstWord = words.first, let lastWord = words.last else { return name }
 
-        let dragonType = words.last!.lowercased()
+        let dragonType = lastWord.lowercased()
         if dragonType == "dragon" || dragonType == "dracolich",
-           DragonAge.allCases.contains(DragonAge(rawValue: words.first!.lowercased()))
+           DragonAge.allCases.contains(DragonAge(rawValue: firstWord.lowercased()))
         {
             // Dragons use their type.
-            return String(words.last!)
+            return String(lastWord)
         } else if isNamedCreature {
             // Named creatures use their first name.
-            return String(words.first!)
+            return String(firstWord)
         } else {
             // Otherwise use the given name.
             return String(givenName)
