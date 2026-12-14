@@ -299,33 +299,6 @@ extension TagSet: CustomDebugStringConvertible
     }
 }
 
-/// Maps a value of itself to a tag.
-public protocol TagCoding {
-    associatedtype Tag
-
-    static var tags: [(Self, Tag)] { get }
-}
-
-extension TagCoding
-    where Tag: Equatable
-{
-    static func value(for tag: Tag) -> Self? {
-        tags.first { this in
-            this.1 == tag
-        }?.0
-    }
-}
-
-extension TagCoding
-    where Self: Equatable
-{
-    static func tag(for value: Self) -> Tag? {
-        tags.first { this in
-            this.0 == value
-        }?.1
-    }
-}
-
 extension TagSet: Decodable
     where Element: Equatable,
     Element: TagCoding,
