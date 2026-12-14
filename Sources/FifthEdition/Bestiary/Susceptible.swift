@@ -68,13 +68,24 @@ extension Susceptible: Comparable {
             lhsCondition.rawValue < rhsCondition.rawValue
         case let (.damage(lhsDamage), .damage(rhsDamage)):
             lhsDamage.rawValue < rhsDamage.rawValue
-        case let (.susceptible(lhsSusceptible, _, _, _), .susceptible(rhsSusceptible, _, _, _)):
-            if lhsSusceptible.isEmpty {
-                true
-            } else if rhsSusceptible.isEmpty {
-                true
+        case let (.susceptible(lhsSusceptible, lhsPreNote, lhsNote, lhsIsConditional),
+                  .susceptible(rhsSusceptible, rhsPreNote, rhsNote, rhsIsConditional)):
+            if lhsSusceptible != rhsSusceptible {
+                lhsSusceptible.sorted().lexicographicallyPrecedes(rhsSusceptible.sorted())
+            } else if lhsPreNote != rhsPreNote {
+                switch (lhsPreNote, rhsPreNote) {
+                case let (lhsPreNote?, rhsPreNote?): lhsPreNote < rhsPreNote
+                case (nil, _?): true
+                default: false
+                }
+            } else if lhsNote != rhsNote {
+                switch (lhsNote, rhsNote) {
+                case let (lhsNote?, rhsNote?): lhsNote < rhsNote
+                case (nil, _?): true
+                default: false
+                }
             } else {
-                lhsSusceptible.min()! < rhsSusceptible.min()!
+                !lhsIsConditional && rhsIsConditional
             }
         case let (.special(lhsSpecial), .special(rhsSpecial)):
             lhsSpecial < rhsSpecial

@@ -520,6 +520,59 @@ struct SusceptibleComparableTests {
     func `susceptible(:_) compares less than special(_:)`() {
         #expect(Susceptible.susceptible([.damage(.psychic)]) < Susceptible.special("a"))
     }
+
+    static let ordered: [Susceptible] = [
+        .damage(.fire),
+        .damage(.psychic),
+        .condition(.charmed),
+        .condition(.frightened),
+        .susceptible([]),
+        .susceptible([], isConditional: true),
+        .susceptible([], note: "a"),
+        .susceptible([], preNote: "a"),
+        .susceptible([.damage(.fire)]),
+        .susceptible([.damage(.fire)], isConditional: true),
+        .susceptible([.damage(.fire)], note: "a"),
+        .susceptible([.damage(.fire)], note: "b"),
+        .susceptible([.damage(.fire)], preNote: "a"),
+        .susceptible([.damage(.fire)], preNote: "b"),
+        .susceptible([.damage(.fire), .damage(.lightning)]),
+        .susceptible([.damage(.fire), .damage(.thunder)]),
+        .susceptible([.damage(.fire), .susceptible([])]),
+        .susceptible([.damage(.lightning), .damage(.necrotic)]),
+        .susceptible([.damage(.psychic)]),
+        .susceptible([.susceptible([])]),
+        .susceptible([.susceptible([.damage(.fire)])]),
+        .special("a"),
+        .special("b"),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Susceptible) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Susceptible),
+        rhs: (offset: Int, element: Susceptible),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Susceptible) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct SusceptibleFormatStyleTests {
