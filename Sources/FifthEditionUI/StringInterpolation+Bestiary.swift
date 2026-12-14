@@ -316,7 +316,7 @@ public extension LocalizedStringKey.StringInterpolation {
 #Preview {
     ScrollView {
         VStack(alignment: .leading) {
-            Text("Ability")
+            Text(verbatim: "Ability")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Ability.charisma)")
@@ -325,24 +325,24 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(.charisma, format: .ability(case: .uppercased))")
             Text("\(.charisma, format: .ability(case: .uppercased, width: .short))")
 
-            Text("AbilityModifier")
+            Text(verbatim: "AbilityModifier")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(AbilityModifier.modifier(4))")
             Text("\(AbilityModifier.modifier(0))")
             Text("\(AbilityModifier.modifier(-1))")
 
-            Text("AbilityScore")
+            Text(verbatim: "AbilityScore")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(AbilityScore.score(15))")
 
-            Text("Passive")
+            Text(verbatim: "Passive")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Passive.passive(13))")
 
-            Text("Skill")
+            Text(verbatim: "Skill")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Skill.sleightOfHand)")
@@ -350,38 +350,38 @@ public extension LocalizedStringKey.StringInterpolation {
 
             Divider()
 
-            Text("ChallengeRating")
+            Text(verbatim: "ChallengeRating")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(ChallengeRating.cr(0))")
             Text("\(ChallengeRating.cr(1 / 2))")
             Text("\(ChallengeRating.cr(5))")
 
-            Text("ExperiencePoints")
+            Text(verbatim: "ExperiencePoints")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(ExperiencePoints.xp(13000))")
 
-            Text("ProficiencyBonus")
+            Text(verbatim: "ProficiencyBonus")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(ProficiencyBonus.bonus(6))")
 
             Divider()
 
-            Text("Language")
+            Text(verbatim: "Language")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Language.thievesCant)")
             Text("\(.thievesCant, format: .language(case: .lowercased))")
 
-            Text("Sense")
+            Text(verbatim: "Sense")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Sense.blindsight)")
             Text("\(.blindsight, format: .sense(case: .lowercased))")
 
-            Text("Telepathy")
+            Text(verbatim: "Telepathy")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Telepathy.telepathy(range: 60))")
@@ -389,7 +389,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
             Divider()
 
-            Text("Habitat")
+            Text(verbatim: "Habitat")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Habitat.desert)")
@@ -397,13 +397,13 @@ public extension LocalizedStringKey.StringInterpolation {
             let habitat: Set<Habitat> = [.underdark, .planarAir]
             Text("\(habitat)")
 
-            Text("Resource")
+            Text(verbatim: "Resource")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Resource.resource("4d6 + 10"))")
             Text("\(Resource.value(2, formula: "coin toss"))")
 
-            Text("Treasure")
+            Text(verbatim: "Treasure")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Treasure.arcana)")
@@ -413,7 +413,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
             Divider()
 
-            Text("ArmorClass")
+            Text(verbatim: "ArmorClass")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(ArmorClass.ac(12))")
@@ -426,18 +426,18 @@ public extension LocalizedStringKey.StringInterpolation {
             ]
             Text("\(armorClass)")
 
-            Text("HitPoints")
+            Text(verbatim: "HitPoints")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(HitPoints.hp(DiceNotation(.d6, count: 4, modifier: 10)))")
 
-            Text("Movement")
+            Text(verbatim: "Movement")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Movement.fly)")
             Text("\(.fly, format: .movement(case: .lowercased))")
 
-            Text("Speed")
+            Text(verbatim: "Speed")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Speed.speed(30))")
@@ -446,19 +446,19 @@ public extension LocalizedStringKey.StringInterpolation {
 
             Divider()
 
-            Text("Condition")
+            Text(verbatim: "Condition")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Condition.blinded)")
             Text("\(.blinded, format: .condition(case: .lowercased))")
 
-            Text("Damage")
+            Text(verbatim: "Damage")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Damage.necrotic)")
             Text("\(.necrotic, format: .damage(case: .lowercased))")
 
-            Text("Susceptible")
+            Text(verbatim: "Susceptible")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Susceptible.susceptible([.condition(.blinded)]))")
@@ -486,7 +486,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
             Divider()
 
-            Text("Gear")
+            Text(verbatim: "Gear")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Gear(name: "Manacles", source: "XPHB"))")
@@ -499,7 +499,7 @@ public extension LocalizedStringKey.StringInterpolation {
             ]
             Text("\(gear)")
 
-            Text("Tool")
+            Text(verbatim: "Tool")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Tool.brewersSupplies)")
@@ -508,13 +508,13 @@ public extension LocalizedStringKey.StringInterpolation {
 
             Divider()
 
-            Text("Alignment")
+            Text(verbatim: "Alignment")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Alignment.chaoticGood)")
             Text("\(Alignment.chaoticGood, format: .alignment(case: .lowercased))")
 
-            Text("CreatureType")
+            Text(verbatim: "CreatureType")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(CreatureType.monstrosity)")
@@ -522,19 +522,19 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(.monstrosity, format: .creatureType(form: .plural))")
             Text("\(.monstrosity, format: .creatureType(case: .lowercased, form: .plural))")
 
-            Text("SidekickType")
+            Text(verbatim: "SidekickType")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(SidekickType.spellcaster)")
             Text("\(SidekickType.spellcaster, format: .sidekickType(case: .lowercased))")
 
-            Text("Size")
+            Text(verbatim: "Size")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Size.medium)")
             Text("\(.medium, format: .size(case: .lowercased))")
 
-            Text("Tag")
+            Text(verbatim: "Tag")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Tag("human"))")

@@ -34,9 +34,12 @@ struct Stat: View {
 #Preview {
     ScrollView {
         VStack(alignment: .leading) {
-            Stat("Armor Class", "12")
-            Stat("Languages",
-                 "Common, Draconic, Elvlish; understands Abyssal and Infernal but can't speak them; telepathy 60 ft.")
+            // Prevent preview text from appearing in string catalog.
+            let armorClass = String("12")
+            let languages = "Common, Draconic, Elvlish; understands Abyssal and Infernal but can't speak them; "
+                + "telepathy 60 ft."
+            Stat("Armor Class", "\(armorClass)")
+            Stat("Languages", "\(languages)")
         }
     }
     .textSelection(.enabled)
