@@ -140,6 +140,52 @@ struct DieRollableTests {
     }
 }
 
+struct DiceComparableTests {
+    static let ordered: [Dice] = [
+        .die(.d8, count: -2),
+        .die(.d6, count: -1),
+        .die(.d8, count: -1),
+        .modifier(-1),
+        .modifier(0),
+        .die(.d1),
+        .modifier(1),
+        .die(.d4),
+        .modifier(4),
+        .die(.d3, count: 2),
+        .die(.d6),
+        .die(.d4, count: 2),
+        .die(.d8),
+        .die(.d6, count: 2),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Dice) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Dice),
+        rhs: (offset: Int, element: Dice),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Dice) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
+}
+
 struct DiceDescriptionTests {
     @Test
     func `description returns count and die`() {
@@ -342,6 +388,49 @@ struct DiceNotationCodableTests {
         #expect(throws: DecodingError.self) {
             try JSONDecoder().decode(DiceNotation.self, from: #require(json.data(using: .utf8)))
         }
+    }
+}
+
+struct DiceNotationComparableTests {
+    static let ordered: [DiceNotation] = [
+        [],
+        [.modifier(1)],
+        [.die(.d4)],
+        [.die(.d4), .die(.d4)],
+        [.die(.d4), .modifier(4)],
+        [.die(.d4), .modifier(5)],
+        [.die(.d6)],
+        [.die(.d6), .modifier(1)],
+        [.die(.d4, count: 2)],
+        [.die(.d8)],
+        [.die(.d6, count: 2)],
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: DiceNotation) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: DiceNotation),
+        rhs: (offset: Int, element: DiceNotation),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: DiceNotation) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
     }
 }
 

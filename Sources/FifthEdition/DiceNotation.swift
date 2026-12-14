@@ -86,6 +86,21 @@ public enum Dice: Equatable, Hashable, Sendable {
     case modifier(Int)
 }
 
+extension Dice: Comparable {
+    public static func < (lhs: Self, rhs: Self) -> Bool {
+        if lhs.range.upperBound != rhs.range.upperBound {
+            lhs.range.upperBound < rhs.range.upperBound
+        } else {
+            switch (lhs, rhs) {
+            case let (.die(lhsDie, lhsCount), .die(rhsDie, rhsCount)):
+                if lhsDie != rhsDie { lhsDie < rhsDie } else { lhsCount < rhsCount }
+            case (.die, .modifier): true
+            default: false
+            }
+        }
+    }
+}
+
 extension Dice: CustomStringConvertible {
     public var description: String {
         switch self {
@@ -237,6 +252,12 @@ extension DiceNotation: ExpressibleByArrayLiteral, ExpressibleByStringLiteral {
         }
 
         self.init(dice)
+    }
+}
+
+extension DiceNotation: Comparable {
+    public static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.dice.lexicographicallyPrecedes(rhs.dice)
     }
 }
 
