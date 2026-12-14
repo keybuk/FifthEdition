@@ -21,8 +21,8 @@ extension Meta: Codable {
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(!dependencies.isEmpty ? dependencies : nil, forKey: .dependencies)
-        try container.encode(!internalCopies.isEmpty ? internalCopies : nil, forKey: .internalCopies)
-        try container.encode(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)
+        try container.encodeIfPresent(!dependencies.isEmpty ? dependencies : nil, forKey: .dependencies)
+        try container.encodeIfPresent(!internalCopies.isEmpty ? internalCopies : nil, forKey: .internalCopies)
+        try container.encodeIfPresent(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)
     }
 }
