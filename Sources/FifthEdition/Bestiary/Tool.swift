@@ -51,7 +51,17 @@ public extension Gear {
 
 extension Gear: Comparable {
     public static func < (lhs: Self, rhs: Self) -> Bool {
-        (lhs.displayName ?? lhs.name) < (rhs.displayName ?? rhs.name)
+        if (lhs.displayName ?? lhs.name) != (rhs.displayName ?? rhs.name) {
+            (lhs.displayName ?? lhs.name) < (rhs.displayName ?? rhs.name)
+        } else if lhs.name != rhs.name {
+            lhs.name < rhs.name
+        } else if lhs.displayName != rhs.displayName {
+            lhs.displayName == nil
+        } else if lhs.source != rhs.source {
+            lhs.source < rhs.source
+        } else {
+            lhs.quantity < rhs.quantity
+        }
     }
 }
 
