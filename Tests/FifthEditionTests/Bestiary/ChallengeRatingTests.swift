@@ -445,6 +445,16 @@ struct ProficiencyBonusCodableTests {
     }
 
     @Test
+    func `Proficiency bonus as large integer`() throws {
+        try testCodable(
+            json: """
+            "+1000"
+            """,
+            value: ProficiencyBonus.bonus(1000),
+        )
+    }
+
+    @Test
     func `Proficiency bonus as string`() throws {
         try testCodable(
             json: """

@@ -381,6 +381,16 @@ struct DiceNotationCodableTests {
     }
 
     @Test
+    func `DiceNotation encoded format has no grouping`() throws {
+        try testCodable(
+            json: """
+            "1000d6 + 1000"
+            """,
+            value: DiceNotation(.d6, count: 1000, modifier: 1000),
+        )
+    }
+
+    @Test
     func `DiceNotation throws error when formula not parseable`() {
         let json = """
         "coin toss"
@@ -1424,5 +1434,59 @@ struct DiceNotationRollableTests {
             .modifier(3),
         ])
         #expect(diceNotation.roll(using: &generator) == 7)
+    }
+}
+
+struct DiceNotationStringTests {
+    @Test
+    func `string returns die only`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+        ])
+        #expect(diceNotation.string == "4d6")
+    }
+
+    @Test
+    func `string returns die of negative count only`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: -4),
+        ])
+        #expect(diceNotation.string == "-4d6")
+    }
+
+    @Test
+    func `string returns modifier only`() {
+        let diceNotation = DiceNotation([
+            .modifier(10),
+        ])
+        #expect(diceNotation.string == "10")
+    }
+
+    @Test
+    func `string returns negative modifier only`() {
+        let diceNotation = DiceNotation([
+            .modifier(-10),
+        ])
+        #expect(diceNotation.string == "-10")
+    }
+
+    @Test
+    func `string returns mixed dice and modifiers`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 4),
+            .die(.d8, count: -2),
+            .modifier(10),
+            .modifier(-3),
+        ])
+        #expect(diceNotation.string == "4d6 - 2d8 + 10 - 3")
+    }
+
+    @Test
+    func `string returns large values without grouping`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 1000),
+            .modifier(1000),
+        ])
+        #expect(diceNotation.string == "1000d6 + 1000")
     }
 }

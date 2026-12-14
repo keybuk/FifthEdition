@@ -41,7 +41,7 @@ extension Creature.Resources: Codable {
             switch resource {
             case let .resource(diceNotation, value):
                 try container.encode(value ?? diceNotation.average, forKey: .value)
-                try container.encode(String(describing: diceNotation), forKey: .formula)
+                try container.encode(diceNotation, forKey: .formula)
             case let .value(value, formula: formula):
                 try container.encode(value, forKey: .value)
                 try container.encodeIfPresent(formula, forKey: .formula)
