@@ -53,8 +53,24 @@ extension ArmorClass: ExpressibleByIntegerLiteral, ExpressibleByStringLiteral {
 extension ArmorClass: Comparable {
     public static func < (lhs: Self, rhs: Self) -> Bool {
         switch (lhs, rhs) {
-        case let (.ac(lhsAc, _, _, _), .ac(rhsAc, _, _, _)):
-            lhsAc < rhsAc
+        case let (.ac(lhsAc, lhsFrom, lhsCondition, lhsInParens), .ac(rhsAc, rhsFrom, rhsCondition, rhsInParens)):
+            if lhsAc != rhsAc {
+                lhsAc < rhsAc
+            } else if lhsFrom != rhsFrom {
+                switch (lhsFrom, rhsFrom) {
+                case let (lhsFrom?, rhsFrom?): lhsFrom.lexicographicallyPrecedes(rhsFrom)
+                case (nil, _?): true
+                default: false
+                }
+            } else if lhsCondition != rhsCondition {
+                switch (lhsCondition, rhsCondition) {
+                case let (lhsCondition?, rhsCondition?): lhsCondition < rhsCondition
+                case (nil, _?): true
+                default: false
+                }
+            } else {
+                !lhsInParens && rhsInParens
+            }
         case let (.special(lhsSpecial), .special(rhsSpecial)):
             lhsSpecial < rhsSpecial
         case (_, .special): true
