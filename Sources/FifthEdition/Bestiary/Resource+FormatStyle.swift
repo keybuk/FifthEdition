@@ -202,12 +202,14 @@ public extension Resource.FormatStyle {
             case let .resource(notation, value):
                 AttributedString(
                     localized: "\(value ?? notation.average, format: .number.attributed) (\(notation, format: .diceNotation.attributed))",
+                    bundle: .module,
                     locale: style.locale,
                 )
             case let .value(value, nil):
                 value.formatted(.number.locale(style.locale).attributed)
             case let .value(value, formula):
                 AttributedString(localized: "\(value, format: .number.attributed) (\(formula!))",
+                                 bundle: .module,
                                  locale: style.locale)
             }
 

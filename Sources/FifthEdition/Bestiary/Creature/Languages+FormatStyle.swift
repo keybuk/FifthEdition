@@ -72,9 +72,9 @@ public extension Creature.Languages.FormatStyle {
             morphology.number = count == 1 ? .singular : .plural
 
             var attributed = if isPlus {
-                AttributedString(localized: " plus \(number) other language", locale: style.locale)
+                AttributedString(localized: " plus \(number) other language", bundle: .module, locale: style.locale)
             } else {
-                AttributedString(localized: "any \(number) language", locale: style.locale)
+                AttributedString(localized: "any \(number) language", bundle: .module, locale: style.locale)
             }
 
             attributed.inflect = InflectionRule(morphology: morphology)
@@ -131,16 +131,19 @@ public extension Creature.Languages.FormatStyle {
                 attributedUnderstood = if value.spoken.isEmpty {
                     AttributedString(
                         localized: "understands \(attributedUnderstood) but can't speak",
+                        bundle: .module,
                         locale: style.locale,
                     )
                 } else if value.understood.count > 1 || value.additionalUnderstoodCount != nil {
                     AttributedString(
                         localized: "understands \(attributedUnderstood) but can't speak them",
+                        bundle: .module,
                         locale: style.locale,
                     )
                 } else {
                     AttributedString(
                         localized: "understands \(attributedUnderstood) but can't speak it",
+                        bundle: .module,
                         locale: style.locale,
                     )
                 }

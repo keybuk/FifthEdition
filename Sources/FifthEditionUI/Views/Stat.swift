@@ -8,15 +8,17 @@
 import SwiftUI
 
 struct Stat: View {
+    private let bundle: Bundle?
     private let text: Text
     private let title: Text
 
     init(_ title: LocalizedStringKey,
          _ text: LocalizedStringKey,
          tableName: String? = nil,
-         bundle: Bundle? = nil,
+         bundle: Bundle? = .module,
          comment: StaticString? = nil)
     {
+        self.bundle = bundle
         self.title = Text(title, tableName: tableName, bundle: bundle, comment: comment)
             .fontWeight(.bold)
             .foregroundStyle(.tint)
@@ -24,7 +26,7 @@ struct Stat: View {
     }
 
     var body: some View {
-        Text("\(title) \(text)")
+        Text("\(title) \(text)", bundle: bundle)
             .hangingIndent(10)
     }
 }

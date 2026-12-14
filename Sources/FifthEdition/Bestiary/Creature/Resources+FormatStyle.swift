@@ -58,6 +58,7 @@ public extension Creature.Resources.FormatStyle {
                 .map { name, resource in
                     AttributedString(
                         localized: "\(name) \(resource, format: .resource.attributed)",
+                        bundle: .module,
                         locale: style.locale,
                     )
                 }

@@ -57,6 +57,7 @@ public extension Creature.Sense.FormatStyle {
             case let .sense(sense, range, note):
                 attributed = AttributedString(
                     localized: "\(sense, format: style.sense.attributed) \(range, format: .number.attributed) ft.",
+                    bundle: .module,
                     locale: style.locale,
                 )
 

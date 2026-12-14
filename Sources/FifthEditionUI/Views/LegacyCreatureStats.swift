@@ -39,27 +39,30 @@ public struct LegacyCreatureStats: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("\(creature.name)")
+            Text("\(creature.name)", bundle: .module)
                 .font(.title.lowercaseSmallCaps())
                 .fontDesign(.serif)
                 .fontWeight(.semibold)
                 .foregroundStyle(.tint)
 
             let sidekick = if let sidekick = creature.sidekick, sidekick.level != nil || !sidekick.isHidden {
-                Text("\(sidekick, format: .sidekick(case: .lowercased)); ")
+                Text("\(sidekick, format: .sidekick(case: .lowercased)); ", bundle: .module)
             } else {
-                Text("")
+                Text("", bundle: .module)
             }
 
             let alignment = if !creature.alignment.isEmpty {
-                Text(", \(creature.alignment, format: .alignments(case: .lowercased))")
+                Text(", \(creature.alignment, format: .alignments(case: .lowercased))", bundle: .module)
             } else {
-                Text("")
+                Text("", bundle: .module)
             }
 
-            Text("\(sidekick)\(creature.size) \(creature.type, format: .types(case: .lowercased))\(alignment)")
-                .foregroundStyle(Color.primary)
-                .italic()
+            Text(
+                "\(sidekick)\(creature.size) \(creature.type, format: .types(case: .lowercased))\(alignment)",
+                bundle: .module,
+            )
+            .foregroundStyle(Color.primary)
+            .italic()
 
             Divider()
                 .background(.tint)

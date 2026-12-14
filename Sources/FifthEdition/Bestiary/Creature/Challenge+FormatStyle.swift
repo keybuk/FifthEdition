@@ -79,16 +79,18 @@ public extension Creature.Challenge.FormatStyle {
                 attributed = if let challengeRating = value.encounter?.challengeRating {
                     challengeRating.formatted(.challengeRating.locale(style.locale).attributed)
                 } else {
-                    AttributedString(localized: "None", locale: style.locale)
+                    AttributedString(localized: "None", bundle: .module, locale: style.locale)
                 }
 
                 let encounterXP = value.encounter.flatMap(ExperiencePoints.init) ?? 0
                 let xpPart = [
                     AttributedString(localized: "XP \(encounterXP, format: .experiencePoints.attributed)",
+                                     bundle: .module,
                                      locale: style.locale),
                     value.lair.map { xp in
                         AttributedString(
                             localized: "\(xp, format: style.encounter.attributed) in lair",
+                            bundle: .module,
                             locale: style.locale,
                         )
                     },
@@ -96,6 +98,7 @@ public extension Creature.Challenge.FormatStyle {
                         .map { xp in
                             AttributedString(
                                 localized: "\(xp, format: style.encounter.attributed) when part of a coven",
+                                bundle: .module,
                                 locale: style.locale,
                             )
                         },
@@ -107,18 +110,24 @@ public extension Creature.Challenge.FormatStyle {
                     .flatMap(ProficiencyBonus.init)
                 {
                     AttributedString(localized: "; PB \(proficiencyBonus, format: .proficiencyBonus.attributed)",
+                                     bundle: .module,
                                      locale: style.locale)
                 } else {
                     AttributedString()
                 }
 
-                attributed += AttributedString(localized: " (\(xpPart)\(pbPart))", locale: style.locale)
+                attributed += AttributedString(
+                    localized: " (\(xpPart)\(pbPart))",
+                    bundle: .module,
+                    locale: style.locale,
+                )
             case .expanded:
                 attributed = [
                     value.encounter
                         .map { cr in
                             AttributedString(
                                 localized: "\(cr, format: style.encounter.attributed)",
+                                bundle: .module,
                                 locale: style.locale,
                             )
                         },
@@ -126,6 +135,7 @@ public extension Creature.Challenge.FormatStyle {
                         .map { cr in
                             AttributedString(
                                 localized: "\(cr, format: style.encounter.attributed) when encountered in lair",
+                                bundle: .module,
                                 locale: style.locale,
                             )
                         },
@@ -133,6 +143,7 @@ public extension Creature.Challenge.FormatStyle {
                         .map { cr in
                             AttributedString(
                                 localized: "\(cr, format: style.encounter.attributed) when part of a coven",
+                                bundle: .module,
                                 locale: style.locale,
                             )
                         },
@@ -250,6 +261,7 @@ public extension Creature.Challenge.Encounter.FormatStyle {
 
                     attributed += AttributedString(
                         localized: "(\(experiencePoints, format: .experiencePoints.attributed) XP)",
+                        bundle: .module,
                         locale: style.locale,
                     )
                 }

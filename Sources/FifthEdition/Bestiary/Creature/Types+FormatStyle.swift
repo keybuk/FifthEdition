@@ -103,6 +103,7 @@ public extension Creature.Types.FormatStyle {
                 attributed +=
                     AttributedString(
                         localized: "swarm of \(swarmSize, format: style.size.attributed) ",
+                        bundle: .module,
                         locale: style.locale,
                     )
             }
@@ -245,8 +246,10 @@ public extension Creature.Sidekick.FormatStyle {
 
                 let ordinal = formatter.string(from: level as NSNumber) ?? level.formatted(.number)
                 var attributedLevel = switch style.case {
-                case .capitalized: AttributedString(localized: "\(ordinal)-Level", locale: style.locale)
-                case .lowercased: AttributedString(localized: "\(ordinal)-level", locale: style.locale)
+                case .capitalized:
+                    AttributedString(localized: "\(ordinal)-Level", bundle: .module, locale: style.locale)
+                case .lowercased:
+                    AttributedString(localized: "\(ordinal)-level", bundle: .module, locale: style.locale)
                 }
                 attributedLevel.creature.sidekickLevel = level
                 attributed += attributedLevel
@@ -259,6 +262,7 @@ public extension Creature.Sidekick.FormatStyle {
 
                 attributed += AttributedString(
                     localized: "\(type, format: style.sidekickType.attributed)",
+                    bundle: .module,
                     locale: style.locale,
                 )
                 if !value.tags.isEmpty {
