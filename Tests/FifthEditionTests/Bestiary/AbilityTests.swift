@@ -9,6 +9,26 @@ import Foundation
 import Testing
 @testable import FifthEdition
 
+struct AbilityAbbreviationTests {
+    @Test(arguments: [
+        (Ability.strength, "str"),
+        (Ability.dexterity, "dex"),
+        (Ability.constitution, "con"),
+        (Ability.intelligence, "int"),
+        (Ability.wisdom, "wis"),
+        (Ability.charisma, "cha"),
+    ])
+    func `Ability has three-letter abbreviation`(ability: Ability, abbreviation: String) {
+        #expect(ability.abbreviation == abbreviation)
+        #expect(Ability(abbreviation: abbreviation) == ability)
+    }
+
+    @Test(arguments: ["", "st", "strength", "STR", "luc"])
+    func `Unknown abbreviation is not an ability`(abbreviation: String) {
+        #expect(Ability(abbreviation: abbreviation) == nil)
+    }
+}
+
 struct AbilityCodableTests {
     @Test(arguments: Ability.allCases)
     func `Ability encodes rawValue`(ability: Ability) throws {
@@ -18,6 +38,26 @@ struct AbilityCodableTests {
             """,
             value: ability,
         )
+    }
+
+    @Test
+    func `Ability as an abbreviation`() throws {
+        try testCodable(
+            json: """
+            "dex"
+            """,
+            value: Ability.dexterity,
+            configuration: .abbreviated,
+        )
+    }
+
+    @Test
+    func `Unknown abbreviation`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Ability.self, from: Data("""
+            "luc"
+            """.utf8), configuration: .abbreviated)
+        }
     }
 }
 
