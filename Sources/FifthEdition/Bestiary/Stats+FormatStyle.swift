@@ -53,7 +53,7 @@ public extension ArmorClass.FormatStyle {
                     attributed += " "
                     attributed += from
                         .map { AttributedString($0) }
-                        .formatted(.group(style: .list(type: .and, width: .narrow).locale(style.locale)))
+                        .formatted(.group(style: .list(type: .and, width: .narrow)).locale(style.locale))
                 }
 
                 if let condition {
@@ -63,7 +63,7 @@ public extension ArmorClass.FormatStyle {
                 }
 
                 if inParens {
-                    attributed = attributed.formatted(.group(type: .parens))
+                    attributed = attributed.formatted(.group(type: .parens).locale(style.locale))
                 }
             case let .special(special):
                 attributed = AttributedString(special)

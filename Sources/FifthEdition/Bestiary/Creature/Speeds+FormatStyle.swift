@@ -61,10 +61,10 @@ public extension Creature.Speeds.FormatStyle {
                 .map { movement, speeds in
                     if movement == .walk {
                         speeds.formatted(.list(
-                            memberStyle: .speed.locale(style.locale).attributed,
+                            memberStyle: .speed.attributed,
                             type: .and,
                             width: .narrow,
-                        ))
+                        ).locale(style.locale))
                     } else {
                         AttributedString(
                             localized: "\(movement, format: style.movement.attributed) \(speeds, format: .list(memberStyle: .speed.attributed, type: .and, width: .narrow))",

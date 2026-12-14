@@ -69,6 +69,17 @@ struct AttributedListFormatStyleTests {
     }
 
     @Test
+    func `format(_:) uses locale for list and value formatter`() {
+        let formatter: AttributedListFormatStyle<IntegerFormatStyle<Int>.Attributed, [Int]> = .list(
+            memberStyle: IntegerFormatStyle<Int>().attributed,
+            type: .and,
+        ).locale(Locale(identifier: "de_DE"))
+        let formatted = formatter.format([1234, 5678])
+
+        #expect(String(formatted.characters) == "1.234 und 5.678")
+    }
+
+    @Test
     func `list(type:) returns attributed formatter`() throws {
         var attributed: [AttributedString] = [
             "dndbeyond",
