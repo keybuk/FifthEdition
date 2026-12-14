@@ -14,6 +14,45 @@ struct AlignmentComparableTests {
     func `Alignment smaller than next`(a: Alignment, b: Alignment) {
         #expect(a < b)
     }
+
+    static let ordered: [Alignment] = [
+        .lawfulGood,
+        .lawfulNeutral,
+        .lawfulEvil,
+        .neutralGood,
+        .neutral,
+        .neutralEvil,
+        .chaoticGood,
+        .chaoticNeutral,
+        .chaoticEvil,
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Alignment) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Alignment),
+        rhs: (offset: Int, element: Alignment),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Alignment) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct AlignmentFormatStyleTests {
@@ -590,6 +629,46 @@ struct SizeComparableTests {
     func `Size smaller than next`(a: Size, b: Size) {
         #expect(a < b)
     }
+
+    static let ordered: [Size] = [
+        .fine,
+        .diminutive,
+        .tiny,
+        .small,
+        .medium,
+        .large,
+        .huge,
+        .gargantuan,
+        .colossal,
+        .varies,
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Size) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Size),
+        rhs: (offset: Int, element: Size),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Size) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct SizeFormatStyleTests {
@@ -671,6 +750,40 @@ struct TagComparableTests {
     @Test
     func `Tag compare ignoring hidden prefix`() {
         #expect(Tag("devil") < Tag("elf", prefix: "drow", isHidden: true))
+    }
+
+    static let ordered: [FifthEdition.Tag] = [
+        Tag("human", prefix: "chondathan"),
+        Tag("devil"),
+        Tag("elf", prefix: "drow", isHidden: true),
+        Tag("fiend"),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: FifthEdition.Tag) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: FifthEdition.Tag),
+        rhs: (offset: Int, element: FifthEdition.Tag),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: FifthEdition.Tag) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
     }
 }
 

@@ -42,6 +42,42 @@ struct AbilityComparableTests {
     func `Ability smaller than next`(a: Ability, b: Ability) {
         #expect(a < b)
     }
+
+    static let ordered: [Ability] = [
+        .strength,
+        .dexterity,
+        .constitution,
+        .intelligence,
+        .wisdom,
+        .charisma,
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Ability) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Ability),
+        rhs: (offset: Int, element: Ability),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Ability) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct AbilityFormatStyleTests {
@@ -172,6 +208,42 @@ struct AbilityModifierComparableTests {
     @Test
     func `modifier(:_) compares less than special(:_)`() {
         #expect(AbilityModifier.modifier(2) < AbilityModifier.special("1"))
+    }
+
+    static let ordered: [AbilityModifier] = [
+        .modifier(-1),
+        .modifier(0),
+        .modifier(2),
+        .modifier(4),
+        .special("a"),
+        .special("b"),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: AbilityModifier) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: AbilityModifier),
+        rhs: (offset: Int, element: AbilityModifier),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: AbilityModifier) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
     }
 }
 
@@ -356,6 +428,42 @@ struct AbilityScoreComparableTests {
     @Test
     func `score(:_) compares less than special(:_)`() {
         #expect(AbilityScore.score(12) < AbilityScore.special("12"))
+    }
+
+    static let ordered: [AbilityScore] = [
+        .score(1),
+        .score(10),
+        .score(15),
+        .score(20),
+        .special("a"),
+        .special("b"),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: AbilityScore) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: AbilityScore),
+        rhs: (offset: Int, element: AbilityScore),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: AbilityScore) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
     }
 }
 
@@ -563,6 +671,41 @@ struct PassiveComparableTests {
     @Test
     func `passive(:_) compares less than special(:_)`() {
         #expect(Passive.passive(15) < Passive.special("10"))
+    }
+
+    static let ordered: [Passive] = [
+        .passive(5),
+        .passive(10),
+        .passive(15),
+        .special("a"),
+        .special("b"),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Passive) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Passive),
+        rhs: (offset: Int, element: Passive),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Passive) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
     }
 }
 

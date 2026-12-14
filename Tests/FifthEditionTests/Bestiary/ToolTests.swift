@@ -60,6 +60,39 @@ struct GearComparableTests {
             source: "XPHB",
         ))
     }
+
+    static let ordered: [Gear] = [
+        Gear(name: "Breastplate", source: "XPHB"),
+        Gear(name: "Manacles", source: "XPHB", displayName: "Leather Cuffs"),
+        Gear(name: "Longbow", source: "XPHB", quantity: 2),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Gear) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Gear),
+        rhs: (offset: Int, element: Gear),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Gear) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct GearFormatStyleTests {

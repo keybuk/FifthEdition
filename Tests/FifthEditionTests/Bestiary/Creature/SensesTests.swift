@@ -60,6 +60,43 @@ struct CreatureSenseComparableTests {
     func `sense(:_) compares less than special(:_)`() {
         #expect(Creature.Sense.sense(.blindsight, range: 60, note: nil) < Creature.Sense.special("a"))
     }
+
+    static let ordered: [Creature.Sense] = [
+        .sense(.blindsight, range: 60),
+        .sense(.darkvision, range: 120, note: "a"),
+        .sense(.superiorDarkvision, range: 120),
+        .sense(.tremorsense, range: 30),
+        .sense(.truesight, range: 60),
+        .special("a"),
+        .special("b"),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Creature.Sense) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Creature.Sense),
+        rhs: (offset: Int, element: Creature.Sense),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Creature.Sense) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct CreatureSenseFormatStyleTests {
