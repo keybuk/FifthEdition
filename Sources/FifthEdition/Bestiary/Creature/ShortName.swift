@@ -22,7 +22,8 @@ extension Creature {
         if isNamedCreature {
             shortNamePart
         } else {
-            "the \(shortNamePart.localizedLowercase)"
+            // Lowercasing of English name not localized.
+            "the \(shortNamePart.lowercased())"
         }
     }
 

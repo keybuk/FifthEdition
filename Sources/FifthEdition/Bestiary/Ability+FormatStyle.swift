@@ -96,10 +96,11 @@ public extension Ability.FormatStyle {
             case .short: String(value.rawValue.prefix(3))
             }
 
+            // Capitalization of English game term not localized.
             var attributed = switch style.case {
-            case .capitalized: AttributedString(rawValue.capitalized(with: style.locale))
-            case .lowercased: AttributedString(rawValue.lowercased(with: style.locale))
-            case .uppercased: AttributedString(rawValue.uppercased(with: style.locale))
+            case .capitalized: AttributedString(rawValue.capitalized)
+            case .lowercased: AttributedString(rawValue.lowercased())
+            case .uppercased: AttributedString(rawValue.uppercased())
             }
 
             attributed.ability = value
@@ -421,9 +422,10 @@ public extension Skill.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Skill) -> AttributedString {
+            // Capitalization of English game term not localized.
             var attributed = switch style.case {
-            case .capitalized: AttributedString(value.rawValue.capitalized(with: style.locale))
-            case .lowercased: AttributedString(value.rawValue.lowercased(with: style.locale))
+            case .capitalized: AttributedString(value.rawValue.capitalized)
+            case .lowercased: AttributedString(value.rawValue.lowercased())
             }
 
             attributed.skill = value
