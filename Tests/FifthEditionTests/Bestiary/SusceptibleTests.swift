@@ -46,6 +46,17 @@ struct ConditionFormatStyleTests {
     }
 
     @Test(arguments: Condition.allCases)
+    func `condition() capitalizes name in English for other locales`(condition: Condition) {
+        let formatter = Condition.FormatStyle().locale(Locale(identifier: "tr_TR"))
+        let description = formatter.format(condition)
+        #expect(description == condition.rawValue.capitalized)
+
+        let attributed = formatter.attributed.format(condition)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.condition == condition)
+    }
+
+    @Test(arguments: Condition.allCases)
     func `condition(case:) formats lowercased name`(condition: Condition) {
         let formatter = Condition.FormatStyle(case: .lowercased).locale(Self.locale)
         let description = formatter.format(condition)

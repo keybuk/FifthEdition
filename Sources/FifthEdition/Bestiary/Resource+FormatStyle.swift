@@ -44,7 +44,8 @@ public extension Habitat.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Habitat) -> AttributedString {
-            var attributed = AttributedString(value.rawValue.capitalized(with: style.locale))
+            // Capitalization of English game term not localized.
+            var attributed = AttributedString(value.rawValue.capitalized)
 
             attributed.habitat = value
             return attributed
@@ -280,7 +281,8 @@ public extension Treasure.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Treasure) -> AttributedString {
-            var attributed = AttributedString(value.rawValue.capitalized(with: style.locale))
+            // Capitalization of English game term not localized.
+            var attributed = AttributedString(value.rawValue.capitalized)
 
             attributed.treasure = value
             return attributed

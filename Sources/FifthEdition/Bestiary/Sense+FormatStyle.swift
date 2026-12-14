@@ -68,9 +68,10 @@ public extension Language.FormatStyle {
             var attributed = // switch value {
                 // case .other: AttributedString(value.rawValue)
                 // default:
+                // Capitalization of English game term not localized.
                 switch style.case {
-                case .capitalized: AttributedString(value.rawValue.capitalized(with: style.locale))
-                case .lowercased: AttributedString(value.rawValue.lowercased(with: style.locale))
+                case .capitalized: AttributedString(value.rawValue.capitalized)
+                case .lowercased: AttributedString(value.rawValue.lowercased())
                 }
 //            }
 
@@ -166,9 +167,10 @@ public extension Sense.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Sense) -> AttributedString {
+            // Capitalization of English game term not localized.
             var attributed = switch style.case {
-            case .capitalized: AttributedString(value.rawValue.capitalized(with: style.locale))
-            case .lowercased: AttributedString(value.rawValue.lowercased(with: style.locale))
+            case .capitalized: AttributedString(value.rawValue.capitalized)
+            case .lowercased: AttributedString(value.rawValue.lowercased())
             }
 
             attributed.sense = value

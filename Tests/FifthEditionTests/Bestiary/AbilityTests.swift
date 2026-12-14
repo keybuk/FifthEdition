@@ -95,6 +95,28 @@ struct AbilityFormatStyleTests {
     }
 
     @Test(arguments: Ability.allCases)
+    func `ability() capitalizes rawValue in English for other locales`(ability: Ability) {
+        let formatter = Ability.FormatStyle().locale(Locale(identifier: "tr_TR"))
+        let description = formatter.format(ability)
+        #expect(description == ability.rawValue.capitalized)
+
+        let attributed = formatter.attributed.format(ability)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.ability == ability)
+    }
+
+    @Test(arguments: Ability.allCases)
+    func `ability(case:) uppercases rawValue in English for other locales`(ability: Ability) {
+        let formatter = Ability.FormatStyle(case: .uppercased).locale(Locale(identifier: "tr_TR"))
+        let description = formatter.format(ability)
+        #expect(description == ability.rawValue.uppercased())
+
+        let attributed = formatter.attributed.format(ability)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.ability == ability)
+    }
+
+    @Test(arguments: Ability.allCases)
     func `ability(case:) formats lowercased rawValue`(ability: Ability) {
         let formatter = Ability.FormatStyle(case: .lowercased).locale(Self.locale)
         let description = formatter.format(ability)
@@ -862,6 +884,17 @@ struct SkillFormatStyleTests {
         let formatter = Skill.FormatStyle().locale(Self.locale)
         let description = formatter.format(skill)
         #expect(description == skill.rawValue.capitalized(with: Self.locale))
+
+        let attributed = formatter.attributed.format(skill)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.skill == skill)
+    }
+
+    @Test(arguments: Skill.allCases)
+    func `skill() capitalizes name in English for other locales`(skill: Skill) {
+        let formatter = Skill.FormatStyle().locale(Locale(identifier: "tr_TR"))
+        let description = formatter.format(skill)
+        #expect(description == skill.rawValue.capitalized)
 
         let attributed = formatter.attributed.format(skill)
         #expect(String(attributed.characters) == description)

@@ -65,9 +65,10 @@ public extension Alignment.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Alignment) -> AttributedString {
+            // Capitalization of English game term not localized.
             var attributed = switch style.case {
-            case .capitalized: AttributedString(value.rawValue.capitalized(with: style.locale))
-            case .lowercased: AttributedString(value.rawValue.lowercased(with: style.locale))
+            case .capitalized: AttributedString(value.rawValue.capitalized)
+            case .lowercased: AttributedString(value.rawValue.lowercased())
             }
 
             attributed.alignment = value
@@ -153,9 +154,10 @@ public extension Alignment.ListFormatStyle {
             }
 
             return if let rawValue {
+                // Capitalization of English game term not localized.
                 switch style.memberStyle.case {
-                case .capitalized: AttributedString(rawValue.capitalized(with: style.locale))
-                case .lowercased: AttributedString(rawValue.lowercased(with: style.locale))
+                case .capitalized: AttributedString(rawValue.capitalized)
+                case .lowercased: AttributedString(rawValue.lowercased())
                 }
             } else {
                 value
@@ -282,9 +284,10 @@ public extension CreatureType.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: CreatureType) -> AttributedString {
+            // Capitalization of English game term not localized.
             var attributed = switch style.case {
-            case .capitalized: AttributedString(value.rawValue.capitalized(with: style.locale))
-            case .lowercased: AttributedString(value.rawValue.lowercased(with: style.locale))
+            case .capitalized: AttributedString(value.rawValue.capitalized)
+            case .lowercased: AttributedString(value.rawValue.lowercased())
             }
 
             switch style.form {
@@ -396,9 +399,10 @@ public extension SidekickType.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: SidekickType) -> AttributedString {
+            // Capitalization of English game term not localized.
             var attributed = switch style.case {
-            case .capitalized: AttributedString(value.rawValue.capitalized(with: style.locale))
-            case .lowercased: AttributedString(value.rawValue.lowercased(with: style.locale))
+            case .capitalized: AttributedString(value.rawValue.capitalized)
+            case .lowercased: AttributedString(value.rawValue.lowercased())
             }
 
             attributed.sidekickType = value
@@ -493,9 +497,10 @@ public extension Size.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Size) -> AttributedString {
+            // Capitalization of English game term not localized.
             var attributed = switch style.case {
-            case .capitalized: AttributedString(value.rawValue.capitalized(with: style.locale))
-            case .lowercased: AttributedString(value.rawValue.lowercased(with: style.locale))
+            case .capitalized: AttributedString(value.rawValue.capitalized)
+            case .lowercased: AttributedString(value.rawValue.lowercased())
             }
 
             attributed.size = value
@@ -590,15 +595,17 @@ public extension Tag.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Tag) -> AttributedString {
+            // Capitalization of English game term not localized.
             var attributed = switch style.case {
-            case .capitalized: AttributedString(value.tag.capitalized(with: style.locale))
-            case .lowercased: AttributedString(value.tag.lowercased(with: style.locale))
+            case .capitalized: AttributedString(value.tag.capitalized)
+            case .lowercased: AttributedString(value.tag.lowercased())
             }
 
             if let prefix = value.prefix, !value.isPrefixHidden {
+                // Capitalization of English game term not localized.
                 attributed = switch style.case {
-                case .capitalized: AttributedString(prefix.capitalized(with: style.locale)) + " " + attributed
-                case .lowercased: AttributedString(prefix.lowercased(with: style.locale)) + " " + attributed
+                case .capitalized: AttributedString(prefix.capitalized) + " " + attributed
+                case .lowercased: AttributedString(prefix.lowercased()) + " " + attributed
                 }
             }
 

@@ -46,6 +46,17 @@ struct LanguageFormatStyleTests {
     }
 
     @Test(arguments: Language.allCases)
+    func `language() capitalizes name in English for other locales`(language: Language) {
+        let formatter = Language.FormatStyle().locale(Locale(identifier: "tr_TR"))
+        let description = formatter.format(language)
+        #expect(description == language.rawValue.capitalized)
+
+        let attributed = formatter.attributed.format(language)
+        #expect(String(attributed.characters) == description)
+        #expect(attributed.language == language)
+    }
+
+    @Test(arguments: Language.allCases)
     func `language(case:) formats lowercased name`(language: Language) {
         let formatter = Language.FormatStyle(case: .lowercased).locale(Self.locale)
         let description = formatter.format(language)

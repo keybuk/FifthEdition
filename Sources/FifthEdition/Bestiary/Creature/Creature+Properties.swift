@@ -25,6 +25,7 @@ public extension Creature {
 
     /// Returns the uid used to reference this creature.
     var uid: String {
-        "\(name.localizedLowercase)|\(source.localizedLowercase)"
+        // Lowercasing of English name and source not localized.
+        "\(name.lowercased())|\(source.lowercased())"
     }
 }

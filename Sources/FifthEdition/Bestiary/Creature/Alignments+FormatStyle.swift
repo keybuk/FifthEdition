@@ -85,18 +85,20 @@ public extension Creature.Alignment.FormatStyle {
                 }
 
                 if let note {
+                    // Capitalization of English game term not localized.
                     let note = switch style.case {
-                    case .capitalized: AttributedString(note.capitalized(with: style.locale))
-                    case .lowercased: AttributedString(note.lowercased(with: style.locale))
+                    case .capitalized: AttributedString(note.capitalized)
+                    case .lowercased: AttributedString(note.lowercased())
                     }
 
                     attributed += " "
                     attributed += note.formatted(.group().locale(style.locale))
                 }
             case let .special(special):
+                // Capitalization of English game term not localized.
                 attributed = switch style.case {
-                case .capitalized: AttributedString(special.capitalized(with: style.locale))
-                case .lowercased: AttributedString(special.lowercased(with: style.locale))
+                case .capitalized: AttributedString(special.capitalized)
+                case .lowercased: AttributedString(special.lowercased())
                 }
             }
 
@@ -212,9 +214,10 @@ public extension Creature.Alignments.FormatStyle {
                 .formatted(.list(memberStyle: style.alignment.attributed, type: .or).locale(style.locale))
 
             if let prefix = value.prefix {
+                // Capitalization of English game term not localized.
                 attributed = switch style.case {
-                case .capitalized: AttributedString(prefix.capitalized(with: style.locale)) + attributed
-                case .lowercased: AttributedString(prefix.lowercased(with: style.locale)) + attributed
+                case .capitalized: AttributedString(prefix.capitalized) + attributed
+                case .lowercased: AttributedString(prefix.lowercased()) + attributed
                 }
             }
 

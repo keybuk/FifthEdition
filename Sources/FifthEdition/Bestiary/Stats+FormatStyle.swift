@@ -337,9 +337,10 @@ public extension Movement.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Movement) -> AttributedString {
+            // Capitalization of English game term not localized.
             var attributed = switch style.case {
-            case .capitalized: AttributedString(value.rawValue.capitalized(with: style.locale))
-            case .lowercased: AttributedString(value.rawValue.lowercased(with: style.locale))
+            case .capitalized: AttributedString(value.rawValue.capitalized)
+            case .lowercased: AttributedString(value.rawValue.lowercased())
             }
 
             attributed.movement = value
