@@ -134,7 +134,11 @@ extension HitPoints: Comparable {
                 !lhsIsTemporary && rhsIsTemporary
             }
         case let (.hp(lhsHp, lhsGiven, _), .other(rhsHp, _, _)):
-            (lhsGiven ?? lhsHp.average) <= rhsHp
+            if (lhsGiven ?? lhsHp.average) != rhsHp {
+                (lhsGiven ?? lhsHp.average) < rhsHp
+            } else {
+                true
+            }
         case let (.other(lhsHp, _, _), .hp(rhsHp, rhsGiven, _)):
             lhsHp < (rhsGiven ?? rhsHp.average)
         case let (.special(lhsSpecial, lhsIsTemporary), .special(rhsSpecial, rhsIsTemporary)):
