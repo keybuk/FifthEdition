@@ -14,6 +14,46 @@ struct DieComparableTests {
     func `Die compares smaller by next`(a: Die, b: Die) {
         #expect(a < b)
     }
+
+    static let ordered: [Die] = [
+        .d1,
+        .d2,
+        .d3,
+        .d4,
+        .d6,
+        .d8,
+        .d10,
+        .d12,
+        .d20,
+        .d100,
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Die) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Die),
+        rhs: (offset: Int, element: Die),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Die) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct DieDescriptionTests {

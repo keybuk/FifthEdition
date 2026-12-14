@@ -97,6 +97,41 @@ struct ArmorClassComparableTests {
     func `ac(:_) compares less than special(:_)`() {
         #expect(ArmorClass.ac(11) < ArmorClass.special("12"))
     }
+
+    static let ordered: [ArmorClass] = [
+        .ac(11),
+        .ac(12, from: ["natural armor"]),
+        .ac(13, condition: "with mage armor", inParens: true),
+        .special("a"),
+        .special("b"),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: ArmorClass) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: ArmorClass),
+        rhs: (offset: Int, element: ArmorClass),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: ArmorClass) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct ArmorClassFormatStyleTests {
@@ -411,6 +446,44 @@ struct HitPointsComparableTests {
     func `other(:_) compares less than special(:_)`() {
         #expect(HitPoints.other(1, formula: "coin toss") < HitPoints.special("1"))
     }
+
+    static let ordered: [HitPoints] = [
+        .other(10, formula: "coin toss"),
+        .hp(DiceNotation(.d6, count: 4, modifier: 10), given: 14),
+        .other(15, formula: "coin toss"),
+        .hp(DiceNotation(.d6, count: 4, modifier: 10)),
+        .other(25, formula: "coin toss", isTemporary: true),
+        .hp(DiceNotation(.d8, count: 4, modifier: 10)),
+        .special("a"),
+        .special("b"),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: HitPoints) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: HitPoints),
+        rhs: (offset: Int, element: HitPoints),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: HitPoints) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct HitPointsFormatStyleTests {
@@ -524,6 +597,41 @@ struct MovementComparableTests {
     func `Movement smaller than next`(a: Movement, b: Movement) {
         #expect(a < b)
     }
+
+    static let ordered: [Movement] = [
+        .walk,
+        .burrow,
+        .climb,
+        .fly,
+        .swim,
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Movement) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Movement),
+        rhs: (offset: Int, element: Movement),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Movement) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct MovementFormatStyleTests {
@@ -601,6 +709,40 @@ struct SpeedComparableTests {
     @Test
     func `speed(:_) compares less than walkingSpeed`() {
         #expect(Speed.speed(30) < Speed.walkingSpeed)
+    }
+
+    static let ordered: [Speed] = [
+        .speed(0),
+        .speed(30),
+        .speed(35, condition: "a"),
+        .walkingSpeed,
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Speed) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Speed),
+        rhs: (offset: Int, element: Speed),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Speed) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
     }
 }
 

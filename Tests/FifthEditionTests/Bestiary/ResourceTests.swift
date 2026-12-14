@@ -178,6 +178,42 @@ struct ResourceComparableTests {
         #expect(Resource.value(10, formula: "coin toss") <
             Resource.resource(DiceNotation(.d6, count: 4, modifier: 10), value: 14))
     }
+
+    static let ordered: [Resource] = [
+        .value(10),
+        .resource(DiceNotation(.d6, count: 4, modifier: 10), value: 14),
+        .value(15, formula: "coin toss"),
+        .resource(DiceNotation(.d6, count: 4, modifier: 10)),
+        .value(25, formula: "coin toss"),
+        .resource(DiceNotation(.d8, count: 4, modifier: 10)),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Resource) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Resource),
+        rhs: (offset: Int, element: Resource),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Resource) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct ResourceFormatStyleTests {

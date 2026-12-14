@@ -76,6 +76,45 @@ struct ChallengeRatingComparableTests {
     func `challengeRating(:_) compares less than special(:_)`() {
         #expect(ChallengeRating.cr(2) < ChallengeRating.special("1"))
     }
+
+    static let ordered: [ChallengeRating] = [
+        .cr(0),
+        .cr(1 / 8),
+        .cr(1 / 4),
+        .cr(1 / 2),
+        .cr(1),
+        .cr(2),
+        .cr(30),
+        .special("a"),
+        .special("b"),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: ChallengeRating) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: ChallengeRating),
+        rhs: (offset: Int, element: ChallengeRating),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: ChallengeRating) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct ChallengeRatingDescriptionTests {
@@ -238,6 +277,40 @@ struct ExperiencePointsComparableTests {
     func `xp(:_) compare by value`() {
         #expect(ExperiencePoints.xp(100) < ExperiencePoints.xp(200))
     }
+
+    static let ordered: [ExperiencePoints] = [
+        .xp(0),
+        .xp(10),
+        .xp(100),
+        .xp(200),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: ExperiencePoints) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: ExperiencePoints),
+        rhs: (offset: Int, element: ExperiencePoints),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: ExperiencePoints) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct ExperiencePointsDescriptionTests {
@@ -396,6 +469,41 @@ struct ProficiencyBonusComparableTests {
     @Test
     func `bonus(:_) compares less than special(:_)`() {
         #expect(ProficiencyBonus.bonus(2) < ProficiencyBonus.special("1"))
+    }
+
+    static let ordered: [ProficiencyBonus] = [
+        .bonus(2),
+        .bonus(3),
+        .bonus(4),
+        .special("a"),
+        .special("b"),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: ProficiencyBonus) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: ProficiencyBonus),
+        rhs: (offset: Int, element: ProficiencyBonus),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: ProficiencyBonus) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
     }
 }
 

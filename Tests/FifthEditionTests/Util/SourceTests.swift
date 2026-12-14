@@ -45,6 +45,41 @@ struct PageComparableTests {
     func `numeral(:_) compares less than number(:_)`() {
         #expect(Page.numeral("a") < Page.number(10))
     }
+
+    static let ordered: [Page] = [
+        .numeral("a"),
+        .numeral("b"),
+        .number(1),
+        .number(10),
+        .number(11),
+    ]
+
+    @Test(arguments: ordered)
+    func `Value does not compare less than itself`(value: Page) {
+        #expect(!(value < value))
+    }
+
+    @Test(arguments: Array(ordered.enumerated()), Array(ordered.enumerated()))
+    func `Value compares less than only those after it`(
+        lhs: (offset: Int, element: Page),
+        rhs: (offset: Int, element: Page),
+    ) {
+        #expect((lhs.element < rhs.element) == (lhs.offset < rhs.offset))
+    }
+
+    @Test(arguments: ordered)
+    func `Comparison is transitive`(a: Page) {
+        for b in Self.ordered where a < b {
+            for c in Self.ordered where b < c {
+                #expect(a < c, "\(a) < \(b) < \(c)")
+            }
+        }
+    }
+
+    @Test
+    func `Sorting gives the same order regardless of initial order`() {
+        #expect(Self.ordered.reversed().sorted() == Self.ordered)
+    }
 }
 
 struct PageInitTests {
