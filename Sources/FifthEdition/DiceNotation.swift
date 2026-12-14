@@ -9,7 +9,7 @@ import RegexBuilder
 
 /// Something that can be rolled.
 public protocol Rollable {
-    /// Average roll.
+    /// Average roll, rounded towards zero.
     var average: Int { get }
 
     /// Range of possible rolls.
@@ -99,9 +99,14 @@ extension Dice: CustomStringConvertible {
 extension Dice: Rollable {
     /// The average roll from the dice or value of the modifier.
     public var average: Int {
+        Int(mean.rounded(.towardZero))
+    }
+
+    /// The average roll from the dice or value of the modifier, before rounding.
+    fileprivate var mean: Double {
         switch self {
-        case let .die(die, count): (count * (die.rawValue + 1)) / 2
-        case let .modifier(modifier): modifier
+        case let .die(die, count): Double(count * (die.rawValue + 1)) / 2
+        case let .modifier(modifier): Double(modifier)
         }
     }
 
@@ -251,9 +256,13 @@ extension DiceNotation: CustomStringConvertible {
 
 extension DiceNotation: Rollable {
     public var average: Int {
-        dice.reduce(0) { partialResult, dice in
-            partialResult + dice.average
+        let (dice, modifiers) = self.dice.reduce((0.0, 0)) { partialResult, dice in
+            switch dice {
+            case .die: (partialResult.0 + dice.mean, partialResult.1)
+            case let .modifier(modifier): (partialResult.0, partialResult.1 + modifier)
+            }
         }
+        return Int(dice.rounded(.towardZero)) + modifiers
     }
 
     public var range: ClosedRange<Int> {

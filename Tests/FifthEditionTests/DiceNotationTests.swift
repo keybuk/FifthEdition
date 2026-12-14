@@ -204,6 +204,11 @@ struct DiceRollableTests {
         #expect(Dice.die(die, count: -2).average == -(die.rawValue + 1))
     }
 
+    @Test
+    func `average of negative single die rounds towards zero`() {
+        #expect(Dice.die(.d6, count: -1).average == -3)
+    }
+
     @Test(arguments: Die.allCases)
     func `range of single dice have expected values`(die: Die) {
         #expect(Dice.die(die, count: 1).range == die.range)
@@ -988,6 +993,72 @@ struct DiceNotationRollableTests {
         ]
         let diceNotation = DiceNotation(dice)
         #expect(diceNotation.average == dice[0].average + dice[1].average)
+    }
+
+    @Test
+    func `average rounds sum of dice towards zero`() {
+        let diceNotation = DiceNotation([
+            .die(.d8),
+            .die(.d6),
+        ])
+        #expect(diceNotation.average == 8)
+    }
+
+    @Test
+    func `average rounds sum of three dice towards zero`() {
+        let diceNotation = DiceNotation([
+            .die(.d8),
+            .die(.d6),
+            .die(.d4),
+        ])
+        #expect(diceNotation.average == 10)
+    }
+
+    @Test
+    func `average rounds towards zero after subtracting die`() {
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 2),
+            .die(.d4, count: -1),
+        ])
+        #expect(diceNotation.average == 4)
+    }
+
+    @Test
+    func `average rounds dice before applying modifier`() {
+        let diceNotation = DiceNotation([
+            .die(.d4),
+            .modifier(-3),
+        ])
+        #expect(diceNotation.average == -1)
+    }
+
+    @Test
+    func `average rounds negative dice before adding modifier`() {
+        let diceNotation = DiceNotation([
+            .die(.d4, count: -1),
+            .modifier(3),
+        ])
+        #expect(diceNotation.average == 1)
+    }
+
+    @Test
+    func `average rounds negative dice before subtracting modifier`() {
+        let diceNotation = DiceNotation([
+            .die(.d4, count: -1),
+            .modifier(-3),
+        ])
+        #expect(diceNotation.average == -5)
+    }
+
+    @Test
+    func `average rounds sum of dice before applying modifier`() {
+        let diceNotation = DiceNotation([
+            .die(.d8),
+            .die(.d6),
+            .die(.d4),
+            .modifier(-12),
+        ])
+        #expect(diceNotation.average == -2)
     }
 
     @Test
