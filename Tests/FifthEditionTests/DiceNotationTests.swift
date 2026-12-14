@@ -251,6 +251,36 @@ struct DiceRollableTests {
         var generator = CheatingRandomNumberGenerator()
         #expect(Dice.die(die, count: 2).roll(using: &generator) == die.rawValue * 2)
     }
+
+    @Test(arguments: Die.allCases)
+    func `roll(using:) with negative count`(die: Die) {
+        var generator = CheatingRandomNumberGenerator()
+        #expect(Dice.die(die, count: -2).roll(using: &generator) == -die.rawValue * 2)
+    }
+
+    @Test
+    func `roll(using:) with modifier`() {
+        var generator = CheatingRandomNumberGenerator()
+        #expect(Dice.modifier(4).roll(using: &generator) == 4)
+    }
+
+    struct WheatonRandomNumberGenerator: RandomNumberGenerator {
+        mutating func next() -> UInt64 {
+            1
+        }
+    }
+
+    @Test(arguments: Die.allCases)
+    func `roll(using:) rolls each die`(die: Die) {
+        var generator = WheatonRandomNumberGenerator()
+        #expect(Dice.die(die, count: 20).roll(using: &generator) == 20)
+    }
+
+    @Test(arguments: Die.allCases)
+    func `roll(using:) rolls each die with negative count`(die: Die) {
+        var generator = WheatonRandomNumberGenerator()
+        #expect(Dice.die(die, count: -20).roll(using: &generator) == -20)
+    }
 }
 
 struct DiceNotationCodableTests {
@@ -1226,5 +1256,32 @@ struct DiceNotationRollableTests {
             .modifier(4),
         ])
         #expect(diceNotation.roll(using: &generator) == die.rawValue * 2 + 4)
+    }
+
+    struct WheatonRandomNumberGenerator: RandomNumberGenerator {
+        mutating func next() -> UInt64 {
+            1
+        }
+    }
+
+    @Test
+    func `roll(using:) rolls each die`() {
+        var generator = WheatonRandomNumberGenerator()
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 12),
+            .die(.d8, count: 8),
+        ])
+        #expect(diceNotation.roll(using: &generator) == 20)
+    }
+
+    @Test
+    func `roll(using:) rolls each die with die subtracted`() {
+        var generator = WheatonRandomNumberGenerator()
+        let diceNotation = DiceNotation([
+            .die(.d6, count: 12),
+            .die(.d8, count: -8),
+            .modifier(3),
+        ])
+        #expect(diceNotation.roll(using: &generator) == 7)
     }
 }
