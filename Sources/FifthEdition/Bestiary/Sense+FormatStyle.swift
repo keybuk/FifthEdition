@@ -246,6 +246,7 @@ public extension Telepathy.FormatStyle {
             switch value {
             case let .telepathy(range, note):
                 attributed = AttributedString(localized: "telepathy \(range, format: .number.attributed) ft.",
+                                              bundle: .module,
                                               locale: style.locale)
 
                 if let note {

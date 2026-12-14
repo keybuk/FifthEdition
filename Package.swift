@@ -38,7 +38,7 @@ let package = Package(
             ],
             resources: [
                 .copy("FifthEdition.docc"),
-                .copy("Localizable.xcstrings"),
+                .process("Localizable.xcstrings"),
             ],
         ),
         .testTarget(
@@ -52,7 +52,7 @@ let package = Package(
             ],
             resources: [
                 .copy("FifthEditionUI.docc"),
-                .copy("Localizable.xcstrings"),
+                .process("Localizable.xcstrings"),
             ],
         ),
         .executableTarget(

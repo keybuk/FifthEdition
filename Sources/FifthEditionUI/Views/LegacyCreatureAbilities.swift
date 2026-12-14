@@ -41,7 +41,7 @@ public struct LegacyCreatureAbilities: View {
         Grid {
             GridRow {
                 ForEach(Ability.allCases, id: \.self) { ability in
-                    Text("\(ability, format: .ability(case: .uppercased, width: .short))")
+                    Text("\(ability, format: .ability(case: .uppercased, width: .short))", bundle: .module)
                         .fontWeight(.bold)
                         .foregroundStyle(.tint)
                         .frame(maxWidth: .infinity)
@@ -52,10 +52,10 @@ public struct LegacyCreatureAbilities: View {
                 ForEach(Ability.allCases, id: \.self) { ability in
                     let abilityScore = creature.abilities[ability]
                     if let abilityScore, let abilityModifier = creature[ability] {
-                        Text("\(abilityScore) (\(abilityModifier))")
+                        Text("\(abilityScore) (\(abilityModifier))", bundle: .module)
                             .frame(maxWidth: .infinity)
                     } else {
-                        Text("\(abilityScore ?? "—")")
+                        Text("\(abilityScore ?? "—")", bundle: .module)
                             .frame(maxWidth: .infinity)
                     }
                 }

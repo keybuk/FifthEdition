@@ -138,17 +138,17 @@ public extension Alignment.ListFormatStyle {
         /// Formats a value, using this style.
         public func format(_ value: Base) -> AttributedString {
             let rawValue: String? = switch Set(value) {
-            case .unaligned: String(localized: "unaligned", locale: style.locale)
-            case .any: String(localized: "any alignment", locale: style.locale)
-            case .anyLawful: String(localized: "any lawful alignment", locale: style.locale)
-            case .anyNonLawful: String(localized: "any non-lawful alignment", locale: style.locale)
-            case .anyChaotic: String(localized: "any chaotic alignment", locale: style.locale)
-            case .anyNonChaotic: String(localized: "any non-chaotic alignment", locale: style.locale)
-            case .anyGood: String(localized: "any good alignment", locale: style.locale)
-            case .anyNonGood: String(localized: "any non-good alignment", locale: style.locale)
-            case .anyEvil: String(localized: "any evil alignment", locale: style.locale)
-            case .anyNonEvil: String(localized: "any non-evil alignment", locale: style.locale)
-            case .anyNeutral: String(localized: "any neutral alignment", locale: style.locale)
+            case .unaligned: String(localized: "unaligned", bundle: .module, locale: style.locale)
+            case .any: String(localized: "any alignment", bundle: .module, locale: style.locale)
+            case .anyLawful: String(localized: "any lawful alignment", bundle: .module, locale: style.locale)
+            case .anyNonLawful: String(localized: "any non-lawful alignment", bundle: .module, locale: style.locale)
+            case .anyChaotic: String(localized: "any chaotic alignment", bundle: .module, locale: style.locale)
+            case .anyNonChaotic: String(localized: "any non-chaotic alignment", bundle: .module, locale: style.locale)
+            case .anyGood: String(localized: "any good alignment", bundle: .module, locale: style.locale)
+            case .anyNonGood: String(localized: "any non-good alignment", bundle: .module, locale: style.locale)
+            case .anyEvil: String(localized: "any evil alignment", bundle: .module, locale: style.locale)
+            case .anyNonEvil: String(localized: "any non-evil alignment", bundle: .module, locale: style.locale)
+            case .anyNeutral: String(localized: "any neutral alignment", bundle: .module, locale: style.locale)
             default: nil
             }
 
@@ -293,7 +293,7 @@ public extension CreatureType.FormatStyle {
                 switch value {
                 case .celestial:
                     // Morphology treats "celestial" as an adjective.
-                    attributed = AttributedString(localized: "\(attributed)s", locale: style.locale)
+                    attributed = AttributedString(localized: "\(attributed)s", bundle: .module, locale: style.locale)
                 default:
                     var morphology = Morphology()
                     morphology.number = .plural

@@ -38,7 +38,7 @@ public struct CreatureStats: View {
 
     public var body: some View {
         VStack(alignment: .leading) {
-            Text("\(creature.name)")
+            Text("\(creature.name)", bundle: .module)
                 .font(.title.lowercaseSmallCaps())
                 .fontWeight(.bold)
                 .foregroundStyle(.tint)
@@ -46,18 +46,18 @@ public struct CreatureStats: View {
             Divider()
                 .background(.tint)
             let sidekick = if let sidekick = creature.sidekick, sidekick.level != nil || !sidekick.isHidden {
-                Text("\(sidekick); ")
+                Text("\(sidekick); ", bundle: .module)
             } else {
-                Text("")
+                Text("", bundle: .module)
             }
 
             let alignment = if !creature.alignment.isEmpty {
-                Text(", \(creature.alignment)")
+                Text(", \(creature.alignment)", bundle: .module)
             } else {
-                Text("")
+                Text("", bundle: .module)
             }
 
-            Text("\(sidekick)\(creature.size) \(creature.type)\(alignment)")
+            Text("\(sidekick)\(creature.size) \(creature.type)\(alignment)", bundle: .module)
                 .foregroundStyle(Color.secondary)
                 .italic()
 
