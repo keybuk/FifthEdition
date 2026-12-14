@@ -15,8 +15,11 @@
     " plus %@ other language" : {
       "comment" : "Additional languages of a creature's choice, placed after its other languages. The argument is the number of languages spelled out. The word language is inflected to agree with the number."
     },
+    ", " : {
+      "comment" : "Separator between the armor classes of a creature that has more than one."
+    },
     "; " : {
-      "comment" : "Separator between groups of damage types or conditions in a list of susceptibilities."
+      "comment" : "Separator between the parts of a list that themselves contain commas, such as groups of damage types in a list of susceptibilities, the parts of a creature's languages, or armor classes that each have details."
     },
     "; PB %@" : {
       "comment" : "Proficiency bonus placed after the experience points of a challenge. The argument is the formatted proficiency bonus."

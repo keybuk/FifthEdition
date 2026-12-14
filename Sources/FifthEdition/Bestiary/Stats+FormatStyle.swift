@@ -143,7 +143,7 @@ public extension ArmorClass.ListFormatStyle {
                               String(attributedArmorClass.characters).hasPrefix("(")
                     {
                         partialResult.characters.removeLast()
-                        partialResult += "; "
+                        partialResult += AttributedString(localized: "; ", bundle: .module, locale: style.locale)
 
                         var attributedArmorClass = attributedArmorClass
                         attributedArmorClass.characters.removeFirst()
@@ -153,7 +153,7 @@ public extension ArmorClass.ListFormatStyle {
                         partialResult += " "
                         partialResult += attributedArmorClass
                     } else {
-                        partialResult += ", "
+                        partialResult += AttributedString(localized: ", ", bundle: .module, locale: style.locale)
                         partialResult += attributedArmorClass
                     }
                 }
