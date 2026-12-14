@@ -184,6 +184,16 @@ struct AbilityModifierCodableTests {
     }
 
     @Test
+    func `Large ability modifier encodes as string without grouping`() throws {
+        try testCodable(
+            json: """
+            "+1000"
+            """,
+            value: AbilityModifier.modifier(1000),
+        )
+    }
+
+    @Test
     func `Special ability modifier is encoded as string`() throws {
         try testCodable(
             json: """

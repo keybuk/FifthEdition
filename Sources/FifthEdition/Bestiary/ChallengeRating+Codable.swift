@@ -64,7 +64,7 @@ extension ProficiencyBonus: Codable {
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .bonus(bonus): try container.encode(bonus.formatted(.number.sign(strategy: .always())))
+        case let .bonus(bonus): try container.encode(bonus < 0 ? "\(bonus)" : "+\(bonus)")
         case let .special(special): try container.encode(special)
         }
     }

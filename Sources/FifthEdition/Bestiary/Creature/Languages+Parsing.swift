@@ -51,6 +51,7 @@ extension Creature.Languages {
         .ignoresCase()
 
         let formatter = NumberFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.numberStyle = .spellOut
 
         let additionalCountReference = RegexBuilder.Reference.synchronized(Int?.self)
@@ -249,10 +250,11 @@ extension Creature.Languages {
             .map(\.rawValue.capitalized)
 
         let formatter = NumberFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.numberStyle = .spellOut
 
         if let count = additionalSpokenCount {
-            let number = formatter.string(from: count as NSNumber) ?? count.formatted(.number)
+            let number = formatter.string(from: count as NSNumber) ?? "\(count)"
 
             let note = if let additionalSpokenNote {
                 " (\(additionalSpokenNote))"
@@ -273,7 +275,7 @@ extension Creature.Languages {
             .map(\.rawValue.capitalized)
 
         if let count = additionalUnderstoodCount {
-            let number = formatter.string(from: count as NSNumber) ?? count.formatted(.number)
+            let number = formatter.string(from: count as NSNumber) ?? "\(count)"
 
             let note = if let additionalUnderstoodNote {
                 " (\(additionalUnderstoodNote))"

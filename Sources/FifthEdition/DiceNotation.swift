@@ -185,7 +185,15 @@ extension DiceNotation: ExpressibleByArrayLiteral, ExpressibleByStringLiteral {
         }
         self = diceNotation
     }
+}
 
+extension DiceNotation: Comparable {
+    public static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.dice.lexicographicallyPrecedes(rhs.dice)
+    }
+}
+
+extension DiceNotation {
     /// Initialize a new dice notation from the given string.
     /// - Parameter string: The string representation of the dice notation.
     /// - Returns: `nil` if the string does not match the format of a dice notation.
@@ -253,11 +261,25 @@ extension DiceNotation: ExpressibleByArrayLiteral, ExpressibleByStringLiteral {
 
         self.init(dice)
     }
-}
 
-extension DiceNotation: Comparable {
-    public static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.dice.lexicographicallyPrecedes(rhs.dice)
+    /// Returns the string representation of the dice notation.
+    var string: String {
+        dice.reduce("") { partialResult, dice in
+            switch dice {
+            case let .die(die, count):
+                if partialResult.isEmpty {
+                    "\(count)d\(die.rawValue)"
+                } else {
+                    "\(partialResult) \(count < 0 ? "-" : "+") \(abs(count))d\(die.rawValue)"
+                }
+            case let .modifier(modifier):
+                if partialResult.isEmpty {
+                    "\(modifier)"
+                } else {
+                    "\(partialResult) \(modifier < 0 ? "-" : "+") \(abs(modifier))"
+                }
+            }
+        }
     }
 }
 

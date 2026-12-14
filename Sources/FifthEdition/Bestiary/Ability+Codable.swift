@@ -32,7 +32,7 @@ extension AbilityModifier: Codable {
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case let .modifier(modifier): try container.encode(modifier.formatted(.number.sign(strategy: .always())))
+        case let .modifier(modifier): try container.encode(modifier < 0 ? "\(modifier)" : "+\(modifier)")
         case let .special(special): try container.encode(special)
         }
     }

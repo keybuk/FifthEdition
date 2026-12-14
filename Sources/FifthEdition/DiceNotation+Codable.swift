@@ -19,6 +19,6 @@ extension DiceNotation: Codable {
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
-        try container.encode(description)
+        try container.encode(string)
     }
 }
