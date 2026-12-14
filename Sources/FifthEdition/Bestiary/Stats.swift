@@ -171,8 +171,16 @@ extension Speed: ExpressibleByIntegerLiteral {
 extension Speed: Comparable {
     public static func < (lhs: Self, rhs: Self) -> Bool {
         switch (lhs, rhs) {
-        case let (.speed(lhsSpeed, _), .speed(rhsSpeed, _)):
-            lhsSpeed < rhsSpeed
+        case let (.speed(lhsSpeed, lhsCondition), .speed(rhsSpeed, rhsCondition)):
+            if lhsSpeed != rhsSpeed {
+                lhsSpeed < rhsSpeed
+            } else {
+                switch (lhsCondition, rhsCondition) {
+                case let (lhsCondition?, rhsCondition?): lhsCondition < rhsCondition
+                case (nil, _?): true
+                default: false
+                }
+            }
         case (.walkingSpeed, .walkingSpeed): false
         case (_, .walkingSpeed): true
         default: false
