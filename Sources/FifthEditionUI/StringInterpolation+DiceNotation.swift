@@ -37,18 +37,18 @@ public extension LocalizedStringKey.StringInterpolation {
 #Preview {
     ScrollView {
         VStack(alignment: .leading) {
-            Text("Die")
+            Text(verbatim: "Die")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Die.d20)")
 
-            Text("Dice")
+            Text(verbatim: "Dice")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Dice.die(.d8, count: 2))")
             Text("\(Dice.modifier(5))")
 
-            Text("DiceNotation")
+            Text(verbatim: "DiceNotation")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(DiceNotation(.d6, count: 4, modifier: 10))")

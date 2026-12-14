@@ -56,7 +56,7 @@ public extension View {
 
 #Preview {
     ScrollView {
-        Text("This is a very long line of text that will need line wrapping to fit within the view. "
+        Text(verbatim: "This is a very long line of text that will need line wrapping to fit within the view. "
             + "The first line will appear at the normal position, then each subsequently wrapped line will have "
             + "the specified hanging indent.")
             .hangingIndent(20)

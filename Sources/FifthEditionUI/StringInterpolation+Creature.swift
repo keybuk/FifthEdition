@@ -164,7 +164,7 @@ public extension LocalizedStringKey.StringInterpolation {
 #Preview {
     ScrollView {
         VStack(alignment: .leading) {
-            Text("Alignment")
+            Text(verbatim: "Alignment")
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Creature.Alignment.chaoticGood)")
@@ -178,7 +178,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(alignmentNote)")
             Text("\(alignmentNote, format: .alignment(case: .lowercased))")
 
-            Text("Alignments")
+            Text(verbatim: "Alignments")
                 .font(.headline)
                 .padding(.top, 8)
             let alignments = Creature.Alignments(.anyChaotic)
@@ -189,7 +189,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(alignmentChoice)")
             Text("\(alignmentChoice, format: .alignments(case: .lowercased))")
 
-            Text("Challenge")
+            Text(verbatim: "Challenge")
                 .font(.headline)
                 .padding(.top, 8)
             let challenge: Creature.Challenge = 15
@@ -206,7 +206,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(challengeCovenModern)")
             Text("\(challengeCovenLegacy, format: .challenge(detail: .expanded))")
 
-            Text("Challenge.Encounter")
+            Text(verbatim: "Challenge.Encounter")
                 .font(.headline)
                 .padding(.top, 8)
             let encounter = Creature.Challenge.Encounter(challengeRating: 7)
@@ -221,7 +221,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(encounterXP)")
             Text("\(encounterXP, format: .challengeEncounter(width: .wide))")
 
-            Text("Languages")
+            Text(verbatim: "Languages")
                 .font(.headline)
                 .padding(.top, 8)
             let languages = Creature.Languages([.common, .elvish], understood: [.draconic])
@@ -239,7 +239,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(languagesWithTelepathy)")
             Text("\(languagesWithTelepathy, format: .languages(case: .lowercased))")
 
-            Text("Resources")
+            Text(verbatim: "Resources")
                 .font(.headline)
                 .padding(.top, 8)
             let resources: Creature.Resources = [
@@ -248,7 +248,7 @@ public extension LocalizedStringKey.StringInterpolation {
             ]
             Text("\(resources)")
 
-            Text("SavingThrows")
+            Text(verbatim: "SavingThrows")
                 .font(.headline)
                 .padding(.top, 8)
             let savingThrows: Creature.SavingThrows = [
@@ -259,7 +259,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(savingThrows, format: .savingThrows(case: .lowercased))")
             Text("\(savingThrows, format: .savingThrows(width: .standard))")
 
-            Text("Sense")
+            Text(verbatim: "Sense")
                 .font(.headline)
                 .padding(.top, 8)
             let sense = Creature.Sense.sense(.darkvision, range: 120)
@@ -273,14 +273,14 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(senses)")
             Text("\(senses, format: .senses(case: .lowercased))")
 
-            Text("Sidekick")
+            Text(verbatim: "Sidekick")
                 .font(.headline)
                 .padding(.top, 8)
             let sidekick = Creature.Sidekick(level: 4, type: .spellcaster, tags: ["wizard"])
             Text("\(sidekick)")
             Text("\(sidekick, format: .sidekick(case: .lowercased))")
 
-            Text("Sizes")
+            Text(verbatim: "Sizes")
                 .font(.headline)
                 .padding(.top, 8)
             let size = Creature.Sizes(.huge)
@@ -291,7 +291,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(sizes)")
             Text("\(sizes, format: .sizes(case: .lowercased))")
 
-            Text("Skills")
+            Text(verbatim: "Skills")
                 .font(.headline)
                 .padding(.top, 8)
             let skills: Creature.Skills = [
@@ -314,7 +314,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(otherSkills)")
             Text("\(otherSkills, format: .skills(case: .lowercased))")
 
-            Text("Speeds")
+            Text(verbatim: "Speeds")
                 .font(.headline)
                 .padding(.top, 8)
             let walkingSpeed: Creature.Speeds = 30
@@ -361,7 +361,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(hiddenSpeeds)")
             Text("\(hiddenSpeeds, format: .speeds(case: .lowercased))")
 
-            Text("Tools")
+            Text(verbatim: "Tools")
                 .font(.headline)
                 .padding(.top, 8)
             let tools: Creature.Tools = [
@@ -371,7 +371,7 @@ public extension LocalizedStringKey.StringInterpolation {
             ]
             Text("\(tools)")
 
-            Text("Types")
+            Text(verbatim: "Types")
                 .font(.headline)
                 .padding(.top, 8)
             let type = Creature.Types(.aberration)
