@@ -525,6 +525,12 @@ struct CreatureAlignmentsCodableTests {
             ]
             """,
             value: Creature.Alignments([.lawfulGood]),
+            encodedJson: """
+            [
+                "L",
+                "G"
+            ]
+            """,
         )
     }
 

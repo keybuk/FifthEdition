@@ -594,6 +594,9 @@ struct InitiativeCodableTests {
             }
             """,
             value: Initiative.modifier(5),
+            encodedJson: """
+            5
+            """,
         )
     }
 

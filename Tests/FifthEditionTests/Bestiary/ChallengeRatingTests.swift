@@ -421,6 +421,9 @@ struct ProficiencyBonusCodableTests {
             "2"
             """,
             value: ProficiencyBonus.bonus(2),
+            encodedJson: """
+            "+2"
+            """,
         )
     }
 
