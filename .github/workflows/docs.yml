@@ -27,13 +27,15 @@ jobs:
         uses: actions/configure-pages@v6
 
       - name: Generate Docs
-        uses: fwcd/swift-docc-action@v1
-        with:
-          target: FifthEdition
-          output: ./docs
-          transform-for-static-hosting: "true"
-          disable-indexing: "true"
-          hosting-base-path: FifthEdition
+        run: >
+          swift package --allow-writing-to-directory ./docs generate-documentation
+          --target FifthEdition
+          --target FifthEditionUI
+          --enable-experimental-combined-documentation
+          --output-path ./docs
+          --transform-for-static-hosting
+          --disable-indexing
+          --hosting-base-path FifthEdition
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
