@@ -27,11 +27,8 @@ public protocol Rollable {
 
 public extension Rollable {
     func roll() -> Int {
-        .random(in: range)
-    }
-
-    func roll(using generator: inout some RandomNumberGenerator) -> Int {
-        .random(in: range, using: &generator)
+        var generator = SystemRandomNumberGenerator()
+        return roll(using: &generator)
     }
 }
 
@@ -72,6 +69,10 @@ extension Die: Rollable {
     /// The range of possible rolls from this die.
     public var range: ClosedRange<Int> {
         1...rawValue
+    }
+
+    public func roll(using generator: inout some RandomNumberGenerator) -> Int {
+        .random(in: range, using: &generator)
     }
 }
 
@@ -119,6 +120,16 @@ extension Dice: Rollable {
             (die.range.lowerBound * count)...(die.range.upperBound * count)
         case let .modifier(modifier):
             modifier...modifier
+        }
+    }
+
+    public func roll(using generator: inout some RandomNumberGenerator) -> Int {
+        switch self {
+        case let .die(die, count):
+            let total = (0..<abs(count)).reduce(0) { total, _ in total + die.roll(using: &generator) }
+            return count < 0 ? -total : total
+        case let .modifier(modifier):
+            return modifier
         }
     }
 }
@@ -269,5 +280,9 @@ extension DiceNotation: Rollable {
         dice.reduce(0...0) { partialResult, dice in
             (partialResult.lowerBound + dice.range.lowerBound)...(partialResult.upperBound + dice.range.upperBound)
         }
+    }
+
+    public func roll(using generator: inout some RandomNumberGenerator) -> Int {
+        dice.reduce(0) { $0 + $1.roll(using: &generator) }
     }
 }
