@@ -1,0 +1,88 @@
+//
+//  EffectDuration+Codable.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/11/26.
+//
+
+extension EffectDuration: Codable {
+    enum CodingKeys: String, CodingKey {
+        case type
+        case duration
+        case isConcentration = "concentration"
+        case until = "ends"
+        case condition
+    }
+
+    enum DurationCodingKeys: String, CodingKey {
+        case type
+        case amount
+        case isUpTo = "upTo"
+    }
+
+    enum DurationType: String, Codable {
+        case instant
+        case timed
+        case permanent
+        case special
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+
+        // The type decides which of the other properties give the length.
+        switch try container.decode(DurationType.self, forKey: .type) {
+        case .instant:
+            length = .instant
+        case .timed:
+            let durationContainer = try container.nestedContainer(keyedBy: DurationCodingKeys.self, forKey: .duration)
+            let amount = try durationContainer.decodeIfPresent(Int.self, forKey: .amount) ?? 1
+            let isUpTo = try durationContainer.decodeIfPresent(Bool.self, forKey: .isUpTo) ?? false
+            guard amount >= 0 else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .amount,
+                    in: durationContainer,
+                    debugDescription: "Invalid amount: \(amount)",
+                )
+            }
+            length = try .timed(
+                (isUpTo ? 0 : amount)...amount,
+                durationContainer.decode(Unit.self, forKey: .type),
+            )
+        case .permanent:
+            // A permanent effect that can be ended lasts until then.
+            let until = try container.decodeIfPresent(Set<Until>.self, forKey: .until) ?? []
+            length = if !until.isEmpty { .until(until) } else { .permanent }
+        case .special:
+            length = .special
+        }
+
+        isConcentration = try container.decodeIfPresent(Bool.self, forKey: .isConcentration) ?? false
+        condition = try container.decodeIfPresent(String.self, forKey: .condition)
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+
+        switch length {
+        case .instant:
+            try container.encode(DurationType.instant, forKey: .type)
+        case let .timed(range, unit):
+            try container.encode(DurationType.timed, forKey: .type)
+            var durationContainer = container.nestedContainer(keyedBy: DurationCodingKeys.self, forKey: .duration)
+            try durationContainer.encode(unit, forKey: .type)
+            try durationContainer.encode(range.upperBound, forKey: .amount)
+            try durationContainer.encodeIfPresent(range.lowerBound < range.upperBound ? true : nil, forKey: .isUpTo)
+        case .until, .permanent:
+            try container.encode(DurationType.permanent, forKey: .type)
+        case .special:
+            try container.encode(DurationType.special, forKey: .type)
+        }
+
+        try container.encodeIfPresent(isConcentration ? true : nil, forKey: .isConcentration)
+        if case let .until(until) = length {
+            try container.encodeIfPresent(!until.isEmpty ? until : nil, forKey: .until)
+        }
+        try container.encodeIfPresent(condition, forKey: .condition)
+    }
+}

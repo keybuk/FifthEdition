@@ -16,6 +16,21 @@ public enum ActionTag: String, CaseIterable, Codable, Sendable {
     case tentacles = "Tentacles"
 }
 
+public enum AreaTag: String, CaseIterable, Codable, Sendable {
+    case singleTarget
+    case multipleTargets
+    case circle
+    case cone
+    case cube
+    case cylinder
+    case hemisphere
+    case emanation
+    case line
+    case sphere
+    case square
+    case wall
+}
+
 public enum LanguageTag: String, CaseIterable, Codable, Sendable {
     case any = "Any (Choose)"
     case all
@@ -79,6 +94,34 @@ public enum SpellcastingTag: String, CaseIterable, Codable, Sendable {
     case sorcerer = "Class, Sorcerer"
     case warlock = "Class, Warlock"
     case wizard = "Class, Wizard"
+}
+
+public enum SpellMiscTag: String, CaseIterable, Codable, Sendable {
+    case additionalAttackDamage
+    case grantsAdvantage
+    case targetsAllies
+    case burnsObjects
+    case difficultTerrain
+    case forcedMovement
+    case healing
+    case createsLight
+    case createsSunlight
+    case modifiesAC
+    case affectsObjects
+    case obscuresVision
+    case permanentIfRepeated
+    case permanentEffects
+    case planeShifting
+    case rollableEffects
+    case scalingEffects
+    case scalingTargets
+    case summonsCreature
+    case requiresSight
+    case grantsTemporaryHitPoints
+    case teleportation
+    case usesAction
+    case usesBonusAction
+    case targetsWillingCreatures
 }
 
 public enum TraitTag: String, CaseIterable, Codable, Sendable {

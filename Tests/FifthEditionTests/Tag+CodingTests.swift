@@ -20,6 +20,36 @@ struct ActionTagCodableTests {
     }
 }
 
+struct AreaTagCodableTests {
+    @Test(arguments: AreaTag.tags)
+    func `Tagged area tags`(areaTag: AreaTag, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: areaTag,
+            configuration: .tag,
+        )
+    }
+
+    @Test
+    func `Tagged area tags set`() throws {
+        try testCodable(
+            json: """
+            [
+                "ST",
+                "C"
+            ]
+            """,
+            value: Set<AreaTag>([
+                .singleTarget,
+                .cube,
+            ]),
+            configuration: .tag,
+        )
+    }
+}
+
 struct DamageTagCodableTests {
     @Test(arguments: Damage.tags)
     func `Tagged damage types`(damage: Damage, tag: String) throws {
@@ -148,6 +178,36 @@ struct MiscTagCodableTests {
     }
 }
 
+struct SpellAttackCodableTests {
+    @Test(arguments: SpellAttack.tags)
+    func `Tagged spell attacks`(spellAttack: SpellAttack, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: spellAttack,
+            configuration: .tag,
+        )
+    }
+
+    @Test
+    func `Tagged spell attacks set`() throws {
+        try testCodable(
+            json: """
+            [
+                "M",
+                "R"
+            ]
+            """,
+            value: Set<SpellAttack>([
+                .melee,
+                .ranged,
+            ]),
+            configuration: .tag,
+        )
+    }
+}
+
 struct SpellcastingTagCodableTests {
     @Test(arguments: SpellcastingTag.allCases)
     func `Spellcasting tags`(_ spellcastingTag: SpellcastingTag) throws {
@@ -182,6 +242,66 @@ struct SpellcastingTagCodableTests {
             value: Set<SpellcastingTag>([
                 .innate,
                 .psionics,
+            ]),
+            configuration: .tag,
+        )
+    }
+}
+
+struct SpellMiscTagCodableTests {
+    @Test(arguments: SpellMiscTag.tags)
+    func `Tagged spell misc tags`(spellMiscTag: SpellMiscTag, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: spellMiscTag,
+            configuration: .tag,
+        )
+    }
+
+    @Test
+    func `Tagged spell misc tags set`() throws {
+        try testCodable(
+            json: """
+            [
+                "HL",
+                "SCL"
+            ]
+            """,
+            value: Set<SpellMiscTag>([
+                .healing,
+                .scalingEffects,
+            ]),
+            configuration: .tag,
+        )
+    }
+}
+
+struct SpellSchoolCodableTests {
+    @Test(arguments: SpellSchool.tags)
+    func `Tagged spell schools`(spellSchool: SpellSchool, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: spellSchool,
+            configuration: .tag,
+        )
+    }
+
+    @Test
+    func `Tagged spell schools set`() throws {
+        try testCodable(
+            json: """
+            [
+                "A",
+                "V"
+            ]
+            """,
+            value: Set<SpellSchool>([
+                .abjuration,
+                .evocation,
             ]),
             configuration: .tag,
         )
