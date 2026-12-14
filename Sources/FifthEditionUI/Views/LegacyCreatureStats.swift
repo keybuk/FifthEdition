@@ -128,8 +128,11 @@ public struct LegacyCreatureStats: View {
             }
 
             if let passivePerception = creature[passive: .perception] {
-                Stat("Senses",
-                     "\(creature.senses)\(!creature.senses.isEmpty ? ", " : "")passive Perception \(passivePerception)")
+                if !creature.senses.isEmpty {
+                    Stat("Senses", "\(creature.senses), passive Perception \(passivePerception)")
+                } else {
+                    Stat("Senses", "passive Perception \(passivePerception)")
+                }
             } else if !creature.senses.isEmpty {
                 Stat("Senses", "\(creature.senses)")
             }

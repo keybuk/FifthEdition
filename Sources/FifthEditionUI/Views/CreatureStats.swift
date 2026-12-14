@@ -119,8 +119,11 @@ public struct CreatureStats: View {
             }
 
             if let passivePerception = creature[passive: .perception] {
-                Stat("Senses",
-                     "\(creature.senses)\(!creature.senses.isEmpty ? "; " : "")Passive Perception \(passivePerception)")
+                if !creature.senses.isEmpty {
+                    Stat("Senses", "\(creature.senses); Passive Perception \(passivePerception)")
+                } else {
+                    Stat("Senses", "Passive Perception \(passivePerception)")
+                }
             } else if !creature.senses.isEmpty {
                 Stat("Senses", "\(creature.senses)")
             }

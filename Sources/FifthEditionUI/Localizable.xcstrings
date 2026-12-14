@@ -10,6 +10,17 @@
     "%@" : {
       "comment" : "A formatted value on its own, such as a creature's name or an ability score. The argument is the formatted value."
     },
+    "%@ (%@)" : {
+      "comment" : "A modifier followed by its passive score or an ability score followed by its modifier in parentheses, such as a creature's initiative. The first argument is the formatted first value. The second argument is the formatted value in parentheses.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
     "%@ %@" : {
       "comment" : "A stat in a creature's stat block. The first argument is the title of the stat. The second argument is its formatted value.",
       "localizations" : {
@@ -17,6 +28,39 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@, passive Perception %@" : {
+      "comment" : "Value of the senses stat in a creature's legacy stat block, for a creature that has senses. The first argument is the formatted list of senses. The second argument is the formatted passive Perception score.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, passive Perception %2$@"
+          }
+        }
+      }
+    },
+    "%@; Passive Perception %@" : {
+      "comment" : "Value of the senses stat in a creature's stat block, for a creature that has senses. The first argument is the formatted list of senses. The second argument is the formatted passive Perception score.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@; Passive Perception %2$@"
+          }
+        }
+      }
+    },
+    "%@%@ %@%@" : {
+      "comment" : "The line below a creature's name in its stat block. The first argument is the sidekick details, which may be empty. The second argument is the formatted size. The third argument is the formatted type. The fourth argument is the alignment, which may be empty.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@ %3$@%4$@"
           }
         }
       }
@@ -71,6 +115,12 @@
     },
     "None" : {
       "comment" : "Value of the languages stat for a creature that has no languages."
+    },
+    "passive Perception %@" : {
+      "comment" : "Value of the senses stat in a creature's legacy stat block, for a creature that has no other senses. The argument is the formatted passive Perception score."
+    },
+    "Passive Perception %@" : {
+      "comment" : "Value of the senses stat in a creature's stat block, for a creature that has no other senses. The argument is the formatted passive Perception score."
     },
     "Proficiency Bonus" : {
       "comment" : "Title of the proficiency bonus stat in a creature's legacy stat block."
