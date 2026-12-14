@@ -128,6 +128,24 @@ struct MiscTagCodableTests {
             configuration: .tag,
         )
     }
+
+    @Test
+    func `Melee and ranged attack tags`() throws {
+        try testCodable(
+            json: """
+            "MA"
+            """,
+            value: MiscTag.hasMeleeAttacks,
+            configuration: .tag,
+        )
+        try testCodable(
+            json: """
+            "RA"
+            """,
+            value: MiscTag.hasRangedAttacks,
+            configuration: .tag,
+        )
+    }
 }
 
 struct SpellcastingTagCodableTests {
