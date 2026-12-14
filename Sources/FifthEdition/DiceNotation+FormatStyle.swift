@@ -224,7 +224,7 @@ public extension DiceNotation.FormatStyle {
                 switch dice {
                 case let .die(_, count):
                     if partialResult.characters.isEmpty {
-                        dice.formatted(.dice().attributed)
+                        dice.formatted(.dice().attributed.locale(style.locale))
                     } else if count < 0 {
                         AttributedString(
                             localized: "\(partialResult) - \(dice, format: .dice(sign: .never).attributed)",
@@ -240,7 +240,7 @@ public extension DiceNotation.FormatStyle {
                     }
                 case let .modifier(modifier):
                     if partialResult.characters.isEmpty {
-                        dice.formatted(.dice().attributed)
+                        dice.formatted(.dice().attributed.locale(style.locale))
                     } else if modifier < 0 {
                         AttributedString(
                             localized: "\(partialResult) - \(dice, format: .dice(sign: .never).attributed)",

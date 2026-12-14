@@ -114,7 +114,7 @@ public extension Creature.Types.FormatStyle {
             attributed += value.types
                 .sorted { $0.rawValue < $1.rawValue }
                 .map { type in
-                    type.formatted(typeStyle.attributed)
+                    type.formatted(typeStyle.attributed.locale(style.locale))
                 }
                 .formatted(.list(type: .or).locale(style.locale))
 
@@ -244,7 +244,7 @@ public extension Creature.Sidekick.FormatStyle {
                 formatter.numberStyle = .ordinal
                 formatter.locale = style.locale
 
-                let ordinal = formatter.string(from: level as NSNumber) ?? level.formatted(.number)
+                let ordinal = formatter.string(from: level as NSNumber) ?? level.formatted(.number.locale(style.locale))
                 var attributedLevel = switch style.case {
                 case .capitalized:
                     AttributedString(localized: "\(ordinal)-Level", bundle: .module, locale: style.locale)

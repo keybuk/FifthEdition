@@ -35,11 +35,11 @@ public struct AttributedListFormatStyle<Style: FormatStyle, Base: Sequence>: For
 
     /// Formats a value, using this style.
     public func format(_ value: Base) -> AttributedString {
-        var formattedValues = value.map(memberStyle.format(_:))
+        var formattedValues = value.map(memberStyle.locale(locale).format(_:))
         let marker = "@<#!>@"
         return value
             .map { _ in marker }
-            .formatted(.list(type: listType, width: width))
+            .formatted(.list(type: listType, width: width).locale(locale))
             .split(separator: marker, omittingEmptySubsequences: false)
             .reduce(into: AttributedString()) { partialResult, part in
                 partialResult.append(AttributedString(part))

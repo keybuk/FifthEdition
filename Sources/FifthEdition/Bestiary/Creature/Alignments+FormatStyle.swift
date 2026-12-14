@@ -81,7 +81,7 @@ public extension Creature.Alignment.FormatStyle {
 
                 if let chance {
                     attributed += " "
-                    attributed += chance.formatted(.group(style: .percent.locale(style.locale).attributed))
+                    attributed += chance.formatted(.group(style: .percent.attributed).locale(style.locale))
                 }
 
                 if let note {
