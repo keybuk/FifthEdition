@@ -212,25 +212,25 @@ extension DiceNotation {
         let diceCountReference = RegexBuilder.Reference.synchronized(Int.self)
         let dieReference = RegexBuilder.Reference.synchronized(Die.self)
         let diceRegex = Regex {
-            Capture(as: diceCountReference) {
+            TryCapture(as: diceCountReference) {
                 ZeroOrMore(.digit)
             } transform: { match in
-                !match.isEmpty ? Int(match)! : 1
+                match.isEmpty ? 1 : Int(match)
             }
             "d"
             TryCapture(as: dieReference) {
                 OneOrMore(.digit)
             } transform: { match in
-                Die(rawValue: Int(match)!)
+                Int(match).flatMap { Die(rawValue: $0) }
             }
         }
 
         let modifierReference = RegexBuilder.Reference.synchronized(Int.self)
         let modifierRegex = Regex {
-            Capture(as: modifierReference) {
+            TryCapture(as: modifierReference) {
                 OneOrMore(.digit)
             } transform: { match in
-                Int(match)!
+                Int(match)
             }
         }
 

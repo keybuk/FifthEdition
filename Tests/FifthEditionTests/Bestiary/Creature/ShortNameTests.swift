@@ -127,6 +127,16 @@ struct CreatureShortNameTests {
                                 type: [.monstrosity])
         #expect(creature.shortName == "Great Kroom")
     }
+
+    @Test(arguments: ["", " ", ","])
+    func `shortName returns name without words unchanged`(name: String) {
+        let creature = Creature(name: name,
+                                isNamedCreature: true,
+                                source: "XMM",
+                                size: [.medium],
+                                type: [.humanoid])
+        #expect(creature.shortName == name)
+    }
 }
 
 struct CreatureTokenNameTests {

@@ -338,6 +338,12 @@ struct TelepathyInitStringTests {
         let telepathy = Telepathy(string: "telepathy 1 mile")
         #expect(telepathy == .special("telepathy 1 mile"))
     }
+
+    @Test
+    func `init(string:) parses range too large for Int as special rule`() {
+        let telepathy = Telepathy(string: "telepathy 99999999999999999999 ft.")
+        #expect(telepathy == .special("telepathy 99999999999999999999 ft."))
+    }
 }
 
 struct TelepathyStringTests {

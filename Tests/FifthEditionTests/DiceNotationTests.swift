@@ -1119,6 +1119,11 @@ struct DiceNotationInitStringTests {
         ])
     }
 
+    @Test(arguments: ["99999999999999999999d6", "1d99999999999999999999", "1d6 + 99999999999999999999"])
+    func `init(string:) returns nil when number too large for Int`(string: String) {
+        #expect(DiceNotation(string: string) == nil)
+    }
+
     @Test
     func `init(stringLiteral:) parses string as dice diceNotation`() {
         let diceNotation: DiceNotation = "4d6 + 10"

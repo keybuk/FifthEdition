@@ -43,10 +43,10 @@ extension Telepathy {
     /// - Returns: The parsed telepathy.
     init(string: String) {
         let rangeRegex = Regex {
-            Capture {
+            TryCapture {
                 OneOrMore(.digit)
             } transform: { match in
-                Int(match)!
+                Int(match)
             }
             ChoiceOf {
                 Regex {
