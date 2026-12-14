@@ -213,6 +213,14 @@ extension Tag: ExpressibleByStringLiteral {
 
 extension Tag: Comparable {
     public static func < (lhs: Tag, rhs: Tag) -> Bool {
-        (lhs.prefix ?? lhs.tag) < (rhs.prefix ?? rhs.tag)
+        if (lhs.prefix ?? lhs.tag) != (rhs.prefix ?? rhs.tag) {
+            (lhs.prefix ?? lhs.tag) < (rhs.prefix ?? rhs.tag)
+        } else if lhs.tag != rhs.tag {
+            lhs.tag < rhs.tag
+        } else if lhs.prefix != rhs.prefix {
+            lhs.prefix == nil
+        } else {
+            !lhs.isPrefixHidden && rhs.isPrefixHidden
+        }
     }
 }

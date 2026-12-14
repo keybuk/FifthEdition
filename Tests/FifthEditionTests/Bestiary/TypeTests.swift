@@ -755,6 +755,9 @@ struct TagComparableTests {
     static let ordered: [FifthEdition.Tag] = [
         Tag("human", prefix: "chondathan"),
         Tag("devil"),
+        Tag("drow"),
+        Tag("drow", prefix: "drow"),
+        Tag("elf", prefix: "drow"),
         Tag("elf", prefix: "drow", isHidden: true),
         Tag("fiend"),
     ]
