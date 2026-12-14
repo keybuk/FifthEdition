@@ -457,11 +457,16 @@ struct HitPointsComparableTests {
     static let ordered: [HitPoints] = [
         .other(10, formula: "coin toss"),
         .hp(DiceNotation(.d6, count: 4, modifier: 10), given: 14),
-        .other(15, formula: "coin toss"),
+        .hp(DiceNotation(.d6, count: 4, modifier: 10), given: 14, isTemporary: true),
+        .other(14, formula: "coin toss"),
+        .other(14, formula: "coin toss", isTemporary: true),
+        .other(14, formula: "dice roll"),
         .hp(DiceNotation(.d6, count: 4, modifier: 10)),
-        .other(25, formula: "coin toss", isTemporary: true),
+        .hp(DiceNotation(.d8, count: 4, modifier: 6)),
+        .other(24, formula: "coin toss"),
         .hp(DiceNotation(.d8, count: 4, modifier: 10)),
         .special("a"),
+        .special("a", isTemporary: true),
         .special("b"),
     ]
 

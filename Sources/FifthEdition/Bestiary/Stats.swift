@@ -115,16 +115,34 @@ extension HitPoints: ExpressibleByStringLiteral {
 extension HitPoints: Comparable {
     public static func < (lhs: Self, rhs: Self) -> Bool {
         switch (lhs, rhs) {
-        case let (.hp(lhsHp, lhsGiven, _), .hp(rhsHp, rhsGiven, _)):
-            (lhsGiven ?? lhsHp.average) < (rhsGiven ?? rhsHp.average)
-        case let (.other(lhsHp, _, _), .other(rhsHp, _, _)):
-            lhsHp < rhsHp
+        case let (.hp(lhsHp, lhsGiven, lhsIsTemporary), .hp(rhsHp, rhsGiven, rhsIsTemporary)):
+            if (lhsGiven ?? lhsHp.average) != (rhsGiven ?? rhsHp.average) {
+                (lhsGiven ?? lhsHp.average) < (rhsGiven ?? rhsHp.average)
+            } else if lhsHp != rhsHp {
+                lhsHp < rhsHp
+            } else if lhsGiven != rhsGiven {
+                lhsGiven == nil
+            } else {
+                !lhsIsTemporary && rhsIsTemporary
+            }
+        case let (.other(lhsHp, lhsFormula, lhsIsTemporary), .other(rhsHp, rhsFormula, rhsIsTemporary)):
+            if lhsHp != rhsHp {
+                lhsHp < rhsHp
+            } else if lhsFormula != rhsFormula {
+                lhsFormula < rhsFormula
+            } else {
+                !lhsIsTemporary && rhsIsTemporary
+            }
         case let (.hp(lhsHp, lhsGiven, _), .other(rhsHp, _, _)):
-            (lhsGiven ?? lhsHp.average) < rhsHp
+            (lhsGiven ?? lhsHp.average) <= rhsHp
         case let (.other(lhsHp, _, _), .hp(rhsHp, rhsGiven, _)):
             lhsHp < (rhsGiven ?? rhsHp.average)
-        case let (.special(lhsSpecial, _), .special(rhsSpecial, _)):
-            lhsSpecial < rhsSpecial
+        case let (.special(lhsSpecial, lhsIsTemporary), .special(rhsSpecial, rhsIsTemporary)):
+            if lhsSpecial != rhsSpecial {
+                lhsSpecial < rhsSpecial
+            } else {
+                !lhsIsTemporary && rhsIsTemporary
+            }
         case (_, .special): true
         default: false
         }
