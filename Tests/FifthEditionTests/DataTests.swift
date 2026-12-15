@@ -161,4 +161,23 @@ struct DataTests {
         #expect(try Self.unknownKeys(in: "disease", at: url, for: Disease.Rules.CodingKeys.self) == [])
         #expect(try Self.unknownKeys(in: "status", at: url, for: Status.Rules.CodingKeys.self) == [])
     }
+
+    @Test
+    func `Decode senses`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Senses.jsonPath)
+        let senses = try Self.decode(Senses.self, at: url)
+        #expect(!senses.sense.isEmpty)
+    }
+
+    @Test
+    func `Sense rules keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "sense",
+            at: directory.appending(path: Senses.jsonPath),
+            for: Sense.Rules.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
 }

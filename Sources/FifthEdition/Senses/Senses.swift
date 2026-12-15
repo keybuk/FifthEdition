@@ -1,0 +1,42 @@
+//
+//  Senses.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/14/26.
+//
+
+import MemberwiseInit
+
+/// Rules for senses.
+///
+/// Rules for senses are parsed as ``Sense/Rules`` and available through the ``sense`` property.
+///
+/// ## Parsing
+/// The collection of rules for senses in the 5etools data can be obtained by parsing ``jsonPath``.
+///
+/// ```swift
+/// let decoder = JSONDecoder()
+///
+/// let sensesURL = sourceURL.appending(path: Senses.jsonPath)
+/// let sensesData = try Data(contentsOf: sensesURL)
+/// let senses = try decoder.decode(Senses.self, from: sensesData)
+/// ```
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct Senses: Codable, Equatable, Hashable, Sendable {
+    /// Relative path of the data file within the 5etools source archive.
+    public static let jsonPath: String = "data/senses.json"
+
+    /// Collection of rules for senses.
+    @Init(label: "_")
+    public var sense: [Sense.Rules]
+
+    /// Metadata.
+    public var meta: Meta?
+}
+
+extension Senses: ExpressibleByArrayLiteral {
+    /// Initialize ``sense`` from an array literal.
+    public init(arrayLiteral elements: Sense.Rules...) {
+        self.init(elements)
+    }
+}
