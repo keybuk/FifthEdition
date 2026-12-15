@@ -576,6 +576,26 @@ struct HitPointsInitTests {
     }
 }
 
+struct HitPointsIsTemporaryTests {
+    @Test(arguments: [false, true])
+    func `isTemporary returns hp value`(isTemporary: Bool) {
+        let hitPoints = HitPoints.hp(DiceNotation(.d8, count: 2, modifier: 3), isTemporary: isTemporary)
+        #expect(hitPoints.isTemporary == isTemporary)
+    }
+
+    @Test(arguments: [false, true])
+    func `isTemporary returns other value`(isTemporary: Bool) {
+        let hitPoints = HitPoints.other(2, formula: "coin toss", isTemporary: isTemporary)
+        #expect(hitPoints.isTemporary == isTemporary)
+    }
+
+    @Test(arguments: [false, true])
+    func `isTemporary returns special value`(isTemporary: Bool) {
+        let hitPoints = HitPoints.special("3 times your Druid level", isTemporary: isTemporary)
+        #expect(hitPoints.isTemporary == isTemporary)
+    }
+}
+
 struct MovementCodableTests {
     @Test(arguments: Movement.allCases)
     func `Movement encodes rawValue`(movement: Movement) throws {

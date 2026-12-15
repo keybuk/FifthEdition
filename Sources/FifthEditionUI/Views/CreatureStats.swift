@@ -76,7 +76,7 @@ public struct CreatureStats: View {
             }
 
             if let hitPoints = creature.hitPoints {
-                Stat("HP", "\(hitPoints)")
+                Stat(hitPoints.isTemporary ? "Temp HP" : "HP", "\(hitPoints)")
             }
 
             if !creature.resources.isEmpty {
