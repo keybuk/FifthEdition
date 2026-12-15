@@ -165,12 +165,10 @@ extension Entry: ExpressibleByIntegerLiteral {
     }
 }
 
-// @RawRepresentableOptions takes the access level of its members from the struct, so `public` must be explicit.
-// swiftformat:disable:next extensionAccessControl
-extension Entry {
+public extension Entry {
     /// Type of an entry object.
     @RawRepresentableOptions
-    public struct EntryType: CaseIterable, Codable, Equatable, Hashable, Sendable {
+    struct EntryType: CaseIterable, Codable, Equatable, Hashable, Sendable {
         private enum Options: String {
             case section
             case entries
@@ -220,7 +218,7 @@ extension Entry {
     }
 
     /// Type of the entry object, or `nil` for a string or integer.
-    public var type: EntryType? {
+    var type: EntryType? {
         switch self {
         case .integer, .string: nil
         case .section: .section
