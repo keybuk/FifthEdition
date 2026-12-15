@@ -123,4 +123,23 @@ struct DataTests {
         let unknownKeys = try Self.unknownKeys(in: "monster", at: url, for: Creature.CodingKeys.self)
         #expect(unknownKeys.subtracting(Self.unimplementedCreatureKeys) == [])
     }
+
+    @Test
+    func `Decode skills`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Skills.jsonPath)
+        let skills = try Self.decode(Skills.self, at: url)
+        #expect(!skills.skill.isEmpty)
+    }
+
+    @Test
+    func `Skill rules keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "skill",
+            at: directory.appending(path: Skills.jsonPath),
+            for: Skill.Rules.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
 }

@@ -1,0 +1,42 @@
+//
+//  Skills.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/14/26.
+//
+
+import MemberwiseInit
+
+/// Rules for the skills.
+///
+/// Each skill is parsed as a ``Skill/Rules`` and available through the ``skill`` property.
+///
+/// ## Parsing
+/// The collection of skills in the 5etools data can be obtained by parsing ``jsonPath``.
+///
+/// ```swift
+/// let decoder = JSONDecoder()
+///
+/// let skillsURL = sourceURL.appending(path: Skills.jsonPath)
+/// let skillsData = try Data(contentsOf: skillsURL)
+/// let skills = try decoder.decode(Skills.self, from: skillsData)
+/// ```
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct Skills: Codable, Equatable, Hashable, Sendable {
+    /// Relative path of the data file within the 5etools source archive.
+    public static let jsonPath: String = "data/skills.json"
+
+    /// Collection of skill rules.
+    @Init(label: "_")
+    public var skill: [Skill.Rules]
+
+    /// Metadata.
+    public var meta: Meta?
+}
+
+extension Skills: ExpressibleByArrayLiteral {
+    /// Initialize ``skill`` from an array literal.
+    public init(arrayLiteral elements: Skill.Rules...) {
+        self.init(elements)
+    }
+}

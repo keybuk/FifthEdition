@@ -1,0 +1,48 @@
+//
+//  Skill+Rules.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/14/26.
+//
+
+import MemberwiseInit
+
+public extension Skill {
+    /// Rules for a skill, as published in a source book.
+    ///
+    /// ## Parsing
+    /// The collection of skill rules in the 5etools data is obtained by parsing ``Skills`` and iterating the
+    /// ``Skills/skill`` collection.
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
+    struct Rules: Equatable, Hashable, PublishedContent, Sendable {
+        /// Name of the skill.
+        public var name: String
+
+        /// Source identifier these rules come from.
+        public var source: String
+
+        /// Page number in ``source``.
+        public var page: Page?
+
+        /// Where the rules are reprinted.
+        public var reprintedAs: Set<Reprint> = []
+
+        /// Ability the skill most often applies to.
+        public var ability: Ability?
+
+        /// Rules text.
+        public var entries: [Entry]
+
+        /// Whether these rules are present in SRD 5.1
+        public var srd: Reference?
+
+        /// Whether these rules are present in SRD 5.2
+        public var srd52: Reference?
+
+        /// Whether these rules are present in 5e/2014 Basic Rules.
+        public var basicRules: Reference?
+
+        /// Whether these rules are present in 5.5e/2024 Basic Rules
+        public var basicRules2024: Reference?
+    }
+}
