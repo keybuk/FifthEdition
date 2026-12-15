@@ -15,6 +15,7 @@ Swift support for 5etools schema.
 - ``Books``
 - ``ConditionsAndDiseases``
 - ``Index``
+- ``Rules``
 - ``Senses``
 - ``Skills``
 
@@ -25,6 +26,7 @@ Swift support for 5etools schema.
 - ``Condition/Rules``
 - ``Creature``
 - ``Disease/Rules``
+- ``Rule``
 - ``Sense/Rules``
 - ``Skill/Rules``
 - ``Status/Rules``

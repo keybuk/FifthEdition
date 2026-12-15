@@ -1,0 +1,42 @@
+//
+//  Rules.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/14/26.
+//
+
+import MemberwiseInit
+
+/// Rules of the game.
+///
+/// Each rule is parsed as a ``Rule`` and available through the ``rule`` property.
+///
+/// ## Parsing
+/// The collection of rules in the 5etools data can be obtained by parsing ``jsonPath``.
+///
+/// ```swift
+/// let decoder = JSONDecoder()
+///
+/// let rulesURL = sourceURL.appending(path: Rules.jsonPath)
+/// let rulesData = try Data(contentsOf: rulesURL)
+/// let rules = try decoder.decode(Rules.self, from: rulesData)
+/// ```
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct Rules: Codable, Equatable, Hashable, Sendable {
+    /// Relative path of the data file within the 5etools source archive.
+    public static let jsonPath: String = "data/variantrules.json"
+
+    /// Collection of rules.
+    @Init(label: "_")
+    public var rule: [Rule]
+
+    /// Metadata.
+    public var meta: Meta?
+}
+
+extension Rules: ExpressibleByArrayLiteral {
+    /// Initialize ``rule`` from an array literal.
+    public init(arrayLiteral elements: Rule...) {
+        self.init(elements)
+    }
+}

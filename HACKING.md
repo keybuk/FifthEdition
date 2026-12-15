@@ -20,6 +20,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/util.json`: 1.18.2
  * `schema-template/util-edition.json`: 1.0.1
  * `schema-template/util-token.json`: 1.0.3
+ * `schema-template/variantrules.json`: 1.2.0
 
 ## Data tests
 
