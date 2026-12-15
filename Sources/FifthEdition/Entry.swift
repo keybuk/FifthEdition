@@ -305,7 +305,7 @@ public extension Entry {
     ///
     /// Used for `section`, `entries`, `inline`, `inlineBlock`, `inset`, `insetReadaloud`, `variant`, `variantInner`,
     /// `variantSub`, and `actions` entries.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Entries: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -329,7 +329,7 @@ public extension Entry {
 
 public extension Entry {
     /// Homebrew modification marker, showing new and replaced content.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Homebrew: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -353,7 +353,7 @@ public extension Entry {
 
 public extension Entry {
     /// Quotation.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Quote: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -386,7 +386,7 @@ public extension Entry {
 
 public extension Entry {
     /// Set of options from which some may be chosen.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Options: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -410,7 +410,7 @@ public extension Entry {
 
 public extension Entry {
     /// Table.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Table: Common, Equatable, Hashable, Sendable {
         /// Column label: either a plain string or a header cell.
         public enum Label: Equatable, Hashable, Sendable {
@@ -425,7 +425,7 @@ public extension Entry {
         }
 
         /// Table row with styling.
-        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct Row: Common, Equatable, Hashable, Sendable {
             public var name: String?
             public var source: String?
@@ -444,7 +444,7 @@ public extension Entry {
         }
 
         /// Column header cell.
-        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct HeaderCell: Common, Equatable, Hashable, Sendable {
             public var name: String?
             public var source: String?
@@ -466,7 +466,7 @@ public extension Entry {
         }
 
         /// Table cell with roll or width information.
-        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct Cell: Common, Equatable, Hashable, Sendable {
             /// Dice roll result matched by a cell.
             public enum Roll: Equatable, Hashable, Sendable {
@@ -545,7 +545,7 @@ public extension Entry {
 
 public extension Entry {
     /// Group of related tables.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct TableGroup: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -563,7 +563,7 @@ public extension Entry {
 
 public extension Entry {
     /// List of items.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct List: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -590,7 +590,7 @@ public extension Entry {
 
 public extension Entry {
     /// Numeric bonus, used for `bonus` and `bonusSpeed` entries.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Bonus: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -608,10 +608,10 @@ public extension Entry {
 
 public extension Entry {
     /// Dice roll.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Dice: Common, Equatable, Hashable, Sendable {
         /// Dice to roll.
-        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct Roll: Codable, Equatable, Hashable, Sendable {
             /// Number of dice.
             public var number: Int
@@ -645,7 +645,7 @@ public extension Entry {
 
 public extension Entry {
     /// Ability-based formula, used for `abilityDc` and `abilityAttackMod` entries.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct AbilityFormula: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -663,7 +663,7 @@ public extension Entry {
 
 public extension Entry {
     /// Generic ability formula.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct AbilityGeneric: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -684,7 +684,7 @@ public extension Entry {
 
 public extension Entry {
     /// Hyperlink.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Link: Common, Equatable, Hashable, Sendable {
         /// Link target.
         public enum Href: Equatable, Hashable, Sendable {
@@ -696,10 +696,10 @@ public extension Entry {
         }
 
         /// Link to a page within 5etools.
-        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct Internal: Codable, Equatable, Hashable, Sendable {
             /// Additional key-value pair appended to the hash.
-            @MemberwiseInit(.public, _optionalsDefaultNil: true)
+            @MemberwiseInit(.public, optionalsDefaultNil: true)
             public struct Subhash: Equatable, Hashable, Sendable {
                 /// Subhash key.
                 public var key: String
@@ -712,7 +712,7 @@ public extension Entry {
             }
 
             /// Hover information for the link.
-            @MemberwiseInit(.public, _optionalsDefaultNil: true)
+            @MemberwiseInit(.public, optionalsDefaultNil: true)
             public struct Hover: Codable, Equatable, Hashable, Sendable {
                 /// Page of the hover target.
                 public var page: Page
@@ -762,7 +762,7 @@ public extension Entry {
 
 public extension Entry {
     /// Optional feature with prerequisite text (deprecated).
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct OptFeature: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -785,7 +785,7 @@ public extension Entry {
     /// List item, used for `item` and `itemSub` entries.
     ///
     /// Exactly one of ``entry`` or ``entries`` should be present.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Item: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -812,7 +812,7 @@ public extension Entry {
 
 public extension Entry {
     /// List item for a spell.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct ItemSpell: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -830,7 +830,7 @@ public extension Entry {
 
 public extension Entry {
     /// Image.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Image: Common, Equatable, Hashable, Sendable {
         /// Kind of image.
         public enum ImageType: String, Codable, Sendable {
@@ -839,7 +839,7 @@ public extension Entry {
         }
 
         /// Map grid.
-        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct Grid: Codable, Equatable, Hashable, Sendable {
             /// Kind of grid.
             public enum GridType: String, Codable, Sendable {
@@ -874,7 +874,7 @@ public extension Entry {
         }
 
         /// Labelled region of a map.
-        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct MapRegion: Codable, Equatable, Hashable, Sendable {
             /// Identifier of the area entry for the region.
             public var area: String?
@@ -884,7 +884,7 @@ public extension Entry {
         }
 
         /// Position of a map within a parent map.
-        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct MapParent: Codable, Equatable, Hashable, Sendable {
             /// Identifier of the parent map.
             public var id: String?
@@ -978,7 +978,7 @@ public extension Entry {
 
 public extension Entry {
     /// Gallery of images.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Gallery: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -996,7 +996,7 @@ public extension Entry {
 
 public extension Entry {
     /// Attack.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Attack: Common, Equatable, Hashable, Sendable {
         /// Kind of attack.
         public enum AttackType: String, Codable, Sendable {
@@ -1026,7 +1026,7 @@ public extension Entry {
 
 public extension Entry {
     /// Inline statblock, with the data embedded.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct StatblockInline: Equatable, Hashable, Sendable {
         /// Embedded statblock data.
         public enum Content: Equatable, Hashable, Sendable {
@@ -1064,7 +1064,7 @@ public extension Entry {
 
 public extension Entry {
     /// Statblock, by reference to its `tag` or `prop`.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Statblock: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -1118,7 +1118,7 @@ public extension Entry {
 
 public extension Entry {
     /// Reference to a class feature.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct RefClassFeature: Codable, Equatable, Hashable, Sendable {
         /// UID of the class feature.
         @Init(label: "_")
@@ -1128,7 +1128,7 @@ public extension Entry {
 
 public extension Entry {
     /// Reference to a subclass feature.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct RefSubclassFeature: Codable, Equatable, Hashable, Sendable {
         /// UID of the subclass feature.
         @Init(label: "_")
@@ -1138,10 +1138,10 @@ public extension Entry {
 
 public extension Entry {
     /// Reference to an optional feature.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct RefOptionalFeature: Codable, Equatable, Hashable, Sendable {
         /// Parts of the optional feature to preserve when rendering.
-        @MemberwiseInit(.public, _optionalsDefaultNil: true)
+        @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct Preserve: Codable, Equatable, Hashable, Sendable {
             /// Whether to preserve the prerequisite.
             public var prerequisite: Bool?
@@ -1170,7 +1170,7 @@ public extension Entry {
 
 public extension Entry {
     /// Reference to a feat.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct RefFeat: Codable, Equatable, Hashable, Sendable {
         /// UID of the feat.
         @Init(label: "_")
@@ -1183,7 +1183,7 @@ public extension Entry {
 
 public extension Entry {
     /// Flowchart.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Flowchart: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -1201,7 +1201,7 @@ public extension Entry {
 
 public extension Entry {
     /// Flowchart block.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct FlowBlock: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -1219,7 +1219,7 @@ public extension Entry {
 
 public extension Entry {
     /// Recipe ingredient.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Ingredient: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?
@@ -1242,7 +1242,7 @@ public extension Entry {
     /// Wrapper around one or more entries.
     ///
     /// Exactly one of ``wrapped`` or ``wrappeds`` should be present.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Wrapper: Common, Equatable, Hashable, Sendable {
         public var name: String?
         public var source: String?

@@ -12,7 +12,7 @@ import RawRepresentableOptions
 ///
 /// Monsters have proficiency with their equipment. If a monster has equipment that can be given away or retrieved, the
 /// items are given in the stat block.
-@MemberwiseInit(.public, _optionalsDefaultNil: true)
+@MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Gear: Equatable, Hashable, Sendable {
     /// Item name.
     public var name: String

@@ -15,7 +15,7 @@ public extension Creature {
     /// ``savingThrows`` provides the alternate value.
     ///
     /// Special rules are given as human-readable text in ``special``.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct SavingThrows: Equatable, Hashable, Sendable {
         /// Saving throw modifiers.
         ///

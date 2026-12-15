@@ -12,7 +12,7 @@ public extension Creature {
     ///
     /// Each creature has a type. Certain spells, magic items, class features, and other effects in the game interact in
     /// special ways with creatures of a particular type.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Types: Equatable, Hashable, Sendable {
         /// One or more types the creature may have.
         @Init(label: "_")
@@ -59,7 +59,7 @@ extension Creature.Types: ExpressibleByArrayLiteral {
 
 public extension Creature {
     /// Creature's sidekick role.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Sidekick: Equatable, Hashable, Sendable {
         /// Equivalent character's level.
         public var level: Int?

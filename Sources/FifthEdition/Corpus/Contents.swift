@@ -34,7 +34,7 @@ public struct Contents: Equatable, Sendable {
 }
 
 /// Sub-headings of the table of contents
-@MemberwiseInit(.public, _optionalsDefaultNil: true)
+@MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Header: Equatable, Sendable {
     /// Heading.
     @Init(label: "_")
