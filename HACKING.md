@@ -18,6 +18,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/languages.json`: 1.2.0
  * `schema-template/senses.json`: 1.1.0
  * `schema-template/skills.json`: 1.1.0
+ * `schema-template/tables.json`: 1.2.0
  * `schema-template/util.json`: 1.18.2
  * `schema-template/util-edition.json`: 1.0.1
  * `schema-template/util-token.json`: 1.0.3

@@ -19,6 +19,7 @@ Swift support for 5etools schema.
 - ``Rules``
 - ``Senses``
 - ``Skills``
+- ``Tables``
 
 ### Parsed Data
 
@@ -33,3 +34,4 @@ Swift support for 5etools schema.
 - ``Sense/Rules``
 - ``Skill/Rules``
 - ``Status/Rules``
+- ``Table``
