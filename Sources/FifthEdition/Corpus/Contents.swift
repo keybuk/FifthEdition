@@ -58,7 +58,7 @@ extension Header: ExpressibleByStringLiteral {
 }
 
 /// Type and ordinal of an entry in the table of contents.
-public enum Ordinal: Equatable, Sendable {
+public enum Ordinal: Equatable, Hashable, Sendable {
     case chapter(Page? = nil)
     case appendix(Page? = nil)
     case part(Page? = nil)
