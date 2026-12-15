@@ -48,7 +48,7 @@ public extension Creature {
         }
     }
 
-    enum InitiativeCheck {
+    enum InitiativeCheck: Sendable {
         case initiative
     }
 
