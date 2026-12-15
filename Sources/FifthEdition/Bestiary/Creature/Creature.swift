@@ -13,7 +13,7 @@ import MemberwiseInit
 /// ## Parsing
 /// The collection of creatures in the 5etools data is obtained by parsing ``Bestiary`` and
 /// iterating the ``Bestiary/monster`` collection.
-@MemberwiseInit(.public, _optionalsDefaultNil: true)
+@MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Creature: Equatable, Hashable, Sendable {
     // MARK: Name
 
@@ -812,7 +812,7 @@ public extension Creature {
 }
 
 public extension Creature {
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Trait: Codable, Equatable, Hashable, Sendable {
         public enum TraitType: String, Codable, Sendable {
             case entries

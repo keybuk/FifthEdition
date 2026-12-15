@@ -13,7 +13,7 @@ public extension Creature {
     /// A creature's size determines the area on a map that it effectively controls in combat and the area it needs to
     /// fight
     /// effectively.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Sizes: Equatable, Hashable, Sendable {
         /// One or more size the creature may have.
         @Init(label: "_")

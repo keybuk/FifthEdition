@@ -57,7 +57,7 @@ public enum Reference: Equatable, Hashable, Sendable {
 }
 
 /// Source that reprints this entity.
-@MemberwiseInit(.public, _optionalsDefaultNil: true)
+@MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Reprint: Equatable, Hashable, Sendable {
     /// Name of the entity in the reprinting source.
     public var name: String
@@ -110,7 +110,7 @@ extension Reprint: ExpressibleByStringLiteral {
 /// Source reference.
 ///
 /// For convenience, ``init(stringLiteral:)`` permits ``Source`` values to be specified as string literals.
-@MemberwiseInit(.public, _optionalsDefaultNil: true)
+@MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Source: Codable, Equatable, Hashable, Sendable {
     /// Source identifier.
     @Init(label: "_")

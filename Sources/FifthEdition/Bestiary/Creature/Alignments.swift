@@ -61,7 +61,7 @@ public extension Creature {
     /// Alignments the creature may have.
     ///
     /// A creature’s alignment broadly describes its ethical attitudes and ideals.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Alignments: Equatable, Hashable, Sendable {
         /// One or more alignments the creature may have.
         @Init(label: "_")

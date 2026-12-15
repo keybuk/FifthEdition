@@ -11,7 +11,7 @@ import Foundation
 import MemberwiseInit
 
 /// Homebrew.
-@MemberwiseInit(.public, _optionalsDefaultNil: true)
+@MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Homebrew: Equatable, Sendable {
     /// Metadata.
     public var meta: Meta
@@ -28,7 +28,7 @@ public struct Homebrew: Equatable, Sendable {
 
 public extension Homebrew {
     /// Homebrew Metadata.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Meta: Equatable, Sendable {
         /// Sources defined by the homebrew.
         public var sources: Set<Source>
@@ -84,7 +84,7 @@ public extension Homebrew.Meta {
     /// Description of a source.
     ///
     /// A source could be, for example, a homebrew PDF, book, or blog post.
-    @MemberwiseInit(.public, _optionalsDefaultNil: true)
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Source: Equatable, Hashable, Sendable {
         /// Source identifier.
         public var source: String

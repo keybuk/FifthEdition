@@ -7,7 +7,7 @@
 
 import MemberwiseInit
 
-@MemberwiseInit(.public, _optionalsDefaultNil: true)
+@MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct ArtItem: Codable, Equatable, Hashable, Sendable {
     public enum TokenTag: String, Codable, Equatable, Hashable, Sendable {
         case topDown
@@ -21,7 +21,7 @@ public struct ArtItem: Codable, Equatable, Hashable, Sendable {
     public var tokenTags: Set<TokenTag>?
 }
 
-@MemberwiseInit(.public, _optionalsDefaultNil: true)
+@MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct CreatureToken: Codable, Equatable, Hashable, Sendable {
     public var name: String
     public var source: String
