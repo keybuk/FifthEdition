@@ -8,7 +8,7 @@
 import MemberwiseInit
 
 /// Table of contents.
-public struct Contents: Equatable, Sendable {
+public struct Contents: Equatable, Hashable, Sendable {
     /// Name of the entry in the table of contents.
     public var name: String
 
@@ -35,7 +35,7 @@ public struct Contents: Equatable, Sendable {
 
 /// Sub-headings of the table of contents
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Header: Equatable, Sendable {
+public struct Header: Equatable, Hashable, Sendable {
     /// Heading.
     @Init(label: "_")
     public var header: String
