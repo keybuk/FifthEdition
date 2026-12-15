@@ -11,6 +11,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/bestiary/bestiary.json`: 1.21.69
  * `schema-template/bestiary/index.json`: 1.0.0
  * `schema-template/books.json`: 1.2.21
+ * `schema-template/conditionsdiseases.json`: 1.2.13
  * `schema-template/corpus-shared.json`: 1.0.2
  * `schema-template/entry.json`: 1.12.3
  * `schema-template/homebrew.json`: 1.12.0
