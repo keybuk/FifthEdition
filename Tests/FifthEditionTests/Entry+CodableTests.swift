@@ -566,7 +566,7 @@ struct EntryCodableTests {
                         },
                         {
                             "key": "page",
-                            "value": "2",
+                            "values": ["2"],
                             "preEncoded": true
                         }
                     ],
@@ -590,6 +590,37 @@ struct EntryCodableTests {
                     hover: .init(page: 241, source: "PHB"),
                 )),
             )),
+        )
+    }
+
+    @Test
+    func `Internal link entry with single subhash value`() throws {
+        try testCodable(
+            json: """
+            {
+                "type": "link",
+                "entry": "Fireball",
+                "href": {
+                    "type": "internal",
+                    "path": "spells.html",
+                    "subhashes": [
+                        {
+                            "key": "page",
+                            "value": "2"
+                        }
+                    ]
+                }
+            }
+            """,
+            value: Entry.link(.init(
+                entry: "Fireball",
+                href: .internal(.init(
+                    path: "spells.html",
+                    subhashes: [
+                        .init(key: "page", values: ["2"]),
+                    ],
+                )),
+            )),
             encodedJson: """
             {
                 "type": "link",
@@ -597,23 +628,12 @@ struct EntryCodableTests {
                 "href": {
                     "type": "internal",
                     "path": "spells.html",
-                    "hash": "fireball_phb",
-                    "hashPreEncoded": true,
                     "subhashes": [
                         {
-                            "key": "filter",
-                            "values": ["a", "b"]
-                        },
-                        {
                             "key": "page",
-                            "values": ["2"],
-                            "preEncoded": true
+                            "values": ["2"]
                         }
-                    ],
-                    "hover": {
-                        "page": 241,
-                        "source": "PHB"
-                    }
+                    ]
                 }
             }
             """,

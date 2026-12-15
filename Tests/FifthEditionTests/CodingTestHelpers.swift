@@ -19,6 +19,8 @@ func testCodable<Value: Equatable & Codable>(json: String,
 
     let encodedJson = try String(data: JSONEncoder().encode(expectedValue), encoding: .utf8)!
     Attachment.record(encodedJson, named: "Encoded JSON")
+
+    // Compare the output with the input deterministically, by normalizing both.
     let normalizedEncodedJson = try normalizedJSON(encodedJson)
     let normalizedExpectedJson = try normalizedJSON(expectedJson ?? json)
     #expect(normalizedEncodedJson == normalizedExpectedJson, sourceLocation: sourceLocation)
@@ -43,13 +45,14 @@ func testCodable<Value: Equatable & CodableWithConfiguration>(json: String,
     let encodedJson = try String(data: JSONEncoder().encode(expectedValue, configuration: configuration),
                                  encoding: .utf8)!
     Attachment.record(encodedJson, named: "Encoded JSON")
+
+    // Compare the output with the input deterministically, by normalizing both.
     let normalizedEncodedJson = try normalizedJSON(encodedJson)
     let normalizedExpectedJson = try normalizedJSON(expectedJson ?? json)
     #expect(normalizedEncodedJson == normalizedExpectedJson, sourceLocation: sourceLocation)
 
     // The normalized comparison ignores the order of arrays, so also decode the encoded value, and make sure it
     // stayed the same.
-
     let decodedValue = try JSONDecoder().decode(Value.self,
                                                 from: encodedJson.data(using: .utf8)!,
                                                 configuration: configuration)
