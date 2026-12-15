@@ -142,4 +142,23 @@ struct DataTests {
         )
         #expect(unknownKeys == [])
     }
+
+    @Test
+    func `Decode conditions and diseases`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: ConditionsAndDiseases.jsonPath)
+        let conditionsAndDiseases = try Self.decode(ConditionsAndDiseases.self, at: url)
+        #expect(!conditionsAndDiseases.condition.isEmpty)
+        #expect(!conditionsAndDiseases.disease.isEmpty)
+        #expect(!conditionsAndDiseases.status.isEmpty)
+    }
+
+    @Test
+    func `Condition, disease, and status keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: ConditionsAndDiseases.jsonPath)
+        #expect(try Self.unknownKeys(in: "condition", at: url, for: Condition.Rules.CodingKeys.self) == [])
+        #expect(try Self.unknownKeys(in: "disease", at: url, for: Disease.Rules.CodingKeys.self) == [])
+        #expect(try Self.unknownKeys(in: "status", at: url, for: Status.Rules.CodingKeys.self) == [])
+    }
 }

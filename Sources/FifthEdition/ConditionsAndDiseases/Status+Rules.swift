@@ -1,0 +1,64 @@
+//
+//  Status+Rules.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/14/26.
+//
+
+import MemberwiseInit
+
+public extension Status {
+    /// Rules for a status, as published in a source book.
+    ///
+    /// A status is a game state that is not formally a condition, such as being surprised or concentrating.
+    ///
+    /// ## Parsing
+    /// The collection of rules for statuses in the 5etools data is obtained by parsing ``ConditionsAndDiseases`` and
+    /// iterating the ``ConditionsAndDiseases/status`` collection.
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
+    struct Rules: Equatable, Hashable, PublishedContent, Sendable {
+        /// Name of the status.
+        public var name: String
+
+        /// Other names the status is known by.
+        ///
+        /// Used for searching.
+        public var alias: Set<String> = []
+
+        /// Rules text.
+        public var entries: [Entry]
+
+        /// Source identifier these rules come from.
+        public var source: String
+
+        /// Page number in ``source``.
+        public var page: Page?
+
+        /// Other sources that the rules come from.
+        public var otherSources: Set<Source> = []
+
+        /// Sources that reference the status.
+        public var referenceSources: Set<String> = []
+
+        /// Where the rules are reprinted.
+        public var reprintedAs: Set<Reprint> = []
+
+        /// Whether additional descriptive content is available for the status.
+        public var hasFluff: Bool = false
+
+        /// Whether images are available for the status.
+        public var hasFluffImages: Bool = false
+
+        /// Whether these rules are present in SRD 5.1
+        public var srd: Reference?
+
+        /// Whether these rules are present in SRD 5.2
+        public var srd52: Reference?
+
+        /// Whether these rules are present in 5e/2014 Basic Rules.
+        public var basicRules: Reference?
+
+        /// Whether these rules are present in 5.5e/2024 Basic Rules
+        public var basicRules2024: Reference?
+    }
+}

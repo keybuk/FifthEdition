@@ -1,0 +1,40 @@
+//
+//  ConditionsAndDiseases.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/14/26.
+//
+
+import MemberwiseInit
+
+/// Rules for conditions, diseases, and statuses.
+///
+/// Rules for conditions are parsed as ``Condition/Rules`` and available through the ``condition`` property, rules
+/// for diseases as ``Disease/Rules`` through the ``disease`` property, and rules for statuses as ``Status/Rules``
+/// through the ``status`` property.
+///
+/// ## Parsing
+/// The collection of rules for conditions, diseases, and statuses in the 5etools data can be obtained by parsing
+/// ``jsonPath``.
+///
+/// ```swift
+/// let decoder = JSONDecoder()
+///
+/// let conditionsURL = sourceURL.appending(path: ConditionsAndDiseases.jsonPath)
+/// let conditionsData = try Data(contentsOf: conditionsURL)
+/// let conditions = try decoder.decode(ConditionsAndDiseases.self, from: conditionsData)
+/// ```
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct ConditionsAndDiseases: Codable, Equatable, Hashable, Sendable {
+    /// Relative path of the data file within the 5etools source archive.
+    public static let jsonPath: String = "data/conditionsdiseases.json"
+
+    /// Collection of rules for conditions.
+    public var condition: [Condition.Rules]
+
+    /// Collection of rules for diseases.
+    public var disease: [Disease.Rules]
+
+    /// Collection of rules for statuses.
+    public var status: [Status.Rules]
+}
