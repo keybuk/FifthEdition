@@ -216,4 +216,23 @@ struct DataTests {
         #expect(try Self.unknownKeys(in: "language", at: url, for: Language.Rules.CodingKeys.self) == [])
         #expect(try Self.unknownKeys(in: "languageScript", at: url, for: Script.Rules.CodingKeys.self) == [])
     }
+
+    @Test
+    func `Decode tables`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Tables.jsonPath)
+        let tables = try Self.decode(Tables.self, at: url)
+        #expect(!tables.table.isEmpty)
+    }
+
+    @Test
+    func `Table keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "table",
+            at: directory.appending(path: Tables.jsonPath),
+            for: Table.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
 }
