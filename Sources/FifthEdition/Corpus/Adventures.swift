@@ -22,7 +22,7 @@ import MemberwiseInit
 /// let adventures = try decoder.decode(Adventures.self, from: adventuresData)
 /// ```
 @MemberwiseInit(.public)
-public struct Adventures: Codable, Equatable, Sendable {
+public struct Adventures: Codable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/adventures.json"
 

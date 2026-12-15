@@ -29,7 +29,7 @@ import MemberwiseInit
 /// }
 /// ```
 @MemberwiseInit(.public)
-public struct Index: Equatable, Sendable {
+public struct Index: Equatable, Hashable, Sendable {
     /// Index entries.
     ///
     /// Maps source identifiers to a filename relative to this index.

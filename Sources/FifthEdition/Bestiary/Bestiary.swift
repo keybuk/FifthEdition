@@ -34,7 +34,7 @@ import MemberwiseInit
 /// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Bestiary: Codable, Equatable, Sendable {
+public struct Bestiary: Codable, Equatable, Hashable, Sendable {
     /// Relative path of the directory within the 5etools source archive containing the per-source data files.
     public static let jsonBasePath: String = "data/bestiary"
 

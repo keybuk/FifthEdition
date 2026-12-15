@@ -12,7 +12,7 @@ import MemberwiseInit
 
 /// Homebrew.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Homebrew: Equatable, Sendable {
+public struct Homebrew: Equatable, Hashable, Sendable {
     /// Metadata.
     public var meta: Meta
 
@@ -29,7 +29,7 @@ public struct Homebrew: Equatable, Sendable {
 public extension Homebrew {
     /// Homebrew Metadata.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Meta: Equatable, Sendable {
+    struct Meta: Equatable, Hashable, Sendable {
         /// Sources defined by the homebrew.
         public var sources: Set<Source>
 

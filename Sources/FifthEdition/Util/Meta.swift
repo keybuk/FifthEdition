@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Metadata.
 @MemberwiseInit(.public)
-public struct Meta: Equatable, Sendable {
+public struct Meta: Equatable, Hashable, Sendable {
     /// Dependencies.
     ///
     /// Values are a set of sources that this depends on. For example if `dependencies[.monster] = ["MM"]` then this

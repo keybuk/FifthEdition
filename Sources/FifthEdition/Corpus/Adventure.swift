@@ -14,7 +14,7 @@ import MemberwiseInit
 /// The collection of published adventure information in the 5etools data is obtained by parsing ``Adventures`` and
 /// iterating the ``Adventures/adventure`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Adventure: Equatable, Sendable {
+public struct Adventure: Equatable, Hashable, Sendable {
     /// Name of the adventure.
     public var name: String
 
@@ -104,7 +104,7 @@ public extension Adventure {
 
 /// Character levels that the adventure ranges across.
 public extension Adventure {
-    enum Level: Equatable, Sendable {
+    enum Level: Equatable, Hashable, Sendable {
         case range(ClosedRange<Int>)
         case special(String)
     }
