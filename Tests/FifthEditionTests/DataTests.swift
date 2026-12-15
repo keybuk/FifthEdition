@@ -180,4 +180,23 @@ struct DataTests {
         )
         #expect(unknownKeys == [])
     }
+
+    @Test
+    func `Decode rules`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Rules.jsonPath)
+        let rules = try Self.decode(Rules.self, at: url)
+        #expect(!rules.rule.isEmpty)
+    }
+
+    @Test
+    func `Rule keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "variantrule",
+            at: directory.appending(path: Rules.jsonPath),
+            for: Rule.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
 }
