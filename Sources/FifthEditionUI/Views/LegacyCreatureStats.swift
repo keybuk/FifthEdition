@@ -72,7 +72,7 @@ public struct LegacyCreatureStats: View {
             }
 
             if let hitPoints = creature.hitPoints {
-                Stat("Hit Points", "\(hitPoints)")
+                Stat(hitPoints.isTemporary ? "Temporary Hit Points" : "Hit Points", "\(hitPoints)")
             }
 
             if !creature.resources.isEmpty {

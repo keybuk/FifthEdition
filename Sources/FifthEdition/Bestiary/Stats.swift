@@ -153,6 +153,15 @@ extension HitPoints: Comparable {
     }
 }
 
+public extension HitPoints {
+    /// Whether the creature gains these as Temporary Hit Points.
+    var isTemporary: Bool {
+        switch self {
+        case let .hp(_, _, isTemporary), let .other(_, _, isTemporary), let .special(_, isTemporary): isTemporary
+        }
+    }
+}
+
 /// Modes of movement.
 ///
 /// On its turn, a creature can move a distance equal to its Speed or less. These different modes of movement can be

@@ -146,6 +146,12 @@
     "Speed" : {
       "comment" : "Title of the speed stat in a creature's stat block."
     },
+    "Temp HP" : {
+      "comment" : "Title of the hit points stat in a creature's stat block, when the creature gains them as Temporary Hit Points."
+    },
+    "Temporary Hit Points" : {
+      "comment" : "Title of the hit points stat in a creature's legacy stat block, when the creature gains them as Temporary Hit Points."
+    },
     "Tools" : {
       "comment" : "Title of the tools stat in a creature's stat block."
     },
