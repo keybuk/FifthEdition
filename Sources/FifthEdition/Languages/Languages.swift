@@ -1,0 +1,46 @@
+//
+//  Languages.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/14/26.
+//
+
+import MemberwiseInit
+
+/// Rules for languages and their scripts.
+///
+/// Rules for languages are parsed as ``Language/Rules`` and available through the ``language`` property, and rules
+/// for scripts as ``Script/Rules`` through the ``script`` property.
+///
+/// ## Parsing
+/// The collection of rules for languages in the 5etools data can be obtained by parsing ``jsonPath``.
+///
+/// ```swift
+/// let decoder = JSONDecoder()
+///
+/// let languagesURL = sourceURL.appending(path: Languages.jsonPath)
+/// let languagesData = try Data(contentsOf: languagesURL)
+/// let languages = try decoder.decode(Languages.self, from: languagesData)
+/// ```
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct Languages: Equatable, Hashable, Sendable {
+    /// Relative path of the data file within the 5etools source archive.
+    public static let jsonPath: String = "data/languages.json"
+
+    /// Collection of rules for languages.
+    @Init(label: "_")
+    public var language: [Language.Rules]
+
+    /// Collection of rules for scripts that languages are written in.
+    public var script: [Script.Rules] = []
+
+    /// Metadata.
+    public var meta: Meta?
+}
+
+extension Languages: ExpressibleByArrayLiteral {
+    /// Initialize ``language`` from an array literal.
+    public init(arrayLiteral elements: Language.Rules...) {
+        self.init(elements)
+    }
+}

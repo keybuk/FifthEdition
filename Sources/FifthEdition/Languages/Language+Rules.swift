@@ -1,0 +1,93 @@
+//
+//  Language+Rules.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/14/26.
+//
+
+import MemberwiseInit
+
+public extension Language {
+    /// Rules for a language, as published in a source book.
+    ///
+    /// ## Parsing
+    /// The collection of rules for languages in the 5etools data is obtained by parsing ``Languages`` and iterating
+    /// the ``Languages/language`` collection.
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
+    struct Rules: Equatable, Hashable, PublishedContent, Sendable {
+        /// Name of the language.
+        public var name: String
+
+        /// Descriptive text.
+        public var entries: [Entry] = []
+
+        /// Source identifier these rules come from.
+        public var source: String
+
+        /// Page number in ``source``.
+        public var page: Page?
+
+        /// Whether these rules are from a legacy source.
+        public var isLegacy: Bool = false
+
+        /// Other sources that the rules come from.
+        public var otherSources: Set<Source> = []
+
+        /// Sources that reference the language.
+        public var referenceSources: Set<String> = []
+
+        /// Where the rules are reprinted.
+        public var reprintedAs: Set<Reprint> = []
+
+        /// Those who typically speak the language.
+        public var typicalSpeakers: [String] = []
+
+        /// Where the language originates.
+        public var origin: String?
+
+        /// Script the language is written in.
+        public var script: Script?
+
+        /// Type of language.
+        public var type: LanguageType?
+
+        /// Sources that provide additional information about the language.
+        public var additionalSources: Set<Source> = []
+
+        /// Names of the dialects of the language.
+        public var dialects: Set<String> = []
+
+        /// Paths or URLs of fonts for the language's script.
+        public var fonts: [String] = []
+
+        /// Whether additional descriptive content is available for the language.
+        public var hasFluff: Bool = false
+
+        /// Whether images are available for the language.
+        public var hasFluffImages: Bool = false
+
+        /// Whether these rules are present in SRD 5.1
+        public var srd: Reference?
+
+        /// Whether these rules are present in SRD 5.2
+        public var srd52: Reference?
+
+        /// Whether these rules are present in 5e/2014 Basic Rules.
+        public var basicRules: Reference?
+
+        /// Whether these rules are present in 5.5e/2024 Basic Rules
+        public var basicRules2024: Reference?
+    }
+}
+
+public extension Language {
+    /// Type of language.
+    ///
+    /// The type determines how available a language is to characters.
+    enum LanguageType: String, CaseIterable, Codable, Sendable {
+        case standard
+        case rare
+        case exotic
+        case secret
+    }
+}

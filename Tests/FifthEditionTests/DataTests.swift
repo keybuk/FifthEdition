@@ -199,4 +199,21 @@ struct DataTests {
         )
         #expect(unknownKeys == [])
     }
+
+    @Test
+    func `Decode languages`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Languages.jsonPath)
+        let languages = try Self.decode(Languages.self, at: url)
+        #expect(!languages.language.isEmpty)
+        #expect(!languages.script.isEmpty)
+    }
+
+    @Test
+    func `Language rules and script keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Languages.jsonPath)
+        #expect(try Self.unknownKeys(in: "language", at: url, for: Language.Rules.CodingKeys.self) == [])
+        #expect(try Self.unknownKeys(in: "languageScript", at: url, for: Script.Rules.CodingKeys.self) == [])
+    }
 }
