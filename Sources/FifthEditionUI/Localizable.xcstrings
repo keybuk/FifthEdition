@@ -22,7 +22,7 @@
       }
     },
     "%@ %@" : {
-      "comment" : "A stat in a creature's stat block. The first argument is the title of the stat. The second argument is its formatted value.",
+      "comment" : "A title and the text that follows it on the same line, such as a stat in a creature's stat block, or the heading of a block of entries and its first paragraph. The first argument is the title. The second argument is the text.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -31,6 +31,9 @@
           }
         }
       }
+    },
+    "%@." : {
+      "comment" : "The heading of a block of entries that runs in to its first paragraph. The argument is the name of the block."
     },
     "%@, passive Perception %@" : {
       "comment" : "Value of the senses stat in a creature's legacy stat block, for a creature that has senses. The first argument is the formatted list of senses. The second argument is the formatted passive Perception score.",
