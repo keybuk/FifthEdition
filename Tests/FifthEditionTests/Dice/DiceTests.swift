@@ -54,9 +54,14 @@ struct DiceComparableTests {
         .dice(.d3, count: 2),
         .dice(.d6),
         .dice(.d6) + 1,
+        .dice(.d6) * 1,
+        .dice(.d6) / 1,
         .dice(.d4, count: 2),
         .dice(.d8),
         .dice(.d6, count: 2),
+        .dice(.d6) * 2,
+        .dice(.d6) * 2 + 1,
+        .dice(.d4) * 4,
     ]
 
     @Test(arguments: ordered)
@@ -166,6 +171,28 @@ struct DiceDescriptionTests {
     @Test(arguments: grouped)
     func `description keeps grouping in parentheses`(dice: Dice, description: String) {
         #expect(String(describing: dice) == description)
+    }
+
+    static let products: [(Dice, String)] = [
+        (.dice(.d6) * 10, "1d6 × 10"),
+        (.dice(.d10, count: 2) * 1000, "2d10 × 1000"),
+        ((.dice(.d6) + 1) * 10, "(1d6 + 1) × 10"),
+        (.dice(.d6) + 1 * 10, "1d6 + 1 × 10"),
+        (.dice(.d10) * .dice(.d10), "1d10 × 1d10"),
+        (.dice(.d8, count: 2) / 2, "2d8 / 2"),
+        (.dice(.d8) / (.dice(.d4) * 2), "1d8 / (1d4 × 2)"),
+        (.dice(.d8) / .dice(.d4) * 2, "1d8 / 1d4 × 2"),
+        (.dice(.d8) - .dice(.d4) * 2, "1d8 - 1d4 × 2"),
+        (.dice(.d20) * 7.5, "1d20 × 7.5"),
+        (.dice(.d6) * -2, "1d6 × -2"),
+    ]
+
+    @Test(arguments: products)
+    func `description returns products and quotients`(dice: Dice, description: String) {
+        let expected = description
+            .replacing("1000", with: 1000.formatted(.number))
+            .replacing("7.5", with: 7.5.formatted(.number))
+        #expect(String(describing: dice) == expected)
     }
 }
 
@@ -378,6 +405,27 @@ struct DiceFormatStyleTests {
         #expect(String(attributed.characters) == formatted)
         #expect(attributed.dice == dice)
     }
+
+    static let products: [(Dice, String)] = [
+        (.dice(.d6) * 10, "1d6 × 10"),
+        (.dice(.d10, count: 2) * 1000, "2d10 × 1,000"),
+        ((.dice(.d6) + 1) * 10, "(1d6 + 1) × 10"),
+        (.dice(.d6) + 1 * 10, "1d6 + 1 × 10"),
+        (.dice(.d8, count: 2) / 2, "2d8 ÷ 2"),
+        (.dice(.d8) / (.dice(.d4) * 2), "1d8 ÷ (1d4 × 2)"),
+        (.dice(.d20) * 7.5, "1d20 × 7.5"),
+    ]
+
+    @Test(arguments: products)
+    func `dice() formats products and quotients`(dice: Dice, expected: String) {
+        let formatter = Dice.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(dice)
+        #expect(formatted == expected)
+
+        let attributed = formatter.attributed.format(dice)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.dice == dice)
+    }
 }
 
 struct DiceInitTests {
@@ -459,7 +507,7 @@ struct DiceInitStringTests {
     func `init(string:) with each die`(die: Die) {
         let count: Int = .random(in: 1...20)
         let dice = Dice(string: "\(count)\(die)")
-        #expect(dice == Dice.dice(die, count: .fixed(count)))
+        #expect(dice == Dice(die, count: count))
     }
 
     @Test(arguments: [5, 7, 13, 37])
@@ -663,6 +711,52 @@ struct DiceInitStringTests {
         let dice = Dice(string: "4d6 + -2")
         #expect(dice == Dice.dice(.d6, count: 4) + .fixed(-2))
     }
+
+    static let products: [(Dice, String)] = [
+        (.dice(.d6) * 10, "1d6 × 10"),
+        (.dice(.d10, count: 2) * 1000, "2d10 × 1000"),
+        ((.dice(.d6) + 1) * 10, "(1d6 + 1) × 10"),
+        (.dice(.d6) + 1 * 10, "1d6 + 1 × 10"),
+        (.dice(.d10) * .dice(.d10), "1d10 × 1d10"),
+        (.dice(.d8, count: 2) / 2, "2d8 / 2"),
+        (.dice(.d8) / (.dice(.d4) * 2), "1d8 / (1d4 × 2)"),
+        (.dice(.d8) / .dice(.d4) * 2, "1d8 / 1d4 × 2"),
+        (.dice(.d8) - .dice(.d4) * 2, "1d8 - 1d4 × 2"),
+        (.dice(.d20) * 7.5, "1d20 × 7.5"),
+        (.dice(.d6) * -2, "1d6 × -2"),
+    ]
+
+    @Test(arguments: products)
+    func `init(string:) with products and quotients`(dice: Dice, string: String) {
+        #expect(Dice(string: string) == dice)
+    }
+
+    @Test(arguments: ["1d6×10", "1d6 x 10", "1d6 X 10", "1d6*10", "1d6 * 10"])
+    func `init(string:) with each multiplication sign`(string: String) {
+        #expect(Dice(string: string) == .dice(.d6) * 10)
+    }
+
+    @Test(arguments: ["2d8/2", "2d8 / 2", "2d8 ÷ 2"])
+    func `init(string:) with each division sign`(string: String) {
+        #expect(Dice(string: string) == .dice(.d8, count: 2) / 2)
+    }
+
+    @Test
+    func `init(string:) multiplies before adding`() {
+        let dice = Dice(string: "2 + 1d6 × 10 - 4")
+        #expect(dice == 2 + .dice(.d6) * 10 - 4)
+    }
+
+    @Test
+    func `init(string:) with thousands separators`() {
+        let dice = Dice(string: "2d10 × 1,000 + 1,000,000")
+        #expect(dice == .dice(.d10, count: 2) * 1000 + 1_000_000)
+    }
+
+    @Test(arguments: ["1d6 × 1,00", "1d6 × 1,0000", "1d6 ×", "× 10", "1d6 × × 10", "1d6 × 7."])
+    func `init(string:) returns nil for malformed product`(string: String) {
+        #expect(Dice(string: string) == nil)
+    }
 }
 
 struct DiceOperatorTests {
@@ -704,6 +798,24 @@ struct DiceOperatorTests {
             .operation(.add, .dice(.d6, count: 4), .fixed(10)),
             .dice(.d8),
         ))
+    }
+
+    @Test
+    func `* multiplies notations`() {
+        let dice = Dice.dice(.d6, count: 4) * 10
+        #expect(dice == .operation(.multiply, .dice(.d6, count: 4), .fixed(10)))
+    }
+
+    @Test
+    func `/ divides notations`() {
+        let dice = Dice.dice(.d6, count: 4) / 10
+        #expect(dice == .operation(.divide, .dice(.d6, count: 4), .fixed(10)))
+    }
+
+    @Test
+    func `init(floatLiteral:) is a number`() {
+        let dice: Dice = 7.5
+        #expect(dice == .fixed(7.5))
     }
 }
 
@@ -998,6 +1110,87 @@ struct DiceRollableTests {
         let dice = Dice.dice(.d6, count: .dice(.d4))
         #expect(dice.roll(using: &generator) == 24)
     }
+
+    @Test
+    func `average of product uses exact average of dice`() {
+        let dice = Dice.dice(.d6) * 10
+        #expect(dice.average == 35)
+    }
+
+    @Test
+    func `average of quotient rounds towards zero`() {
+        let dice = Dice.dice(.d6) / 2
+        #expect(dice.average == 1)
+    }
+
+    @Test
+    func `average of product by decimal`() {
+        let dice = Dice.fixed(15) * 7.5
+        #expect(dice.average == 112)
+    }
+
+    @Test
+    func `average rounds count of dice towards zero`() {
+        let dice = Dice.dice(.d6, count: 2.5)
+        #expect(dice.average == 7)
+    }
+
+    @Test
+    func `average rounds negative count of dice towards zero`() {
+        let dice = Dice.dice(.d6, count: -2.5)
+        #expect(dice.average == -7)
+    }
+
+    @Test
+    func `range of product`() {
+        let dice = (Dice.dice(.d6) + 1) * 10
+        #expect(dice.range == 20...70)
+    }
+
+    @Test
+    func `range of product by negative number`() {
+        let dice = Dice.dice(.d6) * -2
+        #expect(dice.range == -12 ... -2)
+    }
+
+    @Test
+    func `range of product of dice`() {
+        let dice = Dice.dice(.d10) * .dice(.d10)
+        #expect(dice.range == 1...100)
+    }
+
+    @Test
+    func `range of quotient rounds towards zero`() {
+        let dice = Dice.dice(.d8, count: 2) / 4
+        #expect(dice.range == 0...4)
+    }
+
+    @Test
+    func `range of quotient by divisor that may be zero`() {
+        let dice = 12 / (Dice.dice(.d4) - 2)
+        #expect(dice.range == -12...12)
+    }
+
+    @Test
+    func `roll(using:) multiplies`() {
+        var generator = CheatingRandomNumberGenerator()
+        let dice = (Dice.dice(.d6) + 1) * 10
+        #expect(dice.roll(using: &generator) == 70)
+    }
+
+    @Test
+    func `roll(using:) divides and rounds towards zero`() {
+        var generator = CheatingRandomNumberGenerator()
+        let dice = Dice.dice(.d6) / 4
+        #expect(dice.roll(using: &generator) == 1)
+    }
+
+    @Test
+    func `roll(using:) gives zero when dividing by zero`() {
+        var generator = CheatingRandomNumberGenerator()
+        let dice = Dice.dice(.d6) / (Dice.dice(.d4) - 4)
+        #expect(dice.roll(using: &generator) == 0)
+    }
 }
 
 struct DiceStringTests {
@@ -1056,5 +1249,24 @@ struct DiceStringTests {
         let dice = Dice.dice(.d6, count: 4) + .fixed(-2)
         #expect(dice.string == "4d6 + -2")
         #expect(Dice(string: dice.string) == dice)
+    }
+
+    static let products: [(Dice, String)] = [
+        (.dice(.d6) * 10, "1d6 × 10"),
+        (.dice(.d10, count: 2) * 1000, "2d10 × 1000"),
+        ((.dice(.d6) + 1) * 10, "(1d6 + 1) × 10"),
+        (.dice(.d6) + 1 * 10, "1d6 + 1 × 10"),
+        (.dice(.d10) * .dice(.d10), "1d10 × 1d10"),
+        (.dice(.d8, count: 2) / 2, "2d8 / 2"),
+        (.dice(.d8) / (.dice(.d4) * 2), "1d8 / (1d4 × 2)"),
+        (.dice(.d8) / .dice(.d4) * 2, "1d8 / 1d4 × 2"),
+        (.dice(.d8) - .dice(.d4) * 2, "1d8 - 1d4 × 2"),
+        (.dice(.d20) * 7.5, "1d20 × 7.5"),
+        (.dice(.d6) * -2, "1d6 × -2"),
+    ]
+
+    @Test(arguments: products)
+    func `string returns products and quotients`(dice: Dice, string: String) {
+        #expect(dice.string == string)
     }
 }

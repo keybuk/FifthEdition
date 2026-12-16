@@ -18,7 +18,7 @@ public indirect enum Dice: Equatable, Hashable, Sendable {
     case dice(Die, count: Dice = 1)
 
     /// Fixed number.
-    case fixed(Int)
+    case fixed(Double)
 
     /// Two notations combined by an operation.
     case operation(Operation, Dice, Dice)
@@ -29,11 +29,11 @@ public indirect enum Dice: Equatable, Hashable, Sendable {
     ///   - count: Number of `die` to be rolled.
     ///   - modifier: Modifier to be added to or subtracted from the rolled total.
     public init(_ die: Die, count: Int = 1, modifier: Int = 0) {
-        let dice = Self.dice(die, count: .fixed(count))
+        let dice = Self.dice(die, count: .fixed(Double(count)))
         self = if modifier > 0 {
-            .operation(.add, dice, .fixed(modifier))
+            .operation(.add, dice, .fixed(Double(modifier)))
         } else if modifier < 0 {
-            .operation(.subtract, dice, .fixed(-modifier))
+            .operation(.subtract, dice, .fixed(Double(-modifier)))
         } else {
             dice
         }
@@ -42,24 +42,63 @@ public indirect enum Dice: Equatable, Hashable, Sendable {
 
 public extension Dice {
     /// Operation combining two notations.
-    enum Operation: Equatable, Hashable, Sendable {
+    ///
+    /// Operations are in order of precedence, lowest first, and compare in that order.
+    enum Operation: Comparable, Equatable, Hashable, Sendable {
         case add
         case subtract
+        case multiply
+        case divide
 
         /// Symbol of the operation in the string representation.
         fileprivate var symbol: String {
             switch self {
             case .add: "+"
             case .subtract: "-"
+            case .multiply: "×"
+            case .divide: "/"
+            }
+        }
+
+        /// Returns the result of the operation on two values.
+        /// - Parameters:
+        ///   - lhs: Value on the left-hand side of the operation.
+        ///   - rhs: Value on the right-hand side of the operation.
+        /// - Returns: The result, with division by zero giving zero.
+        fileprivate func callAsFunction(_ lhs: Double, _ rhs: Double) -> Double {
+            switch self {
+            case .add: lhs + rhs
+            case .subtract: lhs - rhs
+            case .multiply: lhs * rhs
+            case .divide: rhs == 0 ? 0 : lhs / rhs
             }
         }
     }
 }
 
-extension Dice: ExpressibleByIntegerLiteral, ExpressibleByStringLiteral {
+extension Dice {
+    /// How tightly a notation binds when it is one side of an operation, lowest first.
+    enum Precedence: Comparable {
+        /// An addition or subtraction.
+        case additive
+
+        /// A multiplication or division.
+        case multiplicative
+
+        /// Anything that is not an operation, such as dice or a fixed number.
+        case primary
+    }
+}
+
+extension Dice: ExpressibleByFloatLiteral, ExpressibleByIntegerLiteral, ExpressibleByStringLiteral {
+    /// Initialize a ``fixed(_:)`` from a floating-point literal.
+    public init(floatLiteral value: Double) {
+        self = .fixed(value)
+    }
+
     /// Initialize a ``fixed(_:)`` from an integer literal.
     public init(integerLiteral value: Int) {
-        self = .fixed(value)
+        self = .fixed(Double(value))
     }
 
     /// Initialize from a string literal by parsing as a string.
@@ -96,6 +135,16 @@ public extension Dice {
     static func - (lhs: Self, rhs: Self) -> Self {
         .operation(.subtract, lhs, rhs)
     }
+
+    /// Returns the notation multiplying `lhs` by `rhs`.
+    static func * (lhs: Self, rhs: Self) -> Self {
+        .operation(.multiply, lhs, rhs)
+    }
+
+    /// Returns the notation dividing `lhs` by `rhs`.
+    static func / (lhs: Self, rhs: Self) -> Self {
+        .operation(.divide, lhs, rhs)
+    }
 }
 
 extension Dice: Comparable {
@@ -112,7 +161,7 @@ extension Dice: Comparable {
 
     /// Returns whether this notation is ordered before another whose terms compare as equal.
     ///
-    /// Dice are ordered by die, then count, and before numbers; operations come last.
+    /// Dice are ordered by die, then count, and before numbers; operations come last, in order of precedence.
     ///
     /// - Parameter other: Notation to compare with.
     /// - Returns: `true` if this notation is ordered before `other`.
@@ -124,7 +173,7 @@ extension Dice: Comparable {
             lhsValue < rhsValue
         case let (.operation(lhsOperation, lhsLhs, lhsRhs), .operation(rhsOperation, rhsLhs, rhsRhs)):
             if lhsOperation != rhsOperation {
-                lhsOperation == .add
+                lhsOperation < rhsOperation
             } else if lhsLhs != rhsLhs {
                 lhsLhs < rhsLhs
             } else {
@@ -142,7 +191,7 @@ extension Dice {
     /// - Returns: `nil` if the string does not match the format of a dice notation.
     public init?(string: String) {
         var parser = Parser(remaining: string[...])
-        guard let notation = parser.parseSum(), parser.remaining.isEmpty else { return nil }
+        guard let notation = parser.parseNotation(), parser.remaining.isEmpty else { return nil }
         self = notation
     }
 
@@ -152,9 +201,13 @@ extension Dice {
         case let .dice(die, count):
             "\(count.isFixed ? count.string : "(\(count.string))")d\(die.sides)"
         case let .fixed(value):
-            "\(value)"
+            if let integer = Int(exactly: value) { "\(integer)" } else { "\(value)" }
         case let .operation(operation, lhs, rhs):
-            "\(lhs.string) \(operation.symbol) \(rhs.isOperation ? "(\(rhs.string))" : rhs.string)"
+            [
+                lhs.precedence < precedence ? "(\(lhs.string))" : lhs.string,
+                operation.symbol,
+                rhs.precedence <= precedence ? "(\(rhs.string))" : rhs.string,
+            ].joined(separator: " ")
         }
     }
 
@@ -163,52 +216,90 @@ extension Dice {
         /// Part of the string not yet parsed.
         var remaining: Substring
 
-        /// Parses operands separated by signs, with whitespace allowed around each.
-        /// - Returns: The notation parsed, `nil` if a sum is not next.
-        mutating func parseSum() -> Dice? {
-            guard var notation = parseOperand() else { return nil }
+        /// Parses a notation of any kind.
+        ///
+        /// Parsing starts at the lowest precedence, since a notation of that precedence can also be any notation
+        /// of a higher one.
+        ///
+        /// - Returns: The notation parsed, `nil` if a notation is not next.
+        mutating func parseNotation() -> Dice? {
+            parseAdditive()
+        }
 
-            while let isSubtracted = parseSign() {
-                guard let operand = parseOperand() else { return nil }
-                notation = .operation(isSubtracted ? .subtract : .add, notation, operand)
+        /// Parses a notation of additive precedence or higher.
+        ///
+        /// That is one or more notations of multiplicative precedence or higher, joined by addition and
+        /// subtraction signs with whitespace allowed around each. With no signs it is that one notation alone, so
+        /// `2d6` and `2d6 × 3` are parsed here as well as `2d6 × 3 + 1`.
+        ///
+        /// - Returns: The notation parsed, `nil` if a notation is not next.
+        private mutating func parseAdditive() -> Dice? {
+            guard var notation = parseMultiplicative() else { return nil }
+
+            while let sign = parseOperator(anyOf: "+-\u{2012}\u{2212}") {
+                guard let rhs = parseMultiplicative() else { return nil }
+                notation = .operation(sign == "+" ? .add : .subtract, notation, rhs)
             }
 
             return notation
         }
 
-        /// Parses dice, a number, or a notation in parentheses, any of which may have a sign.
-        /// - Returns: The notation parsed, `nil` if an operand is not next.
-        private mutating func parseOperand() -> Dice? {
-            let isNegative = parseSign() == true
+        /// Parses a notation of multiplicative precedence or higher.
+        ///
+        /// That is one or more notations of primary precedence, joined by multiplication and division signs with
+        /// whitespace allowed around each. With no signs it is that one notation alone.
+        ///
+        /// - Returns: The notation parsed, `nil` if a notation is not next.
+        private mutating func parseMultiplicative() -> Dice? {
+            guard var notation = parsePrimary() else { return nil }
+
+            while let sign = parseOperator(anyOf: "×xX*/÷") {
+                guard let rhs = parsePrimary() else { return nil }
+                notation = .operation(sign == "/" || sign == "÷" ? .divide : .multiply, notation, rhs)
+            }
+
+            return notation
+        }
+
+        /// Parses a notation of primary precedence, which is dice, a number, or a notation in parentheses, any of which
+        /// may have a sign.
+        ///
+        /// Anything else has to be inside parentheses to be parsed here, which is what makes it bind more tightly
+        /// than an operation.
+        ///
+        /// - Returns: The notation parsed, `nil` if a notation of primary precedence is not next.
+        private mutating func parsePrimary() -> Dice? {
+            let isNegative = parseOperator(anyOf: "+-\u{2012}\u{2212}").map { $0 != "+" } ?? false
 
             // A number or notation in parentheses is the count of dice when a die follows it.
-            var operand: Dice?
+            var primary: Dice?
             if remaining.first == "(" {
                 guard let notation = parseParentheses() else { return nil }
-                operand = notation
-            } else {
-                let digits = parseDigits()
-                if !digits.isEmpty {
-                    guard let value = Int(digits) else { return nil }
-                    operand = .fixed(value)
-                }
+                primary = notation
+            } else if remaining.first?.isWholeNumber == true {
+                guard let value = parseFixed() else { return nil }
+                primary = .fixed(value)
             }
 
             if let character = remaining.first, character == "d" || character == "D" {
                 remaining.removeFirst()
 
                 guard let die = Int(parseDigits()).flatMap(Die.init(sides:)) else { return nil }
-                operand = .dice(die, count: operand ?? 1)
+                primary = .dice(die, count: primary ?? 1)
             }
 
-            return operand.map { isNegative ? -$0 : $0 }
+            return primary.map { isNegative ? -$0 : $0 }
         }
 
         /// Parses a notation in parentheses.
+        ///
+        /// The notation inside can be of any kind, whatever the precedence of the operation the parentheses are a
+        /// side of.
+        ///
         /// - Returns: The notation inside the parentheses, `nil` if there is none or they are not closed.
         private mutating func parseParentheses() -> Dice? {
             remaining.removeFirst()
-            guard let notation = parseSum() else { return nil }
+            guard let notation = parseNotation() else { return nil }
 
             remaining = remaining.drop(while: \.isWhitespace)
             guard remaining.first == ")" else { return nil }
@@ -217,14 +308,40 @@ extension Dice {
             return notation
         }
 
-        /// Parses a sign and the whitespace around it.
-        /// - Returns: Whether the sign is negative, `nil` if there is no sign.
-        private mutating func parseSign() -> Bool? {
+        /// Parses one of a set of operator characters and the whitespace around it.
+        /// - Parameter operators: Characters accepted as the operator.
+        /// - Returns: The operator, `nil` if none of them is next.
+        private mutating func parseOperator(anyOf operators: String) -> Character? {
             remaining = remaining.drop(while: \.isWhitespace)
-            guard let character = remaining.first, "+-\u{2012}\u{2212}".contains(character) else { return nil }
+            guard let character = remaining.first, operators.contains(character) else { return nil }
 
             remaining = remaining.dropFirst().drop(while: \.isWhitespace)
-            return character != "+"
+            return character
+        }
+
+        /// Parses a fixed number, which may have thousands separators and a decimal fraction.
+        /// - Returns: The number parsed, `nil` if the whole part is too large for `Int`.
+        private mutating func parseFixed() -> Double? {
+            var digits = String(parseDigits())
+
+            // A comma is a thousands separator only when exactly three digits follow it.
+            while remaining.first == "," {
+                let group = remaining.dropFirst().prefix(while: \.isWholeNumber)
+                guard group.count == 3 else { break }
+
+                digits += group
+                remaining = remaining[group.endIndex...]
+            }
+
+            guard let whole = Int(digits) else { return nil }
+
+            // A period is a decimal point only when a digit follows it.
+            guard remaining.first == ".", remaining.dropFirst().first?.isWholeNumber == true else {
+                return Double(whole)
+            }
+
+            remaining.removeFirst()
+            return Double("\(whole).\(parseDigits())")
         }
 
         /// Parses a run of digits.
@@ -245,13 +362,22 @@ extension Dice: CustomStringConvertible {
         case let .fixed(value):
             value.formatted(.number)
         case let .operation(operation, lhs, rhs):
-            "\(lhs) \(operation.symbol) \(rhs.isOperation ? "(\(rhs))" : "\(rhs)")"
+            [
+                lhs.precedence < precedence ? "(\(lhs))" : "\(lhs)",
+                operation.symbol,
+                rhs.precedence <= precedence ? "(\(rhs))" : "\(rhs)",
+            ].joined(separator: " ")
         }
     }
 }
 
 extension Dice: Rollable {
-    /// Average roll, rounded towards zero.
+    /// The average roll.
+    ///
+    /// The averages of the terms that roll dice are added before rounding towards zero, and the terms
+    /// that roll no dice are then added, so that `2d6 + 1d8 + 3` is 14. Within a term the exact averages are used, so
+    /// that `1d6 × 10` is 35. A count of dice that is not a whole number is rounded towards zero, as it is
+    /// when rolled, so that `2.5d6` is 7.
     public var average: Int {
         let (dice, modifiers) = terms.reduce((0.0, 0.0)) { partialResult, term in
             let mean = term.isSubtracted ? -term.notation.mean : term.notation.mean
@@ -261,33 +387,47 @@ extension Dice: Rollable {
                 (partialResult.0, partialResult.1 + mean)
             }
         }
-        return Int(dice.rounded(.towardZero)) + Int(modifiers.rounded(.towardZero))
+        return Int(roundingTowardZero: dice) + Int(roundingTowardZero: modifiers)
     }
 
     /// The average roll, before rounding.
     private var mean: Double {
         switch self {
-        case let .dice(die, count): count.mean * Double(die.sides + 1) / 2
-        case let .fixed(value): Double(value)
-        case let .operation(.add, lhs, rhs): lhs.mean + rhs.mean
-        case let .operation(.subtract, lhs, rhs): lhs.mean - rhs.mean
+        case let .dice(die, count):
+            // A count that is not itself rolled is rounded towards zero, as it is when the dice are rolled.
+            (count.rollsDice ? count.mean : count.mean.rounded(.towardZero)) * Double(die.sides + 1) / 2
+        case let .fixed(value): value
+        case let .operation(operation, lhs, rhs): operation(lhs.mean, rhs.mean)
         }
     }
 
-    /// Range of possible rolls.
+    /// The range of possible rolls, rounded towards zero.
     public var range: ClosedRange<Int> {
+        Int(roundingTowardZero: bounds.lowerBound)...Int(roundingTowardZero: bounds.upperBound)
+    }
+
+    /// The range of possible rolls, before rounding.
+    private var bounds: ClosedRange<Double> {
         switch self {
         case let .dice(die, count):
+            // Only whole dice are rolled, so the count is taken from its rounded `range` and not its `bounds`.
             let counts = count.range
             let lowerBound = min(counts.lowerBound, counts.lowerBound * die.sides)
             let upperBound = max(counts.upperBound, counts.upperBound * die.sides)
-            return lowerBound...upperBound
+            return Double(lowerBound)...Double(upperBound)
         case let .fixed(value):
             return value...value
-        case let .operation(.add, lhs, rhs):
-            return (lhs.range.lowerBound + rhs.range.lowerBound)...(lhs.range.upperBound + rhs.range.upperBound)
-        case let .operation(.subtract, lhs, rhs):
-            return (lhs.range.lowerBound - rhs.range.upperBound)...(lhs.range.upperBound - rhs.range.lowerBound)
+        case let .operation(operation, lhs, rhs):
+            // The extremes of an operation come from the extremes of each side, except when dividing by a range
+            // that includes zero. Division by zero gives zero, so the divisors nearest zero give the extremes
+            // instead, and those are taken to be -1 and 1.
+            let (lhsBounds, rhsBounds) = (lhs.bounds, rhs.bounds)
+            let divisors: [Double] = [rhsBounds.lowerBound, rhsBounds.upperBound]
+                + [-1, 1].filter { operation == .divide && rhsBounds.contains(0) && rhsBounds.contains($0) }
+            let results = [lhsBounds.lowerBound, lhsBounds.upperBound].flatMap { lhsBound in
+                divisors.map { operation(lhsBound, $0) }
+            }
+            return (results.min() ?? 0)...(results.max() ?? 0)
         }
     }
 
@@ -295,17 +435,21 @@ extension Dice: Rollable {
     /// - Parameter generator: The random number generator to use when creating the roll.
     /// - Returns: A random value within ``range``.
     public func roll(using generator: inout some RandomNumberGenerator) -> Int {
+        Int(roundingTowardZero: value(using: &generator))
+    }
+
+    /// Returns a random roll, before rounding.
+    private func value(using generator: inout some RandomNumberGenerator) -> Double {
         switch self {
         case let .dice(die, count):
             let rolledCount = count.roll(using: &generator)
             let total = (0..<abs(rolledCount)).reduce(0) { total, _ in total + die.roll(using: &generator) }
-            return rolledCount < 0 ? -total : total
+            return Double(rolledCount < 0 ? -total : total)
         case let .fixed(value):
             return value
-        case let .operation(.add, lhs, rhs):
-            return lhs.roll(using: &generator) + rhs.roll(using: &generator)
-        case let .operation(.subtract, lhs, rhs):
-            return lhs.roll(using: &generator) - rhs.roll(using: &generator)
+        case let .operation(operation, lhs, rhs):
+            let lhsValue = lhs.value(using: &generator)
+            return operation(lhsValue, rhs.value(using: &generator))
         }
     }
 }
@@ -324,6 +468,18 @@ extension Dice {
     /// Whether the notation is an operation combining two others.
     var isOperation: Bool {
         if case .operation = self { true } else { false }
+    }
+
+    /// How tightly the notation binds when it is one side of an operation.
+    ///
+    /// The left-hand side of an operation needs parentheses when its precedence is lower than that of the
+    /// operation, and the right-hand side when its precedence is lower or the same.
+    var precedence: Precedence {
+        switch self {
+        case .operation(.add, _, _), .operation(.subtract, _, _): .additive
+        case .operation(.multiply, _, _), .operation(.divide, _, _): .multiplicative
+        default: .primary
+        }
     }
 
     /// Whether any dice are rolled.
@@ -351,8 +507,8 @@ extension Dice {
         var isSubtracted: Bool
 
         /// Largest value the term can contribute to the result.
-        var maximum: Int {
-            if isSubtracted { -notation.range.lowerBound } else { notation.range.upperBound }
+        var largestValue: Double {
+            if isSubtracted { -notation.bounds.lowerBound } else { notation.bounds.upperBound }
         }
 
         /// Returns whether this term is ordered before another.
@@ -363,8 +519,8 @@ extension Dice {
         /// - Parameter other: Term to compare with.
         /// - Returns: `true` if this term is ordered before `other`.
         func precedes(_ other: Term) -> Bool {
-            if maximum != other.maximum {
-                maximum < other.maximum
+            if largestValue != other.largestValue {
+                largestValue < other.largestValue
             } else if notation != other.notation {
                 notation.precedesByStructure(other.notation)
             } else {
@@ -390,5 +546,12 @@ extension Dice {
         default:
             [Term(notation: self, isSubtracted: isSubtracted)]
         }
+    }
+}
+
+private extension Int {
+    /// Creates an integer from a value rounded towards zero, or the nearest representable integer.
+    init(roundingTowardZero value: Double) {
+        self = Int(exactly: value.rounded(.towardZero)) ?? (value < 0 ? .min : .max)
     }
 }
