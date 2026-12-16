@@ -30,6 +30,9 @@ import SwiftUI
 ///     .tint(.statBlock)
 /// ```
 public struct CreatureStats: View {
+    @Environment(\.locale) private var locale
+    @Environment(\.markupStyle) private var markupStyle
+
     public let creature: Creature
 
     public init(creature: Creature) {
@@ -93,7 +96,7 @@ public struct CreatureStats: View {
 
             // TODO: display entries other than strings
             if case let .string(savingThrowsSpecial)? = creature.savingThrows.special {
-                Stat("Saving Throws", "\(markup: savingThrowsSpecial)")
+                Stat("Saving Throws", "\(markup: savingThrowsSpecial, style: markupStyle, locale: locale)")
             }
 
             if creature.skills != [:] {
