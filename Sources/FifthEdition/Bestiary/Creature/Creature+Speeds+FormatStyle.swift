@@ -65,7 +65,13 @@ public extension Creature.Speeds.FormatStyle {
                 return attributed
             }
 
-            var attributedSpeeds = value.speeds
+            // A creature without a walking speed has one of 0 ft. unless it is hidden.
+            var speeds = value.speeds
+            if speeds[.walk] == nil, !value.hidden.contains(.walk) {
+                speeds[.walk] = [.speed(0)]
+            }
+
+            var attributedSpeeds = speeds
                 .filter { !value.hidden.contains($0.key) }
                 .sorted { $0.key < $1.key }
                 .map { movement, speeds in
