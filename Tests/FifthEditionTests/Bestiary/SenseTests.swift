@@ -37,33 +37,33 @@ struct LanguageFormatStyleTests {
     @Test(arguments: Language.allCases)
     func `language() formats capitalized name`(language: Language) {
         let formatter = Language.FormatStyle().locale(Self.locale)
-        let description = formatter.format(language)
-        #expect(description == language.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(language)
+        #expect(formatted == language.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(language)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.language == language)
     }
 
     @Test(arguments: Language.allCases)
     func `language() capitalizes name in English for other locales`(language: Language) {
         let formatter = Language.FormatStyle().locale(Locale(identifier: "tr_TR"))
-        let description = formatter.format(language)
-        #expect(description == language.rawValue.capitalized)
+        let formatted = formatter.format(language)
+        #expect(formatted == language.rawValue.capitalized)
 
         let attributed = formatter.attributed.format(language)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.language == language)
     }
 
     @Test(arguments: Language.allCases)
     func `language(case:) formats lowercased name`(language: Language) {
         let formatter = Language.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(language)
-        #expect(description == language.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(language)
+        #expect(formatted == language.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(language)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.language == language)
     }
 
@@ -73,11 +73,11 @@ struct LanguageFormatStyleTests {
 //        let language = Language(rawValue: "klingon")
 //
 //        let formatter = Language.FormatStyle(case: `case`).locale(Self.locale)
-//        let description = formatter.format(language)
-//        #expect(description == "klingon")
+//        let formatted = formatter.format(language)
+//        #expect(formatted == "klingon")
 //
 //        let attributed = formatter.attributed.format(language)
-//        #expect(String(attributed.characters) == description)
+//        #expect(String(attributed.characters) == formatted)
 //        #expect(attributed.language == language)
 //    }
 }
@@ -213,22 +213,22 @@ struct SenseFormatStyleTests {
     @Test(arguments: Sense.allCases)
     func `sense() formats capitalized name`(sense: Sense) {
         let formatter = Sense.FormatStyle().locale(Self.locale)
-        let description = formatter.format(sense)
-        #expect(description == sense.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(sense)
+        #expect(formatted == sense.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(sense)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.sense == sense)
     }
 
     @Test(arguments: Sense.allCases)
     func `sense(case:) formats lowercased name`(sense: Sense) {
         let formatter = Sense.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(sense)
-        #expect(description == sense.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(sense)
+        #expect(formatted == sense.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(sense)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.sense == sense)
     }
 }
@@ -241,11 +241,11 @@ struct TelepathyFormatStyleTests {
         let telepathy = Telepathy.telepathy(range: 60)
 
         let formatter = Telepathy.FormatStyle().locale(Self.locale)
-        let description = formatter.format(telepathy)
-        #expect(description == "telepathy 60 ft.")
+        let formatted = formatter.format(telepathy)
+        #expect(formatted == "telepathy 60 ft.")
 
         let attributed = formatter.attributed.format(telepathy)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.telepathy == telepathy)
     }
 
@@ -254,11 +254,11 @@ struct TelepathyFormatStyleTests {
         let telepathy = Telepathy.telepathy(range: 60, note: "(other goblins only)")
 
         let formatter = Telepathy.FormatStyle().locale(Self.locale)
-        let description = formatter.format(telepathy)
-        #expect(description == "telepathy 60 ft. (other goblins only)")
+        let formatted = formatter.format(telepathy)
+        #expect(formatted == "telepathy 60 ft. (other goblins only)")
 
         let attributed = formatter.attributed.format(telepathy)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.telepathy == telepathy)
     }
 
@@ -267,11 +267,11 @@ struct TelepathyFormatStyleTests {
         let telepathy = Telepathy.special("telepathy 1 mile")
 
         let formatter = Telepathy.FormatStyle().locale(Self.locale)
-        let description = formatter.format(telepathy)
-        #expect(description == "telepathy 1 mile")
+        let formatted = formatter.format(telepathy)
+        #expect(formatted == "telepathy 1 mile")
 
         let attributed = formatter.attributed.format(telepathy)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.telepathy == telepathy)
     }
 }

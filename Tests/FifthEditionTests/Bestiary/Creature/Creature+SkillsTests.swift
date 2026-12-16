@@ -145,11 +145,11 @@ struct CreatureSkillsFormatStyleTests {
         ])
 
         let formatter = Creature.Skills.FormatStyle().locale(Self.locale)
-        let description = formatter.format(skills)
-        #expect(description == "Persuasion +2, Sleight Of Hand +3")
+        let formatted = formatter.format(skills)
+        #expect(formatted == "Persuasion +2, Sleight Of Hand +3")
 
         let attributed = formatter.attributed.format(skills)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.skills == skills)
 
         var range = try #require(attributed.range(of: "Persuasion"))
@@ -173,11 +173,11 @@ struct CreatureSkillsFormatStyleTests {
         ])
 
         let formatter = Creature.Skills.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(skills)
-        #expect(description == "persuasion +2, sleight of hand +3")
+        let formatted = formatter.format(skills)
+        #expect(formatted == "persuasion +2, sleight of hand +3")
 
         let attributed = formatter.attributed.format(skills)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.skills == skills)
 
         var range = try #require(attributed.range(of: "persuasion"))
@@ -204,11 +204,11 @@ struct CreatureSkillsFormatStyleTests {
         )
 
         let formatter = Creature.Skills.FormatStyle().locale(Self.locale)
-        let description = formatter.format(skills)
-        #expect(description == "Persuasion +2, Sleight Of Hand +3, advantage against humans")
+        let formatted = formatter.format(skills)
+        #expect(formatted == "Persuasion +2, Sleight Of Hand +3, advantage against humans")
 
         let attributed = formatter.attributed.format(skills)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.skills == skills)
 
         var range = try #require(attributed.range(of: "Persuasion"))
@@ -238,12 +238,12 @@ struct CreatureSkillsFormatStyleTests {
         )
 
         let formatter = Creature.Skills.FormatStyle().locale(Self.locale)
-        let description = formatter.format(skills)
-        #expect(description ==
+        let formatted = formatter.format(skills)
+        #expect(formatted ==
             "Deception +4, Performance +1, plus one of the following: Intimidation +3 or Persuasion +2")
 
         let attributed = formatter.attributed.format(skills)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.skills == skills)
 
         var range = try #require(attributed.range(of: "Deception"))
@@ -285,12 +285,12 @@ struct CreatureSkillsFormatStyleTests {
         )
 
         let formatter = Creature.Skills.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(skills)
-        #expect(description ==
+        let formatted = formatter.format(skills)
+        #expect(formatted ==
             "deception +4, performance +1, plus one of the following: intimidation +3 or persuasion +2")
 
         let attributed = formatter.attributed.format(skills)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.skills == skills)
 
         var range = try #require(attributed.range(of: "deception"))

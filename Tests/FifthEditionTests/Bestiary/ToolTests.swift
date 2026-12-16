@@ -108,11 +108,11 @@ struct GearFormatStyleTests {
         let gear = Gear(name: "Manacles", source: "XPHB")
 
         let formatter = Gear.FormatStyle().locale(Self.locale)
-        let description = formatter.format(gear)
-        #expect(description == "Manacles")
+        let formatted = formatter.format(gear)
+        #expect(formatted == "Manacles")
 
         let attributed = formatter.attributed.format(gear)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.gear == gear)
     }
 
@@ -123,11 +123,11 @@ struct GearFormatStyleTests {
                         displayName: "Leather Cuffs")
 
         let formatter = Gear.FormatStyle().locale(Self.locale)
-        let description = formatter.format(gear)
-        #expect(description == "Leather Cuffs")
+        let formatted = formatter.format(gear)
+        #expect(formatted == "Leather Cuffs")
 
         let attributed = formatter.attributed.format(gear)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.gear == gear)
     }
 
@@ -138,11 +138,11 @@ struct GearFormatStyleTests {
                         quantity: 2)
 
         let formatter = Gear.FormatStyle().locale(Self.locale)
-        let description = formatter.format(gear)
-        #expect(description == "Longbows (2)")
+        let formatted = formatter.format(gear)
+        #expect(formatted == "Longbows (2)")
 
         let attributed = formatter.attributed.format(gear)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.gear == gear)
     }
 }
@@ -291,22 +291,22 @@ struct ToolFormatStyleTests {
     @Test(arguments: Tool.allCases)
     func `tool() formats capitalized rawValue for common tools`(tool: Tool) {
         let formatter = Tool.FormatStyle().locale(Self.locale)
-        let description = formatter.format(tool)
-        #expect(description == tool.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(tool)
+        #expect(formatted == tool.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(tool)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.tool == tool)
     }
 
     @Test(arguments: Tool.allCases)
     func `tool(case:) formats lowercased rawValue for common tools`(tool: Tool) {
         let formatter = Tool.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(tool)
-        #expect(description == tool.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(tool)
+        #expect(formatted == tool.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(tool)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.tool == tool)
     }
 
@@ -316,11 +316,11 @@ struct ToolFormatStyleTests {
 //        let tool = Tool.item(name: "Manacles", source: "XPHB")
 //
 //        let formatter = Tool.FormatStyle().locale(Self.locale)
-//        let description = formatter.format(tool)
-//        #expect(description == "Manacles")
+//        let formatted = formatter.format(tool)
+//        #expect(formatted == "Manacles")
 //
 //        let attributed = formatter.attributed.format(tool)
-//        #expect(String(attributed.characters) == description)
+//        #expect(String(attributed.characters) == formatted)
 //        #expect(attributed.tool == tool)
 //    }
 //
@@ -329,11 +329,11 @@ struct ToolFormatStyleTests {
 //        let tool = Tool.item(name: "Manacles", source: "XPHB")
 //
 //        let formatter = Tool.FormatStyle(case: .lowercased).locale(Self.locale)
-//        let description = formatter.format(tool)
-//        #expect(description == "manacles")
+//        let formatted = formatter.format(tool)
+//        #expect(formatted == "manacles")
 //
 //        let attributed = formatter.attributed.format(tool)
-//        #expect(String(attributed.characters) == description)
+//        #expect(String(attributed.characters) == formatted)
 //        #expect(attributed.tool == tool)
 //    }
 
@@ -342,11 +342,11 @@ struct ToolFormatStyleTests {
         let tool = Tool(rawValue: "sonic screwdriver")
 
         let formatter = Tool.FormatStyle().locale(Self.locale)
-        let description = formatter.format(tool)
-        #expect(description == "Sonic Screwdriver")
+        let formatted = formatter.format(tool)
+        #expect(formatted == "Sonic Screwdriver")
 
         let attributed = formatter.attributed.format(tool)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.tool == tool)
     }
 
@@ -355,11 +355,11 @@ struct ToolFormatStyleTests {
         let tool = Tool(rawValue: "sonic screwdriver")
 
         let formatter = Tool.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(tool)
-        #expect(description == "sonic screwdriver")
+        let formatted = formatter.format(tool)
+        #expect(formatted == "sonic screwdriver")
 
         let attributed = formatter.attributed.format(tool)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.tool == tool)
     }
 }

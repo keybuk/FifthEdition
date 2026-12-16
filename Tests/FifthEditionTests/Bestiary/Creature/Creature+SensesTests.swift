@@ -110,11 +110,11 @@ struct CreatureSenseFormatStyleTests {
         let creatureSense = Creature.Sense.sense(.blindsight, range: 60)
 
         let formatter = Creature.Sense.FormatStyle().locale(Self.locale)
-        let description = formatter.format(creatureSense)
-        #expect(description == "Blindsight 60 ft.")
+        let formatted = formatter.format(creatureSense)
+        #expect(formatted == "Blindsight 60 ft.")
 
         let attributed = formatter.attributed.format(creatureSense)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sense == creatureSense)
 
         let range = try #require(attributed.range(of: "Blindsight"))
@@ -126,11 +126,11 @@ struct CreatureSenseFormatStyleTests {
         let creatureSense = Creature.Sense.sense(.blindsight, range: 60)
 
         let formatter = Creature.Sense.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(creatureSense)
-        #expect(description == "blindsight 60 ft.")
+        let formatted = formatter.format(creatureSense)
+        #expect(formatted == "blindsight 60 ft.")
 
         let attributed = formatter.attributed.format(creatureSense)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sense == creatureSense)
 
         let range = try #require(attributed.range(of: "blindsight"))
@@ -142,11 +142,11 @@ struct CreatureSenseFormatStyleTests {
         let creatureSense = Creature.Sense.sense(.darkvision, range: 300, note: "(including magical darkness)")
 
         let formatter = Creature.Sense.FormatStyle().locale(Self.locale)
-        let description = formatter.format(creatureSense)
-        #expect(description == "Darkvision 300 ft. (including magical darkness)")
+        let formatted = formatter.format(creatureSense)
+        #expect(formatted == "Darkvision 300 ft. (including magical darkness)")
 
         let attributed = formatter.attributed.format(creatureSense)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sense == creatureSense)
 
         let range = try #require(attributed.range(of: "Darkvision"))
@@ -158,11 +158,11 @@ struct CreatureSenseFormatStyleTests {
         let creatureSense = Creature.Sense.special("custardsense 60 ft.")
 
         let formatter = Creature.Sense.FormatStyle().locale(Self.locale)
-        let description = formatter.format(creatureSense)
-        #expect(description == "custardsense 60 ft.")
+        let formatted = formatter.format(creatureSense)
+        #expect(formatted == "custardsense 60 ft.")
 
         let attributed = formatter.attributed.format(creatureSense)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sense == creatureSense)
     }
 }
@@ -254,11 +254,11 @@ struct CreatureSenseListFormatStyleTests {
         ]
 
         let formatter: Creature.Sense.ListFormatStyle<[Creature.Sense]> = .senses().locale(Self.locale)
-        let description = formatter.format(creatureSense)
-        #expect(description == "Blindsight 60 ft., Darkvision 300 ft. (including magical darkness)")
+        let formatted = formatter.format(creatureSense)
+        #expect(formatted == "Blindsight 60 ft., Darkvision 300 ft. (including magical darkness)")
 
         let attributed = formatter.attributed.format(creatureSense)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "Blindsight"))
         #expect(attributed[range].creature.sense == creatureSense[1])
@@ -277,11 +277,11 @@ struct CreatureSenseListFormatStyleTests {
         ]
 
         let formatter: Creature.Sense.ListFormatStyle<[Creature.Sense]> = .senses(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(creatureSense)
-        #expect(description == "blindsight 60 ft., darkvision 300 ft. (including magical darkness)")
+        let formatted = formatter.format(creatureSense)
+        #expect(formatted == "blindsight 60 ft., darkvision 300 ft. (including magical darkness)")
 
         let attributed = formatter.attributed.format(creatureSense)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "blindsight"))
         #expect(attributed[range].creature.sense == creatureSense[1])

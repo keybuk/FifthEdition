@@ -61,11 +61,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages([.common, .draconic])
 
         let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "Common, Draconic")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "Common, Draconic")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         var range = try #require(attributed.range(of: "Common"))
@@ -80,11 +80,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages([.common, .draconic])
 
         let formatter = Creature.Languages.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "common, draconic")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "common, draconic")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         var range = try #require(attributed.range(of: "common"))
@@ -99,11 +99,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages(understood: [.common, .draconic])
 
         let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "Understands Common and Draconic but can't speak")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "Understands Common and Draconic but can't speak")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         var range = try #require(attributed.range(of: "Common"))
@@ -118,11 +118,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages(understood: [.common, .draconic])
 
         let formatter = Creature.Languages.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "understands common and draconic but can't speak")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "understands common and draconic but can't speak")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         var range = try #require(attributed.range(of: "common"))
@@ -137,11 +137,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages([.common, .draconic], understood: [.thievesCant])
 
         let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "Common, Draconic; Understands Thieves' Cant but can't speak it")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "Common, Draconic; Understands Thieves' Cant but can't speak it")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         var range = try #require(attributed.range(of: "Common"))
@@ -159,11 +159,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages([.common, .draconic], understood: [.thievesCant])
 
         let formatter = Creature.Languages.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "common, draconic; understands thieves' cant but can't speak it")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "common, draconic; understands thieves' cant but can't speak it")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         var range = try #require(attributed.range(of: "common"))
@@ -181,11 +181,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages([.common, .draconic], understood: [.abyssal, .infernal])
 
         let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "Common, Draconic; Understands Abyssal and Infernal but can't speak them")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "Common, Draconic; Understands Abyssal and Infernal but can't speak them")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         var range = try #require(attributed.range(of: "Common"))
@@ -206,11 +206,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages([.common, .draconic], understood: [.abyssal, .infernal])
 
         let formatter = Creature.Languages.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "common, draconic; understands abyssal and infernal but can't speak them")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "common, draconic; understands abyssal and infernal but can't speak them")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         var range = try #require(attributed.range(of: "common"))
@@ -231,11 +231,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages([.common], plus: 2)
 
         let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "Common plus two other languages")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "Common plus two other languages")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         let range = try #require(attributed.range(of: "Common"))
@@ -247,11 +247,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages([.draconic], plus: 1, note: "usually Common")
 
         let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "Draconic plus one other language (usually Common)")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "Draconic plus one other language (usually Common)")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         let range = try #require(attributed.range(of: "Draconic"))
@@ -263,11 +263,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages(spoken: 2)
 
         let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "any two languages")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "any two languages")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
     }
 
@@ -276,11 +276,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages(understood: [.common], plus: 1)
 
         let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "Understands Common plus one other language but can't speak")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "Understands Common plus one other language but can't speak")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         let range = try #require(attributed.range(of: "Common"))
@@ -292,11 +292,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages(understood: [.common], plus: 2, note: "usually Draconic")
 
         let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "Understands Common plus two other languages (usually Draconic) but can't speak")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "Understands Common plus two other languages (usually Draconic) but can't speak")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         let range = try #require(attributed.range(of: "Common"))
@@ -308,11 +308,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages(understood: 2)
 
         let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "Understands any two languages but can't speak")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "Understands any two languages but can't speak")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
     }
 
@@ -321,11 +321,11 @@ struct CreatureLanguagesFormatStyleTests {
         let languages = Creature.Languages([.common], telepathy: .telepathy(range: 60))
 
         let formatter = Creature.Languages.FormatStyle().locale(Self.locale)
-        let description = formatter.format(languages)
-        #expect(description == "Common; telepathy 60 ft.")
+        let formatted = formatter.format(languages)
+        #expect(formatted == "Common; telepathy 60 ft.")
 
         let attributed = formatter.attributed.format(languages)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.languages == languages)
 
         var range = try #require(attributed.range(of: "Common"))

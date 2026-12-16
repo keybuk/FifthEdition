@@ -149,11 +149,11 @@ struct ArmorClassFormatStyleTests {
         let armorClass = ArmorClass.ac(11)
 
         let formatter = ArmorClass.FormatStyle().locale(Self.locale)
-        let description = formatter.format(armorClass)
-        #expect(description == "11")
+        let formatted = formatter.format(armorClass)
+        #expect(formatted == "11")
 
         let attributed = formatter.attributed.format(armorClass)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.armorClass == armorClass)
     }
 
@@ -162,11 +162,11 @@ struct ArmorClassFormatStyleTests {
         let armorClass = ArmorClass.ac(11, from: ["natural armor"])
 
         let formatter = ArmorClass.FormatStyle().locale(Self.locale)
-        let description = formatter.format(armorClass)
-        #expect(description == "11 (natural armor)")
+        let formatted = formatter.format(armorClass)
+        #expect(formatted == "11 (natural armor)")
 
         let attributed = formatter.attributed.format(armorClass)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.armorClass == armorClass)
     }
 
@@ -175,11 +175,11 @@ struct ArmorClassFormatStyleTests {
         let armorClass = ArmorClass.ac(11, from: ["natural armor", "leather armor"])
 
         let formatter = ArmorClass.FormatStyle().locale(Self.locale)
-        let description = formatter.format(armorClass)
-        #expect(description == "11 (natural armor, leather armor)")
+        let formatted = formatter.format(armorClass)
+        #expect(formatted == "11 (natural armor, leather armor)")
 
         let attributed = formatter.attributed.format(armorClass)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.armorClass == armorClass)
     }
 
@@ -188,11 +188,11 @@ struct ArmorClassFormatStyleTests {
         let armorClass = ArmorClass.ac(11, condition: "with mage armor", inParens: true)
 
         let formatter = ArmorClass.FormatStyle().locale(Self.locale)
-        let description = formatter.format(armorClass)
-        #expect(description == "(11 with mage armor)")
+        let formatted = formatter.format(armorClass)
+        #expect(formatted == "(11 with mage armor)")
 
         let attributed = formatter.attributed.format(armorClass)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.armorClass == armorClass)
     }
 
@@ -201,11 +201,11 @@ struct ArmorClassFormatStyleTests {
         let armorClass = ArmorClass.ac(11, condition: "plus 1 for each coven member")
 
         let formatter = ArmorClass.FormatStyle().locale(Self.locale)
-        let description = formatter.format(armorClass)
-        #expect(description == "11 plus 1 for each coven member")
+        let formatted = formatter.format(armorClass)
+        #expect(formatted == "11 plus 1 for each coven member")
 
         let attributed = formatter.attributed.format(armorClass)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.armorClass == armorClass)
     }
 
@@ -214,11 +214,11 @@ struct ArmorClassFormatStyleTests {
         let armorClass = ArmorClass.ac(11, from: ["natural armor"], condition: "plus 1 for each coven member")
 
         let formatter = ArmorClass.FormatStyle().locale(Self.locale)
-        let description = formatter.format(armorClass)
-        #expect(description == "11 (natural armor) plus 1 for each coven member")
+        let formatted = formatter.format(armorClass)
+        #expect(formatted == "11 (natural armor) plus 1 for each coven member")
 
         let attributed = formatter.attributed.format(armorClass)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.armorClass == armorClass)
     }
 
@@ -227,11 +227,11 @@ struct ArmorClassFormatStyleTests {
         let armorClass = ArmorClass.special("11 + the spell's level")
 
         let formatter = ArmorClass.FormatStyle().locale(Self.locale)
-        let description = formatter.format(armorClass)
-        #expect(description == "11 + the spell's level")
+        let formatted = formatter.format(armorClass)
+        #expect(formatted == "11 + the spell's level")
 
         let attributed = formatter.attributed.format(armorClass)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.armorClass == armorClass)
     }
 }
@@ -261,11 +261,11 @@ struct ArmorClassListFormatStyleTests {
         ]
 
         let formatter: ArmorClass.ListFormatStyle<[ArmorClass]> = .armorClasses().locale(Self.locale)
-        let description = formatter.format(armorClass)
-        #expect(description == "11, 12 in bear form")
+        let formatted = formatter.format(armorClass)
+        #expect(formatted == "11, 12 in bear form")
 
         let attributed = formatter.attributed.format(armorClass)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "11"))
         #expect(attributed[range].armorClass == armorClass[0])
@@ -282,11 +282,11 @@ struct ArmorClassListFormatStyleTests {
         ]
 
         let formatter: ArmorClass.ListFormatStyle<[ArmorClass]> = .armorClasses().locale(Self.locale)
-        let description = formatter.format(armorClass)
-        #expect(description == "12 (14 with mage armor)")
+        let formatted = formatter.format(armorClass)
+        #expect(formatted == "12 (14 with mage armor)")
 
         let attributed = formatter.attributed.format(armorClass)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "12"))
         #expect(attributed[range].armorClass == armorClass[0])
@@ -303,11 +303,11 @@ struct ArmorClassListFormatStyleTests {
         ]
 
         let formatter: ArmorClass.ListFormatStyle<[ArmorClass]> = .armorClasses().locale(Self.locale)
-        let description = formatter.format(armorClass)
-        #expect(description == "12 (natural armor; 14 with mage armor)")
+        let formatted = formatter.format(armorClass)
+        #expect(formatted == "12 (natural armor; 14 with mage armor)")
 
         let attributed = formatter.attributed.format(armorClass)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "12"))
         #expect(attributed[range].armorClass == armorClass[0])
@@ -507,11 +507,11 @@ struct HitPointsFormatStyleTests {
         let hitPoints = HitPoints.hp(notation)
 
         let formatter = HitPoints.FormatStyle().locale(Self.locale)
-        let description = formatter.format(hitPoints)
-        #expect(description == "256 (19d12 + 133)")
+        let formatted = formatter.format(hitPoints)
+        #expect(formatted == "256 (19d12 + 133)")
 
         let attributed = formatter.attributed.format(hitPoints)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.hitPoints == hitPoints)
 
         let range = try #require(attributed.range(of: "19d12 + 133"))
@@ -524,11 +524,11 @@ struct HitPointsFormatStyleTests {
         let hitPoints = HitPoints.hp(notation, given: 128)
 
         let formatter = HitPoints.FormatStyle().locale(Self.locale)
-        let description = formatter.format(hitPoints)
-        #expect(description == "128 (19d12 + 133)")
+        let formatted = formatter.format(hitPoints)
+        #expect(formatted == "128 (19d12 + 133)")
 
         let attributed = formatter.attributed.format(hitPoints)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.hitPoints == hitPoints)
 
         let range = try #require(attributed.range(of: "19d12 + 133"))
@@ -540,11 +540,11 @@ struct HitPointsFormatStyleTests {
         let hitPoints = HitPoints.other(2, formula: "coin toss")
 
         let formatter = HitPoints.FormatStyle().locale(Self.locale)
-        let description = formatter.format(hitPoints)
-        #expect(description == "2 (coin toss)")
+        let formatted = formatter.format(hitPoints)
+        #expect(formatted == "2 (coin toss)")
 
         let attributed = formatter.attributed.format(hitPoints)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.hitPoints == hitPoints)
     }
 
@@ -553,11 +553,11 @@ struct HitPointsFormatStyleTests {
         let hitPoints = HitPoints.special("1")
 
         let formatter = HitPoints.FormatStyle().locale(Self.locale)
-        let description = formatter.format(hitPoints)
-        #expect(description == "1")
+        let formatted = formatter.format(hitPoints)
+        #expect(formatted == "1")
 
         let attributed = formatter.attributed.format(hitPoints)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.hitPoints == hitPoints)
     }
 }
@@ -672,22 +672,22 @@ struct MovementFormatStyleTests {
     @Test(arguments: Movement.allCases)
     func `movement() formats capitalized rawValue`(movement: Movement) {
         let formatter = Movement.FormatStyle().locale(Self.locale)
-        let description = formatter.format(movement)
-        #expect(description == movement.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(movement)
+        #expect(formatted == movement.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(movement)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.movement == movement)
     }
 
     @Test(arguments: Movement.allCases)
     func `movement(case:) formats lowercased rawValue`(movement: Movement) {
         let formatter = Movement.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(movement)
-        #expect(description == movement.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(movement)
+        #expect(formatted == movement.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(movement)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.movement == movement)
     }
 }
@@ -788,11 +788,11 @@ struct SpeedFormatStyleTests {
         let speed = Speed.speed(30)
 
         let formatter = Speed.FormatStyle().locale(Self.locale)
-        let description = formatter.format(speed)
-        #expect(description == "30 ft.")
+        let formatted = formatter.format(speed)
+        #expect(formatted == "30 ft.")
 
         let attributed = formatter.attributed.format(speed)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.speed == speed)
     }
 
@@ -801,11 +801,11 @@ struct SpeedFormatStyleTests {
         let speed = Speed.speed(35, condition: "(in bear form)")
 
         let formatter = Speed.FormatStyle().locale(Self.locale)
-        let description = formatter.format(speed)
-        #expect(description == "35 ft. (in bear form)")
+        let formatted = formatter.format(speed)
+        #expect(formatted == "35 ft. (in bear form)")
 
         let attributed = formatter.attributed.format(speed)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.speed == speed)
     }
 
@@ -814,11 +814,11 @@ struct SpeedFormatStyleTests {
         let speed = Speed.walkingSpeed
 
         let formatter = Speed.FormatStyle().locale(Self.locale)
-        let description = formatter.format(speed)
-        #expect(description == "equal to your walking speed")
+        let formatted = formatter.format(speed)
+        #expect(formatted == "equal to your walking speed")
 
         let attributed = formatter.attributed.format(speed)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.speed == speed)
     }
 }

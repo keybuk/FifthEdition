@@ -17,11 +17,11 @@ struct CreatureTypesFormatStyleTests {
         let types = Creature.Types([.dragon, .aberration])
 
         let formatter = Creature.Types.FormatStyle().locale(Self.locale)
-        let description = formatter.format(types)
-        #expect(description == "Aberration or Dragon")
+        let formatted = formatter.format(types)
+        #expect(formatted == "Aberration or Dragon")
 
         let attributed = formatter.attributed.format(types)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.types == types)
 
         var range = try #require(attributed.range(of: "Aberration"))
@@ -36,11 +36,11 @@ struct CreatureTypesFormatStyleTests {
         let types = Creature.Types([.dragon, .aberration])
 
         let formatter = Creature.Types.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(types)
-        #expect(description == "aberration or dragon")
+        let formatted = formatter.format(types)
+        #expect(formatted == "aberration or dragon")
 
         let attributed = formatter.attributed.format(types)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.types == types)
 
         var range = try #require(attributed.range(of: "aberration"))
@@ -55,11 +55,11 @@ struct CreatureTypesFormatStyleTests {
         let types = Creature.Types([.dragon, .monstrosity, .undead], swarmSize: .medium)
 
         let formatter = Creature.Types.FormatStyle().locale(Self.locale)
-        let description = formatter.format(types)
-        #expect(description == "swarm of Medium Dragons, Monstrosities, or Undead")
+        let formatted = formatter.format(types)
+        #expect(formatted == "swarm of Medium Dragons, Monstrosities, or Undead")
 
         let attributed = formatter.attributed.format(types)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.types == types)
 
         var range = try #require(attributed.range(of: "Medium"))
@@ -80,11 +80,11 @@ struct CreatureTypesFormatStyleTests {
         let types = Creature.Types([.dragon, .monstrosity, .undead], swarmSize: .medium)
 
         let formatter = Creature.Types.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(types)
-        #expect(description == "swarm of Medium dragons, monstrosities, or undead")
+        let formatted = formatter.format(types)
+        #expect(formatted == "swarm of Medium dragons, monstrosities, or undead")
 
         let attributed = formatter.attributed.format(types)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.types == types)
 
         var range = try #require(attributed.range(of: "Medium"))
@@ -105,11 +105,11 @@ struct CreatureTypesFormatStyleTests {
         let creatureType = Creature.Types([.dragon, .monstrosity, .undead], swarmSize: .medium)
 
         let formatter = Creature.Types.FormatStyle(case: .lowercased, size: .lowercased).locale(Self.locale)
-        let description = formatter.format(creatureType)
-        #expect(description == "swarm of medium dragons, monstrosities, or undead")
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == "swarm of medium dragons, monstrosities, or undead")
 
         let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.types == creatureType)
 
         var range = try #require(attributed.range(of: "medium"))
@@ -130,11 +130,11 @@ struct CreatureTypesFormatStyleTests {
         let creatureType = Creature.Types(.humanoid, tags: [Tag("elf", prefix: "dusk", isHidden: true)])
 
         let formatter = Creature.Types.FormatStyle().locale(Self.locale)
-        let description = formatter.format(creatureType)
-        #expect(description == "Humanoid (Elf)")
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == "Humanoid (Elf)")
 
         let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.types == creatureType)
 
         var range = try #require(attributed.range(of: "Humanoid"))
@@ -149,11 +149,11 @@ struct CreatureTypesFormatStyleTests {
         let creatureType = Creature.Types(.humanoid, tags: [Tag("elf", prefix: "dusk", isHidden: true)])
 
         let formatter = Creature.Types.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(creatureType)
-        #expect(description == "humanoid (elf)")
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == "humanoid (elf)")
 
         let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.types == creatureType)
 
         var range = try #require(attributed.range(of: "humanoid"))
@@ -168,11 +168,11 @@ struct CreatureTypesFormatStyleTests {
         let creatureType = Creature.Types([.fey, .monstrosity], note: "depending on time-of-day")
 
         let formatter = Creature.Types.FormatStyle().locale(Self.locale)
-        let description = formatter.format(creatureType)
-        #expect(description == "Fey or Monstrosity depending on time-of-day")
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == "Fey or Monstrosity depending on time-of-day")
 
         let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.types == creatureType)
 
         var range = try #require(attributed.range(of: "Fey"))
@@ -331,11 +331,11 @@ struct CreatureSidekickFormatStyleTests {
         let sidekick = Creature.Sidekick(level: 7)
 
         let formatter = Creature.Sidekick.FormatStyle().locale(Self.locale)
-        let description = formatter.format(sidekick)
-        #expect(description == "7th-Level")
+        let formatted = formatter.format(sidekick)
+        #expect(formatted == "7th-Level")
 
         let attributed = formatter.attributed.format(sidekick)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sidekick == sidekick)
         #expect(attributed.creature.sidekickLevel == 7)
     }
@@ -345,11 +345,11 @@ struct CreatureSidekickFormatStyleTests {
         let sidekick = Creature.Sidekick(level: 7)
 
         let formatter = Creature.Sidekick.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(sidekick)
-        #expect(description == "7th-level")
+        let formatted = formatter.format(sidekick)
+        #expect(formatted == "7th-level")
 
         let attributed = formatter.attributed.format(sidekick)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sidekick == sidekick)
         #expect(attributed.creature.sidekickLevel == 7)
     }
@@ -359,11 +359,11 @@ struct CreatureSidekickFormatStyleTests {
         let sidekick = Creature.Sidekick(type: sidekickType)
 
         let formatter = Creature.Sidekick.FormatStyle().locale(Self.locale)
-        let description = formatter.format(sidekick)
-        #expect(description == sidekickType.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(sidekick)
+        #expect(formatted == sidekickType.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(sidekick)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sidekick == sidekick)
         #expect(attributed.sidekickType == sidekickType)
     }
@@ -373,11 +373,11 @@ struct CreatureSidekickFormatStyleTests {
         let sidekick = Creature.Sidekick(type: sidekickType)
 
         let formatter = Creature.Sidekick.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(sidekick)
-        #expect(description == sidekickType.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(sidekick)
+        #expect(formatted == sidekickType.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(sidekick)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sidekick == sidekick)
         #expect(attributed.sidekickType == sidekickType)
     }
@@ -388,11 +388,11 @@ struct CreatureSidekickFormatStyleTests {
                                          type: .spellcaster)
 
         let formatter = Creature.Sidekick.FormatStyle().locale(Self.locale)
-        let description = formatter.format(sidekick)
-        #expect(description == "7th-Level Spellcaster")
+        let formatted = formatter.format(sidekick)
+        #expect(formatted == "7th-Level Spellcaster")
 
         let attributed = formatter.attributed.format(sidekick)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sidekick == sidekick)
 
         var range = try #require(attributed.range(of: "7th-Level"))
@@ -408,11 +408,11 @@ struct CreatureSidekickFormatStyleTests {
                                          type: .spellcaster)
 
         let formatter = Creature.Sidekick.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(sidekick)
-        #expect(description == "7th-level spellcaster")
+        let formatted = formatter.format(sidekick)
+        #expect(formatted == "7th-level spellcaster")
 
         let attributed = formatter.attributed.format(sidekick)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sidekick == sidekick)
 
         var range = try #require(attributed.range(of: "7th-level"))
@@ -427,11 +427,11 @@ struct CreatureSidekickFormatStyleTests {
         let sidekick = Creature.Sidekick(type: .spellcaster, tags: ["wizard"])
 
         let formatter = Creature.Sidekick.FormatStyle().locale(Self.locale)
-        let description = formatter.format(sidekick)
-        #expect(description == "Spellcaster (Wizard)")
+        let formatted = formatter.format(sidekick)
+        #expect(formatted == "Spellcaster (Wizard)")
 
         let attributed = formatter.attributed.format(sidekick)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sidekick == sidekick)
 
         var range = try #require(attributed.range(of: "Spellcaster"))
@@ -446,11 +446,11 @@ struct CreatureSidekickFormatStyleTests {
         let sidekick = Creature.Sidekick(type: .spellcaster, tags: ["wizard"])
 
         let formatter = Creature.Sidekick.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(sidekick)
-        #expect(description == "spellcaster (wizard)")
+        let formatted = formatter.format(sidekick)
+        #expect(formatted == "spellcaster (wizard)")
 
         let attributed = formatter.attributed.format(sidekick)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sidekick == sidekick)
 
         var range = try #require(attributed.range(of: "spellcaster"))
@@ -468,11 +468,11 @@ struct CreatureSidekickFormatStyleTests {
                                          isHidden: true)
 
         let formatter = Creature.Sidekick.FormatStyle().locale(Self.locale)
-        let description = formatter.format(sidekick)
-        #expect(description == "7th-Level")
+        let formatted = formatter.format(sidekick)
+        #expect(formatted == "7th-Level")
 
         let attributed = formatter.attributed.format(sidekick)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sidekick == sidekick)
         #expect(attributed.creature.sidekickLevel == 7)
     }
@@ -484,10 +484,10 @@ struct CreatureSidekickFormatStyleTests {
                                          isHidden: true)
 
         let formatter = Creature.Sidekick.FormatStyle().locale(Self.locale)
-        let description = formatter.format(sidekick)
-        #expect(description == "")
+        let formatted = formatter.format(sidekick)
+        #expect(formatted == "")
 
         let attributed = formatter.attributed.format(sidekick)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
     }
 }

@@ -17,11 +17,11 @@ struct CreatureSizesFormatStyleTests {
         let sizes = Creature.Sizes([.medium, .small])
 
         let formatter = Creature.Sizes.FormatStyle().locale(Self.locale)
-        let description = formatter.format(sizes)
-        #expect(description == "Small or Medium")
+        let formatted = formatter.format(sizes)
+        #expect(formatted == "Small or Medium")
 
         let attributed = formatter.attributed.format(sizes)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sizes == sizes)
 
         var range = try #require(attributed.range(of: "Small"))
@@ -36,11 +36,11 @@ struct CreatureSizesFormatStyleTests {
         let sizes = Creature.Sizes([.medium, .small])
 
         let formatter = Creature.Sizes.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(sizes)
-        #expect(description == "small or medium")
+        let formatted = formatter.format(sizes)
+        #expect(formatted == "small or medium")
 
         let attributed = formatter.attributed.format(sizes)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sizes == sizes)
 
         var range = try #require(attributed.range(of: "small"))
@@ -55,11 +55,11 @@ struct CreatureSizesFormatStyleTests {
         let sizes = Creature.Sizes(.medium, note: "or smaller")
 
         let formatter = Creature.Sizes.FormatStyle().locale(Self.locale)
-        let description = formatter.format(sizes)
-        #expect(description == "Medium or smaller")
+        let formatted = formatter.format(sizes)
+        #expect(formatted == "Medium or smaller")
 
         let attributed = formatter.attributed.format(sizes)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.sizes == sizes)
 
         let range = try #require(attributed.range(of: "Medium"))

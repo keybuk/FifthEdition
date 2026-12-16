@@ -61,22 +61,22 @@ struct AlignmentFormatStyleTests {
     @Test(arguments: Alignment.allCases)
     func `alignment() formats capitalized name`(alignment: Alignment) {
         let formatter = Alignment.FormatStyle().locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == alignment.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(alignment)
+        #expect(formatted == alignment.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.alignment == alignment)
     }
 
     @Test(arguments: Alignment.allCases)
     func `alignment(case:) formats lowercased name`(alignment: Alignment) {
         let formatter = Alignment.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == alignment.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(alignment)
+        #expect(formatted == alignment.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.alignment == alignment)
     }
 }
@@ -103,11 +103,11 @@ struct AlignmentListFormatStyleTests {
         let alignments: Set<Alignment> = [alignment]
 
         let formatter = Alignment.ListFormatStyle<Set<Alignment>>.alignments().locale(Self.locale)
-        let description = formatter.format(alignments)
-        #expect(description == alignment.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(alignments)
+        #expect(formatted == alignment.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(alignments)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.alignment == alignment)
     }
 
@@ -116,32 +116,32 @@ struct AlignmentListFormatStyleTests {
         let alignments: Set<Alignment> = [alignment]
 
         let formatter = Alignment.ListFormatStyle<Set<Alignment>>.alignments(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(alignments)
-        #expect(description == alignment.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(alignments)
+        #expect(formatted == alignment.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(alignments)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.alignment == alignment)
     }
 
     @Test(arguments: Self.expectedValues)
     func `alignments() formats capitalized known alignment set`(alignments: Set<Alignment>, string: String) {
         let formatter = Alignment.ListFormatStyle<Set<Alignment>>.alignments().locale(Self.locale)
-        let description = formatter.format(alignments)
-        #expect(description == string.capitalized(with: Self.locale))
+        let formatted = formatter.format(alignments)
+        #expect(formatted == string.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(alignments)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
     }
 
     @Test(arguments: Self.expectedValues)
     func `alignments(case:) formats lowercased known alignment set`(alignments: Set<Alignment>, string: String) {
         let formatter = Alignment.ListFormatStyle<Set<Alignment>>.alignments(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(alignments)
-        #expect(description == string.lowercased(with: Self.locale))
+        let formatted = formatter.format(alignments)
+        #expect(formatted == string.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(alignments)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
     }
 
     @Test
@@ -149,11 +149,11 @@ struct AlignmentListFormatStyleTests {
         let alignments: Set<Alignment> = [.lawfulGood, .lawfulEvil]
 
         let formatter = Alignment.ListFormatStyle<Set<Alignment>>.alignments().locale(Self.locale)
-        let description = formatter.format(alignments)
-        #expect(description == "Lawful Good or Lawful Evil")
+        let formatted = formatter.format(alignments)
+        #expect(formatted == "Lawful Good or Lawful Evil")
 
         let attributed = formatter.attributed.format(alignments)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "Lawful Good"))
         #expect(attributed[range].alignment == .lawfulGood)
@@ -167,11 +167,11 @@ struct AlignmentListFormatStyleTests {
         let alignments: Set<Alignment> = [.lawfulGood, .lawfulEvil]
 
         let formatter = Alignment.ListFormatStyle<Set<Alignment>>.alignments(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(alignments)
-        #expect(description == "lawful good or lawful evil")
+        let formatted = formatter.format(alignments)
+        #expect(formatted == "lawful good or lawful evil")
 
         let attributed = formatter.attributed.format(alignments)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "lawful good"))
         #expect(attributed[range].alignment == .lawfulGood)
@@ -246,22 +246,22 @@ struct CreatureTypeFormatStyleTests {
     @Test(arguments: CreatureType.allCases)
     func `creatureType() formats capitalized name`(creatureType: CreatureType) {
         let formatter = CreatureType.FormatStyle().locale(Self.locale)
-        let description = formatter.format(creatureType)
-        #expect(description == creatureType.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == creatureType.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creatureType == creatureType)
     }
 
     @Test(arguments: CreatureType.allCases)
     func `creatureType(case:) formats lowercased name`(creatureType: CreatureType) {
         let formatter = CreatureType.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(creatureType)
-        #expect(description == creatureType.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == creatureType.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creatureType == creatureType)
     }
 
@@ -270,11 +270,11 @@ struct CreatureTypeFormatStyleTests {
         let creatureType = CreatureType(rawValue: "dolphin")
 
         let formatter = CreatureType.FormatStyle().locale(Self.locale)
-        let description = formatter.format(creatureType)
-        #expect(description == "Dolphin")
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == "Dolphin")
 
         let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creatureType == creatureType)
     }
 
@@ -283,33 +283,33 @@ struct CreatureTypeFormatStyleTests {
         let creatureType = CreatureType(rawValue: "dolphin")
 
         let formatter = CreatureType.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(creatureType)
-        #expect(description == "dolphin")
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == "dolphin")
 
         let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creatureType == creatureType)
     }
 
     @Test(arguments: Self.expectedPlurals)
     func `creatureType(form:) formats plural name`(creatureType: CreatureType, pluralValue: String) {
         let formatter = CreatureType.FormatStyle(form: .plural).locale(Self.locale)
-        let description = formatter.format(creatureType)
-        #expect(description == pluralValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == pluralValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creatureType == creatureType)
     }
 
     @Test(arguments: Self.expectedPlurals)
     func `creatureType(case:form:) formats lowercased plural name`(creatureType: CreatureType, pluralValue: String) {
         let formatter = CreatureType.FormatStyle(case: .lowercased, form: .plural).locale(Self.locale)
-        let description = formatter.format(creatureType)
-        #expect(description == pluralValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == pluralValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creatureType == creatureType)
     }
 
@@ -318,11 +318,11 @@ struct CreatureTypeFormatStyleTests {
         let creatureType = CreatureType(rawValue: "dolphin")
 
         let formatter = CreatureType.FormatStyle(form: .plural).locale(Self.locale)
-        let description = formatter.format(creatureType)
-        #expect(description == "Dolphins")
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == "Dolphins")
 
         let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creatureType == creatureType)
     }
 
@@ -331,11 +331,11 @@ struct CreatureTypeFormatStyleTests {
         let creatureType = CreatureType(rawValue: "dolphin")
 
         let formatter = CreatureType.FormatStyle(case: .lowercased, form: .plural).locale(Self.locale)
-        let description = formatter.format(creatureType)
-        #expect(description == "dolphins")
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == "dolphins")
 
         let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creatureType == creatureType)
     }
 }
@@ -524,22 +524,22 @@ struct SidekickTypeFormatStyleTests {
     @Test(arguments: SidekickType.allCases)
     func `sidekickType() formats capitalized name`(sidekickType: SidekickType) {
         let formatter = SidekickType.FormatStyle().locale(Self.locale)
-        let description = formatter.format(sidekickType)
-        #expect(description == sidekickType.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(sidekickType)
+        #expect(formatted == sidekickType.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(sidekickType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.sidekickType == sidekickType)
     }
 
     @Test(arguments: SidekickType.allCases)
     func `sidekickType(case:) formats lowercased name`(sidekickType: SidekickType) {
         let formatter = SidekickType.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(sidekickType)
-        #expect(description == sidekickType.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(sidekickType)
+        #expect(formatted == sidekickType.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(sidekickType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.sidekickType == sidekickType)
     }
 
@@ -548,11 +548,11 @@ struct SidekickTypeFormatStyleTests {
         let sidekickType = SidekickType(rawValue: "lawyer")
 
         let formatter = SidekickType.FormatStyle().locale(Self.locale)
-        let description = formatter.format(sidekickType)
-        #expect(description == "Lawyer")
+        let formatted = formatter.format(sidekickType)
+        #expect(formatted == "Lawyer")
 
         let attributed = formatter.attributed.format(sidekickType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.sidekickType == sidekickType)
     }
 
@@ -561,11 +561,11 @@ struct SidekickTypeFormatStyleTests {
         let sidekickType = SidekickType(rawValue: "lawyer")
 
         let formatter = SidekickType.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(sidekickType)
-        #expect(description == "lawyer")
+        let formatted = formatter.format(sidekickType)
+        #expect(formatted == "lawyer")
 
         let attributed = formatter.attributed.format(sidekickType)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.sidekickType == sidekickType)
     }
 }
@@ -677,22 +677,22 @@ struct SizeFormatStyleTests {
     @Test(arguments: Size.allCases)
     func `size() formats capitalized name`(size: Size) {
         let formatter = Size.FormatStyle().locale(Self.locale)
-        let description = formatter.format(size)
-        #expect(description == size.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(size)
+        #expect(formatted == size.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(size)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.size == size)
     }
 
     @Test(arguments: Size.allCases)
     func `size(case:) formats lowercased name`(size: Size) {
         let formatter = Size.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(size)
-        #expect(description == size.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(size)
+        #expect(formatted == size.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(size)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.size == size)
     }
 }
@@ -798,11 +798,11 @@ struct TagFormatStyleTests {
         let tag = Tag("devil")
 
         let formatter = Tag.FormatStyle().locale(Self.locale)
-        let description = formatter.format(tag)
-        #expect(description == "Devil")
+        let formatted = formatter.format(tag)
+        #expect(formatted == "Devil")
 
         let attributed = formatter.attributed.format(tag)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.tag == tag)
     }
 
@@ -811,11 +811,11 @@ struct TagFormatStyleTests {
         let tag = Tag("human", prefix: "chondathan")
 
         let formatter = Tag.FormatStyle().locale(Self.locale)
-        let description = formatter.format(tag)
-        #expect(description == "Chondathan Human")
+        let formatted = formatter.format(tag)
+        #expect(formatted == "Chondathan Human")
 
         let attributed = formatter.attributed.format(tag)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.tag == tag)
     }
 
@@ -824,11 +824,11 @@ struct TagFormatStyleTests {
         let tag = Tag("elf", prefix: "dusk", isHidden: true)
 
         let formatter = Tag.FormatStyle().locale(Self.locale)
-        let description = formatter.format(tag)
-        #expect(description == "Elf")
+        let formatted = formatter.format(tag)
+        #expect(formatted == "Elf")
 
         let attributed = formatter.attributed.format(tag)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.tag == tag)
     }
 
@@ -837,11 +837,11 @@ struct TagFormatStyleTests {
         let tag = Tag("Devil")
 
         let formatter = Tag.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(tag)
-        #expect(description == "devil")
+        let formatted = formatter.format(tag)
+        #expect(formatted == "devil")
 
         let attributed = formatter.attributed.format(tag)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.tag == tag)
     }
 
@@ -850,11 +850,11 @@ struct TagFormatStyleTests {
         let tag = Tag("Human", prefix: "Chondathan")
 
         let formatter = Tag.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(tag)
-        #expect(description == "chondathan human")
+        let formatted = formatter.format(tag)
+        #expect(formatted == "chondathan human")
 
         let attributed = formatter.attributed.format(tag)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.tag == tag)
     }
 }
@@ -900,11 +900,11 @@ struct TagListFormatStyleTests {
         ]
 
         let formatter: FifthEdition.Tag.ListFormatStyle<[FifthEdition.Tag]> = .tags().locale(Self.locale)
-        let description = formatter.format(tags)
-        #expect(description == "Chondathan Human, Devil, Elf")
+        let formatted = formatter.format(tags)
+        #expect(formatted == "Chondathan Human, Devil, Elf")
 
         let attributed = formatter.attributed.format(tags)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "Chondathan Human"))
         #expect(attributed[range].tag == tags[2])
@@ -926,11 +926,11 @@ struct TagListFormatStyleTests {
 
         let formatter: FifthEdition.Tag.ListFormatStyle<[FifthEdition.Tag]> = .tags(case: .lowercased)
             .locale(Self.locale)
-        let description = formatter.format(tags)
-        #expect(description == "chondathan human, devil, elf")
+        let formatted = formatter.format(tags)
+        #expect(formatted == "chondathan human, devil, elf")
 
         let attributed = formatter.attributed.format(tags)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "chondathan human"))
         #expect(attributed[range].tag == tags[2])

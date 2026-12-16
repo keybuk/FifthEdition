@@ -239,11 +239,11 @@ struct CreatureSpeedsFormatStyleTests {
         ])
 
         let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
-        let description = formatter.format(speeds)
-        #expect(description == "30 ft.")
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "30 ft.")
 
         let attributed = formatter.attributed.format(speeds)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.speeds == speeds)
         #expect(try attributed.speed == #require(speeds[.walk]?[0]))
     }
@@ -258,11 +258,11 @@ struct CreatureSpeedsFormatStyleTests {
         ])
 
         let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
-        let description = formatter.format(speeds)
-        #expect(description == "30 ft., 40 ft. (bear form only)")
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "30 ft., 40 ft. (bear form only)")
 
         let attributed = formatter.attributed.format(speeds)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
@@ -280,11 +280,11 @@ struct CreatureSpeedsFormatStyleTests {
         ])
 
         let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
-        let description = formatter.format(speeds)
-        #expect(description == "30 ft., Fly 40 ft.")
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "30 ft., Fly 40 ft.")
 
         let attributed = formatter.attributed.format(speeds)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
@@ -305,11 +305,11 @@ struct CreatureSpeedsFormatStyleTests {
         ])
 
         let formatter = Creature.Speeds.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(speeds)
-        #expect(description == "30 ft., fly 40 ft.")
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "30 ft., fly 40 ft.")
 
         let attributed = formatter.attributed.format(speeds)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
@@ -333,11 +333,11 @@ struct CreatureSpeedsFormatStyleTests {
         )
 
         let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
-        let description = formatter.format(speeds)
-        #expect(description == "30 ft., Fly 40 ft. (hover)")
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "30 ft., Fly 40 ft. (hover)")
 
         let attributed = formatter.attributed.format(speeds)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
@@ -358,11 +358,11 @@ struct CreatureSpeedsFormatStyleTests {
         ])
 
         let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
-        let description = formatter.format(speeds)
-        #expect(description == "30 ft., Fly equal to your walking speed")
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "30 ft., Fly equal to your walking speed")
 
         let attributed = formatter.attributed.format(speeds)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
@@ -383,11 +383,11 @@ struct CreatureSpeedsFormatStyleTests {
         ])
 
         let formatter = Creature.Speeds.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(speeds)
-        #expect(description == "30 ft., fly equal to your walking speed")
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "30 ft., fly equal to your walking speed")
 
         let attributed = formatter.attributed.format(speeds)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
@@ -412,11 +412,11 @@ struct CreatureSpeedsFormatStyleTests {
         )
 
         let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
-        let description = formatter.format(speeds)
-        #expect(description == "30 ft., Climb or Fly 40 ft. (DM's choice)")
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "30 ft., Climb or Fly 40 ft. (DM's choice)")
 
         let attributed = formatter.attributed.format(speeds)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
@@ -444,11 +444,11 @@ struct CreatureSpeedsFormatStyleTests {
         )
 
         let formatter = Creature.Speeds.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(speeds)
-        #expect(description == "30 ft., climb or fly 40 ft. (DM's choice)")
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "30 ft., climb or fly 40 ft. (DM's choice)")
 
         let attributed = formatter.attributed.format(speeds)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
@@ -476,11 +476,11 @@ struct CreatureSpeedsFormatStyleTests {
         )
 
         let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
-        let description = formatter.format(speeds)
-        #expect(description == "30 ft., Climb 40 ft.")
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "30 ft., Climb 40 ft.")
 
         let attributed = formatter.attributed.format(speeds)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
