@@ -66,6 +66,8 @@ struct TableCodableTests {
                 name: "Major Adaptations",
                 source: "GGR",
                 page: 210,
+                srd: .present,
+                basicRules: .present,
                 isLegacy: true,
                 otherSources: [.init("AitFR-DN", page: 14)],
                 referenceSources: ["XGE"],
@@ -75,8 +77,6 @@ struct TableCodableTests {
                     ordinal: .chapter(5),
                     index: 6,
                 ),
-                srd: .present,
-                basicRules: .present,
                 content: .table(Entry.Table(
                     caption: "Major Adaptations",
                     colLabels: [.string("d8"), .string("Major Adaptation")],

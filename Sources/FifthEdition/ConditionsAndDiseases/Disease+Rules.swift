@@ -15,6 +15,8 @@ public extension Disease {
     /// iterating the ``ConditionsAndDiseases/disease`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, PublishedContent, Sendable {
+        // MARK: Name
+
         /// Name of the disease.
         public var name: String
 
@@ -23,29 +25,13 @@ public extension Disease {
         /// Used for searching.
         public var alias: Set<String> = []
 
-        /// Rules text.
-        public var entries: [Entry]
+        // MARK: Source
 
         /// Source identifier these rules come from.
         public var source: String
 
         /// Page number in ``source``.
         public var page: Page?
-
-        /// Other sources that the rules come from.
-        public var otherSources: Set<Source> = []
-
-        /// Sources that reference the disease.
-        public var referenceSources: Set<String> = []
-
-        /// Where the rules are reprinted.
-        public var reprintedAs: Set<Reprint> = []
-
-        /// Whether additional descriptive content is available for the disease.
-        public var hasFluff: Bool = false
-
-        /// Whether images are available for the disease.
-        public var hasFluffImages: Bool = false
 
         /// Whether these rules are present in SRD 5.1
         public var srd: Reference?
@@ -59,7 +45,31 @@ public extension Disease {
         /// Whether these rules are present in 5.5e/2024 Basic Rules
         public var basicRules2024: Reference?
 
+        /// Other sources that the rules come from.
+        public var otherSources: Set<Source> = []
+
+        /// Sources that reference the disease.
+        public var referenceSources: Set<String> = []
+
+        /// Where the rules are reprinted.
+        public var reprintedAs: Set<Reprint> = []
+
+        // MARK: Stats
+
         /// Type of disease.
         public var type: Disease.DiseaseType?
+
+        // MARK: Entry
+
+        /// Rules text.
+        public var entries: [Entry]
+
+        // MARK: Media
+
+        /// Whether additional descriptive content is available for the disease.
+        public var hasFluff: Bool = false
+
+        /// Whether images are available for the disease.
+        public var hasFluffImages: Bool = false
     }
 }

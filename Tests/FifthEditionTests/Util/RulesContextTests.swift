@@ -12,10 +12,10 @@ import Testing
 @MainActor
 @Suite(.serialized)
 struct RulesContextTests {
-    static let blinded = Condition.Rules(name: "Blinded", entries: [], source: "PHB", reprintedAs: ["Blinded|XPHB"])
-    static let modernBlinded = Condition.Rules(name: "Blinded", entries: [], source: "XPHB")
-    static let cackleFever = Disease.Rules(name: "Cackle Fever", entries: [], source: "DMG")
-    static let bloodied = Status.Rules(name: "Bloodied", entries: [], source: "XPHB")
+    static let blinded = Condition.Rules(name: "Blinded", source: "PHB", reprintedAs: ["Blinded|XPHB"], entries: [])
+    static let modernBlinded = Condition.Rules(name: "Blinded", source: "XPHB", entries: [])
+    static let cackleFever = Disease.Rules(name: "Cackle Fever", source: "DMG", entries: [])
+    static let bloodied = Status.Rules(name: "Bloodied", source: "XPHB", entries: [])
 
     static let conditionsAndDiseases = ConditionsAndDiseases(
         condition: [blinded, modernBlinded],

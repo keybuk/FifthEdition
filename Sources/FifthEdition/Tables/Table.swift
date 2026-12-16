@@ -17,14 +17,30 @@ import MemberwiseInit
 /// collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Table: Equatable, Hashable, PublishedContent, Sendable {
+    // MARK: Name
+
     /// Name of the table.
     public var name: String
+
+    // MARK: Source
 
     /// Source identifier this table comes from.
     public var source: String
 
     /// Page number in ``source``.
     public var page: Page?
+
+    /// Whether this table is present in SRD 5.1
+    public var srd: Reference?
+
+    /// Whether this table is present in SRD 5.2
+    public var srd52: Reference?
+
+    /// Whether this table is present in 5e/2014 Basic Rules.
+    public var basicRules: Reference?
+
+    /// Whether this table is present in 5.5e/2024 Basic Rules
+    public var basicRules2024: Reference?
 
     /// Whether this table is from a legacy source.
     public var isLegacy: Bool = false
@@ -41,17 +57,7 @@ public struct Table: Equatable, Hashable, PublishedContent, Sendable {
     /// Chapter of ``source`` that the table is found in.
     public var chapter: Chapter?
 
-    /// Whether this table is present in SRD 5.1
-    public var srd: Reference?
-
-    /// Whether this table is present in SRD 5.2
-    public var srd52: Reference?
-
-    /// Whether this table is present in 5e/2014 Basic Rules.
-    public var basicRules: Reference?
-
-    /// Whether this table is present in 5.5e/2024 Basic Rules
-    public var basicRules2024: Reference?
+    // MARK: Entry
 
     /// Table, or group of tables.
     public var content: Content

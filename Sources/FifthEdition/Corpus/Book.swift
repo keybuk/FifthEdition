@@ -15,6 +15,8 @@ import MemberwiseInit
 /// iterating the ``Books/book`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Book: Equatable, Hashable, Sendable {
+    // MARK: Name
+
     /// Name of the book.
     public var name: String
 
@@ -33,6 +35,8 @@ public struct Book: Equatable, Hashable, Sendable {
     ///
     /// Usually identical to ``source`` with a few exceptions for legacy data reaons.
     public var id: String
+
+    // MARK: Source
 
     /// Source identifier this book belongs to.
     public var source: String
@@ -54,6 +58,8 @@ public struct Book: Equatable, Hashable, Sendable {
     /// Author name.
     public var author: String?
 
+    // MARK: Media
+
     /// Cover image.
     ///
     /// Preferred sizes are 300 × 300px or 600 × 600px.
@@ -61,6 +67,8 @@ public struct Book: Equatable, Hashable, Sendable {
 
     /// Artist credited for the cover image.
     public var coverCredit: String?
+
+    // MARK: Contents
 
     /// Table of contents.
     public var contents: [Contents] = []

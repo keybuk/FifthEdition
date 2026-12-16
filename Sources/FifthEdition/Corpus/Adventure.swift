@@ -15,6 +15,8 @@ import MemberwiseInit
 /// iterating the ``Adventures/adventure`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Adventure: Equatable, Hashable, Sendable {
+    // MARK: Name
+
     /// Name of the adventure.
     public var name: String
 
@@ -33,6 +35,8 @@ public struct Adventure: Equatable, Hashable, Sendable {
     ///
     /// This is distinct from ``source`` since a single source might contain multiple adventures.
     public var id: String
+
+    // MARK: Source
 
     /// Source identifier this adventure belongs to.
     public var source: String
@@ -57,6 +61,8 @@ public struct Adventure: Equatable, Hashable, Sendable {
     /// Author name.
     public var author: String?
 
+    // MARK: Stats
+
     /// Range of character levels players will play through.
     public var level: Level
 
@@ -78,6 +84,8 @@ public struct Adventure: Equatable, Hashable, Sendable {
     /// Name of the storyline common to one or more adventures.
     public var storyline: String
 
+    // MARK: Media
+
     /// Cover image.
     ///
     /// Preferred sizes are 300 × 300px or 600 × 600px.
@@ -85,6 +93,8 @@ public struct Adventure: Equatable, Hashable, Sendable {
 
     /// Artist credited for the cover image.
     public var coverCredit: String?
+
+    // MARK: Contents
 
     /// Table of contents.
     public var contents: [Contents] = []

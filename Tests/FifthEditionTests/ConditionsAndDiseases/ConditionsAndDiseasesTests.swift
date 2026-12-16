@@ -48,22 +48,22 @@ struct ConditionsAndDiseasesCodableTests {
                 condition: [
                     Condition.Rules(
                         name: "Blinded",
-                        entries: ["A blinded creature can't see and automatically fails checks that require sight."],
                         source: "PHB",
+                        entries: ["A blinded creature can't see and automatically fails checks that require sight."],
                     ),
                 ],
                 disease: [
                     Disease.Rules(
                         name: "Cackle Fever",
-                        entries: ["This disease targets humanoids, although gnomes are strangely immune."],
                         source: "DMG",
+                        entries: ["This disease targets humanoids, although gnomes are strangely immune."],
                     ),
                 ],
                 status: [
                     Status.Rules(
                         name: "Surprised",
-                        entries: ["A surprised creature can't move or take an action on its first turn of the combat."],
                         source: "PHB",
+                        entries: ["A surprised creature can't move or take an action on its first turn of the combat."],
                     ),
                 ],
             ),

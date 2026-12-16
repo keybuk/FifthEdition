@@ -17,38 +17,18 @@ import MemberwiseInit
 /// ``Rules/rule`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Rule: Equatable, Hashable, PublishedContent, Sendable {
+    // MARK: Name
+
     /// Name of the rule.
     public var name: String
 
-    /// Type of entry that ``entries`` should be rendered within.
-    public var entryType: String?
-
-    /// Rules text.
-    public var entries: [Entry]
+    // MARK: Source
 
     /// Source identifier this rule comes from.
     public var source: String
 
     /// Page number in ``source``.
     public var page: Page?
-
-    /// Type of rule.
-    public var type: RuleType?
-
-    /// Whether this rule is from a legacy source.
-    public var isLegacy: Bool = false
-
-    /// Sources that provide additional information about the rule.
-    public var additionalSources: Set<Source> = []
-
-    /// Other sources that the rule comes from.
-    public var otherSources: Set<Source> = []
-
-    /// Sources that reference the rule.
-    public var referenceSources: Set<String> = []
-
-    /// Where the rule is reprinted.
-    public var reprintedAs: Set<Reprint> = []
 
     /// Whether this rule is present in SRD 5.1
     public var srd: Reference?
@@ -61,6 +41,34 @@ public struct Rule: Equatable, Hashable, PublishedContent, Sendable {
 
     /// Whether this rule is present in 5.5e/2024 Basic Rules
     public var basicRules2024: Reference?
+
+    /// Whether this rule is from a legacy source.
+    public var isLegacy: Bool = false
+
+    /// Other sources that the rule comes from.
+    public var otherSources: Set<Source> = []
+
+    /// Sources that provide additional information about the rule.
+    public var additionalSources: Set<Source> = []
+
+    /// Sources that reference the rule.
+    public var referenceSources: Set<String> = []
+
+    /// Where the rule is reprinted.
+    public var reprintedAs: Set<Reprint> = []
+
+    // MARK: Stats
+
+    /// Type of rule.
+    public var type: RuleType?
+
+    // MARK: Entry
+
+    /// Type of entry that ``entries`` should be rendered within.
+    public var entryType: String?
+
+    /// Rules text.
+    public var entries: [Entry]
 }
 
 public extension Rule {

@@ -9,17 +9,17 @@ import Testing
 @testable import FifthEdition
 
 struct ConditionsAndDiseasesRulesTests {
-    static let blinded = Condition.Rules(name: "Blinded", entries: [], source: "PHB", reprintedAs: ["Blinded|XPHB"])
-    static let modernBlinded = Condition.Rules(name: "Blinded", entries: [], source: "XPHB")
+    static let blinded = Condition.Rules(name: "Blinded", source: "PHB", reprintedAs: ["Blinded|XPHB"], entries: [])
+    static let modernBlinded = Condition.Rules(name: "Blinded", source: "XPHB", entries: [])
     static let cackleFever = Disease.Rules(name: "Cackle Fever",
-                                           entries: [],
                                            source: "DMG",
-                                           reprintedAs: ["Cackle Fever|XDMG"])
-    static let modernCackleFever = Disease.Rules(name: "Cackle Fever", entries: [], source: "XDMG")
-    static let blueMistFever = Disease.Rules(name: "Blue Mist Fever", entries: [], source: "ToA")
-    static let surprised = Status.Rules(name: "Surprised", entries: [], source: "PHB", reprintedAs: ["Surprised|XPHB"])
-    static let modernSurprised = Status.Rules(name: "Surprised", entries: [], source: "XPHB")
-    static let bloodied = Status.Rules(name: "Bloodied", entries: [], source: "XPHB")
+                                           reprintedAs: ["Cackle Fever|XDMG"],
+                                           entries: [])
+    static let modernCackleFever = Disease.Rules(name: "Cackle Fever", source: "XDMG", entries: [])
+    static let blueMistFever = Disease.Rules(name: "Blue Mist Fever", source: "ToA", entries: [])
+    static let surprised = Status.Rules(name: "Surprised", source: "PHB", reprintedAs: ["Surprised|XPHB"], entries: [])
+    static let modernSurprised = Status.Rules(name: "Surprised", source: "XPHB", entries: [])
+    static let bloodied = Status.Rules(name: "Bloodied", source: "XPHB", entries: [])
 
     static let conditionsAndDiseases = ConditionsAndDiseases(
         condition: [blinded, modernBlinded],

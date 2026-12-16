@@ -32,10 +32,10 @@ struct SenseRulesCodableTests {
                 name: "Blindsight",
                 source: "PHB",
                 page: 183,
-                reprintedAs: ["Blindsight|XPHB"],
-                entries: ["A creature with blindsight can perceive its surroundings without relying on sight."],
                 srd: .present,
                 basicRules: .present,
+                reprintedAs: ["Blindsight|XPHB"],
+                entries: ["A creature with blindsight can perceive its surroundings without relying on sight."],
             ),
         )
     }
@@ -59,9 +59,9 @@ struct SenseRulesCodableTests {
                 name: "Blindsight",
                 source: "XPHB",
                 page: 14,
-                entries: ["A creature with blindsight can perceive its surroundings without relying on sight."],
                 srd52: .present,
                 basicRules2024: .present,
+                entries: ["A creature with blindsight can perceive its surroundings without relying on sight."],
             ),
         )
     }

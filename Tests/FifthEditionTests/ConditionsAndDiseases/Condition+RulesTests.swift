@@ -45,16 +45,16 @@ struct ConditionRulesCodableTests {
             value: Condition.Rules(
                 name: "Blinded",
                 alias: ["Blind"],
-                entries: ["A blinded creature can't see and automatically fails checks that require sight."],
                 source: "PHB",
                 page: 290,
+                srd: .present,
+                basicRules: .present,
                 otherSources: [.init("RMR", page: 62)],
                 referenceSources: ["XGE"],
                 reprintedAs: ["Blinded|XPHB"],
+                entries: ["A blinded creature can't see and automatically fails checks that require sight."],
                 hasFluff: true,
                 hasFluffImages: true,
-                srd: .present,
-                basicRules: .present,
             ),
         )
     }
@@ -76,11 +76,11 @@ struct ConditionRulesCodableTests {
             """,
             value: Condition.Rules(
                 name: "Blinded",
-                entries: ["A blinded creature can't see and automatically fails checks that require sight."],
                 source: "XPHB",
                 page: 361,
                 srd52: .present,
                 basicRules2024: .present,
+                entries: ["A blinded creature can't see and automatically fails checks that require sight."],
             ),
         )
     }
