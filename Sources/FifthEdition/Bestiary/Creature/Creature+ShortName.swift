@@ -41,7 +41,7 @@ extension Creature {
 
         let dragonType = lastWord.lowercased()
         if dragonType == "dragon" || dragonType == "dracolich",
-           DragonAge.allCases.contains(DragonAge(rawValue: firstWord.lowercased()))
+           DragonAge(option: firstWord.lowercased()) != nil
         {
             // Dragons use their type.
             return String(lastWord)
