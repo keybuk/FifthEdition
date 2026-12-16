@@ -280,6 +280,34 @@ struct CreatureChallengeFormatStyleTests {
     }
 
     @Test
+    func `challenge() does not format mythic xp`() {
+        var challenge = Creature.Challenge(.cr(13))
+        challenge.mythic = Creature.Challenge.Encounter(experiencePoints: .xp(30000))
+
+        let formatter = Creature.Challenge.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(challenge)
+        #expect(formatted == "13 (XP 10,000; PB +5)")
+
+        let attributed = formatter.attributed.format(challenge)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.challenge == challenge)
+    }
+
+    @Test
+    func `challenge(detail:) does not format mythic xp`() {
+        var challenge = Creature.Challenge(.cr(13))
+        challenge.mythic = Creature.Challenge.Encounter(experiencePoints: .xp(30000))
+
+        let formatter = Creature.Challenge.FormatStyle(detail: .expanded).locale(Self.locale)
+        let formatted = formatter.format(challenge)
+        #expect(formatted == "13 (10,000 XP)")
+
+        let attributed = formatter.attributed.format(challenge)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.challenge == challenge)
+    }
+
+    @Test
     func `challenge() formats cr with provided proficiency bonus`() throws {
         let challenge = Creature.Challenge(.cr(15), proficiencyBonus: .bonus(7))
 
