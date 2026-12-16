@@ -415,7 +415,7 @@ extension Entry.Options: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
         count = try container.decodeIfPresent(Int.self, forKey: .count)
-        style = try container.decodeIfPresent(String.self, forKey: .style)
+        style = try container.decodeIfPresent(Entry.List.Style.self, forKey: .style)
         entries = try container.decode([Entry].self, forKey: .entries)
         try decodeCommonProperties(from: container)
     }
@@ -615,7 +615,7 @@ extension Entry.List: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
         items = try container.decode([Entry].self, forKey: .items)
-        style = try container.decodeIfPresent(String.self, forKey: .style)
+        style = try container.decodeIfPresent(Entry.List.Style.self, forKey: .style)
         columns = try container.decodeIfPresent(Int.self, forKey: .columns)
         start = try container.decodeIfPresent(Int.self, forKey: .start)
         try decodeCommonProperties(from: container)
