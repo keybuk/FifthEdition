@@ -91,7 +91,8 @@ public struct CreatureStats: View {
 
             CreatureAbilities(creature: creature)
 
-            if let savingThrowsSpecial = creature.savingThrows.special {
+            // TODO: display entries other than strings
+            if case let .string(savingThrowsSpecial)? = creature.savingThrows.special {
                 Stat("Saving Throws", "\(markup: savingThrowsSpecial)")
             }
 

@@ -87,6 +87,27 @@ struct CreatureSkillsCodableTests {
             special: "alchemist's tools +4"),
         )
     }
+
+    @Test
+    func `Skills encodes special entry`() throws {
+        try testCodable(
+            json: """
+            {
+                "deception": "+2",
+                "special": {
+                    "type": "entries",
+                    "entries": [
+                        "alchemist's tools +4"
+                    ]
+                }
+            }
+            """,
+            value: Creature.Skills([
+                .deception: .modifier(2),
+            ],
+            special: .entries(.init(entries: ["alchemist's tools +4"]))),
+        )
+    }
 }
 
 struct CreatureSkillsCollectionTests {

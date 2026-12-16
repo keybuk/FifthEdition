@@ -43,6 +43,27 @@ struct CreatureSavingThrowsCodableTests {
             special: "advantage against humanoids"),
         )
     }
+
+    @Test
+    func `SavingThrows encodes special entry`() throws {
+        try testCodable(
+            json: """
+            {
+                "str": "+2",
+                "special": {
+                    "type": "entries",
+                    "entries": [
+                        "advantage against humanoids"
+                    ]
+                }
+            }
+            """,
+            value: Creature.SavingThrows([
+                .strength: .modifier(2),
+            ],
+            special: .entries(.init(entries: ["advantage against humanoids"]))),
+        )
+    }
 }
 
 struct CreatureSavingThrowsCollectionTests {
@@ -238,6 +259,37 @@ struct CreatureSavingThrowsFormatStyleTests {
         let attributed = formatter.attributed.format(savingThrows)
         #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.savingThrows == savingThrows)
+    }
+
+    @Test
+    func `savingThrows() formats markup in special`() throws {
+        let savingThrows = Creature.SavingThrows([:],
+                                                 special: "advantage against {@spell charm person}")
+
+        let formatter = Creature.SavingThrows.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(savingThrows)
+        #expect(formatted == "advantage against charm person")
+
+        let attributed = formatter.attributed.format(savingThrows)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.savingThrows == savingThrows)
+
+        let range = try #require(attributed.range(of: "charm person"))
+        #expect(attributed[range].reference == .content(.spell, name: "charm person", source: nil))
+    }
+
+    @Test
+    func `savingThrows() omits special entry that is not a string`() {
+        let savingThrows = Creature.SavingThrows(
+            [
+                .strength: .modifier(2),
+            ],
+            special: .entries(.init(entries: ["advantage against humanoids"])),
+        )
+
+        let formatter = Creature.SavingThrows.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(savingThrows)
+        #expect(formatted == "Str +2")
     }
 }
 
