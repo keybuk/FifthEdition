@@ -1,15 +1,15 @@
 //
-//  DiceNotation+Codable.swift
+//  Dice+Codable.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 5/28/26.
 //
 
-extension DiceNotation: Codable {
+extension Dice: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
         let stringValue = try container.decode(String.self)
-        guard let notation = DiceNotation(string: stringValue) else {
+        guard let notation = Dice(string: stringValue) else {
             throw DecodingError.dataCorruptedError(in: container,
                                                    debugDescription: "Could not parse dice notation: \(stringValue)")
         }

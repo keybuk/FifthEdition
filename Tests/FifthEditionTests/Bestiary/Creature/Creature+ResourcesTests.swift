@@ -23,7 +23,7 @@ struct CreatureResourcesCodableTests {
             ]
             """,
             value: Creature.Resources([
-                "Souls": .resource(.init(.d6, count: 4, modifier: 10)),
+                "Souls": .resource(.dice(.d6, count: 4) + 10),
             ]),
         )
     }
@@ -41,7 +41,7 @@ struct CreatureResourcesCodableTests {
             ]
             """,
             value: Creature.Resources([
-                "Souls": .resource(.init(.d6, count: 4, modifier: 10), value: 30),
+                "Souls": .resource(.dice(.d6, count: 4) + 10, value: 30),
             ]),
         )
     }
@@ -134,7 +134,7 @@ struct CreatureResourcesFormatStyleTests {
         #expect(attributed[range].resource == resources["Souls"])
 
         range = try #require(attributed.range(of: "4d6 + 10"))
-        #expect(attributed[range].diceNotation == .init(.d6, count: 4, modifier: 10))
+        #expect(attributed[range].dice == Dice.dice(.d6, count: 4) + 10)
     }
 }
 

@@ -68,8 +68,8 @@ public struct Habitat: CaseIterable, Codable, Equatable, Hashable, Sendable {
 
 /// Expendable resource.
 ///
-/// Usually provided as a ``DiceNotation`` formula given in the associated value of ``resource(_:value:)``. The `value`
-/// associated value is `nil` if the initial value matches the ``DiceNotation/average``, otherwise provides the initial
+/// Usually provided as a ``Dice`` formula given in the associated value of ``resource(_:value:)``. The `value`
+/// associated value is `nil` if the initial value matches the ``Dice/average``, otherwise provides the initial
 /// value.
 ///
 /// In the event the formula is not parseable, the value and formula are given in the associated values of
@@ -78,7 +78,7 @@ public struct Habitat: CaseIterable, Codable, Equatable, Hashable, Sendable {
 /// For convenience, ``init(integerLiteral:)`` and ``init(stringLiteral:)`` permit ``Resource`` values to be
 /// specified as integer and string literals.
 public enum Resource: Equatable, Hashable, Sendable {
-    case resource(DiceNotation, value: Int? = nil)
+    case resource(Dice, value: Int? = nil)
     case value(Int, formula: String? = nil)
 }
 
@@ -92,12 +92,12 @@ extension Resource: ExpressibleByIntegerLiteral, ExpressibleByStringLiteral {
 
     /// Initialize from a string literal.
     ///
-    /// Sets ``resource(_:value:)`` to `value` parsed as a ``DiceNotation``.
+    /// Sets ``resource(_:value:)`` to `value` parsed as a ``Dice`` formula.
     public init(stringLiteral value: StringLiteralType) {
-        guard let diceNotation = DiceNotation(string: value) else {
+        guard let dice = Dice(string: value) else {
             fatalError("String literal must be a dice notation")
         }
-        self = .resource(diceNotation)
+        self = .resource(dice)
     }
 }
 

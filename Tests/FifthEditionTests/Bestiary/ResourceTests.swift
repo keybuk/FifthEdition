@@ -140,14 +140,14 @@ struct HabitatRawRepresentableTests {
 struct ResourceComparableTests {
     @Test
     func `resource(:_) compare by average`() {
-        #expect(Resource.resource(DiceNotation(.d6, count: 4, modifier: 10))
-            < Resource.resource(DiceNotation(.d8, count: 4, modifier: 10)))
+        #expect(Resource.resource(.dice(.d6, count: 4) + 10)
+            < Resource.resource(.dice(.d8, count: 4) + 10))
     }
 
     @Test
     func `resource(:_) compare by average uses value`() {
-        #expect(Resource.resource(DiceNotation(.d6, count: 4, modifier: 10), value: 14)
-            < Resource.resource(DiceNotation(.d6, count: 4, modifier: 10)))
+        #expect(Resource.resource(.dice(.d6, count: 4) + 10, value: 14)
+            < Resource.resource(.dice(.d6, count: 4) + 10))
     }
 
     @Test
@@ -157,38 +157,38 @@ struct ResourceComparableTests {
 
     @Test
     func `resource(:_) compare to value(:_) by average`() {
-        #expect(Resource.resource(DiceNotation(.d6, count: 4, modifier: 10))
+        #expect(Resource.resource(.dice(.d6, count: 4) + 10)
             < Resource.value(25, formula: "coin toss"))
     }
 
     @Test
     func `resource(:_) compare to value(:_) by given value`() {
-        #expect(Resource.resource(DiceNotation(.d6, count: 4, modifier: 10), value: 14)
+        #expect(Resource.resource(.dice(.d6, count: 4) + 10, value: 14)
             < Resource.value(15, formula: "coin toss"))
     }
 
     @Test
     func `value(:_) compare to resource(:_) by average`() {
         #expect(Resource.value(20, formula: "coin toss") <
-            Resource.resource(DiceNotation(.d6, count: 4, modifier: 10)))
+            Resource.resource(.dice(.d6, count: 4) + 10))
     }
 
     @Test
     func `value(:_) compare to resource(:_) by given value`() {
         #expect(Resource.value(10, formula: "coin toss") <
-            Resource.resource(DiceNotation(.d6, count: 4, modifier: 10), value: 14))
+            Resource.resource(.dice(.d6, count: 4) + 10, value: 14))
     }
 
     static let ordered: [Resource] = [
         .value(10),
-        .resource(DiceNotation(.d6, count: 4, modifier: 10), value: 14),
+        .resource(.dice(.d6, count: 4) + 10, value: 14),
         .value(14),
         .value(14, formula: "coin toss"),
         .value(14, formula: "dice roll"),
-        .resource(DiceNotation(.d6, count: 4, modifier: 10)),
-        .resource(DiceNotation(.d8, count: 4, modifier: 6)),
+        .resource(.dice(.d6, count: 4) + 10),
+        .resource(.dice(.d8, count: 4) + 6),
         .value(24, formula: "coin toss"),
-        .resource(DiceNotation(.d8, count: 4, modifier: 10)),
+        .resource(.dice(.d8, count: 4) + 10),
     ]
 
     @Test(arguments: ordered)
@@ -224,7 +224,7 @@ struct ResourceFormatStyleTests {
 
     @Test
     func `resource() formats notation and average value`() throws {
-        let notation = DiceNotation(.d12, count: 19, modifier: 133)
+        let notation = Dice.dice(.d12, count: 19) + 133
         let resource = Resource.resource(notation)
 
         let formatter = Resource.FormatStyle().locale(Self.locale)
@@ -236,12 +236,12 @@ struct ResourceFormatStyleTests {
         #expect(attributed.resource == resource)
 
         let range = try #require(attributed.range(of: "19d12 + 133"))
-        #expect(attributed[range].diceNotation == notation)
+        #expect(attributed[range].dice == notation)
     }
 
     @Test
     func `resource() formats notation and given value`() throws {
-        let notation = DiceNotation(.d12, count: 19, modifier: 133)
+        let notation = Dice.dice(.d12, count: 19) + 133
         let resource = Resource.resource(notation, value: 128)
 
         let formatter = Resource.FormatStyle().locale(Self.locale)
@@ -253,7 +253,7 @@ struct ResourceFormatStyleTests {
         #expect(attributed.resource == resource)
 
         let range = try #require(attributed.range(of: "19d12 + 133"))
-        #expect(attributed[range].diceNotation == notation)
+        #expect(attributed[range].dice == notation)
     }
 
     @Test
@@ -293,7 +293,7 @@ struct ResourceInitTests {
     @Test
     func `init(stringLiteral:) sets resource`() {
         let resource: Resource = "4d6 + 10"
-        #expect(resource == .resource(DiceNotation(.d6, count: 4, modifier: 10)))
+        #expect(resource == .resource(.dice(.d6, count: 4) + 10))
     }
 }
 

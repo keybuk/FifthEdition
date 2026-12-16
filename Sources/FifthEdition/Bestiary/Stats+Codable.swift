@@ -58,7 +58,7 @@ extension HitPoints: Codable {
     }
 
     public init(from decoder: any Decoder) throws {
-        // Value is an object with the formula field parsed into a DiceNotation, or a special object,
+        // Value is an object with the formula field parsed into a Dice, or a special object,
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let isTemporary = try container.decodeIfPresent(Bool.self, forKey: .isTemporary) ?? false
         if let special = try container.decodeIfPresent(String.self, forKey: .special) {
@@ -67,7 +67,7 @@ extension HitPoints: Codable {
             let formula = try container.decode(String.self, forKey: .formula)
             let average = try container.decode(Int.self, forKey: .average)
 
-            if let notation = DiceNotation(string: formula) {
+            if let notation = Dice(string: formula) {
                 self = .hp(notation, given: average != notation.average ? average : nil, isTemporary: isTemporary)
             } else {
                 self = .other(average, formula: formula, isTemporary: isTemporary)
