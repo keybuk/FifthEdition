@@ -157,11 +157,11 @@ struct ChallengeRatingFormatStyleTests {
         let challengeRating = ChallengeRating.cr(15)
 
         let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
-        let description = formatter.format(challengeRating)
-        #expect(description == "15")
+        let formatted = formatter.format(challengeRating)
+        #expect(formatted == "15")
 
         let attributed = formatter.attributed.format(challengeRating)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.challengeRating == challengeRating)
     }
 
@@ -170,11 +170,11 @@ struct ChallengeRatingFormatStyleTests {
         let challengeRating = ChallengeRating.cr(1 / 8)
 
         let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
-        let description = formatter.format(challengeRating)
-        #expect(description == "1/8")
+        let formatted = formatter.format(challengeRating)
+        #expect(formatted == "1/8")
 
         let attributed = formatter.attributed.format(challengeRating)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.challengeRating == challengeRating)
     }
 
@@ -183,11 +183,11 @@ struct ChallengeRatingFormatStyleTests {
         let challengeRating = ChallengeRating.cr(1 / 4)
 
         let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
-        let description = formatter.format(challengeRating)
-        #expect(description == "1/4")
+        let formatted = formatter.format(challengeRating)
+        #expect(formatted == "1/4")
 
         let attributed = formatter.attributed.format(challengeRating)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.challengeRating == challengeRating)
     }
 
@@ -196,11 +196,11 @@ struct ChallengeRatingFormatStyleTests {
         let challengeRating = ChallengeRating.cr(1 / 2)
 
         let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
-        let description = formatter.format(challengeRating)
-        #expect(description == "1/2")
+        let formatted = formatter.format(challengeRating)
+        #expect(formatted == "1/2")
 
         let attributed = formatter.attributed.format(challengeRating)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.challengeRating == challengeRating)
     }
 
@@ -209,11 +209,11 @@ struct ChallengeRatingFormatStyleTests {
         let challengeRating = ChallengeRating.special("equal to lowest level party member")
 
         let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
-        let description = formatter.format(challengeRating)
-        #expect(description == "equal to lowest level party member")
+        let formatted = formatter.format(challengeRating)
+        #expect(formatted == "equal to lowest level party member")
 
         let attributed = formatter.attributed.format(challengeRating)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.challengeRating == challengeRating)
     }
 }
@@ -329,11 +329,11 @@ struct ExperiencePointsFormatStyleTests {
         let experiencePoints = ExperiencePoints.xp(13000)
 
         let formatter = ExperiencePoints.FormatStyle().locale(Self.locale)
-        let description = formatter.format(experiencePoints)
-        #expect(description == "13,000")
+        let formatted = formatter.format(experiencePoints)
+        #expect(formatted == "13,000")
 
         let attributed = formatter.attributed.format(experiencePoints)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.experiencePoints == experiencePoints)
     }
 }
@@ -554,11 +554,11 @@ struct ProficiencyBonusFormatStyleTests {
         let proficiencyBonus = ProficiencyBonus.bonus(2)
 
         let formatter = ProficiencyBonus.FormatStyle().locale(Self.locale)
-        let description = formatter.format(proficiencyBonus)
-        #expect(description == "+2")
+        let formatted = formatter.format(proficiencyBonus)
+        #expect(formatted == "+2")
 
         let attributed = formatter.attributed.format(proficiencyBonus)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.proficiencyBonus == proficiencyBonus)
     }
 
@@ -567,11 +567,11 @@ struct ProficiencyBonusFormatStyleTests {
         let proficiencyBonus = ProficiencyBonus.bonus(0)
 
         let formatter = ProficiencyBonus.FormatStyle().locale(Self.locale)
-        let description = formatter.format(proficiencyBonus)
-        #expect(description == "+0")
+        let formatted = formatter.format(proficiencyBonus)
+        #expect(formatted == "+0")
 
         let attributed = formatter.attributed.format(proficiencyBonus)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.proficiencyBonus == proficiencyBonus)
     }
 
@@ -580,11 +580,11 @@ struct ProficiencyBonusFormatStyleTests {
         let proficiencyBonus = ProficiencyBonus.bonus(-2)
 
         let formatter = ProficiencyBonus.FormatStyle().locale(Self.locale)
-        let description = formatter.format(proficiencyBonus)
-        #expect(description == "-2")
+        let formatted = formatter.format(proficiencyBonus)
+        #expect(formatted == "-2")
 
         let attributed = formatter.attributed.format(proficiencyBonus)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.proficiencyBonus == proficiencyBonus)
     }
 
@@ -593,11 +593,11 @@ struct ProficiencyBonusFormatStyleTests {
         let proficiencyBonus = ProficiencyBonus.special("equal to your PB")
 
         let formatter = ProficiencyBonus.FormatStyle().locale(Self.locale)
-        let description = formatter.format(proficiencyBonus)
-        #expect(description == "equal to your PB")
+        let formatted = formatter.format(proficiencyBonus)
+        #expect(formatted == "equal to your PB")
 
         let attributed = formatter.attributed.format(proficiencyBonus)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.proficiencyBonus == proficiencyBonus)
     }
 }

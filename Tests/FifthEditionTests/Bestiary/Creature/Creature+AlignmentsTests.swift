@@ -118,11 +118,11 @@ struct CreatureAlignmentFormatStyleTests {
         let alignment = Creature.Alignment.alignment(.lawfulGood)
 
         let formatter = Creature.Alignment.FormatStyle().locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == "Lawful Good")
+        let formatted = formatter.format(alignment)
+        #expect(formatted == "Lawful Good")
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignment == alignment)
         #expect(attributed.alignment == .lawfulGood)
     }
@@ -132,11 +132,11 @@ struct CreatureAlignmentFormatStyleTests {
         let alignment = Creature.Alignment.alignment(.lawfulGood)
 
         let formatter = Creature.Alignment.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == "lawful good")
+        let formatted = formatter.format(alignment)
+        #expect(formatted == "lawful good")
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignment == alignment)
         #expect(attributed.alignment == .lawfulGood)
     }
@@ -146,11 +146,11 @@ struct CreatureAlignmentFormatStyleTests {
         let alignment = Creature.Alignment.alignment(alignments)
 
         let formatter = Creature.Alignment.FormatStyle().locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == string.capitalized(with: Self.locale))
+        let formatted = formatter.format(alignment)
+        #expect(formatted == string.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignment == alignment)
     }
 
@@ -159,11 +159,11 @@ struct CreatureAlignmentFormatStyleTests {
         let alignment = Creature.Alignment.alignment(alignments)
 
         let formatter = Creature.Alignment.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == string.lowercased(with: Self.locale))
+        let formatted = formatter.format(alignment)
+        #expect(formatted == string.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignment == alignment)
     }
 
@@ -172,11 +172,11 @@ struct CreatureAlignmentFormatStyleTests {
         let alignment = Creature.Alignment.alignment([.lawfulGood, .lawfulEvil])
 
         let formatter = Creature.Alignment.FormatStyle().locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == "Lawful Good or Lawful Evil")
+        let formatted = formatter.format(alignment)
+        #expect(formatted == "Lawful Good or Lawful Evil")
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignment == alignment)
 
         var range = try #require(attributed.range(of: "Lawful Good"))
@@ -191,11 +191,11 @@ struct CreatureAlignmentFormatStyleTests {
         let alignment = Creature.Alignment.alignment([.lawfulGood, .lawfulEvil])
 
         let formatter = Creature.Alignment.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == "lawful good or lawful evil")
+        let formatted = formatter.format(alignment)
+        #expect(formatted == "lawful good or lawful evil")
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignment == alignment)
 
         var range = try #require(attributed.range(of: "lawful good"))
@@ -210,11 +210,11 @@ struct CreatureAlignmentFormatStyleTests {
         let alignment = Creature.Alignment.alignment(.lawfulGood, chance: 75)
 
         let formatter = Creature.Alignment.FormatStyle().locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == "Lawful Good (75%)")
+        let formatted = formatter.format(alignment)
+        #expect(formatted == "Lawful Good (75%)")
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignment == alignment)
 
         let range = try #require(attributed.range(of: "Lawful Good"))
@@ -228,11 +228,11 @@ struct CreatureAlignmentFormatStyleTests {
                                                      "before midnight")
 
         let formatter = Creature.Alignment.FormatStyle().locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == "Lawful Good (Before Midnight)")
+        let formatted = formatter.format(alignment)
+        #expect(formatted == "Lawful Good (Before Midnight)")
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignment == alignment)
 
         let range = try #require(attributed.range(of: "Lawful Good"))
@@ -244,11 +244,11 @@ struct CreatureAlignmentFormatStyleTests {
         let alignment = Creature.Alignment.alignment(.lawfulGood, note: "Before Midnight")
 
         let formatter = Creature.Alignment.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == "lawful good (before midnight)")
+        let formatted = formatter.format(alignment)
+        #expect(formatted == "lawful good (before midnight)")
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignment == alignment)
 
         let range = try #require(attributed.range(of: "lawful good"))
@@ -260,11 +260,11 @@ struct CreatureAlignmentFormatStyleTests {
         let alignment = Creature.Alignment.special("lawful grumpy")
 
         let formatter = Creature.Alignment.FormatStyle().locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == "Lawful Grumpy")
+        let formatted = formatter.format(alignment)
+        #expect(formatted == "Lawful Grumpy")
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignment == alignment)
     }
 
@@ -273,11 +273,11 @@ struct CreatureAlignmentFormatStyleTests {
         let alignment = Creature.Alignment.special("Lawful Grumpy")
 
         let formatter = Creature.Alignment.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(alignment)
-        #expect(description == "lawful grumpy")
+        let formatted = formatter.format(alignment)
+        #expect(formatted == "lawful grumpy")
 
         let attributed = formatter.attributed.format(alignment)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignment == alignment)
     }
 }
@@ -613,11 +613,11 @@ struct CreatureAlignmentsFormatStyleTests {
         ])
 
         let formatter = Creature.Alignments.FormatStyle().locale(Self.locale)
-        let description = formatter.format(alignments)
-        #expect(description == "Lawful Good (Before Midnight) or Chaotic Evil (After Midnight)")
+        let formatted = formatter.format(alignments)
+        #expect(formatted == "Lawful Good (Before Midnight) or Chaotic Evil (After Midnight)")
 
         let attributed = formatter.attributed.format(alignments)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignments == alignments)
 
         var range = try #require(attributed.range(of: "Lawful Good"))
@@ -637,11 +637,11 @@ struct CreatureAlignmentsFormatStyleTests {
         ])
 
         let formatter = Creature.Alignments.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(alignments)
-        #expect(description == "lawful good (before midnight) or chaotic evil (after midnight)")
+        let formatted = formatter.format(alignments)
+        #expect(formatted == "lawful good (before midnight) or chaotic evil (after midnight)")
 
         let attributed = formatter.attributed.format(alignments)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.alignments == alignments)
 
         var range = try #require(attributed.range(of: "lawful good"))

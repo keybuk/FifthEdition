@@ -102,11 +102,11 @@ struct CreatureToolsFormatStyleTests {
         ])
 
         let formatter = Creature.Tools.FormatStyle().locale(Self.locale)
-        let description = formatter.format(tools)
-        #expect(description == "Brewer's Supplies +2, Lute +4")
+        let formatted = formatter.format(tools)
+        #expect(formatted == "Brewer's Supplies +2, Lute +4")
 
         let attributed = formatter.attributed.format(tools)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.tools == tools)
 
         var range = try #require(attributed.range(of: "Brewer's Supplies"))
@@ -130,11 +130,11 @@ struct CreatureToolsFormatStyleTests {
         ])
 
         let formatter = Creature.Tools.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(tools)
-        #expect(description == "brewer's supplies +2, lute +4")
+        let formatted = formatter.format(tools)
+        #expect(formatted == "brewer's supplies +2, lute +4")
 
         let attributed = formatter.attributed.format(tools)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.tools == tools)
 
         var range = try #require(attributed.range(of: "brewer's supplies"))

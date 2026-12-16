@@ -120,11 +120,11 @@ struct CreatureResourcesFormatStyleTests {
         ])
 
         let formatter = Creature.Resources.FormatStyle().locale(Self.locale)
-        let description = formatter.format(resources)
-        #expect(description == "Mana 8, Souls 24 (4d6 + 10)")
+        let formatted = formatter.format(resources)
+        #expect(formatted == "Mana 8, Souls 24 (4d6 + 10)")
 
         let attributed = formatter.attributed.format(resources)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.resources == resources)
 
         var range = try #require(attributed.range(of: "8"))

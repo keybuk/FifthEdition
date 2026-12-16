@@ -86,88 +86,88 @@ struct AbilityFormatStyleTests {
     @Test(arguments: Ability.allCases)
     func `ability() formats capitalized rawValue`(ability: Ability) {
         let formatter = Ability.FormatStyle().locale(Self.locale)
-        let description = formatter.format(ability)
-        #expect(description == ability.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(ability)
+        #expect(formatted == ability.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(ability)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.ability == ability)
     }
 
     @Test(arguments: Ability.allCases)
     func `ability() capitalizes rawValue in English for other locales`(ability: Ability) {
         let formatter = Ability.FormatStyle().locale(Locale(identifier: "tr_TR"))
-        let description = formatter.format(ability)
-        #expect(description == ability.rawValue.capitalized)
+        let formatted = formatter.format(ability)
+        #expect(formatted == ability.rawValue.capitalized)
 
         let attributed = formatter.attributed.format(ability)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.ability == ability)
     }
 
     @Test(arguments: Ability.allCases)
     func `ability(case:) uppercases rawValue in English for other locales`(ability: Ability) {
         let formatter = Ability.FormatStyle(case: .uppercased).locale(Locale(identifier: "tr_TR"))
-        let description = formatter.format(ability)
-        #expect(description == ability.rawValue.uppercased())
+        let formatted = formatter.format(ability)
+        #expect(formatted == ability.rawValue.uppercased())
 
         let attributed = formatter.attributed.format(ability)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.ability == ability)
     }
 
     @Test(arguments: Ability.allCases)
     func `ability(case:) formats lowercased rawValue`(ability: Ability) {
         let formatter = Ability.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(ability)
-        #expect(description == ability.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(ability)
+        #expect(formatted == ability.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(ability)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.ability == ability)
     }
 
     @Test(arguments: Ability.allCases)
     func `ability(case:) formats uppercased rawValue`(ability: Ability) {
         let formatter = Ability.FormatStyle(case: .uppercased).locale(Self.locale)
-        let description = formatter.format(ability)
-        #expect(description == ability.rawValue.uppercased(with: Self.locale))
+        let formatted = formatter.format(ability)
+        #expect(formatted == ability.rawValue.uppercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(ability)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.ability == ability)
     }
 
     @Test(arguments: Ability.allCases)
     func `ability(width:) formats capitalized name in short form`(ability: Ability) {
         let formatter = Ability.FormatStyle(width: .short).locale(Self.locale)
-        let description = formatter.format(ability)
-        #expect(description == ability.rawValue.prefix(3).capitalized(with: Self.locale))
+        let formatted = formatter.format(ability)
+        #expect(formatted == ability.rawValue.prefix(3).capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(ability)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.ability == ability)
     }
 
     @Test(arguments: Ability.allCases)
     func `ability(case:width:) formats lowercased name in short form`(ability: Ability) {
         let formatter = Ability.FormatStyle(case: .lowercased, width: .short).locale(Self.locale)
-        let description = formatter.format(ability)
-        #expect(description == ability.rawValue.prefix(3).lowercased(with: Self.locale))
+        let formatted = formatter.format(ability)
+        #expect(formatted == ability.rawValue.prefix(3).lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(ability)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.ability == ability)
     }
 
     @Test(arguments: Ability.allCases)
     func `ability(case:width:) formats uppercased name in short form`(ability: Ability) {
         let formatter = Ability.FormatStyle(case: .uppercased, width: .short).locale(Self.locale)
-        let description = formatter.format(ability)
-        #expect(description == ability.rawValue.prefix(3).uppercased(with: Self.locale))
+        let formatted = formatter.format(ability)
+        #expect(formatted == ability.rawValue.prefix(3).uppercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(ability)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.ability == ability)
     }
 }
@@ -313,11 +313,11 @@ struct AbilityModifierFormatStyleTests {
         let abilityModifier = AbilityModifier.modifier(5)
 
         let formatter = AbilityModifier.FormatStyle().locale(Self.locale)
-        let description = formatter.format(abilityModifier)
-        #expect(description == "+5")
+        let formatted = formatter.format(abilityModifier)
+        #expect(formatted == "+5")
 
         let attributed = formatter.attributed.format(abilityModifier)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.abilityModifier == abilityModifier)
     }
 
@@ -326,11 +326,11 @@ struct AbilityModifierFormatStyleTests {
         let abilityModifier = AbilityModifier.modifier(0)
 
         let formatter = AbilityModifier.FormatStyle().locale(Self.locale)
-        let description = formatter.format(abilityModifier)
-        #expect(description == "+0")
+        let formatted = formatter.format(abilityModifier)
+        #expect(formatted == "+0")
 
         let attributed = formatter.attributed.format(abilityModifier)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.abilityModifier == abilityModifier)
     }
 
@@ -339,11 +339,11 @@ struct AbilityModifierFormatStyleTests {
         let abilityModifier = AbilityModifier.modifier(-5)
 
         let formatter = AbilityModifier.FormatStyle().locale(Self.locale)
-        let description = formatter.format(abilityModifier)
-        #expect(description == "-5")
+        let formatted = formatter.format(abilityModifier)
+        #expect(formatted == "-5")
 
         let attributed = formatter.attributed.format(abilityModifier)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.abilityModifier == abilityModifier)
     }
 
@@ -352,11 +352,11 @@ struct AbilityModifierFormatStyleTests {
         let abilityModifier = AbilityModifier.special("same as player")
 
         let formatter = AbilityModifier.FormatStyle().locale(Self.locale)
-        let description = formatter.format(abilityModifier)
-        #expect(description == "same as player")
+        let formatted = formatter.format(abilityModifier)
+        #expect(formatted == "same as player")
 
         let attributed = formatter.attributed.format(abilityModifier)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.abilityModifier == abilityModifier)
     }
 }
@@ -521,11 +521,11 @@ struct AbilityScoreFormatStyleTests {
         let abilityScore = AbilityScore.score(15)
 
         let formatter = AbilityScore.FormatStyle().locale(Self.locale)
-        let description = formatter.format(abilityScore)
-        #expect(description == "15")
+        let formatted = formatter.format(abilityScore)
+        #expect(formatted == "15")
 
         let attributed = formatter.attributed.format(abilityScore)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.abilityScore == abilityScore)
     }
 
@@ -534,11 +534,11 @@ struct AbilityScoreFormatStyleTests {
         let abilityScore = AbilityScore.special("same as player")
 
         let formatter = AbilityScore.FormatStyle().locale(Self.locale)
-        let description = formatter.format(abilityScore)
-        #expect(description == "same as player")
+        let formatted = formatter.format(abilityScore)
+        #expect(formatted == "same as player")
 
         let attributed = formatter.attributed.format(abilityScore)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.abilityScore == abilityScore)
     }
 }
@@ -766,11 +766,11 @@ struct PassiveFormatStyleTests {
         let passive = Passive.passive(15)
 
         let formatter = Passive.FormatStyle().locale(Self.locale)
-        let description = formatter.format(passive)
-        #expect(description == "15")
+        let formatted = formatter.format(passive)
+        #expect(formatted == "15")
 
         let attributed = formatter.attributed.format(passive)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.passive == passive)
     }
 
@@ -779,11 +779,11 @@ struct PassiveFormatStyleTests {
         let passive = Passive.special("same as player")
 
         let formatter = Passive.FormatStyle().locale(Self.locale)
-        let description = formatter.format(passive)
-        #expect(description == "same as player")
+        let formatted = formatter.format(passive)
+        #expect(formatted == "same as player")
 
         let attributed = formatter.attributed.format(passive)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.passive == passive)
     }
 }
@@ -885,33 +885,33 @@ struct SkillFormatStyleTests {
     @Test(arguments: Skill.allCases)
     func `skill() formats capitalized name`(skill: Skill) {
         let formatter = Skill.FormatStyle().locale(Self.locale)
-        let description = formatter.format(skill)
-        #expect(description == skill.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(skill)
+        #expect(formatted == skill.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(skill)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.skill == skill)
     }
 
     @Test(arguments: Skill.allCases)
     func `skill() capitalizes name in English for other locales`(skill: Skill) {
         let formatter = Skill.FormatStyle().locale(Locale(identifier: "tr_TR"))
-        let description = formatter.format(skill)
-        #expect(description == skill.rawValue.capitalized)
+        let formatted = formatter.format(skill)
+        #expect(formatted == skill.rawValue.capitalized)
 
         let attributed = formatter.attributed.format(skill)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.skill == skill)
     }
 
     @Test(arguments: Skill.allCases)
     func `skill(case:) formats lowercased name`(skill: Skill) {
         let formatter = Skill.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(skill)
-        #expect(description == skill.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(skill)
+        #expect(formatted == skill.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(skill)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.skill == skill)
     }
 }

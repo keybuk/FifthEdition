@@ -119,11 +119,11 @@ struct CreatureChallengeFormatStyleTests {
         let challenge = Creature.Challenge(.cr(15))
 
         let formatter = Creature.Challenge.FormatStyle().locale(Self.locale)
-        let description = formatter.format(challenge)
-        #expect(description == "15 (XP 13,000; PB +5)")
+        let formatted = formatter.format(challenge)
+        #expect(formatted == "15 (XP 13,000; PB +5)")
 
         let attributed = formatter.attributed.format(challenge)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challenge == challenge)
 
         var range = try #require(attributed.range(of: "15"))
@@ -141,11 +141,11 @@ struct CreatureChallengeFormatStyleTests {
         let challenge = Creature.Challenge(.cr(15), experiencePoints: .xp(13500))
 
         let formatter = Creature.Challenge.FormatStyle().locale(Self.locale)
-        let description = formatter.format(challenge)
-        #expect(description == "15 (XP 13,500; PB +5)")
+        let formatted = formatter.format(challenge)
+        #expect(formatted == "15 (XP 13,500; PB +5)")
 
         let attributed = formatter.attributed.format(challenge)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challenge == challenge)
 
         var range = try #require(attributed.range(of: "15"))
@@ -163,11 +163,11 @@ struct CreatureChallengeFormatStyleTests {
         let challenge = Creature.Challenge(.cr(15))
 
         let formatter = Creature.Challenge.FormatStyle(detail: .expanded).locale(Self.locale)
-        let description = formatter.format(challenge)
-        #expect(description == "15 (13,000 XP)")
+        let formatted = formatter.format(challenge)
+        #expect(formatted == "15 (13,000 XP)")
 
         let attributed = formatter.attributed.format(challenge)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challenge == challenge)
 
         var range = try #require(attributed.range(of: "15"))
@@ -182,11 +182,11 @@ struct CreatureChallengeFormatStyleTests {
         let challenge = Creature.Challenge(.cr(15), experiencePoints: .xp(13500))
 
         let formatter = Creature.Challenge.FormatStyle(detail: .expanded).locale(Self.locale)
-        let description = formatter.format(challenge)
-        #expect(description == "15 (13,500 XP)")
+        let formatted = formatter.format(challenge)
+        #expect(formatted == "15 (13,500 XP)")
 
         let attributed = formatter.attributed.format(challenge)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challenge == challenge)
 
         var range = try #require(attributed.range(of: "15"))
@@ -201,11 +201,11 @@ struct CreatureChallengeFormatStyleTests {
         let challenge = Creature.Challenge(.special("equal to lowest level party member"))
 
         let formatter = Creature.Challenge.FormatStyle().locale(Self.locale)
-        let description = formatter.format(challenge)
-        #expect(description == "equal to lowest level party member (XP 0)")
+        let formatted = formatter.format(challenge)
+        #expect(formatted == "equal to lowest level party member (XP 0)")
 
         let attributed = formatter.attributed.format(challenge)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challenge == challenge)
 
         var range = try #require(attributed.range(of: "equal to lowest level party member"))
@@ -220,11 +220,11 @@ struct CreatureChallengeFormatStyleTests {
         let challenge = Creature.Challenge(.special("equal to lowest level party member"))
 
         let formatter = Creature.Challenge.FormatStyle(detail: .expanded).locale(Self.locale)
-        let description = formatter.format(challenge)
-        #expect(description == "equal to lowest level party member")
+        let formatted = formatter.format(challenge)
+        #expect(formatted == "equal to lowest level party member")
 
         let attributed = formatter.attributed.format(challenge)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challenge == challenge)
         #expect(attributed.challengeRating == challenge.encounter?.challengeRating)
     }
@@ -234,11 +234,11 @@ struct CreatureChallengeFormatStyleTests {
         let challenge = Creature.Challenge(.cr(15), lair: .xp(14500))
 
         let formatter = Creature.Challenge.FormatStyle().locale(Self.locale)
-        let description = formatter.format(challenge)
-        #expect(description == "15 (XP 13,000 or 14,500 in lair; PB +5)")
+        let formatted = formatter.format(challenge)
+        #expect(formatted == "15 (XP 13,000 or 14,500 in lair; PB +5)")
 
         let attributed = formatter.attributed.format(challenge)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challenge == challenge)
 
         var range = try #require(attributed.range(of: "15"))
@@ -259,11 +259,11 @@ struct CreatureChallengeFormatStyleTests {
         let challenge = Creature.Challenge(.cr(15), coven: .xp(13750))
 
         let formatter = Creature.Challenge.FormatStyle().locale(Self.locale)
-        let description = formatter.format(challenge)
-        #expect(description == "15 (XP 13,000 or 13,750 when part of a coven; PB +5)")
+        let formatted = formatter.format(challenge)
+        #expect(formatted == "15 (XP 13,000 or 13,750 when part of a coven; PB +5)")
 
         let attributed = formatter.attributed.format(challenge)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challenge == challenge)
 
         var range = try #require(attributed.range(of: "15"))
@@ -284,11 +284,11 @@ struct CreatureChallengeFormatStyleTests {
         let challenge = Creature.Challenge(.cr(15), proficiencyBonus: .bonus(7))
 
         let formatter = Creature.Challenge.FormatStyle().locale(Self.locale)
-        let description = formatter.format(challenge)
-        #expect(description == "15 (XP 13,000; PB +7)")
+        let formatted = formatter.format(challenge)
+        #expect(formatted == "15 (XP 13,000; PB +7)")
 
         let attributed = formatter.attributed.format(challenge)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challenge == challenge)
 
         var range = try #require(attributed.range(of: "15"))
@@ -306,11 +306,11 @@ struct CreatureChallengeFormatStyleTests {
         let challenge = Creature.Challenge(.cr(15), proficiencyBonus: .special("equal to your PB"))
 
         let formatter = Creature.Challenge.FormatStyle().locale(Self.locale)
-        let description = formatter.format(challenge)
-        #expect(description == "15 (XP 13,000; PB equal to your PB)")
+        let formatted = formatter.format(challenge)
+        #expect(formatted == "15 (XP 13,000; PB equal to your PB)")
 
         let attributed = formatter.attributed.format(challenge)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challenge == challenge)
 
         var range = try #require(attributed.range(of: "15"))
@@ -389,11 +389,11 @@ struct CreatureChallengeEncounterFormatStyleTests {
         let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15))
 
         let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
-        let description = formatter.format(encounter)
-        #expect(description == "13,000")
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "13,000")
 
         let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challengeEncounter == encounter)
     }
 
@@ -402,11 +402,11 @@ struct CreatureChallengeEncounterFormatStyleTests {
         let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15))
 
         let formatter = Creature.Challenge.Encounter.FormatStyle(width: .wide).locale(Self.locale)
-        let description = formatter.format(encounter)
-        #expect(description == "15 (13,000 XP)")
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "15 (13,000 XP)")
 
         let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challengeEncounter == encounter)
 
         var range = try #require(attributed.range(of: "15"))
@@ -421,11 +421,11 @@ struct CreatureChallengeEncounterFormatStyleTests {
         let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15), experiencePoints: .xp(13500))
 
         let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
-        let description = formatter.format(encounter)
-        #expect(description == "13,500")
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "13,500")
 
         let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challengeEncounter == encounter)
         #expect(attributed.experiencePoints == encounter.experiencePoints)
     }
@@ -435,11 +435,11 @@ struct CreatureChallengeEncounterFormatStyleTests {
         let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15), experiencePoints: .xp(13500))
 
         let formatter = Creature.Challenge.Encounter.FormatStyle(width: .wide).locale(Self.locale)
-        let description = formatter.format(encounter)
-        #expect(description == "15 (13,500 XP)")
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "15 (13,500 XP)")
 
         let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challengeEncounter == encounter)
 
         var range = try #require(attributed.range(of: "15"))
@@ -454,11 +454,11 @@ struct CreatureChallengeEncounterFormatStyleTests {
         let encounter = Creature.Challenge.Encounter(challengeRating: .special("equal to your pb"))
 
         let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
-        let description = formatter.format(encounter)
-        #expect(description == "equal to your pb")
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "equal to your pb")
 
         let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challengeEncounter == encounter)
         #expect(attributed.challengeRating == .special("equal to your pb"))
     }
@@ -471,11 +471,11 @@ struct CreatureChallengeEncounterFormatStyleTests {
         )
 
         let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
-        let description = formatter.format(encounter)
-        #expect(description == "150")
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "150")
 
         let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challengeEncounter == encounter)
         #expect(attributed.experiencePoints == .xp(150))
     }
@@ -485,11 +485,11 @@ struct CreatureChallengeEncounterFormatStyleTests {
         let encounter = Creature.Challenge.Encounter(challengeRating: .special("equal to your pb"))
 
         let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
-        let description = formatter.format(encounter)
-        #expect(description == "equal to your pb")
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "equal to your pb")
 
         let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challengeEncounter == encounter)
         #expect(attributed.challengeRating == .special("equal to your pb"))
     }
@@ -502,11 +502,11 @@ struct CreatureChallengeEncounterFormatStyleTests {
         )
 
         let formatter = Creature.Challenge.Encounter.FormatStyle(width: .wide).locale(Self.locale)
-        let description = formatter.format(encounter)
-        #expect(description == "equal to your pb (150 XP)")
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "equal to your pb (150 XP)")
 
         let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.challengeEncounter == encounter)
 
         var range = try #require(attributed.range(of: "equal to your pb"))

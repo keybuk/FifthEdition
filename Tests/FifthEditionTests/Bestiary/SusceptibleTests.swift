@@ -37,33 +37,33 @@ struct ConditionFormatStyleTests {
     @Test(arguments: Condition.allCases)
     func `condition() formats capitalized name`(condition: Condition) {
         let formatter = Condition.FormatStyle().locale(Self.locale)
-        let description = formatter.format(condition)
-        #expect(description == condition.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(condition)
+        #expect(formatted == condition.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(condition)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.condition == condition)
     }
 
     @Test(arguments: Condition.allCases)
     func `condition() capitalizes name in English for other locales`(condition: Condition) {
         let formatter = Condition.FormatStyle().locale(Locale(identifier: "tr_TR"))
-        let description = formatter.format(condition)
-        #expect(description == condition.rawValue.capitalized)
+        let formatted = formatter.format(condition)
+        #expect(formatted == condition.rawValue.capitalized)
 
         let attributed = formatter.attributed.format(condition)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.condition == condition)
     }
 
     @Test(arguments: Condition.allCases)
     func `condition(case:) formats lowercased name`(condition: Condition) {
         let formatter = Condition.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(condition)
-        #expect(description == condition.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(condition)
+        #expect(formatted == condition.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(condition)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.condition == condition)
     }
 
@@ -72,11 +72,11 @@ struct ConditionFormatStyleTests {
         let condition = Condition(rawValue: "hungry")
 
         let formatter = Condition.FormatStyle().locale(Self.locale)
-        let description = formatter.format(condition)
-        #expect(description == "Hungry")
+        let formatted = formatter.format(condition)
+        #expect(formatted == "Hungry")
 
         let attributed = formatter.attributed.format(condition)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.condition == condition)
     }
 
@@ -85,11 +85,11 @@ struct ConditionFormatStyleTests {
         let condition = Condition(rawValue: "hungry")
 
         let formatter = Condition.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(condition)
-        #expect(description == "hungry")
+        let formatted = formatter.format(condition)
+        #expect(formatted == "hungry")
 
         let attributed = formatter.attributed.format(condition)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.condition == condition)
     }
 }
@@ -594,11 +594,11 @@ struct SusceptibleFormatStyleTests {
         let susceptible = Susceptible.condition(.charmed)
 
         let formatter = Susceptible.FormatStyle().locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "Charmed")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "Charmed")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.susceptible == susceptible)
         #expect(attributed.condition == .charmed)
     }
@@ -608,11 +608,11 @@ struct SusceptibleFormatStyleTests {
         let susceptible = Susceptible.condition(.charmed)
 
         let formatter = Susceptible.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "charmed")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "charmed")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.susceptible == susceptible)
         #expect(attributed.condition == .charmed)
     }
@@ -622,11 +622,11 @@ struct SusceptibleFormatStyleTests {
         let susceptible = Susceptible.damage(.necrotic)
 
         let formatter = Susceptible.FormatStyle().locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "Necrotic")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "Necrotic")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.susceptible == susceptible)
         #expect(attributed.damage == .necrotic)
     }
@@ -636,11 +636,11 @@ struct SusceptibleFormatStyleTests {
         let susceptible = Susceptible.damage(.necrotic)
 
         let formatter = Susceptible.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "necrotic")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "necrotic")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.susceptible == susceptible)
         #expect(attributed.damage == .necrotic)
     }
@@ -650,11 +650,11 @@ struct SusceptibleFormatStyleTests {
         let susceptible = Susceptible.special("immune to hunger")
 
         let formatter = Susceptible.FormatStyle().locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "immune to hunger")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "immune to hunger")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.susceptible == susceptible)
     }
 
@@ -666,11 +666,11 @@ struct SusceptibleFormatStyleTests {
         ])
 
         let formatter = Susceptible.FormatStyle().locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "Charmed, Frightened")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "Charmed, Frightened")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.susceptible == susceptible)
 
         var range = try #require(attributed.range(of: "Charmed"))
@@ -688,11 +688,11 @@ struct SusceptibleFormatStyleTests {
         ])
 
         let formatter = Susceptible.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "charmed, frightened")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "charmed, frightened")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.susceptible == susceptible)
 
         var range = try #require(attributed.range(of: "charmed"))
@@ -710,11 +710,11 @@ struct SusceptibleFormatStyleTests {
         ])
 
         let formatter = Susceptible.FormatStyle().locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "Bludgeoning, Piercing")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "Bludgeoning, Piercing")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.susceptible == susceptible)
 
         var range = try #require(attributed.range(of: "Bludgeoning"))
@@ -732,11 +732,11 @@ struct SusceptibleFormatStyleTests {
         ])
 
         let formatter = Susceptible.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "bludgeoning, piercing")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "bludgeoning, piercing")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.susceptible == susceptible)
 
         var range = try #require(attributed.range(of: "bludgeoning"))
@@ -758,11 +758,11 @@ struct SusceptibleFormatStyleTests {
         )
 
         let formatter = Susceptible.FormatStyle().locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "Charmed and Frightened when raging")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "Charmed and Frightened when raging")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.susceptible == susceptible)
 
         var range = try #require(attributed.range(of: "Charmed"))
@@ -783,11 +783,11 @@ struct SusceptibleFormatStyleTests {
         )
 
         let formatter = Susceptible.FormatStyle().locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "While wearing hood: Blinded, Deafened")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "While wearing hood: Blinded, Deafened")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.susceptible == susceptible)
 
         var range = try #require(attributed.range(of: "Blinded"))
@@ -811,11 +811,11 @@ struct SusceptibleListFormatStyleAttributedTests {
         ]
 
         let formatter: Susceptible.ListFormatStyle<[Susceptible]> = .susceptibles().locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "Force, Radiant; Charmed, Frightened")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "Force, Radiant; Charmed, Frightened")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "Force"))
         #expect(attributed[range].damage == .force)
@@ -840,11 +840,11 @@ struct SusceptibleListFormatStyleAttributedTests {
         ]
 
         let formatter: Susceptible.ListFormatStyle<[Susceptible]> = .susceptibles(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "force, radiant; charmed, frightened")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "force, radiant; charmed, frightened")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "force"))
         #expect(attributed[range].damage == .force)
@@ -882,12 +882,12 @@ struct SusceptibleListFormatStyleAttributedTests {
         ]
 
         let formatter: Susceptible.ListFormatStyle<[Susceptible]> = .susceptibles().locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description ==
+        let formatted = formatter.format(susceptible)
+        #expect(formatted ==
             "Bludgeoning, Piercing, and Slashing from nonmagical weapons that aren't silvered; Charmed and Frightened when raging")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed
             .range(of: "Bludgeoning, Piercing, and Slashing from nonmagical weapons that aren't silvered"))
@@ -920,11 +920,11 @@ struct SusceptibleListFormatStyleAttributedTests {
         ]
 
         let formatter: Susceptible.ListFormatStyle<[Susceptible]> = .susceptibles().locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description == "immune to custard damage; immune to hunger")
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "immune to custard damage; immune to hunger")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "immune to custard damage"))
         #expect(attributed[range].susceptible == susceptible[1])
@@ -951,12 +951,12 @@ struct SusceptibleListFormatStyleAttributedTests {
         ]
 
         let formatter: Susceptible.ListFormatStyle<[Susceptible]> = .susceptibles().locale(Self.locale)
-        let description = formatter.format(susceptible)
-        #expect(description ==
+        let formatted = formatter.format(susceptible)
+        #expect(formatted ==
             "Necrotic; Charmed; Bludgeoning, Piercing, and Slashing from nonmagical weapons that aren't silvered; immune to hunger")
 
         let attributed = formatter.attributed.format(susceptible)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
 
         var range = try #require(attributed.range(of: "Necrotic"))
         #expect(attributed[range].susceptible == susceptible[3])
@@ -1012,22 +1012,22 @@ struct DamageFormatStyleTests {
     @Test(arguments: Damage.allCases)
     func `damage() formats capitalized name`(damage: Damage) {
         let formatter = Damage.FormatStyle().locale(Self.locale)
-        let description = formatter.format(damage)
-        #expect(description == damage.rawValue.capitalized(with: Self.locale))
+        let formatted = formatter.format(damage)
+        #expect(formatted == damage.rawValue.capitalized(with: Self.locale))
 
         let attributed = formatter.attributed.format(damage)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.damage == damage)
     }
 
     @Test(arguments: Damage.allCases)
     func `damage(case:) formats lowercased name`(damage: Damage) {
         let formatter = Damage.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(damage)
-        #expect(description == damage.rawValue.lowercased(with: Self.locale))
+        let formatted = formatter.format(damage)
+        #expect(formatted == damage.rawValue.lowercased(with: Self.locale))
 
         let attributed = formatter.attributed.format(damage)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.damage == damage)
     }
 }

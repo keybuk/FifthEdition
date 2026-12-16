@@ -91,11 +91,11 @@ struct CreatureSavingThrowsFormatStyleTests {
         ])
 
         let formatter = Creature.SavingThrows.FormatStyle().locale(Self.locale)
-        let description = formatter.format(savingThrows)
-        #expect(description == "Wis +2, Cha +3")
+        let formatted = formatter.format(savingThrows)
+        #expect(formatted == "Wis +2, Cha +3")
 
         let attributed = formatter.attributed.format(savingThrows)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.savingThrows == savingThrows)
 
         var range = try #require(attributed.range(of: "Wis"))
@@ -119,11 +119,11 @@ struct CreatureSavingThrowsFormatStyleTests {
         ])
 
         let formatter = Creature.SavingThrows.FormatStyle(case: .lowercased).locale(Self.locale)
-        let description = formatter.format(savingThrows)
-        #expect(description == "wis +2, cha +3")
+        let formatted = formatter.format(savingThrows)
+        #expect(formatted == "wis +2, cha +3")
 
         let attributed = formatter.attributed.format(savingThrows)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.savingThrows == savingThrows)
 
         var range = try #require(attributed.range(of: "wis"))
@@ -147,11 +147,11 @@ struct CreatureSavingThrowsFormatStyleTests {
         ])
 
         let formatter = Creature.SavingThrows.FormatStyle(width: .standard).locale(Self.locale)
-        let description = formatter.format(savingThrows)
-        #expect(description == "Wisdom +2, Charisma +3")
+        let formatted = formatter.format(savingThrows)
+        #expect(formatted == "Wisdom +2, Charisma +3")
 
         let attributed = formatter.attributed.format(savingThrows)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.savingThrows == savingThrows)
 
         var range = try #require(attributed.range(of: "Wisdom"))
@@ -175,11 +175,11 @@ struct CreatureSavingThrowsFormatStyleTests {
         ])
 
         let formatter = Creature.SavingThrows.FormatStyle(case: .lowercased, width: .standard).locale(Self.locale)
-        let description = formatter.format(savingThrows)
-        #expect(description == "wisdom +2, charisma +3")
+        let formatted = formatter.format(savingThrows)
+        #expect(formatted == "wisdom +2, charisma +3")
 
         let attributed = formatter.attributed.format(savingThrows)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.savingThrows == savingThrows)
 
         var range = try #require(attributed.range(of: "wisdom"))
@@ -206,11 +206,11 @@ struct CreatureSavingThrowsFormatStyleTests {
         )
 
         let formatter = Creature.SavingThrows.FormatStyle().locale(Self.locale)
-        let description = formatter.format(savingThrows)
-        #expect(description == "Wis +2, Cha +3, advantage against humanoids")
+        let formatted = formatter.format(savingThrows)
+        #expect(formatted == "Wis +2, Cha +3, advantage against humanoids")
 
         let attributed = formatter.attributed.format(savingThrows)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.savingThrows == savingThrows)
 
         var range = try #require(attributed.range(of: "Wis"))
@@ -232,11 +232,11 @@ struct CreatureSavingThrowsFormatStyleTests {
                                                  special: "advantage against humanoids")
 
         let formatter = Creature.SavingThrows.FormatStyle().locale(Self.locale)
-        let description = formatter.format(savingThrows)
-        #expect(description == "advantage against humanoids")
+        let formatted = formatter.format(savingThrows)
+        #expect(formatted == "advantage against humanoids")
 
         let attributed = formatter.attributed.format(savingThrows)
-        #expect(String(attributed.characters) == description)
+        #expect(String(attributed.characters) == formatted)
         #expect(attributed.creature.savingThrows == savingThrows)
     }
 }
