@@ -58,9 +58,13 @@ public extension Language {
         // MARK: Stats
 
         /// Those who typically speak the language.
+        ///
+        /// Each may contain inline markup, see <doc:Markup>.
         public var typicalSpeakers: [String] = []
 
         /// Where the language originates.
+        ///
+        /// May contain inline markup, see <doc:Markup>.
         public var origin: String?
 
         /// Script the language is written in.
@@ -70,6 +74,8 @@ public extension Language {
         public var type: LanguageType?
 
         /// Names of the dialects of the language.
+        ///
+        /// Each may contain inline markup, see <doc:Markup>.
         public var dialects: Set<String> = []
 
         /// Paths or URLs of fonts for the language's script.

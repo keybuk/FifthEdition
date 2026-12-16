@@ -54,6 +54,9 @@ public struct Condition: CaseIterable, Codable, Equatable, Hashable, Sendable {
 /// ```
 ///
 /// Special rules are given as human-readable text in the associated value of ``special(_:)``.
+///
+/// The `preNote` and `note` associated values, and the text of ``special(_:)``, may contain inline markup, see
+/// <doc:Markup>.
 public enum Susceptible: Equatable, Hashable, Sendable {
     case condition(Condition)
     case damage(Damage)

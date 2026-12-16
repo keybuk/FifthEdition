@@ -13,6 +13,8 @@ public extension Creature {
     /// additional optional human-readable text.
     ///
     /// Special rules are given as human-readable text in the associated value of ``special(_:)``.
+    ///
+    /// The `note` associated value, and the text of ``special(_:)``, may contain inline markup, see <doc:Markup>.
     enum Sense: Equatable, Hashable, Sendable {
         case sense(FifthEdition.Sense, range: Int, note: String? = nil)
         case special(String)

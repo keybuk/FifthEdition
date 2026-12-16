@@ -21,12 +21,16 @@ public extension Creature {
         public var additionalSpokenCount: Int?
 
         /// Human-readable text concerning ``additionalSpokenCount``.
+        ///
+        /// May contain inline markup, see <doc:Markup>.
         public var additionalSpokenNote: String?
 
         /// Number of additional languages the creature understands.
         public var additionalUnderstoodCount: Int?
 
         /// Human-readable text concerning ``additionalUnderstoodCount``.
+        ///
+        /// May contain inline markup, see <doc:Markup>.
         public var additionalUnderstoodNote: String?
 
         /// Range of telepathy, if capable.

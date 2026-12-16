@@ -123,6 +123,8 @@ public struct Sense: CaseIterable, Codable, Equatable, Hashable, Sendable {
 ///
 /// For convenience, ``init(integerLiteral:)`` and ``init(stringLiteral:)`` permit ``Telepathy`` values to be
 /// specified as integer and string literals.
+///
+/// The `note` associated value, and the text of ``special(_:)``, may contain inline markup, see <doc:Markup>.
 public enum Telepathy: Equatable, Hashable, Sendable {
     case telepathy(range: Int, note: String? = nil)
     case special(String)

@@ -30,6 +30,8 @@ public extension Creature {
         public var other: Set<[Skill: AbilityModifier]>
 
         /// Human-readable text describing any special skills.
+        ///
+        /// May contain inline markup, see <doc:Markup>.
         public var special: String? // FIXME: Entry
 
         /// Initialize skills.

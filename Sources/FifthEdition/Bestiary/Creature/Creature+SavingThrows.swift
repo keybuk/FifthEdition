@@ -26,6 +26,8 @@ public extension Creature {
         public var savingThrows: [Ability: AbilityModifier]
 
         /// Human-readable text describing any special saving throws.
+        ///
+        /// May contain inline markup, see <doc:Markup>.
         public var special: String? // FIXME: Entry
     }
 }

@@ -33,6 +33,8 @@
 ///
 /// For convenience, ``init(integerLiteral:)`` and ``init(stringLiteral:)`` permit ``ArmorClass`` values to be
 /// specified as integer and string literals.
+///
+/// The `from` and `condition` associated values may contain inline markup, see <doc:Markup>.
 public enum ArmorClass: Equatable, Hashable, Sendable {
     case ac(Int, from: [String]? = nil, condition: String? = nil, inParens: Bool = false)
     case special(String)
@@ -93,6 +95,8 @@ extension ArmorClass: Comparable {
 /// The `isTemporary` associated value is `true` when the creature gains these as Temporary Hit Points.
 ///
 /// For convenience, ``init(stringLiteral:)``  permits ``HitPoints`` values to be specified as string literals.
+///
+/// The text of ``special(_:isTemporary:)`` may contain inline markup, see <doc:Markup>.
 public enum HitPoints: Equatable, Hashable, Sendable {
     case hp(DiceNotation, given: Int? = nil, isTemporary: Bool = false)
     case other(Int, formula: String, isTemporary: Bool = false)
@@ -187,6 +191,8 @@ extension Movement: Comparable {
 /// associated value.
 ///
 /// For convenience, ``init(integerLiteral:)`` permits ``Speed`` values to be specified as integer literals.
+///
+/// The `condition` associated value may contain inline markup, see <doc:Markup>.
 public enum Speed: Equatable, Hashable, Sendable {
     case speed(Int, condition: String? = nil)
     case walkingSpeed
