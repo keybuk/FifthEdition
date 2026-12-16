@@ -10,7 +10,7 @@ import RawRepresentableOptions
 /// Environments the creature may be found in.
 @RawRepresentableOptions
 public struct Habitat: CaseIterable, Codable, Equatable, Hashable, Sendable {
-    private enum Habitat: String {
+    private enum Options: String {
         case any
         case underwater
         case coastal
