@@ -26,6 +26,9 @@ public indirect enum Dice: Equatable, Hashable, Sendable {
     /// Two notations combined by an operation.
     case operation(Operation, Dice, Dice)
 
+    /// Value that is not known until the dice are rolled, such as the roller's Proficiency Bonus.
+    case variable(Variable)
+
     /// Initialize a simple dice notation.
     /// - Parameters:
     ///   - die: Die to be rolled.
@@ -116,6 +119,140 @@ extension Dice {
     }
 }
 
+public extension Dice {
+    /// Number the roller is asked for.
+    struct Prompt: Equatable, Hashable, Sendable {
+        /// Number used when none is given.
+        public var defaultValue: Int?
+
+        /// Largest number that may be given.
+        public var maximum: Int?
+
+        /// Smallest number that may be given.
+        public var minimum: Int?
+
+        /// Text asking for the number.
+        public var title: String
+
+        public init(title: String, defaultValue: Int? = nil, minimum: Int? = nil, maximum: Int? = nil) {
+            self.defaultValue = defaultValue
+            self.maximum = maximum
+            self.minimum = minimum
+            self.title = title
+        }
+    }
+}
+
+extension Dice.Prompt {
+    /// Initialize a prompt from the given string.
+    /// - Parameter string: The string representation of the options of the prompt, e.g. `"title=Enter a Number"`.
+    /// - Returns: `nil` if the string has no title, or has an option that is not known.
+    init?(string: String) {
+        let options = string.split(separator: ",").map { $0.split(separator: "=", maxSplits: 1) }
+        guard options.allSatisfy({ $0.count == 2 && ["default", "max", "min", "title"].contains(String($0[0])) }),
+              let title = options.last(where: { $0[0] == "title" })?[1]
+        else { return nil }
+
+        let number = { (name: String) in options.last { $0[0] == name }.flatMap { Int($0[1]) } }
+        self.init(
+            title: String(title),
+            defaultValue: number("default"),
+            minimum: number("min"),
+            maximum: number("max"),
+        )
+    }
+
+    /// Returns the string representation of the options of the prompt.
+    var string: String {
+        [
+            "title=\(title)",
+            defaultValue.map { "default=\($0)" },
+            minimum.map { "min=\($0)" },
+            maximum.map { "max=\($0)" },
+        ].compactMap(\.self).joined(separator: ",")
+    }
+}
+
+public extension Dice {
+    /// Value that is not known until the dice are rolled.
+    enum Variable: Equatable, Hashable, Sendable {
+        /// Proficiency Bonus of the roller.
+        case proficiencyBonus
+
+        /// Number the roller is asked for.
+        case prompt(Prompt)
+
+        /// Spellcasting ability modifier of the caster of the spell.
+        case spellcastingModifier
+
+        /// Class level of the summoner of the creature rolling.
+        case summonClassLevel
+
+        /// Level of the spell that summoned the creature rolling.
+        case summonSpellLevel
+    }
+}
+
+extension Dice.Variable {
+    /// Variables with a fixed string representation.
+    fileprivate static let named: [Self] = [
+        .proficiencyBonus,
+        .spellcastingModifier,
+        .summonClassLevel,
+        .summonSpellLevel,
+    ]
+
+    /// Returns the string representation of the variable.
+    var string: String {
+        switch self {
+        case .proficiencyBonus: "PB"
+        case let .prompt(prompt): "#$prompt_number:\(prompt.string)$#"
+        case .spellcastingModifier: "{{spellcasting_mod}}"
+        case .summonClassLevel: "summonClassLevel"
+        case .summonSpellLevel: "summonSpellLevel"
+        }
+    }
+
+    /// Value used for the variable when none has been given.
+    fileprivate var defaultValue: Double {
+        if case let .prompt(prompt) = self { Double(prompt.defaultValue ?? 0) } else { 0 }
+    }
+}
+
+public extension Dice {
+    /// Variables the notation depends on.
+    var variables: Set<Variable> {
+        switch self {
+        case let .dice(_, count): count.variables
+        case let .function(_, value): value.variables
+        case .fixed: []
+        case let .operation(_, lhs, rhs): lhs.variables.union(rhs.variables)
+        case let .variable(variable): [variable]
+        }
+    }
+
+    /// Returns the notation with variables replaced by their values.
+    ///
+    /// Variables without a value in `values` are left in place. When rolled, those count as the default value of a
+    /// ``Variable/prompt(_:)``, or zero.
+    ///
+    /// - Parameter values: Value of each variable to replace.
+    func resolving(_ values: [Variable: Int]) -> Self {
+        switch self {
+        case let .dice(die, count):
+            .dice(die, count: count.resolving(values))
+        case let .function(function, value):
+            .function(function, value.resolving(values))
+        case .fixed:
+            self
+        case let .operation(operation, lhs, rhs):
+            .operation(operation, lhs.resolving(values), rhs.resolving(values))
+        case let .variable(variable):
+            values[variable].map { Self.fixed(Double($0)) } ?? self
+        }
+    }
+}
+
 extension Dice: ExpressibleByFloatLiteral, ExpressibleByIntegerLiteral, ExpressibleByStringLiteral {
     /// Initialize a ``fixed(_:)`` from a floating-point literal.
     public init(floatLiteral value: Double) {
@@ -187,8 +324,8 @@ extension Dice: Comparable {
 
     /// Returns whether this notation is ordered before another whose terms compare as equal.
     ///
-    /// Dice are ordered by die, then count, and before numbers; functions follow, and operations come last,
-    /// in order of precedence.
+    /// Dice are ordered by die, then count, and before numbers; variables and functions follow, and operations
+    /// come last, in order of precedence.
     ///
     /// - Parameter other: Notation to compare with.
     /// - Returns: `true` if this notation is ordered before `other`.
@@ -208,7 +345,13 @@ extension Dice: Comparable {
             } else {
                 lhsRhs < rhsRhs
             }
-        case (.dice, _), (.fixed, .function), (.fixed, .operation), (.function, .operation): true
+        case let (.variable(lhsVariable), .variable(rhsVariable)):
+            lhsVariable.string < rhsVariable.string
+        case (.dice, _),
+             (.fixed, .variable), (.fixed, .function), (.fixed, .operation),
+             (.variable, .function), (.variable, .operation),
+             (.function, .operation):
+            true
         default: false
         }
     }
@@ -239,6 +382,8 @@ extension Dice {
                 operation.symbol,
                 rhs.precedence <= precedence ? "(\(rhs.string))" : rhs.string,
             ].joined(separator: " ")
+        case let .variable(variable):
+            variable.string
         }
     }
 
@@ -292,8 +437,8 @@ extension Dice {
             return notation
         }
 
-        /// Parses a notation of primary precedence, which is dice, a number, a function, or a notation in parentheses,
-        /// any of which may have a sign.
+        /// Parses a notation of primary precedence, which is dice, a number, a variable, a function, or a notation in
+        /// parentheses, any of which may have a sign.
         ///
         /// Anything else has to be inside parentheses to be parsed here, which is what makes it bind more tightly
         /// than an operation.
@@ -302,7 +447,7 @@ extension Dice {
         private mutating func parsePrimary() -> Dice? {
             let isNegative = parseOperator(anyOf: "+-\u{2012}\u{2212}").map { $0 != "+" } ?? false
 
-            // A number, function or notation in parentheses is the count of dice when a die follows it.
+            // A number, variable, function or notation in parentheses is the count of dice when a die follows it.
             var primary: Dice?
             if let function = Function.allCases.first(where: { remaining.hasPrefix("\($0.rawValue)(") }) {
                 remaining.removeFirst(function.rawValue.count)
@@ -312,6 +457,12 @@ extension Dice {
             } else if remaining.first == "(" {
                 guard let notation = parseParentheses() else { return nil }
                 primary = notation
+            } else if remaining.hasPrefix("#$prompt_number:") {
+                guard let prompt = parsePrompt() else { return nil }
+                primary = .variable(.prompt(prompt))
+            } else if let variable = Variable.named.first(where: { remaining.hasPrefix($0.string) }) {
+                remaining.removeFirst(variable.string.count)
+                primary = .variable(variable)
             } else if remaining.first?.isWholeNumber == true {
                 guard let value = parseFixed() else { return nil }
                 primary = .fixed(value)
@@ -342,6 +493,17 @@ extension Dice {
 
             remaining.removeFirst()
             return notation
+        }
+
+        /// Parses a prompt, written as its options between `#$prompt_number:` and `$#`.
+        /// - Returns: The prompt parsed, `nil` if it has no end or its options are not valid.
+        private mutating func parsePrompt() -> Prompt? {
+            remaining.removeFirst("#$prompt_number:".count)
+            guard let end = remaining.range(of: "$#") else { return nil }
+
+            let prompt = Prompt(string: String(remaining[..<end.lowerBound]))
+            remaining = remaining[end.upperBound...]
+            return prompt
         }
 
         /// Parses one of a set of operator characters and the whitespace around it.
@@ -405,12 +567,19 @@ extension Dice: CustomStringConvertible {
                 operation.symbol,
                 rhs.precedence <= precedence ? "(\(rhs))" : "\(rhs)",
             ].joined(separator: " ")
+        case let .variable(.prompt(prompt)):
+            prompt.title
+        case let .variable(variable):
+            variable.string
         }
     }
 }
 
 extension Dice: Rollable {
     /// The average roll.
+    ///
+    /// A variable counts as the default value of a ``Variable/prompt(_:)``, or zero, here and in ``range`` and
+    /// ``roll(using:)``. Use ``resolving(_:)`` to give variables their values first.
     ///
     /// The averages of the terms that roll dice are added before rounding towards zero, and the terms
     /// that roll no dice are then added, so that `2d6 + 1d8 + 3` is 14. Within a term the exact averages are used, so
@@ -437,6 +606,7 @@ extension Dice: Rollable {
         case let .function(function, value): function(value.mean)
         case let .fixed(value): value
         case let .operation(operation, lhs, rhs): operation(lhs.mean, rhs.mean)
+        case let .variable(variable): variable.defaultValue
         }
     }
 
@@ -469,6 +639,8 @@ extension Dice: Rollable {
                 divisors.map { operation(lhsBound, $0) }
             }
             return (results.min() ?? 0)...(results.max() ?? 0)
+        case let .variable(variable):
+            return variable.defaultValue...variable.defaultValue
         }
     }
 
@@ -493,6 +665,8 @@ extension Dice: Rollable {
         case let .operation(operation, lhs, rhs):
             let lhsValue = lhs.value(using: &generator)
             return operation(lhsValue, rhs.value(using: &generator))
+        case let .variable(variable):
+            return variable.defaultValue
         }
     }
 }
@@ -518,6 +692,11 @@ extension Dice {
         if case .operation = self { true } else { false }
     }
 
+    /// Whether the notation is a variable.
+    var isVariable: Bool {
+        if case .variable = self { true } else { false }
+    }
+
     /// How tightly the notation binds when it is one side of an operation.
     ///
     /// The left-hand side of an operation needs parentheses when its precedence is lower than that of the
@@ -537,6 +716,7 @@ extension Dice {
         case let .function(_, value): value.rollsDice
         case .fixed: false
         case let .operation(_, lhs, rhs): lhs.rollsDice || rhs.rollsDice
+        case .variable: false
         }
     }
 }

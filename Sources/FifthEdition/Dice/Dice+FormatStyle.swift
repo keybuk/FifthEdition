@@ -84,6 +84,16 @@ public extension Dice.FormatStyle {
                             .locale(style.locale),
                     ),
                 )
+            case .variable(.proficiencyBonus):
+                AttributedString(localized: "PB", bundle: .module, locale: style.locale)
+            case let .variable(.prompt(prompt)):
+                AttributedString(prompt.title)
+            case .variable(.spellcastingModifier):
+                AttributedString(localized: "your spellcasting modifier", bundle: .module, locale: style.locale)
+            case .variable(.summonClassLevel):
+                AttributedString(localized: "your class level", bundle: .module, locale: style.locale)
+            case .variable(.summonSpellLevel):
+                AttributedString(localized: "the spell's level", bundle: .module, locale: style.locale)
             }
 
             attributed.dice = value

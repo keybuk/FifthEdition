@@ -210,6 +210,18 @@ struct DiceDescriptionTests {
     func `description returns functions`(dice: Dice, description: String) {
         #expect(String(describing: dice) == description)
     }
+
+    static let variables: [(Dice, String)] = [
+        (.dice(.d10) + .variable(.proficiencyBonus), "1d10 + PB"),
+        (.dice(.d8) + 3 + .variable(.summonSpellLevel), "1d8 + 3 + summonSpellLevel"),
+        (.dice(.d4, count: .variable(.summonSpellLevel) - 4) + 3, "(summonSpellLevel - 4)d4 + 3"),
+        (.dice(.d100) + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier"))), "1d100 + Enter a Modifier"),
+    ]
+
+    @Test(arguments: variables)
+    func `description returns variables`(dice: Dice, description: String) {
+        #expect(String(describing: dice) == description)
+    }
 }
 
 struct DiceFormatStyleTests {
@@ -453,6 +465,26 @@ struct DiceFormatStyleTests {
 
     @Test(arguments: functions)
     func `dice() formats functions`(dice: Dice, expected: String) {
+        let formatter = Dice.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(dice)
+        #expect(formatted == expected)
+
+        let attributed = formatter.attributed.format(dice)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.dice == dice)
+    }
+
+    static let variables: [(Dice, String)] = [
+        (.dice(.d10) + .variable(.proficiencyBonus), "1d10 + PB"),
+        (.dice(.d8) + 3 + .variable(.summonSpellLevel), "1d8 + 3 + the spell's level"),
+        (.dice(.d4, count: .variable(.summonSpellLevel) - 4) + 3, "(the spell's level - 4)d4 + 3"),
+        (.dice(.d6) + .variable(.summonClassLevel), "1d6 + your class level"),
+        (.dice(.d8) + .variable(.spellcastingModifier), "1d8 + your spellcasting modifier"),
+        (.dice(.d100) + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier"))), "1d100 + Enter a Modifier"),
+    ]
+
+    @Test(arguments: variables)
+    func `dice() formats variables`(dice: Dice, expected: String) {
         let formatter = Dice.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(dice)
         #expect(formatted == expected)
@@ -821,6 +853,58 @@ struct DiceInitStringTests {
 
     @Test(arguments: ["ceil", "ceil 1d6", "ceil(1d6", "ceil()", "sqrt(1d6)", "Ceil(1d6)"])
     func `init(string:) returns nil for malformed or unknown function`(string: String) {
+        #expect(Dice(string: string) == nil)
+    }
+
+    static let variables: [(Dice, String)] = [
+        (.dice(.d10) + .variable(.proficiencyBonus), "1d10 + PB"),
+        (.dice(.d8) + 3 + .variable(.summonSpellLevel), "1d8 + 3 + summonSpellLevel"),
+        (.dice(.d4, count: .variable(.summonSpellLevel) - 4) + 3, "(summonSpellLevel - 4)d4 + 3"),
+        (.dice(.d6) + .variable(.summonClassLevel), "1d6 + summonClassLevel"),
+        (.dice(.d8) + .variable(.spellcastingModifier), "1d8 + {{spellcasting_mod}}"),
+        (.variable(.spellcastingModifier), "{{spellcasting_mod}}"),
+        (.dice(.d4, count: .variable(.proficiencyBonus)), "(PB)d4"),
+        (
+            .dice(.d100) + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier", defaultValue: 10))),
+            "1d100 + #$prompt_number:title=Enter a Modifier,default=10$#",
+        ),
+        (
+            .function(.ceiling, .variable(.prompt(Dice.Prompt(title: "Enter a Size"))) / 10),
+            "ceil(#$prompt_number:title=Enter a Size$# / 10)",
+        ),
+        (
+            .variable(.prompt(Dice.Prompt(title: "Enter Strength Score"))) * 7.5,
+            "#$prompt_number:title=Enter Strength Score$# × 7.5",
+        ),
+    ]
+
+    @Test(arguments: variables)
+    func `init(string:) with variables`(dice: Dice, string: String) {
+        #expect(Dice(string: string) == dice)
+    }
+
+    @Test
+    func `init(string:) with variable as count of dice without parentheses`() {
+        let dice = Dice(string: "PBd4")
+        #expect(dice == .dice(.d4, count: .variable(.proficiencyBonus)))
+    }
+
+    @Test
+    func `init(string:) with prompt options in any order`() {
+        let dice = Dice(string: "1d6 + #$prompt_number:default=0,min=0,max=2,title=Enter +2$#")
+        let prompt = Dice.Prompt(title: "Enter +2", defaultValue: 0, minimum: 0, maximum: 2)
+        #expect(dice == .dice(.d6) + .variable(.prompt(prompt)))
+    }
+
+    @Test(arguments: [
+        "1d6 + #$prompt_number:title=Enter a Number",
+        "1d6 + #$prompt_number:default=2$#",
+        "1d6 + #$prompt_number:title=Enter a Number,step=2$#",
+        "1d6 + #$prompt_number:title$#",
+        "1d6 + pb",
+        "1d6 + summonLevel",
+    ])
+    func `init(string:) returns nil for malformed prompt or unknown variable`(string: String) {
         #expect(Dice(string: string) == nil)
     }
 }
@@ -1294,6 +1378,39 @@ struct DiceRollableTests {
         let dice = Dice.function(function, .dice(.d10) / 4)
         #expect(dice.roll(using: &generator) == roll)
     }
+
+    @Test
+    func `average counts variable as zero`() {
+        let dice = Dice.dice(.d8) + 3 + .variable(.summonSpellLevel)
+        #expect(dice.average == 7)
+    }
+
+    @Test
+    func `average counts prompt as its default value`() {
+        let prompt = Dice.Prompt(title: "Enter a Modifier", defaultValue: 10)
+        let dice = Dice.dice(.d8) + .variable(.prompt(prompt))
+        #expect(dice.average == 14)
+    }
+
+    @Test
+    func `range counts variable as zero`() {
+        let dice = Dice.dice(.d8) + 3 + .variable(.summonSpellLevel)
+        #expect(dice.range == 4...11)
+    }
+
+    @Test
+    func `roll(using:) counts variable as zero`() {
+        var generator = CheatingRandomNumberGenerator()
+        let dice = Dice.dice(.d8) + 3 + .variable(.summonSpellLevel)
+        #expect(dice.roll(using: &generator) == 11)
+    }
+
+    @Test
+    func `roll(using:) rolls resolved count of dice`() {
+        var generator = CheatingRandomNumberGenerator()
+        let dice = Dice.dice(.d4, count: .variable(.summonSpellLevel) - 4) + 3
+        #expect(dice.resolving([.summonSpellLevel: 6]).roll(using: &generator) == 11)
+    }
 }
 
 struct DiceStringTests {
@@ -1385,5 +1502,72 @@ struct DiceStringTests {
     @Test(arguments: functions)
     func `string returns functions`(dice: Dice, string: String) {
         #expect(dice.string == string)
+    }
+
+    static let variables: [(Dice, String)] = [
+        (.dice(.d10) + .variable(.proficiencyBonus), "1d10 + PB"),
+        (.dice(.d8) + 3 + .variable(.summonSpellLevel), "1d8 + 3 + summonSpellLevel"),
+        (.dice(.d4, count: .variable(.summonSpellLevel) - 4) + 3, "(summonSpellLevel - 4)d4 + 3"),
+        (.dice(.d6) + .variable(.summonClassLevel), "1d6 + summonClassLevel"),
+        (.dice(.d8) + .variable(.spellcastingModifier), "1d8 + {{spellcasting_mod}}"),
+        (.variable(.spellcastingModifier), "{{spellcasting_mod}}"),
+        (.dice(.d4, count: .variable(.proficiencyBonus)), "(PB)d4"),
+        (
+            .dice(.d100) + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier", defaultValue: 10))),
+            "1d100 + #$prompt_number:title=Enter a Modifier,default=10$#",
+        ),
+        (
+            .function(.ceiling, .variable(.prompt(Dice.Prompt(title: "Enter a Size"))) / 10),
+            "ceil(#$prompt_number:title=Enter a Size$# / 10)",
+        ),
+        (
+            .variable(.prompt(Dice.Prompt(title: "Enter Strength Score"))) * 7.5,
+            "#$prompt_number:title=Enter Strength Score$# × 7.5",
+        ),
+    ]
+
+    @Test(arguments: variables)
+    func `string returns variables`(dice: Dice, string: String) {
+        #expect(dice.string == string)
+    }
+
+    @Test
+    func `string returns prompt with all options`() {
+        let prompt = Dice.Prompt(title: "Enter +2", defaultValue: 0, minimum: 0, maximum: 2)
+        let dice = Dice.dice(.d6) + .variable(.prompt(prompt))
+        #expect(dice.string == "1d6 + #$prompt_number:title=Enter +2,default=0,min=0,max=2$#")
+    }
+}
+
+struct DiceVariablesTests {
+    @Test
+    func `variables is empty without variables`() {
+        let dice = Dice.dice(.d8) + 3
+        #expect(dice.variables.isEmpty)
+    }
+
+    @Test
+    func `variables returns each variable once`() {
+        let prompt = Dice.Prompt(title: "Enter a Modifier")
+        let dice = Dice.dice(.d4, count: .variable(.summonSpellLevel) - 4)
+            + .function(.ceiling, .variable(.proficiencyBonus) / 2)
+            + .variable(.summonSpellLevel)
+            + .variable(.prompt(prompt))
+        #expect(dice.variables == [.proficiencyBonus, .prompt(prompt), .summonSpellLevel])
+    }
+
+    @Test
+    func `resolving(_:) replaces variables with numbers`() {
+        let dice = Dice.dice(.d4, count: .variable(.summonSpellLevel) - 4)
+            + .function(.ceiling, .variable(.proficiencyBonus) / 2)
+        let resolved: Dice = .dice(.d4, count: 6 - 4) + .function(.ceiling, 3 / 2)
+        #expect(dice.resolving([.proficiencyBonus: 3, .summonSpellLevel: 6]) == resolved)
+    }
+
+    @Test
+    func `resolving(_:) leaves variables without a value`() {
+        let dice = Dice.dice(.d8) + .variable(.proficiencyBonus) + .variable(.summonSpellLevel)
+        #expect(dice.resolving([.summonSpellLevel: 6])
+            == .dice(.d8) + .variable(.proficiencyBonus) + 6)
     }
 }
