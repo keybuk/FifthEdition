@@ -59,7 +59,7 @@ struct DieComparableTests {
 struct DieDescriptionTests {
     @Test(arguments: Die.allCases)
     func `description returns sides`(die: Die) {
-        #expect(String(describing: die) == "d\(die.rawValue)")
+        #expect(String(describing: die) == "d\(die.sides)")
     }
 }
 
@@ -70,7 +70,7 @@ struct DieFormatStyleTests {
     func `die() formats die name with sides`(die: Die) {
         let formatter = Die.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(die)
-        #expect(formatted == "d\(die.rawValue)")
+        #expect(formatted == "d\(die.sides)")
 
         let attributed = formatter.attributed.format(die)
         #expect(String(attributed.characters) == formatted)
@@ -78,7 +78,18 @@ struct DieFormatStyleTests {
     }
 }
 
-struct DieRawRepresentableTests {
+struct DieInitTests {
+    @Test(arguments: [1, 5, 6, 37, 100, 1000])
+    func `init sets number of sides`(sides: Int) throws {
+        let die = try #require(Die(sides: sides))
+        #expect(die.sides == sides)
+    }
+
+    @Test(arguments: [0, -1, -6])
+    func `init returns nil for fewer than one side`(sides: Int) {
+        #expect(Die(sides: sides) == nil)
+    }
+
     static let expectedSides: [(Die, Int)] = [
         (.d1, 1),
         (.d2, 2),
@@ -86,14 +97,15 @@ struct DieRawRepresentableTests {
         (.d4, 4),
         (.d6, 6),
         (.d8, 8),
+        (.d10, 10),
         (.d12, 12),
         (.d20, 20),
         (.d100, 100),
     ]
 
     @Test(arguments: expectedSides)
-    func `rawValue is number of sides`(die: Die, sides: Int) {
-        #expect(die.rawValue == sides)
+    func `constant has number of sides`(die: Die, sides: Int) {
+        #expect(die.sides == sides)
     }
 }
 
@@ -117,7 +129,7 @@ struct DieRollableTests {
 
     @Test(arguments: Die.allCases)
     func `range is 1 to number of sides`(die: Die) {
-        #expect(die.range == 1...die.rawValue)
+        #expect(die.range == 1...die.sides)
     }
 
     @Test(arguments: Die.allCases)
@@ -136,7 +148,7 @@ struct DieRollableTests {
     @Test(arguments: Die.allCases)
     func `roll(using:)`(die: Die) {
         var generator = CheatingRandomNumberGenerator()
-        #expect(die.roll(using: &generator) == die.rawValue)
+        #expect(die.roll(using: &generator) == die.sides)
     }
 }
 
@@ -282,12 +294,12 @@ struct DiceRollableTests {
 
     @Test(arguments: Die.allCases)
     func `average of two dice have expected values`(die: Die) {
-        #expect(Dice.die(die, count: 2).average == die.rawValue + 1)
+        #expect(Dice.die(die, count: 2).average == die.sides + 1)
     }
 
     @Test(arguments: Die.allCases)
     func `average of negative dice have expected values`(die: Die) {
-        #expect(Dice.die(die, count: -2).average == -(die.rawValue + 1))
+        #expect(Dice.die(die, count: -2).average == -(die.sides + 1))
     }
 
     @Test
@@ -302,12 +314,12 @@ struct DiceRollableTests {
 
     @Test(arguments: Die.allCases)
     func `range of two dice have expected values`(die: Die) {
-        #expect(Dice.die(die, count: 2).range == 2...(die.rawValue * 2))
+        #expect(Dice.die(die, count: 2).range == 2...(die.sides * 2))
     }
 
     @Test(arguments: Die.allCases)
     func `range of negative dice have expected values`(die: Die) {
-        #expect(Dice.die(die, count: -2).range == (-die.rawValue * 2) ... -2)
+        #expect(Dice.die(die, count: -2).range == (-die.sides * 2) ... -2)
     }
 
     @Test(arguments: Die.allCases)
@@ -335,13 +347,13 @@ struct DiceRollableTests {
     @Test(arguments: Die.allCases)
     func `roll(using:)`(die: Die) {
         var generator = CheatingRandomNumberGenerator()
-        #expect(Dice.die(die, count: 2).roll(using: &generator) == die.rawValue * 2)
+        #expect(Dice.die(die, count: 2).roll(using: &generator) == die.sides * 2)
     }
 
     @Test(arguments: Die.allCases)
     func `roll(using:) with negative count`(die: Die) {
         var generator = CheatingRandomNumberGenerator()
-        #expect(Dice.die(die, count: -2).roll(using: &generator) == -die.rawValue * 2)
+        #expect(Dice.die(die, count: -2).roll(using: &generator) == -die.sides * 2)
     }
 
     @Test
@@ -940,6 +952,20 @@ struct DiceNotationInitStringTests {
         ])
     }
 
+    @Test(arguments: [5, 7, 13, 37])
+    func `init(string:) with die of any number of sides`(sides: Int) throws {
+        let die = try #require(Die(sides: sides))
+        let diceNotation = DiceNotation(string: "1d\(sides)")
+        #expect(diceNotation?.dice == [
+            .die(die, count: 1),
+        ])
+    }
+
+    @Test
+    func `init(string:) returns nil for die with no sides`() {
+        #expect(DiceNotation(string: "1d0") == nil)
+    }
+
     @Test
     func `init(string:) with modifier only`() {
         let diceNotation = DiceNotation(string: "10")
@@ -1411,7 +1437,7 @@ struct DiceNotationRollableTests {
             .die(die, count: 2),
             .modifier(4),
         ])
-        #expect(diceNotation.roll(using: &generator) == die.rawValue * 2 + 4)
+        #expect(diceNotation.roll(using: &generator) == die.sides * 2 + 4)
     }
 
     struct WheatonRandomNumberGenerator: RandomNumberGenerator {
