@@ -105,7 +105,7 @@ struct HomebrewCodableTests {
     }
 
     @Test
-    func `Homebrew with monster`() throws {
+    func `Homebrew with creature`() throws {
         try testCodable(
             json: """
             {
@@ -139,7 +139,7 @@ struct HomebrewCodableTests {
                             added: Date(timeIntervalSince1970: 1_763_070_112),
                             lastModified: Date(timeIntervalSince1970: 1_773_323_977),
                             edition: .one),
-                            monster: [
+                            creature: [
                                 Creature(name: "Anubian Footman",
                                          source: "SandsOfDoom"),
                             ]),

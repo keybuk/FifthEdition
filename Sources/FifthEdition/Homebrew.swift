@@ -19,8 +19,8 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of adventures.
     public var adventure: [Adventure] = []
 
-    /// List of monsters.
-    public var monster: [Creature] = []
+    /// List of creatures.
+    public var creature: [Creature] = []
 
     /// List of books.
     public var book: [Book] = []

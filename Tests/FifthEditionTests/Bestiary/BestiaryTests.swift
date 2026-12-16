@@ -11,7 +11,7 @@ import Testing
 
 struct BestiaryCodableTests {
     @Test
-    func `Bestiary with monsters`() throws {
+    func `Bestiary with creatures`() throws {
         try testCodable(
             json: """
             {
@@ -105,7 +105,7 @@ struct BestiaryCodableTests {
         let bestiary: Bestiary = [
             Creature(name: "Amber Golem", source: "CoS"),
         ]
-        #expect(bestiary.monster == [Creature(name: "Amber Golem", source: "CoS")])
+        #expect(bestiary.creature == [Creature(name: "Amber Golem", source: "CoS")])
         #expect(bestiary.meta == nil)
     }
 }
