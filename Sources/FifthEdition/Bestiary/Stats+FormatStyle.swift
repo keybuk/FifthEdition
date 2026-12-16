@@ -52,14 +52,13 @@ public extension ArmorClass.FormatStyle {
                 if let from {
                     attributed += " "
                     attributed += from
-                        .map { AttributedString($0) }
+                        .map { MarkupFormatStyle(locale: style.locale).attributed.format($0) }
                         .formatted(.group(style: .list(type: .and, width: .narrow)).locale(style.locale))
                 }
 
                 if let condition {
-                    // FIXME: MARKUP:
                     attributed += " "
-                    attributed += AttributedString(condition)
+                    attributed += MarkupFormatStyle(locale: style.locale).attributed.format(condition)
                 }
 
                 if inParens {
@@ -245,8 +244,7 @@ public extension HitPoints.FormatStyle {
                                  bundle: .module,
                                  locale: style.locale)
             case let .special(special, _):
-                // FIXME: MARKUP:
-                AttributedString(special)
+                MarkupFormatStyle(locale: style.locale).attributed.format(special)
             }
 
             attributed.hitPoints = value
@@ -424,9 +422,8 @@ public extension Speed.FormatStyle {
                 )
 
                 if let condition {
-                    // FIXME: MARKUP:
                     attributed += " "
-                    attributed += AttributedString(condition)
+                    attributed += MarkupFormatStyle(locale: style.locale).attributed.format(condition)
                 }
             case .walkingSpeed:
                 attributed = AttributedString(

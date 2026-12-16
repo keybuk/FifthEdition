@@ -760,6 +760,28 @@ struct SusceptibleFormatStyleTests {
     }
 
     @Test
+    func `susceptible() formats markup in note`() throws {
+        let susceptible = Susceptible.susceptible(
+            [
+                .condition(.charmed),
+                .condition(.frightened),
+            ],
+            note: "(with {@spell Mind Blank|XPHB})",
+        )
+
+        let formatter = Susceptible.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "Charmed, Frightened (with Mind Blank)")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.susceptible == susceptible)
+
+        let range = try #require(attributed.range(of: "Mind Blank"))
+        #expect(attributed[range].reference == .content(.spell, name: "Mind Blank", source: "XPHB"))
+    }
+
+    @Test
     func `susceptible() formats preNote prepended to list`() throws {
         let susceptible = Susceptible.susceptible(
             [

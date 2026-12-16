@@ -257,7 +257,7 @@ public extension AbilityScore.FormatStyle {
             case let .score(score):
                 score.formatted(.number.locale(style.locale).attributed)
             case let .special(special):
-                AttributedString(special)
+                MarkupFormatStyle(locale: style.locale).attributed.format(special)
             }
 
             attributed.abilityScore = value

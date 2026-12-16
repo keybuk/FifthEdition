@@ -63,10 +63,10 @@ public extension Creature.Sense.FormatStyle {
 
                 if let note {
                     attributed += " "
-                    attributed += AttributedString(note)
+                    attributed += MarkupFormatStyle(locale: style.locale).attributed.format(note)
                 }
             case let .special(special):
-                attributed = AttributedString(special)
+                attributed = MarkupFormatStyle(locale: style.locale).attributed.format(special)
             }
 
             attributed.creature.sense = value

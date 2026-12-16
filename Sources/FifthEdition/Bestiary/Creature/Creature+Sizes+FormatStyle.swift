@@ -62,7 +62,7 @@ public extension Creature.Sizes.FormatStyle {
 
             if let note = value.note {
                 attributed += " "
-                attributed += AttributedString(note)
+                attributed += MarkupFormatStyle(locale: style.locale).attributed.format(note)
             }
 
             attributed.creature.sizes = value

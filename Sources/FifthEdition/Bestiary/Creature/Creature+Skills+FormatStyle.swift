@@ -84,8 +84,7 @@ public extension Creature.Skills.FormatStyle {
                 })
 
             if let special = value.special {
-                // FIXME: MARKUP: Entry
-                attributedSkills.append(AttributedString(special))
+                attributedSkills.append(MarkupFormatStyle(locale: style.locale).attributed.format(special))
             }
 
             var attributed = attributedSkills.formatted(.list(type: .and, width: .narrow).locale(style.locale))

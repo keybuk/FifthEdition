@@ -198,18 +198,15 @@ public extension Susceptible.FormatStyle {
                 )
 
                 if let preNote {
-                    // FIXME: MARKUP:
-                    attributed = AttributedString(preNote) + " " + attributed
+                    attributed = MarkupFormatStyle(locale: style.locale).attributed.format(preNote) + " " + attributed
                 }
 
                 if let note {
-                    // FIXME: MARKUP:
                     attributed += " "
-                    attributed += AttributedString(note)
+                    attributed += MarkupFormatStyle(locale: style.locale).attributed.format(note)
                 }
             case let .special(special):
-                // FIXME: MARKUP:
-                attributed = AttributedString(special)
+                attributed = MarkupFormatStyle(locale: style.locale).attributed.format(special)
             }
 
             attributed.susceptible = value
