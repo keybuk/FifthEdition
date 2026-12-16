@@ -20,3 +20,4 @@ Swift support for 5etools schema.
 
 - ``Adventure``
 - ``Book``
+- ``Creature``
