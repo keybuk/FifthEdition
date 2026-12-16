@@ -30,9 +30,9 @@ struct RulesCodableTests {
                 [
                     Rule(
                         name: "Flanking",
-                        entries: ["Flanking on hexes works similarly to how it does on squares."],
                         source: "DMG",
                         page: 251,
+                        entries: ["Flanking on hexes works similarly to how it does on squares."],
                     ),
                 ],
             ),
@@ -66,8 +66,8 @@ struct RulesCodableTests {
                 [
                     Rule(
                         name: "Flanking",
-                        entries: ["Flanking on hexes works similarly to how it does on squares."],
                         source: "DMG",
+                        entries: ["Flanking on hexes works similarly to how it does on squares."],
                     ),
                 ],
                 meta: Meta(
@@ -81,8 +81,8 @@ struct RulesCodableTests {
     func `Rules from array literal`() {
         let rule = Rule(
             name: "Flanking",
-            entries: ["Flanking on hexes works similarly to how it does on squares."],
             source: "DMG",
+            entries: ["Flanking on hexes works similarly to how it does on squares."],
         )
         let rules: Rules = [rule]
         #expect(rules.rule == [rule])

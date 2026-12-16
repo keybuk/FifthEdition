@@ -15,11 +15,17 @@ public extension Script {
     /// ``Languages/script`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Codable, Equatable, Hashable, Sendable {
+        // MARK: Name
+
         /// Name of the script.
         public var name: String
 
+        // MARK: Source
+
         /// Source identifier these rules come from.
         public var source: String
+
+        // MARK: Stats
 
         /// Paths or URLs of fonts for the script.
         public var fonts: [String]

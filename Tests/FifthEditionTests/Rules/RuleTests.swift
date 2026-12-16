@@ -47,18 +47,18 @@ struct RuleCodableTests {
             """,
             value: Rule(
                 name: "Flanking",
-                entryType: "section",
-                entries: ["Flanking on hexes works similarly to how it does on squares."],
                 source: "DMG",
                 page: 251,
-                type: .optional,
-                isLegacy: true,
-                additionalSources: [.init("PHB", page: 195)],
-                otherSources: ["ScreenDungeonKit"],
-                referenceSources: ["XGE"],
-                reprintedAs: ["Flanking|XDMG"],
                 srd: .present,
                 basicRules: .present,
+                isLegacy: true,
+                otherSources: ["ScreenDungeonKit"],
+                additionalSources: [.init("PHB", page: 195)],
+                referenceSources: ["XGE"],
+                reprintedAs: ["Flanking|XDMG"],
+                type: .optional,
+                entryType: "section",
+                entries: ["Flanking on hexes works similarly to how it does on squares."],
             ),
         )
     }
@@ -81,12 +81,12 @@ struct RuleCodableTests {
             """,
             value: Rule(
                 name: "Bloodied",
-                entries: ["A creature is Bloodied while it has half its Hit Points or fewer remaining."],
                 source: "XPHB",
                 page: 362,
-                type: .core,
                 srd52: .present,
                 basicRules2024: .present,
+                type: .core,
+                entries: ["A creature is Bloodied while it has half its Hit Points or fewer remaining."],
             ),
         )
     }
@@ -106,9 +106,9 @@ struct RuleCodableTests {
             """,
             value: Rule(
                 name: "Flanking",
-                entries: ["Flanking on hexes works similarly to how it does on squares."],
                 source: "DMG",
                 type: type,
+                entries: ["Flanking on hexes works similarly to how it does on squares."],
             ),
         )
     }

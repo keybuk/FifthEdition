@@ -15,11 +15,12 @@ public extension Language {
     /// the ``Languages/language`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, PublishedContent, Sendable {
+        // MARK: Name
+
         /// Name of the language.
         public var name: String
 
-        /// Descriptive text.
-        public var entries: [Entry] = []
+        // MARK: Source
 
         /// Source identifier these rules come from.
         public var source: String
@@ -27,17 +28,34 @@ public extension Language {
         /// Page number in ``source``.
         public var page: Page?
 
+        /// Whether these rules are present in SRD 5.1
+        public var srd: Reference?
+
+        /// Whether these rules are present in SRD 5.2
+        public var srd52: Reference?
+
+        /// Whether these rules are present in 5e/2014 Basic Rules.
+        public var basicRules: Reference?
+
+        /// Whether these rules are present in 5.5e/2024 Basic Rules
+        public var basicRules2024: Reference?
+
         /// Whether these rules are from a legacy source.
         public var isLegacy: Bool = false
 
         /// Other sources that the rules come from.
         public var otherSources: Set<Source> = []
 
+        /// Sources that provide additional information about the language.
+        public var additionalSources: Set<Source> = []
+
         /// Sources that reference the language.
         public var referenceSources: Set<String> = []
 
         /// Where the rules are reprinted.
         public var reprintedAs: Set<Reprint> = []
+
+        // MARK: Stats
 
         /// Those who typically speak the language.
         public var typicalSpeakers: [String] = []
@@ -51,32 +69,24 @@ public extension Language {
         /// Type of language.
         public var type: LanguageType?
 
-        /// Sources that provide additional information about the language.
-        public var additionalSources: Set<Source> = []
-
         /// Names of the dialects of the language.
         public var dialects: Set<String> = []
 
         /// Paths or URLs of fonts for the language's script.
         public var fonts: [String] = []
 
+        // MARK: Entry
+
+        /// Descriptive text.
+        public var entries: [Entry] = []
+
+        // MARK: Media
+
         /// Whether additional descriptive content is available for the language.
         public var hasFluff: Bool = false
 
         /// Whether images are available for the language.
         public var hasFluffImages: Bool = false
-
-        /// Whether these rules are present in SRD 5.1
-        public var srd: Reference?
-
-        /// Whether these rules are present in SRD 5.2
-        public var srd52: Reference?
-
-        /// Whether these rules are present in 5e/2014 Basic Rules.
-        public var basicRules: Reference?
-
-        /// Whether these rules are present in 5.5e/2024 Basic Rules
-        public var basicRules2024: Reference?
     }
 }
 

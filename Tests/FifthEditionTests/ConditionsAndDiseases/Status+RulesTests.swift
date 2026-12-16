@@ -45,16 +45,16 @@ struct StatusRulesCodableTests {
             value: Status.Rules(
                 name: "Surprised",
                 alias: ["Surprise"],
-                entries: ["A surprised creature can't move or take an action on its first turn of the combat."],
                 source: "PHB",
                 page: 189,
+                srd: .present,
+                basicRules: .present,
                 otherSources: [.init("RMR", page: 62)],
                 referenceSources: ["XGE"],
                 reprintedAs: ["Surprised|XPHB"],
+                entries: ["A surprised creature can't move or take an action on its first turn of the combat."],
                 hasFluff: true,
                 hasFluffImages: true,
-                srd: .present,
-                basicRules: .present,
             ),
         )
     }
@@ -76,11 +76,11 @@ struct StatusRulesCodableTests {
             """,
             value: Status.Rules(
                 name: "Surprised",
-                entries: ["A surprised creature can't move or take an action on its first turn of the combat."],
                 source: "XPHB",
                 page: 361,
                 srd52: .present,
                 basicRules2024: .present,
+                entries: ["A surprised creature can't move or take an action on its first turn of the combat."],
             ),
         )
     }

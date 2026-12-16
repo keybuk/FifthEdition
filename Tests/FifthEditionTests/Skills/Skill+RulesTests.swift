@@ -33,11 +33,11 @@ struct SkillRulesCodableTests {
                 name: "Acrobatics",
                 source: "PHB",
                 page: 176,
+                srd: .present,
+                basicRules: .present,
                 reprintedAs: ["Acrobatics|XPHB"],
                 ability: .dexterity,
                 entries: ["Your Dexterity (Acrobatics) check covers staying on your feet."],
-                srd: .present,
-                basicRules: .present,
             ),
         )
     }
@@ -61,9 +61,9 @@ struct SkillRulesCodableTests {
                 name: "Acrobatics",
                 source: "XPHB",
                 page: 14,
-                entries: ["Your Dexterity (Acrobatics) check covers staying on your feet."],
                 srd52: .present,
                 basicRules2024: .present,
+                entries: ["Your Dexterity (Acrobatics) check covers staying on your feet."],
             ),
         )
     }
