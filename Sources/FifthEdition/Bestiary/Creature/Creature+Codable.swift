@@ -180,7 +180,8 @@ extension Creature: Codable {
             }
         }
 
-        typeNote = try container.decodeIfPresent(String.self, forKey: .typeNote)
+        // typeNote is a value stored in the Types type.
+        type.typeNote = try container.decodeIfPresent(String.self, forKey: .typeNote)
         source = try container.decode(String.self, forKey: .source)
         sourceHover = try container.decodeIfPresent(String.self, forKey: .sourceHover)
         otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources) ?? []
@@ -356,7 +357,7 @@ extension Creature: Codable {
             }
         }
 
-        try container.encodeIfPresent(typeNote, forKey: .typeNote)
+        try container.encodeIfPresent(type.typeNote, forKey: .typeNote)
         try container.encode(source, forKey: .source)
         try container.encodeIfPresent(sourceHover, forKey: .sourceHover)
         try container.encodeIfPresent(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)

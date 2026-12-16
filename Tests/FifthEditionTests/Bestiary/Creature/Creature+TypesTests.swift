@@ -181,6 +181,70 @@ struct CreatureTypesFormatStyleTests {
         range = try #require(attributed.range(of: "Monstrosity"))
         #expect(attributed[range].creatureType == .monstrosity)
     }
+
+    @Test
+    func `types() formats type note after tags`() throws {
+        let creatureType = Creature.Types(.humanoid, tags: ["elf"], typeNote: "(or the type of its ancestor)")
+
+        let formatter = Creature.Types.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == "Humanoid (Elf) (or the type of its ancestor)")
+
+        let attributed = formatter.attributed.format(creatureType)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.types == creatureType)
+
+        var range = try #require(attributed.range(of: "Humanoid"))
+        #expect(attributed[range].creatureType == .humanoid)
+
+        range = try #require(attributed.range(of: "Elf"))
+        #expect(attributed[range].tag == creatureType.tags.first)
+    }
+
+    @Test
+    func `types() formats type note after note`() {
+        let creatureType = Creature.Types([.fey, .monstrosity],
+                                          note: "depending on time-of-day",
+                                          typeNote: "(your choice)")
+
+        let formatter = Creature.Types.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == "Fey or Monstrosity depending on time-of-day (your choice)")
+
+        let attributed = formatter.attributed.format(creatureType)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.types == creatureType)
+    }
+
+    @Test
+    func `types() does not format hidden type`() {
+        let creatureType = Creature.Types(.special,
+                                          tags: ["shapechanger"],
+                                          note: "while transformed",
+                                          isHidden: true)
+
+        let formatter = Creature.Types.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == "")
+
+        let attributed = formatter.attributed.format(creatureType)
+        #expect(String(attributed.characters) == formatted)
+    }
+
+    @Test
+    func `types() formats only type note of hidden type`() {
+        let creatureType = Creature.Types(.special,
+                                          isHidden: true,
+                                          typeNote: "(Your Creature Type Doesn't Change)")
+
+        let formatter = Creature.Types.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(creatureType)
+        #expect(formatted == "(Your Creature Type Doesn't Change)")
+
+        let attributed = formatter.attributed.format(creatureType)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.types == creatureType)
+    }
 }
 
 struct CreatureTypesInitTests {
@@ -222,6 +286,20 @@ struct CreatureTypesInitTests {
         let types = Creature.Types([.fey, .monstrosity], note: "depending on feeding time")
         #expect(types.types == [.fey, .monstrosity])
         #expect(types.note == "depending on feeding time")
+    }
+
+    @Test
+    func `init(_:typeNote:) sets type and typeNote`() {
+        let types = Creature.Types(.special, typeNote: "(Your Creature Type Doesn't Change)")
+        #expect(types.types == [.special])
+        #expect(types.typeNote == "(Your Creature Type Doesn't Change)")
+    }
+
+    @Test
+    func `init(_:typeNote:) sets types and typeNote`() {
+        let types = Creature.Types([.fey, .monstrosity], typeNote: "(your choice)")
+        #expect(types.types == [.fey, .monstrosity])
+        #expect(types.typeNote == "(your choice)")
     }
 
     @Test

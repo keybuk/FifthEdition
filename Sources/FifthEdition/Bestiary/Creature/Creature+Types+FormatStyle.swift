@@ -99,6 +99,16 @@ public extension Creature.Types.FormatStyle {
         public func format(_ value: Creature.Types) -> AttributedString {
             var attributed = AttributedString()
 
+            if value.isHidden {
+                if let typeNote = value.typeNote {
+                    // FIXME: MARKUP:
+                    attributed += AttributedString(typeNote)
+                }
+
+                attributed.creature.types = value
+                return attributed
+            }
+
             if let swarmSize = value.swarmSize {
                 attributed +=
                     AttributedString(
@@ -127,6 +137,12 @@ public extension Creature.Types.FormatStyle {
             if let note = value.note {
                 attributed += " "
                 attributed += AttributedString(note)
+            }
+
+            if let typeNote = value.typeNote {
+                attributed += " "
+                // FIXME: MARKUP:
+                attributed += AttributedString(typeNote)
             }
 
             attributed.creature.types = value
