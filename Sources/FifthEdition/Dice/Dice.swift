@@ -17,6 +17,9 @@ public indirect enum Dice: Equatable, Hashable, Sendable {
     /// Dice to be rolled, with the number of dice given by the notation in `count`.
     case dice(Die, count: Dice = 1)
 
+    /// Function applied to the value of a notation.
+    case function(Function, Dice)
+
     /// Fixed number.
     case fixed(Double)
 
@@ -36,6 +39,29 @@ public indirect enum Dice: Equatable, Hashable, Sendable {
             .operation(.subtract, dice, .fixed(Double(-modifier)))
         } else {
             dice
+        }
+    }
+}
+
+public extension Dice {
+    /// Function applied to the value of a notation.
+    enum Function: String, CaseIterable, Equatable, Hashable, Sendable {
+        /// Rounds up to a whole number.
+        case ceiling = "ceil"
+
+        /// Rounds down to a whole number.
+        case floor
+
+        /// Rounds to the nearest whole number.
+        case round
+
+        /// Returns the result of the function on a value.
+        fileprivate func callAsFunction(_ value: Double) -> Double {
+            switch self {
+            case .ceiling: value.rounded(.up)
+            case .floor: value.rounded(.down)
+            case .round: value.rounded()
+            }
         }
     }
 }
@@ -161,7 +187,8 @@ extension Dice: Comparable {
 
     /// Returns whether this notation is ordered before another whose terms compare as equal.
     ///
-    /// Dice are ordered by die, then count, and before numbers; operations come last, in order of precedence.
+    /// Dice are ordered by die, then count, and before numbers; functions follow, and operations come last,
+    /// in order of precedence.
     ///
     /// - Parameter other: Notation to compare with.
     /// - Returns: `true` if this notation is ordered before `other`.
@@ -169,6 +196,8 @@ extension Dice: Comparable {
         switch (self, other) {
         case let (.dice(lhsDie, lhsCount), .dice(rhsDie, rhsCount)):
             if lhsDie != rhsDie { lhsDie < rhsDie } else { lhsCount < rhsCount }
+        case let (.function(lhsFunction, lhsValue), .function(rhsFunction, rhsValue)):
+            if lhsFunction != rhsFunction { lhsFunction.rawValue < rhsFunction.rawValue } else { lhsValue < rhsValue }
         case let (.fixed(lhsValue), .fixed(rhsValue)):
             lhsValue < rhsValue
         case let (.operation(lhsOperation, lhsLhs, lhsRhs), .operation(rhsOperation, rhsLhs, rhsRhs)):
@@ -179,7 +208,7 @@ extension Dice: Comparable {
             } else {
                 lhsRhs < rhsRhs
             }
-        case (.dice, _), (.fixed, .operation): true
+        case (.dice, _), (.fixed, .function), (.fixed, .operation), (.function, .operation): true
         default: false
         }
     }
@@ -200,6 +229,8 @@ extension Dice {
         switch self {
         case let .dice(die, count):
             "\(count.isFixed ? count.string : "(\(count.string))")d\(die.sides)"
+        case let .function(function, value):
+            "\(function.rawValue)(\(value.string))"
         case let .fixed(value):
             if let integer = Int(exactly: value) { "\(integer)" } else { "\(value)" }
         case let .operation(operation, lhs, rhs):
@@ -261,8 +292,8 @@ extension Dice {
             return notation
         }
 
-        /// Parses a notation of primary precedence, which is dice, a number, or a notation in parentheses, any of which
-        /// may have a sign.
+        /// Parses a notation of primary precedence, which is dice, a number, a function, or a notation in parentheses,
+        /// any of which may have a sign.
         ///
         /// Anything else has to be inside parentheses to be parsed here, which is what makes it bind more tightly
         /// than an operation.
@@ -271,9 +302,14 @@ extension Dice {
         private mutating func parsePrimary() -> Dice? {
             let isNegative = parseOperator(anyOf: "+-\u{2012}\u{2212}").map { $0 != "+" } ?? false
 
-            // A number or notation in parentheses is the count of dice when a die follows it.
+            // A number, function or notation in parentheses is the count of dice when a die follows it.
             var primary: Dice?
-            if remaining.first == "(" {
+            if let function = Function.allCases.first(where: { remaining.hasPrefix("\($0.rawValue)(") }) {
+                remaining.removeFirst(function.rawValue.count)
+
+                guard let notation = parseParentheses() else { return nil }
+                primary = .function(function, notation)
+            } else if remaining.first == "(" {
                 guard let notation = parseParentheses() else { return nil }
                 primary = notation
             } else if remaining.first?.isWholeNumber == true {
@@ -359,6 +395,8 @@ extension Dice: CustomStringConvertible {
         switch self {
         case let .dice(die, count):
             "\(count.isFixed ? "\(count)" : "(\(count))")\(die)"
+        case let .function(function, value):
+            "\(function.rawValue)(\(value))"
         case let .fixed(value):
             value.formatted(.number)
         case let .operation(operation, lhs, rhs):
@@ -396,6 +434,7 @@ extension Dice: Rollable {
         case let .dice(die, count):
             // A count that is not itself rolled is rounded towards zero, as it is when the dice are rolled.
             (count.rollsDice ? count.mean : count.mean.rounded(.towardZero)) * Double(die.sides + 1) / 2
+        case let .function(function, value): function(value.mean)
         case let .fixed(value): value
         case let .operation(operation, lhs, rhs): operation(lhs.mean, rhs.mean)
         }
@@ -415,6 +454,8 @@ extension Dice: Rollable {
             let lowerBound = min(counts.lowerBound, counts.lowerBound * die.sides)
             let upperBound = max(counts.upperBound, counts.upperBound * die.sides)
             return Double(lowerBound)...Double(upperBound)
+        case let .function(function, value):
+            return function(value.bounds.lowerBound)...function(value.bounds.upperBound)
         case let .fixed(value):
             return value...value
         case let .operation(operation, lhs, rhs):
@@ -445,6 +486,8 @@ extension Dice: Rollable {
             let rolledCount = count.roll(using: &generator)
             let total = (0..<abs(rolledCount)).reduce(0) { total, _ in total + die.roll(using: &generator) }
             return Double(rolledCount < 0 ? -total : total)
+        case let .function(function, value):
+            return function(value.value(using: &generator))
         case let .fixed(value):
             return value
         case let .operation(operation, lhs, rhs):
@@ -458,6 +501,11 @@ extension Dice {
     /// Whether the notation is dice to be rolled.
     var isDice: Bool {
         if case .dice = self { true } else { false }
+    }
+
+    /// Whether the notation is a function applied to another.
+    var isFunction: Bool {
+        if case .function = self { true } else { false }
     }
 
     /// Whether the notation is a fixed number.
@@ -486,6 +534,7 @@ extension Dice {
     private var rollsDice: Bool {
         switch self {
         case .dice: true
+        case let .function(_, value): value.rollsDice
         case .fixed: false
         case let .operation(_, lhs, rhs): lhs.rollsDice || rhs.rollsDice
         }

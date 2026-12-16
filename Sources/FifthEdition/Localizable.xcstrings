@@ -190,17 +190,26 @@
     "any non-lawful alignment" : {
       "comment" : "Alignment of a creature that may have any non-lawful alignment."
     },
+    "ceil(%@)" : {
+      "comment" : "A dice notation rounded up to a whole number. The argument is the formatted notation."
+    },
     "d%@" : {
       "comment" : "A string that describes a die roll. The argument is the value of the die, formatted as a number."
     },
     "equal to your walking speed" : {
       "comment" : "A speed that is the same as the walking speed of the character the creature accompanies."
     },
+    "floor(%@)" : {
+      "comment" : "A dice notation rounded down to a whole number. The argument is the formatted notation."
+    },
     "None" : {
       "comment" : "Challenge rating shown for a creature that has none."
     },
     "plus one of the following: %@" : {
       "comment" : "Skills of which a creature has one of its choice. The argument is the formatted list of skills and their modifiers."
+    },
+    "round(%@)" : {
+      "comment" : "A dice notation rounded to the nearest whole number. The argument is the formatted notation."
     },
     "swarm of %@ " : {
       "comment" : "Text placed before the type of a creature that is a swarm. The argument is the formatted size of the creatures in the swarm."
