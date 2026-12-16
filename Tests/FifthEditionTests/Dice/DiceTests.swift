@@ -62,6 +62,12 @@ struct DiceComparableTests {
         .dice(.d6) * 2,
         .dice(.d6) * 2 + 1,
         .dice(.d4) * 4,
+        .dice(.d20),
+        .dice(.d20, selection: .keepHighest(1)),
+        .dice(.d20, count: 2, selection: .dropHighest(1)),
+        .dice(.d20, count: 2, selection: .keepLowest(1)),
+        .dice(.d20, count: 2, selection: .dropLowest(1)),
+        .dice(.d20, count: 2, selection: .keepHighest(1)),
         .function(.ceiling, .dice(.d20)),
         .function(.floor, .dice(.d20)),
     ]
@@ -220,6 +226,20 @@ struct DiceDescriptionTests {
 
     @Test(arguments: variables)
     func `description returns variables`(dice: Dice, description: String) {
+        #expect(String(describing: dice) == description)
+    }
+
+    static let selections: [(Dice, String)] = [
+        (.dice(.d20, count: 2, selection: .dropHighest(1)), "2d20dh1"),
+        (.dice(.d6, count: 4, selection: .dropLowest(1)), "4d6dl1"),
+        (.dice(.d20, count: 2, selection: .keepHighest(1)), "2d20kh1"),
+        (.dice(.d20, count: 2, selection: .keepLowest(1)), "2d20kl1"),
+        (.dice(.d6, count: 4, selection: .keepHighest(3)) + 2, "4d6kh3 + 2"),
+        (.dice(.d6, count: .variable(.proficiencyBonus), selection: .dropLowest(1)), "(PB)d6dl1"),
+    ]
+
+    @Test(arguments: selections)
+    func `description returns selection`(dice: Dice, description: String) {
         #expect(String(describing: dice) == description)
     }
 }
@@ -492,6 +512,34 @@ struct DiceFormatStyleTests {
         let attributed = formatter.attributed.format(dice)
         #expect(String(attributed.characters) == formatted)
         #expect(attributed.dice == dice)
+    }
+
+    static let selections: [(Dice, String)] = [
+        (.dice(.d20, count: 2, selection: .dropHighest(1)), "2d20dh1"),
+        (.dice(.d6, count: 4, selection: .dropLowest(1)), "4d6dl1"),
+        (.dice(.d20, count: 2, selection: .keepHighest(1)), "2d20kh1"),
+        (.dice(.d20, count: 2, selection: .keepLowest(1)), "2d20kl1"),
+        (.dice(.d6, count: 4, selection: .keepHighest(3)) + 2, "4d6kh3 + 2"),
+        (.dice(.d6, count: .variable(.proficiencyBonus), selection: .dropLowest(1)), "(PB)d6dl1"),
+    ]
+
+    @Test(arguments: selections)
+    func `dice() formats selection`(dice: Dice, expected: String) {
+        let formatter = Dice.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(dice)
+        #expect(formatted == expected)
+
+        let attributed = formatter.attributed.format(dice)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.dice == dice)
+    }
+
+    @Test
+    func `dice() formats selection using locale`() {
+        let dice = Dice.dice(.d6, count: 2000, selection: .keepHighest(1000))
+
+        let formatter = Dice.FormatStyle().locale(Locale(identifier: "de_DE"))
+        #expect(formatter.format(dice) == "2.000d6kh1.000")
     }
 }
 
@@ -905,6 +953,60 @@ struct DiceInitStringTests {
         "1d6 + summonLevel",
     ])
     func `init(string:) returns nil for malformed prompt or unknown variable`(string: String) {
+        #expect(Dice(string: string) == nil)
+    }
+
+    static let selections: [(Dice, String)] = [
+        (.dice(.d20, count: 2, selection: .dropHighest(1)), "2d20dh1"),
+        (.dice(.d6, count: 4, selection: .dropLowest(1)), "4d6dl1"),
+        (.dice(.d20, count: 2, selection: .keepHighest(1)), "2d20kh1"),
+        (.dice(.d20, count: 2, selection: .keepLowest(1)), "2d20kl1"),
+        (.dice(.d6, count: 4, selection: .keepHighest(3)) + 2, "4d6kh3 + 2"),
+        (.dice(.d6, count: .variable(.proficiencyBonus), selection: .dropLowest(1)), "PBd6dl1"),
+        (.dice(.d20, count: 2, selection: .keepHighest(1)) * 2, "2d20kh1x2"),
+    ]
+
+    @Test(arguments: selections)
+    func `init(string:) with selection`(dice: Dice, string: String) {
+        #expect(Dice(string: string) == dice)
+    }
+
+    @Test
+    func `init(string:) keeps highest by default`() {
+        #expect(Dice(string: "2d20k1") == .dice(.d20, count: 2, selection: .keepHighest(1)))
+    }
+
+    @Test
+    func `init(string:) drops lowest by default`() {
+        #expect(Dice(string: "4d6d1") == .dice(.d6, count: 4, selection: .dropLowest(1)))
+    }
+
+    @Test(arguments: [
+        ("2d20dh", Dice.Selection.dropHighest(1)),
+        ("2d20dl", .dropLowest(1)),
+        ("2d20d", .dropLowest(1)),
+        ("2d20kh", .keepHighest(1)),
+        ("2d20kl", .keepLowest(1)),
+        ("2d20k", .keepHighest(1)),
+    ])
+    func `init(string:) selects one die by default`(string: String, selection: Dice.Selection) {
+        #expect(Dice(string: string) == .dice(.d20, count: 2, selection: selection))
+    }
+
+    @Test
+    func `init(string:) with selection and no count of dice`() {
+        #expect(Dice(string: "d20kh1") == .dice(.d20, selection: .keepHighest(1)))
+    }
+
+    @Test(arguments: [
+        "2d20 kh1",
+        "2d20h1",
+        "2d20kh1.5",
+        "2d20khl1",
+        "2kh1",
+        "kh1",
+    ])
+    func `init(string:) returns nil for malformed selection`(string: String) {
         #expect(Dice(string: string) == nil)
     }
 }
@@ -1411,6 +1513,83 @@ struct DiceRollableTests {
         let dice = Dice.dice(.d4, count: .variable(.summonSpellLevel) - 4) + 3
         #expect(dice.resolving([.summonSpellLevel: 6]).roll(using: &generator) == 11)
     }
+
+    static let selectionAverages: [(Dice, Int)] = [
+        (.dice(.d20, count: 2, selection: .dropHighest(1)), 7),
+        (.dice(.d20, count: 2, selection: .dropLowest(1)), 13),
+        (.dice(.d20, count: 2, selection: .keepHighest(1)), 13),
+        (.dice(.d20, count: 2, selection: .keepLowest(1)), 7),
+        (.dice(.d6, count: 4, selection: .dropLowest(1)), 12),
+        (.dice(.d6, count: 4, selection: .keepHighest(3)), 12),
+        (.dice(.d6, count: 3, selection: .keepLowest(2)), 5),
+        (.dice(.d8, count: 3, selection: .dropHighest(1)), 7),
+        (.dice(.d20, count: -2, selection: .keepHighest(1)), -13),
+        (.dice(.d20, count: 2, selection: .keepHighest(1)) + 5, 18),
+        (.dice(.d6, count: 4, selection: .keepHighest(3)) + .dice(.d6, count: 4, selection: .keepLowest(1)), 14),
+    ]
+
+    @Test(arguments: selectionAverages)
+    func `average of selection is average of dice kept`(dice: Dice, average: Int) {
+        #expect(dice.average == average)
+    }
+
+    @Test
+    func `average of selection of every die is average of dice`() {
+        #expect(Dice.dice(.d6, count: 2, selection: .keepHighest(5)).average == 7)
+        #expect(Dice.dice(.d6, count: 2, selection: .dropLowest(0)).average == 7)
+    }
+
+    @Test
+    func `average of selection of no dice is zero`() {
+        #expect(Dice.dice(.d6, count: 2, selection: .keepHighest(0)).average == 0)
+        #expect(Dice.dice(.d6, count: 2, selection: .dropLowest(5)).average == 0)
+    }
+
+    static let selectionRanges: [(Dice, ClosedRange<Int>)] = [
+        (.dice(.d20, count: 2, selection: .dropHighest(1)), 1...20),
+        (.dice(.d20, count: 2, selection: .keepHighest(1)), 1...20),
+        (.dice(.d6, count: 4, selection: .dropLowest(1)), 3...18),
+        (.dice(.d6, count: 4, selection: .keepLowest(3)), 3...18),
+        (.dice(.d6, count: 2, selection: .keepHighest(5)), 2...12),
+        (.dice(.d6, count: 2, selection: .dropLowest(5)), 0...0),
+        (.dice(.d20, count: -2, selection: .keepHighest(1)), -20...(-1)),
+        (.dice(.d6, count: .dice(.d4), selection: .dropLowest(1)), 0...18),
+    ]
+
+    @Test(arguments: selectionRanges)
+    func `range of selection is range of dice kept`(dice: Dice, range: ClosedRange<Int>) {
+        #expect(dice.range == range)
+    }
+
+    struct AlternatingRandomNumberGenerator: RandomNumberGenerator {
+        var isHighest = false
+
+        mutating func next() -> UInt64 {
+            isHighest.toggle()
+            return isHighest ? UInt64.max : 1
+        }
+    }
+
+    static let selectionRolls: [(Dice, Int)] = [
+        (.dice(.d6, count: 4), 14),
+        (.dice(.d6, count: 4, selection: .dropHighest(1)), 8),
+        (.dice(.d6, count: 4, selection: .dropLowest(1)), 13),
+        (.dice(.d6, count: 4, selection: .keepHighest(1)), 6),
+        (.dice(.d6, count: 4, selection: .keepHighest(3)), 13),
+        (.dice(.d6, count: 4, selection: .keepLowest(1)), 1),
+        (.dice(.d6, count: 4, selection: .keepLowest(3)), 8),
+        (.dice(.d20, count: 2, selection: .keepHighest(1)), 20),
+        (.dice(.d20, count: 2, selection: .keepLowest(1)), 1),
+        (.dice(.d20, count: -2, selection: .keepHighest(1)), -20),
+        (.dice(.d6, count: 2, selection: .keepHighest(5)), 7),
+        (.dice(.d6, count: 2, selection: .dropLowest(5)), 0),
+    ]
+
+    @Test(arguments: selectionRolls)
+    func `roll(using:) adds only the dice kept`(dice: Dice, roll: Int) {
+        var generator = AlternatingRandomNumberGenerator()
+        #expect(dice.roll(using: &generator) == roll)
+    }
 }
 
 struct DiceStringTests {
@@ -1537,6 +1716,21 @@ struct DiceStringTests {
         let dice = Dice.dice(.d6) + .variable(.prompt(prompt))
         #expect(dice.string == "1d6 + #$prompt_number:title=Enter +2,default=0,min=0,max=2$#")
     }
+
+    static let selections: [(Dice, String)] = [
+        (.dice(.d20, count: 2, selection: .dropHighest(1)), "2d20dh1"),
+        (.dice(.d6, count: 4, selection: .dropLowest(1)), "4d6dl1"),
+        (.dice(.d20, count: 2, selection: .keepHighest(1)), "2d20kh1"),
+        (.dice(.d20, count: 2, selection: .keepLowest(1)), "2d20kl1"),
+        (.dice(.d6, count: 4, selection: .keepHighest(3)) + 2, "4d6kh3 + 2"),
+        (.dice(.d6, count: .variable(.proficiencyBonus), selection: .dropLowest(1)), "(PB)d6dl1"),
+    ]
+
+    @Test(arguments: selections)
+    func `string returns selection`(dice: Dice, string: String) {
+        #expect(dice.string == string)
+        #expect(Dice(string: string) == dice)
+    }
 }
 
 struct DiceVariablesTests {
@@ -1569,5 +1763,12 @@ struct DiceVariablesTests {
         let dice = Dice.dice(.d8) + .variable(.proficiencyBonus) + .variable(.summonSpellLevel)
         #expect(dice.resolving([.summonSpellLevel: 6])
             == .dice(.d8) + .variable(.proficiencyBonus) + 6)
+    }
+
+    @Test
+    func `resolving(_:) keeps selection`() {
+        let dice = Dice.dice(.d6, count: .variable(.proficiencyBonus), selection: .dropLowest(1))
+        let resolved: Dice = dice.resolving([.proficiencyBonus: 4])
+        #expect(resolved == .dice(.d6, count: 4, selection: .dropLowest(1)))
     }
 }

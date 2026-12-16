@@ -15,7 +15,10 @@ import Foundation
 /// Notations can be built from the cases, or by combining them with operators, e.g. `.dice(.d6, count: 2) + 4`.
 public indirect enum Dice: Equatable, Hashable, Sendable {
     /// Dice to be rolled, with the number of dice given by the notation in `count`.
-    case dice(Die, count: Dice = 1)
+    ///
+    /// Only some of the dice rolled are added to the total when `selection` is given, e.g. the highest of two for
+    /// `.dice(.d20, count: 2, selection: .keepHighest(1))`.
+    case dice(Die, count: Dice = 1, selection: Selection? = nil)
 
     /// Function applied to the value of a notation.
     case function(Function, Dice)
@@ -174,6 +177,112 @@ extension Dice.Prompt {
 }
 
 public extension Dice {
+    /// Dice rolled that are added to the total, with the rest discarded.
+    ///
+    /// A selection of more dice than are rolled is of all of them.
+    enum Selection: Equatable, Hashable, Sendable {
+        /// Drops the given number of the highest dice rolled, e.g. `2d20dh1`.
+        case dropHighest(Int)
+
+        /// Drops the given number of the lowest dice rolled, e.g. `4d6dl1`.
+        case dropLowest(Int)
+
+        /// Keeps the given number of the highest dice rolled, e.g. `2d20kh1`.
+        case keepHighest(Int)
+
+        /// Keeps the given number of the lowest dice rolled, e.g. `2d20kl1`.
+        case keepLowest(Int)
+    }
+}
+
+extension Dice.Selection {
+    /// Returns the string representation of the selection.
+    var string: String {
+        switch self {
+        case let .dropHighest(count): "dh\(count)"
+        case let .dropLowest(count): "dl\(count)"
+        case let .keepHighest(count): "kh\(count)"
+        case let .keepLowest(count): "kl\(count)"
+        }
+    }
+
+    /// Whether the dice added to the total are the highest rolled, rather than the lowest.
+    fileprivate var keepsHighest: Bool {
+        switch self {
+        case .dropLowest, .keepHighest: true
+        case .dropHighest, .keepLowest: false
+        }
+    }
+
+    /// Returns the number of dice added to the total.
+    /// - Parameter count: Number of dice rolled.
+    fileprivate func keptCount(of count: Int) -> Int {
+        switch self {
+        case let .dropHighest(dropped), let .dropLowest(dropped): count - min(max(dropped, 0), count)
+        case let .keepHighest(kept), let .keepLowest(kept): min(max(kept, 0), count)
+        }
+    }
+
+    /// Returns the average total of the dice added.
+    ///
+    /// Each kept die adds one to the total for each value up to its own, so the total is the sum over each value
+    /// of the number of kept dice that rolled at least that value.
+    ///
+    /// - Parameters:
+    ///   - count: Number of dice rolled.
+    ///   - die: Die rolled.
+    fileprivate func mean(of count: Int, _ die: Die) -> Double {
+        let kept = keptCount(of: count)
+
+        // Keeping every die is the same as rolling them all, and exact.
+        if kept == count {
+            return Double(count) * Double(die.sides + 1) / 2
+        }
+
+        return (1...die.sides).reduce(0.0) { total, value in
+            // Chance of one die rolling at least the value.
+            let chance = Double(die.sides - value + 1) / Double(die.sides)
+            if chance == 1 {
+                return total + Double(kept)
+            }
+
+            return (0...count).reduce(total) { total, rolled in
+                // Chance of exactly this many dice rolling at least the value, from the binomial distribution.
+                let logChance = lgamma(Double(count + 1)) - lgamma(Double(rolled + 1))
+                    - lgamma(Double(count - rolled + 1))
+                    + Double(rolled) * log(chance) + Double(count - rolled) * log(1 - chance)
+                let keptRolled = if keepsHighest { min(kept, rolled) } else { max(kept - (count - rolled), 0) }
+                return total + Double(keptRolled) * exp(logChance)
+            }
+        }
+    }
+
+    /// Returns whether this selection is ordered before another, lowest dice before highest, then drop before
+    /// keep, then by the number of dice.
+    fileprivate func precedes(_ other: Self) -> Bool {
+        switch (self, other) {
+        case let (.dropHighest(lhs), .dropHighest(rhs)),
+             let (.dropLowest(lhs), .dropLowest(rhs)),
+             let (.keepHighest(lhs), .keepHighest(rhs)),
+             let (.keepLowest(lhs), .keepLowest(rhs)):
+            lhs < rhs
+        case (.dropHighest, _),
+             (.keepLowest, .dropLowest), (.keepLowest, .keepHighest),
+             (.dropLowest, .keepHighest):
+            true
+        default: false
+        }
+    }
+
+    /// Returns the dice added to the total.
+    /// - Parameter rolls: Value of each die rolled.
+    fileprivate func selecting(from rolls: [Int]) -> ArraySlice<Int> {
+        let kept = keptCount(of: rolls.count)
+        return keepsHighest ? rolls.sorted().suffix(kept) : rolls.sorted().prefix(kept)
+    }
+}
+
+public extension Dice {
     /// Value that is not known until the dice are rolled.
     enum Variable: Equatable, Hashable, Sendable {
         /// Proficiency Bonus of the roller.
@@ -223,7 +332,7 @@ public extension Dice {
     /// Variables the notation depends on.
     var variables: Set<Variable> {
         switch self {
-        case let .dice(_, count): count.variables
+        case let .dice(_, count, _): count.variables
         case let .function(_, value): value.variables
         case .fixed: []
         case let .operation(_, lhs, rhs): lhs.variables.union(rhs.variables)
@@ -239,8 +348,8 @@ public extension Dice {
     /// - Parameter values: Value of each variable to replace.
     func resolving(_ values: [Variable: Int]) -> Self {
         switch self {
-        case let .dice(die, count):
-            .dice(die, count: count.resolving(values))
+        case let .dice(die, count, selection):
+            .dice(die, count: count.resolving(values), selection: selection)
         case let .function(function, value):
             .function(function, value.resolving(values))
         case .fixed:
@@ -283,7 +392,7 @@ public extension Dice {
     /// anything else is subtracted from zero.
     static prefix func - (operand: Self) -> Self {
         switch operand {
-        case let .dice(die, .fixed(count)): .dice(die, count: .fixed(-count))
+        case let .dice(die, .fixed(count), selection): .dice(die, count: .fixed(-count), selection: selection)
         case let .fixed(value): .fixed(-value)
         default: .operation(.subtract, 0, operand)
         }
@@ -324,15 +433,23 @@ extension Dice: Comparable {
 
     /// Returns whether this notation is ordered before another whose terms compare as equal.
     ///
-    /// Dice are ordered by die, then count, and before numbers; variables and functions follow, and operations
-    /// come last, in order of precedence.
+    /// Dice are ordered by die, then count, then selection, and before numbers; variables and functions follow,
+    /// and operations come last, in order of precedence.
     ///
     /// - Parameter other: Notation to compare with.
     /// - Returns: `true` if this notation is ordered before `other`.
     private func precedesByStructure(_ other: Self) -> Bool {
         switch (self, other) {
-        case let (.dice(lhsDie, lhsCount), .dice(rhsDie, rhsCount)):
-            if lhsDie != rhsDie { lhsDie < rhsDie } else { lhsCount < rhsCount }
+        case let (.dice(lhsDie, lhsCount, lhsSelection), .dice(rhsDie, rhsCount, rhsSelection)):
+            if lhsDie != rhsDie {
+                lhsDie < rhsDie
+            } else if lhsCount != rhsCount {
+                lhsCount < rhsCount
+            } else if let lhsSelection, let rhsSelection {
+                lhsSelection.precedes(rhsSelection)
+            } else {
+                lhsSelection == nil && rhsSelection != nil
+            }
         case let (.function(lhsFunction, lhsValue), .function(rhsFunction, rhsValue)):
             if lhsFunction != rhsFunction { lhsFunction.rawValue < rhsFunction.rawValue } else { lhsValue < rhsValue }
         case let (.fixed(lhsValue), .fixed(rhsValue)):
@@ -370,8 +487,8 @@ extension Dice {
     /// Returns the string representation of the dice notation.
     var string: String {
         switch self {
-        case let .dice(die, count):
-            "\(count.isFixed ? count.string : "(\(count.string))")d\(die.sides)"
+        case let .dice(die, count, selection):
+            "\(count.isFixed ? count.string : "(\(count.string))")d\(die.sides)\(selection?.string ?? "")"
         case let .function(function, value):
             "\(function.rawValue)(\(value.string))"
         case let .fixed(value):
@@ -472,7 +589,7 @@ extension Dice {
                 remaining.removeFirst()
 
                 guard let die = Int(parseDigits()).flatMap(Die.init(sides:)) else { return nil }
-                primary = .dice(die, count: primary ?? 1)
+                primary = .dice(die, count: primary ?? 1, selection: parseSelection())
             }
 
             return primary.map { isNegative ? -$0 : $0 }
@@ -504,6 +621,31 @@ extension Dice {
             let prompt = Prompt(string: String(remaining[..<end.lowerBound]))
             remaining = remaining[end.upperBound...]
             return prompt
+        }
+
+        /// Parses a selection of the dice rolled, e.g. `kh1`, if one is next.
+        ///
+        /// Keep is of the highest dice and drop of the lowest unless `h` or `l` follows, and of one die unless a
+        /// number follows.
+        /// - Returns: The selection parsed, `nil` if one is not next.
+        private mutating func parseSelection() -> Selection? {
+            guard let rule = remaining.first, rule == "k" || rule == "d" else { return nil }
+            remaining.removeFirst()
+
+            let end = remaining.first.flatMap { $0 == "h" || $0 == "l" ? $0 : nil }
+            if end != nil {
+                remaining.removeFirst()
+            }
+
+            // A number too large for `Int` selects every die, as the largest `Int` does.
+            let digits = parseDigits()
+            let count = if digits.isEmpty { 1 } else { Int(digits) ?? .max }
+            return switch (rule, end ?? (rule == "k" ? "h" : "l")) {
+            case ("d", "h"): .dropHighest(count)
+            case ("d", _): .dropLowest(count)
+            case ("k", "h"): .keepHighest(count)
+            default: .keepLowest(count)
+            }
         }
 
         /// Parses one of a set of operator characters and the whitespace around it.
@@ -555,8 +697,8 @@ extension Dice {
 extension Dice: CustomStringConvertible {
     public var description: String {
         switch self {
-        case let .dice(die, count):
-            "\(count.isFixed ? "\(count)" : "(\(count))")\(die)"
+        case let .dice(die, count, selection):
+            "\(count.isFixed ? "\(count)" : "(\(count))")\(die)\(selection?.string ?? "")"
         case let .function(function, value):
             "\(function.rawValue)(\(value))"
         case let .fixed(value):
@@ -583,8 +725,8 @@ extension Dice: Rollable {
     ///
     /// The averages of the terms that roll dice are added before rounding towards zero, and the terms
     /// that roll no dice are then added, so that `2d6 + 1d8 + 3` is 14. Within a term the exact averages are used, so
-    /// that `1d6 × 10` is 35. A count of dice that is not a whole number is rounded towards zero, as it is
-    /// when rolled, so that `2.5d6` is 7.
+    /// that `1d6 × 10` is 35, and `2d20kh1` is 13. A count of dice that is not a whole number is rounded towards
+    /// zero, as it is when rolled, so that `2.5d6` is 7.
     public var average: Int {
         let (dice, modifiers) = terms.reduce((0.0, 0.0)) { partialResult, term in
             let mean = term.isSubtracted ? -term.notation.mean : term.notation.mean
@@ -600,13 +742,18 @@ extension Dice: Rollable {
     /// The average roll, before rounding.
     private var mean: Double {
         switch self {
-        case let .dice(die, count):
+        case let .dice(die, count, nil):
             // A count that is not itself rolled is rounded towards zero, as it is when the dice are rolled.
-            (count.rollsDice ? count.mean : count.mean.rounded(.towardZero)) * Double(die.sides + 1) / 2
-        case let .function(function, value): function(value.mean)
-        case let .fixed(value): value
-        case let .operation(operation, lhs, rhs): operation(lhs.mean, rhs.mean)
-        case let .variable(variable): variable.defaultValue
+            return (count.rollsDice ? count.mean : count.mean.rounded(.towardZero)) * Double(die.sides + 1) / 2
+        case let .dice(die, count, selection?):
+            // Only whole dice are rolled, so the average count is rounded towards zero.
+            let rolledCount = Int(roundingTowardZero: count.mean)
+            let mean = selection.mean(of: abs(rolledCount), die)
+            return rolledCount < 0 ? -mean : mean
+        case let .function(function, value): return function(value.mean)
+        case let .fixed(value): return value
+        case let .operation(operation, lhs, rhs): return operation(lhs.mean, rhs.mean)
+        case let .variable(variable): return variable.defaultValue
         }
     }
 
@@ -618,11 +765,15 @@ extension Dice: Rollable {
     /// The range of possible rolls, before rounding.
     private var bounds: ClosedRange<Double> {
         switch self {
-        case let .dice(die, count):
-            // Only whole dice are rolled, so the count is taken from its rounded `range` and not its `bounds`.
-            let counts = count.range
-            let lowerBound = min(counts.lowerBound, counts.lowerBound * die.sides)
-            let upperBound = max(counts.upperBound, counts.upperBound * die.sides)
+        case let .dice(die, count, selection):
+            // Only whole dice are rolled, so the count is taken from its rounded `range` and not its `bounds`, and
+            // only those added to the total are counted.
+            let counts = [count.range.lowerBound, count.range.upperBound].map { rolled in
+                let kept = selection?.keptCount(of: abs(rolled)) ?? abs(rolled)
+                return rolled < 0 ? -kept : kept
+            }
+            let lowerBound = min(counts[0], counts[0] * die.sides)
+            let upperBound = max(counts[1], counts[1] * die.sides)
             return Double(lowerBound)...Double(upperBound)
         case let .function(function, value):
             return function(value.bounds.lowerBound)...function(value.bounds.upperBound)
@@ -654,9 +805,10 @@ extension Dice: Rollable {
     /// Returns a random roll, before rounding.
     private func value(using generator: inout some RandomNumberGenerator) -> Double {
         switch self {
-        case let .dice(die, count):
+        case let .dice(die, count, selection):
             let rolledCount = count.roll(using: &generator)
-            let total = (0..<abs(rolledCount)).reduce(0) { total, _ in total + die.roll(using: &generator) }
+            let rolls = (0..<abs(rolledCount)).map { _ in die.roll(using: &generator) }
+            let total = (selection?.selecting(from: rolls) ?? rolls[...]).reduce(0, +)
             return Double(rolledCount < 0 ? -total : total)
         case let .function(function, value):
             return function(value.value(using: &generator))
@@ -780,7 +932,11 @@ extension Dice {
 
 private extension Int {
     /// Creates an integer from a value rounded towards zero, or the nearest representable integer.
+    ///
+    /// A value that differs from a whole number only by the error of floating-point arithmetic is that number.
     init(roundingTowardZero value: Double) {
-        self = Int(exactly: value.rounded(.towardZero)) ?? (value < 0 ? .min : .max)
+        let nearest = value.rounded()
+        let whole = abs(value - nearest) < 1e-9 ? nearest : value.rounded(.towardZero)
+        self = Int(exactly: whole) ?? (value < 0 ? .min : .max)
     }
 }
