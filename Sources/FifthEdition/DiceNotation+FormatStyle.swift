@@ -55,7 +55,7 @@ public extension Die.FormatStyle {
         /// Formats a value, using this style.
         public func format(_ value: Die) -> AttributedString {
             var attributed = AttributedString(
-                localized: "d\(value.rawValue, format: .number.attributed)",
+                localized: "d\(value.sides, format: .number.attributed)",
                 bundle: .module,
                 locale: style.locale,
             )
