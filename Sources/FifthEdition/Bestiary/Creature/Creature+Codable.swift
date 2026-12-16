@@ -277,7 +277,9 @@ extension Creature: Codable {
         languageTags = try container.decodeIfPresent(Set<LanguageTag>.self,
                                                      forKey: .languageTags,
                                                      configuration: .tag) ?? []
-        senseTags = try container.decodeIfPresent(Set<FifthEdition.Sense>.self, forKey: .senseTags) ?? []
+        senseTags = try container.decodeIfPresent(Set<FifthEdition.Sense>.self,
+                                                  forKey: .senseTags,
+                                                  configuration: .tag) ?? []
         spellcastingTags = try container.decodeIfPresent(Set<SpellcastingTag>.self,
                                                          forKey: .spellcastingTags,
                                                          configuration: .tag) ?? []
@@ -445,7 +447,9 @@ extension Creature: Codable {
         try container.encodeIfPresent(!languageTags.isEmpty ? languageTags : nil,
                                       forKey: .languageTags,
                                       configuration: .tag)
-        try container.encodeIfPresent(!senseTags.isEmpty ? senseTags : nil, forKey: .senseTags)
+        try container.encodeIfPresent(!senseTags.isEmpty ? senseTags : nil,
+                                      forKey: .senseTags,
+                                      configuration: .tag)
         try container.encodeIfPresent(!spellcastingTags.isEmpty ? spellcastingTags : nil,
                                       forKey: .spellcastingTags,
                                       configuration: .tag)

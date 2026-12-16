@@ -31,12 +31,22 @@ struct CreatureSenseCodableTests {
     }
 
     @Test
-    func `Creature sense encodes special`() throws {
+    func `Creature sense encodes unknown sense`() throws {
         try testCodable(
             json: """
             "custardsense 60 ft."
             """,
-            value: Creature.Sense.special("custardsense 60 ft."),
+            value: Creature.Sense.sense(Sense(rawValue: "custardsense"), range: 60),
+        )
+    }
+
+    @Test
+    func `Creature sense encodes special`() throws {
+        try testCodable(
+            json: """
+            "can smell custard"
+            """,
+            value: Creature.Sense.special("can smell custard"),
         )
     }
 }
@@ -155,11 +165,11 @@ struct CreatureSenseFormatStyleTests {
 
     @Test
     func `sense() formats special`() {
-        let creatureSense = Creature.Sense.special("custardsense 60 ft.")
+        let creatureSense = Creature.Sense.special("can smell custard")
 
         let formatter = Creature.Sense.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(creatureSense)
-        #expect(formatted == "custardsense 60 ft.")
+        #expect(formatted == "can smell custard")
 
         let attributed = formatter.attributed.format(creatureSense)
         #expect(String(attributed.characters) == formatted)
@@ -211,9 +221,15 @@ struct CreatureSenseInitTests {
     }
 
     @Test
-    func `init(string:) parses unknown text as special`() {
+    func `init(string:) parses unknown sense with range`() {
         let creatureSense = Creature.Sense(string: "custardsense 60 ft.")
-        #expect(creatureSense == .special("custardsense 60 ft."))
+        #expect(creatureSense == .sense(Sense(rawValue: "custardsense"), range: 60))
+    }
+
+    @Test
+    func `init(string:) parses unknown text as special`() {
+        let creatureSense = Creature.Sense(string: "can smell custard")
+        #expect(creatureSense == .special("can smell custard"))
     }
 
     @Test
@@ -238,7 +254,13 @@ struct CreatureSenseStringTests {
 
     @Test
     func `string returns special`() {
-        let creatureSense = Creature.Sense.special("custardsense 60 ft.")
+        let creatureSense = Creature.Sense.special("can smell custard")
+        #expect(creatureSense.string == "can smell custard")
+    }
+
+    @Test
+    func `string returns unknown sense and range`() {
+        let creatureSense = Creature.Sense.sense(Sense(rawValue: "custardsense"), range: 60)
         #expect(creatureSense.string == "custardsense 60 ft.")
     }
 }

@@ -102,12 +102,15 @@ public struct Language: CaseIterable, Codable, Equatable, Hashable, Sendable {
 /// Sense.
 ///
 /// Some creatures have special senses that help them perceive things in certain situations
-public enum Sense: String, CaseIterable, Sendable {
-    case blindsight
-    case darkvision
-    case superiorDarkvision = "superior darkvision"
-    case tremorsense
-    case truesight
+@RawRepresentableOptions
+public struct Sense: CaseIterable, Codable, Equatable, Hashable, Sendable {
+    private enum Options: String {
+        case blindsight
+        case darkvision
+        case superiorDarkvision = "superior darkvision"
+        case tremorsense
+        case truesight
+    }
 }
 
 /// Telepathic range.

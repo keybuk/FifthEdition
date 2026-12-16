@@ -13,7 +13,7 @@ extension Creature.Sense {
     /// - Returns: The parsed sense.
     init(string: String) {
         let senseRegex = Regex {
-            TryCapture {
+            Capture {
                 OneOrMore(.word)
             } transform: { match in
                 Sense(rawValue: String(match).lowercased())

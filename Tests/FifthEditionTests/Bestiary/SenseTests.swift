@@ -196,14 +196,44 @@ struct SenseCodableTests {
         (.truesight, "U"),
     ]
 
+    @Test(arguments: Sense.allCases)
+    func `Sense encodes as rawValue`(sense: Sense) throws {
+        try testCodable(
+            json: """
+            "\(sense.rawValue)"
+            """,
+            value: sense,
+        )
+    }
+
+    @Test
+    func `Unknown sense is encoded as rawValue`() throws {
+        try testCodable(
+            json: """
+            "custardsense"
+            """,
+            value: Sense(rawValue: "custardsense"),
+        )
+    }
+
     @Test(arguments: expectedCoding)
-    func `Sense encodes as string`(sense: Sense, codingValue: String) throws {
+    func `Sense encodes as tag`(sense: Sense, codingValue: String) throws {
         try testCodable(
             json: """
             "\(codingValue)"
             """,
             value: sense,
+            configuration: .tag,
         )
+    }
+
+    @Test
+    func `Unknown sense tag throws`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Sense.self, from: Data("""
+            "X"
+            """.utf8), configuration: .tag)
+        }
     }
 }
 
