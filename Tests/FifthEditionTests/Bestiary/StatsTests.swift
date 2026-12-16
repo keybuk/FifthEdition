@@ -348,7 +348,7 @@ struct HitPointsCodableTests {
                 "average": 12
             }
             """,
-            value: HitPoints.hp(DiceNotation(.d8, count: 2, modifier: 3)),
+            value: HitPoints.hp(.dice(.d8, count: 2) + 3),
         )
     }
 
@@ -361,7 +361,7 @@ struct HitPointsCodableTests {
                 "average": 14
             }
             """,
-            value: HitPoints.hp(DiceNotation(.d8, count: 2, modifier: 3), given: 14),
+            value: HitPoints.hp(.dice(.d8, count: 2) + 3, given: 14),
         )
     }
 
@@ -400,7 +400,7 @@ struct HitPointsCodableTests {
                 "isTemporary": true
             }
             """,
-            value: HitPoints.hp(DiceNotation(.d8, count: 2, modifier: 3), isTemporary: true),
+            value: HitPoints.hp(.dice(.d8, count: 2) + 3, isTemporary: true),
         )
     }
 
@@ -421,14 +421,14 @@ struct HitPointsCodableTests {
 struct HitPointsComparableTests {
     @Test
     func `hp(:_) compare by average`() {
-        #expect(HitPoints.hp(DiceNotation(.d6, count: 4, modifier: 10))
-            < HitPoints.hp(DiceNotation(.d8, count: 4, modifier: 10)))
+        #expect(HitPoints.hp(.dice(.d6, count: 4) + 10)
+            < HitPoints.hp(.dice(.d8, count: 4) + 10))
     }
 
     @Test
     func `hp(:_) compare by average uses given`() {
-        #expect(HitPoints.hp(DiceNotation(.d6, count: 4, modifier: 10), given: 14)
-            < HitPoints.hp(DiceNotation(.d6, count: 4, modifier: 10)))
+        #expect(HitPoints.hp(.dice(.d6, count: 4) + 10, given: 14)
+            < HitPoints.hp(.dice(.d6, count: 4) + 10))
     }
 
     @Test
@@ -438,26 +438,26 @@ struct HitPointsComparableTests {
 
     @Test
     func `hp(:_) compare to other(:_) by average`() {
-        #expect(HitPoints.hp(DiceNotation(.d6, count: 4, modifier: 10))
+        #expect(HitPoints.hp(.dice(.d6, count: 4) + 10)
             < HitPoints.other(25, formula: "coin toss"))
     }
 
     @Test
     func `hp(:_) compare to other(:_) by given average`() {
-        #expect(HitPoints.hp(DiceNotation(.d6, count: 4, modifier: 10), given: 14)
+        #expect(HitPoints.hp(.dice(.d6, count: 4) + 10, given: 14)
             < HitPoints.other(15, formula: "coin toss"))
     }
 
     @Test
     func `other(:_) compare to hp(:_) by average`() {
         #expect(HitPoints.other(20, formula: "coin toss") <
-            HitPoints.hp(DiceNotation(.d6, count: 4, modifier: 10)))
+            HitPoints.hp(.dice(.d6, count: 4) + 10))
     }
 
     @Test
     func `other(:_) compare to hp(:_) by given average`() {
         #expect(HitPoints.other(10, formula: "coin toss") <
-            HitPoints.hp(DiceNotation(.d6, count: 4, modifier: 10), given: 14))
+            HitPoints.hp(.dice(.d6, count: 4) + 10, given: 14))
     }
 
     @Test
@@ -467,7 +467,7 @@ struct HitPointsComparableTests {
 
     @Test
     func `hp(:_) compares less than special(:_)`() {
-        #expect(HitPoints.hp(DiceNotation(.d6, count: 4, modifier: 10)) < HitPoints.special("1"))
+        #expect(HitPoints.hp(.dice(.d6, count: 4) + 10) < HitPoints.special("1"))
     }
 
     @Test
@@ -477,15 +477,15 @@ struct HitPointsComparableTests {
 
     static let ordered: [HitPoints] = [
         .other(10, formula: "coin toss"),
-        .hp(DiceNotation(.d6, count: 4, modifier: 10), given: 14),
-        .hp(DiceNotation(.d6, count: 4, modifier: 10), given: 14, isTemporary: true),
+        .hp(.dice(.d6, count: 4) + 10, given: 14),
+        .hp(.dice(.d6, count: 4) + 10, given: 14, isTemporary: true),
         .other(14, formula: "coin toss"),
         .other(14, formula: "coin toss", isTemporary: true),
         .other(14, formula: "dice roll"),
-        .hp(DiceNotation(.d6, count: 4, modifier: 10)),
-        .hp(DiceNotation(.d8, count: 4, modifier: 6)),
+        .hp(.dice(.d6, count: 4) + 10),
+        .hp(.dice(.d8, count: 4) + 6),
         .other(24, formula: "coin toss"),
-        .hp(DiceNotation(.d8, count: 4, modifier: 10)),
+        .hp(.dice(.d8, count: 4) + 10),
         .special("a"),
         .special("a", isTemporary: true),
         .special("b"),
@@ -524,7 +524,7 @@ struct HitPointsFormatStyleTests {
 
     @Test
     func `hitPoints() formats notation and typical average`() throws {
-        let notation = DiceNotation(.d12, count: 19, modifier: 133)
+        let notation = Dice.dice(.d12, count: 19) + 133
         let hitPoints = HitPoints.hp(notation)
 
         let formatter = HitPoints.FormatStyle().locale(Self.locale)
@@ -536,12 +536,12 @@ struct HitPointsFormatStyleTests {
         #expect(attributed.hitPoints == hitPoints)
 
         let range = try #require(attributed.range(of: "19d12 + 133"))
-        #expect(attributed[range].diceNotation == notation)
+        #expect(attributed[range].dice == notation)
     }
 
     @Test
     func `hitPoints() formats notation and given average`() throws {
-        let notation = DiceNotation(.d12, count: 19, modifier: 133)
+        let notation = Dice.dice(.d12, count: 19) + 133
         let hitPoints = HitPoints.hp(notation, given: 128)
 
         let formatter = HitPoints.FormatStyle().locale(Self.locale)
@@ -553,7 +553,7 @@ struct HitPointsFormatStyleTests {
         #expect(attributed.hitPoints == hitPoints)
 
         let range = try #require(attributed.range(of: "19d12 + 133"))
-        #expect(attributed[range].diceNotation == notation)
+        #expect(attributed[range].dice == notation)
     }
 
     @Test
@@ -587,7 +587,7 @@ struct HitPointsInitTests {
     @Test
     func `init(stringLiteral:) sets hp when parseable`() {
         let hitPoints: HitPoints = "4d6 + 10"
-        #expect(hitPoints == .hp(DiceNotation(.d6, count: 4, modifier: 10)))
+        #expect(hitPoints == .hp(.dice(.d6, count: 4) + 10))
     }
 
     @Test
@@ -600,7 +600,7 @@ struct HitPointsInitTests {
 struct HitPointsIsTemporaryTests {
     @Test(arguments: [false, true])
     func `isTemporary returns hp value`(isTemporary: Bool) {
-        let hitPoints = HitPoints.hp(DiceNotation(.d8, count: 2, modifier: 3), isTemporary: isTemporary)
+        let hitPoints = HitPoints.hp(.dice(.d8, count: 2) + 3, isTemporary: isTemporary)
         #expect(hitPoints.isTemporary == isTemporary)
     }
 

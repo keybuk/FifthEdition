@@ -196,9 +196,9 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     /// Hit Points.
     ///
-    /// Hit Points represent durability and the will to live, usually provided as a ``DiceNotation`` formula given in
+    /// Hit Points represent durability and the will to live, usually provided as a ``Dice`` formula given in
     /// the associated value of ``HitPoints/hp(_:given:)``. The `given` associated value is `nil` if the creature's hit
-    /// points matches the ``DiceNotation/average``, otherwise provides the actual hit points value.
+    /// points matches the ``Dice/average``, otherwise provides the actual hit points value.
     ///
     /// In the event the formula is not parseable, the average and formula are given in the associated values of
     /// ``HitPoints/other(_:formula:)``.
@@ -568,8 +568,8 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     /// Expendable resources.
     ///
-    /// Usually provided as a ``DiceNotation`` formula given in the associated value of ``Resource/resource(_:value:)``.
-    /// The `value` associated value is `nil` if the initial value matches the ``DiceNotation/average``, otherwise
+    /// Usually provided as a ``Dice`` formula given in the associated value of ``Resource/resource(_:value:)``.
+    /// The `value` associated value is `nil` if the initial value matches the ``Dice/average``, otherwise
     /// provides the initial value.
     ///
     /// In the event the formula is not parseable, or only a value is given, the value and formula are given in the

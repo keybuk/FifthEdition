@@ -83,9 +83,9 @@ extension ArmorClass: Comparable {
 
 /// Hit points.
 ///
-/// Hit Points represent durability and the will to live, usually provided as a ``DiceNotation`` formula given in
+/// Hit Points represent durability and the will to live, usually provided as a ``Dice`` formula given in
 /// the associated value of ``hp(_:given:isTemporary:)``. The `given` associated value is `nil` if the creature's hit
-/// points matches the ``DiceNotation/average``, otherwise provides the actual hit points value.
+/// points matches the ``Dice/average``, otherwise provides the actual hit points value.
 ///
 /// In the event the formula is not parseable, the average and formula are given in the associated values of
 /// ``other(_:formula:isTemporary:)``.
@@ -98,7 +98,7 @@ extension ArmorClass: Comparable {
 ///
 /// The text of ``special(_:isTemporary:)`` may contain inline markup, see <doc:Markup>.
 public enum HitPoints: Equatable, Hashable, Sendable {
-    case hp(DiceNotation, given: Int? = nil, isTemporary: Bool = false)
+    case hp(Dice, given: Int? = nil, isTemporary: Bool = false)
     case other(Int, formula: String, isTemporary: Bool = false)
     case special(String, isTemporary: Bool = false)
 }
@@ -106,10 +106,10 @@ public enum HitPoints: Equatable, Hashable, Sendable {
 extension HitPoints: ExpressibleByStringLiteral {
     /// Initialize from a string literal.
     ///
-    /// Sets ``hp(_:given:)`` when `value` is parseable as a ``DiceNotation``, otherwise sets ``special(_:)``.
+    /// Sets ``hp(_:given:)`` when `value` is parseable as a ``Dice`` formula, otherwise sets ``special(_:)``.
     public init(stringLiteral value: String) {
-        if let diceNotation = DiceNotation(string: value) {
-            self = .hp(diceNotation)
+        if let dice = Dice(string: value) {
+            self = .hp(dice)
         } else {
             self = .special(value)
         }

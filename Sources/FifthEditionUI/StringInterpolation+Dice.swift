@@ -1,5 +1,5 @@
 //
-//  StringInterpolation+DiceNotation.swift
+//  StringInterpolation+Dice.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 6/14/26.
@@ -24,22 +24,12 @@ public extension LocalizedStringKey.StringInterpolation {
 
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ dice: Dice) {
-        appendInterpolation(dice, format: .dice().attributed)
+        appendInterpolation(dice, format: .dice.attributed)
     }
 
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ dice: Dice, format: Dice.FormatStyle) {
         appendInterpolation(dice, format: format.attributed)
-    }
-
-    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
-    mutating func appendInterpolation(_ diceNotation: DiceNotation) {
-        appendInterpolation(diceNotation, format: .diceNotation.attributed)
-    }
-
-    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
-    mutating func appendInterpolation(_ diceNotation: DiceNotation, format: DiceNotation.FormatStyle) {
-        appendInterpolation(diceNotation, format: format.attributed)
     }
 }
 
@@ -54,13 +44,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text(verbatim: "Dice")
                 .font(.headline)
                 .padding(.top, 8)
-            Text("\(Dice.die(.d8, count: 2))")
-            Text("\(Dice.modifier(5))")
-
-            Text(verbatim: "DiceNotation")
-                .font(.headline)
-                .padding(.top, 8)
-            Text("\(DiceNotation(.d6, count: 4, modifier: 10))")
+            Text("\(Dice(.d6, count: 4, modifier: 10))")
         }
     }
     .padding()

@@ -157,11 +157,6 @@ public extension AttributeScopes {
             public static let name = "Dice"
         }
 
-        public enum DiceNotationAttribute: AttributedStringKey {
-            public typealias Value = DiceNotation
-            public static let name = "DiceNotation"
-        }
-
         public enum DieAttribute: AttributedStringKey {
             public typealias Value = Die
             public static let name = "Die"
@@ -333,7 +328,6 @@ public extension AttributeScopes {
         public let creatureType: CreatureTypeAttribute
         public let damage: DamageAttribute
         public let dice: DiceAttribute
-        public let diceNotation: DiceNotationAttribute
         public let die: DieAttribute
         public let difficultyClass: DifficultyClassAttribute
         public let experiencePoints: ExperiencePointsAttribute

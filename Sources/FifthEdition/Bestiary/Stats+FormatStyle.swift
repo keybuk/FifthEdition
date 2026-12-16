@@ -235,7 +235,7 @@ public extension HitPoints.FormatStyle {
             var attributed = switch value {
             case let .hp(notation, given, _):
                 AttributedString(
-                    localized: "\(given ?? notation.average, format: .number.attributed) (\(notation, format: .diceNotation.attributed))",
+                    localized: "\(given ?? notation.average, format: .number.attributed) (\(notation, format: .dice.attributed))",
                     bundle: .module,
                     locale: style.locale,
                 )

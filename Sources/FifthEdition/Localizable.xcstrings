@@ -40,7 +40,7 @@
       "comment" : "A formatted value on its own. The argument is the formatted value."
     },
     "%@ - %@" : {
-      "comment" : "A string that represents a die roll with a negative modifier. The first argument is the formatted die. The second argument is the modifier.",
+      "comment" : "A dice notation subtracting one notation from another. The first argument is the formatted notation subtracted from. The second argument is the formatted notation to subtract.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -84,7 +84,7 @@
       }
     },
     "%@ + %@" : {
-      "comment" : "A string that represents a die roll with a positive modifier. The first argument is the formatted die. The second argument is the modifier.",
+      "comment" : "A dice notation adding two notations. Each argument is one of the formatted notations.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -113,7 +113,7 @@
       "comment" : "A sidekick's level capitalized. The argument is the level formatted as an ordinal number."
     },
     "%@%@" : {
-      "comment" : "A string that represents a die roll. The first argument is the number of times the die is rolled. The second argument is the formatted die.",
+      "comment" : "A string that represents a die roll. The first argument is the formatted number of times the die is rolled. The second argument is the formatted die.",
       "localizations" : {
         "en" : {
           "stringUnit" : {

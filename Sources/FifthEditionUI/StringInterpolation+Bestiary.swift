@@ -501,7 +501,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text(verbatim: "HitPoints")
                 .font(.headline)
                 .padding(.top, 8)
-            Text("\(HitPoints.hp(DiceNotation(.d6, count: 4, modifier: 10)))")
+            Text("\(HitPoints.hp(Dice(.d6, count: 4, modifier: 10)))")
 
             Text(verbatim: "Movement")
                 .font(.headline)

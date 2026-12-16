@@ -207,7 +207,7 @@ public extension Resource.FormatStyle {
             var attributed = switch value {
             case let .resource(notation, value):
                 AttributedString(
-                    localized: "\(value ?? notation.average, format: .number.attributed) (\(notation, format: .diceNotation.attributed))",
+                    localized: "\(value ?? notation.average, format: .number.attributed) (\(notation, format: .dice.attributed))",
                     bundle: .module,
                     locale: style.locale,
                 )

@@ -22,8 +22,8 @@ extension Creature.Resources: Codable {
             let value = try container.decode(Int.self, forKey: .value)
 
             if let formula = try container.decodeIfPresent(String.self, forKey: .formula) {
-                if let diceNotation = DiceNotation(string: formula) {
-                    resources[name] = .resource(diceNotation, value: value != diceNotation.average ? value : nil)
+                if let dice = Dice(string: formula) {
+                    resources[name] = .resource(dice, value: value != dice.average ? value : nil)
                 } else {
                     resources[name] = .value(value, formula: formula)
                 }
@@ -39,9 +39,9 @@ extension Creature.Resources: Codable {
             var container = arrayContainer.nestedContainer(keyedBy: CodingKeys.self)
             try container.encode(name, forKey: .name)
             switch resource {
-            case let .resource(diceNotation, value):
-                try container.encode(value ?? diceNotation.average, forKey: .value)
-                try container.encode(diceNotation, forKey: .formula)
+            case let .resource(dice, value):
+                try container.encode(value ?? dice.average, forKey: .value)
+                try container.encode(dice, forKey: .formula)
             case let .value(value, formula: formula):
                 try container.encode(value, forKey: .value)
                 try container.encodeIfPresent(formula, forKey: .formula)
