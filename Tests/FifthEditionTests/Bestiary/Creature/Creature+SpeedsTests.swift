@@ -492,6 +492,32 @@ struct CreatureSpeedsFormatStyleTests {
         range = try #require(attributed.range(of: "40 ft."))
         #expect(try attributed[range].speed == #require(speeds[.fly]?[0]))
     }
+
+    @Test
+    func `speeds() formats varies capitalized`() {
+        let speeds = Creature.Speeds.varies
+
+        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "Varies")
+
+        let attributed = formatter.attributed.format(speeds)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.speeds == speeds)
+    }
+
+    @Test
+    func `speeds(case:) formats varies lowercased`() {
+        let speeds = Creature.Speeds.varies
+
+        let formatter = Creature.Speeds.FormatStyle(case: .lowercased).locale(Self.locale)
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "varies")
+
+        let attributed = formatter.attributed.format(speeds)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.speeds == speeds)
+    }
 }
 
 struct CreatureSpeedsInitTests {

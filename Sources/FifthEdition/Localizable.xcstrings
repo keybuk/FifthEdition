@@ -198,6 +198,12 @@
     "understands %@ but can't speak them" : {
       "comment" : "Several languages a creature understands but can't speak, when it speaks others. The argument is the formatted list of languages."
     },
+    "varies" : {
+      "comment" : "The speed of a creature whose speed varies, in lowercase."
+    },
+    "Varies" : {
+      "comment" : "The speed of a creature whose speed varies, capitalized."
+    },
     "XP %@" : {
       "comment" : "Experience points of a challenge. The argument is the formatted experience points."
     }

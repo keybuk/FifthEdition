@@ -55,6 +55,16 @@ public extension Creature.Speeds.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Creature.Speeds) -> AttributedString {
+            if value.varies {
+                var attributed = switch style.movement.case {
+                case .capitalized: AttributedString(localized: "Varies", bundle: .module, locale: style.locale)
+                case .lowercased: AttributedString(localized: "varies", bundle: .module, locale: style.locale)
+                }
+
+                attributed.creature.speeds = value
+                return attributed
+            }
+
             var attributedSpeeds = value.speeds
                 .filter { !value.hidden.contains($0.key) }
                 .sorted { $0.key < $1.key }
