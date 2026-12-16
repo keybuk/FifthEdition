@@ -652,6 +652,51 @@ struct CreatureAlignmentsFormatStyleTests {
         #expect(attributed[range].creature.alignment == alignments.alignments[1])
         #expect(attributed[range].alignment == .chaoticEvil)
     }
+
+    @Test
+    func `alignments() formats capitalized prefix`() {
+        let alignments = Creature.Alignments(.lawfulNeutral, prefix: "typically ")
+
+        let formatter = Creature.Alignments.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(alignments)
+        #expect(formatted == "Typically Lawful Neutral")
+
+        let attributed = formatter.attributed.format(alignments)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.alignments == alignments)
+    }
+
+    @Test
+    func `alignments() formats markup in capitalized prefix`() throws {
+        let alignments = Creature.Alignments(.lawfulNeutral, prefix: "{@i typically} ")
+
+        let formatter = Creature.Alignments.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(alignments)
+        #expect(formatted == "Typically Lawful Neutral")
+
+        let attributed = formatter.attributed.format(alignments)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.alignments == alignments)
+
+        let range = try #require(attributed.range(of: "Typically"))
+        #expect(attributed[range].inlinePresentationIntent == .emphasized)
+    }
+
+    @Test
+    func `alignments(case:) formats markup in lowercased prefix`() throws {
+        let alignments = Creature.Alignments(.lawfulNeutral, prefix: "{@i Typically} ")
+
+        let formatter = Creature.Alignments.FormatStyle(case: .lowercased).locale(Self.locale)
+        let formatted = formatter.format(alignments)
+        #expect(formatted == "typically lawful neutral")
+
+        let attributed = formatter.attributed.format(alignments)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.alignments == alignments)
+
+        let range = try #require(attributed.range(of: "typically"))
+        #expect(attributed[range].inlinePresentationIntent == .emphasized)
+    }
 }
 
 struct CreatureAlignmentsInitTests {

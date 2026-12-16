@@ -210,6 +210,27 @@ struct ArmorClassFormatStyleTests {
     }
 
     @Test
+    func `armorClass() formats markup in from and condition`() throws {
+        let armorClass = ArmorClass.ac(15,
+                                       from: ["{@item studded leather armor|PHB}"],
+                                       condition: "with {@spell mage armor}")
+
+        let formatter = ArmorClass.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(armorClass)
+        #expect(formatted == "15 (studded leather armor) with mage armor")
+
+        let attributed = formatter.attributed.format(armorClass)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.armorClass == armorClass)
+
+        let itemRange = try #require(attributed.range(of: "studded leather armor"))
+        #expect(attributed[itemRange].reference == .content(.item, name: "studded leather armor", source: "PHB"))
+
+        let spellRange = try #require(attributed.range(of: "mage armor"))
+        #expect(attributed[spellRange].reference == .content(.spell, name: "mage armor", source: nil))
+    }
+
+    @Test
     func `armorClass() formats from and condition`() {
         let armorClass = ArmorClass.ac(11, from: ["natural armor"], condition: "plus 1 for each coven member")
 
@@ -807,6 +828,22 @@ struct SpeedFormatStyleTests {
         let attributed = formatter.attributed.format(speed)
         #expect(String(attributed.characters) == formatted)
         #expect(attributed.speed == speed)
+    }
+
+    @Test
+    func `speed() formats markup in condition`() throws {
+        let speed = Speed.speed(60, condition: "(with {@spell haste})")
+
+        let formatter = Speed.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(speed)
+        #expect(formatted == "60 ft. (with haste)")
+
+        let attributed = formatter.attributed.format(speed)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.speed == speed)
+
+        let range = try #require(attributed.range(of: "haste"))
+        #expect(attributed[range].reference == .content(.spell, name: "haste", source: nil))
     }
 
     @Test

@@ -15,6 +15,10 @@ let string = try AttributedString(markup: "{@atk mw} {@hit 5} to hit, reach 5 ft
 
 Each tag is replaced by its display text, and what the tag meant is recorded in the attributes of that text.
 
+Properties that may contain markup say so in their documentation. Format styles parse the markup of the values they
+format, and ``MarkupFormatStyle`` does the same for a string on its own, formatting a string that uses a tag that is
+not known as written rather than throwing an error.
+
 ### Format
 
 A tag is written between braces, beginning with `@` and the name of the tag. The rest of the tag is its text, which is

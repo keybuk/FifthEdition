@@ -67,8 +67,7 @@ public extension Creature.SavingThrows.FormatStyle {
                 }
 
             if let special = value.special {
-                // FIXME: MARKUP: Entry
-                attributedSavingThrows.append(AttributedString(special))
+                attributedSavingThrows.append(MarkupFormatStyle(locale: style.locale).attributed.format(special))
             }
 
             var attributed = attributedSavingThrows.formatted(.list(type: .and, width: .narrow).locale(style.locale))

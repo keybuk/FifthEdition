@@ -81,9 +81,9 @@ public extension Creature.Languages.FormatStyle {
             attributed = attributed.inflected(locale: style.locale)
 
             if let note {
-                // FIXME: MARKUP:
                 attributed += " "
-                attributed += AttributedString(note).formatted(.group().locale(style.locale))
+                attributed += MarkupFormatStyle(locale: style.locale).attributed.format(note)
+                    .formatted(.group().locale(style.locale))
             }
 
             return attributed

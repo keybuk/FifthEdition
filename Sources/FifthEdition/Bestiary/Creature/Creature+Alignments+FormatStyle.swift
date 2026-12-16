@@ -215,9 +215,10 @@ public extension Creature.Alignments.FormatStyle {
 
             if let prefix = value.prefix {
                 // Capitalization of English game term not localized.
+                let attributedPrefix = MarkupFormatStyle(locale: style.locale).attributed.format(prefix)
                 attributed = switch style.case {
-                case .capitalized: AttributedString(prefix.capitalized) + attributed
-                case .lowercased: AttributedString(prefix.lowercased()) + attributed
+                case .capitalized: attributedPrefix.capitalized + attributed
+                case .lowercased: attributedPrefix.lowercased() + attributed
                 }
             }
 
