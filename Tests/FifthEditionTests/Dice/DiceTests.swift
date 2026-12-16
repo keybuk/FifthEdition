@@ -62,6 +62,8 @@ struct DiceComparableTests {
         .dice(.d6) * 2,
         .dice(.d6) * 2 + 1,
         .dice(.d4) * 4,
+        .function(.ceiling, .dice(.d20)),
+        .function(.floor, .dice(.d20)),
     ]
 
     @Test(arguments: ordered)
@@ -193,6 +195,20 @@ struct DiceDescriptionTests {
             .replacing("1000", with: 1000.formatted(.number))
             .replacing("7.5", with: 7.5.formatted(.number))
         #expect(String(describing: dice) == expected)
+    }
+
+    static let functions: [(Dice, String)] = [
+        (.function(.ceiling, .dice(.d6) / 2), "ceil(1d6 / 2)"),
+        (.function(.floor, .dice(.d6) / 2), "floor(1d6 / 2)"),
+        (.function(.round, .dice(.d6) / 2), "round(1d6 / 2)"),
+        (.function(.ceiling, .dice(.d6) / 2) + 1, "ceil(1d6 / 2) + 1"),
+        (.function(.ceiling, .dice(.d6) / 2) * 10, "ceil(1d6 / 2) × 10"),
+        (.dice(.d6, count: .function(.ceiling, .dice(.d4) / 2)), "(ceil(1d4 / 2))d6"),
+    ]
+
+    @Test(arguments: functions)
+    func `description returns functions`(dice: Dice, description: String) {
+        #expect(String(describing: dice) == description)
     }
 }
 
@@ -418,6 +434,25 @@ struct DiceFormatStyleTests {
 
     @Test(arguments: products)
     func `dice() formats products and quotients`(dice: Dice, expected: String) {
+        let formatter = Dice.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(dice)
+        #expect(formatted == expected)
+
+        let attributed = formatter.attributed.format(dice)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.dice == dice)
+    }
+
+    static let functions: [(Dice, String)] = [
+        (.function(.ceiling, .dice(.d6) / 2), "ceil(1d6 ÷ 2)"),
+        (.function(.floor, .dice(.d6) / 2), "floor(1d6 ÷ 2)"),
+        (.function(.round, .dice(.d6) / 2), "round(1d6 ÷ 2)"),
+        (.function(.ceiling, .dice(.d6) / 2) + 1, "ceil(1d6 ÷ 2) + 1"),
+        (.dice(.d6, count: .function(.ceiling, .dice(.d4) / 2)), "(ceil(1d4 ÷ 2))d6"),
+    ]
+
+    @Test(arguments: functions)
+    func `dice() formats functions`(dice: Dice, expected: String) {
         let formatter = Dice.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(dice)
         #expect(formatted == expected)
@@ -755,6 +790,37 @@ struct DiceInitStringTests {
 
     @Test(arguments: ["1d6 × 1,00", "1d6 × 1,0000", "1d6 ×", "× 10", "1d6 × × 10", "1d6 × 7."])
     func `init(string:) returns nil for malformed product`(string: String) {
+        #expect(Dice(string: string) == nil)
+    }
+
+    static let functions: [(Dice, String)] = [
+        (.function(.ceiling, .dice(.d6) / 2), "ceil(1d6 / 2)"),
+        (.function(.floor, .dice(.d6) / 2), "floor(1d6 / 2)"),
+        (.function(.round, .dice(.d6) / 2), "round(1d6 / 2)"),
+        (.function(.ceiling, .dice(.d6) / 2) + 1, "ceil(1d6 / 2) + 1"),
+        (.function(.ceiling, .dice(.d6) / 2) * 10, "ceil(1d6 / 2) × 10"),
+        (.dice(.d6, count: .function(.ceiling, .dice(.d4) / 2)), "(ceil(1d4 / 2))d6"),
+    ]
+
+    @Test(arguments: functions)
+    func `init(string:) with functions`(dice: Dice, string: String) {
+        #expect(Dice(string: string) == dice)
+    }
+
+    @Test
+    func `init(string:) with function as count of dice without parentheses`() {
+        let dice = Dice(string: "ceil(1d4 / 2)d6")
+        #expect(dice == .dice(.d6, count: .function(.ceiling, .dice(.d4) / 2)))
+    }
+
+    @Test
+    func `init(string:) with negative function`() {
+        let dice = Dice(string: "-ceil(1d6 / 2)")
+        #expect(dice == 0 - .function(.ceiling, .dice(.d6) / 2))
+    }
+
+    @Test(arguments: ["ceil", "ceil 1d6", "ceil(1d6", "ceil()", "sqrt(1d6)", "Ceil(1d6)"])
+    func `init(string:) returns nil for malformed or unknown function`(string: String) {
         #expect(Dice(string: string) == nil)
     }
 }
@@ -1191,6 +1257,43 @@ struct DiceRollableTests {
         let dice = Dice.dice(.d6) / (Dice.dice(.d4) - 4)
         #expect(dice.roll(using: &generator) == 0)
     }
+
+    static let functionAverages: [(Dice.Function, Int)] = [
+        (.ceiling, 2),
+        (.floor, 1),
+        (.round, 2),
+    ]
+
+    @Test(arguments: functionAverages)
+    func `average applies function to exact average`(function: Dice.Function, average: Int) {
+        let dice = Dice.function(function, .dice(.d6) / 2)
+        #expect(dice.average == average)
+    }
+
+    static let functionRanges: [(Dice.Function, ClosedRange<Int>)] = [
+        (.ceiling, 1...3),
+        (.floor, 0...2),
+        (.round, 0...3),
+    ]
+
+    @Test(arguments: functionRanges)
+    func `range applies function to bounds`(function: Dice.Function, range: ClosedRange<Int>) {
+        let dice = Dice.function(function, .dice(.d10) / 4)
+        #expect(dice.range == range)
+    }
+
+    static let functionRolls: [(Dice.Function, Int)] = [
+        (.ceiling, 3),
+        (.floor, 2),
+        (.round, 3),
+    ]
+
+    @Test(arguments: functionRolls)
+    func `roll(using:) applies function`(function: Dice.Function, roll: Int) {
+        var generator = CheatingRandomNumberGenerator()
+        let dice = Dice.function(function, .dice(.d10) / 4)
+        #expect(dice.roll(using: &generator) == roll)
+    }
 }
 
 struct DiceStringTests {
@@ -1267,6 +1370,20 @@ struct DiceStringTests {
 
     @Test(arguments: products)
     func `string returns products and quotients`(dice: Dice, string: String) {
+        #expect(dice.string == string)
+    }
+
+    static let functions: [(Dice, String)] = [
+        (.function(.ceiling, .dice(.d6) / 2), "ceil(1d6 / 2)"),
+        (.function(.floor, .dice(.d6) / 2), "floor(1d6 / 2)"),
+        (.function(.round, .dice(.d6) / 2), "round(1d6 / 2)"),
+        (.function(.ceiling, .dice(.d6) / 2) + 1, "ceil(1d6 / 2) + 1"),
+        (.function(.ceiling, .dice(.d6) / 2) * 10, "ceil(1d6 / 2) × 10"),
+        (.dice(.d6, count: .function(.ceiling, .dice(.d4) / 2)), "(ceil(1d4 / 2))d6"),
+    ]
+
+    @Test(arguments: functions)
+    func `string returns functions`(dice: Dice, string: String) {
         #expect(dice.string == string)
     }
 }

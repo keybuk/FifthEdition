@@ -64,6 +64,12 @@ public extension Dice.FormatStyle {
                     bundle: .module,
                     locale: style.locale,
                 )
+            case let .function(.ceiling, value):
+                AttributedString(localized: "ceil(\(format(value)))", bundle: .module, locale: style.locale)
+            case let .function(.floor, value):
+                AttributedString(localized: "floor(\(format(value)))", bundle: .module, locale: style.locale)
+            case let .function(.round, value):
+                AttributedString(localized: "round(\(format(value)))", bundle: .module, locale: style.locale)
             case let .fixed(number):
                 number.formatted(.number.locale(style.locale).attributed)
             case let .operation(operation, lhs, rhs):
