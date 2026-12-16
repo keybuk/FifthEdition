@@ -55,11 +55,20 @@ public extension Dice.FormatStyle {
         /// Formats a value, using this style.
         public func format(_ value: Dice) -> AttributedString {
             var attributed = switch value {
-            case let .dice(die, count):
+            case let .dice(die, count, nil):
                 AttributedString(
                     localized: """
                     \(count, format: .group(style: self, type: count.isFixed ? .none : .parens).locale(style.locale))\
                     \(die, format: .die.attributed)
+                    """,
+                    bundle: .module,
+                    locale: style.locale,
+                )
+            case let .dice(die, count, selection?):
+                AttributedString(
+                    localized: """
+                    \(count, format: .group(style: self, type: count.isFixed ? .none : .parens).locale(style.locale))\
+                    \(die, format: .die.attributed)\(suffix(selection))
                     """,
                     bundle: .module,
                     locale: style.locale,
@@ -116,6 +125,36 @@ public extension Dice.FormatStyle {
             case .subtract: AttributedString(localized: "\(lhs) - \(rhs)", bundle: .module, locale: style.locale)
             case .multiply: AttributedString(localized: "\(lhs) × \(rhs)", bundle: .module, locale: style.locale)
             case .divide: AttributedString(localized: "\(lhs) ÷ \(rhs)", bundle: .module, locale: style.locale)
+            }
+        }
+
+        /// Formats a selection of the dice rolled.
+        private func suffix(_ selection: Dice.Selection) -> AttributedString {
+            switch selection {
+            case let .dropHighest(count):
+                AttributedString(
+                    localized: "dh\(count, format: .number.locale(style.locale).attributed)",
+                    bundle: .module,
+                    locale: style.locale,
+                )
+            case let .dropLowest(count):
+                AttributedString(
+                    localized: "dl\(count, format: .number.locale(style.locale).attributed)",
+                    bundle: .module,
+                    locale: style.locale,
+                )
+            case let .keepHighest(count):
+                AttributedString(
+                    localized: "kh\(count, format: .number.locale(style.locale).attributed)",
+                    bundle: .module,
+                    locale: style.locale,
+                )
+            case let .keepLowest(count):
+                AttributedString(
+                    localized: "kl\(count, format: .number.locale(style.locale).attributed)",
+                    bundle: .module,
+                    locale: style.locale,
+                )
             }
         }
 
