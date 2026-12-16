@@ -161,6 +161,8 @@ extension Entry: ExpressibleByStringLiteral {
     }
 }
 
+extension Entry: ExpressibleByStringInterpolation {}
+
 extension Entry: ExpressibleByIntegerLiteral {
     public init(integerLiteral value: Int) {
         self = .integer(value)
