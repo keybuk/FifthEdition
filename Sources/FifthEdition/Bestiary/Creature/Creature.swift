@@ -12,7 +12,7 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of creatures in the 5etools data is obtained by parsing ``Bestiary`` and
-/// iterating the ``Bestiary/monster`` collection.
+/// iterating the ``Bestiary/creature`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Creature: Equatable, Hashable, Sendable {
     // MARK: Name

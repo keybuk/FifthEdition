@@ -15,7 +15,7 @@ extension Homebrew: Codable {
         // TODO: blocklist
         case adventure
         // TODO: adventureData
-        case monster
+        case creature = "monster"
         // TODO: monsterFluff
         // TODO: legendaryGroup
         case book
@@ -27,7 +27,7 @@ extension Homebrew: Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         meta = try container.decode(Meta.self, forKey: .meta)
         adventure = try container.decodeIfPresent([Adventure].self, forKey: .adventure) ?? []
-        monster = try container.decodeIfPresent([Creature].self, forKey: .monster) ?? []
+        creature = try container.decodeIfPresent([Creature].self, forKey: .creature) ?? []
         book = try container.decodeIfPresent([Book].self, forKey: .book) ?? []
     }
 
@@ -35,7 +35,7 @@ extension Homebrew: Codable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(meta, forKey: .meta)
         try container.encodeIfPresent(!adventure.isEmpty ? adventure : nil, forKey: .adventure)
-        try container.encodeIfPresent(!monster.isEmpty ? monster : nil, forKey: .monster)
+        try container.encodeIfPresent(!creature.isEmpty ? creature : nil, forKey: .creature)
         try container.encodeIfPresent(!book.isEmpty ? book : nil, forKey: .book)
     }
 }

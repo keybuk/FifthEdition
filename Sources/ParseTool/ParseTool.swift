@@ -105,8 +105,8 @@ struct ParseTool: ParsableCommand {
                     let bestiaryData = try Data(contentsOf: bestiaryURL)
                     let bestiary = try decoder.decode(Bestiary.self, from: bestiaryData)
 
-                    for monster in bestiary.monster {
-                        checkCreature(monster)
+                    for creature in bestiary.creature {
+                        checkCreature(creature)
                     }
                 } catch {
                     fputs("\(path): \(error)\n", stderr)
@@ -184,8 +184,8 @@ struct ParseTool: ParsableCommand {
             checkBook(book)
         }
 
-        for monster in homebrew.monster {
-            checkCreature(monster)
+        for creature in homebrew.creature {
+            checkCreature(creature)
         }
     }
 

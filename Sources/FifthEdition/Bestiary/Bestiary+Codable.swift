@@ -7,7 +7,7 @@
 
 extension Bestiary {
     enum CodingKeys: String, CodingKey {
-        case monster
+        case creature = "monster"
         case meta = "_meta"
     }
 }

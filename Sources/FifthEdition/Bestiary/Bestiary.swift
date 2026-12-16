@@ -7,9 +7,9 @@
 
 import MemberwiseInit
 
-/// Bestiary of monsters published in an adventure or source book.
+/// Bestiary of creatures published in an adventure or source book.
 ///
-/// Each monster in the bestiary is parsed as a ``Creature`` and available through the ``monster`` property.
+/// Each creature in the bestiary is parsed as a ``Creature`` and available through the ``creature`` property.
 ///
 /// ## Parsing
 /// The collection of bestiaries in the 5etools data can be iterated by parsing ``jsonIndexPath`` using ``Index``. Each
@@ -43,14 +43,14 @@ public struct Bestiary: Codable, Equatable, Hashable, Sendable {
 
     /// Collection of creatures.
     @Init(label: "_")
-    public var monster: [Creature]
+    public var creature: [Creature]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension Bestiary: ExpressibleByArrayLiteral {
-    /// Initialize ``monster`` from an array literal.
+    /// Initialize ``creature`` from an array literal.
     public init(arrayLiteral elements: Creature...) {
         self.init(elements)
     }
