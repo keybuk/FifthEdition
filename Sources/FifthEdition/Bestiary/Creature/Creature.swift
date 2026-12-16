@@ -142,9 +142,6 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// ```
     public var type: Types = []
 
-    /// Note about the type.
-    public var typeNote: String?
-
     /// Alignment.
     ///
     /// A creature’s alignment broadly describes its ethical attitudes and ideals. Alignment is a combination of two

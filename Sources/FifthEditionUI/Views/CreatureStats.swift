@@ -51,10 +51,12 @@ public struct CreatureStats: View {
                 Text("", bundle: .module)
             }
 
-            let alignment = if !creature.alignment.isEmpty {
-                Text(", \(creature.alignment)", bundle: .module)
-            } else {
+            let alignment = if creature.alignment.isEmpty {
                 Text("", bundle: .module)
+            } else if creature.type.isHidden, creature.type.typeNote == nil {
+                Text("\(creature.alignment)", bundle: .module)
+            } else {
+                Text(", \(creature.alignment)", bundle: .module)
             }
 
             Text("\(sidekick)\(creature.size) \(creature.type)\(alignment)", bundle: .module)

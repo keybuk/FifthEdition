@@ -32,6 +32,11 @@ public extension Creature {
         /// Whether ``types`` should be hidden.
         public var isHidden: Bool = false
 
+        /// Note about the type.
+        ///
+        /// Unlike ``note``, this is shown even when ``isHidden`` is `true`.
+        public var typeNote: String?
+
         /// Initialize a creature's type.
         /// - Parameters:
         ///   - type: The creature's type.
@@ -39,13 +44,22 @@ public extension Creature {
         ///   - note: Human-readable text to append to ``type``.
         ///   - swarmSize: Size of the individual creatures that make up a swarm.
         ///   - isHidden: Whether ``types`` should be hidden.
+        ///   - typeNote: Note about the type.
         public init(_ type: CreatureType,
                     tags: Set<Tag> = [],
                     note: String? = nil,
                     swarmSize: Size? = nil,
-                    isHidden: Bool = false)
+                    isHidden: Bool = false,
+                    typeNote: String? = nil)
         {
-            self.init([type], tags: tags, note: note, swarmSize: swarmSize, isHidden: isHidden)
+            self.init(
+                [type],
+                tags: tags,
+                note: note,
+                swarmSize: swarmSize,
+                isHidden: isHidden,
+                typeNote: typeNote,
+            )
         }
     }
 }

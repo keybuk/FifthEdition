@@ -591,8 +591,26 @@ struct CreatureCodableTests {
             value: Creature(name: "Bear Form",
                             source: "XPHB",
                             size: Creature.Sizes(.large),
-                            type: Creature.Types(.special, isHidden: true),
-                            typeNote: "(Your Creature Type Doesn't Change)"),
+                            type: Creature.Types(.special,
+                                                 isHidden: true,
+                                                 typeNote: "(Your Creature Type Doesn't Change)")),
+        )
+    }
+
+    @Test
+    func `Creature encodes type note beside type`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Dusk Elf",
+                "source": "XPHB",
+                "type": "humanoid",
+                "typeNote": "(or the type of its ancestor)"
+            }
+            """,
+            value: Creature(name: "Dusk Elf",
+                            source: "XPHB",
+                            type: Creature.Types(.humanoid, typeNote: "(or the type of its ancestor)")),
         )
     }
 
