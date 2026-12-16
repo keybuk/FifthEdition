@@ -222,8 +222,14 @@ struct CreatureSenseInitTests {
 
     @Test
     func `init(string:) parses unknown sense with range`() {
-        let creatureSense = Creature.Sense(string: "custardsense 60 ft.")
-        #expect(creatureSense == .sense(Sense(rawValue: "custardsense"), range: 60))
+        let creatureSense = Creature.Sense(string: "SpideySense 60 ft.")
+        #expect(creatureSense == .sense(Sense(rawValue: "SpideySense"), range: 60))
+    }
+
+    @Test
+    func `init(string:) parses known sense in any case`() {
+        let creatureSense = Creature.Sense(string: "Darkvision 60 ft.")
+        #expect(creatureSense == .sense(.darkvision, range: 60))
     }
 
     @Test
@@ -260,8 +266,8 @@ struct CreatureSenseStringTests {
 
     @Test
     func `string returns unknown sense and range`() {
-        let creatureSense = Creature.Sense.sense(Sense(rawValue: "custardsense"), range: 60)
-        #expect(creatureSense.string == "custardsense 60 ft.")
+        let creatureSense = Creature.Sense.sense(Sense(rawValue: "SpideySense"), range: 60)
+        #expect(creatureSense.string == "SpideySense 60 ft.")
     }
 }
 

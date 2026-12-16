@@ -265,26 +265,13 @@ struct CreatureTypeFormatStyleTests {
         #expect(attributed.creatureType == creatureType)
     }
 
-    @Test
-    func `creatureType() formats capitalized unknown name`() {
-        let creatureType = CreatureType(rawValue: "dolphin")
+    @Test(arguments: CreatureType.FormatStyle.Case.allCases)
+    func `creatureType(case:) formats unknown name as written`(case: CreatureType.FormatStyle.Case) {
+        let creatureType = CreatureType(rawValue: "Time Lord")
 
-        let formatter = CreatureType.FormatStyle().locale(Self.locale)
+        let formatter = CreatureType.FormatStyle(case: `case`).locale(Self.locale)
         let formatted = formatter.format(creatureType)
-        #expect(formatted == "Dolphin")
-
-        let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creatureType == creatureType)
-    }
-
-    @Test
-    func `creatureType(case:) formats lowercased unknown name`() {
-        let creatureType = CreatureType(rawValue: "dolphin")
-
-        let formatter = CreatureType.FormatStyle(case: .lowercased).locale(Self.locale)
-        let formatted = formatter.format(creatureType)
-        #expect(formatted == "dolphin")
+        #expect(formatted == "Time Lord")
 
         let attributed = formatter.attributed.format(creatureType)
         #expect(String(attributed.characters) == formatted)
@@ -313,24 +300,11 @@ struct CreatureTypeFormatStyleTests {
         #expect(attributed.creatureType == creatureType)
     }
 
-    @Test
-    func `creatureType(form:) formats plural unknown name`() {
+    @Test(arguments: CreatureType.FormatStyle.Case.allCases)
+    func `creatureType(case:form:) formats plural unknown name as written`(case: CreatureType.FormatStyle.Case) {
         let creatureType = CreatureType(rawValue: "dolphin")
 
-        let formatter = CreatureType.FormatStyle(form: .plural).locale(Self.locale)
-        let formatted = formatter.format(creatureType)
-        #expect(formatted == "Dolphins")
-
-        let attributed = formatter.attributed.format(creatureType)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creatureType == creatureType)
-    }
-
-    @Test
-    func `creatureType(case:form:) formats lowercased plural unknown name`() {
-        let creatureType = CreatureType(rawValue: "dolphin")
-
-        let formatter = CreatureType.FormatStyle(case: .lowercased, form: .plural).locale(Self.locale)
+        let formatter = CreatureType.FormatStyle(case: `case`, form: .plural).locale(Self.locale)
         let formatted = formatter.format(creatureType)
         #expect(formatted == "dolphins")
 
@@ -543,26 +517,13 @@ struct SidekickTypeFormatStyleTests {
         #expect(attributed.sidekickType == sidekickType)
     }
 
-    @Test
-    func `sidekickType() formats capitalized unknown name`() {
-        let sidekickType = SidekickType(rawValue: "lawyer")
+    @Test(arguments: SidekickType.FormatStyle.Case.allCases)
+    func `sidekickType(case:) formats unknown name as written`(case: SidekickType.FormatStyle.Case) {
+        let sidekickType = SidekickType(rawValue: "Time Lord")
 
-        let formatter = SidekickType.FormatStyle().locale(Self.locale)
+        let formatter = SidekickType.FormatStyle(case: `case`).locale(Self.locale)
         let formatted = formatter.format(sidekickType)
-        #expect(formatted == "Lawyer")
-
-        let attributed = formatter.attributed.format(sidekickType)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.sidekickType == sidekickType)
-    }
-
-    @Test
-    func `sidekickType(case:) formats lowercased unknown name`() {
-        let sidekickType = SidekickType(rawValue: "lawyer")
-
-        let formatter = SidekickType.FormatStyle(case: .lowercased).locale(Self.locale)
-        let formatted = formatter.format(sidekickType)
-        #expect(formatted == "lawyer")
+        #expect(formatted == "Time Lord")
 
         let attributed = formatter.attributed.format(sidekickType)
         #expect(String(attributed.characters) == formatted)

@@ -284,10 +284,15 @@ public extension CreatureType.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: CreatureType) -> AttributedString {
-            // Capitalization of English game term not localized.
-            var attributed = switch style.case {
-            case .capitalized: AttributedString(value.rawValue.capitalized)
-            case .lowercased: AttributedString(value.rawValue.lowercased())
+            var attributed = if CreatureType(option: value.rawValue) != nil {
+                // Capitalization of English game term not localized.
+                switch style.case {
+                case .capitalized: AttributedString(value.rawValue.capitalized)
+                case .lowercased: AttributedString(value.rawValue.lowercased())
+                }
+            } else {
+                // A name from another source is written as its author capitalized it.
+                AttributedString(value.rawValue)
             }
 
             switch style.form {
@@ -399,10 +404,15 @@ public extension SidekickType.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: SidekickType) -> AttributedString {
-            // Capitalization of English game term not localized.
-            var attributed = switch style.case {
-            case .capitalized: AttributedString(value.rawValue.capitalized)
-            case .lowercased: AttributedString(value.rawValue.lowercased())
+            var attributed = if SidekickType(option: value.rawValue) != nil {
+                // Capitalization of English game term not localized.
+                switch style.case {
+                case .capitalized: AttributedString(value.rawValue.capitalized)
+                case .lowercased: AttributedString(value.rawValue.lowercased())
+                }
+            } else {
+                // A name from another source is written as its author capitalized it.
+                AttributedString(value.rawValue)
             }
 
             attributed.sidekickType = value

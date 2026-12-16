@@ -337,26 +337,13 @@ struct ToolFormatStyleTests {
 //        #expect(attributed.tool == tool)
 //    }
 
-    @Test
-    func `tool() formats capitalized name for unknown case`() {
-        let tool = Tool(rawValue: "sonic screwdriver")
+    @Test(arguments: Tool.FormatStyle.Case.allCases)
+    func `tool(case:) formats unknown name as written`(case: Tool.FormatStyle.Case) {
+        let tool = Tool(rawValue: "sonic Screwdriver")
 
-        let formatter = Tool.FormatStyle().locale(Self.locale)
+        let formatter = Tool.FormatStyle(case: `case`).locale(Self.locale)
         let formatted = formatter.format(tool)
-        #expect(formatted == "Sonic Screwdriver")
-
-        let attributed = formatter.attributed.format(tool)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.tool == tool)
-    }
-
-    @Test
-    func `tool(case:) formats lowercased name for unknown case`() {
-        let tool = Tool(rawValue: "sonic screwdriver")
-
-        let formatter = Tool.FormatStyle(case: .lowercased).locale(Self.locale)
-        let formatted = formatter.format(tool)
-        #expect(formatted == "sonic screwdriver")
+        #expect(formatted == "sonic Screwdriver")
 
         let attributed = formatter.attributed.format(tool)
         #expect(String(attributed.characters) == formatted)

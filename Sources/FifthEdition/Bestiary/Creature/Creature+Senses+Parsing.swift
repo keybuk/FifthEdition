@@ -16,7 +16,8 @@ extension Creature.Sense {
             Capture {
                 OneOrMore(.word)
             } transform: { match in
-                Sense(rawValue: String(match).lowercased())
+                // A sense from another source keeps the name its author wrote.
+                Sense(option: match.lowercased()) ?? Sense(rawValue: String(match))
             }
         }
 

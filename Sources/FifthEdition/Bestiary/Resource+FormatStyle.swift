@@ -44,8 +44,13 @@ public extension Habitat.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Habitat) -> AttributedString {
-            // Capitalization of English game term not localized.
-            var attributed = AttributedString(value.rawValue.capitalized)
+            var attributed = if Habitat(option: value.rawValue) != nil {
+                // Capitalization of English game term not localized.
+                AttributedString(value.rawValue.capitalized)
+            } else {
+                // A name from another source is written as its author capitalized it.
+                AttributedString(value.rawValue)
+            }
 
             attributed.habitat = value
             return attributed
@@ -281,8 +286,13 @@ public extension Treasure.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Treasure) -> AttributedString {
-            // Capitalization of English game term not localized.
-            var attributed = AttributedString(value.rawValue.capitalized)
+            var attributed = if Treasure(option: value.rawValue) != nil {
+                // Capitalization of English game term not localized.
+                AttributedString(value.rawValue.capitalized)
+            } else {
+                // A name from another source is written as its author capitalized it.
+                AttributedString(value.rawValue)
+            }
 
             attributed.treasure = value
             return attributed

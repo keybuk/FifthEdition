@@ -46,12 +46,12 @@ struct HabitatFormatStyleTests {
     }
 
     @Test
-    func `habitat() formats capitalized unknown name`() {
-        let habitat = Habitat(rawValue: "interstellar")
+    func `habitat() formats unknown name as written`() {
+        let habitat = Habitat(rawValue: "the Astral Sea")
 
         let formatter = Habitat.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(habitat)
-        #expect(formatted == "Interstellar")
+        #expect(formatted == "the Astral Sea")
 
         let attributed = formatter.attributed.format(habitat)
         #expect(String(attributed.characters) == formatted)
@@ -334,12 +334,12 @@ struct TreasureFormatStyleTests {
     }
 
     @Test
-    func `treasure() formats capitalized unknown name`() {
-        let treasure = Treasure(rawValue: "friends met")
+    func `treasure() formats unknown name as written`() {
+        let treasure = Treasure(rawValue: "MacGuffin")
 
         let formatter = Treasure.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(treasure)
-        #expect(formatted == "Friends Met")
+        #expect(formatted == "MacGuffin")
 
         let attributed = formatter.attributed.format(treasure)
         #expect(String(attributed.characters) == formatted)
