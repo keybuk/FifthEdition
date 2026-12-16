@@ -94,6 +94,28 @@
         }
       }
     },
+    "%@ ÷ %@" : {
+      "comment" : "A dice notation dividing one notation by another. The first argument is the formatted notation divided. The second argument is the formatted notation to divide by.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ ÷ %2$@"
+          }
+        }
+      }
+    },
+    "%@ × %@" : {
+      "comment" : "A dice notation multiplying two notations. Each argument is one of the formatted notations.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ × %2$@"
+          }
+        }
+      }
+    },
     "%@ ft." : {
       "comment" : "A speed in feet. The argument is the formatted number of feet."
     },

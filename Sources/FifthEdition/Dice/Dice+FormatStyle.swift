@@ -66,28 +66,41 @@ public extension Dice.FormatStyle {
                 )
             case let .fixed(number):
                 number.formatted(.number.locale(style.locale).attributed)
-            case let .operation(.add, lhs, rhs):
-                AttributedString(
-                    localized: """
-                    \(format(lhs)) + \
-                    \(rhs, format: .group(style: self, type: rhs.isOperation ? .parens : .none).locale(style.locale))
-                    """,
-                    bundle: .module,
-                    locale: style.locale,
-                )
-            case let .operation(.subtract, lhs, rhs):
-                AttributedString(
-                    localized: """
-                    \(format(lhs)) - \
-                    \(rhs, format: .group(style: self, type: rhs.isOperation ? .parens : .none).locale(style.locale))
-                    """,
-                    bundle: .module,
-                    locale: style.locale,
+            case let .operation(operation, lhs, rhs):
+                format(
+                    operation,
+                    lhs.formatted(
+                        .group(style: self, type: lhs.precedence < value.precedence ? .parens : .none)
+                            .locale(style.locale),
+                    ),
+                    rhs.formatted(
+                        .group(style: self, type: rhs.precedence <= value.precedence ? .parens : .none)
+                            .locale(style.locale),
+                    ),
                 )
             }
 
             attributed.dice = value
             return attributed
+        }
+
+        /// Formats an operation on two formatted values.
+        /// - Parameters:
+        ///   - operation: Operation to format.
+        ///   - lhs: Formatted value on the left-hand side of the operation.
+        ///   - rhs: Formatted value on the right-hand side of the operation.
+        /// - Returns: The formatted operation.
+        private func format(
+            _ operation: Dice.Operation,
+            _ lhs: AttributedString,
+            _ rhs: AttributedString,
+        ) -> AttributedString {
+            switch operation {
+            case .add: AttributedString(localized: "\(lhs) + \(rhs)", bundle: .module, locale: style.locale)
+            case .subtract: AttributedString(localized: "\(lhs) - \(rhs)", bundle: .module, locale: style.locale)
+            case .multiply: AttributedString(localized: "\(lhs) × \(rhs)", bundle: .module, locale: style.locale)
+            case .divide: AttributedString(localized: "\(lhs) ÷ \(rhs)", bundle: .module, locale: style.locale)
+            }
         }
 
         /// Modifies the format style to use the specified locale.
