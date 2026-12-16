@@ -75,6 +75,16 @@ extension MiscTag: TagCoding {
     ]
 }
 
+extension Sense: TagCoding {
+    public static let tags: [(Sense, String)] = [
+        (.blindsight, "B"),
+        (.darkvision, "D"),
+        (.superiorDarkvision, "SD"),
+        (.tremorsense, "T"),
+        (.truesight, "U"),
+    ]
+}
+
 extension SpellcastingTag: TagCoding {
     public static let tags: [(SpellcastingTag, String)] = [
         (.psionics, "P"),
