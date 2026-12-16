@@ -494,6 +494,67 @@ struct CreatureSpeedsFormatStyleTests {
     }
 
     @Test
+    func `speeds() formats missing walking speed as zero`() throws {
+        let speeds = Creature.Speeds([
+            .swim: [50],
+        ])
+
+        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "0 ft., Swim 50 ft.")
+
+        let attributed = formatter.attributed.format(speeds)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.speeds == speeds)
+
+        var range = try #require(attributed.range(of: "0 ft."))
+        #expect(attributed[range].speed == .speed(0))
+
+        range = try #require(attributed.range(of: "Swim"))
+        #expect(attributed[range].movement == .swim)
+
+        range = try #require(attributed.range(of: "50 ft."))
+        #expect(try attributed[range].speed == #require(speeds[.swim]?[0]))
+    }
+
+    @Test
+    func `speeds() does not format missing walking speed when hidden`() throws {
+        let speeds = Creature.Speeds(
+            [
+                .swim: [50],
+            ],
+            hidden: [.walk],
+        )
+
+        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "Swim 50 ft.")
+
+        let attributed = formatter.attributed.format(speeds)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.speeds == speeds)
+
+        var range = try #require(attributed.range(of: "Swim"))
+        #expect(attributed[range].movement == .swim)
+
+        range = try #require(attributed.range(of: "50 ft."))
+        #expect(try attributed[range].speed == #require(speeds[.swim]?[0]))
+    }
+
+    @Test
+    func `speeds() formats missing walking speed before choice of speeds`() {
+        let speeds = Creature.Speeds(choose: [.climb, .fly], speed: 40)
+
+        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "0 ft., Climb or Fly 40 ft.")
+
+        let attributed = formatter.attributed.format(speeds)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.speeds == speeds)
+    }
+
+    @Test
     func `speeds() formats varies capitalized`() {
         let speeds = Creature.Speeds.varies
 
