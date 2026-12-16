@@ -11,7 +11,7 @@ public extension Skill {
     /// Rules for a skill, as published in a source book.
     ///
     /// ## Parsing
-    /// The collection of skill rules in the 5etools data is obtained by parsing ``Skills`` and iterating the
+    /// The collection of rules for skills in the 5etools data is obtained by parsing ``Skills`` and iterating the
     /// ``Skills/skill`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, PublishedContent, Sendable {
