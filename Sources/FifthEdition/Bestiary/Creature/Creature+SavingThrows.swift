@@ -14,7 +14,7 @@ public extension Creature {
     /// ``AbilityModifier`` for a save is not the same as that derived from its ``Creature/abilities`` score,
     /// ``savingThrows`` provides the alternate value.
     ///
-    /// Special rules are given as human-readable text in ``special``.
+    /// Special rules are given as an ``Entry`` in ``special``.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct SavingThrows: Equatable, Hashable, Sendable {
         /// Saving throw modifiers.
@@ -25,10 +25,8 @@ public extension Creature {
         @Init(label: "_")
         public var savingThrows: [Ability: AbilityModifier]
 
-        /// Human-readable text describing any special saving throws.
-        ///
-        /// May contain inline markup, see <doc:Markup>.
-        public var special: String? // FIXME: Entry
+        /// Entry describing any special saving throws.
+        public var special: Entry?
     }
 }
 

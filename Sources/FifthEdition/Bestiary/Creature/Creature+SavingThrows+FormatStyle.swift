@@ -66,7 +66,8 @@ public extension Creature.SavingThrows.FormatStyle {
                     )
                 }
 
-            if let special = value.special {
+            // TODO: format entries other than strings
+            if case let .string(special)? = value.special {
                 attributedSavingThrows.append(MarkupFormatStyle(locale: style.locale).attributed.format(special))
             }
 

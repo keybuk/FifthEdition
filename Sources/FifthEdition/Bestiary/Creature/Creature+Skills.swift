@@ -15,7 +15,7 @@ public extension Creature {
     /// Where a choice of skills a creature may have is presented as part of its stat block, one or more sets of skills
     /// from which one may be chosen are given in ``other``.
     ///
-    /// Special rules are given as human-readable text in ``special``.
+    /// Special rules are given as an ``Entry`` in ``special``.
     struct Skills: Equatable, Hashable, Sendable {
         /// Skill check modifiers.
         ///
@@ -29,19 +29,17 @@ public extension Creature {
         /// Each entry in the set is a map of skills from which one may be chosen.
         public var other: Set<[Skill: AbilityModifier]>
 
-        /// Human-readable text describing any special skills.
-        ///
-        /// May contain inline markup, see <doc:Markup>.
-        public var special: String? // FIXME: Entry
+        /// Entry describing any special skills.
+        public var special: Entry?
 
         /// Initialize skills.
         /// - Parameters:
         ///   - skills: Skill check modifiers/
         ///   - other: Other available check skill modifiers.
-        ///   - special: Human-readable text describing any special skills.
+        ///   - special: Entry describing any special skills.
         public init(_ skills: [Skill: AbilityModifier],
                     other: [Skill: AbilityModifier]...,
-                    special: String? = nil)
+                    special: Entry? = nil)
         {
             self.skills = skills
             self.other = Set(other)

@@ -83,7 +83,8 @@ public extension Creature.Skills.FormatStyle {
                                             locale: style.locale)
                 })
 
-            if let special = value.special {
+            // TODO: format entries other than strings
+            if case let .string(special)? = value.special {
                 attributedSkills.append(MarkupFormatStyle(locale: style.locale).attributed.format(special))
             }
 

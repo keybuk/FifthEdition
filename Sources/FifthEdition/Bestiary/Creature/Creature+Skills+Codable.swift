@@ -24,8 +24,7 @@ extension Creature.Skills: Codable {
             if let skill = Skill(codingKey: codingKey) {
                 skills[skill] = try container.decode(AbilityModifier.self, forKey: codingKey)
             } else if codingKey.stringValue == CodingKeys.special.stringValue {
-                // FIXME: actually Entry
-                special = try container.decode(String.self, forKey: codingKey)
+                special = try container.decode(Entry.self, forKey: codingKey)
             } else if codingKey.stringValue == CodingKeys.other.stringValue {
                 var arrayContainer = try container.nestedUnkeyedContainer(forKey: codingKey)
                 while !arrayContainer.isAtEnd {

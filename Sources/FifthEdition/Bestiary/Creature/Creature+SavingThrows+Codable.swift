@@ -26,7 +26,7 @@ extension Creature.SavingThrows: Codable {
         savingThrows[.intelligence] = try container.decodeIfPresent(AbilityModifier.self, forKey: .int)
         savingThrows[.wisdom] = try container.decodeIfPresent(AbilityModifier.self, forKey: .wis)
         savingThrows[.charisma] = try container.decodeIfPresent(AbilityModifier.self, forKey: .cha)
-        special = try container.decodeIfPresent(String.self, forKey: .special) // FIXME: Entry
+        special = try container.decodeIfPresent(Entry.self, forKey: .special)
     }
 
     public func encode(to encoder: any Encoder) throws {
