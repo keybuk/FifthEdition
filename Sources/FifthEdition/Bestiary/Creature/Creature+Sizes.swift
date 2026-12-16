@@ -21,7 +21,8 @@ public extension Creature {
 
         /// Human-readable text appended to ``size``.
         ///
-        /// Typically used to provide human-readable text for choosing between multiple sizes in ``size``.
+        /// Typically used to provide human-readable text for choosing between multiple sizes in ``size``. May contain
+        /// inline markup, see <doc:Markup>.
         public var note: String?
 
         /// Initialize a creature's size.

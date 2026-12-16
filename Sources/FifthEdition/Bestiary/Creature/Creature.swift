@@ -634,6 +634,8 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var legendaryActionsLair: Int?
 
     /// Condition under which ``legendaryActionsLair`` applies, where this is not being in its lair.
+    ///
+    /// May contain inline markup, see <doc:Markup>.
     public var legendaryActionsLairCondition: String?
 
     /// Text shown before the list of legendary actions, replacing the usual description.
@@ -794,8 +796,10 @@ public struct Creature: Equatable, Hashable, Sendable {
 public extension Creature {
     @MemberwiseInit(.public)
     struct Action: Codable, Equatable, Hashable, Sendable {
+        /// Name of the action, which may contain inline markup, see <doc:Markup>.
         @Init(label: "_")
         public var name: String
+
         public var entries: [Entry]
     }
 }
@@ -816,8 +820,10 @@ public extension Creature {
             case inset
         }
 
+        /// Name of the trait, which may contain inline markup, see <doc:Markup>.
         @Init(label: "_")
         public var name: String
+
         public var entries: [Entry]
 
         public var type: TraitType?

@@ -34,7 +34,8 @@ public extension Creature {
 
         /// Note about the type.
         ///
-        /// Unlike ``note``, this is shown even when ``isHidden`` is `true`.
+        /// Unlike ``note``, this is shown even when ``isHidden`` is `true`, and may contain inline markup,
+        /// see <doc:Markup>.
         public var typeNote: String?
 
         /// Initialize a creature's type.

@@ -13,8 +13,10 @@ import RawRepresentableOptions
 ///
 /// Entries are the building blocks of all descriptive text in 5etools data. An entry is either a plain string (which
 /// may contain `{@tag ...}` markup), an integer, or an object whose `type` determines its structure.
+///
+/// The `name` of an entry object is its heading, and may also contain inline markup, see <doc:Markup>.
 public indirect enum Entry: Equatable, Hashable, Sendable {
-    /// Plain text, which may contain inline `{@tag ...}` markup.
+    /// Plain text, which may contain inline `{@tag ...}` markup, see <doc:Markup>.
     case string(String)
 
     /// Integer value.
@@ -272,7 +274,7 @@ public extension Entry {
 extension Entry {
     /// Properties common to most entry objects.
     protocol Common {
-        /// Name, or heading, of the entry.
+        /// Name, or heading, of the entry, which may contain inline markup.
         var name: String? { get set }
 
         /// Source the entry is from.
@@ -366,9 +368,13 @@ public extension Entry {
         public var entries: [Entry]
 
         /// People to whom the quote is attributed.
+        ///
+        /// Each may contain inline markup, see <doc:Markup>.
         public var by: [String]?
 
         /// Work the quote is taken from.
+        ///
+        /// May contain inline markup, see <doc:Markup>.
         public var from: String?
 
         /// Whether the automatically-inserted quotation marks should be skipped.
@@ -411,6 +417,8 @@ public extension Entry {
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Table: Common, Equatable, Hashable, Sendable {
         /// Column label: either a plain string or a header cell.
+        ///
+        /// The plain string may contain inline markup, see <doc:Markup>.
         public enum Label: Equatable, Hashable, Sendable {
             case string(String)
             case header(HeaderCell)
@@ -453,7 +461,7 @@ public extension Entry {
             public var inBasicRules2024: Bool?
             public var id: String?
 
-            /// Header text.
+            /// Header text, which may contain inline markup, see <doc:Markup>.
             public var entry: String
 
             /// Number of columns spanned by the header.
@@ -672,7 +680,7 @@ public extension Entry {
         public var inBasicRules2024: Bool?
         public var id: String?
 
-        /// Formula text.
+        /// Formula text, which may contain inline markup, see <doc:Markup>.
         public var entry: String
 
         /// Ability abbreviations (`str`, `dex`, etc.) used in the formula.
@@ -750,7 +758,7 @@ public extension Entry {
         public var inBasicRules2024: Bool?
         public var id: String?
 
-        /// Link text.
+        /// Link text, which may contain inline markup, see <doc:Markup>.
         public var entry: String
 
         /// Link target.
@@ -771,7 +779,7 @@ public extension Entry {
         public var inBasicRules2024: Bool?
         public var id: String?
 
-        /// Prerequisite text.
+        /// Prerequisite text, which may contain inline markup, see <doc:Markup>.
         public var prerequisite: String?
 
         /// Description of the feature.
@@ -918,13 +926,15 @@ public extension Entry {
         /// Link to a thumbnail of the image.
         public var hrefThumbnail: MediaHref?
 
-        /// Title of the image.
+        /// Title of the image, which may contain inline markup, see <doc:Markup>.
         public var title: String?
 
-        /// Credit for the image.
+        /// Credit for the image, which may contain inline markup, see <doc:Markup>.
         public var credit: String?
 
         /// Alternative text for accessibility.
+        ///
+        /// May contain inline markup, see <doc:Markup>, which should be removed before use.
         public var altText: String?
 
         /// Kind of image.

@@ -68,6 +68,8 @@ public extension Creature {
         public var alignments: [Alignment]
 
         /// Human-readable text to prepend to ``alignment``.
+        ///
+        /// May contain inline markup, see <doc:Markup>.
         public var prefix: String?
 
         /// Initialize creature's alignment.

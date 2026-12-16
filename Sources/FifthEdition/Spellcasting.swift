@@ -18,6 +18,8 @@ import MemberwiseInit
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Spellcasting: Equatable, Hashable, Sendable {
     /// Name of the spellcasting entry, e.g. "Innate Spellcasting".
+    ///
+    /// May contain inline markup, see <doc:Markup>.
     @Init(label: "_")
     public var name: String
 
@@ -187,8 +189,9 @@ public extension Spellcasting {
     /// A spell within a spellcasting list.
     @MemberwiseInit(.public)
     struct Spell: Equatable, Hashable, Sendable {
-        // FIXME: MARKUP:
         /// Spell, usually as a `{@spell}` tag.
+        ///
+        /// May contain other text and inline markup, see <doc:Markup>.
         @Init(label: "_")
         public var entry: String
 

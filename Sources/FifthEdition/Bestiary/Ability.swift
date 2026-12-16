@@ -111,6 +111,8 @@ extension AbilityModifier: CustomStringConvertible {
 ///
 /// For convenience, ``init(integerLiteral:)`` and ``init(stringLiteral:)`` permit ``AbilityScore`` values to be
 /// specified as integer and string literals.
+///
+/// The text of ``special(_:)`` may contain inline markup, see <doc:Markup>.
 public enum AbilityScore: Equatable, Hashable, Sendable {
     case score(Int)
     case special(String)
