@@ -22,10 +22,4 @@ public extension Creature {
         guard hasToken else { return nil }
         return "bestiary/tokens/\(token?.source ?? source)/\(tokenName).webp"
     }
-
-    /// Returns the uid used to reference this creature.
-    var uid: String {
-        // Lowercasing of English name and source not localized.
-        "\(name.lowercased())|\(source.lowercased())"
-    }
 }

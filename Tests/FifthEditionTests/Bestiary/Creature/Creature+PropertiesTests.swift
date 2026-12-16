@@ -15,6 +15,7 @@ struct CreatureUidTests {
             name: "Blink Dog",
             source: "XMM",
         )
+        #expect(creature.uid == UID("Blink Dog", source: "XMM"))
         #expect(creature.uid == "blink dog|xmm")
     }
 }

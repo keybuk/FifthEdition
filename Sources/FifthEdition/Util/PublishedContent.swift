@@ -39,3 +39,10 @@ public protocol PublishedContent {
 }
 
 extension Creature: PublishedContent {}
+
+public extension PublishedContent {
+    /// Identifier used to refer to this content.
+    var uid: UID {
+        UID(name, source: source)
+    }
+}
