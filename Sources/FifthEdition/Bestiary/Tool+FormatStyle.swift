@@ -232,10 +232,15 @@ public extension Tool.FormatStyle {
         public func format(_ value: Tool) -> AttributedString {
             let rawValue = value.rawValue
 
-            // Capitalization of English game term not localized.
-            var attributed = switch style.case {
-            case .capitalized: AttributedString(rawValue.capitalized)
-            case .lowercased: AttributedString(rawValue.lowercased())
+            var attributed = if Tool(option: value.rawValue) != nil {
+                // Capitalization of English game term not localized.
+                switch style.case {
+                case .capitalized: AttributedString(rawValue.capitalized)
+                case .lowercased: AttributedString(rawValue.lowercased())
+                }
+            } else {
+                // A name from another source is written as its author capitalized it.
+                AttributedString(rawValue)
             }
 
             attributed.tool = value

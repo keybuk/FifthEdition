@@ -67,26 +67,13 @@ struct ConditionFormatStyleTests {
         #expect(attributed.condition == condition)
     }
 
-    @Test
-    func `condition() formats capitalized unknown name`() {
-        let condition = Condition(rawValue: "hungry")
+    @Test(arguments: Condition.FormatStyle.Case.allCases)
+    func `condition(case:) formats unknown name as written`(case: Condition.FormatStyle.Case) {
+        let condition = Condition(rawValue: "McHungry")
 
-        let formatter = Condition.FormatStyle().locale(Self.locale)
+        let formatter = Condition.FormatStyle(case: `case`).locale(Self.locale)
         let formatted = formatter.format(condition)
-        #expect(formatted == "Hungry")
-
-        let attributed = formatter.attributed.format(condition)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.condition == condition)
-    }
-
-    @Test
-    func `condition(case:) formats lowercased unknown name`() {
-        let condition = Condition(rawValue: "hungry")
-
-        let formatter = Condition.FormatStyle(case: .lowercased).locale(Self.locale)
-        let formatted = formatter.format(condition)
-        #expect(formatted == "hungry")
+        #expect(formatted == "McHungry")
 
         let attributed = formatter.attributed.format(condition)
         #expect(String(attributed.characters) == formatted)
@@ -1025,6 +1012,19 @@ struct DamageFormatStyleTests {
         let formatter = Damage.FormatStyle(case: .lowercased).locale(Self.locale)
         let formatted = formatter.format(damage)
         #expect(formatted == damage.rawValue.lowercased(with: Self.locale))
+
+        let attributed = formatter.attributed.format(damage)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.damage == damage)
+    }
+
+    @Test(arguments: Damage.FormatStyle.Case.allCases)
+    func `damage(case:) formats unknown name as written`(case: Damage.FormatStyle.Case) {
+        let damage = Damage(rawValue: "Custard")
+
+        let formatter = Damage.FormatStyle(case: `case`).locale(Self.locale)
+        let formatted = formatter.format(damage)
+        #expect(formatted == "Custard")
 
         let attributed = formatter.attributed.format(damage)
         #expect(String(attributed.characters) == formatted)

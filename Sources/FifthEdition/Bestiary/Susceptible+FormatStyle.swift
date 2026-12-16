@@ -65,10 +65,15 @@ public extension Condition.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Condition) -> AttributedString {
-            // Capitalization of English game term not localized.
-            var attributed = switch style.case {
-            case .capitalized: AttributedString(value.rawValue.capitalized)
-            case .lowercased: AttributedString(value.rawValue.lowercased())
+            var attributed = if Condition(option: value.rawValue) != nil {
+                // Capitalization of English game term not localized.
+                switch style.case {
+                case .capitalized: AttributedString(value.rawValue.capitalized)
+                case .lowercased: AttributedString(value.rawValue.lowercased())
+                }
+            } else {
+                // A name from another source is written as its author capitalized it.
+                AttributedString(value.rawValue)
             }
 
             attributed.condition = value
@@ -430,10 +435,15 @@ public extension Damage.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Damage) -> AttributedString {
-            // Capitalization of English game term not localized.
-            var attributed = switch style.case {
-            case .capitalized: AttributedString(value.rawValue.capitalized)
-            case .lowercased: AttributedString(value.rawValue.lowercased())
+            var attributed = if Damage(option: value.rawValue) != nil {
+                // Capitalization of English game term not localized.
+                switch style.case {
+                case .capitalized: AttributedString(value.rawValue.capitalized)
+                case .lowercased: AttributedString(value.rawValue.lowercased())
+                }
+            } else {
+                // A name from another source is written as its author capitalized it.
+                AttributedString(value.rawValue)
             }
 
             attributed.damage = value

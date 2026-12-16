@@ -481,10 +481,10 @@ struct CreatureLanguagesInitStringsTests {
     @Test
     func `init(strings:) works with unknown language`() {
         let languageStrings = [
-            "klingon",
+            "tlhIngan Hol",
         ]
         let languages = Creature.Languages(strings: languageStrings)
-        #expect(languages.spoken == [Language(rawValue: "klingon")])
+        #expect(languages.spoken == [Language(rawValue: "tlhIngan Hol")])
     }
 
     @Test
@@ -650,10 +650,10 @@ struct CreatureLanguagesInitStringsTests {
     @Test
     func `init(strings:) extracts additional count from unknown language`() {
         let languageStrings = [
-            "klingon plus five other languages",
+            "tlhIngan Hol plus five other languages",
         ]
         let languages = Creature.Languages(strings: languageStrings)
-        #expect(languages.spoken == [Language(rawValue: "klingon")])
+        #expect(languages.spoken == [Language(rawValue: "tlhIngan Hol")])
         #expect(languages.additionalSpokenCount == 5)
     }
 
@@ -678,10 +678,10 @@ struct CreatureLanguagesInitStringsTests {
     @Test
     func `init(strings:) sets single unknown understood language`() {
         let languageStrings = [
-            "understands klingon but can't speak",
+            "understands tlhIngan Hol but can't speak",
         ]
         let languages = Creature.Languages(strings: languageStrings)
-        #expect(languages.understood == [Language(rawValue: "klingon")])
+        #expect(languages.understood == [Language(rawValue: "tlhIngan Hol")])
     }
 
     @Test
@@ -705,10 +705,10 @@ struct CreatureLanguagesInitStringsTests {
     @Test
     func `init(strings:) works with pair of unknown understood languages`() {
         let languageStrings = [
-            "understands klingon and vulcan but can't speak",
+            "understands tlhIngan Hol and Vulcan but can't speak",
         ]
         let languages = Creature.Languages(strings: languageStrings)
-        #expect(languages.understood == [Language(rawValue: "klingon"), Language(rawValue: "vulcan")])
+        #expect(languages.understood == [Language(rawValue: "tlhIngan Hol"), Language(rawValue: "Vulcan")])
     }
 
     @Test
@@ -888,10 +888,10 @@ struct CreatureLanguagesInitStringsTests {
     @Test
     func `init(strings:) extracts telepathy from unknown language`() {
         let languageStrings = [
-            "klingon; telepathy 60 ft.",
+            "tlhIngan Hol; telepathy 60 ft.",
         ]
         let languages = Creature.Languages(strings: languageStrings)
-        #expect(languages.spoken == [Language(rawValue: "klingon")])
+        #expect(languages.spoken == [Language(rawValue: "tlhIngan Hol")])
         #expect(languages.telepathy == .telepathy(range: 60))
     }
 
@@ -915,11 +915,11 @@ struct CreatureLanguagesStringsTests {
 
     @Test
     func `strings returns includes unknown spoken language`() {
-        let languages = Creature.Languages([.common, .draconic, Language(rawValue: "klingon")])
+        let languages = Creature.Languages([.common, .draconic, Language(rawValue: "tlhIngan Hol")])
         #expect(languages.strings == [
             "Common",
             "Draconic",
-            "Klingon",
+            "tlhIngan Hol",
         ])
     }
 
@@ -965,9 +965,9 @@ struct CreatureLanguagesStringsTests {
 
     @Test
     func `strings returns unknown understood language`() {
-        let languages = Creature.Languages(understood: [Language(rawValue: "klingon")])
+        let languages = Creature.Languages(understood: [Language(rawValue: "tlhIngan Hol")])
         #expect(languages.strings == [
-            "understands Klingon but can't speak",
+            "understands tlhIngan Hol but can't speak",
         ])
     }
 

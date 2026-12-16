@@ -26,7 +26,8 @@ extension Creature.Languages {
                     ")"
                 }
             } transform: { match in
-                Language(rawValue: match.lowercased())
+                // A language from another source keeps the name its author wrote.
+                Language(option: match.lowercased()) ?? Language(rawValue: String(match))
             }
         }
 
@@ -246,8 +247,8 @@ extension Creature.Languages {
     /// Returns the deconstructed strings of the language set.
     var strings: [String] {
         var strings = spoken
-            .sorted { $0.rawValue < $1.rawValue }
-            .map(\.rawValue.capitalized)
+            .sorted { $0.rawValue.lowercased() < $1.rawValue.lowercased() }
+            .map { Language(option: $0.rawValue) != nil ? $0.rawValue.capitalized : $0.rawValue }
 
         let formatter = NumberFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
@@ -271,8 +272,8 @@ extension Creature.Languages {
         }
 
         var understoodStrings = understood
-            .sorted { $0.rawValue < $1.rawValue }
-            .map(\.rawValue.capitalized)
+            .sorted { $0.rawValue.lowercased() < $1.rawValue.lowercased() }
+            .map { Language(option: $0.rawValue) != nil ? $0.rawValue.capitalized : $0.rawValue }
 
         if let count = additionalUnderstoodCount {
             let number = formatter.string(from: count as NSNumber) ?? "\(count)"

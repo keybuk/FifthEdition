@@ -67,19 +67,18 @@ struct LanguageFormatStyleTests {
         #expect(attributed.language == language)
     }
 
-    // FIXME: formatting of unknown case
-//    @Test(arguments: Language.FormatStyle.Case.allCases)
-//    func `language(case:) formats unmodified unknown language`(case: Language.FormatStyle.Case) {
-//        let language = Language(rawValue: "klingon")
-//
-//        let formatter = Language.FormatStyle(case: `case`).locale(Self.locale)
-//        let formatted = formatter.format(language)
-//        #expect(formatted == "klingon")
-//
-//        let attributed = formatter.attributed.format(language)
-//        #expect(String(attributed.characters) == formatted)
-//        #expect(attributed.language == language)
-//    }
+    @Test(arguments: Language.FormatStyle.Case.allCases)
+    func `language(case:) formats unknown name as written`(case: Language.FormatStyle.Case) {
+        let language = Language(rawValue: "tlhIngan Hol")
+
+        let formatter = Language.FormatStyle(case: `case`).locale(Self.locale)
+        let formatted = formatter.format(language)
+        #expect(formatted == "tlhIngan Hol")
+
+        let attributed = formatter.attributed.format(language)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.language == language)
+    }
 }
 
 struct LanguageRawRepresentableTests {
@@ -256,6 +255,19 @@ struct SenseFormatStyleTests {
         let formatter = Sense.FormatStyle(case: .lowercased).locale(Self.locale)
         let formatted = formatter.format(sense)
         #expect(formatted == sense.rawValue.lowercased(with: Self.locale))
+
+        let attributed = formatter.attributed.format(sense)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.sense == sense)
+    }
+
+    @Test(arguments: Sense.FormatStyle.Case.allCases)
+    func `sense(case:) formats unknown name as written`(case: Sense.FormatStyle.Case) {
+        let sense = Sense(rawValue: "SpideySense")
+
+        let formatter = Sense.FormatStyle(case: `case`).locale(Self.locale)
+        let formatted = formatter.format(sense)
+        #expect(formatted == "SpideySense")
 
         let attributed = formatter.attributed.format(sense)
         #expect(String(attributed.characters) == formatted)
