@@ -92,8 +92,7 @@ public struct CreatureStats: View {
             CreatureAbilities(creature: creature)
 
             if let savingThrowsSpecial = creature.savingThrows.special {
-                // FIXME: MARKUP: actually Entry
-                Stat("Saving Throws", "\(savingThrowsSpecial)")
+                Stat("Saving Throws", "\(markup: savingThrowsSpecial)")
             }
 
             if !creature.skills.isEmpty {

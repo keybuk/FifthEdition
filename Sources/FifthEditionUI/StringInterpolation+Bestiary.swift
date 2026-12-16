@@ -490,6 +490,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(ArmorClass.ac(12))")
             Text("\(ArmorClass.ac(12, from: ["natural armor"]))")
             Text("\(ArmorClass.ac(12, condition: "in bear form"))")
+            Text("\(ArmorClass.ac(15, from: ["{@item leather armor|XPHB}"], condition: "with {@b {@spell haste}}"))")
 
             let armorClass: [ArmorClass] = [
                 .ac(12, from: ["natural armor"]),
@@ -513,6 +514,7 @@ public extension LocalizedStringKey.StringInterpolation {
                 .padding(.top, 8)
             Text("\(Speed.speed(30))")
             Text("\(Speed.speed(40, condition: "(in bear form)"))")
+            Text("\(Speed.speed(60, condition: "(with {@i {@spell haste|XPHB}})"))")
             Text("\(Speed.walkingSpeed)")
 
             Divider()
