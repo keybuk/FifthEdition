@@ -1,0 +1,53 @@
+//
+//  SpellSchoolTests.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/16/26.
+//
+
+import Foundation
+import Testing
+@testable import FifthEdition
+
+struct SpellSchoolFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test(arguments: SpellSchool.allCases)
+    func `spellSchool() formats capitalized name`(school: SpellSchool) {
+        let formatter = SpellSchool.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(school)
+        #expect(formatted == school.rawValue.capitalized(with: Self.locale))
+
+        let attributed = formatter.attributed.format(school)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.spellSchool == school)
+    }
+
+    @Test(arguments: SpellSchool.allCases)
+    func `spellSchool() capitalizes name in English for other locales`(school: SpellSchool) {
+        let formatter = SpellSchool.FormatStyle().locale(Locale(identifier: "tr_TR"))
+        let formatted = formatter.format(school)
+        #expect(formatted == school.rawValue.capitalized)
+
+        let attributed = formatter.attributed.format(school)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.spellSchool == school)
+    }
+
+    @Test(arguments: SpellSchool.allCases)
+    func `spellSchool(case:) formats lowercased name`(school: SpellSchool) {
+        let formatter = SpellSchool.FormatStyle(case: .lowercased).locale(Self.locale)
+        let formatted = formatter.format(school)
+        #expect(formatted == school.rawValue)
+
+        let attributed = formatter.attributed.format(school)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.spellSchool == school)
+    }
+
+    @Test
+    func `spellSchool(case:) returns format style`() {
+        #expect(SpellSchool.evocation.formatted(.spellSchool()) == "Evocation")
+        #expect(SpellSchool.evocation.formatted(.spellSchool(case: .lowercased)) == "evocation")
+    }
+}
