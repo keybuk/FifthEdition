@@ -13,246 +13,244 @@ import RawRepresentableOptions
 /// writing it.
 @RawRepresentableOptions
 public struct Language: CaseIterable, Codable, Equatable, Hashable, Sendable {
-    private enum Options: String {
-        /// Speaks all languages.
-        case all
+    /// Speaks all languages.
+    public static var all: Self
 
-        // Languages from official sources.
+    // Languages from official sources.
 
-        /// Language of aarakocra.
-        case aarakocra
+    /// Language of aarakocra.
+    public static var aarakocra: Self
 
-        /// Language of aartuks.
-        case aartuk
+    /// Language of aartuks.
+    public static var aartuk: Self
 
-        /// Abyssal, the language of demons.
-        case abyssal
+    /// Abyssal, the language of demons.
+    public static var abyssal: Self
 
-        /// Aquan, the language of water elementals.
-        case aquan
+    /// Aquan, the language of water elementals.
+    public static var aquan: Self
 
-        /// Auran, the language of air elementals.
-        case auran
+    /// Auran, the language of air elementals.
+    public static var auran: Self
 
-        /// Language of blink dogs.
-        case blinkDog = "blink dog"
+    /// Language of blink dogs.
+    @Option("blink dog") public static var blinkDog: Self
 
-        /// Language of bothii.
-        case bothii
+    /// Language of bothii.
+    public static var bothii: Self
 
-        /// Language of bullywugs.
-        case bullywug
+    /// Language of bullywugs.
+    public static var bullywug: Self
 
-        /// Celestial, the language of celestials.
-        case celestial
+    /// Celestial, the language of celestials.
+    public static var celestial: Self
 
-        /// Common, the shared language of most peoples.
-        case common
+    /// Common, the shared language of most peoples.
+    public static var common: Self
 
-        /// Common sign language shared by most peoples.
-        case commonSignLanguage = "common sign language"
+    /// Common sign language shared by most peoples.
+    @Option("common sign language") public static var commonSignLanguage: Self
 
-        /// Language of deep crows.
-        case deepCrow = "deep crow"
+    /// Language of deep crows.
+    @Option("deep crow") public static var deepCrow: Self
 
-        /// Deep Speech, the language of aberrations.
-        case deepSpeech = "deep speech"
+    /// Deep Speech, the language of aberrations.
+    @Option("deep speech") public static var deepSpeech: Self
 
-        /// Language of demodands.
-        case demodand
+    /// Language of demodands.
+    public static var demodand: Self
 
-        /// Language of dohwar.
-        case dohwar
+    /// Language of dohwar.
+    public static var dohwar: Self
 
-        /// Draconic, the language of dragons.
-        case draconic
+    /// Draconic, the language of dragons.
+    public static var draconic: Self
 
-        /// Druidic, the secret language of druids.
-        case druidic
+    /// Druidic, the secret language of druids.
+    public static var druidic: Self
 
-        /// Dwarvish, the language of dwarves.
-        case dwarvish
+    /// Dwarvish, the language of dwarves.
+    public static var dwarvish: Self
 
-        /// Elvish, the language of elves.
-        case elvish
+    /// Elvish, the language of elves.
+    public static var elvish: Self
 
-        /// Endspeech, the language of endermen.
-        case endspeech
+    /// Endspeech, the language of endermen.
+    public static var endspeech: Self
 
-        /// Language of formians.
-        case formian
+    /// Language of formians.
+    public static var formian: Self
 
-        /// Giant, the language of giants.
-        case giant
+    /// Giant, the language of giants.
+    public static var giant: Self
 
-        /// Language of giant eagles.
-        case giantEagle = "giant eagle"
+    /// Language of giant eagles.
+    @Option("giant eagle") public static var giantEagle: Self
 
-        /// Language of giant elk.
-        case giantElk = "giant elk"
+    /// Language of giant elk.
+    @Option("giant elk") public static var giantElk: Self
 
-        /// Language of giant owls.
-        case giantOwl = "giant owl"
+    /// Language of giant owls.
+    @Option("giant owl") public static var giantOwl: Self
 
-        /// Language of gibberlings.
-        case gibberling
+    /// Language of gibberlings.
+    public static var gibberling: Self
 
-        /// Gith, the language of githyanki and githzerai.
-        case gith
+    /// Gith, the language of githyanki and githzerai.
+    public static var gith: Self
 
-        /// Gnoll, the language of gnolls.
-        case gnoll
+    /// Gnoll, the language of gnolls.
+    public static var gnoll: Self
 
-        /// Gnomish, the language of gnomes.
-        case gnomish
+    /// Gnomish, the language of gnomes.
+    public static var gnomish: Self
 
-        /// Goblin, the language of goblinoids.
-        case goblin
+    /// Goblin, the language of goblinoids.
+    public static var goblin: Self
 
-        /// Language of grell.
-        case grell
+    /// Language of grell.
+    public static var grell: Self
 
-        /// Language of grungs.
-        case grung
+    /// Language of grungs.
+    public static var grung: Self
 
-        /// Language of hadozee.
-        case hadozee
+    /// Language of hadozee.
+    public static var hadozee: Self
 
-        /// Halfling, the language of halflings.
-        case halfling
+    /// Halfling, the language of halflings.
+    public static var halfling: Self
 
-        /// Language of homarids.
-        case homarid
+    /// Language of homarids.
+    public static var homarid: Self
 
-        /// Language of hook horrors.
-        case hookHorror = "hook horror"
+    /// Language of hook horrors.
+    @Option("hook horror") public static var hookHorror: Self
 
-        /// Language of ice toads.
-        case iceToad = "ice toad"
+    /// Language of ice toads.
+    @Option("ice toad") public static var iceToad: Self
 
-        /// Ignan, the language of fire elementals.
-        case ignan
+    /// Ignan, the language of fire elementals.
+    public static var ignan: Self
 
-        /// Infernal, the language of devils.
-        case infernal
+    /// Infernal, the language of devils.
+    public static var infernal: Self
 
-        /// Language of ixitxachitl.
-        case ixitxachitl
+    /// Language of ixitxachitl.
+    public static var ixitxachitl: Self
 
-        /// Kenderspeak, the language of kender.
-        case kenderspeak
+    /// Kenderspeak, the language of kender.
+    public static var kenderspeak: Self
 
-        /// Language of kraul.
-        case kraul
+    /// Language of kraul.
+    public static var kraul: Self
 
-        /// Language of kruthiks.
-        case kruthik
+    /// Language of kruthiks.
+    public static var kruthik: Self
 
-        /// Leonin, the language of leonin.
-        case leonin
+    /// Leonin, the language of leonin.
+    public static var leonin: Self
 
-        /// Language of maelephants.
-        case maelephant
+    /// Language of maelephants.
+    public static var maelephant: Self
 
-        /// Language of merfolk.
-        case merfolk
+    /// Language of merfolk.
+    public static var merfolk: Self
 
-        /// Language of modrons.
-        case modron
+    /// Language of modrons.
+    public static var modron: Self
 
-        /// Netherese, the language of ancient Netheril.
-        case netherese
+    /// Netherese, the language of ancient Netheril.
+    public static var netherese: Self
 
-        /// Orc, the language of orcs.
-        case orc
+    /// Orc, the language of orcs.
+    public static var orc: Self
 
-        /// Language of otyughs.
-        case otyugh
+    /// Language of otyughs.
+    public static var otyugh: Self
 
-        /// Primordial, the language of elementals.
-        case primordial
+    /// Primordial, the language of elementals.
+    public static var primordial: Self
 
-        /// Aquan dialect of Primordial.
-        case primordialAquan = "primordial (aquan)"
+    /// Aquan dialect of Primordial.
+    @Option("primordial (aquan)") public static var primordialAquan: Self
 
-        /// Auran dialect of Primordial.
-        case primordialAuran = "primordial (auran)"
+    /// Auran dialect of Primordial.
+    @Option("primordial (auran)") public static var primordialAuran: Self
 
-        /// Ignan dialect of Primordial.
-        case primordialIgnan = "primordial (ignan)"
+    /// Ignan dialect of Primordial.
+    @Option("primordial (ignan)") public static var primordialIgnan: Self
 
-        /// Terran dialect of Primordial.
-        case primordialTerran = "primordial (terran)"
+    /// Terran dialect of Primordial.
+    @Option("primordial (terran)") public static var primordialTerran: Self
 
-        /// Quori, the language of the quori.
-        case quori
+    /// Quori, the language of the quori.
+    public static var quori: Self
 
-        /// Language of sahuagin.
-        case sahuagin
+    /// Language of sahuagin.
+    public static var sahuagin: Self
 
-        /// Language of skitterwidgets.
-        case skitterwidget
+    /// Language of skitterwidgets.
+    public static var skitterwidget: Self
 
-        /// Language of slaadi.
-        case slaad
+    /// Language of slaadi.
+    public static var slaad: Self
 
-        /// Solamnic, the language of Solamnia.
-        case solamnic
+    /// Solamnic, the language of Solamnia.
+    public static var solamnic: Self
 
-        /// Language of sphinxes.
-        case sphinx
+    /// Language of sphinxes.
+    public static var sphinx: Self
 
-        /// Sylvan, the language of fey.
-        case sylvan
+    /// Sylvan, the language of fey.
+    public static var sylvan: Self
 
-        /// Language of tasloi.
-        case tasloi
+    /// Language of tasloi.
+    public static var tasloi: Self
 
-        /// Terran, the language of earth elementals.
-        case terran
+    /// Terran, the language of earth elementals.
+    public static var terran: Self
 
-        /// Thayan, the language of Thay.
-        case thayan
+    /// Thayan, the language of Thay.
+    public static var thayan: Self
 
-        /// Thieves' cant, the secret language of rogues.
-        case thievesCant = "thieves' cant"
+    /// Thieves' cant, the secret language of rogues.
+    @Option("thieves' cant") public static var thievesCant: Self
 
-        /// Language of thri-kreen.
-        case thriKreen = "thri-kreen"
+    /// Language of thri-kreen.
+    @Option("thri-kreen") public static var thriKreen: Self
 
-        /// Tletlahtolli, the language spoken in the volcanic region of Tletepec.
-        case tletlahtolli
+    /// Tletlahtolli, the language spoken in the volcanic region of Tletepec.
+    public static var tletlahtolli: Self
 
-        /// Language of tlincallis.
-        case tlincalli
+    /// Language of tlincallis.
+    public static var tlincalli: Self
 
-        /// Language of troglodytes.
-        case troglodyte
+    /// Language of troglodytes.
+    public static var troglodyte: Self
 
-        /// Language of umber hulks.
-        case umberHulk = "umber hulk"
+    /// Language of umber hulks.
+    @Option("umber hulk") public static var umberHulk: Self
 
-        /// Undercommon, the trade language of the Underdark.
-        case undercommon
+    /// Undercommon, the trade language of the Underdark.
+    public static var undercommon: Self
 
-        /// Language of vegepygmies.
-        case vegepygmy
+    /// Language of vegepygmies.
+    public static var vegepygmy: Self
 
-        /// Language of winter wolves.
-        case winterWolf = "winter wolf"
+    /// Language of winter wolves.
+    @Option("winter wolf") public static var winterWolf: Self
 
-        /// Language of worgs.
-        case worg
+    /// Language of worgs.
+    public static var worg: Self
 
-        /// Language of yetis.
-        case yeti
+    /// Language of yetis.
+    public static var yeti: Self
 
-        /// Yikaria, the language of yakfolk.
-        case yikaria
+    /// Yikaria, the language of yakfolk.
+    public static var yikaria: Self
 
-        /// Ziklight, the non-spoken language of clockwork horrors.
-        case ziklight
-    }
+    /// Ziklight, the non-spoken language of clockwork horrors.
+    public static var ziklight: Self
 }
 
 /// Sense.
@@ -260,22 +258,20 @@ public struct Language: CaseIterable, Codable, Equatable, Hashable, Sendable {
 /// Some creatures have special senses that help them perceive things in certain situations
 @RawRepresentableOptions
 public struct Sense: CaseIterable, Codable, Equatable, Hashable, Sendable {
-    private enum Options: String {
-        /// Perceives its surroundings without relying on sight.
-        case blindsight
+    /// Perceives its surroundings without relying on sight.
+    public static var blindsight: Self
 
-        /// Sees in dim light and darkness.
-        case darkvision
+    /// Sees in dim light and darkness.
+    public static var darkvision: Self
 
-        /// Darkvision with a greater range.
-        case superiorDarkvision = "superior darkvision"
+    /// Darkvision with a greater range.
+    @Option("superior darkvision") public static var superiorDarkvision: Self
 
-        /// Senses vibrations through the ground.
-        case tremorsense
+    /// Senses vibrations through the ground.
+    public static var tremorsense: Self
 
-        /// Sees things as they truly are.
-        case truesight
-    }
+    /// Sees things as they truly are.
+    public static var truesight: Self
 }
 
 /// Telepathic range.

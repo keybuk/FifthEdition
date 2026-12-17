@@ -87,136 +87,128 @@ public extension Set<Alignment> {
 /// special ways with creatures of a particular type.
 @RawRepresentableOptions
 public struct CreatureType: CaseIterable, Codable, Equatable, Hashable, Sendable {
-    private enum Options: String {
-        /// Utterly alien beings, such as aboleths and mind flayers.
-        case aberration
+    /// Utterly alien beings, such as aboleths and mind flayers.
+    public static var aberration: Self
 
-        /// Ordinary animals, and giant versions of them.
-        case beast
+    /// Ordinary animals, and giant versions of them.
+    public static var beast: Self
 
-        /// Creatures native to the Upper Planes, such as angels.
-        case celestial
+    /// Creatures native to the Upper Planes, such as angels.
+    public static var celestial: Self
 
-        /// Creatures that are made, not born, such as golems.
-        case construct
+    /// Creatures that are made, not born, such as golems.
+    public static var construct: Self
 
-        /// Dragons and their kin, such as wyverns.
-        case dragon
+    /// Dragons and their kin, such as wyverns.
+    public static var dragon: Self
 
-        /// Creatures native to the Elemental Planes.
-        case elemental
+    /// Creatures native to the Elemental Planes.
+    public static var elemental: Self
 
-        /// Magical creatures tied to nature and the Feywild.
-        case fey
+    /// Magical creatures tied to nature and the Feywild.
+    public static var fey: Self
 
-        /// Creatures native to the Lower Planes, such as demons and devils.
-        case fiend
+    /// Creatures native to the Lower Planes, such as demons and devils.
+    public static var fiend: Self
 
-        /// Towering humanlike creatures, such as giants and ogres.
-        case giant
+    /// Towering humanlike creatures, such as giants and ogres.
+    public static var giant: Self
 
-        /// People of the world, such as humans, elves and dwarves.
-        case humanoid
+    /// People of the world, such as humans, elves and dwarves.
+    public static var humanoid: Self
 
-        /// Unnatural creatures that fit no other type.
-        case monstrosity
+    /// Unnatural creatures that fit no other type.
+    public static var monstrosity: Self
 
-        /// Gelatinous creatures with no fixed shape.
-        case ooze
+    /// Gelatinous creatures with no fixed shape.
+    public static var ooze: Self
 
-        /// Plant and fungal creatures.
-        case plant
+    /// Plant and fungal creatures.
+    public static var plant: Self
 
-        /// Creatures that have died and yet still act, such as zombies and vampires.
-        case undead
+    /// Creatures that have died and yet still act, such as zombies and vampires.
+    public static var undead: Self
 
-        /// Vehicles.
-        case vehicle
+    /// Vehicles.
+    public static var vehicle: Self
 
-        /// Special type.
-        case special
-    }
+    /// Special type.
+    public static var special: Self
 }
 
 /// Age of Dragon.
 @RawRepresentableOptions
 public struct DragonAge: CaseIterable, Codable, Equatable, Hashable, Sendable {
-    enum Options: String {
-        /// Young dragon.
-        case young
+    /// Young dragon.
+    public static var young: Self
 
-        /// Adult dragon.
-        case adult
+    /// Adult dragon.
+    public static var adult: Self
 
-        /// Wyrmling, the youngest age of dragon.
-        case wyrmling
+    /// Wyrmling, the youngest age of dragon.
+    public static var wyrmling: Self
 
-        /// Greatwyrm, older and more powerful than an ancient dragon.
-        case greatwyrm
+    /// Greatwyrm, older and more powerful than an ancient dragon.
+    public static var greatwyrm: Self
 
-        /// Ancient dragon.
-        case ancient
+    /// Ancient dragon.
+    public static var ancient: Self
 
-        /// Aspect of a dragon god.
-        case aspect
-    }
+    /// Aspect of a dragon god.
+    public static var aspect: Self
 }
 
 /// Color of Dragon.
 @RawRepresentableOptions
 public struct DragonColor: CaseIterable, Codable, Equatable, Hashable, Sendable {
-    enum Options: String {
-        /// Black chromatic dragon.
-        case black
+    /// Black chromatic dragon.
+    public static var black: Self
 
-        /// Blue chromatic dragon.
-        case blue
+    /// Blue chromatic dragon.
+    public static var blue: Self
 
-        /// Green chromatic dragon.
-        case green
+    /// Green chromatic dragon.
+    public static var green: Self
 
-        /// Red chromatic dragon.
-        case red
+    /// Red chromatic dragon.
+    public static var red: Self
 
-        /// White chromatic dragon.
-        case white
+    /// White chromatic dragon.
+    public static var white: Self
 
-        /// Brass metallic dragon.
-        case brass
+    /// Brass metallic dragon.
+    public static var brass: Self
 
-        /// Bronze metallic dragon.
-        case bronze
+    /// Bronze metallic dragon.
+    public static var bronze: Self
 
-        /// Copper metallic dragon.
-        case copper
+    /// Copper metallic dragon.
+    public static var copper: Self
 
-        /// Gold metallic dragon.
-        case gold
+    /// Gold metallic dragon.
+    public static var gold: Self
 
-        /// Silver metallic dragon.
-        case silver
+    /// Silver metallic dragon.
+    public static var silver: Self
 
-        /// Deep dragon, found in the Underdark.
-        case deep
+    /// Deep dragon, found in the Underdark.
+    public static var deep: Self
 
-        /// Draconic spirit.
-        case spirit
-    }
+    /// Draconic spirit.
+    public static var spirit: Self
 }
 
 /// Type of sidekick.
 @RawRepresentableOptions
 public struct SidekickType: CaseIterable, Codable, Equatable, Hashable, Sendable {
-    private enum Options: String {
-        /// Sidekick of the Expert class.
-        case expert
+    /// Sidekick of the Expert class.
+    public static var expert: Self
 
-        /// Sidekick of the Spellcaster class.
-        case spellcaster
+    /// Sidekick of the Spellcaster class.
+    public static var spellcaster: Self
 
-        /// Sidekick of the Warrior class.
-        case warrior
-    }
+    /// Sidekick of the Warrior class.
+    public static var warrior: Self
 }
 
 /// Creature size.

@@ -171,139 +171,137 @@ public extension Entry {
     /// Type of an entry object.
     @RawRepresentableOptions
     struct EntryType: CaseIterable, Codable, Equatable, Hashable, Sendable {
-        private enum Options: String {
-            /// Named section, rendered as a top-level heading.
-            case section
+        /// Named section, rendered as a top-level heading.
+        public static var section: Self
 
-            /// Block of entries, with an optional heading.
-            case entries
+        /// Block of entries, with an optional heading.
+        public static var entries: Self
 
-            /// Homebrew modification marker.
-            case homebrew
+        /// Homebrew modification marker.
+        public static var homebrew: Self
 
-            /// Quotation.
-            case quote
+        /// Quotation.
+        public static var quote: Self
 
-            /// Entries rendered inline, without separating paragraphs.
-            case inline
+        /// Entries rendered inline, without separating paragraphs.
+        public static var inline: Self
 
-            /// Entries rendered inline, as a single block.
-            case inlineBlock
+        /// Entries rendered inline, as a single block.
+        public static var inlineBlock: Self
 
-            /// Set of options from which some may be chosen.
-            case options
+        /// Set of options from which some may be chosen.
+        public static var options: Self
 
-            /// Group of related tables.
-            case tableGroup
+        /// Group of related tables.
+        public static var tableGroup: Self
 
-            /// Table.
-            case table
+        /// Table.
+        public static var table: Self
 
-            /// Table row with styling.
-            case tableRow = "row"
+        /// Table row with styling.
+        @Option("row") public static var tableRow: Self
 
-            /// Table cell with roll or width information.
-            case tableCell = "cell"
+        /// Table cell with roll or width information.
+        @Option("cell") public static var tableCell: Self
 
-            /// List of items.
-            case list
+        /// List of items.
+        public static var list: Self
 
-            /// Numeric bonus.
-            case bonus
+        /// Numeric bonus.
+        public static var bonus: Self
 
-            /// Numeric bonus to speed.
-            case bonusSpeed
+        /// Numeric bonus to speed.
+        public static var bonusSpeed: Self
 
-            /// Dice roll.
-            case dice
+        /// Dice roll.
+        public static var dice: Self
 
-            /// Ability save DC formula.
-            case abilityDc
+        /// Ability save DC formula.
+        public static var abilityDc: Self
 
-            /// Ability attack modifier formula.
-            case abilityAttackMod
+        /// Ability attack modifier formula.
+        public static var abilityAttackMod: Self
 
-            /// Generic ability formula.
-            case abilityGeneric
+        /// Generic ability formula.
+        public static var abilityGeneric: Self
 
-            /// Hyperlink.
-            case link
+        /// Hyperlink.
+        public static var link: Self
 
-            /// Optional feature with prerequisite text (deprecated).
-            case optFeature = "optfeature"
+        /// Optional feature with prerequisite text (deprecated).
+        @Option("optfeature") public static var optFeature: Self
 
-            /// Inset box.
-            case inset
+        /// Inset box.
+        public static var inset: Self
 
-            /// Inset box of text to be read aloud.
-            case insetReadaloud
+        /// Inset box of text to be read aloud.
+        public static var insetReadaloud: Self
 
-            /// Variant rule.
-            case variant
+        /// Variant rule.
+        public static var variant: Self
 
-            /// Variant rule, nested within another entry.
-            case variantInner
+        /// Variant rule, nested within another entry.
+        public static var variantInner: Self
 
-            /// Variant rule sub-heading.
-            case variantSub
+        /// Variant rule sub-heading.
+        public static var variantSub: Self
 
-            /// List item.
-            case item
+        /// List item.
+        public static var item: Self
 
-            /// List sub-item.
-            case itemSub
+        /// List sub-item.
+        public static var itemSub: Self
 
-            /// List item for a spell.
-            case itemSpell
+        /// List item for a spell.
+        public static var itemSpell: Self
 
-            /// Image.
-            case image
+        /// Image.
+        public static var image: Self
 
-            /// Gallery of images.
-            case gallery
+        /// Gallery of images.
+        public static var gallery: Self
 
-            /// Named action.
-            case actions
+        /// Named action.
+        public static var actions: Self
 
-            /// Attack.
-            case attack
+        /// Attack.
+        public static var attack: Self
 
-            /// Inline statblock, with the data embedded.
-            case statblockInline
+        /// Inline statblock, with the data embedded.
+        public static var statblockInline: Self
 
-            /// Statblock, by reference.
-            case statblock
+        /// Statblock, by reference.
+        public static var statblock: Self
 
-            /// Reference to a class feature.
-            case refClassFeature
+        /// Reference to a class feature.
+        public static var refClassFeature: Self
 
-            /// Reference to a subclass feature.
-            case refSubclassFeature
+        /// Reference to a subclass feature.
+        public static var refSubclassFeature: Self
 
-            /// Reference to an optional feature.
-            case refOptionalFeature = "refOptionalfeature"
+        /// Reference to an optional feature.
+        @Option("refOptionalfeature") public static var refOptionalFeature: Self
 
-            /// Reference to a feat.
-            case refFeat
+        /// Reference to a feat.
+        public static var refFeat: Self
 
-            /// Horizontal rule.
-            case hr
+        /// Horizontal rule.
+        public static var hr: Self
 
-            /// Spellcasting.
-            case spellcasting
+        /// Spellcasting.
+        public static var spellcasting: Self
 
-            /// Flowchart.
-            case flowchart
+        /// Flowchart.
+        public static var flowchart: Self
 
-            /// Flowchart block.
-            case flowBlock
+        /// Flowchart block.
+        public static var flowBlock: Self
 
-            /// Recipe ingredient.
-            case ingredient
+        /// Recipe ingredient.
+        public static var ingredient: Self
 
-            /// Wrapper around other entries.
-            case wrapper
-        }
+        /// Wrapper around other entries.
+        public static var wrapper: Self
     }
 
     /// Type of the entry object, or `nil` for a string or integer.

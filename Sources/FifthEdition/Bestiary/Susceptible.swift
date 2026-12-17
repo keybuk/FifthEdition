@@ -12,55 +12,53 @@ import RawRepresentableOptions
 /// A condition is a temporary game state. The definition of a condition says how it affects its recipient.
 @RawRepresentableOptions
 public struct Condition: CaseIterable, Codable, Equatable, Hashable, Sendable {
-    private enum Options: String {
-        /// Unable to see.
-        case blinded
+    /// Unable to see.
+    public static var blinded: Self
 
-        /// Under the sway of another creature.
-        case charmed
+    /// Under the sway of another creature.
+    public static var charmed: Self
 
-        /// Unable to hear.
-        case deafened
+    /// Unable to hear.
+    public static var deafened: Self
 
-        /// Worn down, in cumulative levels.
-        case exhaustion
+    /// Worn down, in cumulative levels.
+    public static var exhaustion: Self
 
-        /// Afraid of the source of its fear.
-        case frightened
+    /// Afraid of the source of its fear.
+    public static var frightened: Self
 
-        /// Held in place by another creature.
-        case grappled
+    /// Held in place by another creature.
+    public static var grappled: Self
 
-        /// Unable to take actions or reactions.
-        case incapacitated
+    /// Unable to take actions or reactions.
+    public static var incapacitated: Self
 
-        /// Unable to be seen without magic or a special sense.
-        case invisible
+    /// Unable to be seen without magic or a special sense.
+    public static var invisible: Self
 
-        /// Unable to move or act.
-        case paralyzed
+    /// Unable to move or act.
+    public static var paralyzed: Self
 
-        /// Transformed into a solid, inanimate substance.
-        case petrified
+    /// Transformed into a solid, inanimate substance.
+    public static var petrified: Self
 
-        /// Weakened by poison.
-        case poisoned
+    /// Weakened by poison.
+    public static var poisoned: Self
 
-        /// Lying on the ground.
-        case prone
+    /// Lying on the ground.
+    public static var prone: Self
 
-        /// Bound and unable to move.
-        case restrained
+    /// Bound and unable to move.
+    public static var restrained: Self
 
-        /// Dazed and unable to act.
-        case stunned
+    /// Dazed and unable to act.
+    public static var stunned: Self
 
-        /// Unaware of its surroundings and unable to act.
-        case unconscious
+    /// Unaware of its surroundings and unable to act.
+    public static var unconscious: Self
 
-        /// Afflicted by a disease.
-        case disease
-    }
+    /// Afflicted by a disease.
+    public static var disease: Self
 }
 
 /// Immunity, resistance, or vulnerability to a condition or type of damage.
@@ -140,44 +138,42 @@ extension Susceptible: Comparable {
 /// other rules, such as Resistance, rely on damage types.
 @RawRepresentableOptions
 public struct Damage: CaseIterable, Codable, Equatable, Hashable, Sendable {
-    private enum Options: String {
-        /// Damage from corrosive substances.
-        case acid
+    /// Damage from corrosive substances.
+    public static var acid: Self
 
-        /// Damage from blunt force.
-        case bludgeoning
+    /// Damage from blunt force.
+    public static var bludgeoning: Self
 
-        /// Damage from freezing cold.
-        case cold
+    /// Damage from freezing cold.
+    public static var cold: Self
 
-        /// Damage from flames and heat.
-        case fire
+    /// Damage from flames and heat.
+    public static var fire: Self
 
-        /// Damage from pure magical energy.
-        case force
+    /// Damage from pure magical energy.
+    public static var force: Self
 
-        /// Damage from electricity.
-        case lightning
+    /// Damage from electricity.
+    public static var lightning: Self
 
-        /// Damage from life-draining energy.
-        case necrotic
+    /// Damage from life-draining energy.
+    public static var necrotic: Self
 
-        /// Damage from puncturing and impaling.
-        case piercing
+    /// Damage from puncturing and impaling.
+    public static var piercing: Self
 
-        /// Damage from venom and toxins.
-        case poison
+    /// Damage from venom and toxins.
+    public static var poison: Self
 
-        /// Damage to the mind.
-        case psychic
+    /// Damage to the mind.
+    public static var psychic: Self
 
-        /// Damage from searing light.
-        case radiant
+    /// Damage from searing light.
+    public static var radiant: Self
 
-        /// Damage from cuts.
-        case slashing
+    /// Damage from cuts.
+    public static var slashing: Self
 
-        /// Damage from concussive sound.
-        case thunder
-    }
+    /// Damage from concussive sound.
+    public static var thunder: Self
 }

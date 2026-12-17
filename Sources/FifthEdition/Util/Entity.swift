@@ -10,221 +10,219 @@ import RawRepresentableOptions
 /// Entity described in the schema.
 @RawRepresentableOptions
 public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, Hashable, Sendable {
-    private enum Options: String {
-        /// Action that can be taken in combat.
-        case action
+    /// Action that can be taken in combat.
+    public static var action: Self
 
-        /// Adventure.
-        case adventure
+    /// Adventure.
+    public static var adventure: Self
 
-        /// Contents of an adventure.
-        case adventureData
+    /// Contents of an adventure.
+    public static var adventureData: Self
 
-        /// Character background.
-        case background
+    /// Character background.
+    public static var background: Self
 
-        /// Descriptive text and images for a background.
-        case backgroundFluff
+    /// Descriptive text and images for a background.
+    public static var backgroundFluff: Self
 
-        /// Base item, such as a weapon or armor, that magic variants apply to.
-        case baseitem
+    /// Base item, such as a weapon or armor, that magic variants apply to.
+    public static var baseitem: Self
 
-        /// Book.
-        case book
+    /// Book.
+    public static var book: Self
 
-        /// Contents of a book.
-        case bookData
+    /// Contents of a book.
+    public static var bookData: Self
 
-        /// Boon granted by a supernatural being.
-        case boon
+    /// Boon granted by a supernatural being.
+    public static var boon: Self
 
-        /// Card in a deck.
-        case card
+    /// Card in a deck.
+    public static var card: Self
 
-        /// Other character creation option.
-        case charoption
+    /// Other character creation option.
+    public static var charoption: Self
 
-        /// Citation of a source.
-        case citation
+    /// Citation of a source.
+    public static var citation: Self
 
-        /// Character class.
-        case `class`
+    /// Character class.
+    public static var `class`: Self
 
-        /// Feature of a class.
-        case classFeature
+    /// Feature of a class.
+    public static var classFeature: Self
 
-        /// Descriptive text and images for a class.
-        case classFluff
+    /// Descriptive text and images for a class.
+    public static var classFluff: Self
 
-        /// Condition.
-        case condition
+    /// Condition.
+    public static var condition: Self
 
-        /// Crochet pattern.
-        case crochetPattern
+    /// Crochet pattern.
+    public static var crochetPattern: Self
 
-        /// Cult.
-        case cult
+    /// Cult.
+    public static var cult: Self
 
-        /// Deck of cards.
-        case deck
+    /// Deck of cards.
+    public static var deck: Self
 
-        /// Deity.
-        case deity
+    /// Deity.
+    public static var deity: Self
 
-        /// Disease.
-        case disease
+    /// Disease.
+    public static var disease: Self
 
-        /// Descriptive text and images for a disease.
-        case diseaseFluff
+    /// Descriptive text and images for a disease.
+    public static var diseaseFluff: Self
 
-        /// Shape of an encounter.
-        case encounterShape
+    /// Shape of an encounter.
+    public static var encounterShape: Self
 
-        /// Bastion facility.
-        case facility
+    /// Bastion facility.
+    public static var facility: Self
 
-        /// Feat.
-        case feat
+    /// Feat.
+    public static var feat: Self
 
-        /// Descriptive text and images for a feat.
-        case featFluff
+    /// Descriptive text and images for a feat.
+    public static var featFluff: Self
 
-        /// Hazard.
-        case hazard
+    /// Hazard.
+    public static var hazard: Self
 
-        /// Descriptive text and images for a hazard.
-        case hazardFluff
+    /// Descriptive text and images for a hazard.
+    public static var hazardFluff: Self
 
-        /// Item.
-        case item
+    /// Item.
+    public static var item: Self
 
-        /// Descriptive text shared by items.
-        case itemEntry
+    /// Descriptive text shared by items.
+    public static var itemEntry: Self
 
-        /// Descriptive text and images for an item.
-        case itemFluff
+    /// Descriptive text and images for an item.
+    public static var itemFluff: Self
 
-        /// Group of related items.
-        case itemGroup
+    /// Group of related items.
+    public static var itemGroup: Self
 
-        /// Weapon mastery property.
-        case itemMastery
+    /// Weapon mastery property.
+    public static var itemMastery: Self
 
-        /// Property of an item.
-        case itemProperty
+    /// Property of an item.
+    public static var itemProperty: Self
 
-        /// Type of item.
-        case itemType
+    /// Type of item.
+    public static var itemType: Self
 
-        /// Additional descriptive text for a type of item.
-        case itemTypeAdditionalEntries
+    /// Additional descriptive text for a type of item.
+    public static var itemTypeAdditionalEntries: Self
 
-        /// Language.
-        case language
+    /// Language.
+    public static var language: Self
 
-        /// Descriptive text and images for a language.
-        case languageFluff
+    /// Descriptive text and images for a language.
+    public static var languageFluff: Self
 
-        /// Lair actions and regional effects shared by a group of legendary creatures.
-        case legendaryGroup
+    /// Lair actions and regional effects shared by a group of legendary creatures.
+    public static var legendaryGroup: Self
 
-        /// Magic variant that applies to a base item.
-        case magicvariant
+    /// Magic variant that applies to a base item.
+    public static var magicvariant: Self
 
-        /// Creature trait for use when creating homebrew.
-        case makebrewCreatureTrait
+    /// Creature trait for use when creating homebrew.
+    public static var makebrewCreatureTrait: Self
 
-        /// Creature.
-        case monster
+    /// Creature.
+    public static var monster: Self
 
-        /// Descriptive text and images for a creature.
-        case monsterFluff
+    /// Descriptive text and images for a creature.
+    public static var monsterFluff: Self
 
-        /// Template applied to a creature.
-        case monsterTemplate
+    /// Template applied to a creature.
+    public static var monsterTemplate: Self
 
-        /// Table of names.
-        case name
+    /// Table of names.
+    public static var name: Self
 
-        /// Object.
-        case object
+    /// Object.
+    public static var object: Self
 
-        /// Descriptive text and images for an object.
-        case objectFluff
+    /// Descriptive text and images for an object.
+    public static var objectFluff: Self
 
-        /// Optional feature, such as an eldritch invocation or fighting style.
-        case optionalfeature
+    /// Optional feature, such as an eldritch invocation or fighting style.
+    public static var optionalfeature: Self
 
-        /// Psionic talent or discipline.
-        case psionic
+    /// Psionic talent or discipline.
+    public static var psionic: Self
 
-        /// Species, known as a race in the 2014 rules.
-        case race
+    /// Species, known as a race in the 2014 rules.
+    public static var race: Self
 
-        /// Feature of a species.
-        case raceFeature
+    /// Feature of a species.
+    public static var raceFeature: Self
 
-        /// Descriptive text and images for a species.
-        case raceFluff
+    /// Descriptive text and images for a species.
+    public static var raceFluff: Self
 
-        /// Recipe.
-        case recipe
+    /// Recipe.
+    public static var recipe: Self
 
-        /// Descriptive text and images for a recipe.
-        case recipeFluff
+    /// Descriptive text and images for a recipe.
+    public static var recipeFluff: Self
 
-        /// Reward, such as a blessing or charm.
-        case reward
+    /// Reward, such as a blessing or charm.
+    public static var reward: Self
 
-        /// Descriptive text and images for a reward.
-        case rewardFluff
+    /// Descriptive text and images for a reward.
+    public static var rewardFluff: Self
 
-        /// Sense.
-        case sense
+    /// Sense.
+    public static var sense: Self
 
-        /// Skill.
-        case skill
+    /// Skill.
+    public static var skill: Self
 
-        /// Spell.
-        case spell
+    /// Spell.
+    public static var spell: Self
 
-        /// Descriptive text and images for a spell.
-        case spellFluff
+    /// Descriptive text and images for a spell.
+    public static var spellFluff: Self
 
-        /// Status.
-        case status
+    /// Status.
+    public static var status: Self
 
-        /// Subclass.
-        case subclass
+    /// Subclass.
+    public static var subclass: Self
 
-        /// Feature of a subclass.
-        case subclassFeature
+    /// Feature of a subclass.
+    public static var subclassFeature: Self
 
-        /// Descriptive text and images for a subclass.
-        case subclassFluff
+    /// Descriptive text and images for a subclass.
+    public static var subclassFluff: Self
 
-        /// Subrace of a species.
-        case subrace
+    /// Subrace of a species.
+    public static var subrace: Self
 
-        /// Table.
-        case table
+    /// Table.
+    public static var table: Self
 
-        /// Trap.
-        case trap
+    /// Trap.
+    public static var trap: Self
 
-        /// Descriptive text and images for a trap.
-        case trapFluff
+    /// Descriptive text and images for a trap.
+    public static var trapFluff: Self
 
-        /// Rule, including optional and variant rules.
-        case variantrule
+    /// Rule, including optional and variant rules.
+    public static var variantrule: Self
 
-        /// Vehicle.
-        case vehicle
+    /// Vehicle.
+    public static var vehicle: Self
 
-        /// Descriptive text and images for a vehicle.
-        case vehicleFluff
+    /// Descriptive text and images for a vehicle.
+    public static var vehicleFluff: Self
 
-        /// Upgrade for a vehicle.
-        case vehicleUpgrade
-    }
+    /// Upgrade for a vehicle.
+    public static var vehicleUpgrade: Self
 }
