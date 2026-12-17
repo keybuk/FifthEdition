@@ -9,6 +9,9 @@ import Foundation
 
 extension Dice {
     /// Initialize a new dice notation from the given string.
+    ///
+    /// The format of the string is described in the documentation of ``Dice``.
+    ///
     /// - Parameter string: The string representation of the dice notation.
     /// - Returns: `nil` if the string does not match the format of a dice notation.
     public init?(string: String) {

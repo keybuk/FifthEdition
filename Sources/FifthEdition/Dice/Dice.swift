@@ -13,6 +13,87 @@ import Foundation
 /// an ``Operation/add`` operation on two ``Die/d6`` dice and the number four.
 ///
 /// Notations can be built from the cases, or by combining them with operators, e.g. `.dice(.d6, count: 2) + 4`.
+///
+/// ## Format
+///
+/// ``init(string:)`` parses a notation from a string, which is also how a notation is decoded. The string is one or
+/// more of the following parts, combined by operators.
+///
+/// ### Dice
+///
+/// Dice are written as `2d6`: the number of dice, `d` or `D`, and the number of sides of the die, which can be any
+/// whole number from one. Without a number of dice, as in `d20`, one is rolled.
+///
+/// The number of dice can also be a variable, a function or a notation in parentheses, as in `PBd6` or
+/// `(summonSpellLevel - 4)d4`, with nothing between it and the `d`.
+///
+/// A selection of the dice rolled can follow the sides, with a number of dice that is one when not given:
+///
+/// | Selection | Meaning | Example |
+/// | --- | --- | --- |
+/// | `kh` or `k` | Keeps the highest dice. | `2d20kh1`, `2d20k` |
+/// | `kl` | Keeps the lowest dice. | `2d20kl1` |
+/// | `dl` or `d` | Drops the lowest dice. | `4d6dl1`, `4d6d` |
+/// | `dh` | Drops the highest dice. | `2d20dh1` |
+///
+/// ### Numbers
+///
+/// A fixed number is written in digits, and can have commas as thousands separators and a decimal fraction, as in
+/// `10`, `1,000` or `2.5`. A comma is only a separator when exactly three digits follow it, and a period only a
+/// decimal point when a digit does.
+///
+/// ### Variables
+///
+/// | Variable | Written as |
+/// | --- | --- |
+/// | ``Variable/proficiencyBonus`` | `PB` |
+/// | ``Variable/prompt(_:)`` | `#$prompt_number:title=Enter a Number$#` |
+/// | ``Variable/spellcastingModifier`` | `{{spellcasting_mod}}` |
+/// | ``Variable/summonClassLevel`` | `summonClassLevel` |
+/// | ``Variable/summonSpellLevel`` | `summonSpellLevel` |
+///
+/// A prompt has options between its `#$prompt_number:` and `$#`, each a name and value joined by `=` and separated
+/// from the next by a comma, as in `#$prompt_number:title=Enter a Number,default=1,min=0,max=10$#`. The `title` is
+/// required, while `default`, `min` and `max` are whole numbers that can be left out. No other option is allowed,
+/// and since commas separate the options a title cannot contain one.
+///
+/// ### Functions
+///
+/// A function is written as its name followed by a notation in parentheses, as in `ceil(2d6 / 2)`:
+///
+/// | Function | Written as |
+/// | --- | --- |
+/// | ``Function/ceiling`` | `ceil(`…`)` |
+/// | ``Function/floor`` | `floor(`…`)` |
+/// | ``Function/round`` | `round(`…`)` |
+///
+/// ### Operators
+///
+/// | Operation | Written as |
+/// | --- | --- |
+/// | ``Operation/add`` | `+` |
+/// | ``Operation/subtract`` | `-`, or the figure dash `‒` or minus sign `−` |
+/// | ``Operation/multiply`` | `×`, `x`, `X` or `*` |
+/// | ``Operation/divide`` | `/` or `÷` |
+///
+/// Multiplication and division are applied before addition and subtraction, and operations of the same precedence
+/// from left to right, so that `1 + 2d6 × 3 - 4` is `(1 + (2d6 × 3)) - 4`. A notation in parentheses is applied
+/// first, as in `(2d6 + 1) × 10`.
+///
+/// Any part can have a `+` or `-` sign before it, as in `-2d6` or `4 + -1`.
+///
+/// ### Whitespace
+///
+/// Whitespace is allowed at the start and end of the string, around each operator, after a sign, and inside
+/// parentheses. It is not allowed within dice, numbers, variables, or between the name of a function and its
+/// parentheses.
+///
+/// ### String Representation
+///
+/// A notation is encoded in the same format, written one way: operators are `+`, `-`, `×` and `/` with a space on
+/// each side, dice always have their number and a lowercase `d`, a number of dice that is not a fixed number is
+/// in parentheses, a selection is written in full as in `kh1`, numbers have no thousands separators, and other
+/// parentheses are only used where they are needed.
 public indirect enum Dice: Equatable, Hashable, Sendable {
     /// Dice to be rolled, with the number of dice given by the notation in `count`.
     ///
