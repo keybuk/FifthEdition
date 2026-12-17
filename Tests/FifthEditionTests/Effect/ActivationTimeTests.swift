@@ -5,6 +5,7 @@
 //  Created by Scott James Remnant on 12/11/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
@@ -80,5 +81,119 @@ struct ActivationTimeComparableTests {
                 #expect(a < c, "\(a) < \(b) < \(c)")
             }
         }
+    }
+}
+
+struct ActivationTimeFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test(arguments: [
+        (ActivationTime(.action, number: 1), "Action"),
+        (ActivationTime(.bonusAction, number: 1), "Bonus Action"),
+        (ActivationTime(.reaction, number: 1), "Reaction"),
+        (ActivationTime(.action, number: 2), "2 Actions"),
+        (ActivationTime(.round, number: 1), "1 round"),
+        (ActivationTime(.round, number: 2), "2 rounds"),
+        (ActivationTime(.minute, number: 1), "1 minute"),
+        (ActivationTime(.minute, number: 10), "10 minutes"),
+        (ActivationTime(.hour, number: 1), "1 hour"),
+        (ActivationTime(.hour, number: 8), "8 hours"),
+        (ActivationTime(.special), "Special"),
+    ])
+    func `activationTime() formats capitalized time`(time: ActivationTime, expected: String) {
+        let formatter = ActivationTime.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(time)
+        #expect(formatted == expected)
+
+        let attributed = formatter.attributed.format(time)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.activationTime == time)
+    }
+
+    @Test(arguments: [
+        (ActivationTime(.action, number: 1), "action"),
+        (ActivationTime(.bonusAction, number: 1), "bonus action"),
+        (ActivationTime(.reaction, number: 1), "reaction"),
+        (ActivationTime(.action, number: 2), "2 actions"),
+        (ActivationTime(.minute, number: 10), "10 minutes"),
+        (ActivationTime(.special), "special"),
+    ])
+    func `activationTime(case:) formats lowercased time`(time: ActivationTime, expected: String) {
+        let formatter = ActivationTime.FormatStyle(case: .lowercased).locale(Self.locale)
+        let formatted = formatter.format(time)
+        #expect(formatted == expected)
+
+        let attributed = formatter.attributed.format(time)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.activationTime == time)
+    }
+
+    @Test(arguments: [
+        (ActivationTime.FormatStyle.Case.capitalized, ActivationTime(.action, number: 1), "1 Action"),
+        (ActivationTime.FormatStyle.Case.capitalized, ActivationTime(.bonusAction, number: 1), "1 Bonus Action"),
+        (ActivationTime.FormatStyle.Case.capitalized, ActivationTime(.reaction, number: 1), "1 Reaction"),
+        (ActivationTime.FormatStyle.Case.lowercased, ActivationTime(.action, number: 1), "1 action"),
+        (ActivationTime.FormatStyle.Case.lowercased, ActivationTime(.bonusAction, number: 1), "1 bonus action"),
+        (ActivationTime.FormatStyle.Case.lowercased, ActivationTime(.reaction, number: 1), "1 reaction"),
+        (ActivationTime.FormatStyle.Case.lowercased, ActivationTime(.minute, number: 1), "1 minute"),
+    ])
+    func `activationTime(case:singleNumber:) formats number of a single action`(
+        case: ActivationTime.FormatStyle.Case,
+        time: ActivationTime,
+        expected: String,
+    ) {
+        let formatter = ActivationTime.FormatStyle(case: `case`, singleNumber: .shown).locale(Self.locale)
+        let formatted = formatter.format(time)
+        #expect(formatted == expected)
+
+        let attributed = formatter.attributed.format(time)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.activationTime == time)
+    }
+
+    @Test(arguments: [
+        (ActivationTime(.action), "Action"),
+        (ActivationTime(.round), "round"),
+        (ActivationTime(.minute), "minute"),
+        (ActivationTime(.hour), "hour"),
+    ])
+    func `activationTime() formats time without number`(time: ActivationTime, expected: String) {
+        let formatter = ActivationTime.FormatStyle(singleNumber: .shown).locale(Self.locale)
+        let formatted = formatter.format(time)
+        #expect(formatted == expected)
+    }
+
+    @Test
+    func `activationTime() formats condition`() {
+        let time = ActivationTime(
+            .reaction,
+            number: 1,
+            condition: "which you take when you are hit by an {@action attack}",
+        )
+        let formatter = ActivationTime.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(time)
+        #expect(formatted == "Reaction, which you take when you are hit by an attack")
+
+        let attributed = formatter.attributed.format(time)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.activationTime == time)
+    }
+
+    @Test
+    func `activationTime() formats note`() {
+        let time = ActivationTime(.hour, number: 8, note: "Enrichment")
+        let formatter = ActivationTime.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(time)
+        #expect(formatted == "8 hours (Enrichment)")
+    }
+
+    @Test
+    func `activationTime(case:singleNumber:) returns format style`() {
+        let time = ActivationTime(.bonusAction, number: 1)
+        #expect(time.formatted(.activationTime().locale(Self.locale)) == "Bonus Action")
+        #expect(
+            time.formatted(.activationTime(case: .lowercased, singleNumber: .shown).locale(Self.locale))
+                == "1 bonus action",
+        )
     }
 }
