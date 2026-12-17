@@ -35,6 +35,9 @@
     "%@." : {
       "comment" : "The heading of a block of entries that runs in to its first paragraph. The argument is the name of the block."
     },
+    "%@:" : {
+      "comment" : "The heading of a line of spells in a spellcasting entry. The argument is how often the spells can be cast."
+    },
     "%@, passive Perception %@" : {
       "comment" : "Value of the senses stat in a creature's legacy stat block, for a creature that has senses. The first argument is the formatted list of senses. The second argument is the formatted passive Perception score.",
       "localizations" : {
