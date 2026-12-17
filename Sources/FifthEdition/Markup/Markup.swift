@@ -7,6 +7,18 @@
 
 import MemberwiseInit
 
+/// Dice given by inline markup.
+public enum MarkupDice: Equatable, Hashable, Sendable {
+    /// Alternative dice notations, of which the roller chooses one.
+    case alternatives([Dice])
+
+    /// Dice notation.
+    case dice(Dice)
+
+    /// Template that is not a dice notation until it has been filled in, as written in the markup.
+    case template(String)
+}
+
 /// Difficulty class given by inline markup.
 public enum MarkupDifficultyClass: Equatable, Hashable, Sendable {
     /// The reader's own spell save DC.
@@ -18,6 +30,9 @@ public enum MarkupDifficultyClass: Equatable, Hashable, Sendable {
 
 /// Error thrown when parsing inline markup.
 public enum MarkupError: Error, Equatable {
+    /// The markup has dice that are not a dice notation.
+    case invalidDice(String)
+
     /// The markup uses a tag that is not known.
     case unknownTag(String)
 }
@@ -148,13 +163,13 @@ public enum MarkupReference: Equatable, Hashable, Sendable {
 
 /// Dice roll given by inline markup.
 ///
-/// Expressions and modifiers are as written in the markup, since they may contain prompts and variables.
+/// Modifiers, and dice that increase with level, are as written in the markup.
 public enum MarkupRoll: Equatable, Hashable, Sendable {
     /// Ability check, from the ability score.
     case abilityCheck(ability: String, score: String, name: String?)
 
-    /// Roll of a dice expression, made without being asked.
-    case autoDice(String, name: String?)
+    /// Roll of dice, made without being asked.
+    case autoDice(MarkupDice, name: String?)
 
     /// Percentage chance.
     case chance(String, name: String?, success: String?, failure: String?)
@@ -166,10 +181,10 @@ public enum MarkupRoll: Equatable, Hashable, Sendable {
     case d20(String, name: String?)
 
     /// Damage roll.
-    case damage(String, name: String?, type: String?)
+    case damage(MarkupDice, name: String?, type: String?)
 
-    /// Roll of a dice expression.
-    case dice(String, name: String?)
+    /// Roll of dice.
+    case dice(MarkupDice, name: String?)
 
     /// Attack roll with a modifier.
     case hit(String, name: String?)

@@ -132,8 +132,10 @@ for power.
 
 ### Difficulty Classes and Dice
 
-These tags set the `difficultyClass` or `roll` attribute. Expressions and modifiers are kept in the value as written,
-since they may contain variables and prompts that are not dice notation.
+These tags set the `difficultyClass` or `roll` attribute. The dice of `{@dice}`, `{@autodice}` and `{@damage}` are
+given as ``MarkupDice``: a ``Dice`` notation, alternatives separated by semicolons of which the roller chooses one, or
+a template that is not a notation until it has been filled in. Modifiers, and dice that increase with level, are kept
+in the value as written.
 
 | Tag | Display Text | Value |
 | --- | --- | --- |
