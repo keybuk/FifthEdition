@@ -2,6 +2,10 @@
 
 Swift support for 5etools schema.
 
+@Options {
+    @TopicsVisualStyle(compactGrid)
+}
+
 ## Topics
 
 ### Parsing Homebrew
