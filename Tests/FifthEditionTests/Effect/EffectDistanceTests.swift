@@ -56,3 +56,53 @@ struct EffectDistanceCodableTests {
         }
     }
 }
+
+struct EffectDistanceFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test(arguments: [
+        (EffectDistance.feet(1), "1 foot"),
+        (EffectDistance.feet(60), "60 feet"),
+        (EffectDistance.yards(1), "1 yard"),
+        (EffectDistance.yards(30), "30 yards"),
+        (EffectDistance.miles(1), "1 mile"),
+        (EffectDistance.miles(500), "500 miles"),
+        (EffectDistance.caster, "Self"),
+        (EffectDistance.touch, "Touch"),
+        (EffectDistance.sight, "Sight"),
+        (EffectDistance.plane, "Unlimited on the same plane"),
+        (EffectDistance.unlimited, "Unlimited"),
+    ])
+    func `effectDistance() formats distance`(distance: EffectDistance, expected: String) {
+        let formatter = EffectDistance.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(distance)
+        #expect(formatted == expected)
+
+        let attributed = formatter.attributed.format(distance)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.effectDistance == distance)
+    }
+
+    @Test(arguments: [
+        (EffectDistance.feet(15), "15-foot"),
+        (EffectDistance.yards(30), "30-yard"),
+        (EffectDistance.miles(1), "1-mile"),
+        (EffectDistance.miles(5), "5-mile"),
+        (EffectDistance.touch, "Touch"),
+    ])
+    func `effectDistance(form:) formats distance as a modifier`(distance: EffectDistance, expected: String) {
+        let formatter = EffectDistance.FormatStyle(form: .modifier).locale(Self.locale)
+        let formatted = formatter.format(distance)
+        #expect(formatted == expected)
+
+        let attributed = formatter.attributed.format(distance)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.effectDistance == distance)
+    }
+
+    @Test
+    func `effectDistance(form:) returns format style`() {
+        #expect(EffectDistance.feet(15).formatted(.effectDistance().locale(Self.locale)) == "15 feet")
+        #expect(EffectDistance.feet(15).formatted(.effectDistance(form: .modifier).locale(Self.locale)) == "15-foot")
+    }
+}
