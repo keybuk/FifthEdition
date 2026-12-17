@@ -335,6 +335,20 @@ struct MarkupTextTests {
             try parse("an {@unknown tag}")
         }
     }
+
+    @Test(arguments: ["{@dice}", "{@dice coin toss}", "{@damage 2d6;}", "{@autodice 1d6 +}"])
+    func `invalid dice are given in the error`(markup: String) {
+        #expect(throws: MarkupError.self) {
+            try parse(markup)
+        }
+    }
+
+    @Test
+    func `invalid dice are as written in the error`() {
+        #expect(throws: MarkupError.invalidDice("coin toss")) {
+            try parse("a {@dice coin toss}")
+        }
+    }
 }
 
 struct MarkupAttributeTests {
@@ -434,7 +448,7 @@ struct MarkupAttributeTests {
         #expect(string.inlinePresentationIntent == .stronglyEmphasized)
 
         let rolls = string.runs.map(\.roll)
-        #expect(rolls == [.dice("1d6", name: nil), nil])
+        #expect(rolls == [.dice(.dice(.dice(.d6)), name: nil), nil])
     }
 
     @Test
@@ -559,11 +573,17 @@ struct MarkupAttributeTests {
     }
 
     static let expectedRolls: [(String, MarkupRoll)] = [
-        ("{@dice 1d6}", .dice("1d6", name: nil)),
-        ("{@dice 1d20+2|display text|rolled by name}", .dice("1d20+2", name: "rolled by name")),
-        ("{@autodice 2d10+2}", .autoDice("2d10+2", name: nil)),
-        ("{@damage 2d6 + 3}", .damage("2d6 + 3", name: nil, type: nil)),
-        ("{@damage 2d6|||fire}", .damage("2d6", name: nil, type: "fire")),
+        ("{@dice 1d6}", .dice(.dice(.dice(.d6)), name: nil)),
+        ("{@dice 1d20+2|display text|rolled by name}", .dice(.dice(.dice(.d20) + 2), name: "rolled by name")),
+        ("{@dice d6;d8}", .dice(.alternatives([.dice(.d6), .dice(.d8)]), name: nil)),
+        ("{@dice 1d8 + 3 + summonSpellLevel}",
+         .dice(.dice(.dice(.d8) + 3 + .variable(.summonSpellLevel)), name: nil)),
+        ("{@dice 2d6 + #$prompt_number:title=Enter a Modifier$#}",
+         .dice(.dice(.dice(.d6, count: 2) + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier")))), name: nil)),
+        ("{@dice 1d<$die$>}", .dice(.template("1d<$die$>"), name: nil)),
+        ("{@autodice 2d10+2}", .autoDice(.dice(.dice(.d10, count: 2) + 2), name: nil)),
+        ("{@damage 2d6 + 3}", .damage(.dice(.dice(.d6, count: 2) + 3), name: nil, type: nil)),
+        ("{@damage 2d6|||fire}", .damage(.dice(.dice(.d6, count: 2)), name: nil, type: "fire")),
         ("{@d20 -4}", .d20("-4", name: nil)),
         ("{@hit 5}", .hit("5", name: nil)),
         ("{@initiative 2}", .initiative("2")),

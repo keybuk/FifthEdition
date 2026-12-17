@@ -42,6 +42,7 @@ Swift support for 5etools schema.
 ### Inline Markup
 
 - <doc:Markup>
+- ``MarkupDice``
 - ``MarkupDifficultyClass``
 - ``MarkupError``
 - ``MarkupFootnote``

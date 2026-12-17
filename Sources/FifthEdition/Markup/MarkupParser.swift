@@ -295,19 +295,19 @@ struct MarkupParser {
         // {@dice 1d6+2|display text|roll name}
         case "dice":
             let expression = arguments[raw: 0, default: ""]
-            attributes[Attributes.RollAttribute.self] = .dice(expression, name: arguments[raw: 2])
+            attributes[Attributes.RollAttribute.self] = try .dice(dice(expression), name: arguments[raw: 2])
             return try parse(diceText(expression, displayText: arguments[raw: 1]), attributes: attributes)
         // {@autodice 1d6+2|display text|roll name}
         case "autodice":
             let expression = arguments[raw: 0, default: ""]
-            attributes[Attributes.RollAttribute.self] = .autoDice(expression, name: arguments[raw: 2])
+            attributes[Attributes.RollAttribute.self] = try .autoDice(dice(expression), name: arguments[raw: 2])
             return try parse(diceText(expression, displayText: arguments[raw: 1]), attributes: attributes)
         // {@damage 2d6+3|display text|roll name|damage type}
         case "damage":
             let expression = arguments[raw: 0, default: ""]
-            attributes[Attributes.RollAttribute.self] = .damage(expression,
-                                                                name: arguments[raw: 2],
-                                                                type: arguments[raw: 3])
+            attributes[Attributes.RollAttribute.self] = try .damage(dice(expression),
+                                                                    name: arguments[raw: 2],
+                                                                    type: arguments[raw: 3])
             return try parse(diceText(expression, displayText: arguments[raw: 1]), attributes: attributes)
         // {@d20 +3|display text|roll name}
         case "d20":
@@ -579,6 +579,29 @@ struct MarkupParser {
         return isRoll
             ? String(localized: "\(kind) Attack Roll:", locale: locale)
             : String(localized: "\(kind) Attack:", locale: locale)
+    }
+
+    /// Returns the dice for a dice expression.
+    /// - Parameter expression: Dice expression as written in the markup.
+    /// - Returns: The dice notation, the alternatives when several are separated by `;`, or the template when
+    ///   the expression has parts to be filled in.
+    /// - Throws: ``MarkupError/invalidDice(_:)`` if the expression is not a template or dice notation.
+    private func dice(_ expression: String) throws(MarkupError) -> MarkupDice {
+        if expression.contains("<$") {
+            return .template(expression)
+        }
+
+        let alternatives = expression.split(separator: ";", omittingEmptySubsequences: false)
+        let notations = alternatives.compactMap { Dice(string: String($0)) }
+        guard notations.count == alternatives.count else {
+            throw MarkupError.invalidDice(expression)
+        }
+
+        return if notations.count == 1 {
+            .dice(notations[0])
+        } else {
+            .alternatives(notations)
+        }
     }
 
     /// Returns the display text for a dice expression.
