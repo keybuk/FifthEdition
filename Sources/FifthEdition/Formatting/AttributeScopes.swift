@@ -177,6 +177,11 @@ public extension AttributeScopes {
             public static let name = "EffectDistance"
         }
 
+        public enum EffectRangeAttribute: AttributedStringKey {
+            public typealias Value = EffectRange
+            public static let name = "EffectRange"
+        }
+
         public enum ExperiencePointsAttribute: AttributedStringKey {
             public typealias Value = ExperiencePoints
             public static let name = "ExperiencePoints"
@@ -352,6 +357,7 @@ public extension AttributeScopes {
         public let die: DieAttribute
         public let difficultyClass: DifficultyClassAttribute
         public let effectDistance: EffectDistanceAttribute
+        public let effectRange: EffectRangeAttribute
         public let experiencePoints: ExperiencePointsAttribute
         public let font: FontAttribute
         public let footnote: FootnoteAttribute
