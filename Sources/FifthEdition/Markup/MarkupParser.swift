@@ -284,7 +284,7 @@ struct MarkupParser {
         // {@dc 13|display text}
         case "dc":
             let value = arguments[0, default: ""]
-            attributes[Attributes.DifficultyClassAttribute.self] = .value(value)
+            attributes[Attributes.DifficultyClassAttribute.self] = try difficultyClass(value)
             return try AttributedString(String(localized: "DC ", locale: locale), attributes: attributes)
                 + parse(arguments[raw: 1, default: value], attributes: attributes)
         // {@dcYourSpellSave display text}
@@ -312,28 +312,28 @@ struct MarkupParser {
         // {@d20 +3|display text|roll name}
         case "d20":
             let modifier = arguments[raw: 0, default: ""]
-            attributes[Attributes.RollAttribute.self] = .d20(modifier, name: arguments[raw: 2])
+            attributes[Attributes.RollAttribute.self] = try .d20(self.modifier(modifier), name: arguments[raw: 2])
             return try parse(substitutingVariables(in: arguments[raw: 1]) ?? modifierText(modifier),
                              attributes: attributes)
         // {@hit +5|display text|roll name}
         case "hit":
             let modifier = arguments[raw: 0, default: ""]
-            attributes[Attributes.RollAttribute.self] = .hit(modifier, name: arguments[raw: 2])
+            attributes[Attributes.RollAttribute.self] = try .hit(self.modifier(modifier), name: arguments[raw: 2])
             return try parse(substitutingVariables(in: arguments[raw: 1]) ?? modifierText(modifier),
                              attributes: attributes)
         // {@initiative +2|display text}
         case "initiative":
             let modifier = arguments[raw: 0, default: ""]
-            attributes[Attributes.RollAttribute.self] = .initiative(modifier)
+            attributes[Attributes.RollAttribute.self] = try .initiative(self.modifier(modifier))
             return try parse(substitutingVariables(in: arguments[raw: 1]) ?? modifierText(modifier),
                              attributes: attributes)
         // {@chance 25|display text|roll name|success text|failure text}
         case "chance":
             let percent = arguments[raw: 0, default: ""]
-            attributes[Attributes.RollAttribute.self] = .chance(percent,
-                                                                name: arguments[raw: 2],
-                                                                success: arguments[raw: 3],
-                                                                failure: arguments[raw: 4])
+            attributes[Attributes.RollAttribute.self] = try .chance(number(percent),
+                                                                    name: arguments[raw: 2],
+                                                                    success: arguments[raw: 3],
+                                                                    failure: arguments[raw: 4])
             return try parse(arguments[raw: 1] ?? String(localized: "\(percent) percent", locale: locale),
                              attributes: attributes)
         // {@coinflip display text|roll name|success text|failure text}
@@ -356,10 +356,10 @@ struct MarkupParser {
         // {@ability str 20|display text|roll name}
         case "ability":
             let (ability, score) = arguments[raw: 0, default: ""].splitFirstWord()
-            let value = Int(score) ?? 0
+            let value = try number(score)
             let modifier = Int((Double(value - 10) / 2).rounded(.down))
             attributes[Attributes.RollAttribute.self] = .abilityCheck(ability: ability.lowercased(),
-                                                                      score: score,
+                                                                      score: value,
                                                                       name: arguments[raw: 2])
             return try parse(arguments[raw: 1]
                 ?? String(localized: "\(value)\u{A0}(\(modifierText(String(modifier))))", locale: locale),
@@ -367,17 +367,17 @@ struct MarkupParser {
         // {@savingThrow str +5|display text|roll name}
         case "savingThrow":
             let (ability, modifier) = arguments[raw: 0, default: ""].splitFirstWord()
-            attributes[Attributes.RollAttribute.self] = .savingThrow(ability: ability.lowercased(),
-                                                                     modifier: modifier,
-                                                                     name: arguments[raw: 2])
+            attributes[Attributes.RollAttribute.self] = try .savingThrow(ability: ability.lowercased(),
+                                                                         modifier: self.modifier(modifier),
+                                                                         name: arguments[raw: 2])
             return try parse(arguments[raw: 1] ?? (Int(modifier) != nil ? modifierText(modifier) : modifier),
                              attributes: attributes)
         // {@skillCheck animal_handling +5|display text|roll name}
         case "skillCheck":
             let (skill, modifier) = arguments[raw: 0, default: ""].splitFirstWord()
-            attributes[Attributes.RollAttribute.self] = .skillCheck(skill: skill.replacing("_", with: " "),
-                                                                    modifier: modifier,
-                                                                    name: arguments[raw: 2])
+            attributes[Attributes.RollAttribute.self] = try .skillCheck(skill: skill.replacing("_", with: " "),
+                                                                        modifier: self.modifier(modifier),
+                                                                        name: arguments[raw: 2])
             return try parse(arguments[raw: 1] ?? (Int(modifier) != nil ? modifierText(modifier) : modifier),
                              attributes: attributes)
         // {@scaledice 2d6|1,3,5,7,9|1d6|mode|display text}
@@ -581,6 +581,18 @@ struct MarkupParser {
             : String(localized: "\(kind) Attack:", locale: locale)
     }
 
+    /// Returns the difficulty class for a value.
+    /// - Parameter text: Value as written in the markup.
+    /// - Returns: The difficulty class, or the template when the value has parts to be filled in.
+    /// - Throws: ``MarkupError/invalidNumber(_:)`` if the value is not a template or whole number.
+    private func difficultyClass(_ text: String) throws(MarkupError) -> MarkupDifficultyClass {
+        if text.contains("<$") {
+            return .template(text)
+        }
+
+        return try .value(number(text))
+    }
+
     /// Returns the dice for a dice expression.
     /// - Parameter expression: Dice expression as written in the markup.
     /// - Returns: The dice notation, the alternatives when several are separated by `;`, or the template when
@@ -657,6 +669,18 @@ struct MarkupParser {
         return AttributedString(text, attributes: labelAttributes) + AttributedString(suffix, attributes: attributes)
     }
 
+    /// Returns the modifier for a value.
+    /// - Parameter text: Modifier as written in the markup.
+    /// - Returns: The modifier, or the template when the value has parts to be filled in.
+    /// - Throws: ``MarkupError/invalidNumber(_:)`` if the value is not a template or whole number.
+    private func modifier(_ text: String) throws(MarkupError) -> MarkupModifier {
+        if text.contains("<$") {
+            return .template(text)
+        }
+
+        return try .value(number(text))
+    }
+
     /// Returns the display text for a modifier.
     /// - Parameter modifier: Modifier as written in the markup, which may not be a number.
     /// - Returns: A number formatted with its sign, and anything else prefixed with `+` unless it has a sign.
@@ -666,6 +690,18 @@ struct MarkupParser {
             return value.formatted(.number.sign(strategy: .always()).locale(locale))
         }
         return trimmed.hasPrefix("+") || trimmed.hasPrefix("-") ? modifier : "+\(modifier)"
+    }
+
+    /// Returns the whole number for a value.
+    /// - Parameter text: Number as written in the markup, which may have a sign and whitespace around it.
+    /// - Returns: The number.
+    /// - Throws: ``MarkupError/invalidNumber(_:)`` if the value is not a whole number.
+    private func number(_ text: String) throws(MarkupError) -> Int {
+        guard let value = Int(text.trimmingCharacters(in: .whitespaces)) else {
+            throw MarkupError.invalidNumber(text)
+        }
+
+        return value
     }
 
     /// Returns text with each prompt for a number replaced by a placeholder.
