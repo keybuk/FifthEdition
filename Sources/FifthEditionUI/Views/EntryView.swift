@@ -66,6 +66,16 @@ public struct EntryView: View {
             case let .inline(block), let .inlineBlock(block):
                 // Inline entries that are not all text are displayed as paragraphs
                 EntryView(block.entries)
+            case let .options(options):
+                EntryOptions(options)
+            case let .list(list):
+                EntryList(list)
+            case let .item(item):
+                EntryItem(item)
+            case let .itemSub(item):
+                EntryItem(item, isSub: true)
+            case let .itemSpell(item):
+                EntryItem(item)
             case let .wrapper(wrapper):
                 EntryView((wrapper.wrapped.map { [$0] } ?? []) + (wrapper.wrappeds ?? []))
             case .hr:
