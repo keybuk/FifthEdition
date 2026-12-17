@@ -76,6 +76,8 @@ public struct EntryView: View {
                 EntryItem(item, isSub: true)
             case let .itemSpell(item):
                 EntryItem(item)
+            case let .spellcasting(spellcasting):
+                EntrySpellcasting(spellcasting)
             case let .wrapper(wrapper):
                 EntryView((wrapper.wrapped.map { [$0] } ?? []) + (wrapper.wrappeds ?? []))
             case .hr:
