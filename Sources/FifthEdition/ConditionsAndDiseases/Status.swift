@@ -13,8 +13,13 @@ import RawRepresentableOptions
 @RawRepresentableOptions
 public struct Status: CaseIterable, Codable, Equatable, Hashable, Sendable {
     private enum Options: String {
+        /// Reduced to half its hit points or fewer.
         case bloodied
+
+        /// Concentrating on a spell or other effect.
         case concentration
+
+        /// Caught unaware at the start of combat.
         case surprised
     }
 }
