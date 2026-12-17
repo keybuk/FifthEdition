@@ -117,6 +117,11 @@ public extension AttributeScopes {
             public static let name = "AbilityScore"
         }
 
+        public enum ActivationTimeAttribute: AttributedStringKey {
+            public typealias Value = ActivationTime
+            public static let name = "ActivationTime"
+        }
+
         public enum AlignmentAttribute: AttributedStringKey {
             public typealias Value = Alignment
             public static let name = "Alignment"
@@ -330,6 +335,7 @@ public extension AttributeScopes {
         public let ability: AbilityAttribute
         public let abilityModifier: AbilityModifierAttribute
         public let abilityScore: AbilityScoreAttribute
+        public let activationTime: ActivationTimeAttribute
         public let alignment: AlignmentAttribute
         public let armorClass: ArmorClassAttribute
         public let challengeRating: ChallengeRatingAttribute
