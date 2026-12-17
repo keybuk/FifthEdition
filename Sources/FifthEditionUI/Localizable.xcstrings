@@ -77,8 +77,14 @@
     "AC" : {
       "comment" : "Title of the armor class stat in a creature's stat block."
     },
+    "Actions" : {
+      "comment" : "The heading of the actions in a creature's stat block."
+    },
     "Armor Class" : {
       "comment" : "Title of the armor class stat in a creature's legacy stat block."
+    },
+    "Bonus Actions" : {
+      "comment" : "The heading of the bonus actions in a creature's stat block."
     },
     "Challenge" : {
       "comment" : "Title of the challenge rating stat in a creature's legacy stat block."
@@ -116,8 +122,14 @@
     "Languages" : {
       "comment" : "Title of the languages stat in a creature's stat block."
     },
+    "Legendary Actions" : {
+      "comment" : "The heading of the legendary actions in a creature's stat block."
+    },
     "MOD" : {
       "comment" : "Heading of the ability modifier column in a creature's ability scores."
+    },
+    "Mythic Actions" : {
+      "comment" : "The heading of the mythic actions in a creature's stat block."
     },
     "None" : {
       "comment" : "Value of the languages stat for a creature that has no languages."
@@ -130,6 +142,9 @@
     },
     "Proficiency Bonus" : {
       "comment" : "Title of the proficiency bonus stat in a creature's legacy stat block."
+    },
+    "Reactions" : {
+      "comment" : "The heading of the reactions in a creature's stat block."
     },
     "Resistances" : {
       "comment" : "Title of the damage resistances stat in a creature's stat block."
@@ -160,6 +175,9 @@
     },
     "Tools" : {
       "comment" : "Title of the tools stat in a creature's stat block."
+    },
+    "Traits" : {
+      "comment" : "The heading of the traits in a creature's stat block."
     },
     "Vulnerabilities" : {
       "comment" : "Title of the damage vulnerabilities stat in a creature's stat block."
