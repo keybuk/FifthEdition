@@ -38,7 +38,7 @@ extension Spell: Codable {
         case miscTags
         case affectsCreatureType
         case isLegacy = "legacy"
-        case levelDice = "scalingLevelDice"
+        case leveledDice = "scalingLevelDice"
         case hasFluff
         case hasFluffImages
         case srd
@@ -134,12 +134,12 @@ extension Spell: Codable {
         isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
 
         // A single set of dice is given as an object, rather than as an array of one.
-        if let value = try? container.decodeIfPresent(LevelDice.self, forKey: .levelDice) {
-            levelDice = [value]
+        if let value = try? container.decodeIfPresent(LeveledDice.self, forKey: .leveledDice) {
+            leveledDice = [value]
         } else {
-            levelDice = try container.decodeIfPresent(
-                [LevelDice].self,
-                forKey: .levelDice,
+            leveledDice = try container.decodeIfPresent(
+                [LeveledDice].self,
+                forKey: .leveledDice,
             ) ?? []
         }
 
@@ -217,12 +217,12 @@ extension Spell: Codable {
         )
         try container.encodeIfPresent(isLegacy ? true : nil, forKey: .isLegacy)
 
-        if levelDice.count == 1 {
-            try container.encode(levelDice[0], forKey: .levelDice)
+        if leveledDice.count == 1 {
+            try container.encode(leveledDice[0], forKey: .leveledDice)
         } else {
             try container.encodeIfPresent(
-                !levelDice.isEmpty ? levelDice : nil,
-                forKey: .levelDice,
+                !leveledDice.isEmpty ? leveledDice : nil,
+                forKey: .leveledDice,
             )
         }
 
@@ -235,7 +235,7 @@ extension Spell: Codable {
     }
 }
 
-extension Spell.LevelDice: Codable {
+extension Spell.LeveledDice: Codable {
     enum CodingKeys: String, CodingKey {
         case label
         case scaling
@@ -244,7 +244,7 @@ extension Spell.LevelDice: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         label = try container.decodeIfPresent(String.self, forKey: .label)
-        scaling = try container.decodeIfPresent([Int: String].self, forKey: .scaling) ?? [:]
+        scaling = try container.decodeIfPresent([Int: Dice].self, forKey: .scaling) ?? [:]
     }
 
     public func encode(to encoder: any Encoder) throws {
