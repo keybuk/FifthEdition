@@ -88,21 +88,52 @@ public extension Set<Alignment> {
 @RawRepresentableOptions
 public struct CreatureType: CaseIterable, Codable, Equatable, Hashable, Sendable {
     private enum Options: String {
+        /// Utterly alien beings, such as aboleths and mind flayers.
         case aberration
+
+        /// Ordinary animals, and giant versions of them.
         case beast
+
+        /// Creatures native to the Upper Planes, such as angels.
         case celestial
+
+        /// Creatures that are made, not born, such as golems.
         case construct
+
+        /// Dragons and their kin, such as wyverns.
         case dragon
+
+        /// Creatures native to the Elemental Planes.
         case elemental
+
+        /// Magical creatures tied to nature and the Feywild.
         case fey
+
+        /// Creatures native to the Lower Planes, such as demons and devils.
         case fiend
+
+        /// Towering humanlike creatures, such as giants and ogres.
         case giant
+
+        /// People of the world, such as humans, elves and dwarves.
         case humanoid
+
+        /// Unnatural creatures that fit no other type.
         case monstrosity
+
+        /// Gelatinous creatures with no fixed shape.
         case ooze
+
+        /// Plant and fungal creatures.
         case plant
+
+        /// Creatures that have died and yet still act, such as zombies and vampires.
         case undead
+
+        /// Vehicles.
         case vehicle
+
+        /// Special type.
         case special
     }
 }
@@ -111,11 +142,22 @@ public struct CreatureType: CaseIterable, Codable, Equatable, Hashable, Sendable
 @RawRepresentableOptions
 public struct DragonAge: CaseIterable, Codable, Equatable, Hashable, Sendable {
     enum Options: String {
+        /// Young dragon.
         case young
+
+        /// Adult dragon.
         case adult
+
+        /// Wyrmling, the youngest age of dragon.
         case wyrmling
+
+        /// Greatwyrm, older and more powerful than an ancient dragon.
         case greatwyrm
+
+        /// Ancient dragon.
         case ancient
+
+        /// Aspect of a dragon god.
         case aspect
     }
 }
@@ -124,17 +166,40 @@ public struct DragonAge: CaseIterable, Codable, Equatable, Hashable, Sendable {
 @RawRepresentableOptions
 public struct DragonColor: CaseIterable, Codable, Equatable, Hashable, Sendable {
     enum Options: String {
+        /// Black chromatic dragon.
         case black
+
+        /// Blue chromatic dragon.
         case blue
+
+        /// Green chromatic dragon.
         case green
+
+        /// Red chromatic dragon.
         case red
+
+        /// White chromatic dragon.
         case white
+
+        /// Brass metallic dragon.
         case brass
+
+        /// Bronze metallic dragon.
         case bronze
+
+        /// Copper metallic dragon.
         case copper
+
+        /// Gold metallic dragon.
         case gold
+
+        /// Silver metallic dragon.
         case silver
+
+        /// Deep dragon, found in the Underdark.
         case deep
+
+        /// Draconic spirit.
         case spirit
     }
 }
@@ -143,8 +208,13 @@ public struct DragonColor: CaseIterable, Codable, Equatable, Hashable, Sendable 
 @RawRepresentableOptions
 public struct SidekickType: CaseIterable, Codable, Equatable, Hashable, Sendable {
     private enum Options: String {
+        /// Sidekick of the Expert class.
         case expert
+
+        /// Sidekick of the Spellcaster class.
         case spellcaster
+
+        /// Sidekick of the Warrior class.
         case warrior
     }
 }

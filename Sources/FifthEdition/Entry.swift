@@ -172,49 +172,136 @@ public extension Entry {
     @RawRepresentableOptions
     struct EntryType: CaseIterable, Codable, Equatable, Hashable, Sendable {
         private enum Options: String {
+            /// Named section, rendered as a top-level heading.
             case section
+
+            /// Block of entries, with an optional heading.
             case entries
+
+            /// Homebrew modification marker.
             case homebrew
+
+            /// Quotation.
             case quote
+
+            /// Entries rendered inline, without separating paragraphs.
             case inline
+
+            /// Entries rendered inline, as a single block.
             case inlineBlock
+
+            /// Set of options from which some may be chosen.
             case options
+
+            /// Group of related tables.
             case tableGroup
+
+            /// Table.
             case table
+
+            /// Table row with styling.
             case tableRow = "row"
+
+            /// Table cell with roll or width information.
             case tableCell = "cell"
+
+            /// List of items.
             case list
+
+            /// Numeric bonus.
             case bonus
+
+            /// Numeric bonus to speed.
             case bonusSpeed
+
+            /// Dice roll.
             case dice
+
+            /// Ability save DC formula.
             case abilityDc
+
+            /// Ability attack modifier formula.
             case abilityAttackMod
+
+            /// Generic ability formula.
             case abilityGeneric
+
+            /// Hyperlink.
             case link
+
+            /// Optional feature with prerequisite text (deprecated).
             case optFeature = "optfeature"
+
+            /// Inset box.
             case inset
+
+            /// Inset box of text to be read aloud.
             case insetReadaloud
+
+            /// Variant rule.
             case variant
+
+            /// Variant rule, nested within another entry.
             case variantInner
+
+            /// Variant rule sub-heading.
             case variantSub
+
+            /// List item.
             case item
+
+            /// List sub-item.
             case itemSub
+
+            /// List item for a spell.
             case itemSpell
+
+            /// Image.
             case image
+
+            /// Gallery of images.
             case gallery
+
+            /// Named action.
             case actions
+
+            /// Attack.
             case attack
+
+            /// Inline statblock, with the data embedded.
             case statblockInline
+
+            /// Statblock, by reference.
             case statblock
+
+            /// Reference to a class feature.
             case refClassFeature
+
+            /// Reference to a subclass feature.
             case refSubclassFeature
+
+            /// Reference to an optional feature.
             case refOptionalFeature = "refOptionalfeature"
+
+            /// Reference to a feat.
             case refFeat
+
+            /// Horizontal rule.
             case hr
+
+            /// Spellcasting.
             case spellcasting
+
+            /// Flowchart.
             case flowchart
+
+            /// Flowchart block.
             case flowBlock
+
+            /// Recipe ingredient.
             case ingredient
+
+            /// Wrapper around other entries.
             case wrapper
         }
     }

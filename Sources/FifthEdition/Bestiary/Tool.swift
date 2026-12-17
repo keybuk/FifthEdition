@@ -72,51 +72,142 @@ extension Gear: Comparable {
 @RawRepresentableOptions
 public struct Tool: CaseIterable, Codable, CodingKeyRepresentable, Equatable, Hashable, Sendable {
     private enum Options: String {
+        /// Any artisan's tools.
         case artisansTools = "artisan's tools"
+
+        /// Alchemist's supplies.
         case alchemistsSupplies = "alchemist's supplies"
+
+        /// Brewer's supplies.
         case brewersSupplies = "brewer's supplies"
+
+        /// Calligrapher's supplies.
         case calligraphersSupplies = "calligrapher's supplies"
+
+        /// Carpenter's tools.
         case carpentersTools = "carpenter's tools"
+
+        /// Cartographer's tools.
         case cartographersTools = "cartographer's tools"
+
+        /// Cobbler's tools.
         case cobblersTools = "cobbler's tools"
+
+        /// Cook's utensils.
         case cooksUtensils = "cook's utensils"
+
+        /// Glassblower's tools.
         case glassblowersTools = "glassblower's tools"
+
+        /// Jeweler's tools.
         case jewelersTools = "jeweler's tools"
+
+        /// Leatherworker's tools.
         case leatherworkersTools = "leatherworker's tools"
+
+        /// Mason's tools.
         case masonsTools = "mason's tools"
+
+        /// Painter's supplies.
         case paintersSupplies = "painter's supplies"
+
+        /// Potter's tools.
         case pottersTools = "potter's tools"
+
+        /// Smith's tools.
         case smithsTools = "smith's tools"
+
+        /// Tinker's tools.
         case tinkersTools = "tinker's tools"
+
+        /// Weaver's tools.
         case weaversTools = "weaver's tools"
+
+        /// Woodcarver's tools.
         case woodcarversTools = "woodcarver's tools"
+
+        /// Disguise kit.
         case disguiseKit = "disguise kit"
+
+        /// Forgery kit.
         case forgeryKit = "forgery kit"
+
+        /// Any gaming set.
         case gamingSet = "gaming set"
+
+        /// Dragonchess set.
         case dragonchessSet = "dragonchess set"
+
+        /// Dice set.
         case diceSet = "dice set"
+
+        /// Playing card set.
         case playingCardSet = "playing card set"
+
+        /// Playing cards.
         case playingCards = "playing cards"
+
+        /// Three-dragon ante set.
         case threeDragonAnteSet = "three-dragon ante set"
+
+        /// Herbalism kit.
         case herbalismKit = "herbalism kit"
+
+        /// Any musical instrument.
         case musicalInstrument = "musical instrument"
+
+        /// Bagpipes.
         case bagpipes
+
+        /// Drum.
         case drum
+
+        /// Dulcimer.
         case dulcimer
+
+        /// Flute.
         case flute
+
+        /// Horn.
         case horn
+
+        /// Lute.
         case lute
+
+        /// Lyre.
         case lyre
+
+        /// Pan flute.
         case panFlute = "pan flute"
+
+        /// Shawm.
         case shawm
+
+        /// Viol.
         case viol
+
+        /// Navigator's tools.
         case navigatorsTools = "navigator's tools"
+
+        /// Thieves' tools.
         case thievesTools = "thieves' tools"
+
+        /// Poisoner's kit.
         case poisonersKit = "poisoner's kit"
+
+        /// Any vehicles.
         case vehicles
+
+        /// Vehicles that travel by air.
         case vehiclesAir = "vehicles (air)"
+
+        /// Vehicles that travel by land.
         case vehiclesLand = "vehicles (land)"
+
+        /// Vehicles that travel by water.
         case vehiclesWater = "vehicles (water)"
+
+        /// Vehicles that travel through space.
         case vehiclesSpace = "vehicles (space)"
     }
 }

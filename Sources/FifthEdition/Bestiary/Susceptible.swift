@@ -13,21 +13,52 @@ import RawRepresentableOptions
 @RawRepresentableOptions
 public struct Condition: CaseIterable, Codable, Equatable, Hashable, Sendable {
     private enum Options: String {
+        /// Unable to see.
         case blinded
+
+        /// Under the sway of another creature.
         case charmed
+
+        /// Unable to hear.
         case deafened
+
+        /// Worn down, in cumulative levels.
         case exhaustion
+
+        /// Afraid of the source of its fear.
         case frightened
+
+        /// Held in place by another creature.
         case grappled
+
+        /// Unable to take actions or reactions.
         case incapacitated
+
+        /// Unable to be seen without magic or a special sense.
         case invisible
+
+        /// Unable to move or act.
         case paralyzed
+
+        /// Transformed into a solid, inanimate substance.
         case petrified
+
+        /// Weakened by poison.
         case poisoned
+
+        /// Lying on the ground.
         case prone
+
+        /// Bound and unable to move.
         case restrained
+
+        /// Dazed and unable to act.
         case stunned
+
+        /// Unaware of its surroundings and unable to act.
         case unconscious
+
+        /// Afflicted by a disease.
         case disease
     }
 }
@@ -110,18 +141,43 @@ extension Susceptible: Comparable {
 @RawRepresentableOptions
 public struct Damage: CaseIterable, Codable, Equatable, Hashable, Sendable {
     private enum Options: String {
+        /// Damage from corrosive substances.
         case acid
+
+        /// Damage from blunt force.
         case bludgeoning
+
+        /// Damage from freezing cold.
         case cold
+
+        /// Damage from flames and heat.
         case fire
+
+        /// Damage from pure magical energy.
         case force
+
+        /// Damage from electricity.
         case lightning
+
+        /// Damage from life-draining energy.
         case necrotic
+
+        /// Damage from puncturing and impaling.
         case piercing
+
+        /// Damage from venom and toxins.
         case poison
+
+        /// Damage to the mind.
         case psychic
+
+        /// Damage from searing light.
         case radiant
+
+        /// Damage from cuts.
         case slashing
+
+        /// Damage from concussive sound.
         case thunder
     }
 }
