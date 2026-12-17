@@ -23,22 +23,6 @@ Swift support for 5etools schema.
 - ``SpellSources``
 - ``Tables``
 
-### Parsed Data
-
-- ``Adventure``
-- ``Book``
-- ``Condition/Rules``
-- ``Creature``
-- ``Disease/Rules``
-- ``Language/Rules``
-- ``Rule``
-- ``Script/Rules``
-- ``Sense/Rules``
-- ``Skill/Rules``
-- ``Spell``
-- ``Status/Rules``
-- ``Table``
-
 ### Inline Markup
 
 - <doc:Markup>
