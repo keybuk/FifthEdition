@@ -10,163 +10,161 @@ import RawRepresentableOptions
 /// Environments the creature may be found in.
 @RawRepresentableOptions
 public struct Habitat: CaseIterable, Codable, Equatable, Hashable, Sendable {
-    private enum Options: String {
-        /// Anywhere.
-        case any
+    /// Anywhere.
+    public static var any: Self
 
-        /// Beneath the water.
-        case underwater
+    /// Beneath the water.
+    public static var underwater: Self
 
-        /// Along the coast.
-        case coastal
+    /// Along the coast.
+    public static var coastal: Self
 
-        /// In the mountains.
-        case mountain
+    /// In the mountains.
+    public static var mountain: Self
 
-        /// On the grasslands.
-        case grassland
+    /// On the grasslands.
+    public static var grassland: Self
 
-        /// In the hills.
-        case hill
+    /// In the hills.
+    public static var hill: Self
 
-        /// In arctic regions.
-        case arctic
+    /// In arctic regions.
+    public static var arctic: Self
 
-        /// In towns and cities.
-        case urban
+    /// In towns and cities.
+    public static var urban: Self
 
-        /// In the forests.
-        case forest
+    /// In the forests.
+    public static var forest: Self
 
-        /// In the swamps.
-        case swamp
+    /// In the swamps.
+    public static var swamp: Self
 
-        /// The Underdark.
-        case underdark
+    /// The Underdark.
+    public static var underdark: Self
 
-        /// In the deserts.
-        case desert
+    /// In the deserts.
+    public static var desert: Self
 
-        /// In the badlands.
-        case badlands
+    /// In the badlands.
+    public static var badlands: Self
 
-        /// On farmland.
-        case farmland
+    /// On farmland.
+    public static var farmland: Self
 
-        /// On other planes of existence.
-        case planar
+    /// On other planes of existence.
+    public static var planar: Self
 
-        /// In the Transitive Planes.
-        case planarTransitive = "planar, transitive"
+    /// In the Transitive Planes.
+    @Option("planar, transitive") public static var planarTransitive: Self
 
-        /// In the Elemental Planes.
-        case planarElemental = "planar, elemental"
+    /// In the Elemental Planes.
+    @Option("planar, elemental") public static var planarElemental: Self
 
-        /// In the Inner Planes.
-        case planarInner = "planar, inner"
+    /// In the Inner Planes.
+    @Option("planar, inner") public static var planarInner: Self
 
-        /// In the Upper Planes.
-        case planarUpper = "planar, upper"
+    /// In the Upper Planes.
+    @Option("planar, upper") public static var planarUpper: Self
 
-        /// In the Lower Planes.
-        case planarLower = "planar, lower"
+    /// In the Lower Planes.
+    @Option("planar, lower") public static var planarLower: Self
 
-        /// In the Feywild.
-        case planarFeywild = "planar, feywild"
+    /// In the Feywild.
+    @Option("planar, feywild") public static var planarFeywild: Self
 
-        /// In the Shadowfell.
-        case planarShadowfell = "planar, shadowfell"
+    /// In the Shadowfell.
+    @Option("planar, shadowfell") public static var planarShadowfell: Self
 
-        /// On the Elemental Plane of Water.
-        case planarWater = "planar, water"
+    /// On the Elemental Plane of Water.
+    @Option("planar, water") public static var planarWater: Self
 
-        /// On the Elemental Plane of Earth.
-        case planarEarth = "planar, earth"
+    /// On the Elemental Plane of Earth.
+    @Option("planar, earth") public static var planarEarth: Self
 
-        /// On the Elemental Plane of Fire.
-        case planarFire = "planar, fire"
+    /// On the Elemental Plane of Fire.
+    @Option("planar, fire") public static var planarFire: Self
 
-        /// On the Elemental Plane of Air.
-        case planarAir = "planar, air"
+    /// On the Elemental Plane of Air.
+    @Option("planar, air") public static var planarAir: Self
 
-        /// On the Plane of Ooze.
-        case planarOoze = "planar, ooze"
+    /// On the Plane of Ooze.
+    @Option("planar, ooze") public static var planarOoze: Self
 
-        /// On the Plane of Magma.
-        case planarMagma = "planar, magma"
+    /// On the Plane of Magma.
+    @Option("planar, magma") public static var planarMagma: Self
 
-        /// On the Plane of Ash.
-        case planarAsh = "planar, ash"
+    /// On the Plane of Ash.
+    @Option("planar, ash") public static var planarAsh: Self
 
-        /// On the Plane of Ice.
-        case planarIce = "planar, ice"
+    /// On the Plane of Ice.
+    @Option("planar, ice") public static var planarIce: Self
 
-        /// In the Elemental Chaos.
-        case planarElementalChaos = "planar, elemental chaos"
+    /// In the Elemental Chaos.
+    @Option("planar, elemental chaos") public static var planarElementalChaos: Self
 
-        /// On the Ethereal Plane.
-        case planarEthereal = "planar, ethereal"
+    /// On the Ethereal Plane.
+    @Option("planar, ethereal") public static var planarEthereal: Self
 
-        /// On the Astral Plane.
-        case planarAstral = "planar, astral"
+    /// On the Astral Plane.
+    @Option("planar, astral") public static var planarAstral: Self
 
-        /// In Arborea.
-        case planarArborea = "planar, arborea"
+    /// In Arborea.
+    @Option("planar, arborea") public static var planarArborea: Self
 
-        /// In Arcadia.
-        case planarArcadia = "planar, arcadia"
+    /// In Arcadia.
+    @Option("planar, arcadia") public static var planarArcadia: Self
 
-        /// In the Beastlands.
-        case planarBeastlands = "planar, beastlands"
+    /// In the Beastlands.
+    @Option("planar, beastlands") public static var planarBeastlands: Self
 
-        /// In Bytopia.
-        case planarBytopia = "planar, bytopia"
+    /// In Bytopia.
+    @Option("planar, bytopia") public static var planarBytopia: Self
 
-        /// In Elysium.
-        case planarElysium = "planar, elysium"
+    /// In Elysium.
+    @Option("planar, elysium") public static var planarElysium: Self
 
-        /// On Mount Celestia.
-        case planarMountCelestia = "planar, mount celestia"
+    /// On Mount Celestia.
+    @Option("planar, mount celestia") public static var planarMountCelestia: Self
 
-        /// In Ysgard.
-        case planarYsgard = "planar, ysgard"
+    /// In Ysgard.
+    @Option("planar, ysgard") public static var planarYsgard: Self
 
-        /// In the Abyss.
-        case planarAbyss = "planar, abyss"
+    /// In the Abyss.
+    @Option("planar, abyss") public static var planarAbyss: Self
 
-        /// In Acheron.
-        case planarAcheron = "planar, acheron"
+    /// In Acheron.
+    @Option("planar, acheron") public static var planarAcheron: Self
 
-        /// In Carceri.
-        case planarCarceri = "planar, carceri"
+    /// In Carceri.
+    @Option("planar, carceri") public static var planarCarceri: Self
 
-        /// In Gehenna.
-        case planarGehenna = "planar, gehenna"
+    /// In Gehenna.
+    @Option("planar, gehenna") public static var planarGehenna: Self
 
-        /// In Hades.
-        case planarHades = "planar, hades"
+    /// In Hades.
+    @Option("planar, hades") public static var planarHades: Self
 
-        /// In the Nine Hells.
-        case planarNineHells = "planar, nine hells"
+    /// In the Nine Hells.
+    @Option("planar, nine hells") public static var planarNineHells: Self
 
-        /// In Pandemonium.
-        case planarPandemonium = "planar, pandemonium"
+    /// In Pandemonium.
+    @Option("planar, pandemonium") public static var planarPandemonium: Self
 
-        /// In Limbo.
-        case planarLimbo = "planar, limbo"
+    /// In Limbo.
+    @Option("planar, limbo") public static var planarLimbo: Self
 
-        /// In Mechanus.
-        case planarMechanus = "planar, mechanus"
+    /// In Mechanus.
+    @Option("planar, mechanus") public static var planarMechanus: Self
 
-        /// In the Outlands.
-        case planarOutlands = "planar, outlands"
+    /// In the Outlands.
+    @Option("planar, outlands") public static var planarOutlands: Self
 
-        /// In the Emerald Dream.
-        case planarEmeraldDream = "planar, emerald dream"
+    /// In the Emerald Dream.
+    @Option("planar, emerald dream") public static var planarEmeraldDream: Self
 
-        /// In the Twisting Nether.
-        case planarTwistingNether = "planar, twisting nether"
-    }
+    /// In the Twisting Nether.
+    @Option("planar, twisting nether") public static var planarTwistingNether: Self
 }
 
 /// Expendable resource.
@@ -240,23 +238,21 @@ extension Resource: Comparable {
 /// Treasure awarded for defeating the creature.
 @RawRepresentableOptions
 public struct Treasure: CaseIterable, Codable, Equatable, Hashable, Sendable {
-    private enum Options: String {
-        /// Any treasure.
-        case any
+    /// Any treasure.
+    public static var any: Self
 
-        /// Treasure carried by an individual creature.
-        case individual
+    /// Treasure carried by an individual creature.
+    public static var individual: Self
 
-        /// Magic items of the Arcana theme.
-        case arcana
+    /// Magic items of the Arcana theme.
+    public static var arcana: Self
 
-        /// Magic items of the Armaments theme.
-        case armaments
+    /// Magic items of the Armaments theme.
+    public static var armaments: Self
 
-        /// Magic items of the Implements theme.
-        case implements
+    /// Magic items of the Implements theme.
+    public static var implements: Self
 
-        /// Magic items of the Relics theme.
-        case relics
-    }
+    /// Magic items of the Relics theme.
+    public static var relics: Self
 }

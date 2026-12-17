@@ -12,14 +12,12 @@ import RawRepresentableOptions
 /// A status is a game state that is not formally a condition, such as being surprised or concentrating.
 @RawRepresentableOptions
 public struct Status: CaseIterable, Codable, Equatable, Hashable, Sendable {
-    private enum Options: String {
-        /// Reduced to half its hit points or fewer.
-        case bloodied
+    /// Reduced to half its hit points or fewer.
+    public static var bloodied: Self
 
-        /// Concentrating on a spell or other effect.
-        case concentration
+    /// Concentrating on a spell or other effect.
+    public static var concentration: Self
 
-        /// Caught unaware at the start of combat.
-        case surprised
-    }
+    /// Caught unaware at the start of combat.
+    public static var surprised: Self
 }

@@ -71,143 +71,141 @@ extension Gear: Comparable {
 /// tool.
 @RawRepresentableOptions
 public struct Tool: CaseIterable, Codable, CodingKeyRepresentable, Equatable, Hashable, Sendable {
-    private enum Options: String {
-        /// Any artisan's tools.
-        case artisansTools = "artisan's tools"
+    /// Any artisan's tools.
+    @Option("artisan's tools") public static var artisansTools: Self
 
-        /// Alchemist's supplies.
-        case alchemistsSupplies = "alchemist's supplies"
+    /// Alchemist's supplies.
+    @Option("alchemist's supplies") public static var alchemistsSupplies: Self
 
-        /// Brewer's supplies.
-        case brewersSupplies = "brewer's supplies"
+    /// Brewer's supplies.
+    @Option("brewer's supplies") public static var brewersSupplies: Self
 
-        /// Calligrapher's supplies.
-        case calligraphersSupplies = "calligrapher's supplies"
+    /// Calligrapher's supplies.
+    @Option("calligrapher's supplies") public static var calligraphersSupplies: Self
 
-        /// Carpenter's tools.
-        case carpentersTools = "carpenter's tools"
+    /// Carpenter's tools.
+    @Option("carpenter's tools") public static var carpentersTools: Self
 
-        /// Cartographer's tools.
-        case cartographersTools = "cartographer's tools"
+    /// Cartographer's tools.
+    @Option("cartographer's tools") public static var cartographersTools: Self
 
-        /// Cobbler's tools.
-        case cobblersTools = "cobbler's tools"
+    /// Cobbler's tools.
+    @Option("cobbler's tools") public static var cobblersTools: Self
 
-        /// Cook's utensils.
-        case cooksUtensils = "cook's utensils"
+    /// Cook's utensils.
+    @Option("cook's utensils") public static var cooksUtensils: Self
 
-        /// Glassblower's tools.
-        case glassblowersTools = "glassblower's tools"
+    /// Glassblower's tools.
+    @Option("glassblower's tools") public static var glassblowersTools: Self
 
-        /// Jeweler's tools.
-        case jewelersTools = "jeweler's tools"
+    /// Jeweler's tools.
+    @Option("jeweler's tools") public static var jewelersTools: Self
 
-        /// Leatherworker's tools.
-        case leatherworkersTools = "leatherworker's tools"
+    /// Leatherworker's tools.
+    @Option("leatherworker's tools") public static var leatherworkersTools: Self
 
-        /// Mason's tools.
-        case masonsTools = "mason's tools"
+    /// Mason's tools.
+    @Option("mason's tools") public static var masonsTools: Self
 
-        /// Painter's supplies.
-        case paintersSupplies = "painter's supplies"
+    /// Painter's supplies.
+    @Option("painter's supplies") public static var paintersSupplies: Self
 
-        /// Potter's tools.
-        case pottersTools = "potter's tools"
+    /// Potter's tools.
+    @Option("potter's tools") public static var pottersTools: Self
 
-        /// Smith's tools.
-        case smithsTools = "smith's tools"
+    /// Smith's tools.
+    @Option("smith's tools") public static var smithsTools: Self
 
-        /// Tinker's tools.
-        case tinkersTools = "tinker's tools"
+    /// Tinker's tools.
+    @Option("tinker's tools") public static var tinkersTools: Self
 
-        /// Weaver's tools.
-        case weaversTools = "weaver's tools"
+    /// Weaver's tools.
+    @Option("weaver's tools") public static var weaversTools: Self
 
-        /// Woodcarver's tools.
-        case woodcarversTools = "woodcarver's tools"
+    /// Woodcarver's tools.
+    @Option("woodcarver's tools") public static var woodcarversTools: Self
 
-        /// Disguise kit.
-        case disguiseKit = "disguise kit"
+    /// Disguise kit.
+    @Option("disguise kit") public static var disguiseKit: Self
 
-        /// Forgery kit.
-        case forgeryKit = "forgery kit"
+    /// Forgery kit.
+    @Option("forgery kit") public static var forgeryKit: Self
 
-        /// Any gaming set.
-        case gamingSet = "gaming set"
+    /// Any gaming set.
+    @Option("gaming set") public static var gamingSet: Self
 
-        /// Dragonchess set.
-        case dragonchessSet = "dragonchess set"
+    /// Dragonchess set.
+    @Option("dragonchess set") public static var dragonchessSet: Self
 
-        /// Dice set.
-        case diceSet = "dice set"
+    /// Dice set.
+    @Option("dice set") public static var diceSet: Self
 
-        /// Playing card set.
-        case playingCardSet = "playing card set"
+    /// Playing card set.
+    @Option("playing card set") public static var playingCardSet: Self
 
-        /// Playing cards.
-        case playingCards = "playing cards"
+    /// Playing cards.
+    @Option("playing cards") public static var playingCards: Self
 
-        /// Three-dragon ante set.
-        case threeDragonAnteSet = "three-dragon ante set"
+    /// Three-dragon ante set.
+    @Option("three-dragon ante set") public static var threeDragonAnteSet: Self
 
-        /// Herbalism kit.
-        case herbalismKit = "herbalism kit"
+    /// Herbalism kit.
+    @Option("herbalism kit") public static var herbalismKit: Self
 
-        /// Any musical instrument.
-        case musicalInstrument = "musical instrument"
+    /// Any musical instrument.
+    @Option("musical instrument") public static var musicalInstrument: Self
 
-        /// Bagpipes.
-        case bagpipes
+    /// Bagpipes.
+    public static var bagpipes: Self
 
-        /// Drum.
-        case drum
+    /// Drum.
+    public static var drum: Self
 
-        /// Dulcimer.
-        case dulcimer
+    /// Dulcimer.
+    public static var dulcimer: Self
 
-        /// Flute.
-        case flute
+    /// Flute.
+    public static var flute: Self
 
-        /// Horn.
-        case horn
+    /// Horn.
+    public static var horn: Self
 
-        /// Lute.
-        case lute
+    /// Lute.
+    public static var lute: Self
 
-        /// Lyre.
-        case lyre
+    /// Lyre.
+    public static var lyre: Self
 
-        /// Pan flute.
-        case panFlute = "pan flute"
+    /// Pan flute.
+    @Option("pan flute") public static var panFlute: Self
 
-        /// Shawm.
-        case shawm
+    /// Shawm.
+    public static var shawm: Self
 
-        /// Viol.
-        case viol
+    /// Viol.
+    public static var viol: Self
 
-        /// Navigator's tools.
-        case navigatorsTools = "navigator's tools"
+    /// Navigator's tools.
+    @Option("navigator's tools") public static var navigatorsTools: Self
 
-        /// Thieves' tools.
-        case thievesTools = "thieves' tools"
+    /// Thieves' tools.
+    @Option("thieves' tools") public static var thievesTools: Self
 
-        /// Poisoner's kit.
-        case poisonersKit = "poisoner's kit"
+    /// Poisoner's kit.
+    @Option("poisoner's kit") public static var poisonersKit: Self
 
-        /// Any vehicles.
-        case vehicles
+    /// Any vehicles.
+    public static var vehicles: Self
 
-        /// Vehicles that travel by air.
-        case vehiclesAir = "vehicles (air)"
+    /// Vehicles that travel by air.
+    @Option("vehicles (air)") public static var vehiclesAir: Self
 
-        /// Vehicles that travel by land.
-        case vehiclesLand = "vehicles (land)"
+    /// Vehicles that travel by land.
+    @Option("vehicles (land)") public static var vehiclesLand: Self
 
-        /// Vehicles that travel by water.
-        case vehiclesWater = "vehicles (water)"
+    /// Vehicles that travel by water.
+    @Option("vehicles (water)") public static var vehiclesWater: Self
 
-        /// Vehicles that travel through space.
-        case vehiclesSpace = "vehicles (space)"
-    }
+    /// Vehicles that travel through space.
+    @Option("vehicles (space)") public static var vehiclesSpace: Self
 }
