@@ -382,17 +382,11 @@ struct MarkupParser {
                              attributes: attributes)
         // {@scaledice 2d6|1,3,5,7,9|1d6|mode|display text}
         case "scaledice":
-            attributes[Attributes.RollAttribute.self] = .scaledDice(arguments[raw: 0, default: ""],
-                                                                    progression: arguments[raw: 1],
-                                                                    increment: arguments[raw: 2],
-                                                                    mode: arguments[raw: 3])
+            attributes[Attributes.RollAttribute.self] = try .leveledDice(leveledDice(arguments))
             return try parse(arguments[raw: 4] ?? arguments[raw: 2, default: ""], attributes: attributes)
         // {@scaledamage 2d6|1,3,5,7,9|1d6|mode|display text}
         case "scaledamage":
-            attributes[Attributes.RollAttribute.self] = .scaledDamage(arguments[raw: 0, default: ""],
-                                                                      progression: arguments[raw: 1],
-                                                                      increment: arguments[raw: 2],
-                                                                      mode: arguments[raw: 3])
+            attributes[Attributes.RollAttribute.self] = try .leveledDamage(leveledDice(arguments))
             return try parse(arguments[raw: 4] ?? arguments[raw: 2, default: ""], attributes: attributes)
         // {@hitYourSpellAttack display text}
         case "hitYourSpellAttack":
@@ -667,6 +661,56 @@ struct MarkupParser {
         labelAttributes[Attributes.LabelAttribute.self] = label
         labelAttributes.formUnion(.emphasized, for: FoundationAttributes.InlinePresentationIntentAttribute.self)
         return AttributedString(text, attributes: labelAttributes) + AttributedString(suffix, attributes: attributes)
+    }
+
+    /// Returns the dice that increase with level for the arguments of a tag.
+    /// - Parameter arguments: Arguments of the tag, which are the dice at the lowest level, the levels, the dice
+    ///   added for each step above the lowest, and the mode.
+    /// - Returns: The dice that increase with level.
+    /// - Throws: ``MarkupError`` if any of the arguments is not valid.
+    private func leveledDice(_ arguments: Arguments) throws(MarkupError) -> MarkupLeveledDice {
+        let increment = arguments[raw: 2, default: ""]
+        guard let incrementDice = Dice(string: increment) else {
+            throw MarkupError.invalidDice(increment)
+        }
+
+        let mode: MarkupLeveledDice.Mode = switch arguments[raw: 3] {
+        case nil: .spellSlot
+        case "psi": .psiPoints
+        case let mode?: throw MarkupError.unknownMode(mode)
+        }
+
+        return try MarkupLeveledDice(base: dice(arguments[raw: 0, default: ""]),
+                                     increment: incrementDice,
+                                     levels: levels(arguments[raw: 1, default: ""]),
+                                     mode: mode)
+    }
+
+    /// Returns the levels for a list of them.
+    /// - Parameter text: Levels as written in the markup, each a whole number or a range of them such as `3-9`,
+    ///   separated by commas.
+    /// - Returns: The levels.
+    /// - Throws: ``MarkupError/invalidLevels(_:)`` if the list is empty, or has a part that is not a whole number
+    ///   or range.
+    private func levels(_ text: String) throws(MarkupError) -> Set<Int> {
+        let ranges = text.split(separator: ",", omittingEmptySubsequences: false).map { part -> ClosedRange<Int>? in
+            // A whole number alone is a range of only itself.
+            let bounds = part.split(separator: "-", omittingEmptySubsequences: false).map {
+                Int($0.trimmingCharacters(in: .whitespaces))
+            }
+            guard bounds.count <= 2,
+                  let lower = bounds.first ?? nil,
+                  let upper = bounds.last ?? nil,
+                  lower <= upper
+            else { return nil }
+
+            return lower...upper
+        }
+        guard ranges.allSatisfy({ $0 != nil }) else {
+            throw MarkupError.invalidLevels(text)
+        }
+
+        return ranges.compactMap(\.self).reduce(into: Set<Int>()) { $0.formUnion($1) }
     }
 
     /// Returns the modifier for a value.

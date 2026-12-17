@@ -368,6 +368,23 @@ struct MarkupTextTests {
         }
     }
 
+    @Test(arguments: [
+        ("{@scaledice 2d6}", MarkupError.invalidDice("")),
+        ("{@scaledice lots|1-9|1d6}", MarkupError.invalidDice("lots")),
+        ("{@scaledice 2d6|1-9|more}", MarkupError.invalidDice("more")),
+        ("{@scaledamage 2d6||1d6}", MarkupError.invalidLevels("")),
+        ("{@scaledamage 2d6|1-|1d6}", MarkupError.invalidLevels("1-")),
+        ("{@scaledamage 2d6|9-1|1d6}", MarkupError.invalidLevels("9-1")),
+        ("{@scaledamage 2d6|1-5-9|1d6}", MarkupError.invalidLevels("1-5-9")),
+        ("{@scaledamage 2d6|1,high|1d6}", MarkupError.invalidLevels("1,high")),
+        ("{@scaledamage 2d6|1-9|1d6|ki}", MarkupError.unknownMode("ki")),
+    ])
+    func `invalid dice that increase with level`(markup: String, error: MarkupError) {
+        #expect(throws: error) {
+            try parse(markup)
+        }
+    }
+
     @Test
     func `invalid dice are as written in the error`() {
         #expect(throws: MarkupError.invalidDice("coin toss")) {
@@ -626,8 +643,22 @@ struct MarkupAttributeTests {
         ("{@savingThrow str 5}", .savingThrow(ability: "str", modifier: .value(5), name: nil)),
         ("{@skillCheck animal_handling 5}", .skillCheck(skill: "animal handling", modifier: .value(5), name: nil)),
         ("{@scaledice 2d6|1,3,5,7,9|1d6|psi|extra amount}",
-         .scaledDice("2d6", progression: "1,3,5,7,9", increment: "1d6", mode: "psi")),
-        ("{@scaledamage 1d10|1-7|1d10}", .scaledDamage("1d10", progression: "1-7", increment: "1d10", mode: nil)),
+         .leveledDice(MarkupLeveledDice(base: .dice(.dice(.d6, count: 2)),
+                                        increment: .dice(.d6),
+                                        levels: [1, 3, 5, 7, 9],
+                                        mode: .psiPoints))),
+        ("{@scaledice 2d6;3d6|2-8,9|1d6}",
+         .leveledDice(MarkupLeveledDice(base: .alternatives([.dice(.d6, count: 2), .dice(.d6, count: 3)]),
+                                        increment: .dice(.d6),
+                                        levels: [2, 3, 4, 5, 6, 7, 8, 9],
+                                        mode: .spellSlot))),
+        ("{@scaledamage 1d10|1-7|1d10}",
+         .leveledDamage(MarkupLeveledDice(base: .dice(.dice(.d10)),
+                                          increment: .dice(.d10),
+                                          levels: [1, 2, 3, 4, 5, 6, 7],
+                                          mode: .spellSlot))),
+        ("{@scaledamage 50|6-9|10}",
+         .leveledDamage(MarkupLeveledDice(base: .dice(50), increment: 10, levels: [6, 7, 8, 9], mode: .spellSlot))),
         ("{@hitYourSpellAttack}", .spellAttack),
     ]
 
