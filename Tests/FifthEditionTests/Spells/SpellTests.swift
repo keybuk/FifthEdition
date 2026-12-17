@@ -144,8 +144,13 @@ struct SpellCodableTests {
                 savingThrow: [.dexterity],
                 areaTags: [.multipleTargets],
                 miscTags: [.scalingEffects],
-                levelDice: [
-                    .init(label: "Acid damage", scaling: [1: "1d6", 5: "2d6", 11: "3d6", 17: "4d6"]),
+                leveledDice: [
+                    .init(label: "Acid damage", scaling: [
+                        1: .dice(.d6),
+                        5: .dice(.d6, count: 2),
+                        11: .dice(.d6, count: 3),
+                        17: .dice(.d6, count: 4),
+                    ]),
                 ],
             ),
         )
@@ -268,9 +273,67 @@ struct SpellCodableTests {
                 range: EffectRange(.point, distance: .feet(60)),
                 duration: [EffectDuration(.instant)],
                 entries: [],
-                levelDice: [
-                    .init(label: "Necrotic damage", scaling: [1: "1d8", 5: "2d8"]),
-                    .init(label: "Necrotic damage (damaged target)", scaling: [1: "1d12", 5: "2d12"]),
+                leveledDice: [
+                    .init(label: "Necrotic damage", scaling: [1: .dice(.d8), 5: .dice(.d8, count: 2)]),
+                    .init(
+                        label: "Necrotic damage (damaged target)",
+                        scaling: [1: .dice(.d12), 5: .dice(.d12, count: 2)],
+                    ),
+                ],
+            ),
+        )
+    }
+
+    @Test
+    func `Scaling level dice with spellcasting modifier`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Green-Flame Blade",
+                "source": "TCE",
+                "level": 0,
+                "school": "V",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "self"
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [],
+                "scalingLevelDice": {
+                    "label": "Fire damage to secondary creature",
+                    "scaling": {
+                        "1": "{{spellcasting_mod}}",
+                        "5": "1d8 + {{spellcasting_mod}}"
+                    }
+                }
+            }
+            """,
+            value: Spell(
+                name: "Green-Flame Blade",
+                source: "TCE",
+                level: 0,
+                school: .evocation,
+                castingTime: [ActivationTime(.action, number: 1)],
+                range: EffectRange(.point, distance: .caster),
+                duration: [EffectDuration(.instant)],
+                entries: [],
+                leveledDice: [
+                    .init(label: "Fire damage to secondary creature", scaling: [
+                        1: .variable(.spellcastingModifier),
+                        5: .dice(.d8) + .variable(.spellcastingModifier),
+                    ]),
                 ],
             ),
         )

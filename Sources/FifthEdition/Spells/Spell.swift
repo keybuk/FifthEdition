@@ -137,7 +137,7 @@ public struct Spell: Equatable, Hashable, PublishedContent, Sendable {
     public var affectsCreatureType: Set<CreatureType> = []
 
     /// Dice that scale with character level.
-    public var levelDice: [LevelDice] = []
+    public var leveledDice: [LeveledDice] = []
 
     // MARK: Media
 
@@ -151,12 +151,11 @@ public struct Spell: Equatable, Hashable, PublishedContent, Sendable {
 public extension Spell {
     /// Dice that scale with character level, e.g. for cantrips.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct LevelDice: Equatable, Hashable, Sendable {
+    struct LeveledDice: Equatable, Hashable, Sendable {
         /// Label for the dice, e.g. "Acid damage".
         public var label: String?
 
-        /// Dice expression keyed by the character level at which it applies.
-        // TODO: DiceNotation once it has variables, e.g. "1d8 + {{spellcasting_mod}}".
-        public var scaling: [Int: String] = [:]
+        /// Dice keyed by the character level at which they apply.
+        public var scaling: [Int: Dice] = [:]
     }
 }
