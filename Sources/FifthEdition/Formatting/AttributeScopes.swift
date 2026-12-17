@@ -272,6 +272,11 @@ public extension AttributeScopes {
             public static let name = "Speed"
         }
 
+        public enum SpellSchoolAttribute: AttributedStringKey {
+            public typealias Value = SpellSchool
+            public static let name = "SpellSchool"
+        }
+
         public enum SusceptibleAttribute: AttributedStringKey {
             public typealias Value = Susceptible
             public static let name = "Susceptible"
@@ -351,6 +356,7 @@ public extension AttributeScopes {
         public let size: SizeAttribute
         public let skill: SkillAttribute
         public let speed: SpeedAttribute
+        public let spellSchool: SpellSchoolAttribute
         public let susceptible: SusceptibleAttribute
         public let tag: TagAttribute
         public let telepathy: TelepathyAttribute
