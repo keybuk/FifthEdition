@@ -172,6 +172,11 @@ public extension AttributeScopes {
             public static let name = "MarkupDifficultyClass"
         }
 
+        public enum EffectDistanceAttribute: AttributedStringKey {
+            public typealias Value = EffectDistance
+            public static let name = "EffectDistance"
+        }
+
         public enum ExperiencePointsAttribute: AttributedStringKey {
             public typealias Value = ExperiencePoints
             public static let name = "ExperiencePoints"
@@ -346,6 +351,7 @@ public extension AttributeScopes {
         public let dice: DiceAttribute
         public let die: DieAttribute
         public let difficultyClass: DifficultyClassAttribute
+        public let effectDistance: EffectDistanceAttribute
         public let experiencePoints: ExperiencePointsAttribute
         public let font: FontAttribute
         public let footnote: FootnoteAttribute
