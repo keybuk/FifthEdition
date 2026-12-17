@@ -501,6 +501,36 @@ public extension Entry {
     }
 }
 
+public extension Entry.Options {
+    /// Options in the order that they are displayed.
+    ///
+    /// Options are in the order of their names, with those that have no name after the rest. Options that have the
+    /// same name, or no name, stay in the order of ``entries``.
+    var sortedEntries: [Entry] {
+        entries.enumerated()
+            .sorted { lhs, rhs in
+                switch (lhs.element.optionName, rhs.element.optionName) {
+                case let (lhsName?, rhsName?) where lhsName != rhsName: lhsName < rhsName
+                case (_?, nil): true
+                case (nil, _?): false
+                default: lhs.offset < rhs.offset
+                }
+            }
+            .map(\.element)
+    }
+}
+
+private extension Entry {
+    /// Name that the entry is ordered by as an option.
+    var optionName: String? {
+        switch self {
+        case let .entries(block), let .section(block): block.name
+        case let .item(item), let .itemSub(item): item.name
+        default: nil
+        }
+    }
+}
+
 public extension Entry {
     /// Table.
     @MemberwiseInit(.public, optionalsDefaultNil: true)

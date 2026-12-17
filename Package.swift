@@ -54,6 +54,10 @@ let package = Package(
                 .process("Localizable.xcstrings"),
             ],
         ),
+        .testTarget(
+            name: "FifthEditionUITests",
+            dependencies: ["FifthEditionUI"],
+        ),
         .executableTarget(
             name: "ParseTool",
             dependencies: [
