@@ -343,6 +343,31 @@ struct MarkupTextTests {
         }
     }
 
+    @Test(arguments: [
+        "{@dc}",
+        "{@dc high}",
+        "{@d20}",
+        "{@hit lots}",
+        "{@initiative 1d4}",
+        "{@chance}",
+        "{@chance half}",
+        "{@ability str}",
+        "{@savingThrow str}",
+        "{@skillCheck athletics high}",
+    ])
+    func `invalid numbers are given in the error`(markup: String) {
+        #expect(throws: MarkupError.self) {
+            try parse(markup)
+        }
+    }
+
+    @Test
+    func `invalid numbers are as written in the error`() {
+        #expect(throws: MarkupError.invalidNumber("lots")) {
+            try parse("{@hit lots} to hit")
+        }
+    }
+
     @Test
     func `invalid dice are as written in the error`() {
         #expect(throws: MarkupError.invalidDice("coin toss")) {
@@ -457,7 +482,7 @@ struct MarkupAttributeTests {
         #expect(Self.runTexts(string) == ["+4", " to hit"])
 
         let rolls = string.runs.map(\.roll)
-        #expect(rolls == [.hit("4", name: nil), .hit("+3", name: nil)])
+        #expect(rolls == [.hit(.value(4), name: nil), .hit(.value(3), name: nil)])
     }
 
     @Test
@@ -562,9 +587,9 @@ struct MarkupAttributeTests {
     }
 
     @Test(arguments: [
-        ("{@dc 13}", MarkupDifficultyClass.value("13")),
-        ("{@dc 13|thirteen}", MarkupDifficultyClass.value("13")),
-        ("{@dc <$spell_dc__cha$>}", MarkupDifficultyClass.value("<$spell_dc__cha$>")),
+        ("{@dc 13}", MarkupDifficultyClass.value(13)),
+        ("{@dc 13|thirteen}", MarkupDifficultyClass.value(13)),
+        ("{@dc <$spell_dc__cha$>}", MarkupDifficultyClass.template("<$spell_dc__cha$>")),
         ("{@dcYourSpellSave}", MarkupDifficultyClass.spellSave),
     ])
     func `difficulty class`(markup: String, difficultyClass: MarkupDifficultyClass) throws {
@@ -584,20 +609,22 @@ struct MarkupAttributeTests {
         ("{@autodice 2d10+2}", .autoDice(.dice(.dice(.d10, count: 2) + 2), name: nil)),
         ("{@damage 2d6 + 3}", .damage(.dice(.dice(.d6, count: 2) + 3), name: nil, type: nil)),
         ("{@damage 2d6|||fire}", .damage(.dice(.dice(.d6, count: 2)), name: nil, type: "fire")),
-        ("{@d20 -4}", .d20("-4", name: nil)),
-        ("{@hit 5}", .hit("5", name: nil)),
-        ("{@initiative 2}", .initiative("2")),
-        ("{@chance 50}", .chance("50", name: nil, success: nil, failure: nil)),
-        ("{@chance 25|||Capsizes!|No effect}", .chance("25", name: nil, success: "Capsizes!", failure: "No effect")),
+        ("{@d20 -4}", .d20(.value(-4), name: nil)),
+        ("{@hit 5}", .hit(.value(5), name: nil)),
+        ("{@hit +5}", .hit(.value(5), name: nil)),
+        ("{@hit <$to_hit__str$>}", .hit(.template("<$to_hit__str$>"), name: nil)),
+        ("{@initiative 2}", .initiative(.value(2))),
+        ("{@chance 50}", .chance(50, name: nil, success: nil, failure: nil)),
+        ("{@chance 25|||Capsizes!|No effect}", .chance(25, name: nil, success: "Capsizes!", failure: "No effect")),
         ("{@coinflip}", .coinFlip(name: nil, success: nil, failure: nil)),
         ("{@coinflip display text|rollee name|success text|failure text}",
          .coinFlip(name: "rollee name", success: "success text", failure: "failure text")),
         ("{@recharge}", .recharge(6)),
         ("{@recharge 5}", .recharge(5)),
         ("{@recharge 4|m}", .recharge(4)),
-        ("{@ability str 20}", .abilityCheck(ability: "str", score: "20", name: nil)),
-        ("{@savingThrow str 5}", .savingThrow(ability: "str", modifier: "5", name: nil)),
-        ("{@skillCheck animal_handling 5}", .skillCheck(skill: "animal handling", modifier: "5", name: nil)),
+        ("{@ability str 20}", .abilityCheck(ability: "str", score: 20, name: nil)),
+        ("{@savingThrow str 5}", .savingThrow(ability: "str", modifier: .value(5), name: nil)),
+        ("{@skillCheck animal_handling 5}", .skillCheck(skill: "animal handling", modifier: .value(5), name: nil)),
         ("{@scaledice 2d6|1,3,5,7,9|1d6|psi|extra amount}",
          .scaledDice("2d6", progression: "1,3,5,7,9", increment: "1d6", mode: "psi")),
         ("{@scaledamage 1d10|1-7|1d10}", .scaledDamage("1d10", progression: "1-7", increment: "1d10", mode: nil)),
