@@ -161,8 +161,14 @@
     "Bonus Actions" : {
       "comment" : "The heading of the bonus actions in a creature's stat block."
     },
+    "Casting Time:" : {
+      "comment" : "Title of the casting time stat of a spell."
+    },
     "Challenge" : {
       "comment" : "Title of the challenge rating stat in a creature's legacy stat block."
+    },
+    "Components:" : {
+      "comment" : "Title of the components stat of a spell."
     },
     "Condition Immunities" : {
       "comment" : "Title of the condition immunities stat in a creature's legacy stat block."
@@ -178,6 +184,9 @@
     },
     "Damage Vulnerabilities" : {
       "comment" : "Title of the damage vulnerabilities stat in a creature's legacy stat block."
+    },
+    "Duration:" : {
+      "comment" : "Title of the duration stat of a spell."
     },
     "Gear" : {
       "comment" : "Title of the gear stat in a creature's stat block."
@@ -262,6 +271,9 @@
     },
     "Resources" : {
       "comment" : "Title of the resources stat in a creature's stat block."
+    },
+    "Range:" : {
+      "comment" : "Title of the range stat of a spell."
     },
     "Roll" : {
       "comment" : "Label of the button that rolls dice, and of the slider of the roll."
