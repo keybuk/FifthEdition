@@ -292,6 +292,11 @@ public extension AttributeScopes {
             public static let name = "Speed"
         }
 
+        public enum SpellComponentAttribute: AttributedStringKey {
+            public typealias Value = Spell.Component
+            public static let name = "SpellComponent"
+        }
+
         public enum SpellLevelAttribute: AttributedStringKey {
             public typealias Value = Int
             public static let name = "SpellLevel"
@@ -385,6 +390,7 @@ public extension AttributeScopes {
         public let size: SizeAttribute
         public let skill: SkillAttribute
         public let speed: SpeedAttribute
+        public let spellComponent: SpellComponentAttribute
         public let spellLevel: SpellLevelAttribute
         public let spellSchool: SpellSchoolAttribute
         public let susceptible: SusceptibleAttribute
