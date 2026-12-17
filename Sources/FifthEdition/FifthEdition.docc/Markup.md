@@ -135,7 +135,8 @@ for power.
 These tags set the `difficultyClass` or `roll` attribute. The dice of `{@dice}`, `{@autodice}` and `{@damage}` are
 given as ``MarkupDice``: a ``Dice`` notation, alternatives separated by semicolons of which the roller chooses one, or
 a template that is not a notation until it has been filled in. A modifier is given as ``MarkupModifier``, and like a
-difficulty class is a whole number or such a template. Dice that increase with level are kept in the value as written.
+difficulty class is a whole number or such a template. Dice that increase with level are given as
+``MarkupLeveledDice``, with the levels listed as `1,3,5` or as a range such as `3-9`.
 
 | Tag | Display Text | Value |
 | --- | --- | --- |
@@ -153,8 +154,8 @@ difficulty class is a whole number or such a template. Dice that increase with l
 | `{@ability str 20\|`*text*`\|`*name*`}` | 20 (+5) | ``MarkupRoll/abilityCheck(ability:score:name:)`` |
 | `{@savingThrow str 5\|`*text*`\|`*name*`}` | +5 | ``MarkupRoll/savingThrow(ability:modifier:name:)`` |
 | `{@skillCheck animal_handling 5\|`*text*`\|`*name*`}` | +5 | ``MarkupRoll/skillCheck(skill:modifier:name:)`` |
-| `{@scaledice 2d6\|1,3,5\|1d6\|`*mode*`\|`*text*`}` | 1d6 | ``MarkupRoll/scaledDice(_:progression:increment:mode:)`` |
-| `{@scaledamage 2d6\|1,3,5\|1d6\|`*mode*`\|`*text*`}` | 1d6 | ``MarkupRoll/scaledDamage(_:progression:increment:mode:)`` |
+| `{@scaledice 2d6\|1,3,5\|1d6\|`*mode*`\|`*text*`}` | 1d6 | ``MarkupRoll/leveledDice(_:)`` |
+| `{@scaledamage 2d6\|1,3,5\|1d6\|`*mode*`\|`*text*`}` | 1d6 | ``MarkupRoll/leveledDamage(_:)`` |
 | `{@hitYourSpellAttack `*text*`}` | your spell attack modifier | ``MarkupRoll/spellAttack`` |
 
 In the display text of a dice expression, alternatives separated by semicolons are joined with a slash, a prompt for

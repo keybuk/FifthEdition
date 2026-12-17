@@ -36,8 +36,14 @@ public enum MarkupError: Error, Equatable {
     /// The markup has dice that are not a dice notation.
     case invalidDice(String)
 
+    /// The markup has levels that are not a list of whole numbers and ranges of them.
+    case invalidLevels(String)
+
     /// The markup has a modifier, score or other value that is not a whole number.
     case invalidNumber(String)
+
+    /// The markup has dice that increase with level in a way that is not known.
+    case unknownMode(String)
 
     /// The markup uses a tag that is not known.
     case unknownTag(String)
@@ -97,6 +103,33 @@ public enum MarkupLabel: Equatable, Hashable, Sendable {
 
     /// Trigger of a reaction.
     case trigger
+}
+
+/// Dice given by inline markup that increase with level.
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct MarkupLeveledDice: Equatable, Hashable, Sendable {
+    /// Dice rolled at the lowest of the levels.
+    public var base: MarkupDice
+
+    /// Dice added for each step above the lowest of the levels.
+    public var increment: Dice
+
+    /// Levels the dice can be rolled at.
+    public var levels: Set<Int>
+
+    /// What the levels are of.
+    public var mode: Mode
+}
+
+public extension MarkupLeveledDice {
+    /// What the levels of dice that increase with level are of.
+    enum Mode: Equatable, Hashable, Sendable {
+        /// Number of psi points spent.
+        case psiPoints
+
+        /// Level of the spell slot used to cast the spell.
+        case spellSlot
+    }
 }
 
 /// Modifier to a roll given by inline markup.
@@ -177,8 +210,6 @@ public enum MarkupReference: Equatable, Hashable, Sendable {
 }
 
 /// Dice roll given by inline markup.
-///
-/// Dice that increase with level are as written in the markup.
 public enum MarkupRoll: Equatable, Hashable, Sendable {
     /// Ability check, from the ability score.
     case abilityCheck(ability: String, score: Int, name: String?)
@@ -207,17 +238,17 @@ public enum MarkupRoll: Equatable, Hashable, Sendable {
     /// Initiative roll with a modifier.
     case initiative(MarkupModifier)
 
+    /// Damage that increases with level.
+    case leveledDamage(MarkupLeveledDice)
+
+    /// Dice that increase with level.
+    case leveledDice(MarkupLeveledDice)
+
     /// Recharge roll, succeeding on this value or higher.
     case recharge(Int?)
 
     /// Saving throw, from the modifier.
     case savingThrow(ability: String, modifier: MarkupModifier, name: String?)
-
-    /// Damage that increases with level.
-    case scaledDamage(String, progression: String?, increment: String?, mode: String?)
-
-    /// Dice that increase with level.
-    case scaledDice(String, progression: String?, increment: String?, mode: String?)
 
     /// Skill check, from the modifier.
     case skillCheck(skill: String, modifier: MarkupModifier, name: String?)
