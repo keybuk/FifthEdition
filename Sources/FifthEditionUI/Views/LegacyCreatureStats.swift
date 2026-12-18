@@ -31,6 +31,8 @@ import SwiftUI
 ///     .tint(.statBlock)
 /// ```
 public struct LegacyCreatureStats: View {
+    @Environment(\.locale) private var locale
+
     public let creature: Creature
 
     /// Creates a view of a creature's stats.
@@ -96,12 +98,19 @@ public struct LegacyCreatureStats: View {
             Divider()
                 .background(.tint)
 
+            // Special saving throws and skills are on the line when they are text, and beneath it otherwise
             if creature.savingThrows != [:] {
                 Stat("Saving Throws", "\(creature.savingThrows)")
+            }
+            if let special = creature.savingThrows.special, AttributedString(entry: special, locale: locale) == nil {
+                EntryView(special)
             }
 
             if creature.skills != [:] {
                 Stat("Skills", "\(creature.skills)")
+            }
+            if let special = creature.skills.special, AttributedString(entry: special, locale: locale) == nil {
+                EntryView(special)
             }
 
             if creature.tools != [:] {
