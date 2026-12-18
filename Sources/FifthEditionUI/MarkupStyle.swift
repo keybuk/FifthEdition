@@ -140,23 +140,6 @@ public extension View {
 }
 
 public extension Text {
-    // The style is taken both as `some MarkupStyle`, so that `.default` can be written, and as `any MarkupStyle`, so
-    // that the value of the environment can be passed. The latter is preferred when both would do.
-
-    /// Creates a text view that displays a string containing inline markup in a markup style.
-    ///
-    /// Each tag in the string is replaced by its display text.
-    ///
-    /// - Parameters:
-    ///   - markup: String containing markup.
-    ///   - style: Markup style to display the markup in, usually that of the environment.
-    ///   - locale: Locale to use for the display text of tags.
-    @_disfavoredOverload
-    init(markup: String, style: some MarkupStyle, locale: Locale = .autoupdatingCurrent) {
-        let attributed = MarkupFormatStyle(locale: locale).attributed.format(markup)
-        self.init(style.resolve(attributed))
-    }
-
     /// Creates a text view that displays a string containing inline markup in a markup style.
     ///
     /// Each tag in the string is replaced by its display text.
