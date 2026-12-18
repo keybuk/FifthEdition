@@ -23,29 +23,9 @@ struct EntryOptions: View {
 
     var body: some View {
         if options.style == .hangNoTitle {
-            let entries = options.sortedEntries
-
-            VStack(alignment: .leading, spacing: 4) {
-                ForEach(entries.indices, id: \.self) { index in
-                    // Every line of an option but the first is indented
-                    item(for: entries[index])
-                        .hangingIndent(EntryList.indent)
-                }
-            }
+            EntryHangingList(options.sortedEntries)
         } else {
             EntryBlock(.init(name: options.name, entries: options.sortedEntries))
-        }
-    }
-
-    /// Returns the view for an option displayed as an item of a list.
-    /// - Parameter entry: Option to display.
-    @ViewBuilder
-    private func item(for entry: Entry) -> some View {
-        switch entry {
-        case let .entries(block), let .section(block):
-            EntryItem(block)
-        default:
-            EntryView(entry)
         }
     }
 }
