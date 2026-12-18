@@ -8,7 +8,7 @@
 import MemberwiseInit
 
 /// Dice given by inline markup.
-public enum MarkupDice: Equatable, Hashable, Sendable {
+public enum MarkupDice: Codable, Equatable, Hashable, Sendable {
     /// Alternative dice notations, of which the roller chooses one.
     case alternatives([Dice])
 
@@ -107,7 +107,7 @@ public enum MarkupLabel: Equatable, Hashable, Sendable {
 
 /// Dice given by inline markup that increase with level.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct MarkupLeveledDice: Equatable, Hashable, Sendable {
+public struct MarkupLeveledDice: Codable, Equatable, Hashable, Sendable {
     /// Dice rolled at the lowest of the levels.
     public var base: MarkupDice
 
@@ -123,7 +123,7 @@ public struct MarkupLeveledDice: Equatable, Hashable, Sendable {
 
 public extension MarkupLeveledDice {
     /// What the levels of dice that increase with level are of.
-    enum Mode: Equatable, Hashable, Sendable {
+    enum Mode: Codable, Equatable, Hashable, Sendable {
         /// Number of psi points spent.
         case psiPoints
 
@@ -133,7 +133,7 @@ public extension MarkupLeveledDice {
 }
 
 /// Modifier to a roll given by inline markup.
-public enum MarkupModifier: Equatable, Hashable, Sendable {
+public enum MarkupModifier: Codable, Equatable, Hashable, Sendable {
     /// Template that is not a modifier until it has been filled in, as written in the markup.
     case template(String)
 
@@ -210,7 +210,7 @@ public enum MarkupReference: Codable, Equatable, Hashable, Sendable {
 }
 
 /// Dice roll given by inline markup.
-public enum MarkupRoll: Equatable, Hashable, Sendable {
+public enum MarkupRoll: Codable, Equatable, Hashable, Sendable {
     /// Ability check, from the ability score.
     case abilityCheck(ability: String, score: Int, name: String?)
 
