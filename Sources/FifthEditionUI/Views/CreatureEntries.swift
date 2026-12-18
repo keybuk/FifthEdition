@@ -41,27 +41,27 @@ public struct CreatureEntries: View {
 
     public var body: some View {
         VStack(alignment: .leading) {
-            section("Traits", entries: creature.sortedTraits)
-            section("Actions",
-                    note: creature.actionNote,
-                    header: creature.actionHeader,
-                    entries: creature.sortedActions)
-            section("Bonus Actions",
-                    note: creature.bonusNote,
-                    header: creature.bonusHeader,
-                    entries: creature.sortedBonusActions)
-            section("Reactions",
-                    note: creature.reactionNote,
-                    header: creature.reactionHeader,
-                    entries: creature.sortedReactions)
-            section("Legendary Actions",
-                    header: creature.legendaryHeader.isEmpty ? [legendaryIntroduction] : creature.legendaryHeader,
-                    entries: creature.sortedLegendaryActions,
-                    isHangingList: true)
-            section("Mythic Actions",
-                    header: creature.mythicHeader,
-                    entries: creature.sortedMythicActions,
-                    isHangingList: true)
+            CreatureSection("Traits", entries: creature.sortedTraits)
+            CreatureSection("Actions",
+                            note: creature.actionNote,
+                            header: creature.actionHeader,
+                            entries: creature.sortedActions)
+            CreatureSection("Bonus Actions",
+                            note: creature.bonusNote,
+                            header: creature.bonusHeader,
+                            entries: creature.sortedBonusActions)
+            CreatureSection("Reactions",
+                            note: creature.reactionNote,
+                            header: creature.reactionHeader,
+                            entries: creature.sortedReactions)
+            CreatureSection("Legendary Actions",
+                            header: legendaryHeader,
+                            entries: creature.sortedLegendaryActions,
+                            isHangingList: true)
+            CreatureSection("Mythic Actions",
+                            header: creature.mythicHeader,
+                            entries: creature.sortedMythicActions,
+                            isHangingList: true)
 
             if !creature.footer.isEmpty {
                 EntryView(creature.footer)
@@ -70,46 +70,9 @@ public struct CreatureEntries: View {
         .entryDepth(.inline)
     }
 
-    /// Returns the view for a section of the stat block.
-    /// - Parameters:
-    ///   - title: Title of the section.
-    ///   - note: Note shown alongside the title.
-    ///   - header: Entries displayed before those of the section.
-    ///   - entries: Entries of the section, which is not displayed when there are none.
-    ///   - isHangingList: Whether the entries are displayed as the items of a hanging list.
-    @ViewBuilder
-    private func section(_ title: LocalizedStringKey,
-                         note: String? = nil,
-                         header: [Entry] = [],
-                         entries: [Entry],
-                         isHangingList: Bool = false) -> some View
-    {
-        if !entries.isEmpty {
-            let title = Text(title, bundle: .module)
-            let heading = if let note {
-                Text("\(title) (\(Text(verbatim: note).font(.footnote)))", bundle: .module)
-            } else {
-                title
-            }
-
-            heading
-                .font(.title3.lowercaseSmallCaps())
-                .foregroundStyle(.tint)
-                .padding(.top, 8)
-
-            Divider()
-                .background(.tint)
-
-            if isHangingList {
-                if !header.isEmpty {
-                    EntryView(header)
-                }
-
-                EntryHangingList(entries)
-            } else {
-                EntryView(header + entries)
-            }
-        }
+    /// Entries displayed before the legendary actions.
+    private var legendaryHeader: [Entry] {
+        if creature.legendaryHeader.isEmpty { [legendaryIntroduction] } else { creature.legendaryHeader }
     }
 
     /// Text displayed before the legendary actions of a creature that has no header for them.
