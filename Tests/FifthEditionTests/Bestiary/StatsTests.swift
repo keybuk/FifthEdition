@@ -537,6 +537,7 @@ struct HitPointsFormatStyleTests {
 
         let range = try #require(attributed.range(of: "19d12 + 133"))
         #expect(attributed[range].dice == notation)
+        #expect(attributed[range].roll == .hitPoints(notation))
     }
 
     @Test
@@ -554,6 +555,7 @@ struct HitPointsFormatStyleTests {
 
         let range = try #require(attributed.range(of: "19d12 + 133"))
         #expect(attributed[range].dice == notation)
+        #expect(attributed[range].roll == .hitPoints(notation))
     }
 
     @Test

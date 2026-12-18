@@ -237,6 +237,7 @@ struct ResourceFormatStyleTests {
 
         let range = try #require(attributed.range(of: "19d12 + 133"))
         #expect(attributed[range].dice == notation)
+        #expect(attributed[range].roll == .dice(.dice(notation), name: nil))
     }
 
     @Test
@@ -254,6 +255,7 @@ struct ResourceFormatStyleTests {
 
         let range = try #require(attributed.range(of: "19d12 + 133"))
         #expect(attributed[range].dice == notation)
+        #expect(attributed[range].roll == .dice(.dice(notation), name: nil))
     }
 
     @Test

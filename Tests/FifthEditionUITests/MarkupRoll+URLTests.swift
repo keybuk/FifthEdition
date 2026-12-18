@@ -20,6 +20,7 @@ struct MarkupRollURLTests {
                                        increment: .dice(.d6),
                                        levels: [1, 3, 5, 7, 9],
                                        mode: .psiPoints)),
+        .hitPoints(.dice(.d12, count: 19) + 133),
         .recharge(5),
         .savingThrow(ability: .strength, modifier: .modifier(5), name: nil),
         .spellAttack,
