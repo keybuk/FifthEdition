@@ -93,9 +93,9 @@ public extension Creature.Skills.FormatStyle {
                                             locale: style.locale)
                 })
 
-            // TODO: format entries other than strings
-            if case let .string(special)? = value.special {
-                attributedSkills.append(MarkupFormatStyle(locale: style.locale).attributed.format(special))
+            // Special rules that are text; any other entry is left for a view to display
+            if let special = value.special.flatMap({ AttributedString(entry: $0, locale: style.locale) }) {
+                attributedSkills.append(special)
             }
 
             var attributed = attributedSkills.formatted(.list(type: .and, width: .narrow).locale(style.locale))
