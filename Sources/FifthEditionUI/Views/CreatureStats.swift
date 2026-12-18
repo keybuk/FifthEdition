@@ -97,13 +97,20 @@ public struct CreatureStats: View {
 
             CreatureAbilities(creature: creature)
 
-            // TODO: display entries other than strings
-            if case let .string(savingThrowsSpecial)? = creature.savingThrows.special {
-                Stat("Saving Throws", "\(markup: savingThrowsSpecial, style: markupStyle, locale: locale)")
+            // Special saving throws and skills are on the line when they are text, and beneath it otherwise
+            if let special = creature.savingThrows.special {
+                let text = AttributedString(entry: special, style: markupStyle, locale: locale)
+                Stat("Saving Throws", "\(text ?? AttributedString())")
+                if text == nil {
+                    EntryView(special)
+                }
             }
 
             if creature.skills != [:] {
                 Stat("Skills", "\(creature.skills)")
+            }
+            if let special = creature.skills.special, AttributedString(entry: special, locale: locale) == nil {
+                EntryView(special)
             }
 
             if creature.tools != [:] {
