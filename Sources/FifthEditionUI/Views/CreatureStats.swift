@@ -52,7 +52,7 @@ public struct CreatureStats: View {
             Divider()
                 .background(.tint)
             let sidekick = if let sidekick = creature.sidekick, sidekick.level != nil || !sidekick.isHidden {
-                Text("\(sidekick); ", bundle: .module)
+                Text("\(sidekick, style: markupStyle, locale: locale); ", bundle: .module)
             } else {
                 Text("", bundle: .module)
             }
@@ -60,97 +60,105 @@ public struct CreatureStats: View {
             let alignment = if creature.alignment == [] {
                 Text("", bundle: .module)
             } else if creature.type.isHidden, creature.type.typeNote == nil {
-                Text("\(creature.alignment)", bundle: .module)
+                Text("\(creature.alignment, style: markupStyle, locale: locale)", bundle: .module)
             } else {
-                Text(", \(creature.alignment)", bundle: .module)
+                Text(", \(creature.alignment, style: markupStyle, locale: locale)", bundle: .module)
             }
 
-            Text("\(sidekick)\(creature.size) \(creature.type)\(alignment)", bundle: .module)
-                .foregroundStyle(Color.secondary)
-                .italic()
+            Text(
+                "\(sidekick)\(creature.size, style: markupStyle, locale: locale) \(creature.type, style: markupStyle, locale: locale)\(alignment)",
+                bundle: .module,
+            )
+            .foregroundStyle(Color.secondary)
+            .italic()
 
             HStack(alignment: .firstTextBaseline) {
                 if !creature.armorClass.isEmpty {
-                    Stat("AC", "\(creature.armorClass)")
+                    Stat("AC", "\(creature.armorClass, style: markupStyle, locale: locale)")
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
                 if let initiativeModifier = creature[.initiative],
                    let passiveInitiative = creature[passive: .initiative]
                 {
-                    Stat("Initiative", "\(initiativeModifier) (\(passiveInitiative))")
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Stat(
+                        "Initiative",
+                        "\(initiativeModifier, style: markupStyle, locale: locale) (\(passiveInitiative, style: markupStyle, locale: locale))",
+                    )
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
 
             if let hitPoints = creature.hitPoints {
-                Stat(hitPoints.isTemporary ? "Temp HP" : "HP", "\(hitPoints)")
+                Stat(hitPoints.isTemporary ? "Temp HP" : "HP", "\(hitPoints, style: markupStyle, locale: locale)")
             }
 
             if creature.resources != [:] {
-                Stat("Resources", "\(creature.resources)")
+                Stat("Resources", "\(creature.resources, style: markupStyle, locale: locale)")
             }
 
             if creature.speeds != [:] {
-                Stat("Speed", "\(creature.speeds)")
+                Stat("Speed", "\(creature.speeds, style: markupStyle, locale: locale)")
             }
 
             CreatureAbilities(creature: creature)
 
             // Special saving throws and skills are on the line when they are text, and beneath it otherwise
             if let special = creature.savingThrows.special {
-                let text = AttributedString(entry: special, style: markupStyle, locale: locale)
-                Stat("Saving Throws", "\(text ?? AttributedString())")
-                if text == nil {
+                Stat("Saving Throws", "\(entry: special, style: markupStyle, locale: locale)")
+                if !special.isText {
                     EntryView(special)
                 }
             }
 
             if creature.skills != [:] {
-                Stat("Skills", "\(creature.skills)")
+                Stat("Skills", "\(creature.skills, style: markupStyle, locale: locale)")
             }
-            if let special = creature.skills.special, AttributedString(entry: special, locale: locale) == nil {
+            if let special = creature.skills.special, !special.isText {
                 EntryView(special)
             }
 
             if creature.tools != [:] {
-                Stat("Tools", "\(creature.tools)")
+                Stat("Tools", "\(creature.tools, style: markupStyle, locale: locale)")
             }
 
             if !creature.damageVulnerabilities.isEmpty {
-                Stat("Vulnerabilities", "\(creature.damageVulnerabilities)")
+                Stat("Vulnerabilities", "\(creature.damageVulnerabilities, style: markupStyle, locale: locale)")
             }
             if !creature.damageResistances.isEmpty {
-                Stat("Resistances", "\(creature.damageResistances)")
+                Stat("Resistances", "\(creature.damageResistances, style: markupStyle, locale: locale)")
             }
 
             let immunities = creature.damageImmunities.union(creature.conditionImmunities)
             if !immunities.isEmpty {
-                Stat("Immunities", "\(immunities)")
+                Stat("Immunities", "\(immunities, style: markupStyle, locale: locale)")
             }
 
             if !creature.gear.isEmpty {
-                Stat("Gear", "\(creature.gear)")
+                Stat("Gear", "\(creature.gear, style: markupStyle, locale: locale)")
             }
 
             if let passivePerception = creature[passive: .perception] {
                 if !creature.senses.isEmpty {
-                    Stat("Senses", "\(creature.senses); Passive Perception \(passivePerception)")
+                    Stat(
+                        "Senses",
+                        "\(creature.senses, style: markupStyle, locale: locale); Passive Perception \(passivePerception, style: markupStyle, locale: locale)",
+                    )
                 } else {
-                    Stat("Senses", "Passive Perception \(passivePerception)")
+                    Stat("Senses", "Passive Perception \(passivePerception, style: markupStyle, locale: locale)")
                 }
             } else if !creature.senses.isEmpty {
-                Stat("Senses", "\(creature.senses)")
+                Stat("Senses", "\(creature.senses, style: markupStyle, locale: locale)")
             }
 
             if creature.languages != [] {
-                Stat("Languages", "\(creature.languages)")
+                Stat("Languages", "\(creature.languages, style: markupStyle, locale: locale)")
             } else {
                 Stat("Languages", "None")
             }
 
             if let challenge = creature.challenge {
-                Stat("CR", "\(challenge)")
+                Stat("CR", "\(challenge, style: markupStyle, locale: locale)")
             }
             // TODO: spell level
             // TODO: class level

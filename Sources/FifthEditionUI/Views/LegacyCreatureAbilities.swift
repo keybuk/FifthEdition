@@ -31,6 +31,9 @@ import SwiftUI
 ///     .tint(.statBlock)
 /// ```
 public struct LegacyCreatureAbilities: View {
+    @Environment(\.locale) private var locale
+    @Environment(\.markupStyle) private var markupStyle
+
     public let creature: Creature
 
     /// Creates a view of a creature's abilities.
@@ -44,10 +47,13 @@ public struct LegacyCreatureAbilities: View {
         Grid {
             GridRow {
                 ForEach(Ability.allCases, id: \.self) { ability in
-                    Text("\(ability, format: .ability(case: .uppercased, width: .short))", bundle: .module)
-                        .fontWeight(.bold)
-                        .foregroundStyle(.tint)
-                        .frame(maxWidth: .infinity)
+                    Text(
+                        "\(ability, format: .ability(case: .uppercased, width: .short), style: markupStyle, locale: locale)",
+                        bundle: .module,
+                    )
+                    .fontWeight(.bold)
+                    .foregroundStyle(.tint)
+                    .frame(maxWidth: .infinity)
                 }
             }
 
@@ -55,10 +61,13 @@ public struct LegacyCreatureAbilities: View {
                 ForEach(Ability.allCases, id: \.self) { ability in
                     let abilityScore = creature.abilities[ability]
                     if let abilityScore, let abilityModifier = creature[ability] {
-                        Text("\(abilityScore) (\(abilityModifier))", bundle: .module)
-                            .frame(maxWidth: .infinity)
+                        Text(
+                            "\(abilityScore, style: markupStyle, locale: locale) (\(abilityModifier, style: markupStyle, locale: locale))",
+                            bundle: .module,
+                        )
+                        .frame(maxWidth: .infinity)
                     } else {
-                        Text("\(abilityScore ?? "—")", bundle: .module)
+                        Text("\(abilityScore ?? "—", style: markupStyle, locale: locale)", bundle: .module)
                             .frame(maxWidth: .infinity)
                     }
                 }

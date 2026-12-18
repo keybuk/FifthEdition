@@ -14,10 +14,13 @@ public extension LocalizedStringKey.StringInterpolation {
 
     /// Appends a formatted ``FifthEdition/Die``.
     ///
-    /// - Parameter die: Value to format.
+    /// - Parameters:
+    ///   - die: Value to format.
+    ///   - style: Markup style to display the formatted value in, usually that of the environment.
+    ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
-    mutating func appendInterpolation(_ die: Die) {
-        appendInterpolation(die, format: .die.attributed)
+    mutating func appendInterpolation(_ die: Die, style: any MarkupStyle, locale: Locale = .autoupdatingCurrent) {
+        appendInterpolation(die, format: .die, style: style, locale: locale)
     }
 
     /// Appends a ``FifthEdition/Die``, formatted using the specified style.
@@ -25,17 +28,27 @@ public extension LocalizedStringKey.StringInterpolation {
     /// - Parameters:
     ///   - die: Value to format.
     ///   - format: Format style to use.
+    ///   - style: Markup style to display the formatted value in, usually that of the environment.
+    ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
-    mutating func appendInterpolation(_ die: Die, format: Die.FormatStyle) {
-        appendInterpolation(die, format: format.attributed)
+    mutating func appendInterpolation(
+        _ die: Die,
+        format: Die.FormatStyle,
+        style: any MarkupStyle,
+        locale: Locale = .autoupdatingCurrent,
+    ) {
+        appendInterpolation(style.resolve(format.attributed.locale(locale).format(die)))
     }
 
     /// Appends a formatted ``FifthEdition/Dice``.
     ///
-    /// - Parameter dice: Value to format.
+    /// - Parameters:
+    ///   - dice: Value to format.
+    ///   - style: Markup style to display the formatted value in, usually that of the environment.
+    ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
-    mutating func appendInterpolation(_ dice: Dice) {
-        appendInterpolation(dice, format: .dice.attributed)
+    mutating func appendInterpolation(_ dice: Dice, style: any MarkupStyle, locale: Locale = .autoupdatingCurrent) {
+        appendInterpolation(dice, format: .dice, style: style, locale: locale)
     }
 
     /// Appends a ``FifthEdition/Dice``, formatted using the specified style.
@@ -43,9 +56,16 @@ public extension LocalizedStringKey.StringInterpolation {
     /// - Parameters:
     ///   - dice: Value to format.
     ///   - format: Format style to use.
+    ///   - style: Markup style to display the formatted value in, usually that of the environment.
+    ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
-    mutating func appendInterpolation(_ dice: Dice, format: Dice.FormatStyle) {
-        appendInterpolation(dice, format: format.attributed)
+    mutating func appendInterpolation(
+        _ dice: Dice,
+        format: Dice.FormatStyle,
+        style: any MarkupStyle,
+        locale: Locale = .autoupdatingCurrent,
+    ) {
+        appendInterpolation(style.resolve(format.attributed.locale(locale).format(dice)))
     }
 }
 
@@ -55,12 +75,12 @@ public extension LocalizedStringKey.StringInterpolation {
             Text(verbatim: "Die")
                 .font(.headline)
                 .padding(.top, 8)
-            Text("\(Die.d20)")
+            Text("\(Die.d20, style: .default)")
 
             Text(verbatim: "Dice")
                 .font(.headline)
                 .padding(.top, 8)
-            Text("\(Dice(.d6, count: 4, modifier: 10))")
+            Text("\(Dice(.d6, count: 4, modifier: 10), style: .default)")
         }
     }
     .padding()
