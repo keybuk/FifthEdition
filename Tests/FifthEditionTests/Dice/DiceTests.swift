@@ -541,6 +541,27 @@ struct DiceFormatStyleTests {
         let formatter = Dice.FormatStyle().locale(Locale(identifier: "de_DE"))
         #expect(formatter.format(dice) == "2.000d6kh1.000")
     }
+
+    @Test
+    func `dice(roll:) sets the roll on the attributed text`() {
+        let dice = Dice.dice(.d12, count: 19) + 133
+        let roll = MarkupRoll.dice(.dice(dice), name: nil)
+
+        let formatter = Dice.FormatStyle.dice(roll: roll).locale(Self.locale)
+        #expect(formatter.format(dice) == "19d12 + 133")
+
+        let attributed = formatter.attributed.format(dice)
+        #expect(String(attributed.characters) == "19d12 + 133")
+        #expect(attributed.roll == roll)
+    }
+
+    @Test
+    func `dice() sets no roll`() {
+        let dice = Dice.dice(.d12, count: 19) + 133
+
+        let attributed = Dice.FormatStyle().locale(Self.locale).attributed.format(dice)
+        #expect(attributed.roll == nil)
+    }
 }
 
 struct DiceInitTests {

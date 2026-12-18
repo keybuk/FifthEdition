@@ -232,6 +232,12 @@ public enum MarkupRoll: Codable, Equatable, Hashable, Sendable {
     /// Attack roll with a modifier.
     case hit(AbilityModifier, name: String?)
 
+    /// Hit points of a creature, rolled from their dice.
+    ///
+    /// No tag gives this roll. It is set by the format style of ``HitPoints``, so that the result can be told
+    /// apart from that of other dice and kept as the creature's hit points.
+    case hitPoints(Dice)
+
     /// Initiative roll with a modifier.
     case initiative(AbilityModifier)
 

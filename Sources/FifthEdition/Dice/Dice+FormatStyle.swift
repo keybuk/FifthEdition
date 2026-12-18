@@ -13,10 +13,16 @@ public extension Dice {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Roll made with the dice, set as the `roll` attribute of the attributed text.
+        public var roll: MarkupRoll?
+
         /// Creates a format style.
         ///
-        /// - Parameter locale: The locale of the format style.
-        public init(locale: Locale = .autoupdatingCurrent) {
+        /// - Parameters:
+        ///   - roll: Roll made with the dice, set as the `roll` attribute of the attributed text.
+        ///   - locale: The locale of the format style.
+        public init(roll: MarkupRoll? = nil, locale: Locale = .autoupdatingCurrent) {
+            self.roll = roll
             self.locale = locale
         }
 
@@ -109,6 +115,11 @@ public extension Dice.FormatStyle {
             }
 
             attributed.dice = value
+
+            if let roll = style.roll {
+                attributed.roll = roll
+            }
+
             return attributed
         }
 
@@ -174,5 +185,13 @@ public extension FormatStyle where Self == Dice.FormatStyle {
     /// Returns a format style to format a dice notation.
     static var dice: Self {
         Self()
+    }
+
+    /// Returns a format style to format a dice notation that a roll is made with.
+    ///
+    /// - Parameter roll: Roll made with the dice, set as the `roll` attribute of the attributed text.
+    /// - Returns: Format style.
+    static func dice(roll: MarkupRoll?) -> Self {
+        Self(roll: roll)
     }
 }
