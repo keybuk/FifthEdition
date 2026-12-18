@@ -45,21 +45,23 @@ public struct CreatureEntries: View {
             section("Actions",
                     note: creature.actionNote,
                     header: creature.actionHeader,
-                    entries: actions(creature.action, in: .action))
+                    entries: creature.sortedActions)
             section("Bonus Actions",
                     note: creature.bonusNote,
                     header: creature.bonusHeader,
-                    entries: actions(creature.bonus, in: .bonus))
+                    entries: creature.sortedBonusActions)
             section("Reactions",
                     note: creature.reactionNote,
                     header: creature.reactionHeader,
-                    entries: actions(creature.reaction, in: .reaction))
+                    entries: creature.sortedReactions)
             section("Legendary Actions",
                     header: creature.legendaryHeader.isEmpty ? [legendaryIntroduction] : creature.legendaryHeader,
-                    entries: hangingActions(creature.legendary, in: .legendary))
+                    entries: creature.sortedLegendaryActions,
+                    isHangingList: true)
             section("Mythic Actions",
                     header: creature.mythicHeader,
-                    entries: hangingActions(creature.mythic, in: .mythic))
+                    entries: creature.sortedMythicActions,
+                    isHangingList: true)
 
             if !creature.footer.isEmpty {
                 EntryView(creature.footer)
@@ -74,11 +76,13 @@ public struct CreatureEntries: View {
     ///   - note: Note shown alongside the title.
     ///   - header: Entries displayed before those of the section.
     ///   - entries: Entries of the section, which is not displayed when there are none.
+    ///   - isHangingList: Whether the entries are displayed as the items of a hanging list.
     @ViewBuilder
     private func section(_ title: LocalizedStringKey,
                          note: String? = nil,
                          header: [Entry] = [],
-                         entries: [Entry]) -> some View
+                         entries: [Entry],
+                         isHangingList: Bool = false) -> some View
     {
         if !entries.isEmpty {
             let title = Text(title, bundle: .module)
@@ -96,41 +100,16 @@ public struct CreatureEntries: View {
             Divider()
                 .background(.tint)
 
-            EntryView(header + entries)
-        }
-    }
+            if isHangingList {
+                if !header.isEmpty {
+                    EntryView(header)
+                }
 
-    /// Returns the entries of a section, with the spellcasting displayed in that section placed among the actions.
-    ///
-    /// Actions keep their order. Spellcasting is placed after the attacks, among the other actions in the order of
-    /// their names.
-    ///
-    /// - Parameters:
-    ///   - actions: Actions of the section.
-    ///   - section: Section of the stat block.
-    /// - Returns: Entries to display.
-    private func actions(_ actions: [Creature.Action], in section: Spellcasting.Section) -> [Entry] {
-        let named = actions.map { action in
-            (name: action.name, entry: Entry.entries(.init(name: action.name, entries: action.entries)))
-        }
-
-        // Spellcasting is not placed before the last of the attacks
-        let lastAttack = actions.lastIndex { action in
-            if case let .string(string)? = action.entries.first {
-                string.contains("{@atk ") || string.contains("{@atkr ")
+                EntryHangingList(entries)
             } else {
-                false
+                EntryView(header + entries)
             }
-        } ?? 0
-
-        return creature.spellcasting
-            .filter { $0.section == section }
-            .reduce(into: named) { result, spellcasting in
-                let name = spellcasting.name.lowercased()
-                let index = result[lastAttack...].firstIndex { $0.name.lowercased() >= name } ?? result.endIndex
-                result.insert((name: spellcasting.name, entry: .spellcasting(spellcasting)), at: index)
-            }
-            .map(\.entry)
+        }
     }
 
     /// Text displayed before the legendary actions of a creature that has no header for them.
@@ -168,31 +147,6 @@ public struct CreatureEntries: View {
         }
 
         return .string("{@note \(usesText) \(actionsText) \(regainsText)}")
-    }
-
-    /// Returns the entries of a section that is displayed as a list, with the spellcasting displayed in that section
-    /// after the actions.
-    /// - Parameters:
-    ///   - actions: Actions of the section.
-    ///   - section: Section of the stat block.
-    /// - Returns: Entries to display, which is a single list unless there are no actions.
-    private func hangingActions(_ actions: [Creature.Action], in section: Spellcasting.Section) -> [Entry] {
-        let items = actions.map { Entry.item(.init(name: $0.name, entries: $0.entries)) }
-            + creature.spellcasting.filter { $0.section == section }.map { spellcasting -> Entry in
-                // Spellcasting described by its header is an item like the actions around it
-                let isDescribed = !spellcasting.headerEntries.isEmpty && spellcasting.hidden.contains(.legendary)
-                return if section == .legendary, isDescribed {
-                    Entry.item(.init(name: spellcasting.name, entries: spellcasting.headerEntries))
-                } else {
-                    Entry.spellcasting(spellcasting)
-                }
-            }
-
-        return if items.isEmpty {
-            []
-        } else {
-            [.list(.init(items: items, style: .hangNoTitle))]
-        }
     }
 }
 
