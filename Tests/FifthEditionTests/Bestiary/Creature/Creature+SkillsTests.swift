@@ -201,6 +201,28 @@ struct CreatureSkillsFormatStyleTests {
     }
 
     @Test
+    func `skills() formats special of inline entries at end`() {
+        let skills = Creature.Skills(
+            [.persuasion: AbilityModifier.modifier(2)],
+            special: .inline(.init(entries: ["advantage against ", "{@b humanoids}"])),
+        )
+
+        let formatter = Creature.Skills.FormatStyle().locale(Self.locale)
+        #expect(formatter.format(skills) == "Persuasion +2, advantage against humanoids")
+    }
+
+    @Test
+    func `skills() omits special entry that is not text`() {
+        let skills = Creature.Skills(
+            [.persuasion: AbilityModifier.modifier(2)],
+            special: .entries(.init(entries: ["advantage against humanoids"])),
+        )
+
+        let formatter = Creature.Skills.FormatStyle().locale(Self.locale)
+        #expect(formatter.format(skills) == "Persuasion +2")
+    }
+
+    @Test
     func `skills() formats list of prefixed sorted choices of capitalized name and modifier`() throws {
         let skills = Creature.Skills(
             [

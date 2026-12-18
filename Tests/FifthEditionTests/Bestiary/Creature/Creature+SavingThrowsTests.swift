@@ -213,6 +213,17 @@ struct CreatureSavingThrowsFormatStyleTests {
     }
 
     @Test
+    func `savingThrows() formats special of inline entries at end`() {
+        let savingThrows = Creature.SavingThrows(
+            [.charisma: AbilityModifier.modifier(3)],
+            special: .inline(.init(entries: ["advantage against ", "{@b humanoids}"])),
+        )
+
+        let formatter = Creature.SavingThrows.FormatStyle().locale(Self.locale)
+        #expect(formatter.format(savingThrows) == "Cha +3, advantage against humanoids")
+    }
+
+    @Test
     func `savingThrows() formats special only`() {
         let savingThrows = Creature.SavingThrows([:],
                                                  special: "advantage against humanoids")
@@ -244,7 +255,7 @@ struct CreatureSavingThrowsFormatStyleTests {
     }
 
     @Test
-    func `savingThrows() omits special entry that is not a string`() {
+    func `savingThrows() omits special entry that is not text`() {
         let savingThrows = Creature.SavingThrows(
             [
                 .strength: .modifier(2),

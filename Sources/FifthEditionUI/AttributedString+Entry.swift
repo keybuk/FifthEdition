@@ -20,20 +20,8 @@ extension AttributedString {
     ///   - locale: Locale to use for the display text of tags, and for numbers.
     /// - Returns: `nil` if the entry is displayed by a view of its own.
     init?(entry: Entry, style: any MarkupStyle, locale: Locale) {
-        switch entry {
-        case let .string(string):
-            self = style.resolve(MarkupFormatStyle(locale: locale).attributed.format(string))
-        case let .integer(integer):
-            self.init(integer.formatted(.number.grouping(.never).locale(locale)))
-        case let .inline(block), let .inlineBlock(block):
-            var result = AttributedString()
-            for entry in block.entries {
-                guard let text = AttributedString(entry: entry, style: style, locale: locale) else { return nil }
-                result += text
-            }
-            self = result
-        default:
-            return nil
-        }
+        guard let attributed = AttributedString(entry: entry, locale: locale) else { return nil }
+
+        self = style.resolve(attributed)
     }
 }
