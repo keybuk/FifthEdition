@@ -56,8 +56,8 @@ struct EntryItem: View {
         VStack(alignment: .leading, spacing: 4) {
             if let heading {
                 // The name is joined to the first entry when that is text
-                if let first = entries.first, let text = Text(entry: first, style: markupStyle, locale: locale) {
-                    Text("\(heading) \(text)", bundle: .module)
+                if let first = entries.first, first.isText {
+                    Text("\(heading) \(entry: first, style: markupStyle, locale: locale)", bundle: .module)
 
                     // Later paragraphs do not hang, so that they are not taken for another item
                     if entries.count > 1 {

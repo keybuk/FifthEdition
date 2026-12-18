@@ -1,0 +1,49 @@
+//
+//  StringInterpolation+Entry.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/18/26.
+//
+
+import FifthEdition
+import SwiftUI
+
+public extension LocalizedStringKey.StringInterpolation {
+    // Each interpolation has the semantics of those in SwiftUI, so that the compiler extracts a `%@` argument for
+    // it into the string catalog. An interpolation must append exactly one argument.
+
+    /// Appends an entry that is displayed as text, in a markup style.
+    ///
+    /// Strings, integers, and inline entries made only of those are text, which is when
+    /// ``FifthEdition/Entry/isText`` is true. This is the text path of
+    /// ``EntryView``, which a view uses directly to join the text of an entry with text of its own. Any other entry
+    /// is displayed by ``EntryView``, and nothing is appended for it.
+    ///
+    /// An interpolation cannot read the environment, so a view passes the style set by
+    /// ``SwiftUICore/View/markupStyle(_:)``, and its locale:
+    /// ```swift
+    /// @Environment(\.locale) private var locale
+    /// @Environment(\.markupStyle) private var markupStyle
+    ///
+    /// var body: some View {
+    ///     Text("\(entry: entry, style: markupStyle, locale: locale)")
+    /// }
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - entry: Entry to display.
+    ///   - style: Markup style to display markup in, usually that of the environment.
+    ///   - locale: Locale to use for the display text of tags, and for numbers.
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
+    mutating func appendInterpolation(entry: Entry, style: any MarkupStyle, locale: Locale = .autoupdatingCurrent) {
+        appendInterpolation(style.resolve(AttributedString(entry: entry, locale: locale) ?? AttributedString()))
+    }
+}
+
+#Preview {
+    VStack(alignment: .leading) {
+        Text("\(entry: "The target has the {@condition poisoned} condition.", style: .default)")
+        Text("\(entry: .string("{@hit 5} to hit, {@damage 1d8 + 3} slashing damage."), style: .default)")
+    }
+    .padding()
+}

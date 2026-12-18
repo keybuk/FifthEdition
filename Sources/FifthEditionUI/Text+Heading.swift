@@ -1,5 +1,5 @@
 //
-//  Text+Entry.swift
+//  Text+Heading.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 12/16/26.
@@ -29,17 +29,5 @@ extension Text {
         }
 
         self = Text("\(heading).", bundle: .module)
-    }
-
-    /// Creates a text view from an entry that is displayed as text.
-    ///
-    /// - Parameters:
-    ///   - entry: Entry to display.
-    ///   - style: Markup style to display markup in.
-    ///   - locale: Locale to use for the display text of tags, and for numbers.
-    /// - Returns: `nil` if the entry is displayed by a view of its own.
-    init?(entry: Entry, style: any MarkupStyle, locale: Locale) {
-        guard let attributed = AttributedString(entry: entry, style: style, locale: locale) else { return nil }
-        self.init(attributed)
     }
 }

@@ -55,8 +55,8 @@ public struct EntryView: View {
 
     @ViewBuilder
     private func view(for entry: Entry) -> some View {
-        if let text = Text(entry: entry, style: markupStyle, locale: locale) {
-            text
+        if entry.isText {
+            Text("\(entry: entry, style: markupStyle, locale: locale)", bundle: .module)
         } else {
             switch entry {
             case let .section(block):

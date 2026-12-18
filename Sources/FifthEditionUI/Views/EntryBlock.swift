@@ -51,10 +51,8 @@ struct EntryBlock: View {
                         .italic()
 
                     // The heading is joined to the first entry when that is text
-                    if let first = block.entries.first,
-                       let text = Text(entry: first, style: markupStyle, locale: locale)
-                    {
-                        Text("\(heading) \(text)", bundle: .module)
+                    if let first = block.entries.first, first.isText {
+                        Text("\(heading) \(entry: first, style: markupStyle, locale: locale)", bundle: .module)
 
                         if block.entries.count > 1 {
                             EntryView(Array(block.entries.dropFirst()))
