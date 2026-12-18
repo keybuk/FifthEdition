@@ -71,79 +71,79 @@ public struct CreatureStats: View {
 
             HStack(alignment: .firstTextBaseline) {
                 if !creature.armorClass.isEmpty {
-                    Stat("AC", "\(creature.armorClass)")
+                    CreatureStat("AC", "\(creature.armorClass)")
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
                 if let initiativeModifier = creature[.initiative],
                    let passiveInitiative = creature[passive: .initiative]
                 {
-                    Stat("Initiative", "\(initiativeModifier) (\(passiveInitiative))")
+                    CreatureStat("Initiative", "\(initiativeModifier) (\(passiveInitiative))")
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
 
             if let hitPoints = creature.hitPoints {
-                Stat(hitPoints.isTemporary ? "Temp HP" : "HP", "\(hitPoints)")
+                CreatureStat(hitPoints.isTemporary ? "Temp HP" : "HP", "\(hitPoints)")
             }
 
             if creature.resources != [:] {
-                Stat("Resources", "\(creature.resources)")
+                CreatureStat("Resources", "\(creature.resources)")
             }
 
             if creature.speeds != [:] {
-                Stat("Speed", "\(creature.speeds)")
+                CreatureStat("Speed", "\(creature.speeds)")
             }
 
             CreatureAbilities(creature: creature)
 
             // TODO: display entries other than strings
             if case let .string(savingThrowsSpecial)? = creature.savingThrows.special {
-                Stat("Saving Throws", "\(markup: savingThrowsSpecial, style: markupStyle, locale: locale)")
+                CreatureStat("Saving Throws", "\(markup: savingThrowsSpecial, style: markupStyle, locale: locale)")
             }
 
             if creature.skills != [:] {
-                Stat("Skills", "\(creature.skills)")
+                CreatureStat("Skills", "\(creature.skills)")
             }
 
             if creature.tools != [:] {
-                Stat("Tools", "\(creature.tools)")
+                CreatureStat("Tools", "\(creature.tools)")
             }
 
             if !creature.damageVulnerabilities.isEmpty {
-                Stat("Vulnerabilities", "\(creature.damageVulnerabilities)")
+                CreatureStat("Vulnerabilities", "\(creature.damageVulnerabilities)")
             }
             if !creature.damageResistances.isEmpty {
-                Stat("Resistances", "\(creature.damageResistances)")
+                CreatureStat("Resistances", "\(creature.damageResistances)")
             }
 
             let immunities = creature.damageImmunities.union(creature.conditionImmunities)
             if !immunities.isEmpty {
-                Stat("Immunities", "\(immunities)")
+                CreatureStat("Immunities", "\(immunities)")
             }
 
             if !creature.gear.isEmpty {
-                Stat("Gear", "\(creature.gear)")
+                CreatureStat("Gear", "\(creature.gear)")
             }
 
             if let passivePerception = creature[passive: .perception] {
                 if !creature.senses.isEmpty {
-                    Stat("Senses", "\(creature.senses); Passive Perception \(passivePerception)")
+                    CreatureStat("Senses", "\(creature.senses); Passive Perception \(passivePerception)")
                 } else {
-                    Stat("Senses", "Passive Perception \(passivePerception)")
+                    CreatureStat("Senses", "Passive Perception \(passivePerception)")
                 }
             } else if !creature.senses.isEmpty {
-                Stat("Senses", "\(creature.senses)")
+                CreatureStat("Senses", "\(creature.senses)")
             }
 
             if creature.languages != [] {
-                Stat("Languages", "\(creature.languages)")
+                CreatureStat("Languages", "\(creature.languages)")
             } else {
-                Stat("Languages", "None")
+                CreatureStat("Languages", "None")
             }
 
             if let challenge = creature.challenge {
-                Stat("CR", "\(challenge)")
+                CreatureStat("CR", "\(challenge)")
             }
             // TODO: spell level
             // TODO: class level

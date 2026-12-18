@@ -1,5 +1,5 @@
 //
-//  Stat.swift
+//  CreatureStat.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 6/26/26.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct Stat: View {
+struct CreatureStat: View {
     private let bundle: Bundle?
     private let text: Text
     private let title: Text
@@ -38,8 +38,8 @@ struct Stat: View {
             let armorClass = String("12")
             let languages = "Common, Draconic, Elvlish; understands Abyssal and Infernal but can't speak them; "
                 + "telepathy 60 ft."
-            Stat("Armor Class", "\(armorClass)")
-            Stat("Languages", "\(languages)")
+            CreatureStat("Armor Class", "\(armorClass)")
+            CreatureStat("Languages", "\(languages)")
         }
     }
     .textSelection(.enabled)

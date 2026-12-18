@@ -90,11 +90,14 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(markup: "The {@creature goblin||goblins} cast {@spell fireball|XPHB}.", style: .default)")
             Text("\(markup: "The cord is 2 {@unit 2|foot|feet} long.", style: .default)")
 
-            Text(verbatim: "Stat")
+            Text(verbatim: "CreatureStat")
                 .font(.headline)
                 .padding(.top, 8)
-            Stat("Saving Throws", "\(markup: "{@i Advantage} against {@spell charm person|XPHB}", style: .default)")
-                .tint(.statBlock)
+            CreatureStat(
+                "Saving Throws",
+                "\(markup: "{@i Advantage} against {@spell charm person|XPHB}", style: .default)",
+            )
+            .tint(.statBlock)
 
             Text(verbatim: "Markup Style")
                 .font(.headline)

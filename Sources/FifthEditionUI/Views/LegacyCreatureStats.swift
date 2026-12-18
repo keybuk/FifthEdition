@@ -73,19 +73,19 @@ public struct LegacyCreatureStats: View {
                 .background(.tint)
 
             if !creature.armorClass.isEmpty {
-                Stat("Armor Class", "\(creature.armorClass)")
+                CreatureStat("Armor Class", "\(creature.armorClass)")
             }
 
             if let hitPoints = creature.hitPoints {
-                Stat(hitPoints.isTemporary ? "Temporary Hit Points" : "Hit Points", "\(hitPoints)")
+                CreatureStat(hitPoints.isTemporary ? "Temporary Hit Points" : "Hit Points", "\(hitPoints)")
             }
 
             if creature.resources != [:] {
-                Stat("Resources", "\(creature.resources)")
+                CreatureStat("Resources", "\(creature.resources)")
             }
 
             if creature.speeds != [:] {
-                Stat("Speed", "\(creature.speeds, format: .speeds(case: .lowercased))")
+                CreatureStat("Speed", "\(creature.speeds, format: .speeds(case: .lowercased))")
             }
 
             Divider()
@@ -97,67 +97,67 @@ public struct LegacyCreatureStats: View {
                 .background(.tint)
 
             if creature.savingThrows != [:] {
-                Stat("Saving Throws", "\(creature.savingThrows)")
+                CreatureStat("Saving Throws", "\(creature.savingThrows)")
             }
 
             if creature.skills != [:] {
-                Stat("Skills", "\(creature.skills)")
+                CreatureStat("Skills", "\(creature.skills)")
             }
 
             if creature.tools != [:] {
-                Stat("Tools", "\(creature.tools, format: .tools(case: .lowercased))")
+                CreatureStat("Tools", "\(creature.tools, format: .tools(case: .lowercased))")
             }
 
             if creature.initiative != nil,
                let initiativeModifier = creature[.initiative],
                let passiveInitiative = creature[passive: .initiative]
             {
-                Stat("Initiative", "\(initiativeModifier) (\(passiveInitiative))")
+                CreatureStat("Initiative", "\(initiativeModifier) (\(passiveInitiative))")
             }
 
             if !creature.damageVulnerabilities.isEmpty {
-                Stat("Damage Vulnerabilities",
-                     "\(creature.damageVulnerabilities, format: .susceptibles(case: .lowercased))")
+                CreatureStat("Damage Vulnerabilities",
+                             "\(creature.damageVulnerabilities, format: .susceptibles(case: .lowercased))")
             }
             if !creature.damageResistances.isEmpty {
-                Stat("Damage Resistances",
-                     "\(creature.damageResistances, format: .susceptibles(case: .lowercased))")
+                CreatureStat("Damage Resistances",
+                             "\(creature.damageResistances, format: .susceptibles(case: .lowercased))")
             }
             if !creature.damageImmunities.isEmpty {
-                Stat("Damage Immunities",
-                     "\(creature.damageImmunities, format: .susceptibles(case: .lowercased))")
+                CreatureStat("Damage Immunities",
+                             "\(creature.damageImmunities, format: .susceptibles(case: .lowercased))")
             }
             if !creature.conditionImmunities.isEmpty {
-                Stat("Condition Immunities",
-                     "\(creature.conditionImmunities, format: .susceptibles(case: .lowercased))")
+                CreatureStat("Condition Immunities",
+                             "\(creature.conditionImmunities, format: .susceptibles(case: .lowercased))")
             }
 
             if let passivePerception = creature[passive: .perception] {
                 if !creature.senses.isEmpty {
-                    Stat("Senses", "\(creature.senses), passive Perception \(passivePerception)")
+                    CreatureStat("Senses", "\(creature.senses), passive Perception \(passivePerception)")
                 } else {
-                    Stat("Senses", "passive Perception \(passivePerception)")
+                    CreatureStat("Senses", "passive Perception \(passivePerception)")
                 }
             } else if !creature.senses.isEmpty {
-                Stat("Senses", "\(creature.senses)")
+                CreatureStat("Senses", "\(creature.senses)")
             }
 
             if creature.languages != [] {
-                Stat("Languages", "\(creature.languages)")
+                CreatureStat("Languages", "\(creature.languages)")
             } else {
-                Stat("Languages", "None")
+                CreatureStat("Languages", "None")
             }
 
             if let challenge = creature.challenge {
                 HStack(alignment: .firstTextBaseline) {
                     if challenge.encounter != nil {
-                        Stat("Challenge", "\(challenge, format: .challenge(detail: .expanded))")
+                        CreatureStat("Challenge", "\(challenge, format: .challenge(detail: .expanded))")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
 
                     // Added in later books, and useful, so always display.
                     if let proficiencyBonus = creature.proficiencyBonus {
-                        Stat("Proficiency Bonus", "\(proficiencyBonus)")
+                        CreatureStat("Proficiency Bonus", "\(proficiencyBonus)")
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
