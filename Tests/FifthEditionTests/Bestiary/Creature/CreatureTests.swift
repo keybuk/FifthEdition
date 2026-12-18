@@ -284,6 +284,345 @@ struct CreatureCodableTests {
     }
 
     @Test
+    func `Creature with complete stat block`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Adult Red Dragon",
+                "group": [
+                    "Chromatic Dragons"
+                ],
+                "source": "XMM",
+                "page": 255,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "FRAiF"
+                ],
+                "size": [
+                    "H"
+                ],
+                "type": {
+                    "type": "dragon",
+                    "tags": [
+                        "chromatic"
+                    ]
+                },
+                "alignment": [
+                    "C",
+                    "E"
+                ],
+                "ac": [
+                    19
+                ],
+                "hp": {
+                    "average": 256,
+                    "formula": "19d12 + 133"
+                },
+                "speed": {
+                    "walk": 40,
+                    "climb": 40,
+                    "fly": 80
+                },
+                "initiative": {
+                    "proficiency": 2
+                },
+                "str": 27,
+                "dex": 10,
+                "con": 25,
+                "int": 16,
+                "wis": 13,
+                "cha": 23,
+                "save": {
+                    "dex": "+6",
+                    "wis": "+7"
+                },
+                "skill": {
+                    "perception": "+13",
+                    "stealth": "+6"
+                },
+                "senses": [
+                    "blindsight 60 ft.",
+                    "darkvision 120 ft."
+                ],
+                "passive": 23,
+                "immune": [
+                    "fire"
+                ],
+                "languages": [
+                    "Common",
+                    "Draconic"
+                ],
+                "cr": {
+                    "cr": "17",
+                    "xpLair": 20000
+                },
+                "spellcasting": [
+                    {
+                        "name": "Spellcasting",
+                        "type": "spellcasting",
+                        "headerEntries": [
+                            "The dragon casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save {@dc 20}, {@hit 12} to hit with spell attacks):"
+                        ],
+                        "will": [
+                            "{@spell Command|XPHB} (level 2 version)",
+                            "{@spell Detect Magic|XPHB}",
+                            "{@spell Scorching Ray|XPHB}"
+                        ],
+                        "daily": {
+                            "1": [
+                                "{@spell Fireball|XPHB}"
+                            ]
+                        },
+                        "ability": "cha",
+                        "displayAs": "action"
+                    }
+                ],
+                "trait": [
+                    {
+                        "name": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+                        "entries": [
+                            "If the dragon fails a saving throw, it can choose to succeed instead."
+                        ]
+                    }
+                ],
+                "action": [
+                    {
+                        "name": "Multiattack",
+                        "entries": [
+                            "The dragon makes three Rend attacks. It can replace one attack with a use of Spellcasting to cast {@spell Scorching Ray|XPHB}."
+                        ]
+                    },
+                    {
+                        "name": "Rend",
+                        "entries": [
+                            "{@atkr m} {@hit 14}, reach 10 ft. {@h}13 ({@damage 1d10 + 8}) Slashing damage plus 5 ({@damage 2d4}) Fire damage."
+                        ]
+                    },
+                    {
+                        "name": "Fire Breath {@recharge 5}",
+                        "entries": [
+                            "{@actSave dex} {@dc 21}, each creature in a 60-foot {@variantrule Cone [Area of Effect]|XPHB|Cone}. {@actSaveFail} 59 ({@damage 17d6}) Fire damage. {@actSaveSuccess} Half damage."
+                        ]
+                    }
+                ],
+                "legendaryActionsLair": 4,
+                "legendary": [
+                    {
+                        "name": "Commanding Presence",
+                        "entries": [
+                            "The dragon uses Spellcasting to cast {@spell Command|XPHB} (level 2 version). The dragon can't take this action again until the start of its next turn."
+                        ]
+                    },
+                    {
+                        "name": "Fiery Rays",
+                        "entries": [
+                            "The dragon uses Spellcasting to cast {@spell Scorching Ray|XPHB}. The dragon can't take this action again until the start of its next turn."
+                        ]
+                    },
+                    {
+                        "name": "Pounce",
+                        "entries": [
+                            "The dragon moves up to half its {@variantrule Speed|XPHB}, and it makes one Rend attack."
+                        ]
+                    }
+                ],
+                "legendaryGroup": {
+                    "name": "Red Dragon",
+                    "source": "XMM"
+                },
+                "environment": [
+                    "hill",
+                    "mountain"
+                ],
+                "treasure": [
+                    "any"
+                ],
+                "dragonAge": "adult",
+                "soundClip": {
+                    "type": "internal",
+                    "path": "bestiary/red-dragon.opus"
+                },
+                "traitTags": [
+                    "Legendary Resistances"
+                ],
+                "senseTags": [
+                    "B",
+                    "SD"
+                ],
+                "actionTags": [
+                    "Breath Weapon",
+                    "Multiattack"
+                ],
+                "languageTags": [
+                    "C",
+                    "DR"
+                ],
+                "damageTags": [
+                    "F",
+                    "S"
+                ],
+                "damageTagsSpell": [
+                    "F"
+                ],
+                "spellcastingTags": [
+                    "O"
+                ],
+                "miscTags": [
+                    "MA",
+                    "RCH"
+                ],
+                "conditionInflictLegendary": [
+                    "poisoned"
+                ],
+                "conditionInflictSpell": [
+                    "prone"
+                ],
+                "savingThrowForced": [
+                    "dexterity"
+                ],
+                "savingThrowForcedLegendary": [
+                    "constitution"
+                ],
+                "savingThrowForcedSpell": [
+                    "dexterity",
+                    "wisdom"
+                ],
+                "hasToken": true,
+                "hasFluff": true,
+                "hasFluffImages": true
+            }
+            """,
+            value: Creature(
+                name: "Adult Red Dragon",
+                group: ["Chromatic Dragons"],
+                source: "XMM",
+                page: .number(255),
+                srd52: .present,
+                basicRules2024: .present,
+                referenceSources: ["FRAiF"],
+                size: [.huge],
+                type: Creature.Types(.dragon, tags: ["chromatic"]),
+                alignment: [.chaoticEvil],
+                armorClass: [.ac(19)],
+                hitPoints: .hp(.dice(.d12, count: 19) + 133),
+                speeds: [
+                    .walk: [40],
+                    .climb: [40],
+                    .fly: [80],
+                ],
+                abilities: [
+                    .strength: 27,
+                    .dexterity: 10,
+                    .constitution: 25,
+                    .intelligence: 16,
+                    .wisdom: 13,
+                    .charisma: 23,
+                ],
+                savingThrows: [.dexterity: 6, .wisdom: 7],
+                skills: [.perception: 13, .stealth: 6],
+                initiative: .proficiency(.expertise),
+                damageImmunities: [.damage(.fire)],
+                senses: [
+                    .sense(.blindsight, range: 60),
+                    .sense(.darkvision, range: 120),
+                ],
+                passivePerception: 23,
+                languages: [.common, .draconic],
+                challenge: Creature.Challenge(.cr(17), lair: .xp(20000)),
+                spellcasting: [
+                    Spellcasting(
+                        "Spellcasting",
+                        headerEntries: [
+                            "The dragon casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save {@dc 20}, {@hit 12} to hit with spell attacks):",
+                        ],
+                        spells: [
+                            .will: [
+                                .always: [
+                                    "{@spell Command|XPHB} (level 2 version)",
+                                    "{@spell Detect Magic|XPHB}",
+                                    "{@spell Scorching Ray|XPHB}",
+                                ],
+                            ],
+                            .daily: [.uses(1): ["{@spell Fireball|XPHB}"]],
+                        ],
+                        ability: .charisma,
+                        section: .action,
+                    ),
+                ],
+                trait: [
+                    Creature.Trait(
+                        "Legendary Resistance (3/Day, or 4/Day in Lair)",
+                        entries: ["If the dragon fails a saving throw, it can choose to succeed instead."],
+                    ),
+                ],
+                action: [
+                    Creature.Action(
+                        "Multiattack",
+                        entries: [
+                            "The dragon makes three Rend attacks. It can replace one attack with a use of Spellcasting to cast {@spell Scorching Ray|XPHB}.",
+                        ],
+                    ),
+                    Creature.Action(
+                        "Rend",
+                        entries: [
+                            "{@atkr m} {@hit 14}, reach 10 ft. {@h}13 ({@damage 1d10 + 8}) Slashing damage plus 5 ({@damage 2d4}) Fire damage.",
+                        ],
+                    ),
+                    Creature.Action(
+                        "Fire Breath {@recharge 5}",
+                        entries: [
+                            "{@actSave dex} {@dc 21}, each creature in a 60-foot {@variantrule Cone [Area of Effect]|XPHB|Cone}. {@actSaveFail} 59 ({@damage 17d6}) Fire damage. {@actSaveSuccess} Half damage.",
+                        ],
+                    ),
+                ],
+                legendaryGroup: Creature.LegendaryGroup(name: "Red Dragon", source: "XMM"),
+                legendaryActionsLair: 4,
+                legendary: [
+                    Creature.Action(
+                        "Commanding Presence",
+                        entries: [
+                            "The dragon uses Spellcasting to cast {@spell Command|XPHB} (level 2 version). The dragon can't take this action again until the start of its next turn.",
+                        ],
+                    ),
+                    Creature.Action(
+                        "Fiery Rays",
+                        entries: [
+                            "The dragon uses Spellcasting to cast {@spell Scorching Ray|XPHB}. The dragon can't take this action again until the start of its next turn.",
+                        ],
+                    ),
+                    Creature.Action(
+                        "Pounce",
+                        entries: [
+                            "The dragon moves up to half its {@variantrule Speed|XPHB}, and it makes one Rend attack.",
+                        ],
+                    ),
+                ],
+                habitat: [.hill, .mountain],
+                treasure: [.any],
+                dragonAge: .adult,
+                spellcastingTags: [.other],
+                traitTags: [.legendaryResistances],
+                actionTags: [.breathWeapon, .multiattack],
+                senseTags: [.blindsight, .superiorDarkvision],
+                languageTags: [.common, .draconic],
+                miscTags: [.hasMeleeAttacks, .hasReachAttacks],
+                damageDealt: [.fire, .slashing],
+                damageDealtSpell: [.fire],
+                conditionInflictLegendary: [.poisoned],
+                conditionInflictSpell: [.prone],
+                savingThrowForced: [.dexterity],
+                savingThrowForcedLegendary: [.constitution],
+                savingThrowForcedSpell: [.dexterity, .wisdom],
+                hasToken: true,
+                soundClip: .path("bestiary/red-dragon.opus"),
+                hasFluff: true,
+                hasFluffImages: true,
+            ),
+        )
+    }
+
+    @Test
     func `Creature with sidekick properties`() throws {
         try testCodable(
             json: """
