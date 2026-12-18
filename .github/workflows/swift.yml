@@ -8,6 +8,8 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  # Started by hand for a branch that GitHub restacked itself, since that push does not start the workflow
+  workflow_dispatch:
 
 # A new commit on a pull request cancels the runs of the commit it replaces. A push to main is in a group of its own,
 # named for its commit, so every push to main is checked
