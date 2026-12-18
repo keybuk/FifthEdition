@@ -53,6 +53,7 @@ public protocol MarkupStyle: Sendable {
 /// | --- | --- |
 /// | `color` | Foreground color, when the value is hexadecimal digits; the name of a color variable has no color. |
 /// | `highlightColor` | Background color of text with the `highlight` text style, in place of yellow. |
+/// | `reference` | Link that holds the reference, unless the run has a link already. |
 /// | `textStyle` | See the table that follows. |
 ///
 /// For each ``FifthEdition/MarkupTextStyle`` in the `textStyle` attribute:
@@ -72,8 +73,9 @@ public protocol MarkupStyle: Sendable {
 /// | `underline` | Single underline. |
 ///
 /// Every other attribute is left as it is and has no formatting, including the `font` attribute, the remaining
-/// text styles such as capitalize, comic, and the Dungeons & Dragons fonts, and the attributes of references and
-/// rolls.
+/// text styles such as capitalize, comic, and the Dungeons & Dragons fonts, and the attributes of rolls.
+///
+/// A tap on the link of a reference performs the action set with ``SwiftUICore/View/onOpenReference(perform:)``.
 public struct DefaultMarkupStyle: MarkupStyle {
     /// Creates the default markup style.
     public init() {}
@@ -108,6 +110,15 @@ public struct DefaultMarkupStyle: MarkupStyle {
                 attributed[range].swiftUI.foregroundColor = color
             } else if !textStyle.isDisjoint(with: [.muted, .note]) {
                 attributed[range].swiftUI.foregroundColor = .secondary
+            }
+
+            // References, as links that hold the reference
+            if run.link == nil {
+                attributed[range].link = if let reference = run[Attributes.ReferenceAttribute.self] {
+                    reference.url
+                } else {
+                    nil
+                }
             }
 
             // Highlight
