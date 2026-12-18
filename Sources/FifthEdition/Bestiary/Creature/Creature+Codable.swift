@@ -94,7 +94,7 @@ extension Creature: Codable {
         case damageDealtSpell = "damageTagsSpell"
         case damageDealtLegendary = "damageTagsLegendary"
         case miscTags
-        case attachedItems
+        case equipment = "attachedItems"
         case conditionInflict
         case conditionInflictLegendary
         case conditionInflictSpell
@@ -161,8 +161,8 @@ extension Creature: Codable {
             type.note = try nestedContainer.decodeIfPresent(String.self, forKey: .note)
 
             // sidekick fields set Sidekick properties.
-            if nestedContainer.contains(.sidekickType) || nestedContainer.contains(.sidekickTags) || nestedContainer
-                .contains(.sidekickHidden)
+            if nestedContainer.contains(.sidekickType) || nestedContainer.contains(.sidekickTags)
+                || nestedContainer.contains(.sidekickHidden)
             {
                 sidekick = try Sidekick(type: nestedContainer.decodeIfPresent(SidekickType.self, forKey: .sidekickType),
                                         isHidden: nestedContainer
@@ -244,10 +244,8 @@ extension Creature: Codable {
         legendaryGroup = try container.decodeIfPresent(LegendaryGroup.self, forKey: .legendaryGroup)
         legendaryActions = try container.decodeIfPresent(Int.self, forKey: .legendaryActions)
         legendaryActionsLair = try container.decodeIfPresent(Int.self, forKey: .legendaryActionsLair)
-        legendaryActionsLairCondition = try container.decodeIfPresent(
-            String.self,
-            forKey: .legendaryActionsLairCondition,
-        )
+        legendaryActionsLairCondition = try container.decodeIfPresent(String.self,
+                                                                      forKey: .legendaryActionsLairCondition)
         legendaryHeader = try container.decodeIfPresent([Entry].self, forKey: .legendaryHeader) ?? []
         legendary = try container.decodeIfPresent([Action].self, forKey: .legendary) ?? []
         mythicHeader = try container.decodeIfPresent([Entry].self, forKey: .mythicHeader) ?? []
@@ -291,7 +289,7 @@ extension Creature: Codable {
                                                              forKey: .damageDealtLegendary,
                                                              configuration: .tag) ?? []
         miscTags = try container.decodeIfPresent(Set<MiscTag>.self, forKey: .miscTags, configuration: .tag) ?? []
-        attachedItems = try container.decodeIfPresent(Set<String>.self, forKey: .attachedItems) ?? []
+        equipment = try container.decodeIfPresent(Set<String>.self, forKey: .equipment) ?? []
         conditionInflict = try container.decodeIfPresent(Set<Condition>.self, forKey: .conditionInflict) ?? []
         conditionInflictLegendary = try container.decodeIfPresent(Set<Condition>.self,
                                                                   forKey: .conditionInflictLegendary) ?? []
@@ -366,7 +364,7 @@ extension Creature: Codable {
         try container.encodeIfPresent(!referenceSources.isEmpty ? referenceSources : nil, forKey: .referenceSources)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try container.encodeIfPresent(hasReprint ? true : nil, forKey: .hasReprint)
-        try container.encodeIfPresent(!alignment.isEmpty ? alignment : nil, forKey: .alignment)
+        try container.encodeIfPresent(alignment != [] ? alignment : nil, forKey: .alignment)
         try container.encodeIfPresent(alignment.prefix, forKey: .alignmentPrefix)
         try container.encodeIfPresent(!armorClass.isEmpty ? armorClass : nil, forKey: .armorClass)
         try container.encodeIfPresent(hitPoints, forKey: .hitPoints)
@@ -378,9 +376,9 @@ extension Creature: Codable {
         try container.encodeIfPresent(abilities[.intelligence], forKey: .int)
         try container.encodeIfPresent(abilities[.wisdom], forKey: .wis)
         try container.encodeIfPresent(abilities[.charisma], forKey: .cha)
-        try container.encodeIfPresent(!savingThrows.isEmpty ? savingThrows : nil, forKey: .savingThrows)
-        try container.encodeIfPresent(!skills.isEmpty ? skills : nil, forKey: .skills)
-        try container.encodeIfPresent(!tools.isEmpty ? tools : nil, forKey: .tools)
+        try container.encodeIfPresent(savingThrows != [:] ? savingThrows : nil, forKey: .savingThrows)
+        try container.encodeIfPresent(skills != [:] ? skills : nil, forKey: .skills)
+        try container.encodeIfPresent(tools != [:] ? tools : nil, forKey: .tools)
         try container.encodeIfPresent(!gear.isEmpty ? gear : nil, forKey: .gear)
         try container.encodeIfPresent(!senses.isEmpty ? senses : nil, forKey: .senses)
         try container.encodeIfPresent(passivePerception, forKey: .passivePerception)
@@ -428,11 +426,9 @@ extension Creature: Codable {
         try container.encodeIfPresent(isTokenCustom ? true : nil, forKey: .isTokenCustom)
         try container.encodeIfPresent(foundryTokenScale, forKey: .foundryTokenScale)
         try container.encodeIfPresent(!art.isEmpty ? art : nil, forKey: .art)
-        try container.encodeIfPresent(
-            !externalSources.isEmpty ? externalSources.map(ExternalSource.init(entry:)) : nil,
-            forKey: .externalSources,
-        )
-        try container.encodeIfPresent(!resources.isEmpty ? resources : nil, forKey: .resources)
+        try container.encodeIfPresent(!externalSources.isEmpty ? externalSources.map(ExternalSource.init(entry:)) : nil,
+                                      forKey: .externalSources)
+        try container.encodeIfPresent(resources != [:] ? resources : nil, forKey: .resources)
         try container.encodeIfPresent(token, forKey: .token)
         try container.encodeIfPresent(tokenHref, forKey: .tokenHref)
         try container.encodeIfPresent(isNamedCreature ? true : nil, forKey: .isNamedCreature)
@@ -463,25 +459,17 @@ extension Creature: Codable {
                                       forKey: .damageDealtLegendary,
                                       configuration: .tag)
         try container.encodeIfPresent(!miscTags.isEmpty ? miscTags : nil, forKey: .miscTags, configuration: .tag)
-        try container.encodeIfPresent(!attachedItems.isEmpty ? attachedItems : nil, forKey: .attachedItems)
+        try container.encodeIfPresent(!equipment.isEmpty ? equipment : nil, forKey: .equipment)
         try container.encodeIfPresent(!conditionInflict.isEmpty ? conditionInflict : nil, forKey: .conditionInflict)
-        try container.encodeIfPresent(
-            !conditionInflictLegendary.isEmpty ? conditionInflictLegendary : nil,
-            forKey: .conditionInflictLegendary,
-        )
-        try container.encodeIfPresent(
-            !conditionInflictSpell.isEmpty ? conditionInflictSpell : nil,
-            forKey: .conditionInflictSpell,
-        )
+        try container.encodeIfPresent(!conditionInflictLegendary.isEmpty ? conditionInflictLegendary : nil,
+                                      forKey: .conditionInflictLegendary)
+        try container.encodeIfPresent(!conditionInflictSpell.isEmpty ? conditionInflictSpell : nil,
+                                      forKey: .conditionInflictSpell)
         try container.encodeIfPresent(!savingThrowForced.isEmpty ? savingThrowForced : nil, forKey: .savingThrowForced)
-        try container.encodeIfPresent(
-            !savingThrowForcedLegendary.isEmpty ? savingThrowForcedLegendary : nil,
-            forKey: .savingThrowForcedLegendary,
-        )
-        try container.encodeIfPresent(
-            !savingThrowForcedSpell.isEmpty ? savingThrowForcedSpell : nil,
-            forKey: .savingThrowForcedSpell,
-        )
+        try container.encodeIfPresent(!savingThrowForcedLegendary.isEmpty ? savingThrowForcedLegendary : nil,
+                                      forKey: .savingThrowForcedLegendary)
+        try container.encodeIfPresent(!savingThrowForcedSpell.isEmpty ? savingThrowForcedSpell : nil,
+                                      forKey: .savingThrowForcedSpell)
         try container.encodeIfPresent(!footer.isEmpty ? footer : nil, forKey: .footer)
         try container.encodeIfPresent(srd, forKey: .srd)
         try container.encodeIfPresent(srd52, forKey: .srd52)

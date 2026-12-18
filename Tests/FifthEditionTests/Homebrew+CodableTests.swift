@@ -125,6 +125,10 @@ struct HomebrewCodableTests {
                 "monster": [
                     {
                         "name": "Anubian Footman",
+                        "size": [
+                            "M"
+                        ],
+                        "type": "humanoid",
                         "source": "SandsOfDoom"
                     }
                 ]
@@ -141,7 +145,9 @@ struct HomebrewCodableTests {
                             edition: .one),
                             creature: [
                                 Creature(name: "Anubian Footman",
-                                         source: "SandsOfDoom"),
+                                         source: "SandsOfDoom",
+                                         size: [.medium],
+                                         type: [.humanoid]),
                             ]),
         )
     }

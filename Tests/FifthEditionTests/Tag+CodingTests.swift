@@ -10,7 +10,7 @@ import Testing
 
 struct ActionTagCodableTests {
     @Test(arguments: ActionTag.allCases)
-    func `Action tags`(_ actionTag: ActionTag) throws {
+    func `Action tags`(actionTag: ActionTag) throws {
         try testCodable(
             json: """
             "\(actionTag.rawValue)"
@@ -82,7 +82,7 @@ struct DamageTagCodableTests {
 
 struct LanguageTagCodableTests {
     @Test(arguments: LanguageTag.allCases)
-    func `Language tag`(_ languageTag: LanguageTag) throws {
+    func `Language tag`(languageTag: LanguageTag) throws {
         try testCodable(
             json: """
             "\(languageTag.rawValue)"
@@ -122,7 +122,7 @@ struct LanguageTagCodableTests {
 
 struct MiscTagCodableTests {
     @Test(arguments: MiscTag.allCases)
-    func `Misc tag`(_ miscTag: MiscTag) throws {
+    func `Misc tag`(miscTag: MiscTag) throws {
         try testCodable(
             json: """
             "\(miscTag.rawValue)"
@@ -210,7 +210,7 @@ struct SpellAttackCodableTests {
 
 struct SpellcastingTagCodableTests {
     @Test(arguments: SpellcastingTag.allCases)
-    func `Spellcasting tags`(_ spellcastingTag: SpellcastingTag) throws {
+    func `Spellcasting tags`(spellcastingTag: SpellcastingTag) throws {
         try testCodable(
             json: """
             "\(spellcastingTag.rawValue)"
@@ -310,7 +310,7 @@ struct SpellSchoolCodableTests {
 
 struct TraitTagCodableTests {
     @Test(arguments: TraitTag.allCases)
-    func `Trait tags`(_ traitTag: TraitTag) throws {
+    func `Trait tags`(traitTag: TraitTag) throws {
         try testCodable(
             json: """
             "\(traitTag.rawValue)"

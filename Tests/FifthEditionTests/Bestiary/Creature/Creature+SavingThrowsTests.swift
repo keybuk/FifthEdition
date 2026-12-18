@@ -66,41 +66,6 @@ struct CreatureSavingThrowsCodableTests {
     }
 }
 
-struct CreatureSavingThrowsCollectionTests {
-    @Test
-    func `subscript(_:)`() {
-        let savingThrows: Creature.SavingThrows = [
-            .strength: .modifier(2),
-            .dexterity: .modifier(4),
-        ]
-        #expect(savingThrows[.strength] == .modifier(2))
-        #expect(savingThrows[.dexterity] == .modifier(4))
-        #expect(savingThrows[.wisdom] == nil)
-    }
-
-    @Test
-    func `isEmpty returns true for empty saving throws`() {
-        let savingThrows = Creature.SavingThrows([:])
-        #expect(savingThrows.isEmpty == true)
-    }
-
-    @Test
-    func `isEmpty returns false if saving throws`() {
-        let savingThrows = Creature.SavingThrows([
-            .strength: .modifier(2),
-            .dexterity: .modifier(4),
-        ])
-        #expect(savingThrows.isEmpty == false)
-    }
-
-    @Test
-    func `isEmpty returns false if special`() {
-        let savingThrows = Creature.SavingThrows([:],
-                                                 special: "advantage against humanoids")
-        #expect(savingThrows.isEmpty == false)
-    }
-}
-
 struct CreatureSavingThrowsFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
@@ -324,5 +289,18 @@ struct CreatureSavingThrowsInitTests {
             .strength: .modifier(2),
             .dexterity: .modifier(4),
         ])
+    }
+}
+
+struct CreatureSavingThrowsSubscriptTests {
+    @Test
+    func `subscript(_:)`() {
+        let savingThrows: Creature.SavingThrows = [
+            .strength: .modifier(2),
+            .dexterity: .modifier(4),
+        ]
+        #expect(savingThrows[.strength] == .modifier(2))
+        #expect(savingThrows[.dexterity] == .modifier(4))
+        #expect(savingThrows[.wisdom] == nil)
     }
 }

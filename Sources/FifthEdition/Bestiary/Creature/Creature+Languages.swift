@@ -148,9 +148,3 @@ extension Creature.Languages: ExpressibleByArrayLiteral {
         self.init(Set(elements))
     }
 }
-
-public extension Creature.Languages {
-    var isEmpty: Bool {
-        spoken.isEmpty && understood.isEmpty && telepathy == nil
-    }
-}

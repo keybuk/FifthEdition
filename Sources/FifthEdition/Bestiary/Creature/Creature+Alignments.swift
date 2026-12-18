@@ -90,9 +90,3 @@ extension Creature.Alignments: ExpressibleByArrayLiteral {
         self.init(elements)
     }
 }
-
-public extension Creature.Alignments {
-    var isEmpty: Bool {
-        alignments.isEmpty
-    }
-}

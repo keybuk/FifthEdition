@@ -25,10 +25,6 @@ extension Creature.Resources: ExpressibleByDictionaryLiteral {
 }
 
 public extension Creature.Resources {
-    var isEmpty: Bool {
-        resources.isEmpty
-    }
-
     subscript(key: String) -> Resource? {
         resources[key]
     }

@@ -11,12 +11,12 @@ import Testing
 
 struct CreatureCodableTests {
     @Test
-    func `Minimal creature`() throws {
+    func `Creature with minimal fields`() throws {
         try testCodable(
             json: """
             {
                 "name": "Gremlin",
-                "source": "XDMG",
+                "source": "XMM",
                 "size": [
                     "S"
                 ],
@@ -25,7 +25,7 @@ struct CreatureCodableTests {
             """,
             value: Creature(
                 name: "Gremlin",
-                source: "XDMG",
+                source: "XMM",
                 size: [.small],
                 type: [.monstrosity],
             ),
@@ -33,7 +33,7 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Typical creature`() throws {
+    func `Creature with typical fields`() throws {
         try testCodable(
             json: """
             {
@@ -44,6 +44,12 @@ struct CreatureCodableTests {
                     {
                         "source": "MM",
                         "page": 38
+                    }
+                ],
+                "additionalSources": [
+                    {
+                        "source": "EFA",
+                        "page": 69
                     }
                 ],
                 "referenceSources": [ "XMM" ],
@@ -66,16 +72,16 @@ struct CreatureCodableTests {
                     "walk": 60,
                     "fly": {
                         "number": 60,
-                        "condition": "(hover)"
+                        "condition": "(while dancing)"
                     },
                     "canHover": true
                 },
-                "str": 16,
-                "dex": 16,
-                "con": 16,
-                "int": 16,
-                "wis": 16,
-                "cha": 16,
+                "str": 15,
+                "dex": 14,
+                "con": 13,
+                "int": 12,
+                "wis": 10,
+                "cha": 8,
                 "save": {
                     "str": "+4",
                     "cha": "+5"
@@ -176,27 +182,28 @@ struct CreatureCodableTests {
                 name: "Evil Monkey",
                 source: "XMM",
                 page: .number(42),
-                otherSources: [.init("MM", page: .number(38))],
+                otherSources: [Source("MM", page: .number(38))],
+                additionalSources: [Source("EFA", page: .number(69))],
                 referenceSources: ["XMM"],
                 size: [.huge],
                 type: [.undead],
                 alignment: [.chaoticEvil],
                 armorClass: [.ac(20)],
                 hitPoints: .hp(.dice(.d8, count: 10) + 10),
-                speeds: .init(
+                speeds: Creature.Speeds(
                     [
                         .walk: [60],
-                        .fly: [.speed(60, condition: "(hover)")],
+                        .fly: [.speed(60, condition: "(while dancing)")],
                     ],
                     canHover: true,
                 ),
                 abilities: [
-                    .strength: 16,
-                    .dexterity: 16,
-                    .constitution: 16,
-                    .intelligence: 16,
-                    .wisdom: 16,
-                    .charisma: 16,
+                    .strength: 15,
+                    .dexterity: 14,
+                    .constitution: 13,
+                    .intelligence: 12,
+                    .wisdom: 10,
+                    .charisma: 8,
                 ],
                 savingThrows: [.strength: 4, .charisma: 5],
                 skills: [
@@ -223,8 +230,8 @@ struct CreatureCodableTests {
                     .condition(.frightened),
                 ],
                 gear: [
-                    .init(name: "Dagger", source: "XPHB", quantity: 6),
-                    .init(name: "Studded Leather Armor", source: "XPHB"),
+                    Gear(name: "Dagger", source: "XPHB", quantity: 6),
+                    Gear(name: "Studded Leather Armor", source: "XPHB"),
                 ],
                 senses: [.sense(.darkvision, range: 60)],
                 passivePerception: 16,
@@ -277,127 +284,65 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func Sidekick() throws {
+    func `Creature with sidekick properties`() throws {
         try testCodable(
-            // Test unusual combinations of properties.
             json: """
             {
-                "name": "Fat Stig",
-                "shortName": "Stig",
-                "source": "TG",
-                "level": 9,
+                "name": "Gremlin",
+                "source": "XMM",
                 "size": [
-                    "L"
+                    "S"
                 ],
-                "sizeNote": "from eating",
                 "type": {
-                    "type": "humanoid",
-                    "tags": [
-                        "human"
-                    ],
-                    "sidekickType": "expert",
+                    "type": "monstrosity",
+                    "sidekickType": "spellcaster",
                     "sidekickTags": [
-                        "driver"
-                    ]
-                },
-                "alignment": [
-                    "N"
-                ],
-                "alignmentPrefix": "usually",
-                "ac": [
-                    {
-                        "ac": 16,
-                        "from": [
-                            "racing suit"
-                        ]
-                    }
-                ],
-                "hp": {
-                    "special": "some say he is immortal"
-                },
-                "speed": "Varies",
-                "initiative": {
-                    "advantageMode": "adv"
-                },
-                "tool": {
-                    "vehicles": "proficient",
-                    "vehicles (land)": "expertise"
-                },
-                "passive": "10 + (PB × 2)",
-                "pbNote": "+10",
-                "vulnerable": [
-                    "poison",
-                ],
-                "resist": [
-                    {
-                        "resist": [
-                            "acid",
-                            "cold",
-                            "fire"
-                        ],
-                        "preNote": "While wearing racing suit:"
-                    }
-                ],
-                "attachedItems": [
-                    "racing suit|TG"
-                ],
-                "isNamedCreature": true,
-                "isNpc": true,
-                "hasToken": true,
-                "tokenCustom": true,
-                "tokenCredit": "BBC",
-                "token": {
-                    "name": "The Stig",
-                    "source": "TG"
+                        "attacker"
+                    ],
+                    "sidekickHidden": true
                 }
             }
             """,
+            value: Creature(name: "Gremlin",
+                            source: "XMM",
+                            sidekick: Creature.Sidekick(type: .spellcaster,
+                                                        tags: [Tag("attacker")],
+                                                        isHidden: true),
+                            size: Creature.Sizes(.small),
+                            type: Creature.Types(.monstrosity)),
+        )
+    }
+
+    @Test
+    func `Creature with NPC properties`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gizmo",
+                "source": "XMM",
+                "size": [
+                    "S"
+                ],
+                "type": "monstrosity",
+                "isNamedCreature": true,
+                "isNpc": true,
+                "familiar": true
+            }
+            """,
             value: Creature(
-                name: "Fat Stig",
-                shortNameForm: .custom("Stig"),
+                name: "Gizmo",
                 isNamedCreature: true,
                 isNPC: true,
-                source: "TG",
-                sidekick: .init(level: 9, type: .expert, tags: ["driver"]),
-                size: .init(.large, note: "from eating"),
-                type: .init(.humanoid, tags: ["human"]),
-                alignment: .init(.neutral, prefix: "usually"),
-                armorClass: [.ac(16, from: ["racing suit"])],
-                hitPoints: .special("some say he is immortal"),
-                speeds: .varies,
-                tools: [
-                    .vehicles: "proficient",
-                    .vehiclesLand: "expertise",
-                ],
-                initiative: .advantage(.advantage),
-                damageVulnerabilities: [
-                    .damage(.poison),
-                ],
-                damageResistances: [
-                    .susceptible(
-                        [
-                            .damage(.acid),
-                            .damage(.cold),
-                            .damage(.fire),
-                        ],
-                        preNote: "While wearing racing suit:",
-                    ),
-                ],
-                passivePerception: "10 + (PB × 2)",
-                challenge: .init(proficiencyBonus: 10),
-                attachedItems: [
-                    "racing suit|TG",
-                ],
-                hasToken: true,
-                tokenCredit: "BBC",
-                isTokenCustom: true,
-                token: .init(name: "The Stig", source: "TG"),
+                source: "XMM",
+                size: [.small],
+                type: [.monstrosity],
+                canBeFamiliar: true,
             ),
         )
     }
 
     @Test
-    func `Summoned creature`() throws {
+    func `Creature with summoned properties`() throws {
         try testCodable(
             json: """
             {
@@ -452,7 +397,7 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Creature encodes multiple sizes in array`() throws {
+    func `Creature with multiple sizes`() throws {
         try testCodable(
             json: """
             {
@@ -473,7 +418,24 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Creature encodes size note`() throws {
+    func `Creature with null group`() throws {
+        let json = """
+        {
+            "name": "Gremlin",
+            "source": "XMM",
+            "size": [
+                "S"
+            ],
+            "type": "humanoid",
+            "group": null
+        }
+        """
+        let creature = try JSONDecoder().decode(Creature.self, from: #require(json.data(using: .utf8)))
+        #expect(creature.group == [])
+    }
+
+    @Test
+    func `Creature with size note`() throws {
         try testCodable(
             json: """
             {
@@ -495,7 +457,7 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Creature encodes choice of type in object`() throws {
+    func `Creature with choice of type in object`() throws {
         try testCodable(
             json: """
             {
@@ -522,7 +484,7 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Creature encodes type tags in object`() throws {
+    func `Creature with type tags in object`() throws {
         try testCodable(
             json: """
             {
@@ -548,7 +510,7 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Creature encodes type note in object`() throws {
+    func `Creature with type note in object`() throws {
         try testCodable(
             json: """
             {
@@ -572,7 +534,7 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Creature encodes hidden type in object`() throws {
+    func `Creature with hidden type in object`() throws {
         try testCodable(
             json: """
             {
@@ -598,7 +560,7 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Creature encodes type note beside type`() throws {
+    func `Creature with type note beside type`() throws {
         try testCodable(
             json: """
             {
@@ -615,7 +577,7 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Creature encodes sidekick level and type together`() throws {
+    func `Creature with sidekick level and type together`() throws {
         try testCodable(
             json: """
             {
@@ -641,7 +603,7 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Creature encodes sidekick level without sidekick`() throws {
+    func `Creature with sidekick level without sidekick`() throws {
         try testCodable(
             json: """
             {
@@ -663,37 +625,7 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Creature encodes sidekick in type`() throws {
-        try testCodable(
-            json: """
-            {
-                "name": "Gremlin",
-                "source": "XMM",
-                "size": [
-                    "S"
-                ],
-                "type": {
-                    "type": "monstrosity",
-                    "sidekickType": "spellcaster",
-                    "sidekickTags": [
-                        "attacker"
-                    ],
-                    "sidekickHidden": true
-                }
-            }
-            """,
-            value: Creature(name: "Gremlin",
-                            source: "XMM",
-                            sidekick: Creature.Sidekick(type: .spellcaster,
-                                                        tags: [Tag("attacker")],
-                                                        isHidden: true),
-                            size: Creature.Sizes(.small),
-                            type: Creature.Types(.monstrosity)),
-        )
-    }
-
-    @Test
-    func `Creature encodes alignment prefix in alignment`() throws {
+    func `Creature with alignment prefix`() throws {
         try testCodable(
             json: """
             {
@@ -719,7 +651,7 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Creature encodes proficiency bonus in challenge`() throws {
+    func `Creature with proficiency bonus`() throws {
         try testCodable(
             json: """
             {
@@ -743,7 +675,7 @@ struct CreatureCodableTests {
     }
 
     @Test
-    func `Creature encodes proficiency bonus without challenge`() throws {
+    func `Creature with proficiency bonus without challenge`() throws {
         try testCodable(
             json: """
             {

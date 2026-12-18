@@ -64,7 +64,7 @@ extension Creature.Speeds: Codable {
     }
 
     public func encode(to encoder: any Encoder) throws {
-        guard !varies else {
+        if varies {
             var container = encoder.singleValueContainer()
             try container.encode(Self.variesValue)
             return

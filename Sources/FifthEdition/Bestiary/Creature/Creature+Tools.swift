@@ -28,10 +28,6 @@ extension Creature.Tools: ExpressibleByDictionaryLiteral {
 }
 
 public extension Creature.Tools {
-    var isEmpty: Bool {
-        tools.isEmpty
-    }
-
     subscript(key: Tool) -> AbilityModifier? {
         tools[key]
     }

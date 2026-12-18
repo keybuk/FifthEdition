@@ -588,20 +588,6 @@ struct CreatureAlignmentsCodableTests {
     }
 }
 
-struct CreatureAlignmentsCollectionTests {
-    @Test
-    func `isEmpty returns true for empty alignment`() {
-        let alignments = Creature.Alignments([])
-        #expect(alignments.isEmpty == true)
-    }
-
-    @Test
-    func `isEmpty returns false if alignment not empty`() {
-        let alignments = Creature.Alignments([.lawfulGood, .lawfulEvil])
-        #expect(alignments.isEmpty == false)
-    }
-}
-
 struct CreatureAlignmentsFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 

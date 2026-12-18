@@ -51,7 +51,7 @@ public struct LegacyCreatureStats: View {
                 Text("", bundle: .module)
             }
 
-            let alignment = if creature.alignment.isEmpty {
+            let alignment = if creature.alignment == [] {
                 Text("", bundle: .module)
             } else if creature.type.isHidden, creature.type.typeNote == nil {
                 Text("\(creature.alignment, format: .alignments(case: .lowercased))", bundle: .module)
@@ -77,11 +77,11 @@ public struct LegacyCreatureStats: View {
                 Stat(hitPoints.isTemporary ? "Temporary Hit Points" : "Hit Points", "\(hitPoints)")
             }
 
-            if !creature.resources.isEmpty {
+            if creature.resources != [:] {
                 Stat("Resources", "\(creature.resources)")
             }
 
-            if !creature.speeds.isEmpty {
+            if creature.speeds != [:] {
                 Stat("Speed", "\(creature.speeds, format: .speeds(case: .lowercased))")
             }
 
@@ -93,15 +93,15 @@ public struct LegacyCreatureStats: View {
             Divider()
                 .background(.tint)
 
-            if !creature.savingThrows.isEmpty {
+            if creature.savingThrows != [:] {
                 Stat("Saving Throws", "\(creature.savingThrows)")
             }
 
-            if !creature.skills.isEmpty {
+            if creature.skills != [:] {
                 Stat("Skills", "\(creature.skills)")
             }
 
-            if !creature.tools.isEmpty {
+            if creature.tools != [:] {
                 Stat("Tools", "\(creature.tools, format: .tools(case: .lowercased))")
             }
 
@@ -139,7 +139,7 @@ public struct LegacyCreatureStats: View {
                 Stat("Senses", "\(creature.senses)")
             }
 
-            if !creature.languages.isEmpty {
+            if creature.languages != [] {
                 Stat("Languages", "\(creature.languages)")
             } else {
                 Stat("Languages", "None")

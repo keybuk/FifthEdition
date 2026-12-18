@@ -85,14 +85,11 @@ extension Creature.Speeds: ExpressibleByDictionaryLiteral, ExpressibleByIntegerL
 
 public extension Creature.Speeds {
     /// Speed that varies.
-    static var varies: Self {
-        var speeds = Self([:])
-        speeds.varies = true
-        return speeds
-    }
+    static let varies = Self(varies: true)
 
-    var isEmpty: Bool {
-        Set(speeds.keys).subtracting(hidden).isEmpty && chooseMovement.isEmpty && !varies
+    /// Initialize varied speeds.
+    fileprivate init(varies: Bool) {
+        self.varies = varies
     }
 
     subscript(key: Movement) -> [Speed]? {

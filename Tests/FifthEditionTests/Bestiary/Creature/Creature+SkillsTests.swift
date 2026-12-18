@@ -110,51 +110,6 @@ struct CreatureSkillsCodableTests {
     }
 }
 
-struct CreatureSkillsCollectionTests {
-    @Test
-    func `subscript(_:)`() {
-        let skills: Creature.Skills = [
-            .deception: .modifier(2),
-            .performance: .modifier(4),
-        ]
-        #expect(skills[.deception] == .modifier(2))
-        #expect(skills[.performance] == .modifier(4))
-        #expect(skills[.intimidation] == nil)
-    }
-
-    @Test
-    func `isEmpty returns true for empty skills`() {
-        let skills = Creature.Skills([:])
-        #expect(skills.isEmpty == true)
-    }
-
-    @Test
-    func `isEmpty returns false if skills`() {
-        let skills = Creature.Skills([
-            .deception: .modifier(2),
-            .performance: .modifier(4),
-        ])
-        #expect(skills.isEmpty == false)
-    }
-
-    @Test
-    func `isEmpty returns false if other skills`() {
-        let skills = Creature.Skills([:],
-                                     other: [
-                                         .intimidation: AbilityModifier.modifier(3),
-                                         .persuasion: AbilityModifier.modifier(1),
-                                     ])
-        #expect(skills.isEmpty == false)
-    }
-
-    @Test
-    func `isEmpty returns false if special`() {
-        let skills = Creature.Skills([:],
-                                     special: "advantage against humanoids")
-        #expect(skills.isEmpty == false)
-    }
-}
-
 struct CreatureSkillsFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
@@ -395,5 +350,18 @@ struct CreatureSkillsInitTests {
             .deception: .modifier(2),
             .performance: .modifier(4),
         ])
+    }
+}
+
+struct CreatureSkillsSubscriptTests {
+    @Test
+    func `subscript(_:)`() {
+        let skills: Creature.Skills = [
+            .deception: .modifier(2),
+            .performance: .modifier(4),
+        ]
+        #expect(skills[.deception] == .modifier(2))
+        #expect(skills[.performance] == .modifier(4))
+        #expect(skills[.intimidation] == nil)
     }
 }

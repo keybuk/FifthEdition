@@ -27,32 +27,6 @@ struct CreatureLanguagesCodableTests {
     }
 }
 
-struct CreatureLanguagesCollectionTests {
-    @Test
-    func `isEmpty returns true if no languages known`() {
-        let languages = Creature.Languages([])
-        #expect(languages.isEmpty == true)
-    }
-
-    @Test
-    func `isEmpty returns false if languages spoken`() {
-        let languages = Creature.Languages([.common, .draconic])
-        #expect(languages.isEmpty == false)
-    }
-
-    @Test
-    func `isEmpty returns false if languages understood`() {
-        let languages = Creature.Languages(understood: [.abyssal, .infernal])
-        #expect(languages.isEmpty == false)
-    }
-
-    @Test
-    func `isEmpty returns false if creature has telepathy`() {
-        let languages = Creature.Languages(telepathy: .telepathy(range: 60))
-        #expect(languages.isEmpty == false)
-    }
-}
-
 struct CreatureLanguagesFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 

@@ -170,65 +170,6 @@ struct CreatureSpeedsCodableTests {
     }
 }
 
-struct CreatureSpeedsCollectionTests {
-    @Test
-    func `subscript(_:)`() {
-        let speeds: Creature.Speeds = [
-            .walk: [30],
-            .fly: [40],
-        ]
-        #expect(speeds[.walk] == [.speed(30)])
-        #expect(speeds[.fly] == [.speed(40)])
-        #expect(speeds[.climb] == nil)
-    }
-
-    @Test
-    func `isEmpty returns true for speeds`() {
-        let speeds: Creature.Speeds = [:]
-        #expect(speeds.isEmpty == true)
-    }
-
-    @Test
-    func `isEmpty returns false if speeds`() {
-        let speeds: Creature.Speeds = [
-            .walk: [30],
-            .fly: [40],
-        ]
-        #expect(speeds.isEmpty == false)
-    }
-
-    @Test
-    func `isEmpty returns false if some speeds hidden`() {
-        let speeds = Creature.Speeds(
-            [
-                .walk: [30],
-                .fly: [40],
-            ],
-            hidden: [.fly],
-        )
-        #expect(speeds.isEmpty == false)
-    }
-
-    @Test
-    func `isEmpty returns true if all speeds hidden`() {
-        let speeds = Creature.Speeds(
-            [
-                .walk: [30],
-                .fly: [40],
-            ],
-            hidden: [.walk, .fly],
-        )
-        #expect(speeds.isEmpty == true)
-    }
-
-    @Test
-    func `isEmpty returns false if movement choice`() {
-        let speeds = Creature.Speeds(choose: [.fly],
-                                     speed: 30)
-        #expect(speeds.isEmpty == false)
-    }
-}
-
 struct CreatureSpeedsFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
@@ -673,5 +614,18 @@ struct CreatureSpeedsInitTests {
             .walk: [.speed(30)],
             .fly: [.speed(40)],
         ])
+    }
+}
+
+struct CreatureSpeedsSubscriptTests {
+    @Test
+    func `subscript(_:)`() {
+        let speeds: Creature.Speeds = [
+            .walk: [30],
+            .fly: [40],
+        ]
+        #expect(speeds[.walk] == [.speed(30)])
+        #expect(speeds[.fly] == [.speed(40)])
+        #expect(speeds[.climb] == nil)
     }
 }

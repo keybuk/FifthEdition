@@ -51,7 +51,7 @@ public struct CreatureStats: View {
                 Text("", bundle: .module)
             }
 
-            let alignment = if creature.alignment.isEmpty {
+            let alignment = if creature.alignment == [] {
                 Text("", bundle: .module)
             } else if creature.type.isHidden, creature.type.typeNote == nil {
                 Text("\(creature.alignment)", bundle: .module)
@@ -81,11 +81,11 @@ public struct CreatureStats: View {
                 Stat(hitPoints.isTemporary ? "Temp HP" : "HP", "\(hitPoints)")
             }
 
-            if !creature.resources.isEmpty {
+            if creature.resources != [:] {
                 Stat("Resources", "\(creature.resources)")
             }
 
-            if !creature.speeds.isEmpty {
+            if creature.speeds != [:] {
                 Stat("Speed", "\(creature.speeds)")
             }
 
@@ -96,11 +96,11 @@ public struct CreatureStats: View {
                 Stat("Saving Throws", "\(markup: savingThrowsSpecial)")
             }
 
-            if !creature.skills.isEmpty {
+            if creature.skills != [:] {
                 Stat("Skills", "\(creature.skills)")
             }
 
-            if !creature.tools.isEmpty {
+            if creature.tools != [:] {
                 Stat("Tools", "\(creature.tools)")
             }
 
@@ -130,7 +130,7 @@ public struct CreatureStats: View {
                 Stat("Senses", "\(creature.senses)")
             }
 
-            if !creature.languages.isEmpty {
+            if creature.languages != [] {
                 Stat("Languages", "\(creature.languages)")
             } else {
                 Stat("Languages", "None")

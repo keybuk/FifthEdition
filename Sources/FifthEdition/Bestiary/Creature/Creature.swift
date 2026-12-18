@@ -728,7 +728,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var savingThrowForcedSpell: Set<Ability> = []
 
     /// Items attached to the creature.
-    public var attachedItems: Set<String> = []
+    public var equipment: Set<String> = []
 
     // MARK: Media
 

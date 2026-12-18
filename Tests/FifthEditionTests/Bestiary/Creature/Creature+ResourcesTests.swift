@@ -82,33 +82,6 @@ struct CreatureResourcesCodableTests {
     }
 }
 
-struct CreatureResourcesCollectionTests {
-    @Test
-    func `subscript(_:)`() {
-        let resources = Creature.Resources([
-            "Souls": "4d6 + 10",
-            "Mana": 8,
-        ])
-        #expect(resources["Souls"] == "4d6 + 10")
-        #expect(resources["Mana"] == 8)
-    }
-
-    @Test
-    func `isEmpty returns true for empty resources`() {
-        let resources = Creature.Resources([:])
-        #expect(resources.isEmpty == true)
-    }
-
-    @Test
-    func `isEmpty returns false if resources`() {
-        let resources = Creature.Resources([
-            "Souls": "4d6 + 10",
-            "Mana": 8,
-        ])
-        #expect(resources.isEmpty == false)
-    }
-}
-
 struct CreatureResourcesFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
@@ -161,5 +134,17 @@ struct CreatureResourcesInitTests {
             "Souls": "4d6 + 10",
             "Mana": 8,
         ])
+    }
+}
+
+struct CreatureResourcesSubscriptTests {
+    @Test
+    func `subscript(_:)`() {
+        let resources = Creature.Resources([
+            "Souls": "4d6 + 10",
+            "Mana": 8,
+        ])
+        #expect(resources["Souls"] == "4d6 + 10")
+        #expect(resources["Mana"] == 8)
     }
 }

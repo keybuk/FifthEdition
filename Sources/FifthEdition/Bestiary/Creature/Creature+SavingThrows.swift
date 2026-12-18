@@ -38,10 +38,6 @@ extension Creature.SavingThrows: ExpressibleByDictionaryLiteral {
 }
 
 public extension Creature.SavingThrows {
-    var isEmpty: Bool {
-        savingThrows.isEmpty && special == nil
-    }
-
     subscript(key: Ability) -> AbilityModifier? {
         savingThrows[key]
     }

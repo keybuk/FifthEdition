@@ -103,8 +103,8 @@ struct CreatureTokenCodableTests {
 
     @Test
     func `Token with page`() throws {
+        // While not in the schema, the sole use of this in the bestiary has a page reference.
         try testCodable(
-            // While not in the schema, the sole use of this in the bestiary has a page reference.
             json: """
             {
                 "name": "Acererak",

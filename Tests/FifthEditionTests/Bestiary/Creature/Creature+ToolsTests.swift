@@ -63,34 +63,6 @@ struct CreatureToolsCodableTests {
     }
 }
 
-struct CreatureToolsCollectionTests {
-    @Test
-    func `subscript(_:)`() {
-        let tools = Creature.Tools([
-            .brewersSupplies: .modifier(2),
-            .lute: .modifier(4),
-        ])
-        #expect(tools[.brewersSupplies] == .modifier(2))
-        #expect(tools[.lute] == .modifier(4))
-        #expect(tools[.thievesTools] == nil)
-    }
-
-    @Test
-    func `isEmpty returns true for empty tools`() {
-        let tools = Creature.Tools([:])
-        #expect(tools.isEmpty == true)
-    }
-
-    @Test
-    func `isEmpty returns false if tools`() {
-        let tools = Creature.Tools([
-            .brewersSupplies: .modifier(2),
-            .lute: .modifier(4),
-        ])
-        #expect(tools.isEmpty == false)
-    }
-}
-
 struct CreatureToolsFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
@@ -174,5 +146,18 @@ struct CreatureToolsInitTests {
             .brewersSupplies: .modifier(2),
             .lute: .modifier(4),
         ])
+    }
+}
+
+struct CreatureToolsSubscriptTests {
+    @Test
+    func `subscript(_:)`() {
+        let tools = Creature.Tools([
+            .brewersSupplies: .modifier(2),
+            .lute: .modifier(4),
+        ])
+        #expect(tools[.brewersSupplies] == .modifier(2))
+        #expect(tools[.lute] == .modifier(4))
+        #expect(tools[.thievesTools] == nil)
     }
 }

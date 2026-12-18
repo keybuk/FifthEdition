@@ -56,10 +56,6 @@ extension Creature.Skills: ExpressibleByDictionaryLiteral {
 }
 
 public extension Creature.Skills {
-    var isEmpty: Bool {
-        skills.isEmpty && other.isEmpty && special == nil
-    }
-
     subscript(key: Skill) -> AbilityModifier? {
         skills[key]
     }
