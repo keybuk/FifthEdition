@@ -158,7 +158,7 @@ number, or special rules holding such a template. Dice that increase with level 
 | `{@scaledamage 2d6\|1,3,5\|1d6\|`*mode*`\|`*text*`}` | 1d6 | ``MarkupRoll/leveledDamage(_:)`` |
 | `{@hitYourSpellAttack `*text*`}` | your spell attack modifier | ``MarkupRoll/spellAttack`` |
 
-``MarkupRoll/hitPoints(_:)`` has no tag: the format style of ``HitPoints`` sets it on the dice of a creature's hit
+``MarkupRoll/hitPoints(_:given:)`` has no tag: the format style of ``HitPoints`` sets it on the dice of a creature's hit
 points.
 
 In the display text of a dice expression, alternatives separated by semicolons are joined with a slash, a prompt for
