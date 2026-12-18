@@ -260,6 +260,9 @@
     "Resources" : {
       "comment" : "Title of the resources stat in a creature's stat block."
     },
+    "Roll" : {
+      "comment" : "Label of the button that rolls dice, and of the slider of the roll."
+    },
     "SAVE" : {
       "comment" : "Heading of the saving throw column in a creature's ability scores."
     },
