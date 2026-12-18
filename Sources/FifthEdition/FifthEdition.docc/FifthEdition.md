@@ -33,7 +33,6 @@ Swift support for 5etools schema.
 - ``MarkupHomebrew``
 - ``MarkupLabel``
 - ``MarkupLeveledDice``
-- ``MarkupModifier``
 - ``MarkupReference``
 - ``MarkupRoll``
 - ``MarkupTextStyle``

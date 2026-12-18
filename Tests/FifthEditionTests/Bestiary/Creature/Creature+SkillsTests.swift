@@ -133,6 +133,7 @@ struct CreatureSkillsFormatStyleTests {
 
         range = try #require(attributed.range(of: "+2"))
         #expect(attributed[range].abilityModifier == skills[.persuasion])
+        #expect(attributed[range].roll == .skillCheck(skill: .persuasion, modifier: .modifier(2), name: nil))
 
         range = try #require(attributed.range(of: "Sleight Of Hand"))
         #expect(attributed[range].skill == .sleightOfHand)

@@ -355,27 +355,28 @@ struct MarkupParser {
                 attributes: attributes)
         // {@ability str 20|display text|roll name}
         case "ability":
-            let (ability, score) = arguments[raw: 0, default: ""].splitFirstWord()
+            let (abbreviation, score) = arguments[raw: 0, default: ""].splitFirstWord()
+            let ability = try ability(abbreviation)
             let value = try number(score)
             let modifier = Int((Double(value - 10) / 2).rounded(.down))
-            attributes[Attributes.RollAttribute.self] = .abilityCheck(ability: ability.lowercased(),
-                                                                      score: value,
+            attributes[Attributes.RollAttribute.self] = .abilityCheck(ability: ability,
+                                                                      score: .score(value),
                                                                       name: arguments[raw: 2])
             return try parse(arguments[raw: 1]
                 ?? String(localized: "\(value)\u{A0}(\(modifierText(String(modifier))))", locale: locale),
                 attributes: attributes)
         // {@savingThrow str +5|display text|roll name}
         case "savingThrow":
-            let (ability, modifier) = arguments[raw: 0, default: ""].splitFirstWord()
-            attributes[Attributes.RollAttribute.self] = try .savingThrow(ability: ability.lowercased(),
+            let (abbreviation, modifier) = arguments[raw: 0, default: ""].splitFirstWord()
+            attributes[Attributes.RollAttribute.self] = try .savingThrow(ability: ability(abbreviation),
                                                                          modifier: self.modifier(modifier),
                                                                          name: arguments[raw: 2])
             return try parse(arguments[raw: 1] ?? (Int(modifier) != nil ? modifierText(modifier) : modifier),
                              attributes: attributes)
         // {@skillCheck animal_handling +5|display text|roll name}
         case "skillCheck":
-            let (skill, modifier) = arguments[raw: 0, default: ""].splitFirstWord()
-            attributes[Attributes.RollAttribute.self] = try .skillCheck(skill: skill.replacing("_", with: " "),
+            let (name, modifier) = arguments[raw: 0, default: ""].splitFirstWord()
+            attributes[Attributes.RollAttribute.self] = try .skillCheck(skill: skill(name),
                                                                         modifier: self.modifier(modifier),
                                                                         name: arguments[raw: 2])
             return try parse(arguments[raw: 1] ?? (Int(modifier) != nil ? modifierText(modifier) : modifier),
@@ -514,6 +515,18 @@ struct MarkupParser {
                                                                       source: arguments[1])
             return try parse(arguments[2] ?? arguments[0, default: ""], attributes: attributes)
         }
+    }
+
+    /// Returns the ability for an abbreviation.
+    /// - Parameter abbreviation: Abbreviation as written in the markup, such as `str` or `dex`.
+    /// - Returns: The ability.
+    /// - Throws: ``MarkupError/unknownAbility(_:)`` if the abbreviation is not that of an ability.
+    private func ability(_ abbreviation: String) throws(MarkupError) -> Ability {
+        guard let ability = Ability(abbreviation: abbreviation.lowercased()) else {
+            throw MarkupError.unknownAbility(abbreviation)
+        }
+
+        return ability
     }
 
     /// Returns the display text for an attack.
@@ -715,14 +728,14 @@ struct MarkupParser {
 
     /// Returns the modifier for a value.
     /// - Parameter text: Modifier as written in the markup.
-    /// - Returns: The modifier, or the template when the value has parts to be filled in.
+    /// - Returns: The modifier, or special rules holding the template when the value has parts to be filled in.
     /// - Throws: ``MarkupError/invalidNumber(_:)`` if the value is not a template or whole number.
-    private func modifier(_ text: String) throws(MarkupError) -> MarkupModifier {
+    private func modifier(_ text: String) throws(MarkupError) -> AbilityModifier {
         if text.contains("<$") {
-            return .template(text)
+            return .special(text)
         }
 
-        return try .value(number(text))
+        return try .modifier(number(text))
     }
 
     /// Returns the display text for a modifier.
@@ -771,6 +784,18 @@ struct MarkupParser {
     private func savingThrowText(_ abbreviation: String) -> String {
         let name = Ability(abbreviation: abbreviation.lowercased())?.formatted(.ability().locale(locale))
         return String(localized: "\(name ?? abbreviation) Saving Throw:", locale: locale)
+    }
+
+    /// Returns the skill for a name.
+    /// - Parameter name: Name as written in the markup, such as `stealth` or `animal_handling`.
+    /// - Returns: The skill.
+    /// - Throws: ``MarkupError/unknownSkill(_:)`` if the name is not that of a skill.
+    private func skill(_ name: String) throws(MarkupError) -> Skill {
+        guard let skill = Skill(rawValue: name.replacing("_", with: " ").lowercased()) else {
+            throw MarkupError.unknownSkill(name)
+        }
+
+        return skill
     }
 
     /// Returns display text with the names of summoning variables replaced by their descriptions.

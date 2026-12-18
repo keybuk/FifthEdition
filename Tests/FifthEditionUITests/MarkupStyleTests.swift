@@ -29,7 +29,7 @@ struct DefaultMarkupStyleTests {
     @Test
     func `roll has a link to it`() throws {
         let resolved = resolve("{@hit 5} to hit.")
-        let url = try #require(MarkupRoll.hit(.value(5), name: nil).url)
+        let url = try #require(MarkupRoll.hit(.modifier(5), name: nil).url)
         let run = try #require(resolved.runs.first { $0.roll != nil })
         #expect(run.link == url)
     }

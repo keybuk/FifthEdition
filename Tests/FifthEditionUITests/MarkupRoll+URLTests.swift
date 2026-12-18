@@ -12,8 +12,8 @@ import Testing
 
 struct MarkupRollURLTests {
     @Test(arguments: [
-        MarkupRoll.hit(.value(5), name: nil),
-        .hit(.template("<$to_hit__str$>"), name: nil),
+        MarkupRoll.hit(.modifier(5), name: nil),
+        .hit(.special("<$to_hit__str$>"), name: nil),
         .damage(.dice(.dice(.d6, count: 2) + 3), name: "Bite & Claw?", type: "fire"),
         .dice(.alternatives([.dice(.d6), .dice(.d8)]), name: nil),
         .leveledDice(MarkupLeveledDice(base: .dice(.dice(.d6, count: 2)),
@@ -21,7 +21,7 @@ struct MarkupRollURLTests {
                                        levels: [1, 3, 5, 7, 9],
                                        mode: .psiPoints)),
         .recharge(5),
-        .savingThrow(ability: "str", modifier: .value(5), name: nil),
+        .savingThrow(ability: .strength, modifier: .modifier(5), name: nil),
         .spellAttack,
     ])
     func `url round-trips`(roll: MarkupRoll) throws {

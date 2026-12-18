@@ -17,13 +17,13 @@ struct CreatureDiceTests {
 
     /// Rolls and the dice expected for each, typed here to spare the compiler from inferring them.
     private static let expectedDice: [(MarkupRoll, Dice)] = [
-        (MarkupRoll.d20(.value(-4), name: nil), Dice(.d20, modifier: -4)),
-        (MarkupRoll.hit(.value(5), name: nil), Dice(.d20, modifier: 5)),
-        (MarkupRoll.initiative(.value(2)), Dice(.d20, modifier: 2)),
-        (MarkupRoll.savingThrow(ability: "str", modifier: .value(5), name: nil), Dice(.d20, modifier: 5)),
-        (MarkupRoll.skillCheck(skill: "animal handling", modifier: .value(5), name: nil), Dice(.d20, modifier: 5)),
-        (MarkupRoll.abilityCheck(ability: "str", score: 20, name: nil), Dice(.d20, modifier: 5)),
-        (MarkupRoll.abilityCheck(ability: "str", score: 7, name: nil), Dice(.d20, modifier: -2)),
+        (MarkupRoll.d20(.modifier(-4), name: nil), Dice(.d20, modifier: -4)),
+        (MarkupRoll.hit(.modifier(5), name: nil), Dice(.d20, modifier: 5)),
+        (MarkupRoll.initiative(.modifier(2)), Dice(.d20, modifier: 2)),
+        (MarkupRoll.savingThrow(ability: .strength, modifier: .modifier(5), name: nil), Dice(.d20, modifier: 5)),
+        (MarkupRoll.skillCheck(skill: .animalHandling, modifier: .modifier(5), name: nil), Dice(.d20, modifier: 5)),
+        (MarkupRoll.abilityCheck(ability: .strength, score: 20, name: nil), Dice(.d20, modifier: 5)),
+        (MarkupRoll.abilityCheck(ability: .strength, score: 7, name: nil), Dice(.d20, modifier: -2)),
         (MarkupRoll.chance(50, name: nil, success: nil, failure: nil), Dice(.d100)),
         (MarkupRoll.coinFlip(name: nil, success: nil, failure: nil), Dice(.d2)),
         (MarkupRoll.recharge(5), Dice(.d6)),
@@ -58,7 +58,7 @@ struct CreatureDiceTests {
     }
 
     @Test(arguments: [
-        MarkupRoll.hit(.template("<$to_hit__str$>"), name: nil),
+        MarkupRoll.hit(.special("<$to_hit__str$>"), name: nil),
         .dice(.template("1d<$die$>"), name: nil),
         .dice(.alternatives([.dice(.d6), .dice(.d8)]), name: nil),
     ])

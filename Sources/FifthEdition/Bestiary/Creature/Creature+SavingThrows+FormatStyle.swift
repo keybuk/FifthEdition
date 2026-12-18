@@ -66,12 +66,15 @@ public extension Creature.SavingThrows.FormatStyle {
         public private(set) var style: Creature.SavingThrows.FormatStyle
 
         /// Formats a value, using this style.
+        ///
+        /// The text of each modifier that is a number has the `roll` attribute, holding the saving throw to roll.
         public func format(_ value: Creature.SavingThrows) -> AttributedString {
             var attributedSavingThrows = value.savingThrows
                 .sorted { $0.key < $1.key }
                 .map { ability, abilityModifier in
-                    AttributedString(
-                        localized: "\(ability, format: style.ability.attributed) \(abilityModifier, format: .abilityModifier.attributed)",
+                    let roll = MarkupRoll.savingThrow(ability: ability, modifier: abilityModifier, name: nil)
+                    return AttributedString(
+                        localized: "\(ability, format: style.ability.attributed) \(abilityModifier, format: .abilityModifier(roll: roll).attributed)",
                         bundle: .module,
                         locale: style.locale,
                     )

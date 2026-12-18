@@ -47,13 +47,13 @@ public extension Creature {
         switch roll {
         // {@ability str 20}
         case let .abilityCheck(_, score, _):
-            guard case let .modifier(modifier)? = AbilityModifier(.score(score)) else { return nil }
+            guard case let .modifier(modifier)? = AbilityModifier(score) else { return nil }
             return Dice(.d20, modifier: modifier)
 
         // {@d20 -4}, {@hit 5}, {@initiative 2}, {@savingThrow str 5}, {@skillCheck animal_handling 5}
         case let .d20(modifier, _), let .hit(modifier, _), let .initiative(modifier),
              let .savingThrow(_, modifier, _), let .skillCheck(_, modifier, _):
-            guard case let .value(value) = modifier else { return nil }
+            guard case let .modifier(value) = modifier else { return nil }
             return Dice(.d20, modifier: value)
 
         // {@autodice 2d10+2}, {@damage 2d6 + 3}, {@dice 1d8 + PB}
