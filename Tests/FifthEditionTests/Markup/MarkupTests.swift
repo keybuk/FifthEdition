@@ -668,6 +668,12 @@ struct MarkupAttributeTests {
         #expect(string.roll == roll)
     }
 
+    @Test(arguments: expectedRolls.map(\.1))
+    func `roll round-trips through JSON`(roll: MarkupRoll) throws {
+        let data = try JSONEncoder().encode(roll)
+        #expect(try JSONDecoder().decode(MarkupRoll.self, from: data) == roll)
+    }
+
     @Test(arguments: [
         ("{@link Discord|https://discord.gg/5etools}", "https://discord.gg/5etools"),
         ("{@link https://5e.tools}", "https://5e.tools"),
