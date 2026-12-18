@@ -6,7 +6,7 @@
 //
 
 extension Creature.Challenge: Codable {
-    public enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CodingKey {
         case challengeRating = "cr"
         case lair
         case coven
