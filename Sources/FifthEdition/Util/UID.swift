@@ -49,6 +49,7 @@ extension UID: ExpressibleByStringLiteral {
 }
 
 extension UID: Equatable {
+    /// Returns whether two identifiers are equal, without regard to case.
     public static func == (lhs: Self, rhs: Self) -> Bool {
         // Deliberately compares the lowercased format, since case is not significant.
         lhs.string == rhs.string
@@ -56,6 +57,7 @@ extension UID: Equatable {
 }
 
 extension UID: Hashable {
+    /// Hashes the identifier, without regard to case.
     public func hash(into hasher: inout Hasher) {
         // Deliberately hashes the lowercased format, to match equality.
         hasher.combine(string)

@@ -12,10 +12,18 @@ public struct HangingIndentRenderer: TextRenderer {
     /// Size of the hanging indent.
     public let indent: CGFloat
 
+    /// Creates a renderer.
+    ///
+    /// - Parameter indent: Size of the hanging indent.
     public init(indent: CGFloat) {
         self.indent = indent
     }
 
+    /// Draws the text with its first line moved back by the indent.
+    ///
+    /// - Parameters:
+    ///   - layout: Layout of the text to draw.
+    ///   - context: Graphics context to draw into.
     public func draw(layout: Text.Layout, in context: inout GraphicsContext) {
         if let line = layout.first {
             var context = context
@@ -34,10 +42,17 @@ public struct HangingIndent: ViewModifier {
     /// Size of the hanging indent.
     public let indent: CGFloat
 
+    /// Creates a modifier.
+    ///
+    /// - Parameter indent: Size of the hanging indent.
     public init(indent: CGFloat) {
         self.indent = indent
     }
 
+    /// Returns the content padded by the indent, with its text rendered with a hanging indent.
+    ///
+    /// - Parameter content: View to modify.
+    /// - Returns: Modified view.
     public func body(content: Content) -> some View {
         content
             .padding(.leading, indent)

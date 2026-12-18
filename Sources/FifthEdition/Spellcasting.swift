@@ -176,11 +176,22 @@ extension Spellcasting.List: Comparable {
 public extension Spellcasting {
     /// Section of a stat block in which the spellcasting is displayed.
     enum Section: String, CaseIterable, Codable, Sendable {
+        /// Displayed with the creature's traits.
         case trait
+
+        /// Displayed with the creature's actions.
         case action
+
+        /// Displayed with the creature's bonus actions.
         case bonus
+
+        /// Displayed with the creature's reactions.
         case reaction
+
+        /// Displayed with the creature's legendary actions.
         case legendary
+
+        /// Displayed with the creature's mythic actions.
         case mythic
     }
 }

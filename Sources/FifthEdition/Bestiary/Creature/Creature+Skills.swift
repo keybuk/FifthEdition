@@ -56,6 +56,7 @@ extension Creature.Skills: ExpressibleByDictionaryLiteral {
 }
 
 public extension Creature.Skills {
+    /// Returns the skill check modifier provided for the given skill, or `nil` if none is provided.
     subscript(key: Skill) -> AbilityModifier? {
         skills[key]
     }

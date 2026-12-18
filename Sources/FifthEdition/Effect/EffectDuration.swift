@@ -89,8 +89,13 @@ extension EffectDuration.Length: Comparable {
 public extension EffectDuration {
     /// Way in which an effect that would otherwise be permanent ends.
     enum Until: String, CaseIterable, Codable, Sendable {
+        /// Effect ends when dispelled.
         case dispelled = "dispel"
+
+        /// Effect ends when triggered.
         case triggered = "trigger"
+
+        /// Effect ends when discharged.
         case discharged = "discharge"
     }
 }
@@ -104,13 +109,28 @@ extension EffectDuration.Until: Comparable {
 public extension EffectDuration {
     /// Unit of time for a timed effect.
     enum Unit: String, CaseIterable, Codable, Sendable {
+        /// Number of turns.
         case turn
+
+        /// Number of rounds.
         case round
+
+        /// Number of minutes.
         case minute
+
+        /// Number of hours.
         case hour
+
+        /// Number of days.
         case day
+
+        /// Number of weeks.
         case week
+
+        /// Number of months.
         case month
+
+        /// Number of years.
         case year
     }
 }

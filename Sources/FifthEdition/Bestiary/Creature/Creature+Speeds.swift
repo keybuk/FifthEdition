@@ -92,6 +92,7 @@ public extension Creature.Speeds {
         self.varies = varies
     }
 
+    /// Returns the speeds provided for the given mode of movement, or `nil` if none are provided.
     subscript(key: Movement) -> [Speed]? {
         speeds[key]
     }

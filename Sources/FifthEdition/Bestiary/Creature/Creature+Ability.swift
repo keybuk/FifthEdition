@@ -48,7 +48,9 @@ public extension Creature {
         }
     }
 
+    /// Subscript key for the initiative check of a creature.
     enum InitiativeCheck: Sendable {
+        /// The creature's initiative check.
         case initiative
     }
 

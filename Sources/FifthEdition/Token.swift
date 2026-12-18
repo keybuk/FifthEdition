@@ -9,7 +9,9 @@ import MemberwiseInit
 
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct ArtItem: Codable, Equatable, Hashable, Sendable {
+    /// Tag describing the artwork of a token.
     public enum TokenTag: String, Codable, Equatable, Hashable, Sendable {
+        /// Token shows the creature from above.
         case topDown
     }
 

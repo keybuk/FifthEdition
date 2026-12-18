@@ -16,11 +16,22 @@ public extension Creature.SavingThrows {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - style: How to format the ability.
+        ///   - locale: The locale of the format style.
         public init(style: Ability.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             ability = style
             self.locale = locale
         }
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - width: Width of the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Ability.FormatStyle.Case = .capitalized,
                     width: Ability.FormatStyle.Width = .short,
                     locale: Locale = .autoupdatingCurrent)

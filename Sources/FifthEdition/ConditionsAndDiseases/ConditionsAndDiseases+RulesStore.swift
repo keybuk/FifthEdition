@@ -10,6 +10,12 @@ extension Disease: RulesIdentifier {}
 extension Status: RulesIdentifier {}
 
 extension ConditionsAndDiseases: RulesStore {
+    /// Returns the rules for an identifier in the given edition.
+    ///
+    /// - Parameters:
+    ///   - id: Identifier to look up.
+    ///   - edition: Edition of the rules to prefer.
+    /// - Returns: Rules for `id`, or `nil` if `id` is not a condition, disease, or status, or has no rules.
     public func rules<Identifier: RulesIdentifier>(for id: Identifier, edition: Edition) -> Identifier.Rules? {
         switch id {
         case let condition as Condition: rules(for: condition, edition: edition) as? Identifier.Rules

@@ -16,11 +16,19 @@ public extension Creature.Resources {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - style: How to format the resource.
+        ///   - locale: The locale of the format style.
         public init(style: Resource.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             resource = style
             self.locale = locale
         }
 
+        /// Creates a format style.
+        ///
+        /// - Parameter locale: The locale of the format style.
         public init(locale: Locale = .autoupdatingCurrent) {
             resource = Resource.FormatStyle()
             self.locale = locale
@@ -68,6 +76,7 @@ public extension Creature.Resources.FormatStyle {
             return attributed
         }
 
+        /// Modifies the format style to use the specified locale.
         public func locale(_ locale: Locale) -> Self {
             Attributed(style: style.locale(locale))
         }

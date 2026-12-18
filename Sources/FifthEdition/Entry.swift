@@ -156,6 +156,7 @@ public indirect enum Entry: Equatable, Hashable, Sendable {
 }
 
 extension Entry: ExpressibleByStringLiteral {
+    /// Initialize ``string(_:)`` from a string literal.
     public init(stringLiteral value: String) {
         self = .string(value)
     }
@@ -164,6 +165,7 @@ extension Entry: ExpressibleByStringLiteral {
 extension Entry: ExpressibleByStringInterpolation {}
 
 extension Entry: ExpressibleByIntegerLiteral {
+    /// Initialize ``integer(_:)`` from an integer literal.
     public init(integerLiteral value: Int) {
         self = .integer(value)
     }
@@ -507,13 +509,19 @@ public extension Entry {
         ///
         /// The plain string may contain inline markup, see <doc:Markup>.
         public enum Label: Equatable, Hashable, Sendable {
+            /// Plain text label.
             case string(String)
+
+            /// Header cell with its own width and style.
             case header(HeaderCell)
         }
 
         /// Table row: either a plain array of cells or a styled row.
         public enum RowItem: Equatable, Hashable, Sendable {
+            /// Plain row of cells.
             case cells([Entry])
+
+            /// Row with its own style.
             case row(Row)
         }
 
@@ -563,7 +571,11 @@ public extension Entry {
         public struct Cell: Common, Equatable, Hashable, Sendable {
             /// Dice roll result matched by a cell.
             public enum Roll: Equatable, Hashable, Sendable {
+                /// Cell matches any roll from `min` to `max` inclusive; `pad` is `true` when the numbers are
+                /// zero-padded to two digits, e.g. `01–05`.
                 case range(min: Int, max: Int, pad: Bool? = nil)
+
+                /// Cell matches a single roll; `pad` is `true` when the number is zero-padded to two digits, e.g. `07`.
                 case exact(Int, pad: Bool? = nil)
             }
 
@@ -927,7 +939,10 @@ public extension Entry {
     struct Image: Common, Equatable, Hashable, Sendable {
         /// Kind of image.
         public enum ImageType: String, Codable, Sendable {
+            /// Map intended for the Dungeon Master.
             case map
+
+            /// Map intended to be shown to players.
             case mapPlayer
         }
 
@@ -936,11 +951,22 @@ public extension Entry {
         public struct Grid: Codable, Equatable, Hashable, Sendable {
             /// Kind of grid.
             public enum GridType: String, Codable, Sendable {
+                /// Map has no grid.
                 case gridless = "none"
+
+                /// Grid of squares.
                 case square
+
+                /// Grid of hexagons in rows, with odd rows shifted.
                 case hexRowsOdd
+
+                /// Grid of hexagons in rows, with even rows shifted.
                 case hexRowsEven
+
+                /// Grid of hexagons in columns, with odd columns shifted.
                 case hexColsOdd
+
+                /// Grid of hexagons in columns, with even columns shifted.
                 case hexColsEven
             }
 
@@ -1095,7 +1121,10 @@ public extension Entry {
     struct Attack: Common, Equatable, Hashable, Sendable {
         /// Kind of attack.
         public enum AttackType: String, Codable, Sendable {
+            /// Melee weapon attack.
             case melee = "MW"
+
+            /// Ranged weapon attack.
             case ranged = "RW"
         }
 

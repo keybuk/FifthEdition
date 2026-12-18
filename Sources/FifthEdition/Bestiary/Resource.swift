@@ -179,7 +179,10 @@ public struct Habitat: CaseIterable, Codable, Equatable, Hashable, Sendable {
 /// For convenience, ``init(integerLiteral:)`` and ``init(stringLiteral:)`` permit ``Resource`` values to be
 /// specified as integer and string literals.
 public enum Resource: Equatable, Hashable, Sendable {
+    /// Resource given as a dice formula; `value` is the initial value when it differs from the average of the formula.
     case resource(Dice, value: Int? = nil)
+
+    /// Resource given as a fixed value; `formula` is the text of a formula that could not be parsed.
     case value(Int, formula: String? = nil)
 }
 

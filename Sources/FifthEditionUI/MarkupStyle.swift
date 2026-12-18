@@ -75,8 +75,12 @@ public protocol MarkupStyle: Sendable {
 /// text styles such as capitalize, comic, and the Dungeons & Dragons fonts, and the attributes of references and
 /// rolls.
 public struct DefaultMarkupStyle: MarkupStyle {
+    /// Creates the default markup style.
     public init() {}
 
+    /// Resolves the attributes of parsed markup into those that SwiftUI displays.
+    /// - Parameter markup: Attributed string with the attributes of inline markup.
+    /// - Returns: Attributed string to display.
     public func resolve(_ markup: AttributedString) -> AttributedString {
         markup.runs.reduce(into: markup) { attributed, run in
             let range = run.range

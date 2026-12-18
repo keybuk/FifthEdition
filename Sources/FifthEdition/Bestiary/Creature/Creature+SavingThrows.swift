@@ -38,6 +38,7 @@ extension Creature.SavingThrows: ExpressibleByDictionaryLiteral {
 }
 
 public extension Creature.SavingThrows {
+    /// Returns the saving throw modifier provided for the given ability, or `nil` if none is provided.
     subscript(key: Ability) -> AbilityModifier? {
         savingThrows[key]
     }

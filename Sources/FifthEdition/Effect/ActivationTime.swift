@@ -43,12 +43,25 @@ extension ActivationTime: Comparable {
 public extension ActivationTime {
     /// Unit of activation time.
     enum Unit: String, CaseIterable, Codable, Sendable {
+        /// Takes an action.
         case action
+
+        /// Takes a Bonus Action.
         case bonusAction = "bonus"
+
+        /// Takes a Reaction.
         case reaction
+
+        /// Takes a number of rounds.
         case round
+
+        /// Takes a number of minutes.
         case minute
+
+        /// Takes a number of hours.
         case hour
+
+        /// Takes a time described by the rules text.
         case special
     }
 }

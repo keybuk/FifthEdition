@@ -87,9 +87,17 @@ public struct Condition: CaseIterable, Codable, Equatable, Hashable, Sendable {
 /// The `preNote` and `note` associated values, and the text of ``special(_:)``, may contain inline markup, see
 /// <doc:Markup>.
 public enum Susceptible: Equatable, Hashable, Sendable {
+    /// Immunity to a condition.
     case condition(Condition)
+
+    /// Immunity, resistance, or vulnerability to a type of damage.
     case damage(Damage)
+
+    /// Set of conditions or damage types sharing the same rules; `preNote` and `note` are human-readable text placed
+    /// before and after the set, and `isConditional` is `true` when they are formatted together as a sentence.
     case susceptible(Set<Susceptible>, preNote: String? = nil, note: String? = nil, isConditional: Bool = false)
+
+    /// Special rules, given as human-readable text.
     case special(String)
 }
 

@@ -23,7 +23,10 @@ public extension Alignment {
         /// // "chaotic good"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word, as in 2024 stat blocks.
             case capitalized
+
+            /// Use lowercase, as in 2014 stat blocks.
             case lowercased
         }
 
@@ -33,6 +36,11 @@ public extension Alignment {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.locale = locale
@@ -116,6 +124,11 @@ public extension Alignment {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - memberStyle: Format style to use for values.
+        ///   - locale: The locale of the format style.
         public init(memberStyle: Alignment.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             self.memberStyle = memberStyle
             self.locale = locale
@@ -221,7 +234,10 @@ public extension CreatureType {
         /// // "dragon"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word, as in 2024 stat blocks.
             case capitalized
+
+            /// Use lowercase, as in 2014 stat blocks.
             case lowercased
         }
 
@@ -238,7 +254,10 @@ public extension CreatureType {
         /// // "Dragons"
         /// ```
         public enum Form: String, CaseIterable, Codable, Sendable {
+            /// Singular form.
             case normal
+
+            /// Plural form, as in a swarm.
             case plural
         }
 
@@ -251,6 +270,12 @@ public extension CreatureType {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - form: How to inflect the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized, form: Form = .normal, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.form = form
@@ -362,7 +387,10 @@ public extension SidekickType {
         /// // "expert"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word, as in 2024 stat blocks.
             case capitalized
+
+            /// Use lowercase, as in 2014 stat blocks.
             case lowercased
         }
 
@@ -372,6 +400,11 @@ public extension SidekickType {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.locale = locale
@@ -465,7 +498,10 @@ public extension Size {
         /// // "medium"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word, as in 2024 stat blocks.
             case capitalized
+
+            /// Use lowercase, as in 2014 stat blocks.
             case lowercased
         }
 
@@ -475,6 +511,11 @@ public extension Size {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.locale = locale
@@ -563,7 +604,10 @@ public extension Tag {
         /// // "strength"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word, as in 2024 stat blocks.
             case capitalized
+
+            /// Use lowercase, as in 2014 stat blocks.
             case lowercased
         }
 
@@ -573,6 +617,11 @@ public extension Tag {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.locale = locale
@@ -664,6 +713,11 @@ public extension Tag {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - memberStyle: Format style to use for values.
+        ///   - locale: The locale of the format style.
         public init(memberStyle: Tag.FormatStyle,
                     locale: Locale = .autoupdatingCurrent)
         {

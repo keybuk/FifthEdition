@@ -59,10 +59,21 @@ extension Header: ExpressibleByStringLiteral {
 
 /// Type and ordinal of an entry in the table of contents.
 public enum Ordinal: Equatable, Hashable, Sendable {
+    /// Chapter, with its number.
     case chapter(Page? = nil)
+
+    /// Appendix, with its letter or number.
     case appendix(Page? = nil)
+
+    /// Part, with its number.
     case part(Page? = nil)
+
+    /// Episode, with its number.
     case episode(Page? = nil)
+
+    /// Level, with its number.
     case level(Page? = nil)
+
+    /// Section, with its number.
     case section(Page? = nil)
 }

@@ -23,7 +23,10 @@ public extension Creature.Types {
         /// // "dragon (chromatic)"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word, as in 2024 stat blocks.
             case capitalized
+
+            /// Use lowercase, as in 2014 stat blocks.
             case lowercased
         }
 
@@ -36,6 +39,12 @@ public extension Creature.Types {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - size: How to format the swarm size.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized,
                     size: Size.FormatStyle,
                     locale: Locale = .autoupdatingCurrent)
@@ -45,6 +54,12 @@ public extension Creature.Types {
             self.locale = locale
         }
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - size: How to capitalize the formatted swarm size.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized,
                     size: Size.FormatStyle.Case = .capitalized,
                     locale: Locale = .autoupdatingCurrent)
@@ -194,7 +209,10 @@ public extension Creature.Sidekick {
         /// // "4th-level spellcaster (wizard)"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word, as in 2024 stat blocks.
             case capitalized
+
+            /// Use lowercase, as in 2014 stat blocks.
             case lowercased
         }
 
@@ -204,6 +222,11 @@ public extension Creature.Sidekick {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.locale = locale

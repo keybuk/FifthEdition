@@ -16,11 +16,21 @@ public extension Creature.Skills {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - style: How to format the skill.
+        ///   - locale: The locale of the format style.
         public init(style: Skill.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             skill = style
             self.locale = locale
         }
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Skill.FormatStyle.Case = .capitalized,
                     locale: Locale = .autoupdatingCurrent)
         {

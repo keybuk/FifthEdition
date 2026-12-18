@@ -287,7 +287,10 @@ public struct Sense: CaseIterable, Codable, Equatable, Hashable, Sendable {
 ///
 /// The `note` associated value, and the text of ``special(_:)``, may contain inline markup, see <doc:Markup>.
 public enum Telepathy: Equatable, Hashable, Sendable {
+    /// Telepathy with a range in feet; `note` is additional human-readable text.
     case telepathy(range: Int, note: String? = nil)
+
+    /// Special rules, given as human-readable text.
     case special(String)
 }
 

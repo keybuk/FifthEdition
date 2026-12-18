@@ -15,7 +15,10 @@
 /// For convenience, ``init(integerLiteral:)`` and ``init(stringLiteral:)`` permit ``ChallengeRating`` values to be
 /// specified as integer and string literals.
 public enum ChallengeRating: Equatable, Hashable, Sendable {
+    /// Challenge rating, with fractional ratings such as ⅛ given as `0.125`.
     case cr(Double)
+
+    /// Special rules, given as human-readable text.
     case special(String)
 }
 
@@ -64,6 +67,7 @@ extension ChallengeRating: CustomStringConvertible {
 /// For convenience, ``init(integerLiteral:)`` permits ``ExperiencePoints`` values to be specified as an integer
 /// literal.
 public enum ExperiencePoints: Equatable, Hashable, Sendable {
+    /// Number of experience points.
     case xp(Int)
 }
 
@@ -164,7 +168,10 @@ extension ExperiencePoints: CustomStringConvertible {
 /// For convenience, ``init(integerLiteral:)`` and ``init(stringLiteral:)`` permit ``ProficiencyBonus`` values to be
 /// specified as integer and string literals.
 public enum ProficiencyBonus: Equatable, Hashable, Sendable {
+    /// Bonus added to the roll.
     case bonus(Int)
+
+    /// Special rules, given as human-readable text.
     case special(String)
 }
 

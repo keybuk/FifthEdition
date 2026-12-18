@@ -19,7 +19,11 @@ public extension Creature {
     ///
     /// Special rules are given as human-readable text in the associated value of ``Alignment/special(_:)``.
     enum Alignment: Equatable, Hashable, Sendable {
+        /// Alignment, or set of alignments to choose from; `chance` is the percentage chance of the creature having
+        /// this alignment, and `note` is human-readable text about the choice.
         case alignment(Set<FifthEdition.Alignment>, chance: Int? = nil, note: String? = nil)
+
+        /// Special rules, given as human-readable text.
         case special(String)
     }
 }

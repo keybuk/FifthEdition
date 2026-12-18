@@ -26,6 +26,7 @@ extension Ability: CodingKeyRepresentable {
         DynamicCodingKey(stringValue: abbreviation)
     }
 
+    /// Initialize from a coding key holding the three-letter abbreviation.
     public init?(codingKey: some CodingKey) {
         self.init(abbreviation: codingKey.stringValue)
     }
@@ -33,7 +34,9 @@ extension Ability: CodingKeyRepresentable {
 
 /// Extend Ability to support coding as the three-letter abbreviation, specified by configuration.
 extension Ability: CodableWithConfiguration {
+    /// Configuration for coding an ability in an alternate format.
     public enum CodingConfiguration: Sendable {
+        /// Code the ability as its three-letter abbreviation, e.g. `str`.
         case abbreviated
     }
 

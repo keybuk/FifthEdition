@@ -14,21 +14,37 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Alignments
 
+    /// Appends a formatted ``FifthEdition/Creature/Alignment``.
+    ///
+    /// - Parameter alignment: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ alignment: Creature.Alignment) {
         appendInterpolation(alignment, format: .alignment().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Alignment``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - alignment: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ alignment: Creature.Alignment, format: Creature.Alignment.FormatStyle) {
         appendInterpolation(alignment, format: format.attributed)
     }
 
+    /// Appends a formatted ``FifthEdition/Creature/Alignments``.
+    ///
+    /// - Parameter alignments: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ alignments: Creature.Alignments) {
         appendInterpolation(alignments, format: .alignments().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Alignments``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - alignments: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ alignments: Creature.Alignments,
                                       format: Creature.Alignments.FormatStyle)
@@ -38,21 +54,37 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Challenge
 
+    /// Appends a formatted ``FifthEdition/Creature/Challenge``.
+    ///
+    /// - Parameter challenge: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ challenge: Creature.Challenge) {
         appendInterpolation(challenge, format: .challenge().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Challenge``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - challenge: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ challenge: Creature.Challenge, format: Creature.Challenge.FormatStyle) {
         appendInterpolation(challenge, format: format.attributed)
     }
 
+    /// Appends a formatted ``FifthEdition/Creature/Challenge/Encounter``.
+    ///
+    /// - Parameter encounter: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ encounter: Creature.Challenge.Encounter) {
         appendInterpolation(encounter, format: .challengeEncounter().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Challenge/Encounter``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - encounter: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ encounter: Creature.Challenge.Encounter,
                                       format: Creature.Challenge.Encounter.FormatStyle)
@@ -62,11 +94,19 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Languages
 
+    /// Appends a formatted ``FifthEdition/Creature/Languages``.
+    ///
+    /// - Parameter languages: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ languages: Creature.Languages) {
         appendInterpolation(languages, format: .languages().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Languages``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - languages: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ languages: Creature.Languages, format: Creature.Languages.FormatStyle) {
         appendInterpolation(languages, format: format.attributed)
@@ -74,11 +114,19 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Resources
 
+    /// Appends a formatted ``FifthEdition/Creature/Resources``.
+    ///
+    /// - Parameter resources: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ resources: Creature.Resources) {
         appendInterpolation(resources, format: .resources.attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Resources``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - resources: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ resources: Creature.Resources, format: Creature.Resources.FormatStyle) {
         appendInterpolation(resources, format: format.attributed)
@@ -86,11 +134,19 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: SavingThrows
 
+    /// Appends a formatted ``FifthEdition/Creature/SavingThrows``.
+    ///
+    /// - Parameter savingThrows: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ savingThrows: Creature.SavingThrows) {
         appendInterpolation(savingThrows, format: .savingThrows().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/SavingThrows``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - savingThrows: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ savingThrows: Creature.SavingThrows,
                                       format: Creature.SavingThrows.FormatStyle)
@@ -100,21 +156,37 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Senses
 
+    /// Appends a formatted ``FifthEdition/Creature/Sense``.
+    ///
+    /// - Parameter sense: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ sense: Creature.Sense) {
         appendInterpolation(sense, format: .sense().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Sense``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - sense: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ sense: Creature.Sense, format: Creature.Sense.FormatStyle) {
         appendInterpolation(sense, format: format.attributed)
     }
 
+    /// Appends a formatted collection of ``FifthEdition/Creature/Sense`` values.
+    ///
+    /// - Parameter senses: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ senses: C) where C.Element == Creature.Sense {
         appendInterpolation(senses, format: .senses().attributed)
     }
 
+    /// Appends a collection of ``FifthEdition/Creature/Sense`` values, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - senses: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ senses: C,
                                                                  format: Creature.Sense.ListFormatStyle<C>)
@@ -125,11 +197,19 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Sizes
 
+    /// Appends a formatted ``FifthEdition/Creature/Sizes``.
+    ///
+    /// - Parameter sizes: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ sizes: Creature.Sizes) {
         appendInterpolation(sizes, format: .sizes().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Sizes``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - sizes: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ sizes: Creature.Sizes, format: Creature.Sizes.FormatStyle) {
         appendInterpolation(sizes, format: format.attributed)
@@ -137,11 +217,19 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Skills
 
+    /// Appends a formatted ``FifthEdition/Creature/Skills``.
+    ///
+    /// - Parameter skills: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ skills: Creature.Skills) {
         appendInterpolation(skills, format: .skills().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Skills``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - skills: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ skills: Creature.Skills, format: Creature.Skills.FormatStyle) {
         appendInterpolation(skills, format: format.attributed)
@@ -149,11 +237,19 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Speeds
 
+    /// Appends a formatted ``FifthEdition/Creature/Speeds``.
+    ///
+    /// - Parameter speeds: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ speeds: Creature.Speeds) {
         appendInterpolation(speeds, format: .speeds().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Speeds``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - speeds: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ speeds: Creature.Speeds, format: Creature.Speeds.FormatStyle) {
         appendInterpolation(speeds, format: format.attributed)
@@ -161,21 +257,37 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Types
 
+    /// Appends a formatted ``FifthEdition/Creature/Types``.
+    ///
+    /// - Parameter types: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ types: Creature.Types) {
         appendInterpolation(types, format: .types().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Types``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - types: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ types: Creature.Types, format: Creature.Types.FormatStyle) {
         appendInterpolation(types, format: format.attributed)
     }
 
+    /// Appends a formatted ``FifthEdition/Creature/Sidekick``.
+    ///
+    /// - Parameter sidekick: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ sidekick: Creature.Sidekick) {
         appendInterpolation(sidekick, format: .sidekick().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Sidekick``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - sidekick: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ sidekick: Creature.Sidekick, format: Creature.Sidekick.FormatStyle) {
         appendInterpolation(sidekick, format: format.attributed)
@@ -183,11 +295,19 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Tools
 
+    /// Appends a formatted ``FifthEdition/Creature/Tools``.
+    ///
+    /// - Parameter tools: Value to format.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ tools: Creature.Tools) {
         appendInterpolation(tools, format: .tools().attributed)
     }
 
+    /// Appends a ``FifthEdition/Creature/Tools``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - tools: Value to format.
+    ///   - format: Format style to use.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(_ tools: Creature.Tools, format: Creature.Tools.FormatStyle) {
         appendInterpolation(tools, format: format.attributed)

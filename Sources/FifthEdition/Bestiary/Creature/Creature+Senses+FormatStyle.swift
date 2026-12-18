@@ -16,11 +16,21 @@ public extension Creature.Sense {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - style: How to format the sense.
+        ///   - locale: The locale of the format style.
         public init(style: Sense.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             sense = style
             self.locale = locale
         }
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Sense.FormatStyle.Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
             sense = Sense.FormatStyle(case: `case`)
             self.locale = locale
@@ -34,6 +44,7 @@ public extension Creature.Sense {
         }
     }
 
+    /// Returns a formatted value.
     func formatted() -> String {
         formatted(FormatStyle())
     }
@@ -114,6 +125,11 @@ public extension Creature.Sense {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - memberStyle: Format style to use for values.
+        ///   - locale: The locale of the format style.
         public init(memberStyle: Creature.Sense.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             self.memberStyle = memberStyle
             self.locale = locale
@@ -174,6 +190,10 @@ public extension FormatStyle {
         Self(memberStyle: memberStyle)
     }
 
+    /// Returns a format style to format collections of creature senses.
+    /// - Parameters:
+    ///   - case: How to capitalize the formatted sense.
+    /// - Returns: Format style.
     static func senses<Base>(case: Sense.FormatStyle.Case = .capitalized) -> Self
         where Self == Creature.Sense.ListFormatStyle<Base>
     {

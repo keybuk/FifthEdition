@@ -13,14 +13,31 @@ import RawRepresentableOptions
 /// factors: one identifies morality (good, evil, or neutral), and the other describes attitudes toward order (lawful,
 /// chaotic, or neutral).
 public enum Alignment: String, CaseIterable, Sendable {
+    /// Does the right thing as expected by society.
     case lawfulGood = "lawful good"
+
+    /// Acts in accordance with law, tradition, or personal codes.
     case lawfulNeutral = "lawful neutral"
+
+    /// Methodically takes what it wants within the limits of a code of tradition, loyalty, or order.
     case lawfulEvil = "lawful evil"
+
+    /// Does the best it can, working to help others according to their needs.
     case neutralGood = "neutral good"
+
+    /// Prefers to avoid moral questions and doesn't take sides.
     case neutral
+
+    /// Does whatever it can get away with, without compassion or qualms.
     case neutralEvil = "neutral evil"
+
+    /// Acts as its conscience directs, with little regard for what others expect.
     case chaoticGood = "chaotic good"
+
+    /// Follows its whims, valuing its personal freedom above all else.
     case chaoticNeutral = "chaotic neutral"
+
+    /// Acts with arbitrary violence, spurred by hatred or bloodlust.
     case chaoticEvil = "chaotic evil"
 }
 
@@ -216,15 +233,34 @@ public struct SidekickType: CaseIterable, Codable, Equatable, Hashable, Sendable
 /// A creature's size determines the area on a map that it effectively controls in combat and the area it needs to fight
 /// effectively.
 public enum Size: String, CaseIterable, Sendable {
+    /// Fine, a size smaller than Diminutive used by homebrew.
     case fine
+
+    /// Diminutive, a size smaller than Tiny used by homebrew.
     case diminutive
+
+    /// Tiny, occupying a space of 2½ by 2½ feet.
     case tiny
+
+    /// Small, occupying a space of 5 by 5 feet.
     case small
+
+    /// Medium, occupying a space of 5 by 5 feet.
     case medium
+
+    /// Large, occupying a space of 10 by 10 feet.
     case large
+
+    /// Huge, occupying a space of 15 by 15 feet.
     case huge
+
+    /// Gargantuan, occupying a space of 20 by 20 feet or larger.
     case gargantuan
+
+    /// Colossal, a size larger than Gargantuan used by homebrew.
     case colossal
+
+    /// Size varies between individual creatures.
     case varies
 }
 
