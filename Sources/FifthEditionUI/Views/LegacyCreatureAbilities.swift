@@ -33,6 +33,9 @@ import SwiftUI
 public struct LegacyCreatureAbilities: View {
     public let creature: Creature
 
+    /// Creates a view of a creature's abilities.
+    ///
+    /// - Parameter creature: Creature to display.
     public init(creature: Creature) {
         self.creature = creature
     }

@@ -13,6 +13,9 @@ public extension Dice {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameter locale: The locale of the format style.
         public init(locale: Locale = .autoupdatingCurrent) {
             self.locale = locale
         }

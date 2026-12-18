@@ -16,11 +16,21 @@ public extension Creature.Speeds {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - style: How to format the movement.
+        ///   - locale: The locale of the format style.
         public init(style: Movement.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             movement = style
             self.locale = locale
         }
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Movement.FormatStyle.Case = .capitalized,
                     locale: Locale = .autoupdatingCurrent)
         {

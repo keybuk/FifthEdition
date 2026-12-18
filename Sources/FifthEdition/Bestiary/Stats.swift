@@ -36,7 +36,11 @@
 ///
 /// The `from` and `condition` associated values may contain inline markup, see <doc:Markup>.
 public enum ArmorClass: Equatable, Hashable, Sendable {
+    /// Armor Class; `from` lists the sources of the armor, `condition` is the circumstance in which it applies, and
+    /// `inParens` is `true` when it is formatted within parentheses.
     case ac(Int, from: [String]? = nil, condition: String? = nil, inParens: Bool = false)
+
+    /// Special rules, given as human-readable text.
     case special(String)
 }
 
@@ -98,8 +102,14 @@ extension ArmorClass: Comparable {
 ///
 /// The text of ``special(_:isTemporary:)`` may contain inline markup, see <doc:Markup>.
 public enum HitPoints: Equatable, Hashable, Sendable {
+    /// Hit Points given as a dice formula; `given` is the Hit Points value when it differs from the average of the
+    /// formula.
     case hp(Dice, given: Int? = nil, isTemporary: Bool = false)
+
+    /// Hit Points given as a fixed value, with the text of a formula that could not be parsed.
     case other(Int, formula: String, isTemporary: Bool = false)
+
+    /// Special rules, given as human-readable text.
     case special(String, isTemporary: Bool = false)
 }
 
@@ -171,10 +181,19 @@ public extension HitPoints {
 /// On its turn, a creature can move a distance equal to its Speed or less. These different modes of movement can be
 /// combined, or they can constitute its entire move.
 public enum Movement: String, CaseIterable, Codable, CodingKeyRepresentable, Sendable {
+    /// Moving across the ground.
     case walk
+
+    /// Moving through sand, earth, mud, or ice.
     case burrow
+
+    /// Moving on vertical surfaces.
     case climb
+
+    /// Moving through the air.
     case fly
+
+    /// Moving through water.
     case swim
 }
 
@@ -194,7 +213,10 @@ extension Movement: Comparable {
 ///
 /// The `condition` associated value may contain inline markup, see <doc:Markup>.
 public enum Speed: Equatable, Hashable, Sendable {
+    /// Speed in feet; `condition` is the circumstance in which it applies.
     case speed(Int, condition: String? = nil)
+
+    /// Speed is equal to the creature's walking speed.
     case walkingSpeed
 }
 

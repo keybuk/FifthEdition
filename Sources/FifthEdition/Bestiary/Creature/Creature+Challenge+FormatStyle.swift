@@ -23,7 +23,11 @@ public extension Creature.Challenge {
         /// // "5 (1,800 XP) or 6 (2,300 XP) when encountered in lair"
         /// ```
         public enum Detail: String, CaseIterable, Codable, Sendable {
+            /// Challenge rating followed by each experience point value and the proficiency bonus, as in 2024 stat
+            /// blocks.
             case compact
+
+            /// Each challenge rating followed by its own experience point value, as in 2014 stat blocks.
             case expanded
         }
 
@@ -33,6 +37,11 @@ public extension Creature.Challenge {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - detail: How to combine the formatted values.
+        ///   - locale: The locale of the format style.
         public init(detail: Detail = .compact, locale: Locale = .autoupdatingCurrent) {
             self.detail = detail
             self.locale = locale
@@ -202,7 +211,10 @@ public extension Creature.Challenge.Encounter {
         /// // "5 (1,800 XP)"
         /// ```
         public enum Width: String, CaseIterable, Codable, Sendable {
+            /// Experience point value only, as in 2024 stat blocks.
             case narrow
+
+            /// Challenge rating followed by the experience point value, as in 2014 stat blocks.
             case wide
         }
 
@@ -212,6 +224,11 @@ public extension Creature.Challenge.Encounter {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - width: Width of the formatted value.
+        ///   - locale: The locale of the format style.
         public init(width: Width = .narrow, locale: Locale = .autoupdatingCurrent) {
             self.width = width
             self.locale = locale

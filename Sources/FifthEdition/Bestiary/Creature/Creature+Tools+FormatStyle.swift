@@ -16,11 +16,21 @@ public extension Creature.Tools {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - style: How to format the tool.
+        ///   - locale: The locale of the format style.
         public init(style: Tool.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             tool = style
             self.locale = locale
         }
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Tool.FormatStyle.Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
             tool = Tool.FormatStyle(case: `case`)
             self.locale = locale
@@ -68,6 +78,7 @@ public extension Creature.Tools.FormatStyle {
             return attributed
         }
 
+        /// Modifies the format style to use the specified locale.
         public func locale(_ locale: Locale) -> Self {
             Attributed(style: style.locale(locale))
         }

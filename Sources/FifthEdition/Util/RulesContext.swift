@@ -23,6 +23,11 @@ public struct RulesContext {
     /// Store that supplies the rules.
     public var store: any RulesStore
 
+    /// Creates a rules context.
+    ///
+    /// - Parameters:
+    ///   - store: Store that supplies the rules.
+    ///   - edition: Edition of the rules to prefer.
     public init(store: any RulesStore, edition: Edition) {
         self.store = store
         self.edition = edition

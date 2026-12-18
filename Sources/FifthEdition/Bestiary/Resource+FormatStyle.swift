@@ -13,6 +13,9 @@ public extension Habitat {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameter locale: The locale of the format style.
         public init(locale: Locale = .autoupdatingCurrent) {
             self.locale = locale
         }
@@ -97,11 +100,19 @@ public extension Habitat {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - memberStyle: Format style to use for values.
+        ///   - locale: The locale of the format style.
         public init(memberStyle: Habitat.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             self.memberStyle = memberStyle
             self.locale = locale
         }
 
+        /// Creates a format style.
+        ///
+        /// - Parameter locale: The locale of the format style.
         public init(locale: Locale = .autoupdatingCurrent) {
             memberStyle = Habitat.FormatStyle()
             self.locale = locale
@@ -173,6 +184,9 @@ public extension Resource {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameter locale: The locale of the format style.
         public init(locale: Locale = .autoupdatingCurrent) {
             self.locale = locale
         }
@@ -255,6 +269,9 @@ public extension Treasure {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameter locale: The locale of the format style.
         public init(locale: Locale = .autoupdatingCurrent) {
             self.locale = locale
         }
@@ -339,11 +356,19 @@ public extension Treasure {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - memberStyle: Format style to use for values.
+        ///   - locale: The locale of the format style.
         public init(memberStyle: Treasure.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             self.memberStyle = memberStyle
             self.locale = locale
         }
 
+        /// Creates a format style.
+        ///
+        /// - Parameter locale: The locale of the format style.
         public init(locale: Locale = .autoupdatingCurrent) {
             memberStyle = Treasure.FormatStyle()
             self.locale = locale

@@ -33,6 +33,9 @@ import SwiftUI
 public struct LegacyCreatureStats: View {
     public let creature: Creature
 
+    /// Creates a view of a creature's stats.
+    ///
+    /// - Parameter creature: Creature to display.
     public init(creature: Creature) {
         self.creature = creature
     }

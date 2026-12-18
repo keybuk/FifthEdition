@@ -16,11 +16,21 @@ public extension Creature.Languages {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - style: How to format the language.
+        ///   - locale: The locale of the format style.
         public init(style: Language.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             language = style
             self.locale = locale
         }
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Language.FormatStyle.Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
             language = Language.FormatStyle(case: `case`)
             self.locale = locale
@@ -191,6 +201,11 @@ public extension Creature.Languages.FormatStyle {
 }
 
 public extension FormatStyle where Self == Creature.Languages.FormatStyle {
+    /// Returns a format style to format a creature's languages.
+    ///
+    /// - Parameters:
+    ///   - case: How to capitalize the formatted language.
+    /// - Returns: Format style.
     static func languages(case: Language.FormatStyle.Case = .capitalized) -> Self {
         Self(style: Language.FormatStyle(case: `case`))
     }

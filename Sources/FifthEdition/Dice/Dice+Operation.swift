@@ -10,9 +10,16 @@ public extension Dice {
     ///
     /// Operations are in order of precedence, lowest first, and compare in that order.
     enum Operation: Comparable, Equatable, Hashable, Sendable {
+        /// Add the right-hand side to the left.
         case add
+
+        /// Subtract the right-hand side from the left.
         case subtract
+
+        /// Multiply the left-hand side by the right.
         case multiply
+
+        /// Divide the left-hand side by the right.
         case divide
 
         /// Symbol of the operation in the string representation.

@@ -8,10 +8,18 @@
 import Foundation
 
 extension Susceptible: CodableWithConfiguration {
+    /// Configuration for coding a susceptibility according to the list that contains it.
     public enum CodingConfiguration {
+        /// Code as an entry in a list of condition immunities.
         case conditionImmunity
+
+        /// Code as an entry in a list of damage immunities.
         case damageImmunity
+
+        /// Code as an entry in a list of damage resistances.
         case damageResistance
+
+        /// Code as an entry in a list of damage vulnerabilities.
         case damageVulnerability
     }
 

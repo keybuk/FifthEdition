@@ -26,6 +26,13 @@ public struct AttributedListFormatStyle<Style: FormatStyle, Base: Sequence>: For
     /// The locale of the format style.
     public var locale: Locale
 
+    /// Creates a format style.
+    ///
+    /// - Parameters:
+    ///   - memberStyle: Format style to use for values.
+    ///   - type: The type of the list.
+    ///   - width: The size of the list.
+    ///   - locale: The locale of the format style.
     public init(memberStyle: Style, type: ListType, width: Width = .standard, locale: Locale = .autoupdatingCurrent) {
         self.memberStyle = memberStyle
         listType = type

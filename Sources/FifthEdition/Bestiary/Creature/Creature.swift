@@ -815,8 +815,12 @@ public extension Creature {
 public extension Creature {
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Trait: Codable, Equatable, Hashable, Sendable {
+        /// How a trait is displayed.
         public enum TraitType: String, Codable, Sendable {
+            /// Displayed as an ordinary trait.
             case entries
+
+            /// Displayed as an inset box.
             case inset
         }
 

@@ -100,22 +100,36 @@ public struct Adventure: Equatable, Hashable, Sendable {
     public var contents: [Contents] = []
 }
 
-/// Kinds of adventure publications, used for grouping.
 public extension Adventure {
+    /// Kinds of adventure publications, used for grouping.
     enum Group: String, CaseIterable, Codable, Sendable {
+        /// Adventure supplementing the core rules.
         case supplement
+
+        /// Alternate printing of a supplement.
         case supplementAlt = "supplement-alt"
+
+        /// Prerelease material, such as Unearthed Arcana.
         case prerelease
+
+        /// Homebrew content.
         case homebrew
+
+        /// Adventure for organized play, such as the Adventurers League.
         case organizedPlay = "organized-play"
+
+        /// Adventure in no other group.
         case other
     }
 }
 
-/// Character levels that the adventure ranges across.
 public extension Adventure {
+    /// Character levels that the adventure ranges across.
     enum Level: Equatable, Hashable, Sendable {
+        /// Range of character levels.
         case range(ClosedRange<Int>)
+
+        /// Special rules, given as human-readable text.
         case special(String)
     }
 }

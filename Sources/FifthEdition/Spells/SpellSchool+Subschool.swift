@@ -8,6 +8,7 @@
 public extension SpellSchool {
     /// Category within a school of magic.
     enum Subschool: String, CaseIterable, Codable, Sendable {
+        /// Contaminated magic.
         case contaminated
     }
 }

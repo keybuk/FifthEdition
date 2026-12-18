@@ -31,9 +31,16 @@ public struct GroupFormatStyle<Style: FormatStyle, Base>: FormatStyle
     /// // "value"
     /// ```
     public enum GroupType: String, Codable, Sendable {
+        /// Group within parentheses.
         case parens
+
+        /// Group within braces.
         case braces
+
+        /// Group within square brackets.
         case brackets
+
+        /// Format without grouping.
         case none
     }
 
@@ -43,6 +50,12 @@ public struct GroupFormatStyle<Style: FormatStyle, Base>: FormatStyle
     /// The locale of the format style.
     public var locale: Locale
 
+    /// Creates a format style.
+    ///
+    /// - Parameters:
+    ///   - style: Format style to use for value.
+    ///   - type: How to group the formatted value.
+    ///   - locale: The locale of the format style.
     public init(style: Style, type: GroupType = .parens, locale: Locale = .autoupdatingCurrent) {
         self.style = style
         groupType = type
@@ -85,6 +98,12 @@ public struct AttributedGroupFormatStyle<Style: FormatStyle, Base>: FormatStyle
     /// The locale of the format style.
     public var locale: Locale
 
+    /// Creates a format style.
+    ///
+    /// - Parameters:
+    ///   - style: Format style to use for value.
+    ///   - type: How to group the formatted value.
+    ///   - locale: The locale of the format style.
     public init(style: Style, type: GroupType = .parens, locale: Locale = .autoupdatingCurrent) {
         self.style = style
         groupType = type

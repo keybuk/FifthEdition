@@ -12,7 +12,10 @@ import MemberwiseInit
 /// For convenience, ``init(integerLiteral:)`` and ``init(stringLiteral:)`` permit ``Page`` values to be
 /// specified as integer and string literals.
 public enum Page: Equatable, Hashable, Sendable {
+    /// Page number.
     case number(Int)
+
+    /// Page or chapter given as text, such as a Roman numeral.
     case numeral(String)
 }
 
@@ -52,7 +55,10 @@ extension Page: Comparable {
 
 /// Reference in SRD or Basic Rules.
 public enum Reference: Equatable, Hashable, Sendable {
+    /// Present under the same name.
     case present
+
+    /// Present under the given name.
     case presentAs(String)
 }
 

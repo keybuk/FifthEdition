@@ -13,6 +13,9 @@ public extension Gear {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameter locale: The locale of the format style.
         public init(locale: Locale = .autoupdatingCurrent) {
             self.locale = locale
         }
@@ -102,11 +105,19 @@ public extension Gear {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - memberStyle: Format style to use for values.
+        ///   - locale: The locale of the format style.
         public init(memberStyle: Gear.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             self.memberStyle = memberStyle
             self.locale = locale
         }
 
+        /// Creates a format style.
+        ///
+        /// - Parameter locale: The locale of the format style.
         public init(locale: Locale = .autoupdatingCurrent) {
             memberStyle = Gear.FormatStyle()
             self.locale = locale
@@ -188,7 +199,10 @@ public extension Tool {
         /// // "playing card set"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word, as in 2024 stat blocks.
             case capitalized
+
+            /// Use lowercase, as in 2014 stat blocks.
             case lowercased
         }
 
@@ -198,6 +212,11 @@ public extension Tool {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.locale = locale

@@ -101,9 +101,16 @@ public extension Language {
     ///
     /// The type determines how available a language is to characters.
     enum LanguageType: String, CaseIterable, Codable, Sendable {
+        /// Widespread language.
         case standard
+
+        /// Less widespread language, as termed by the 2024 rules.
         case rare
+
+        /// Less widespread language, as termed by the 2014 rules.
         case exotic
+
+        /// Language taught only to members of a group.
         case secret
     }
 }

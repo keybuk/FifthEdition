@@ -28,6 +28,7 @@ extension Creature.Tools: ExpressibleByDictionaryLiteral {
 }
 
 public extension Creature.Tools {
+    /// Returns the modifier provided for the given tool, or `nil` if none is provided.
     subscript(key: Tool) -> AbilityModifier? {
         tools[key]
     }

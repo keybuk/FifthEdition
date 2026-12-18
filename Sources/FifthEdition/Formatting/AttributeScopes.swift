@@ -372,6 +372,7 @@ public extension AttributeScopes {
 }
 
 public extension AttributeDynamicLookup {
+    /// Returns the attribute key for a member of ``AttributeScopes/FifthEditionAttributes``.
     subscript<T: AttributedStringKey>(dynamicMember _: KeyPath<AttributeScopes.FifthEditionAttributes, T>) -> T {
         self[T.self]
     }

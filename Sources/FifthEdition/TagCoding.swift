@@ -9,6 +9,7 @@ import Foundation
 
 /// Configuration for coding a type using its tag.
 public enum TagCodingConfiguration: Sendable {
+    /// Code the value as its tag in the 5etools data.
     case tag
 }
 

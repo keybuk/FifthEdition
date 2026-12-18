@@ -261,6 +261,7 @@ public enum MarkupRoll: Equatable, Hashable, Sendable {
 public struct MarkupTextStyle: OptionSet, Hashable, Sendable {
     public let rawValue: Int
 
+    /// Initialize from a raw value.
     public init(rawValue: Int) {
         self.rawValue = rawValue
     }

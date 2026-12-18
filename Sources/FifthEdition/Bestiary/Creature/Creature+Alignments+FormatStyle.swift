@@ -23,7 +23,10 @@ public extension Creature.Alignment {
         /// // "chaotic good (25%)"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word, as in 2024 stat blocks.
             case capitalized
+
+            /// Use lowercase, as in 2014 stat blocks.
             case lowercased
         }
 
@@ -33,6 +36,11 @@ public extension Creature.Alignment {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.locale = locale
@@ -158,7 +166,10 @@ public extension Creature.Alignments {
         /// // "chaotic good (25%) or chaotic evil (25%)"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word, as in 2024 stat blocks.
             case capitalized
+
+            /// Use lowercase, as in 2014 stat blocks.
             case lowercased
         }
 
@@ -168,6 +179,11 @@ public extension Creature.Alignments {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized,
                     locale: Locale = .autoupdatingCurrent)
         {

@@ -77,17 +77,40 @@ public struct Book: Equatable, Hashable, Sendable {
 public extension Book {
     /// Kinds of source book publications, used for grouping.
     enum Group: String, CaseIterable, Codable, Sendable {
+        /// Core rulebook.
         case core
+
+        /// Book supplementing the core rules.
         case supplement
+
+        /// Alternate printing of a supplement.
         case supplementAlt = "supplement-alt"
+
+        /// Campaign setting.
         case setting
+
+        /// Alternate printing of a campaign setting.
         case settingAlt = "setting-alt"
+
+        /// Prerelease material, such as Unearthed Arcana.
         case prerelease
+
+        /// Homebrew content.
         case homebrew
+
+        /// Dungeon Master's screen.
         case screen
+
+        /// Book for organized play, such as the Adventurers League.
         case organizedPlay = "organized-play"
+
+        /// Recipe book.
         case recipe
+
+        /// Homecraft publication.
         case homecraft
+
+        /// Book in no other group.
         case other
     }
 }

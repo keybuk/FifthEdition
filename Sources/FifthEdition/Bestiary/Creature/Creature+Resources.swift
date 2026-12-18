@@ -25,6 +25,7 @@ extension Creature.Resources: ExpressibleByDictionaryLiteral {
 }
 
 public extension Creature.Resources {
+    /// Returns the resource with the given name, or `nil` if the creature has no such resource.
     subscript(key: String) -> Resource? {
         resources[key]
     }

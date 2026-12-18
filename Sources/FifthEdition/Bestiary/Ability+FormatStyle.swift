@@ -27,8 +27,13 @@ public extension Ability {
         /// // "STRENGTH"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word, as in 2024 stat blocks.
             case capitalized
+
+            /// Use lowercase, as in 2014 stat blocks.
             case lowercased
+
+            /// Use uppercase throughout, as in headers.
             case uppercased
         }
 
@@ -45,7 +50,10 @@ public extension Ability {
         /// // "Str"
         /// ```
         public enum Width: String, CaseIterable, Codable, Sendable {
+            /// Full name of the ability.
             case standard
+
+            /// Three-letter abbreviation of the ability, as in ability scores.
             case short
         }
 
@@ -58,6 +66,12 @@ public extension Ability {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - width: Width of the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized, width: Width = .standard, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.width = width
@@ -144,6 +158,9 @@ public extension AbilityModifier {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameter locale: The locale of the format style.
         public init(locale: Locale = .autoupdatingCurrent) {
             self.locale = locale
         }
@@ -223,6 +240,9 @@ public extension AbilityScore {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameter locale: The locale of the format style.
         public init(locale: Locale = .autoupdatingCurrent) {
             self.locale = locale
         }
@@ -296,6 +316,9 @@ public extension Passive {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameter locale: The locale of the format style.
         public init(locale: Locale = .autoupdatingCurrent) {
             self.locale = locale
         }
@@ -380,7 +403,10 @@ public extension Skill {
         /// // "deception"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word, as in 2024 stat blocks.
             case capitalized
+
+            /// Use lowercase, as in 2014 stat blocks.
             case lowercased
         }
 
@@ -390,6 +416,11 @@ public extension Skill {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
         public init(case: Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.locale = locale

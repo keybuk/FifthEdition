@@ -20,6 +20,13 @@ public extension Dice {
         /// Text asking for the number.
         public var title: String
 
+        /// Creates a prompt.
+        ///
+        /// - Parameters:
+        ///   - title: Text asking for the number.
+        ///   - defaultValue: Number used when none is given.
+        ///   - minimum: Smallest number that may be given.
+        ///   - maximum: Largest number that may be given.
         public init(title: String, defaultValue: Int? = nil, minimum: Int? = nil, maximum: Int? = nil) {
             self.defaultValue = defaultValue
             self.maximum = maximum

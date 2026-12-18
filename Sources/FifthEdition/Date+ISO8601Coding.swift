@@ -9,7 +9,9 @@ import Foundation
 
 /// Extend Date to support encoding in alternate formats specified by configuration.
 extension Date: @retroactive CodableWithConfiguration {
+    /// Configuration for coding a date in an alternate format.
     public enum CodingConfiguration {
+        /// Code the date as an ISO 8601 calendar date string, e.g. `2026-07-04`.
         case iso8601
     }
 
