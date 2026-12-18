@@ -14,15 +14,15 @@ import SwiftUI
 /// books.
 ///
 /// ## Styling
-/// The names of the six abilities use the active ``tint(_:)`` color. The `statBlock` color can be used to
-/// apply the standard coloring to these elements while still using the primary
-/// UI color for the scores and modifiers for higher contrast on a display:
+/// The names of the six abilities use the active ``tint(_:)`` color, and so do the modifiers, since they are
+/// links. The `statBlock` color can be used to apply the standard coloring to these elements while still using the
+/// primary UI color for the scores for higher contrast on a display:
 /// ```swift
 /// CreatureAbilities(creature: creature)
 ///     .tint(.statBlock)
 /// ```
 ///
-/// For a more authentic look with the score and modifiers values also tinted, apply the tint using
+/// For a more authentic look with the scores also tinted, apply the tint using
 /// ``foregroundStyle(_:)`` at the
 /// same time:
 /// ```swift
@@ -30,6 +30,10 @@ import SwiftUI
 ///     .foregroundStyle(.tint)
 ///     .tint(.statBlock)
 /// ```
+///
+/// ## Rolls
+/// Each modifier and saving throw has the roll made with it, which the default markup style makes a link. A tap on it
+/// performs the action set with ``SwiftUICore/View/onRoll(perform:)``.
 public struct CreatureAbilities: View {
     @Environment(\.locale) private var locale
     @Environment(\.markupStyle) private var markupStyle
@@ -99,38 +103,78 @@ public struct CreatureAbilities: View {
         }
     }
 
+    /// Returns a view as a cell of the grid.
+    ///
+    /// - Parameters:
+    ///   - content: View to display in the cell, usually text.
+    ///   - ability: Ability of the row, which gives the background its color.
+    ///   - isModifier: Whether the cell holds a modifier or saving throw, which has the modifier background.
+    ///   - isSpecial: Whether the cell holds special rules in place of a score, which has the modifier background
+    ///     and also takes the place of the modifier.
+    /// - Returns: The view with the padding, size, background and columns of a cell.
+    func cell(_ content: some View,
+              for ability: Ability,
+              isModifier: Bool = false,
+              isSpecial: Bool = false) -> some View
+    {
+        content
+            .padding([.top, .bottom], 4)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(isModifier || isSpecial ? ability.group.modifierBackground : ability.group.scoreBackground)
+            .gridCellColumns(isSpecial ? 2 : 1)
+    }
+
     func scores(for ability: Ability) -> some View {
         GridRow {
-            Text("\(ability, format: .ability(width: .short), style: markupStyle, locale: locale)", bundle: .module)
+            cell(
+                Text(
+                    "\(ability, format: .ability(width: .short), style: markupStyle, locale: locale)",
+                    bundle: .module,
+                )
                 .font(.body.lowercaseSmallCaps())
                 .fontWeight(.bold)
                 .foregroundStyle(.tint)
-                .fixedSize()
-                .padding([.top, .bottom], 4)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(ability.group.scoreBackground)
+                .fixedSize(),
+                for: ability,
+            )
 
             let abilityScore = creature.abilities[ability]
             let abilityModifier = creature[ability]
             let isSpecial = (abilityScore != nil) != (abilityModifier != nil)
 
-            Text("\(abilityScore ?? "—", style: markupStyle, locale: locale)", bundle: .module)
-                .padding([.top, .bottom], 4)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(isSpecial ? ability.group.modifierBackground : ability.group.scoreBackground)
-                .gridCellColumns(isSpecial ? 2 : 1)
+            cell(
+                Text("\(abilityScore ?? "—", style: markupStyle, locale: locale)", bundle: .module),
+                for: ability,
+                isSpecial: isSpecial,
+            )
 
-            if !isSpecial {
-                Text("\(abilityModifier ?? "—", style: markupStyle, locale: locale)", bundle: .module)
-                    .padding([.top, .bottom], 4)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(ability.group.modifierBackground)
+            if let abilityModifier, let abilityScore {
+                let roll = MarkupRoll.abilityCheck(ability: ability, score: abilityScore, name: nil)
+                cell(
+                    Text(
+                        "\(abilityModifier, format: .abilityModifier(roll: roll), style: markupStyle, locale: locale)",
+                        bundle: .module,
+                    ),
+                    for: ability,
+                    isModifier: true,
+                )
+            } else if !isSpecial {
+                cell(Text("—", bundle: .module), for: ability, isModifier: true)
             }
 
-            Text("\(creature[savingThrow: ability] ?? "—", style: markupStyle, locale: locale)", bundle: .module)
-                .padding([.top, .bottom], 2)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(ability.group.modifierBackground)
+            if let savingThrow = creature[savingThrow: ability] {
+                let roll = MarkupRoll.savingThrow(ability: ability, modifier: savingThrow, name: nil)
+                cell(
+                    Text(
+                        "\(savingThrow, format: .abilityModifier(roll: roll), style: markupStyle, locale: locale)",
+                        bundle: .module,
+                    ),
+                    for: ability,
+                    isModifier: true,
+                )
+            } else {
+                cell(Text("—", bundle: .module), for: ability, isModifier: true)
+            }
         }
     }
 }
