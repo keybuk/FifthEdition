@@ -81,9 +81,10 @@ public struct CreatureStats: View {
                 if let initiativeModifier = creature[.initiative],
                    let passiveInitiative = creature[passive: .initiative]
                 {
+                    let roll = MarkupRoll.initiative(initiativeModifier)
                     Stat(
                         "Initiative",
-                        "\(initiativeModifier, style: markupStyle, locale: locale) (\(passiveInitiative, style: markupStyle, locale: locale))",
+                        "\(initiativeModifier, format: .abilityModifier(roll: roll), style: markupStyle, locale: locale) (\(passiveInitiative, style: markupStyle, locale: locale))",
                     )
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }

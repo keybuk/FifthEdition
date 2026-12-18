@@ -14,15 +14,15 @@ import SwiftUI
 /// in the 2014 5e edition books.
 ///
 /// ## Styling
-/// The names of the six abilities use the active ``tint(_:)`` color. The `statBlock` color can be used to
-/// apply the standard coloring to these elements while still using the primary
-/// UI color for the scores and modifiers for higher contrast on a display:
+/// The names of the six abilities use the active ``tint(_:)`` color, and so do the modifiers, since they are
+/// links. The `statBlock` color can be used to apply the standard coloring to these elements while still using the
+/// primary UI color for the scores for higher contrast on a display:
 /// ```swift
 /// LegacyCreatureAbilities(creature: creature)
 ///     .tint(.statBlock)
 /// ```
 ///
-/// For a more authentic look with the score and modifiers values also tinted, apply the tint using
+/// For a more authentic look with the scores also tinted, apply the tint using
 /// ``foregroundStyle(_:)`` at the
 /// same time:
 /// ```swift
@@ -30,6 +30,10 @@ import SwiftUI
 ///     .foregroundStyle(.tint)
 ///     .tint(.statBlock)
 /// ```
+///
+/// ## Rolls
+/// Each modifier has the roll made with it, which the default markup style makes a link. A tap on it performs the
+/// action set with ``SwiftUICore/View/onRoll(perform:)``.
 public struct LegacyCreatureAbilities: View {
     @Environment(\.locale) private var locale
     @Environment(\.markupStyle) private var markupStyle
@@ -61,8 +65,9 @@ public struct LegacyCreatureAbilities: View {
                 ForEach(Ability.allCases, id: \.self) { ability in
                     let abilityScore = creature.abilities[ability]
                     if let abilityScore, let abilityModifier = creature[ability] {
+                        let roll = MarkupRoll.abilityCheck(ability: ability, score: abilityScore, name: nil)
                         Text(
-                            "\(abilityScore, style: markupStyle, locale: locale) (\(abilityModifier, style: markupStyle, locale: locale))",
+                            "\(abilityScore, style: markupStyle, locale: locale) (\(abilityModifier, format: .abilityModifier(roll: roll), style: markupStyle, locale: locale))",
                             bundle: .module,
                         )
                         .frame(maxWidth: .infinity)

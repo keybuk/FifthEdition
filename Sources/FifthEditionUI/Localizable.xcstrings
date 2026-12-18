@@ -4,6 +4,9 @@
     "" : {
       "comment" : "Empty text used when a creature has no sidekick details or no alignment."
     },
+    "—" : {
+      "comment" : "Shown in place of an ability modifier or saving throw that a creature does not have."
+    },
     ", %@" : {
       "comment" : "A creature's alignment, placed after its size and type. The argument is the formatted alignment."
     },
