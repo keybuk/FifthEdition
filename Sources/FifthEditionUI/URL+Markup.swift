@@ -14,7 +14,7 @@ extension URL {
     /// Scheme of the URL of a value from markup.
     private static let markupScheme = "fifthedition"
 
-    /// Creates the URL of a link to a value from markup, such as a reference.
+    /// Creates the URL of a link to a value from markup, such as a reference or a roll.
     ///
     /// SwiftUI only responds to a tap on part of a text view when that part has a link, so the text of the value is
     /// given a link with this URL. The URL holds the whole value and opens nothing outside of the app.
