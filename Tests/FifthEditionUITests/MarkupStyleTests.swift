@@ -27,6 +27,14 @@ struct DefaultMarkupStyleTests {
     }
 
     @Test
+    func `roll has a link to it`() throws {
+        let resolved = resolve("{@hit 5} to hit.")
+        let url = try #require(MarkupRoll.hit(.value(5), name: nil).url)
+        let run = try #require(resolved.runs.first { $0.roll != nil })
+        #expect(run.link == url)
+    }
+
+    @Test
     func `link is kept`() {
         let resolved = resolve("{@link the website|https://5e.tools}")
         #expect(resolved.runs.map(\.link) == [URL(string: "https://5e.tools")])
