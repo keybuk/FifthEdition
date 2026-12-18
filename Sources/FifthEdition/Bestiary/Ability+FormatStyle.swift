@@ -158,10 +158,17 @@ public extension AbilityModifier {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Roll made with the modifier, set as the `roll` attribute of the attributed text of a modifier that is a
+        /// number.
+        public var roll: MarkupRoll?
+
         /// Creates a format style.
         ///
-        /// - Parameter locale: The locale of the format style.
-        public init(locale: Locale = .autoupdatingCurrent) {
+        /// - Parameters:
+        ///   - roll: Roll made with the modifier, set as the `roll` attribute of the attributed text.
+        ///   - locale: The locale of the format style.
+        public init(roll: MarkupRoll? = nil, locale: Locale = .autoupdatingCurrent) {
+            self.roll = roll
             self.locale = locale
         }
 
@@ -200,6 +207,12 @@ public extension AbilityModifier.FormatStyle {
             }
 
             attributed.abilityModifier = value
+
+            // Special rules are not rolled
+            if let roll = style.roll, case .modifier = value {
+                attributed.roll = roll
+            }
+
             return attributed
         }
 
@@ -231,6 +244,14 @@ public extension FormatStyle where Self == AbilityModifier.FormatStyle {
     /// - Returns: Formatted value.
     static var abilityModifier: Self {
         Self()
+    }
+
+    /// Returns a format style to format an ability modifier that a roll is made with.
+    ///
+    /// - Parameter roll: Roll made with the modifier, set as the `roll` attribute of the attributed text.
+    /// - Returns: Format style.
+    static func abilityModifier(roll: MarkupRoll?) -> Self {
+        Self(roll: roll)
     }
 }
 

@@ -64,12 +64,15 @@ public extension Creature.Skills.FormatStyle {
         public private(set) var style: Creature.Skills.FormatStyle
 
         /// Formats a value, using this style.
+        ///
+        /// The text of each modifier that is a number has the `roll` attribute, holding the skill check to roll.
         public func format(_ value: Creature.Skills) -> AttributedString {
             var attributedSkills = value.skills
                 .sorted { $0.key.rawValue < $1.key.rawValue }
                 .map { skill, abilityModifier in
-                    AttributedString(
-                        localized: "\(skill, format: style.skill.attributed) \(abilityModifier, format: .abilityModifier.attributed)",
+                    let roll = MarkupRoll.skillCheck(skill: skill, modifier: abilityModifier, name: nil)
+                    return AttributedString(
+                        localized: "\(skill, format: style.skill.attributed) \(abilityModifier, format: .abilityModifier(roll: roll).attributed)",
                         bundle: .module,
                         locale: style.locale,
                     )
@@ -80,8 +83,9 @@ public extension Creature.Skills.FormatStyle {
                     let attributed = other
                         .sorted { $0.key.rawValue < $1.key.rawValue }
                         .map { skill, abilityModifier in
-                            AttributedString(
-                                localized: "\(skill, format: style.skill.attributed) \(abilityModifier, format: .abilityModifier.attributed)",
+                            let roll = MarkupRoll.skillCheck(skill: skill, modifier: abilityModifier, name: nil)
+                            return AttributedString(
+                                localized: "\(skill, format: style.skill.attributed) \(abilityModifier, format: .abilityModifier(roll: roll).attributed)",
                                 bundle: .module,
                                 locale: style.locale,
                             )

@@ -362,6 +362,23 @@ struct MarkupTextTests {
     }
 
     @Test
+    func `unknown ability is given in the error`() {
+        #expect(throws: MarkupError.unknownAbility("luck")) {
+            try parse("{@savingThrow luck 5}")
+        }
+        #expect(throws: MarkupError.unknownAbility("luck")) {
+            try parse("{@ability luck 12}")
+        }
+    }
+
+    @Test
+    func `unknown skill is given in the error`() {
+        #expect(throws: MarkupError.unknownSkill("juggling")) {
+            try parse("{@skillCheck juggling 5}")
+        }
+    }
+
+    @Test
     func `invalid numbers are as written in the error`() {
         #expect(throws: MarkupError.invalidNumber("lots")) {
             try parse("{@hit lots} to hit")
@@ -499,7 +516,7 @@ struct MarkupAttributeTests {
         #expect(Self.runTexts(string) == ["+4", " to hit"])
 
         let rolls = string.runs.map(\.roll)
-        #expect(rolls == [.hit(.value(4), name: nil), .hit(.value(3), name: nil)])
+        #expect(rolls == [.hit(.modifier(4), name: nil), .hit(.modifier(3), name: nil)])
     }
 
     @Test
@@ -626,11 +643,11 @@ struct MarkupAttributeTests {
         ("{@autodice 2d10+2}", .autoDice(.dice(.dice(.d10, count: 2) + 2), name: nil)),
         ("{@damage 2d6 + 3}", .damage(.dice(.dice(.d6, count: 2) + 3), name: nil, type: nil)),
         ("{@damage 2d6|||fire}", .damage(.dice(.dice(.d6, count: 2)), name: nil, type: "fire")),
-        ("{@d20 -4}", .d20(.value(-4), name: nil)),
-        ("{@hit 5}", .hit(.value(5), name: nil)),
-        ("{@hit +5}", .hit(.value(5), name: nil)),
-        ("{@hit <$to_hit__str$>}", .hit(.template("<$to_hit__str$>"), name: nil)),
-        ("{@initiative 2}", .initiative(.value(2))),
+        ("{@d20 -4}", .d20(.modifier(-4), name: nil)),
+        ("{@hit 5}", .hit(.modifier(5), name: nil)),
+        ("{@hit +5}", .hit(.modifier(5), name: nil)),
+        ("{@hit <$to_hit__str$>}", .hit(.special("<$to_hit__str$>"), name: nil)),
+        ("{@initiative 2}", .initiative(.modifier(2))),
         ("{@chance 50}", .chance(50, name: nil, success: nil, failure: nil)),
         ("{@chance 25|||Capsizes!|No effect}", .chance(25, name: nil, success: "Capsizes!", failure: "No effect")),
         ("{@coinflip}", .coinFlip(name: nil, success: nil, failure: nil)),
@@ -639,9 +656,9 @@ struct MarkupAttributeTests {
         ("{@recharge}", .recharge(6)),
         ("{@recharge 5}", .recharge(5)),
         ("{@recharge 4|m}", .recharge(4)),
-        ("{@ability str 20}", .abilityCheck(ability: "str", score: 20, name: nil)),
-        ("{@savingThrow str 5}", .savingThrow(ability: "str", modifier: .value(5), name: nil)),
-        ("{@skillCheck animal_handling 5}", .skillCheck(skill: "animal handling", modifier: .value(5), name: nil)),
+        ("{@ability str 20}", .abilityCheck(ability: .strength, score: 20, name: nil)),
+        ("{@savingThrow str 5}", .savingThrow(ability: .strength, modifier: .modifier(5), name: nil)),
+        ("{@skillCheck animal_handling 5}", .skillCheck(skill: .animalHandling, modifier: .modifier(5), name: nil)),
         ("{@scaledice 2d6|1,3,5,7,9|1d6|psi|extra amount}",
          .leveledDice(MarkupLeveledDice(base: .dice(.dice(.d6, count: 2)),
                                         increment: .dice(.d6),

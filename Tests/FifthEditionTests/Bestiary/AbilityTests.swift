@@ -362,6 +362,35 @@ struct AbilityModifierFormatStyleTests {
     }
 
     @Test
+    func `abilityModifier(roll:) sets the roll on the attributed text`() {
+        let abilityModifier = AbilityModifier.modifier(5)
+        let roll = MarkupRoll.initiative(abilityModifier)
+
+        let formatter = AbilityModifier.FormatStyle.abilityModifier(roll: roll).locale(Self.locale)
+        let formatted = formatter.format(abilityModifier)
+        #expect(formatted == "+5")
+
+        let attributed = formatter.attributed.format(abilityModifier)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.roll == roll)
+    }
+
+    @Test
+    func `abilityModifier(roll:) sets no roll for special`() {
+        let abilityModifier = AbilityModifier.special("see below")
+        let formatter = AbilityModifier.FormatStyle.abilityModifier(roll: .initiative(abilityModifier))
+
+        let attributed = formatter.locale(Self.locale).attributed.format(abilityModifier)
+        #expect(attributed.roll == nil)
+    }
+
+    @Test
+    func `abilityModifier() sets no roll`() {
+        let attributed = AbilityModifier.FormatStyle().locale(Self.locale).attributed.format(5)
+        #expect(attributed.roll == nil)
+    }
+
+    @Test
     func `abilityModifier() formats zero modifier with sign`() {
         let abilityModifier = AbilityModifier.modifier(0)
 

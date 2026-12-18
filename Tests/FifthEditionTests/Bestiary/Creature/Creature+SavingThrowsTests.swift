@@ -89,12 +89,27 @@ struct CreatureSavingThrowsFormatStyleTests {
 
         range = try #require(attributed.range(of: "+2"))
         #expect(attributed[range].abilityModifier == savingThrows[.wisdom])
+        #expect(attributed[range].roll == .savingThrow(ability: .wisdom, modifier: .modifier(2), name: nil))
 
         range = try #require(attributed.range(of: "Cha"))
         #expect(attributed[range].ability == .charisma)
 
         range = try #require(attributed.range(of: "+3"))
         #expect(attributed[range].abilityModifier == savingThrows[.charisma])
+    }
+
+    @Test
+    func `savingThrows() sets no roll for a special modifier`() throws {
+        let savingThrows = Creature.SavingThrows([
+            .wisdom: AbilityModifier.special("as its rider"),
+        ])
+
+        let formatter = Creature.SavingThrows.FormatStyle().locale(Self.locale)
+        let attributed = formatter.attributed.format(savingThrows)
+
+        let range = try #require(attributed.range(of: "as its rider"))
+        #expect(attributed[range].abilityModifier == savingThrows[.wisdom])
+        #expect(attributed[range].roll == nil)
     }
 
     @Test

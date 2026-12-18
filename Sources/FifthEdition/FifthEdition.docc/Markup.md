@@ -134,8 +134,8 @@ for power.
 
 These tags set the `difficultyClass` or `roll` attribute. The dice of `{@dice}`, `{@autodice}` and `{@damage}` are
 given as ``MarkupDice``: a ``Dice`` notation, alternatives separated by semicolons of which the roller chooses one, or
-a template that is not a notation until it has been filled in. A modifier is given as ``MarkupModifier``, and like a
-difficulty class is a whole number or such a template. Dice that increase with level are given as
+a template that is not a notation until it has been filled in. A modifier is given as ``AbilityModifier``: a whole
+number, or special rules holding such a template. Dice that increase with level are given as
 ``MarkupLeveledDice``, with the levels listed as `1,3,5` or as a range such as `3-9`.
 
 | Tag | Display Text | Value |

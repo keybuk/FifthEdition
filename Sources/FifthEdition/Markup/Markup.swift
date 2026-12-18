@@ -42,8 +42,14 @@ public enum MarkupError: Error, Equatable {
     /// The markup has a modifier, score or other value that is not a whole number.
     case invalidNumber(String)
 
+    /// The markup names an ability that is not known.
+    case unknownAbility(String)
+
     /// The markup has dice that increase with level in a way that is not known.
     case unknownMode(String)
+
+    /// The markup names a skill that is not known.
+    case unknownSkill(String)
 
     /// The markup uses a tag that is not known.
     case unknownTag(String)
@@ -132,15 +138,6 @@ public extension MarkupLeveledDice {
     }
 }
 
-/// Modifier to a roll given by inline markup.
-public enum MarkupModifier: Codable, Equatable, Hashable, Sendable {
-    /// Template that is not a modifier until it has been filled in, as written in the markup.
-    case template(String)
-
-    /// Number added to the roll.
-    case value(Int)
-}
-
 /// Reference to other content by inline markup.
 public enum MarkupReference: Codable, Equatable, Hashable, Sendable {
     /// Adventure, or a chapter or section of one.
@@ -212,7 +209,7 @@ public enum MarkupReference: Codable, Equatable, Hashable, Sendable {
 /// Dice roll given by inline markup.
 public enum MarkupRoll: Codable, Equatable, Hashable, Sendable {
     /// Ability check, from the ability score.
-    case abilityCheck(ability: String, score: Int, name: String?)
+    case abilityCheck(ability: Ability, score: AbilityScore, name: String?)
 
     /// Roll of dice, made without being asked.
     case autoDice(MarkupDice, name: String?)
@@ -224,7 +221,7 @@ public enum MarkupRoll: Codable, Equatable, Hashable, Sendable {
     case coinFlip(name: String?, success: String?, failure: String?)
 
     /// Roll of a d20 with a modifier.
-    case d20(MarkupModifier, name: String?)
+    case d20(AbilityModifier, name: String?)
 
     /// Damage roll.
     case damage(MarkupDice, name: String?, type: String?)
@@ -233,10 +230,10 @@ public enum MarkupRoll: Codable, Equatable, Hashable, Sendable {
     case dice(MarkupDice, name: String?)
 
     /// Attack roll with a modifier.
-    case hit(MarkupModifier, name: String?)
+    case hit(AbilityModifier, name: String?)
 
     /// Initiative roll with a modifier.
-    case initiative(MarkupModifier)
+    case initiative(AbilityModifier)
 
     /// Damage that increases with level.
     case leveledDamage(MarkupLeveledDice)
@@ -248,10 +245,10 @@ public enum MarkupRoll: Codable, Equatable, Hashable, Sendable {
     case recharge(Int?)
 
     /// Saving throw, from the modifier.
-    case savingThrow(ability: String, modifier: MarkupModifier, name: String?)
+    case savingThrow(ability: Ability, modifier: AbilityModifier, name: String?)
 
     /// Skill check, from the modifier.
-    case skillCheck(skill: String, modifier: MarkupModifier, name: String?)
+    case skillCheck(skill: Skill, modifier: AbilityModifier, name: String?)
 
     /// Attack roll using the reader's own spell attack modifier.
     case spellAttack
