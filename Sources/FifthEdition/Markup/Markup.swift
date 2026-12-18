@@ -142,7 +142,7 @@ public enum MarkupModifier: Equatable, Hashable, Sendable {
 }
 
 /// Reference to other content by inline markup.
-public enum MarkupReference: Equatable, Hashable, Sendable {
+public enum MarkupReference: Codable, Equatable, Hashable, Sendable {
     /// Adventure, or a chapter or section of one.
     case adventure(id: String?, chapter: Int?, section: String?, index: Int?)
 

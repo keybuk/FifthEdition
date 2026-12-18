@@ -739,6 +739,17 @@ struct MarkupAttributeTests {
         #expect(string.reference == reference)
     }
 
+    @Test(arguments: expectedReferences.map(\.1) + [
+        .adventure(id: "LMoP", chapter: 2, section: "Cragmaw Hideout", index: nil),
+        .characterClass(name: "Fighter", source: "XPHB", subclassName: "Champion", subclassSource: nil, feature: nil),
+        .filter(page: "spells", filters: ["level=1;2", "class=wizard"]),
+        .quickReference(name: "Cover", source: nil, chapter: 3, header: nil),
+    ])
+    func `reference round-trips through JSON`(reference: MarkupReference) throws {
+        let data = try JSONEncoder().encode(reference)
+        #expect(try JSONDecoder().decode(MarkupReference.self, from: data) == reference)
+    }
+
     @Test
     func `reference applies only to its text`() throws {
         let string = try parse("Cast {@spell fireball|XPHB} now.")
