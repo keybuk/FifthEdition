@@ -10,9 +10,9 @@ import SwiftUI
 
 /// View displaying a roll of dice, which can be changed or rolled again.
 ///
-/// The view shows the value of the roll, which begins as the average of the dice, above a slider covering the range
-/// of possible rolls, which snaps to each of them. Moving the slider changes the value, as does the button beside
-/// the value, which rolls the dice.
+/// The view shows the value of the roll, which begins as the average of the dice unless another value is given,
+/// above a slider covering the range of possible rolls, which snaps to each of them. Moving the slider changes the
+/// value, as does the button beside the value, which rolls the dice.
 ///
 /// ```swift
 /// DiceView(.dice(.d6, count: 2) + 3)
@@ -27,22 +27,34 @@ import SwiftUI
 /// }
 /// ```
 ///
+/// Give the value to begin with when it is already known, such as the hit points of a creature that differ from the
+/// average of their dice:
+///
+/// ```swift
+/// DiceView(.dice(.d8, count: 2) + 2, value: 15) { value in
+///     hitPoints = value
+/// }
+/// ```
+///
 /// A variable in the dice that has not been resolved rolls as its default value, or zero.
 public struct DiceView: View {
     private let action: (@MainActor (Int) -> Void)?
     private let dice: Dice
+    private let initialValue: Int?
 
     @State private var value: Int
 
     /// Creates a view displaying a roll of dice.
     /// - Parameters:
     ///   - dice: Dice notation to roll.
+    ///   - value: Value that the view begins with, or `nil` to begin with the average of the dice.
     ///   - action: Action to perform when the dice are rolled or the slider changes the value, which is passed
-    ///     the value. It is not performed for the average that the view begins with.
-    public init(_ dice: Dice, onChange action: (@MainActor (Int) -> Void)? = nil) {
+    ///     the value. It is not performed for the value that the view begins with.
+    public init(_ dice: Dice, value: Int? = nil, onChange action: (@MainActor (Int) -> Void)? = nil) {
         self.action = action
         self.dice = dice
-        _value = State(initialValue: dice.average)
+        initialValue = value
+        _value = State(initialValue: value ?? dice.average)
     }
 
     public var body: some View {
@@ -76,7 +88,7 @@ public struct DiceView: View {
             }
         }
         .onChange(of: dice) {
-            value = dice.average
+            value = initialValue ?? dice.average
         }
     }
 
@@ -126,6 +138,23 @@ public struct DiceView: View {
         }
     }
     .padding()
+}
+
+#Preview("Hit Points") {
+    @Previewable @State var tapped: MarkupRoll?
+
+    let hitPoints = HitPoints.hp(.dice(.d8, count: 2) + 2, given: 15)
+
+    Text("\(hitPoints, style: .default)")
+        .padding()
+        .onRoll { tapped = $0 }
+        .popover(item: $tapped) { roll in
+            if case let .hitPoints(dice, given) = roll {
+                DiceView(dice, value: given)
+                    .frame(minWidth: 200)
+                    .padding()
+            }
+        }
 }
 
 #Preview("Markup") {

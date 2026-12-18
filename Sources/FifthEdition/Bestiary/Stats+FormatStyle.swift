@@ -247,7 +247,7 @@ public extension HitPoints.FormatStyle {
             case let .hp(notation, given, _):
                 // The hit points can be rolled in place of using the average, and have a roll of their own to say so
                 AttributedString(
-                    localized: "\(given ?? notation.average, format: .number.attributed) (\(notation, format: .dice(roll: .hitPoints(notation)).attributed))",
+                    localized: "\(given ?? notation.average, format: .number.attributed) (\(notation, format: .dice(roll: .hitPoints(notation, given: given)).attributed))",
                     bundle: .module,
                     locale: style.locale,
                 )

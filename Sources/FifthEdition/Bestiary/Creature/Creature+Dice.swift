@@ -27,7 +27,7 @@ public extension Creature {
     /// the modifier. |
     /// | ``MarkupRoll/autoDice(_:name:)``, ``MarkupRoll/damage(_:name:type:)``, ``MarkupRoll/dice(_:name:)`` | The dice
     /// notation. |
-    /// | ``MarkupRoll/hitPoints(_:)`` | The dice of the hit points. |
+    /// | ``MarkupRoll/hitPoints(_:given:)`` | The dice of the hit points. |
     /// | ``MarkupRoll/chance(_:name:success:failure:)`` | A d100, which succeeds on the chance or lower. |
     /// | ``MarkupRoll/coinFlip(name:success:failure:)`` | A d2. |
     /// | ``MarkupRoll/recharge(_:)`` | A d6, which recharges on the value or higher. |
@@ -63,7 +63,7 @@ public extension Creature {
             return notation.resolving(diceVariables)
 
         // Dice of the creature's hit points
-        case let .hitPoints(notation):
+        case let .hitPoints(notation, _):
             return notation.resolving(diceVariables)
 
         // {@scaledamage 1d10|1-7|1d10}, {@scaledice 2d6|1,3,5,7,9|1d6|psi}
