@@ -1,0 +1,378 @@
+# CLAUDE.md
+
+Guidance for Claude (and other agents) working on FifthEdition. It collects the conventions Scotty (GitHub `keybuk`, the
+owner) has set in PR reviews. Read it all before writing code: most review comments so far have been about the rules
+below, and he expects them to be followed without being asked again.
+
+When a rule here disagrees with what Scotty says in a review or a conversation, he wins; update this file in the same
+PR or a follow-up so it stays true.
+
+## The project
+
+FifthEdition is a Swift package that decodes, encodes and formats the [5etools](https://github.com/5etools-mirror-3/5etools-src)
+data files, following the schema in [5etools-utils](https://github.com/TheGiddyLimit/5etools-utils) (`schema/site`,
+`schema/brew`). Schema versions implemented are pinned in `HACKING.md`.
+
+- `Sources/FifthEdition`: the model. Codable types for each schema file, parsers for free text the data encodes as
+  strings (dice, senses, languages, markup), and Foundation `FormatStyle`s that produce stat block text as
+  `AttributedString` with custom attributes (`Formatting/AttributeScopes.swift`).
+- `Sources/FifthEditionUI`: SwiftUI views (creature and spell stat blocks, `EntryView` and its building blocks, `DiceView`),
+  markup styles, interpolations, and tap actions for rolls and references.
+- `Sources/ParseTool`: a command-line tool that decodes data files.
+- `Tests/FifthEditionTests`, `Tests/FifthEditionUITests`: Swift Testing suites mirroring the source layout.
+
+Scotty's app Material Plane (a virtual tabletop, `keybuk/MaterialPlane`) is the main consumer. It uses the top-level
+views (`CreatureStats`, `CreatureEntries`, `LegacyCreatureStats`, `LegacyCreatureEntries`); everything below them is a
+building block other apps may customize, so changing lower-level API does not break Material Plane. Material Plane is
+used with a touchscreen: test tap interactions for touch as well as the pointer.
+
+Presentation reference: output follows the 5etools renderer (`js/render.js`, `js/render-*.js`, `js/parser.js`), but
+where it differs from D&D Beyond, D&D Beyond wins. "Classic" style in the renderer is 2014 (5e), "one" style is 2024
+(5.5e).
+
+## Building and testing
+
+- Swift tools version 6.3, macOS 15 minimum. CI runs on a macOS `xcode-27` runner: `swift build`, `swift test` with
+  real data, and `swiftformat --lint .`. The runner is shared with Material Plane, so CI time is a scarce resource.
+- **Test on Scotty's Mac before marking a PR ready**; don't rely on CI alone. In a cloud session, use Remote Control
+  on the Mac with the folder `/Users/scott/Developer`, and work in a fresh clone or worktree under
+  `/Users/scott/Developer/.claude-scratch/`, never in his own `~/Developer/FifthEdition` checkout (it may not compile).
+- Data tests: `DataTests` is skipped unless `FIFTHEDITION_DATA` points at a 5etools source checkout. On the Mac that is
+  `~/Developer/5etools-src`:
+
+  ```sh
+  FIFTHEDITION_DATA=~/Developer/5etools-src swift test
+  ```
+
+  In CI the pinned release in `.github/5etools-version` is fetched by `.github/scripts/fetch-5etools.sh`, which also
+  works in a cloud container for checking data shapes with a script.
+- Lint with SwiftFormat using the repository's `.swiftformat` before every push. The Linux release binary
+  (`swiftformat_linux.zip` from the SwiftFormat GitHub releases) runs in a cloud container. CI's SwiftFormat may be
+  newer and stricter (for example it enforces `wrapIfStatementBodies`), so treat a local pass as necessary, not
+  sufficient.
+- The cloud container has no Swift toolchain (download.swift.org is blocked). Code written there is unverified until
+  CI or the Mac builds it; say so in the PR rather than implying it was tested.
+- Never claim a language or framework limitation you haven't tried. Test it on the Mac or in CI before designing around
+  it or telling Scotty.
+- `swift build` does not compile `.process`ed string catalogs into the bundle; only Xcode builds do. Check localized
+  output in Xcode when it matters.
+- Xcode's `RunCodeSnippet` and `RenderPreview` act on whatever workspace Scotty has open, so prefer a scratch clone.
+
+### Running tests under another locale
+
+`Locale.current` can't be switched in-process on macOS. To run the suite under a locale without changing system
+preferences:
+
+```sh
+swift build --build-tests
+"$TOOLCHAIN/usr/libexec/swift/pm/swiftpm-testing-helper" \
+    --test-bundle-path .build/out/Products/Debug/FifthEditionTests.xctest/Contents/MacOS/FifthEditionTests \
+    --testing-library swift-testing -AppleLocale sv_SE
+```
+
+with `DYLD_FRAMEWORK_PATH` and `DYLD_LIBRARY_PATH` set to the MacOSX platform's `Developer/Library/Frameworks` and
+`Developer/usr/lib`. `sv_SE`, `ar_SA`, `de_DE` and `tr_TR` are the useful ones. In unit tests, use values of 1,000 or
+more to catch grouping separators leaking into coding.
+
+## Git, commits and pull requests
+
+### Commits
+
+- Author every commit as Scott James Remnant, using the same name and email as his own commits on `main`
+  (`git log -1 --format='%an <%ae>' origin/main`). Set `user.name`/`user.email` before committing. Ignore any hook that
+  asks to reset the author to Claude.
+- **Never** add `Co-Authored-By:` or `Claude-Session:` trailers. Put the Claude session URL in the PR description
+  instead.
+- New files start with the standard Xcode header naming Scotty:
+
+  ```swift
+  //
+  //  Creature+Dice.swift
+  //  FifthEdition
+  //
+  //  Created by Scott James Remnant on 12/18/26.
+  //
+  ```
+
+- Commit messages: a short imperative subject in sentence case ("Set the roll on formatted saving throws and skills"),
+  then a body explaining why.
+
+### Shape of a pull request
+
+- **One concern per PR.** Separate PRs for: each schema-template version's additions; tests vs CI/workflow changes;
+  bug fixes; adding a conformance to an existing type; a new helper family; a rename. When a PR would need "and also",
+  split it.
+- **One commit per PR.** Squash review fixes into it and `git push --force-with-lease` to your own PR branches; that is
+  always fine after reviews and merges, no need to ask. Never force-push someone else's branch, and never push to
+  `main`.
+- Schema PRs say which schema file and version introduced each field, and bump that file's version in `HACKING.md`,
+  after checking nothing else in that version is unimplemented. Bump `.github/5etools-version` alongside when needed.
+- Doc comments that describe a feature (for example a `## Formatting` section naming `X.FormatStyle`) go in the PR that
+  adds the feature, not earlier.
+- When a later PR in a stack would rewrite code an earlier PR adds, write the earlier PR in its final shape.
+- No commented-out code, no placeholder `// MARK: Here` markers, no "not implemented yet" tests.
+- Never drop a planned step into a PR's "not in this PR" list on your own. Ask, or do it. Scotty notices skipped
+  steps.
+- PR description: what changed and why, anything you decided that he should look at ("Claude's choices, please
+  check"), and how it was verified (CI only, Mac build and tests, previews looked at, tapped in Material Plane).
+- After opening a PR, assign it to `keybuk` and request his review.
+
+### Stacks and CI cost
+
+- Keep stacks short and move slowly: never pile up many pending PRs in one stack. Every fix low in a stack reruns CI for
+  every PR above it.
+- Use GitHub's native stacked PRs for chains (REST: `PATCH pulls/N` with `base=<branch below>`, then
+  `POST repos/keybuk/FifthEdition/stacks` with `{"pull_requests": [bottom, …, top]}`). A PR's base can't change while it
+  is in a stack: unstack, change the base, stack again. CI runs on PRs based on `main` or in a stack.
+- After a review fix, push only the PR under review. Keep the rebased branches above it local, and push each only when
+  the one beneath has merged and it is next for review.
+- After a merge, GitHub may or may not restack the branches above by itself. Fetch, compare, and reset local branches
+  to the remote before doing anything; its restack push does start CI, but the runs can take ten minutes to appear.
+- Scotty merges by rebase (`PUT pulls/N/merge` with `merge_method=rebase` when he asks you to); the repository has no
+  auto-merge. Deleting a stacked PR's base branch closes the PR above it for good, and force-pushing a branch to equal
+  its base auto-closes its PR.
+
+### Reviews
+
+- Scotty reviews on GitHub with inline comments. Make the change, reply on each thread saying what you did, and resolve
+  it. Replies fail with HTTP 422 while he has a pending draft review open; wait for him to submit.
+- **Infer the consequences of a review comment.** If he asks to move a file into a folder, move its format style,
+  Codable and test files too. If he corrects a pattern in one place, fix every other place it appears in the PR and in
+  the rest of the stack.
+- Ask before deleting code he wrote that a review didn't explicitly remove.
+- Apply a rule from one review to all open and future PRs.
+
+## Swift code style
+
+`main` is the style reference; when unsure, find the nearest existing example and copy it.
+
+### Files
+
+- One top-level type per file, named for it: `SpellSchool.swift`.
+- An extension of a type is `Type+Feature.swift`, including nested types and Foundation types: `Creature+Skills.swift`,
+  `Creature+Skills+Codable.swift`, `Creature+Skills+FormatStyle.swift`, `AttributedString+Markup.swift`,
+  `Int+Roman.swift`. Tests are `<source file>Tests.swift`.
+- File basenames must be unique in a target (duplicate basenames break the build with "Multiple commands produce
+  …stringsdata"). Check with `git ls-files | xargs -n1 basename | sort | uniq -d`. Fix a clash with the `Type+` form;
+  never invent names like `SkillDefinitions.swift`.
+- A nested type the parent's file doesn't use goes in its own file (`Disease+DiseaseType.swift`).
+- A new helper family gets its own source file and its own test file.
+- Code lives with its feature: markup in `Markup/`, effects in `Effect/`, creature parts in `Bestiary/Creature/`. A
+  general enum lives with the feature that introduced it, while its TagCoding tables stay in `Tag+Coding.swift`.
+
+### Declarations and ordering
+
+- Protocol conformances go in their own extensions, even for a small enum. Nested types go in their own extension of the
+  parent, one extension per nested type.
+- Extension order: Swift protocol conformances, then the project's own protocols, then other extensions. Helper
+  extensions on other types come after the main type's extensions.
+- Within a type: static members and nested types, then properties, then initializers; otherwise alphabetical (enum
+  cases, constants, stored properties, attribute keys, private functions). In an enum, `special` goes last.
+- Paired members live together (`init(string:)` and `var string` in one extension).
+- No caseless enums as namespaces: make the members top-level types (`MarkupReference`, not `Markup.Reference`).
+- Plain public structs use `@MemberwiseInit(.public, optionalsDefaultNil: true)`, not hand-written initializers.
+- Every public value type is `Equatable, Hashable, Sendable` from the start (SwiftUI helper types are exempt).
+- Explicit `fileprivate` for internal helpers used in one file, except at file scope, where SwiftFormat's
+  `redundantFileprivate` requires `private`.
+- Don't add conformances or API to library types only for tests (such as `CaseIterable` on `CodingKeys`); keep test
+  helpers in the test target.
+- Type-specific private helpers are private extensions on that type in the file, with labelled subscripts
+  (`subscript(int:)`) rather than getter functions. Prefer member functions to `static` helpers, and no local closures to
+  capture state.
+
+### Control flow and idioms
+
+- `guard` is for error conditions only. A normal early exit is `if cond { …; return }`, but prefer
+  `if !tags.isEmpty { … }` around the work to an early return.
+- Don't wrap existing code in a new `if` (re-indenting it). Handle the special case with an early `if … { …; return }`
+  before it.
+- Short `if`/`switch` expressions stay on one line (`if x { .a } else { .b }`); `wrapIfExpressionBodies` is disabled
+  for that reason.
+- Prefer `reduce` (including `(0..<n).reduce`) to a `var` accumulator in a `for` loop.
+- Inline small one-off helpers into their caller, and a helper used at two sites into both. Too many small functions
+  make code hard to read: a `switch` over a tuple is often clearer.
+- Unwrap an optional once: `if let x { … } else { … }`, not `x ?? "—"` plus a separate nil check.
+- Shadow a name rather than invent a new one (`var speeds = value.speeds`).
+- Never search `allCases` to test whether a value is a known option: write `X(option: value.rawValue) != nil`.
+- No force unwraps on data. Mark unfinished work `// TODO:`, never `FIXME`. When you remove a `FIXME`/`TODO` block,
+  record its text so the work stays tracked.
+- Comments explain why, not what; don't narrate the logic or document the obvious. A blank line and a short `//` comment
+  go before each logical block of a longer function, with no blank line between a comment and its code.
+
+### Documentation
+
+- Every type, property, function, initializer, subscript, enum case and option gets a doc comment (one line is fine),
+  internal and private ones too, including literal initializers ("Initialize ``case(_:)`` from a string literal.").
+  Functions document parameters, return value and thrown errors.
+- Exempt: `Codable` and `Comparable` requirements, `CodingKeys` and their cases, and attribute scope key enums.
+- A blank line before every doc comment.
+- Doc examples spell out the initializer of the value they format, and show the `false`/off case as well as the on.
+- Prefer `Self` in docs, tests and examples, unless the point is that the type can be named.
+- Fields that contain 5etools markup say so and link `<doc:Markup>`. Formats are described in DocC articles
+  (`FifthEdition.docc/`), not by pointing at a data file.
+- Wording for rules types: "rules for conditions", never "condition rules"; the nested type is "Rules for a condition, as
+  published in a source book."
+- Format style option docs say where each is used: "Capitalize each word, as in 2024 stat blocks." / "Use lowercase, as
+  in 2014 stat blocks."; "as in headers", "as in ability scores", "as in a swarm". Options used only by homebrew say
+  "used by homebrew".
+- Don't add parsed types to `FifthEdition.docc/FifthEdition.md`; the container's doc comment links them. (Nested
+  `X/Rules` render as "struct Rules" in DocC topic lists, a known unsolved issue; don't reopen card-grid or parent-list
+  workarounds.)
+
+## Modelling the 5etools schema
+
+Ergonomic Swift over a literal transcription of the schema. `Creature` is the model for every other type.
+
+### Decoding
+
+- Decoding must throw on anything unknown (entry type, statblock type, speed key, markup tag) so `DataTests` catches
+  schema drift. No raw-JSON fallbacks, no `.other` cases. Don't parse free-form fields such as entry `data`.
+- But follow Postel's law for values: don't tighten parsers to validate the schema (accepting `"+1"` is fine), and don't
+  model implausible cases.
+- Required identity throws when missing (`Creature` `name` and `source` are non-optional and always encoded).
+- `JSONDecoder` ignores unknown keys, so decode-only tests miss dropped fields. `DataTests` compares each object's keys
+  with the type's `CodingKeys`; a type it checks needs an explicit `enum CodingKeys` (synthesized ones are private).
+- Hand-written coding: keys, `init(from:)` and `encode(to:)` follow the schema's property order. Shared coding keys
+  live on the type as `X.CodingKeys`, grouped by struct with a comment each.
+- Helpers use configuration coding (`CodableWithConfiguration`), never wrapper types: `TagCoding` with
+  `configuration: .tag`; `Ability` with `configuration: .abbreviated` wherever data writes `"str"`/`"dex"`.
+- No Codable for an identifier type unless something actually decodes it.
+- **No coding path may use `description`**, `formatted(...)`, an unpinned `NumberFormatter`, or `localized*` string
+  methods. Give the type an internal locale-independent `string` paired with `init(string:)`; `description` may follow
+  the locale but library code never uses it, directly or via interpolation.
+- Parsed types are `ExpressibleByStringLiteral` like `DiceNotation` and `UID`: the literal init calls the failable one
+  and `fatalError`s on failure.
+
+### Shape and naming
+
+- Property order in content types follows `Creature`, with a `// MARK:` per group: **Name** (name, alias), **Source**
+  (source, page, srd, srd52, basicRules, basicRules2024, isLegacy, otherSources, additionalSources, referenceSources,
+  reprintedAs), **Stats** (type-specific), **Entry** (entries), **Tags**, **Media** (hasFluff, hasFluffImages last).
+  Memberwise init arguments follow property order; coding still follows schema order.
+- Every content type conforms to `PublishedContent` (name, source, page, srd, srd52, basicRules, basicRules2024,
+  reprintedAs), even where the schema omits some of them. Lookup data with no page (magicvariant, itemEntry, …) doesn't.
+- References to other content by `name|source` decode to the shared `UID` struct, not a string.
+- `Set` over `Array` when the order can be recomputed: make the element `Comparable` in print order and sort when
+  encoding or formatting. Keep arrays where the author's order carries meaning (`[Entry]`, file containers, prose
+  lists, table columns). To decide, check both the data and the 5etools renderer: if `render.js` sorts the list before
+  printing, it is a `Set`.
+- "Formatting first": hold whatever prints as one line in a type that formats directly, usually a `Set` of a Comparable
+  enum in print order (`Spell.components`, `Creature.Speeds`). Fold keys that encode one value into one property.
+- `Comparable` orders must make sense to a reader, not just be total (dice compare each term by maximum value, then
+  modifiers). Never order by `description`. Every Comparable type gets the law tests (copy
+  `SusceptibleComparableTests`).
+- Ranges of amounts are `ClosedRange` (`.timed(0...10, .minute)` is "up to 10 minutes").
+- Open enumerations (values the data may extend) are `@RawRepresentableOptions` structs with
+  `public static var option: Self`, `@Option("…")` for a differing raw value, every option documented. Closed core rules
+  (`Skill`) stay enums. Unknown names print and parse as written: format styles apply case only to known options, and
+  parsers match known names case-insensitively with `X(option:) ?? X(rawValue:)`.
+- Name enum cases to read as a phrase after the property (`.until([.dispelled])`, `.permanent`). Nest an enum under the
+  type it describes (`SpellSchool.Subschool`).
+- An enum decoded from a JSON `type` key is `XType` with property `type` (`Language.LanguageType`); if the schema's
+  own `type` key gets in the way, rename that one instead (`entryType`).
+- Rules text is `X.Rules` nested under the identifier `X` (always plural: `.rules`, `.Rules`, `RulesEntry`), looked up
+  through `RulesStore`/`RulesContext` (`@MainActor`). Content lookup, images and `_copy` resolution follow the same store
+  pattern, each with its own protocol so Material Plane can back it with SwiftData.
+- Containers are plain plurals named for the Swift type (`Spells`, `Skills`, `Bestiary.creature` for the `monster` key);
+  never "Compendium", never `XList`; use `XRegister` when a plural is awkward (`SpeciesRegister`). Don't use the
+  5etools name when it is awkward in Swift (`Rule`, not `VariantRule`). Avoid names FifthEditionUI would itself use for a
+  view, and never shadow Swift types (`Range`). `Reference` in a type name is reserved for the SRD `Reference` type.
+- Don't use "Real" in names (`DataTests`). Environment variables start with `FIFTHEDITION_` and are named constants.
+- Domain helpers live on the domain type (`Ability.abbreviation`), not in the parser that uses them. Behaviour always
+  true of a model type belongs on the model (`Creature.sortedTraits`, `Entry.Options.sortedEntries`), public and tested.
+- Rules details Scotty has decided: dice averages sum the exact averages of the dice terms, round toward zero, then add
+  modifiers (1d8+1d6 is 8); creatures have challenge ratings, not levels.
+
+## Format styles
+
+- Copy `Die.FormatStyle`: `X.FormatStyle` returns `String` and `X.FormatStyle.Attributed` (via `.attributed`) returns
+  `AttributedString`. Write the attributed one first and make the `String` one
+  `String(attributed.format(value).characters)`. Provide `.locale(_:)` and a static accessor (`.die`, `.dice(roll:)`).
+- **No `edition:` parameter.** Books shift style gradually, so each difference gets its own property: `case`
+  (capitalized vs lowercase), `number` (cardinal "Level 1" vs ordinal "1st-level"), and so on. Options are enums
+  (`.shown`/`.hidden`), never `Bool`, with each case documented by the stat block generation that uses it.
+- A format style produces a whole stat line. Collections get a `ListFormatStyle` that sorts its elements; a line that
+  needs more of the parent gets a style whose input is the parent (`Spell.CastingTimeFormatStyle`). If a view needs to
+  build or join text, the format style isn't doing enough.
+- Don't add wrapper format styles or new attribute scopes. Prefer a property on the existing model format style
+  (`AbilityModifier.FormatStyle(roll:)`). Attribute keys are top-level in `FifthEditionAttributes`.
+- Set attributes (such as `roll`, `link` targets, the value formatted) where the text is formatted, never by
+  post-processing runs.
+- Use Foundation formatters, never hand-rolled text: `.number.sign(strategy: .always())`, list styles for "a or b"
+  (`[AttributedString].formatted(.list(type:width:).locale(…))`), `.ordinal`. Lists of two with `.or` have no comma; don't
+  special-case it.
+- Set the locale once, on the outermost style, after `.attributed` (`.dice().attributed.locale(x)`); list and group
+  styles pass their locale to their member style.
+- Game terms are English whatever the locale: use plain `.capitalized`/`.lowercased()`/`.uppercased()` with the comment
+  `// Capitalization of English game term not localized.` at each site.
+
+## Localization
+
+- Every user-visible string is localized with `bundle: .module` (`String(localized:bundle:locale:)`,
+  `AttributedString(localized:bundle:locale:)`, `Text(…, bundle: .module)`), carrying the style's `locale` through.
+  Separators ("; ", ", ") come from the catalog, and a line with several parts is one whole localized string.
+- Each catalog entry gets an accurate hand-written `comment`; no `isCommentAutoGenerated`.
+- Custom `LocalizedStringKey.StringInterpolation` overloads carry
+  `@_semantics("swiftui.localized.appendInterpolation_@_specifier")` so the compiler extracts their keys; keep every
+  key in the catalog in step by hand.
+- Keep preview text out of the catalog: `Text(verbatim:)`, or interpolate a `String` variable with the comment
+  `// Prevent preview text from appearing in string catalog.`
+- Edit `.xcstrings` as JSON but write it back exactly as Xcode does
+  (`json.dumps(d, indent=2, separators=(',', ' : '), ensure_ascii=False)`, no trailing newline, keys in Finder order,
+  empty `{\n\n}` entries preserved). On a rebase conflict, take the union of both sides' keys.
+
+## Markup and entries
+
+- `Entry` keeps its strings as `String`; markup (`{@tag …}`) is parsed on demand into `AttributedString` with
+  `AttributedString(markup:locale:)` (`throws(MarkupError)`), or `MarkupFormatStyle` where formatting can't throw.
+  Standard Foundation attributes for bold/italic, FifthEdition attributes for the rest.
+- Markup types and model types are the same types: a markup roll holds `Ability`, `AbilityModifier`, `Skill`, `Dice`,
+  not parallel markup-only types. Don't add a type that bridges two representations; change the original to the right
+  shape.
+- **One way to style text.** The model produces an `AttributedString` with FifthEdition attributes; the UI resolves it
+  with a `MarkupStyle` (`style.resolve(…)`) and appends it. Every interpolation has that shape and takes a required
+  `style:` and `locale:`: `\(value, format:, style:, locale:)`, `\(markup:style:locale:)`, `\(entry:style:locale:)`.
+  Styles are passed as `any MarkupStyle`; the environment's style is `.markupStyle(_:)`.
+- Fields that should be entries become `Entry`/`Entry?`; check `Entry.isText` to choose between text and an
+  `EntryView`.
+- A roll whose result the app stores needs its own `MarkupRoll` case (`hitPoints(_:given:)`), so `onRoll` knows what
+  was rolled.
+
+## FifthEditionUI views
+
+- Views do layout only: names, order, visibility and which stats appear. All text formatting, sorting and joining
+  happens in format styles or on the model. An empty stat shows "—".
+- Public entry-point views are `XView` or a stat block name (`EntryView`, `CreatureStats`); internal building blocks are
+  named descriptively (`EntryList`, `EntryItem`, `CreatureSection`). Every view file has a `#Preview`, internal views
+  included.
+- Inside a view: `@Environment` properties first, then `static let`, then stored properties, then `init`, `body`, and
+  private functions in the order `body` uses them. A constant goes right before the function that uses it. Stored
+  properties aren't `public` when there's a public `init`.
+- Environment values use `@SwiftUI.Entry` (bare `@Entry` clashes with the `Entry` type).
+- A `ViewModifier` is named for its method: `onRoll` → `OnRollModifier` in `OnRoll.swift`. Logic about a helper enum is
+  a function on that enum.
+- Three or more views repeating the same modifier chain get a wrapper function.
+- Previews exercise the standard initializer; never add API for a preview. One preview per thing shown; combinations
+  get their own named `#Preview("With References")`. Previews of tap actions show the result in a popover
+  (`popover(item:)`; `MarkupReference`/`MarkupRoll` are `Identifiable` in the UI target).
+- Mark an API whose obvious spelling silently does the wrong thing as a foot-gun and remove that path.
+
+## Tests
+
+- Swift Testing, one `struct` suite per area, sorted alphabetically within a file. Inline JSON fixtures.
+- Coding tests use `testCodable(json:value:)`; don't repeat a long JSON as `encodedJson:`. Fix the input to the canonical
+  form, or put the alternate form in its own short test.
+- Format style tests name the result `formatted`; `description` is only for the `description` property.
+- Unknown-name tests use names whose capitalization shows ("tlhIngan Hol", "SpideySense").
+- Write `FifthEdition.Tag` in type positions (it clashes with `Testing.Tag`). Use `#require(…)`, not `!`, in tests.
+- Generic helpers get unit tests (`FifthEditionUITests` uses `@testable import FifthEditionUI`).
+
+## Working with Scotty
+
+- He decides anything that changes the shape of the public API or the plan. Make reversible changes and say what you
+  chose; ask before irreversible ones. Flag your own unconfirmed design choices in the PR description.
+- Give him a plain recommendation with the requirement-level reasoning, not a menu of options.
+- Keep a running list of follow-up work he asks for, and don't start roadmap items until he asks.
+- Useful sources: the schema (`git clone` of 5etools-utils works from a cloud container); the renderer
+  (`git sparse-checkout set js data` in a 5etools-src clone); per-type layout in `js/render-<type>.js`, line text in
+  `js/render.js` `Renderer.<type>` and `js/parser.js` `Parser.*ToFull`.
