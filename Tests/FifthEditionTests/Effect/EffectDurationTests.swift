@@ -157,6 +157,114 @@ struct EffectDurationComparableTests {
     }
 }
 
+struct EffectDurationListFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `effectDurations() formats single duration`() {
+        let duration = EffectDuration(.timed(1...1, .hour))
+        let durations: Set<EffectDuration> = [duration]
+        let formatter = EffectDuration.ListFormatStyle<Set<EffectDuration>>().locale(Self.locale)
+        let formatted = formatter.format(durations)
+        #expect(formatted == "1 hour")
+
+        let attributed = formatter.attributed.format(durations)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.effectDuration == duration)
+    }
+
+    @Test
+    func `effectDurations() formats durations in order followed by see below`() {
+        let durations: Set<EffectDuration> = [EffectDuration(.timed(1...1, .hour)), EffectDuration(.instant)]
+        let formatter = EffectDuration.ListFormatStyle<Set<EffectDuration>>().locale(Self.locale)
+        let formatted = formatter.format(durations)
+        #expect(formatted == "Instantaneous or 1 hour (see below)")
+
+        let attributed = formatter.attributed.format(durations)
+        #expect(String(attributed.characters) == formatted)
+    }
+
+    @Test
+    func `effectDurations() returns format style`() {
+        let durations: [EffectDuration] = [EffectDuration(.instant)]
+        #expect(durations.formatted(.effectDurations().locale(Self.locale)) == "Instantaneous")
+    }
+}
+
+struct EffectDurationFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test(arguments: [
+        (EffectDuration(.instant), "Instantaneous"),
+        (EffectDuration(.timed(1...1, .turn)), "1 turn"),
+        (EffectDuration(.timed(1...1, .round)), "1 round"),
+        (EffectDuration(.timed(2...2, .round)), "2 rounds"),
+        (EffectDuration(.timed(1...1, .minute)), "1 minute"),
+        (EffectDuration(.timed(10...10, .minute)), "10 minutes"),
+        (EffectDuration(.timed(1...1, .hour)), "1 hour"),
+        (EffectDuration(.timed(8...8, .hour)), "8 hours"),
+        (EffectDuration(.timed(1...1, .day)), "1 day"),
+        (EffectDuration(.timed(7...7, .day)), "7 days"),
+        (EffectDuration(.timed(1...1, .week)), "1 week"),
+        (EffectDuration(.timed(2...2, .month)), "2 months"),
+        (EffectDuration(.timed(1...1, .year)), "1 year"),
+        (EffectDuration(.until([.dispelled])), "Until dispelled"),
+        (EffectDuration(.until([.dispelled, .triggered])), "Until dispelled or triggered"),
+        (EffectDuration(.until([.discharged])), "Until discharged"),
+        (EffectDuration(.permanent), "Permanent"),
+        (EffectDuration(.special), "Special"),
+    ])
+    func `effectDuration formats length`(duration: EffectDuration, expected: String) {
+        let formatter = EffectDuration.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(duration)
+        #expect(formatted == expected)
+
+        let attributed = formatter.attributed.format(duration)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.effectDuration == duration)
+    }
+
+    @Test(arguments: [
+        (EffectDuration(.timed(0...1, .hour)), "Up to 1 hour"),
+        (EffectDuration(.timed(0...10, .minute)), "Up to 10 minutes"),
+    ])
+    func `effectDuration formats length up to a time`(duration: EffectDuration, expected: String) {
+        let formatter = EffectDuration.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(duration)
+        #expect(formatted == expected)
+    }
+
+    @Test(arguments: [
+        (EffectDuration(.timed(1...1, .minute), isConcentration: true), "Concentration, up to 1 minute"),
+        (EffectDuration(.timed(0...10, .minute), isConcentration: true), "Concentration, up to 10 minutes"),
+        (EffectDuration(.timed(1...1, .round), isConcentration: true), "Concentration, up to 1 round"),
+        (EffectDuration(.special, isConcentration: true), "Concentration"),
+    ])
+    func `effectDuration formats concentration`(duration: EffectDuration, expected: String) {
+        let formatter = EffectDuration.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(duration)
+        #expect(formatted == expected)
+
+        let attributed = formatter.attributed.format(duration)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.effectDuration == duration)
+    }
+
+    @Test
+    func `effectDuration formats condition`() {
+        let duration = EffectDuration(.until([.dispelled]), condition: "or the {@item gem|XPHB} is destroyed")
+        let formatter = EffectDuration.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(duration)
+        #expect(formatted == "Until dispelled (or the gem is destroyed)")
+    }
+
+    @Test
+    func `effectDuration returns format style`() {
+        let duration = EffectDuration(.timed(1...1, .hour))
+        #expect(duration.formatted(.effectDuration.locale(Self.locale)) == "1 hour")
+    }
+}
+
 struct EffectDurationLengthComparableTests {
     static let ordered: [EffectDuration.Length] = [
         .instant,
