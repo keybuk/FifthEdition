@@ -312,6 +312,11 @@ public extension AttributeScopes {
             public static let name = "SpellSchool"
         }
 
+        public enum SpellSubschoolAttribute: AttributedStringKey {
+            public typealias Value = SpellSchool.Subschool
+            public static let name = "SpellSubschool"
+        }
+
         public enum SusceptibleAttribute: AttributedStringKey {
             public typealias Value = Susceptible
             public static let name = "Susceptible"
@@ -399,6 +404,7 @@ public extension AttributeScopes {
         public let spellComponent: SpellComponentAttribute
         public let spellLevel: SpellLevelAttribute
         public let spellSchool: SpellSchoolAttribute
+        public let spellSubschool: SpellSubschoolAttribute
         public let susceptible: SusceptibleAttribute
         public let tag: TagAttribute
         public let telepathy: TelepathyAttribute
