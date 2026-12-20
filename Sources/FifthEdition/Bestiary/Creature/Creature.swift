@@ -696,9 +696,16 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Creature can be summoned as a familiar.
     public var canBeFamiliar: Bool = false
 
+    /// Spell that summons the creature, as a `name|source` reference.
     public var summonedBySpell: String?
+
+    /// Level of the spell that summons the creature.
     public var summonedBySpellLevel: Int?
+
+    /// Class whose features summon the creature, as a `name|source` reference.
     public var summonedByClass: String?
+
+    /// Whether the creature scales with the level of the player who summons or owns it.
     public var summonedScaleByPlayerLevel: Bool = false
 
     /// Age, if creature is a dragon.
@@ -707,24 +714,49 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Color, if creature is a dragon.
     public var dragonColor: DragonColor?
 
+    /// Kinds of spellcasting the creature has, as tags for searching and indexing.
     public var spellcastingTags: Set<SpellcastingTag> = []
+
+    /// Common traits the creature has, as tags for searching and indexing.
     public var traitTags: Set<TraitTag> = []
+
+    /// Common actions the creature can take, as tags for searching and indexing.
     public var actionTags: Set<ActionTag> = []
 
+    /// Senses the creature has, as tags for searching and indexing.
     public var senseTags: Set<FifthEdition.Sense> = []
+
+    /// Languages the creature speaks or understands, as tags for searching and indexing.
     public var languageTags: Set<LanguageTag> = []
+
+    /// Miscellaneous tags for searching and indexing.
     public var miscTags: Set<MiscTag> = []
 
+    /// Types of damage the creature deals with its traits and actions, as tags for searching and indexing.
     public var damageDealt: Set<Damage> = []
+
+    /// Types of damage the creature deals with its spells, as tags for searching and indexing.
     public var damageDealtSpell: Set<Damage> = []
+
+    /// Types of damage the creature deals with its legendary actions, as tags for searching and indexing.
     public var damageDealtLegendary: Set<Damage> = []
 
+    /// Conditions the creature inflicts with its traits and actions, as tags for searching and indexing.
     public var conditionInflict: Set<Condition> = []
+
+    /// Conditions the creature inflicts with its legendary actions, as tags for searching and indexing.
     public var conditionInflictLegendary: Set<Condition> = []
+
+    /// Conditions the creature inflicts with its spells, as tags for searching and indexing.
     public var conditionInflictSpell: Set<Condition> = []
 
+    /// Saving throws the creature forces with its traits and actions, as tags for searching and indexing.
     public var savingThrowForced: Set<Ability> = []
+
+    /// Saving throws the creature forces with its legendary actions, as tags for searching and indexing.
     public var savingThrowForcedLegendary: Set<Ability> = []
+
+    /// Saving throws the creature forces with its spells, as tags for searching and indexing.
     public var savingThrowForcedSpell: Set<Ability> = []
 
     /// Items attached to the creature.
@@ -750,6 +782,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Whether token image is custom or otherwise unofficial.
     public var isTokenCustom: Bool = false
 
+    /// Creature whose token image this creature uses.
     public var token: CreatureToken?
 
     /// Token image, as a path or URL.
@@ -760,12 +793,18 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Scale applied to token in Foundry.
     public var foundryTokenScale: Float?
 
+    /// Alternative artwork for the creature's token.
     public var art: [ArtItem] = []
+
+    /// Recording of the creature's name being pronounced, as a path or URL.
     public var soundClip: MediaHref?
 
     // TODO: brew fluff.
 
+    /// Whether flavor text is available for the creature.
     public var hasFluff: Bool = false
+
+    /// Whether images are available for the creature.
     public var hasFluffImages: Bool = false
 
     // TODO: _copy.
@@ -774,25 +813,32 @@ public struct Creature: Equatable, Hashable, Sendable {
 }
 
 public extension Creature {
+    /// Action, reaction or other ability of a creature.
     @MemberwiseInit(.public)
     struct Action: Codable, Equatable, Hashable, Sendable {
         /// Name of the action, which may contain inline markup, see <doc:Markup>.
         @Init(label: "_")
         public var name: String
 
+        /// Description of the action.
         public var entries: [Entry]
     }
 }
 
 public extension Creature {
+    /// Legendary group that holds the lair actions and regional effects of a creature.
     @MemberwiseInit(.public)
     struct LegendaryGroup: Codable, Equatable, Hashable, Sendable {
+        /// Name of the legendary group.
         public var name: String
+
+        /// Source book of the legendary group.
         public var source: String
     }
 }
 
 public extension Creature {
+    /// Special trait of a creature.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Trait: Codable, Equatable, Hashable, Sendable {
         /// How a trait is displayed.
@@ -808,9 +854,13 @@ public extension Creature {
         @Init(label: "_")
         public var name: String
 
+        /// Description of the trait.
         public var entries: [Entry]
 
+        /// How the trait is displayed.
         public var type: TraitType?
+
+        /// Position of the trait, which places it before any trait without one.
         public var sort: Int?
     }
 }
