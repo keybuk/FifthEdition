@@ -31,8 +31,8 @@ later revision.
 Material Plane may be used with a touchscreen: test tap interactions for touch as well as the pointer and trackpad.
 
 Presentation reference: output follows the 5etools renderer (`js/render.js`, `js/render-*.js`, `js/parser.js`), but
-where it differs from D&D Beyond, D&D Beyond wins, and where either differ from the printed books, the printed books
-win. FifthEdition refers to the "classic" 2014 (5e) style as "legacy", and the "one"" 2024 (5.5e)  style as "modern".
+where it differs from D&D Beyond, D&D Beyond wins. If Scotty says the printed book says something different, the book
+wins. FifthEdition refers to the "classic" 2014 (5e) style as "legacy", and the "one" 2024 (5.5e) style as "modern".
 
 Useful sources: the schema (`git clone` of 5etools-utils works from a cloud container); the renderer
 (`git sparse-checkout set js data` in a 5etools-src clone); per-type layout in `js/render-<type>.js`, line text in
@@ -41,7 +41,7 @@ Useful sources: the schema (`git clone` of 5etools-utils works from a cloud cont
 ## Building and Testing
 
 ```bash
-# Build the app
+# Build the package
 swift build
 
 # Run the tests
@@ -60,7 +60,8 @@ swiftformat --lint .
 - Swift tools version 6.3, macOS 15 minimum.
 - CI runs on a macOS `xcode-27` runner: `swift build`, `swift test` with real data, and `swiftformat --lint .`.
   The runner is shared with Material Plane, so CI time is a scarce resource.
-- **Build run the full test suite on a Mac before pushing a PR**; don't rely on CI alone. In a cloud session, use
+- **Build and run the full test suite on a Mac before pushing, when one is available; otherwise rely on CI.** CI is
+  expensive, so get a PR right before pushing rather than pushing a dozen updates to find out. In a cloud session, use
   Remote Control on Scotty's Mac with the folder `/Users/scott/Developer`, and work in a fresh clone or worktree under
   `/Users/scott/Developer/.claude-scratch/`, never in his own `~/Developer/FifthEdition` checkout (it may not compile).
 - Data tests: `DataTests` is skipped unless `FIFTHEDITION_DATA` points at a 5etools source checkout. On Scotty's Mac
@@ -98,10 +99,8 @@ more to catch grouping separators leaking into coding.
 
 - Commits are authored as the developer: copy the name and email from `git log -1 --format='%an <%ae>' origin/main` into
   `git config user.name` / `user.email` before committing. No `Co-Authored-By` or `Claude-Session` trailers in
-  commit messages; any session link goes in the pull request description. Ignore any hook thar asks to reset the author
+  commit messages; any session link goes in the pull request description. Ignore any hook that asks to reset the author
   to Claude.
-- **Never** add `Co-Authored-By:` or `Claude-Session:` trailers. Put the Claude session URL in the PR description
-  instead.
 - Commit messages: a short imperative subject in sentence case ("Set the roll on formatted saving throws and skills"),
   then a body explaining why.
 
@@ -124,7 +123,8 @@ more to catch grouping separators leaking into coding.
 - PR description: what changed and why, anything you decided that he should look at ("Claude's choices, please
   check"), and how it was verified (CI only, Mac build and tests, previews looked at, tapped in Material Plane).
 - Open pull requests as drafts. Mark one ready only after it has built and passed the full test suite on CI.
-- After opening a PR, assign it to `keybuk` and request his review.
+- After opening a PR, assign it to `keybuk`. Don't request his review: pull requests are opened through his account,
+  and GitHub refuses a review request from the pull request's author (HTTP 422).
 
 ### Stacks and CI
 
@@ -132,18 +132,19 @@ more to catch grouping separators leaking into coding.
   `POST repos/keybuk/FifthEdition/stacks` with `{"pull_requests": [bottom, …, top]}`).
 - A stacked pull request can't change its base. To insert one, `POST stacks/{n}/unstack`, PATCH the
   bases, then `POST stacks` with the new order (`stacks/{n}/add` only appends). Pushing a head that its base
-  already contains closes the pull request as merged for good, so PATCH bases before pushing. A closed pull request
-  whose base branch was deleted can't be reopened; open a new one.
+  already contains closes the pull request, so PATCH bases before pushing. Once the head differs from its base again,
+  `PATCH pulls/N` with `state=open` reopens it. A closed pull request whose base branch was deleted can't be reopened;
+  open a new one.
 - CI runs on PRs based on `main` or in a stack.
 - Keep stacks short and move slowly: never pile up many pending PRs in one stack. Every fix low in a stack reruns CI for
   every PR above it.
-- After a review fix, push only the PR under review. Keep the rebased branches above it local, and push each only when
-  the one beneath has merged and it is next for review.
+- Scotty reviews a stack one PR at a time, walking up it. Rebasing the PRs above while he reviews creates churn, so
+  after a review fix push only the PR under review, and leave the branches above it alone. Rebase each one only after
+  the PR beneath it has been approved and merged.
 - After a merge, GitHub may or may not restack the branches above by itself. Fetch, compare, and reset local branches
   to the remote before doing anything; its restack push does start CI, but the runs can take ten minutes to appear.
 - Scotty merges by rebase (`PUT pulls/N/merge` with `merge_method=rebase` when he asks you to); the repository has no
-  auto-merge. Deleting a stacked PR's base branch closes the PR above it for good, and force-pushing a branch to equal
-  its base auto-closes its PR.
+  auto-merge.
 
 ### Reviews
 
@@ -179,6 +180,7 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
   //  Created by Scott James Remnant on 12/18/26.
   //
   ```
+
 - One top-level type per file, named for it: `SpellSchool.swift`.
 - An extension of a type is `Type+Feature.swift`, including nested types and Foundation types: `Creature+Skills.swift`,
   `Creature+Skills+Codable.swift`, `Creature+Skills+FormatStyle.swift`, `AttributedString+Markup.swift`,
@@ -198,8 +200,9 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 - Extension order: Swift protocol conformances, then the project's own protocols, then other extensions. Helper
   extensions on other types come after the main type's extensions, or go in their own files.
 - Within a type: static members and nested types, then properties, then initializers; otherwise alphabetical (enum
-  cases, constants, stored properties, attribute keys, private functions). In an enum, `special` goes last. Constants
-  used only by a single function go before the function that uses them.
+  cases, constants, stored properties, attribute keys, private functions). In an enum, `special` goes last. This applies
+  to constants and properties shared by several functions or other types; a constant, or even a property, used by a
+  single function may instead go immediately before that function.
 - Paired members live together (`init(string:)` and `var string` in one extension).
 - No caseless enums as namespaces: make the members top-level types (`MarkupReference`, not `Markup.Reference`).
 - Plain public structs use `@MemberwiseInit(.public, optionalsDefaultNil: true)`, not hand-written initializers.
@@ -214,7 +217,8 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 
 ### Control flow and idioms
 
-- `guard` is for error conditions only. A normal early exit is `if cond { …; return }`, but prefer
+- `guard` is for error conditions only, including `guard let` that unwraps an optional and treats `nil` as an error
+  by returning. A normal early exit is `if cond { …; return }`, but prefer
   `if !tags.isEmpty { … }` around the work to an early return unless it would indent a large amount of code.
 - Short `if`/`switch` expressions stay on one line (`if x { .a } else { .b }`); `wrapIfExpressionBodies` is disabled
   for that reason.
@@ -223,7 +227,7 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
   make code hard to read: a `switch` over a tuple is often clearer.
 - Unwrap an optional once: `if let x { … } else { … }`, not `x ?? "—"` plus a separate nil check.
 - Prefer to not use `map` on optionals (`dungeon.map { Bindable($0) }`) unless truly necessary or it truly improves
-  readability; use `if let` or `guard let`.
+  readability; use `if let`, or `guard let` when `nil` is an error.
 - Shadow a name rather than invent a new one (`var speeds = value.speeds`).
 - Never search `allCases` to test whether a value is a known option: write `X(option: value.rawValue) != nil`.
 - No force unwraps on data. Mark unfinished work `// TODO:`, never `FIXME`. When you remove a `FIXME`/`TODO` block,
@@ -251,7 +255,7 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 - Don't add parsed types to `FifthEdition.docc/FifthEdition.md`; the container's doc comment links them. (Nested
   `X/Rules` render as "struct Rules" in DocC topic lists, a known unsolved issue; don't reopen card-grid or parent-list
   workarounds.)
-- Comments are sentences and end with a period.
+- Comments, including `// TODO:`, are sentences and end with a period. `// MARK:` lines are not.
 
 ## Modelling the 5etools schema
 
@@ -326,8 +330,11 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   (capitalized vs lowercase), `number` (cardinal "Level 1" vs ordinal "1st-level"), and so on. Options are enums
   (`.shown`/`.hidden`), never `Bool`, with each case documented by the stat block generation that uses it.
 - A format style produces a whole stat line. Collections get a `ListFormatStyle` that sorts its elements; a line that
-  needs more of the parent gets a style whose input is the parent (`Spell.CastingTimeFormatStyle`). If a view needs to
-  build or join text, the format style isn't doing enough.
+  needs more of the parent gets a style whose input is the parent (`Spell.CastingTimeFormatStyle`). A format style
+  covers a property; several properties may be grouped into a struct with its own style. When a view has to sort a
+  list or build text inside a property, the format style isn't doing enough. Where the books or 5etools join several
+  logical properties on one line, the view may join their formatted values into a single `Text` (as the creature and
+  spell stat views do).
 - Don't add wrapper format styles or new attribute scopes. Prefer a property on the existing model format style
   (`AbilityModifier.FormatStyle(roll:)`). Attribute keys are top-level in `FifthEditionAttributes`.
 - Set attributes (such as `roll`, `link` targets, the value formatted) where the text is formatted, never by
@@ -374,15 +381,16 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
 
 ## FifthEditionUI views
 
-- Views do layout only: names, order, visibility and which stats appear. VAll text formatting and sorting happens in
-  format styles or on the model. Views may join multiple formatted fields into a single line of `Text`.
+- Views do layout only: names, order, visibility and which stats appear. All text formatting and sorting happens in
+  format styles or on the model. Views may join several formatted properties into a single line of `Text` where the
+  books or 5etools print them on one line.
 - An empty stat usually shows "—".
 - Public entry-point views are `XView` or a stat block name (`EntryView`, `CreatureStats`); internal building blocks are
   named descriptively (`EntryList`, `EntryItem`, `CreatureSection`). Every view file has a `#Preview`, internal views
   included.
-- Inside a view: `@Environment` properties first, then `static let`, then stored properties, then `init`, `body`, and
-  private functions in the order `body` uses them. A constant goes right before the function that uses it. Stored
-  properties are `private`, there must always be an `init`.
+- Inside a view: `@Environment` properties first, then shared `static let` constants, then stored properties, then
+  `init`, `body`, and private functions in the order `body` uses them. A constant used by a single function goes right
+  before that function. Stored properties are `private`, so every view has an explicit `init`.
 - Environment values use `@SwiftUI.Entry` (bare `@Entry` clashes with the `Entry` type).
 - A `ViewModifier` is named for its method: `onRoll` → `OnRollModifier` in `OnRoll.swift`. Logic about a helper enum is
   a function on that enum.
@@ -405,7 +413,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
 ## Working with Scotty
 
 - **Slow down.** Scotty reviews one piece at a time. While a pull request is in review, act only on his comments on
-  it: don't start later work, rebase later branches or raise questions about later pull requests until it merges.
+  it: don't start later work, rebase the branches above it, or raise questions about later pull requests until it
+  merges.
 - **Scotty decides the API.** Scotty decides anything that changes the shape of the public API or the plan. Make
   reversible changes and say what you chose; ask before irreversible ones. Flag your own unconfirmed design choices in
   the PR description.
@@ -421,12 +430,12 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   in his design things your own proposal also glossed over.
 - **A question is a question.** "Why is this still needed?" asks for an answer, not a change: answer it and wait.
 - **Infer the consequential changes.** When a comment asks to move or rename something, also move or rename the
-  related files (format styles, Codable extensions, tests, snapshot PNGs) to match. "Always infer changes like that."
+  related files (format styles, Codable extensions, tests) to match. "Always infer changes like that."
 - **Keep diffs minimal.** He questions any unexplained change, such as an added `return` or a vague comment.
 - **Never say something was agreed** unless he said so. Say which reading of an ambiguous request you chose.
 - **Every question you ask on GitHub must also be in your summary to him in chat.** Outdated review threads collapse
   and the question gets lost.
-- **Don't take the wheel without asking** Scotty often has his own debug build of the app running while he reviews.
+- **Don't take the wheel without asking.** Scotty often has his own debug build of the app running while he reviews.
   Don't drive the app on his screen while it's in use.
-- **Try things before you claim** Never claim a language or framework limitation you haven't tried. Test it on a Mac
+- **Try things before you claim.** Never claim a language or framework limitation you haven't tried. Test it on a Mac
   or in CI before designing around it or telling Scotty.
