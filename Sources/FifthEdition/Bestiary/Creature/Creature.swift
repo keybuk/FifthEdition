@@ -741,26 +741,6 @@ public struct Creature: Equatable, Hashable, Sendable {
     // TODO: brew foundryTokenSubjectHref.
     // TODO: brew foundryTokenSubjectScale.
 
-    // Href {
-    //   case local(name: String, source: String)
-    //   case path(String)
-    //   case url(URL)
-    // }
-
-    // token: {name, source} pair
-    // tokenUrl: URL
-    // tokenHref3d -> as tokenHref
-    // foundryTokenSubjectHref -> as tokenHref
-    // foundryTokenSubjectScale: Float
-
-    // foundryImg: String
-    // foundryAdvice: Entry
-    // foundryPrototypeToken: {...}
-
-    // altArt: site (name, source, page, credit, custom, tags)
-    //      or url (URL + site + foundryScale)
-    //      or token or href
-
     /// Whether the creature has a token image.
     public var hasToken: Bool = false
 
@@ -780,7 +760,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Scale applied to token in Foundry.
     public var foundryTokenScale: Float?
 
-    public var art: [ArtItem] = [] // TODO: HERE
+    public var art: [ArtItem] = []
     public var soundClip: MediaHref?
 
     // TODO: brew fluff.

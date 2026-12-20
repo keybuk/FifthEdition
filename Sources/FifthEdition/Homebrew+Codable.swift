@@ -20,7 +20,6 @@ extension Homebrew: Codable {
         // TODO: legendaryGroup.
         case book
         // TODO: bookData.
-        // TODO: <lots of things>
     }
 
     public init(from decoder: any Decoder) throws {

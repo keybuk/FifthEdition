@@ -1300,8 +1300,6 @@ public extension LocalizedStringKey.StringInterpolation {
                 .font(.headline)
                 .padding(.top, 8)
             Text("\(Tool.brewersSupplies, style: .default)")
-            // FIXME: keep item?
-//            Text("\(Tool.item(name: "Manacles", source: "XPHB"))")
 
             Divider()
 

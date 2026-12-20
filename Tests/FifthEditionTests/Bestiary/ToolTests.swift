@@ -218,17 +218,6 @@ struct ToolCodableTests {
         )
     }
 
-    // FIXME: keep item or not?
-//    @Test
-//    func `Tool encodes item in uid format`() throws {
-//        try testCodable(
-//            json: """
-//            "manacles|xphb"
-//            """,
-//            value: Tool.item(name: "Manacles", source: "XPHB"),
-//        )
-//    }
-
     @Test
     func `Tool encodes rawValue of unknown tool`() throws {
         try testCodable(
@@ -254,21 +243,6 @@ struct ToolCodingKeyTests {
             ],
         )
     }
-
-    // FIXME: keep item?
-//    @Test
-//    func `Tool encodes item as dictionary key`() throws {
-//        try testCodable(
-//            json: """
-//            {
-//                "manacles|xphb": 42
-//            }
-//            """,
-//            value: [
-//                Tool.item(name: "Manacles", source: "XPHB"): 42,
-//            ],
-//        )
-//    }
 
     @Test
     func `Tool encodes unknown tool rawValue as dictionary key`() throws {
@@ -309,33 +283,6 @@ struct ToolFormatStyleTests {
         #expect(String(attributed.characters) == formatted)
         #expect(attributed.tool == tool)
     }
-
-    // FIXME: keep item?
-//    @Test
-//    func `tool() formats capitalized name for item`() {
-//        let tool = Tool.item(name: "Manacles", source: "XPHB")
-//
-//        let formatter = Tool.FormatStyle().locale(Self.locale)
-//        let formatted = formatter.format(tool)
-//        #expect(formatted == "Manacles")
-//
-//        let attributed = formatter.attributed.format(tool)
-//        #expect(String(attributed.characters) == formatted)
-//        #expect(attributed.tool == tool)
-//    }
-//
-//    @Test
-//    func `tool(case:) formats lowercased name for item`() {
-//        let tool = Tool.item(name: "Manacles", source: "XPHB")
-//
-//        let formatter = Tool.FormatStyle(case: .lowercased).locale(Self.locale)
-//        let formatted = formatter.format(tool)
-//        #expect(formatted == "manacles")
-//
-//        let attributed = formatter.attributed.format(tool)
-//        #expect(String(attributed.characters) == formatted)
-//        #expect(attributed.tool == tool)
-//    }
 
     @Test(arguments: Tool.FormatStyle.Case.allCases)
     func `tool(case:) formats unknown name as written`(case: Tool.FormatStyle.Case) {
@@ -413,12 +360,6 @@ struct ToolRawRepresentableTests {
         #expect(Tool(rawValue: rawValue) == tool)
     }
 
-    // FIXME: keep item?
-//    @Test
-//    func `init(rawValue:) sets item with capitalized name and uppercased source for reference`() {
-//        #expect(Tool(rawValue: "manacles|xphb") == .item(name: "Manacles", source: "XPHB"))
-//    }
-
     @Test
     func `init(rawValue:) sets other for unknown case`() {
         #expect(Tool(rawValue: "sonic screwdriver") == Tool(rawValue: "sonic screwdriver"))
@@ -428,13 +369,6 @@ struct ToolRawRepresentableTests {
     func `rawValue has expected value`(tool: Tool, rawValue: String) {
         #expect(tool.rawValue == rawValue)
     }
-
-    // FIXME: keep item?
-//    @Test
-//    func `rawValue for item is uid format`() {
-//        let tool = Tool.item(name: "Manacles", source: "XPHB")
-//        #expect(tool.rawValue == "manacles|xphb")
-//    }
 
     @Test
     func `rawValue has expected value for unknown case`() {
