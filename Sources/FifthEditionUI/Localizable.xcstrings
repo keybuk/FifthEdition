@@ -24,6 +24,39 @@
         }
       }
     },
+    "%@ (%@; ritual)" : {
+      "comment" : "The level and school of magic of a spell with subschools of magic that can be cast as a ritual, as in 2014 stat blocks. The first argument is the formatted level and school. The second argument is the formatted list of subschools.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@; ritual)"
+          }
+        }
+      }
+    },
+    "%@ (%@; ritual, technomagic)" : {
+      "comment" : "The level and school of magic of a technomagic spell with subschools of magic that can be cast as a ritual, as in 2014 stat blocks. The first argument is the formatted level and school. The second argument is the formatted list of subschools.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@; ritual, technomagic)"
+          }
+        }
+      }
+    },
+    "%@ (%@; technomagic)" : {
+      "comment" : "The level and school of magic of a technomagic spell with subschools of magic, as in 2014 stat blocks. The first argument is the formatted level and school. The second argument is the formatted list of subschools.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@; technomagic)"
+          }
+        }
+      }
+    },
     "%@ (%@; Technomagic)" : {
       "comment" : "The level and school of magic of a technomagic spell with subschools of magic, as in 2024 stat blocks. The first argument is the formatted level and school. The second argument is the formatted list of subschools.",
       "localizations" : {
@@ -34,6 +67,15 @@
           }
         }
       }
+    },
+    "%@ (ritual)" : {
+      "comment" : "The level and school of magic of a spell that can be cast as a ritual, as in 2014 stat blocks. The argument is the formatted level and school."
+    },
+    "%@ (ritual, technomagic)" : {
+      "comment" : "The level and school of magic of a technomagic spell that can be cast as a ritual, as in 2014 stat blocks. The argument is the formatted level and school."
+    },
+    "%@ (technomagic)" : {
+      "comment" : "The level and school of magic of a technomagic spell, as in 2014 stat blocks. The argument is the formatted level and school."
     },
     "%@ (Technomagic)" : {
       "comment" : "The level and school of magic of a technomagic spell, as in 2024 stat blocks. The argument is the formatted level and school."
