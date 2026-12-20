@@ -41,37 +41,6 @@ struct SpellComponentComparableTests {
     }
 }
 
-struct SpellComponentListFormatStyleTests {
-    static let locale = Locale(identifier: "en_US")
-
-    @Test
-    func `spellComponents() formats components in order`() throws {
-        let components: Set<Spell.Component> = [.material("a pinch of salt"), .somatic, .verbal]
-        let formatter = Spell.Component.ListFormatStyle<Set<Spell.Component>>().locale(Self.locale)
-        let formatted = formatter.format(components)
-        #expect(formatted == "V, S, M (a pinch of salt)")
-
-        let attributed = formatter.attributed.format(components)
-        #expect(String(attributed.characters) == formatted)
-
-        let range = try #require(attributed.range(of: "S"))
-        #expect(attributed[range].spellComponent == .somatic)
-    }
-
-    @Test
-    func `spellComponents() formats single component`() {
-        let components: [Spell.Component] = [.verbal]
-        let formatter = Spell.Component.ListFormatStyle<[Spell.Component]>().locale(Self.locale)
-        #expect(formatter.format(components) == "V")
-    }
-
-    @Test
-    func `spellComponents() returns format style`() {
-        let components: Set<Spell.Component> = [.somatic, .verbal]
-        #expect(components.formatted(.spellComponents().locale(Self.locale)) == "V, S")
-    }
-}
-
 struct SpellComponentFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
@@ -105,6 +74,37 @@ struct SpellComponentFormatStyleTests {
     @Test
     func `spellComponent returns format style`() {
         #expect(Spell.Component.verbal.formatted(.spellComponent.locale(Self.locale)) == "V")
+    }
+}
+
+struct SpellComponentListFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `spellComponents() formats components in order`() throws {
+        let components: Set<Spell.Component> = [.material("a pinch of salt"), .somatic, .verbal]
+        let formatter = Spell.Component.ListFormatStyle<Set<Spell.Component>>().locale(Self.locale)
+        let formatted = formatter.format(components)
+        #expect(formatted == "V, S, M (a pinch of salt)")
+
+        let attributed = formatter.attributed.format(components)
+        #expect(String(attributed.characters) == formatted)
+
+        let range = try #require(attributed.range(of: "S"))
+        #expect(attributed[range].spellComponent == .somatic)
+    }
+
+    @Test
+    func `spellComponents() formats single component`() {
+        let components: [Spell.Component] = [.verbal]
+        let formatter = Spell.Component.ListFormatStyle<[Spell.Component]>().locale(Self.locale)
+        #expect(formatter.format(components) == "V")
+    }
+
+    @Test
+    func `spellComponents() returns format style`() {
+        let components: Set<Spell.Component> = [.somatic, .verbal]
+        #expect(components.formatted(.spellComponents().locale(Self.locale)) == "V, S")
     }
 }
 

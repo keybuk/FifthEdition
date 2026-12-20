@@ -9,60 +9,6 @@ import Foundation
 import Testing
 @testable import FifthEdition
 
-struct GroupFormatStyleTests {
-    static let locale = Locale(identifier: "en_US")
-
-    @Test
-    func `format(_:) returns value in parens`() {
-        let formatter: GroupFormatStyle = .group(type: .parens)
-        #expect(formatter.format("value") == "(value)")
-    }
-
-    @Test
-    func `format(_:) returns value in braces`() {
-        let formatter: GroupFormatStyle = .group(type: .braces)
-        #expect(formatter.format("value") == "{value}")
-    }
-
-    @Test
-    func `format(_:) returns value in brackets`() {
-        let formatter: GroupFormatStyle = .group(type: .brackets)
-        #expect(formatter.format("value") == "[value]")
-    }
-
-    @Test
-    func `format(_:) returns unmodified value`() {
-        let formatter: GroupFormatStyle = .group(type: .none)
-        #expect(formatter.format("value") == "value")
-    }
-
-    @Test
-    func `format(_:) uses value formatter`() {
-        let formatter: GroupFormatStyle = .group(style: IntegerFormatStyle<Int>(), type: .parens)
-            .locale(Self.locale)
-        #expect(formatter.format(42) == "(42)")
-    }
-
-    @Test
-    func `format(_:) uses locale for value formatter`() {
-        let formatter: GroupFormatStyle = .group(style: IntegerFormatStyle<Int>(), type: .parens)
-            .locale(Locale(identifier: "de_DE"))
-        #expect(formatter.format(1234) == "(1.234)")
-    }
-
-    @Test
-    func `group(type:) returns formatter`() {
-        let formatted = "value".formatted(.group(type: .parens))
-        #expect(formatted == "(value)")
-    }
-
-    @Test
-    func `group(style:type:) returns formatter`() {
-        let formatted = 42.formatted(.group(style: .number, type: .parens).locale(Self.locale))
-        #expect(formatted == "(42)")
-    }
-}
-
 struct AttributedGroupFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
@@ -139,5 +85,59 @@ struct AttributedGroupFormatStyleTests {
 
         let range = try #require(formatted.range(of: "42"))
         #expect(formatted[range].numberPart == .integer)
+    }
+}
+
+struct GroupFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `format(_:) returns value in parens`() {
+        let formatter: GroupFormatStyle = .group(type: .parens)
+        #expect(formatter.format("value") == "(value)")
+    }
+
+    @Test
+    func `format(_:) returns value in braces`() {
+        let formatter: GroupFormatStyle = .group(type: .braces)
+        #expect(formatter.format("value") == "{value}")
+    }
+
+    @Test
+    func `format(_:) returns value in brackets`() {
+        let formatter: GroupFormatStyle = .group(type: .brackets)
+        #expect(formatter.format("value") == "[value]")
+    }
+
+    @Test
+    func `format(_:) returns unmodified value`() {
+        let formatter: GroupFormatStyle = .group(type: .none)
+        #expect(formatter.format("value") == "value")
+    }
+
+    @Test
+    func `format(_:) uses value formatter`() {
+        let formatter: GroupFormatStyle = .group(style: IntegerFormatStyle<Int>(), type: .parens)
+            .locale(Self.locale)
+        #expect(formatter.format(42) == "(42)")
+    }
+
+    @Test
+    func `format(_:) uses locale for value formatter`() {
+        let formatter: GroupFormatStyle = .group(style: IntegerFormatStyle<Int>(), type: .parens)
+            .locale(Locale(identifier: "de_DE"))
+        #expect(formatter.format(1234) == "(1.234)")
+    }
+
+    @Test
+    func `group(type:) returns formatter`() {
+        let formatted = "value".formatted(.group(type: .parens))
+        #expect(formatted == "(value)")
+    }
+
+    @Test
+    func `group(style:type:) returns formatter`() {
+        let formatted = 42.formatted(.group(style: .number, type: .parens).locale(Self.locale))
+        #expect(formatted == "(42)")
     }
 }

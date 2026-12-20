@@ -282,44 +282,6 @@ struct CreatureAlignmentFormatStyleTests {
     }
 }
 
-struct CreatureAlignmentInitTests {
-    static let expectedValues: [(Creature.Alignment, Set<Alignment>)] = [
-        (.lawfulGood, [.lawfulGood]),
-        (.lawfulNeutral, [.lawfulNeutral]),
-        (.lawfulEvil, [.lawfulEvil]),
-        (.neutralGood, [.neutralGood]),
-        (.neutralEvil, [.neutralEvil]),
-        (.chaoticGood, [.chaoticGood]),
-        (.chaoticNeutral, [.chaoticNeutral]),
-        (.chaoticEvil, [.chaoticEvil]),
-
-        (.unaligned, .unaligned),
-        (.any, .any),
-        (.anyLawful, .anyLawful),
-        (.anyNonLawful, .anyNonLawful),
-        (.anyNeutralOrder, .anyNeutralOrder),
-        (.anyChaotic, .anyChaotic),
-        (.anyNonChaotic, .anyNonChaotic),
-        (.anyGood, .anyGood),
-        (.anyNonGood, .anyNonGood),
-        (.anyNeutralMorality, .anyNeutralMorality),
-        (.anyEvil, .anyEvil),
-        (.anyNonEvil, .anyNonEvil),
-        (.anyNeutral, .anyNeutral),
-    ]
-
-    @Test(arguments: expectedValues)
-    func `Static alignment`(creatureAlignment: Creature.Alignment, alignments: Set<Alignment>) {
-        #expect(creatureAlignment == .alignment(alignments))
-    }
-
-    @Test
-    func `init(stringLiteral:) sets special`() {
-        let creatureAlignment: Creature.Alignment = "lawful grumpy"
-        #expect(creatureAlignment == .special("lawful grumpy"))
-    }
-}
-
 struct CreatureAlignmentInitStringsTests {
     static let expectedIntersections: [(Set<String>, Creature.Alignment)] = [
         (["L", "G"], .lawfulGood),
@@ -422,78 +384,41 @@ struct CreatureAlignmentInitStringsTests {
     }
 }
 
-struct CreatureAlignmentStringsTests {
-    static let expectedIntersections: [(Creature.Alignment, Set<String>)] = [
-        (.lawfulGood, ["L", "G"]),
-        (.lawfulEvil, ["L", "E"]),
-        (.chaoticGood, ["C", "G"]),
-        (.chaoticEvil, ["C", "E"]),
+struct CreatureAlignmentInitTests {
+    static let expectedValues: [(Creature.Alignment, Set<Alignment>)] = [
+        (.lawfulGood, [.lawfulGood]),
+        (.lawfulNeutral, [.lawfulNeutral]),
+        (.lawfulEvil, [.lawfulEvil]),
+        (.neutralGood, [.neutralGood]),
+        (.neutralEvil, [.neutralEvil]),
+        (.chaoticGood, [.chaoticGood]),
+        (.chaoticNeutral, [.chaoticNeutral]),
+        (.chaoticEvil, [.chaoticEvil]),
+
+        (.unaligned, .unaligned),
+        (.any, .any),
+        (.anyLawful, .anyLawful),
+        (.anyNonLawful, .anyNonLawful),
+        (.anyNeutralOrder, .anyNeutralOrder),
+        (.anyChaotic, .anyChaotic),
+        (.anyNonChaotic, .anyNonChaotic),
+        (.anyGood, .anyGood),
+        (.anyNonGood, .anyNonGood),
+        (.anyNeutralMorality, .anyNeutralMorality),
+        (.anyEvil, .anyEvil),
+        (.anyNonEvil, .anyNonEvil),
+        (.anyNeutral, .anyNeutral),
     ]
 
-    static let expectedNeutrals: [(Creature.Alignment, Set<String>)] = [
-        (.lawfulNeutral, ["L", "N"]),
-        (.chaoticNeutral, ["C", "N"]),
-        (.neutralGood, ["N", "G"]),
-        (.neutralEvil, ["N", "E"]),
-    ]
-
-    static let expectedUnions: [(Creature.Alignment, Set<String>)] = [
-        (.anyLawful, ["L", "NY", "G", "E"]),
-        (.anyNonLawful, ["C", "NX", "NY", "G", "E"]),
-        (.anyChaotic, ["C", "NY", "G", "E"]),
-        (.anyNonChaotic, ["L", "NX", "NY", "G", "E"]),
-        (.anyGood, ["L", "C", "NX", "G"]),
-        (.anyNonGood, ["L", "C", "NX", "NY", "E"]),
-        (.anyEvil, ["L", "C", "NX", "E"]),
-        (.anyNonEvil, ["L", "C", "NX", "NY", "G"]),
-    ]
-
-    @Test
-    func `init(strings:) returns unaligned for empty set`() {
-        let creatureAlignment: Creature.Alignment = .unaligned
-        #expect(creatureAlignment.strings == ["U"])
+    @Test(arguments: expectedValues)
+    func `Static alignment`(creatureAlignment: Creature.Alignment, alignments: Set<Alignment>) {
+        #expect(creatureAlignment == .alignment(alignments))
     }
 
     @Test
-    func `init(strings:) returns any for full set`() {
-        let creatureAlignment: Creature.Alignment = .any
-        #expect(creatureAlignment.strings == ["A"])
-    }
-
-    @Test(arguments: Self.expectedIntersections)
-    func `strings returns intersection of axes`(creatureAlignment: Creature.Alignment, expectedStrings: Set<String>) {
-        #expect(creatureAlignment.strings == expectedStrings)
-    }
-
-    @Test(arguments: Self.expectedNeutrals)
-    func `strings returns neutral for opposite axis`(
-        creatureAlignment: Creature.Alignment,
-        expectedStrings: Set<String>,
-    ) {
-        #expect(creatureAlignment.strings == expectedStrings)
-    }
-
-    @Test
-    func `strings returns true neutral`() {
-        let creatureAlignment: Creature.Alignment = .neutral
-        #expect(creatureAlignment.strings == ["N"])
-    }
-
-    @Test
-    func `strings returns any neutral`() {
-        let creatureAlignment: Creature.Alignment = .anyNeutral
-        #expect(creatureAlignment.strings == ["N", "NX", "NY"])
-    }
-
-    @Test(arguments: Self.expectedUnions)
-    func `strings returns union of axes`(creatureAlignment: Creature.Alignment, expectedStrings: Set<String>) {
-        #expect(creatureAlignment.strings == expectedStrings)
-    }
-
-    @Test
-    func `strings returns empty set for special`() {
-        let creatureAlignment: Creature.Alignment = .special("lawful grumpy")
-        #expect(creatureAlignment.strings == [])
+    func `init(stringLiteral:) sets special`() {
+        let creatureAlignment: Creature.Alignment = "lawful grumpy"
+        #expect(creatureAlignment == .special("lawful grumpy"))
     }
 }
 
@@ -716,5 +641,80 @@ struct CreatureAlignmentsInitTests {
     func `init(arrayLiteral:) sets alignment`() {
         let alignment: Creature.Alignments = [.lawfulGood, .lawfulEvil]
         #expect(alignment.alignments == [.lawfulGood, .lawfulEvil])
+    }
+}
+
+struct CreatureAlignmentStringsTests {
+    static let expectedIntersections: [(Creature.Alignment, Set<String>)] = [
+        (.lawfulGood, ["L", "G"]),
+        (.lawfulEvil, ["L", "E"]),
+        (.chaoticGood, ["C", "G"]),
+        (.chaoticEvil, ["C", "E"]),
+    ]
+
+    static let expectedNeutrals: [(Creature.Alignment, Set<String>)] = [
+        (.lawfulNeutral, ["L", "N"]),
+        (.chaoticNeutral, ["C", "N"]),
+        (.neutralGood, ["N", "G"]),
+        (.neutralEvil, ["N", "E"]),
+    ]
+
+    static let expectedUnions: [(Creature.Alignment, Set<String>)] = [
+        (.anyLawful, ["L", "NY", "G", "E"]),
+        (.anyNonLawful, ["C", "NX", "NY", "G", "E"]),
+        (.anyChaotic, ["C", "NY", "G", "E"]),
+        (.anyNonChaotic, ["L", "NX", "NY", "G", "E"]),
+        (.anyGood, ["L", "C", "NX", "G"]),
+        (.anyNonGood, ["L", "C", "NX", "NY", "E"]),
+        (.anyEvil, ["L", "C", "NX", "E"]),
+        (.anyNonEvil, ["L", "C", "NX", "NY", "G"]),
+    ]
+
+    @Test
+    func `init(strings:) returns unaligned for empty set`() {
+        let creatureAlignment: Creature.Alignment = .unaligned
+        #expect(creatureAlignment.strings == ["U"])
+    }
+
+    @Test
+    func `init(strings:) returns any for full set`() {
+        let creatureAlignment: Creature.Alignment = .any
+        #expect(creatureAlignment.strings == ["A"])
+    }
+
+    @Test(arguments: Self.expectedIntersections)
+    func `strings returns intersection of axes`(creatureAlignment: Creature.Alignment, expectedStrings: Set<String>) {
+        #expect(creatureAlignment.strings == expectedStrings)
+    }
+
+    @Test(arguments: Self.expectedNeutrals)
+    func `strings returns neutral for opposite axis`(
+        creatureAlignment: Creature.Alignment,
+        expectedStrings: Set<String>,
+    ) {
+        #expect(creatureAlignment.strings == expectedStrings)
+    }
+
+    @Test
+    func `strings returns true neutral`() {
+        let creatureAlignment: Creature.Alignment = .neutral
+        #expect(creatureAlignment.strings == ["N"])
+    }
+
+    @Test
+    func `strings returns any neutral`() {
+        let creatureAlignment: Creature.Alignment = .anyNeutral
+        #expect(creatureAlignment.strings == ["N", "NX", "NY"])
+    }
+
+    @Test(arguments: Self.expectedUnions)
+    func `strings returns union of axes`(creatureAlignment: Creature.Alignment, expectedStrings: Set<String>) {
+        #expect(creatureAlignment.strings == expectedStrings)
+    }
+
+    @Test
+    func `strings returns empty set for special`() {
+        let creatureAlignment: Creature.Alignment = .special("lawful grumpy")
+        #expect(creatureAlignment.strings == [])
     }
 }

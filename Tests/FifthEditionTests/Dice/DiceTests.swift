@@ -564,44 +564,6 @@ struct DiceFormatStyleTests {
     }
 }
 
-struct DiceInitTests {
-    @Test
-    func `dice(_:count:) defaults to one die`() {
-        let dice = Dice.dice(.d4)
-        #expect(dice == .dice(.d4, count: .fixed(1)))
-    }
-
-    @Test
-    func `init(integerLiteral:) is a number`() {
-        let dice: Dice = 10
-        #expect(dice == .fixed(10))
-    }
-
-    @Test
-    func `init(_:) with raw die`() {
-        let dice = Dice(.d6)
-        #expect(dice == Dice.dice(.d6, count: 1))
-    }
-
-    @Test
-    func `init(_:count:)`() {
-        let dice = Dice(.d6, count: 4)
-        #expect(dice == Dice.dice(.d6, count: 4))
-    }
-
-    @Test
-    func `init(_:count:modifier:)`() {
-        let dice = Dice(.d6, count: 4, modifier: 10)
-        #expect(dice == Dice.dice(.d6, count: 4) + 10)
-    }
-
-    @Test
-    func `init(_:count:modifier:) with negative modifier`() {
-        let dice = Dice(.d6, count: 4, modifier: -10)
-        #expect(dice == Dice.dice(.d6, count: 4) - 10)
-    }
-}
-
 struct DiceInitStringTests {
     @Test
     func `init(string:) with count and die`() {
@@ -1029,6 +991,44 @@ struct DiceInitStringTests {
     ])
     func `init(string:) returns nil for malformed selection`(string: String) {
         #expect(Dice(string: string) == nil)
+    }
+}
+
+struct DiceInitTests {
+    @Test
+    func `dice(_:count:) defaults to one die`() {
+        let dice = Dice.dice(.d4)
+        #expect(dice == .dice(.d4, count: .fixed(1)))
+    }
+
+    @Test
+    func `init(integerLiteral:) is a number`() {
+        let dice: Dice = 10
+        #expect(dice == .fixed(10))
+    }
+
+    @Test
+    func `init(_:) with raw die`() {
+        let dice = Dice(.d6)
+        #expect(dice == Dice.dice(.d6, count: 1))
+    }
+
+    @Test
+    func `init(_:count:)`() {
+        let dice = Dice(.d6, count: 4)
+        #expect(dice == Dice.dice(.d6, count: 4))
+    }
+
+    @Test
+    func `init(_:count:modifier:)`() {
+        let dice = Dice(.d6, count: 4, modifier: 10)
+        #expect(dice == Dice.dice(.d6, count: 4) + 10)
+    }
+
+    @Test
+    func `init(_:count:modifier:) with negative modifier`() {
+        let dice = Dice(.d6, count: 4, modifier: -10)
+        #expect(dice == Dice.dice(.d6, count: 4) - 10)
     }
 }
 

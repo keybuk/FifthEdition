@@ -24,6 +24,379 @@ private func arguments(_ text: String) -> [String] {
     MarkupParser.Arguments(text).values
 }
 
+struct MarkupAttributeTests {
+    /// Returns the text of each run of the string, for comparing to where attributes are expected to change.
+    static func runTexts(_ string: AttributedString) -> [String] {
+        string.runs.map { String(string[$0.range].characters) }
+    }
+
+    @Test
+    func `plain text has no attributes`() throws {
+        let string = try parse("Just some text.")
+        #expect(string == AttributedString("Just some text."))
+    }
+
+    @Test
+    func `bold`() throws {
+        let string = try parse("a {@b bold} word")
+        var expected = AttributedString("a ")
+        var bold = AttributedString("bold")
+        bold.inlinePresentationIntent = .stronglyEmphasized
+        expected += bold
+        expected += AttributedString(" word")
+        #expect(string == expected)
+    }
+
+    @Test
+    func `italic`() throws {
+        let string = try parse("{@i italic}")
+        #expect(string.inlinePresentationIntent == .emphasized)
+    }
+
+    @Test
+    func `strikethrough`() throws {
+        let string = try parse("{@s strike}")
+        #expect(string.inlinePresentationIntent == .strikethrough)
+        #expect(string.textStyle == nil)
+    }
+
+    @Test
+    func `double strikethrough`() throws {
+        let string = try parse("{@s2 strike}")
+        #expect(string.inlinePresentationIntent == .strikethrough)
+        #expect(string.textStyle == .doubleStrikethrough)
+    }
+
+    @Test
+    func `code`() throws {
+        let string = try parse("{@code code}")
+        #expect(string.inlinePresentationIntent == .code)
+    }
+
+    static let expectedTextStyles: [(String, MarkupTextStyle)] = [
+        ("{@u text}", .underline),
+        ("{@u2 text}", .doubleUnderline),
+        ("{@sup text}", .superscript),
+        ("{@sub text}", .subscript),
+        ("{@kbd text}", .keyboard),
+        ("{@highlight text}", .highlight),
+        ("{@note text}", .note),
+        ("{@comic text}", .comic),
+        ("{@comicH1 text}", [.comic, .comicHeading1]),
+        ("{@comicH2 text}", [.comic, .comicHeading2]),
+        ("{@comicH3 text}", [.comic, .comicHeading3]),
+        ("{@comicH4 text}", [.comic, .comicHeading4]),
+        ("{@comicNote text}", [.comic, .comicNote]),
+        ("{@style text|small-caps}", .smallCaps),
+        ("{@style text|small-caps;small;capitalize;dnd-font}", [.smallCaps, .small, .capitalize, .dndFont]),
+        ("{@style text|large; muted}", [.large, .muted]),
+        ("{@u {@sup text}}", [.underline, .superscript]),
+    ]
+
+    @Test(arguments: expectedTextStyles)
+    func `text style`(markup: String, textStyle: MarkupTextStyle) throws {
+        let string = try parse(markup)
+        #expect(string.textStyle == textStyle)
+    }
+
+    @Test
+    func `note is italic`() throws {
+        let string = try parse("{@note text}")
+        #expect(string.inlinePresentationIntent == .emphasized)
+    }
+
+    @Test
+    func `nested styles combine`() throws {
+        let string = try parse("{@b bold {@i both} bold}")
+        #expect(Self.runTexts(string) == ["bold ", "both", " bold"])
+
+        let intents = string.runs.map(\.inlinePresentationIntent)
+        #expect(intents == [.stronglyEmphasized, [.stronglyEmphasized, .emphasized], .stronglyEmphasized])
+    }
+
+    @Test
+    func `nested tag keeps outer attributes`() throws {
+        let string = try parse("{@b {@dice 1d6} fire}")
+        #expect(Self.runTexts(string) == ["1d6", " fire"])
+        #expect(string.inlinePresentationIntent == .stronglyEmphasized)
+
+        let rolls = string.runs.map(\.roll)
+        #expect(rolls == [.dice(.dice(.dice(.d6)), name: nil), nil])
+    }
+
+    @Test
+    func `inner tag overrides outer`() throws {
+        let string = try parse("{@hit +3|{@hit 4} to hit}")
+        #expect(Self.runTexts(string) == ["+4", " to hit"])
+
+        let rolls = string.runs.map(\.roll)
+        #expect(rolls == [.hit(.modifier(4), name: nil), .hit(.modifier(3), name: nil)])
+    }
+
+    @Test
+    func `font`() throws {
+        let string = try parse("{@font ♥|Tarokka Suits}")
+        #expect(string.font == "Tarokka Suits")
+    }
+
+    @Test(arguments: [
+        ("{@color color|e40707}", "e40707"),
+        ("{@color ♥|#ff0000}", "ff0000"),
+        ("{@color color variable|--rgb-name}", "--rgb-name"),
+    ])
+    func `color`(markup: String, color: String) throws {
+        let string = try parse(markup)
+        #expect(string.color == color)
+    }
+
+    @Test
+    func `highlight color`() throws {
+        #expect(try parse("{@highlight text}").highlightColor == nil)
+        #expect(try parse("{@highlight text|ff0000}").highlightColor == "ff0000")
+    }
+
+    @Test(arguments: ["{@tip tooltip tags|a note}", "{@help tooltip tags|a note}"])
+    func `tooltip`(markup: String) throws {
+        let string = try parse(markup)
+        #expect(string.tooltip == "a note")
+    }
+
+    @Test
+    func `footnote`() throws {
+        let string = try parse("{@footnote text|This is the footnote.|Footnote 1, page 20}")
+        #expect(string.footnote == MarkupFootnote(text: "This is the footnote.", title: "Footnote 1, page 20"))
+    }
+
+    @Test
+    func `footnote without title`() throws {
+        let string = try parse("{@footnote text|This is the footnote.}")
+        #expect(string.footnote == MarkupFootnote(text: "This is the footnote."))
+    }
+
+    @Test(arguments: [
+        ("{@homebrew changes|modifications}", MarkupHomebrew(replacing: "modifications")),
+        ("{@homebrew additions}", MarkupHomebrew()),
+        ("{@homebrew |removals}", MarkupHomebrew(replacing: "removals")),
+    ])
+    func `homebrew`(markup: String, homebrew: MarkupHomebrew) throws {
+        let string = try parse(markup)
+        #expect(string.homebrew == homebrew)
+    }
+
+    @Test
+    func `unit`() throws {
+        let string = try parse("{@unit {=amount1/v}|egg|eggs}")
+        #expect(string.unit == MarkupUnit(amount: "{=amount1/v}", singular: "egg", plural: "eggs"))
+    }
+
+    @Test
+    func `variable`() throws {
+        let string = try parse("{=amount1/v} eggs")
+        #expect(Self.runTexts(string) == ["{=amount1/v}", " eggs"])
+
+        let variables = string.runs.map(\.variable)
+        #expect(variables == ["amount1/v", nil])
+    }
+
+    static let expectedLabels: [(String, MarkupLabel)] = [
+        ("{@atk mw,rw}", .attack("mw,rw")),
+        ("{@atkr m}", .attackRoll("m")),
+        ("{@actSave dex}", .savingThrow("dex")),
+        ("{@actSaveSuccess}", .success),
+        ("{@actSaveFail}", .failure(ordinal: nil)),
+        ("{@actSaveFail 2}", .failure(ordinal: "2")),
+        ("{@actSaveFailBy 5}", .failureBy("5")),
+        ("{@actSaveSuccessOrFail}", .failureOrSuccess),
+        ("{@actTrigger}", .trigger),
+        ("{@actResponse}", .response),
+    ]
+
+    @Test(arguments: expectedLabels)
+    func `label`(markup: String, label: MarkupLabel) throws {
+        let string = try parse(markup)
+        #expect(string.label == label)
+        #expect(string.inlinePresentationIntent == .emphasized)
+    }
+
+    @Test(arguments: [
+        ("{@h}", "Hit:", MarkupLabel.hit),
+        ("{@m}", "Miss:", MarkupLabel.miss),
+        ("{@hom}", "Hit or Miss:", MarkupLabel.hitOrMiss),
+    ])
+    func `label followed by space`(markup: String, text: String, label: MarkupLabel) throws {
+        let string = try parse(markup)
+        #expect(Self.runTexts(string) == [text, " "])
+
+        let labels = string.runs.map(\.label)
+        #expect(labels == [label, nil])
+
+        let intents = string.runs.map(\.inlinePresentationIntent)
+        #expect(intents == [.emphasized, nil])
+    }
+
+    @Test(arguments: [
+        ("{@dc 13}", MarkupDifficultyClass.value(13)),
+        ("{@dc 13|thirteen}", MarkupDifficultyClass.value(13)),
+        ("{@dc <$spell_dc__cha$>}", MarkupDifficultyClass.template("<$spell_dc__cha$>")),
+        ("{@dcYourSpellSave}", MarkupDifficultyClass.spellSave),
+    ])
+    func `difficulty class`(markup: String, difficultyClass: MarkupDifficultyClass) throws {
+        let string = try parse(markup)
+        #expect(string.difficultyClass == difficultyClass)
+    }
+
+    static let expectedRolls: [(String, MarkupRoll)] = [
+        ("{@dice 1d6}", .dice(.dice(.dice(.d6)), name: nil)),
+        ("{@dice 1d20+2|display text|rolled by name}", .dice(.dice(.dice(.d20) + 2), name: "rolled by name")),
+        ("{@dice d6;d8}", .dice(.alternatives([.dice(.d6), .dice(.d8)]), name: nil)),
+        ("{@dice 1d8 + 3 + summonSpellLevel}",
+         .dice(.dice(.dice(.d8) + 3 + .variable(.summonSpellLevel)), name: nil)),
+        ("{@dice 2d6 + #$prompt_number:title=Enter a Modifier$#}",
+         .dice(.dice(.dice(.d6, count: 2) + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier")))), name: nil)),
+        ("{@dice 1d<$die$>}", .dice(.template("1d<$die$>"), name: nil)),
+        ("{@autodice 2d10+2}", .autoDice(.dice(.dice(.d10, count: 2) + 2), name: nil)),
+        ("{@damage 2d6 + 3}", .damage(.dice(.dice(.d6, count: 2) + 3), name: nil, type: nil)),
+        ("{@damage 2d6|||fire}", .damage(.dice(.dice(.d6, count: 2)), name: nil, type: "fire")),
+        ("{@d20 -4}", .d20(.modifier(-4), name: nil)),
+        ("{@hit 5}", .hit(.modifier(5), name: nil)),
+        ("{@hit +5}", .hit(.modifier(5), name: nil)),
+        ("{@hit <$to_hit__str$>}", .hit(.special("<$to_hit__str$>"), name: nil)),
+        ("{@initiative 2}", .initiative(.modifier(2))),
+        ("{@chance 50}", .chance(50, name: nil, success: nil, failure: nil)),
+        ("{@chance 25|||Capsizes!|No effect}", .chance(25, name: nil, success: "Capsizes!", failure: "No effect")),
+        ("{@coinflip}", .coinFlip(name: nil, success: nil, failure: nil)),
+        ("{@coinflip display text|rollee name|success text|failure text}",
+         .coinFlip(name: "rollee name", success: "success text", failure: "failure text")),
+        ("{@recharge}", .recharge(6)),
+        ("{@recharge 5}", .recharge(5)),
+        ("{@recharge 4|m}", .recharge(4)),
+        ("{@ability str 20}", .abilityCheck(ability: .strength, score: 20, name: nil)),
+        ("{@savingThrow str 5}", .savingThrow(ability: .strength, modifier: .modifier(5), name: nil)),
+        ("{@skillCheck animal_handling 5}", .skillCheck(skill: .animalHandling, modifier: .modifier(5), name: nil)),
+        ("{@scaledice 2d6|1,3,5,7,9|1d6|psi|extra amount}",
+         .leveledDice(MarkupLeveledDice(base: .dice(.dice(.d6, count: 2)),
+                                        increment: .dice(.d6),
+                                        levels: [1, 3, 5, 7, 9],
+                                        mode: .psiPoints))),
+        ("{@scaledice 2d6;3d6|2-8,9|1d6}",
+         .leveledDice(MarkupLeveledDice(base: .alternatives([.dice(.d6, count: 2), .dice(.d6, count: 3)]),
+                                        increment: .dice(.d6),
+                                        levels: [2, 3, 4, 5, 6, 7, 8, 9],
+                                        mode: .spellSlot))),
+        ("{@scaledamage 1d10|1-7|1d10}",
+         .leveledDamage(MarkupLeveledDice(base: .dice(.dice(.d10)),
+                                          increment: .dice(.d10),
+                                          levels: [1, 2, 3, 4, 5, 6, 7],
+                                          mode: .spellSlot))),
+        ("{@scaledamage 50|6-9|10}",
+         .leveledDamage(MarkupLeveledDice(base: .dice(50), increment: 10, levels: [6, 7, 8, 9], mode: .spellSlot))),
+        ("{@hitYourSpellAttack}", .spellAttack),
+    ]
+
+    @Test(arguments: expectedRolls)
+    func `roll`(markup: String, roll: MarkupRoll) throws {
+        let string = try parse(markup)
+        #expect(string.roll == roll)
+    }
+
+    @Test(arguments: expectedRolls.map(\.1))
+    func `roll round-trips through JSON`(roll: MarkupRoll) throws {
+        let data = try JSONEncoder().encode(roll)
+        #expect(try JSONDecoder().decode(MarkupRoll.self, from: data) == roll)
+    }
+
+    @Test(arguments: [
+        ("{@link Discord|https://discord.gg/5etools}", "https://discord.gg/5etools"),
+        ("{@link https://5e.tools}", "https://5e.tools"),
+        ("{@link the website|5e.tools}", "http://5e.tools"),
+        ("{@link mail|mailto:nobody@example.com}", "mailto:nobody@example.com"),
+    ])
+    func `link`(markup: String, url: String) throws {
+        let string = try parse(markup)
+        #expect(string.link == URL(string: url))
+    }
+
+    static let expectedReferences: [(String, MarkupReference)] = [
+        ("{@spell fireball}", .content(.spell, name: "fireball", source: nil)),
+        ("{@spell fireball|XPHB|a ball of fire}", .content(.spell, name: "fireball", source: "XPHB")),
+        ("{@item armor of resistance||Chain mail of resistance|}",
+         .content(.item, name: "armor of resistance", source: nil)),
+        ("{@card Vizier|Deck of Many Things|DMG|the vizier}",
+         .card(name: "Vizier", set: "Deck of Many Things", source: "DMG")),
+        ("{@deity Corellon Larethian|Elven|MTF|Corellon}",
+         .deity(name: "Corellon Larethian", pantheon: "Elven", source: "MTF")),
+        ("{@class fighter}",
+         .characterClass(name: "fighter", source: nil, subclassName: nil, subclassSource: nil, feature: nil)),
+        ("{@class fighter|phb|Battle Master|Battle Master|phb|2-0}",
+         .characterClass(
+             name: "fighter",
+             source: "phb",
+             subclassName: "Battle Master",
+             subclassSource: "phb",
+             feature: "2-0",
+         )),
+        ("{@subclass Knowledge|Cleric|XPHB|FRHoF|Knowledge Domain}",
+         .subclass(name: "Knowledge", className: "Cleric", classSource: "XPHB", source: "FRHoF")),
+        ("{@subclassFluff Ancestral Guardian|Barbarian||XGE}",
+         .subclassFluff(name: "Ancestral Guardian", className: "Barbarian", classSource: nil, source: "XGE")),
+        ("{@classFeature Rage|Barbarian||1||optional display text}",
+         .classFeature(name: "Rage", className: "Barbarian", classSource: nil, level: 1, source: nil)),
+        ("{@subclassFeature Combat Superiority|Fighter|XPHB|Battle Master|XPHB|3|XPHB|Superiority Die}",
+         .subclassFeature(
+             name: "Combat Superiority",
+             className: "Fighter",
+             classSource: "XPHB",
+             subclassName: "Battle Master",
+             subclassSource: "XPHB",
+             level: 3,
+             source: "XPHB",
+         )),
+        ("{@quickref Cover||3||total cover}", .quickReference(name: "Cover", source: nil, chapter: 3, header: nil)),
+        ("{@book Dungeon Master's Guide|DMG|7|Random Magic Items}",
+         .book(id: "DMG", chapter: 7, section: "Random Magic Items", index: nil)),
+        ("{@book Dungeon Master's Guide|DMG}", .book(id: "DMG", chapter: nil, section: nil, index: nil)),
+        ("{@adventure display text|CoS|3|Treasure|1}",
+         .adventure(id: "CoS", chapter: 3, section: "Treasure", index: 1)),
+        ("{@area 2|018|x}", .area(id: "018")),
+        ("{@filter Warlock Spells|spells|level=1;2|class=Warlock}",
+         .filter(page: "spells", filters: ["level=1;2", "class=Warlock"])),
+        ("{@5etools feat|feats.html}", .page(path: "feats.html", hash: nil)),
+        ("{@5etoolsImg Players Handbook Cover|covers/PHB.webp}", .image(path: "covers/PHB.webp")),
+        ("{@5etoolsAudio Saltmarsh Shanty|adventure/GoS/saltmarsh-shanty.opus}",
+         .audio(path: "adventure/GoS/saltmarsh-shanty.opus")),
+        ("{@loader Tome of Beasts|creature/Kobold Press; Tome of Beasts.json}",
+         .loader(path: "creature/Kobold Press; Tome of Beasts.json", mode: nil)),
+        ("{@loader UA: When Armies Clash|collection/Unearthed Arcana - When Armies Clash.json|prerelease}",
+         .loader(path: "collection/Unearthed Arcana - When Armies Clash.json", mode: "prerelease")),
+    ]
+
+    @Test(arguments: expectedReferences)
+    func `reference`(markup: String, reference: MarkupReference) throws {
+        let string = try parse(markup)
+        #expect(string.reference == reference)
+    }
+
+    @Test(arguments: expectedReferences.map(\.1) + [
+        .adventure(id: "LMoP", chapter: 2, section: "Cragmaw Hideout", index: nil),
+        .characterClass(name: "Fighter", source: "XPHB", subclassName: "Champion", subclassSource: nil, feature: nil),
+        .filter(page: "spells", filters: ["level=1;2", "class=wizard"]),
+        .quickReference(name: "Cover", source: nil, chapter: 3, header: nil),
+    ])
+    func `reference round-trips through JSON`(reference: MarkupReference) throws {
+        let data = try JSONEncoder().encode(reference)
+        #expect(try JSONDecoder().decode(MarkupReference.self, from: data) == reference)
+    }
+
+    @Test
+    func `reference applies only to its text`() throws {
+        let string = try parse("Cast {@spell fireball|XPHB} now.")
+        #expect(Self.runTexts(string) == ["Cast ", "fireball", " now."])
+
+        let references = string.runs.map(\.reference)
+        #expect(references == [nil, .content(.spell, name: "fireball", source: "XPHB"), nil])
+    }
+}
+
 struct MarkupSplitTests {
     @Test
     func `text without tags`() {
@@ -407,378 +780,5 @@ struct MarkupTextTests {
         #expect(throws: MarkupError.invalidDice("coin toss")) {
             try parse("a {@dice coin toss}")
         }
-    }
-}
-
-struct MarkupAttributeTests {
-    /// Returns the text of each run of the string, for comparing to where attributes are expected to change.
-    static func runTexts(_ string: AttributedString) -> [String] {
-        string.runs.map { String(string[$0.range].characters) }
-    }
-
-    @Test
-    func `plain text has no attributes`() throws {
-        let string = try parse("Just some text.")
-        #expect(string == AttributedString("Just some text."))
-    }
-
-    @Test
-    func `bold`() throws {
-        let string = try parse("a {@b bold} word")
-        var expected = AttributedString("a ")
-        var bold = AttributedString("bold")
-        bold.inlinePresentationIntent = .stronglyEmphasized
-        expected += bold
-        expected += AttributedString(" word")
-        #expect(string == expected)
-    }
-
-    @Test
-    func `italic`() throws {
-        let string = try parse("{@i italic}")
-        #expect(string.inlinePresentationIntent == .emphasized)
-    }
-
-    @Test
-    func `strikethrough`() throws {
-        let string = try parse("{@s strike}")
-        #expect(string.inlinePresentationIntent == .strikethrough)
-        #expect(string.textStyle == nil)
-    }
-
-    @Test
-    func `double strikethrough`() throws {
-        let string = try parse("{@s2 strike}")
-        #expect(string.inlinePresentationIntent == .strikethrough)
-        #expect(string.textStyle == .doubleStrikethrough)
-    }
-
-    @Test
-    func `code`() throws {
-        let string = try parse("{@code code}")
-        #expect(string.inlinePresentationIntent == .code)
-    }
-
-    static let expectedTextStyles: [(String, MarkupTextStyle)] = [
-        ("{@u text}", .underline),
-        ("{@u2 text}", .doubleUnderline),
-        ("{@sup text}", .superscript),
-        ("{@sub text}", .subscript),
-        ("{@kbd text}", .keyboard),
-        ("{@highlight text}", .highlight),
-        ("{@note text}", .note),
-        ("{@comic text}", .comic),
-        ("{@comicH1 text}", [.comic, .comicHeading1]),
-        ("{@comicH2 text}", [.comic, .comicHeading2]),
-        ("{@comicH3 text}", [.comic, .comicHeading3]),
-        ("{@comicH4 text}", [.comic, .comicHeading4]),
-        ("{@comicNote text}", [.comic, .comicNote]),
-        ("{@style text|small-caps}", .smallCaps),
-        ("{@style text|small-caps;small;capitalize;dnd-font}", [.smallCaps, .small, .capitalize, .dndFont]),
-        ("{@style text|large; muted}", [.large, .muted]),
-        ("{@u {@sup text}}", [.underline, .superscript]),
-    ]
-
-    @Test(arguments: expectedTextStyles)
-    func `text style`(markup: String, textStyle: MarkupTextStyle) throws {
-        let string = try parse(markup)
-        #expect(string.textStyle == textStyle)
-    }
-
-    @Test
-    func `note is italic`() throws {
-        let string = try parse("{@note text}")
-        #expect(string.inlinePresentationIntent == .emphasized)
-    }
-
-    @Test
-    func `nested styles combine`() throws {
-        let string = try parse("{@b bold {@i both} bold}")
-        #expect(Self.runTexts(string) == ["bold ", "both", " bold"])
-
-        let intents = string.runs.map(\.inlinePresentationIntent)
-        #expect(intents == [.stronglyEmphasized, [.stronglyEmphasized, .emphasized], .stronglyEmphasized])
-    }
-
-    @Test
-    func `nested tag keeps outer attributes`() throws {
-        let string = try parse("{@b {@dice 1d6} fire}")
-        #expect(Self.runTexts(string) == ["1d6", " fire"])
-        #expect(string.inlinePresentationIntent == .stronglyEmphasized)
-
-        let rolls = string.runs.map(\.roll)
-        #expect(rolls == [.dice(.dice(.dice(.d6)), name: nil), nil])
-    }
-
-    @Test
-    func `inner tag overrides outer`() throws {
-        let string = try parse("{@hit +3|{@hit 4} to hit}")
-        #expect(Self.runTexts(string) == ["+4", " to hit"])
-
-        let rolls = string.runs.map(\.roll)
-        #expect(rolls == [.hit(.modifier(4), name: nil), .hit(.modifier(3), name: nil)])
-    }
-
-    @Test
-    func `font`() throws {
-        let string = try parse("{@font ♥|Tarokka Suits}")
-        #expect(string.font == "Tarokka Suits")
-    }
-
-    @Test(arguments: [
-        ("{@color color|e40707}", "e40707"),
-        ("{@color ♥|#ff0000}", "ff0000"),
-        ("{@color color variable|--rgb-name}", "--rgb-name"),
-    ])
-    func `color`(markup: String, color: String) throws {
-        let string = try parse(markup)
-        #expect(string.color == color)
-    }
-
-    @Test
-    func `highlight color`() throws {
-        #expect(try parse("{@highlight text}").highlightColor == nil)
-        #expect(try parse("{@highlight text|ff0000}").highlightColor == "ff0000")
-    }
-
-    @Test(arguments: ["{@tip tooltip tags|a note}", "{@help tooltip tags|a note}"])
-    func `tooltip`(markup: String) throws {
-        let string = try parse(markup)
-        #expect(string.tooltip == "a note")
-    }
-
-    @Test
-    func `footnote`() throws {
-        let string = try parse("{@footnote text|This is the footnote.|Footnote 1, page 20}")
-        #expect(string.footnote == MarkupFootnote(text: "This is the footnote.", title: "Footnote 1, page 20"))
-    }
-
-    @Test
-    func `footnote without title`() throws {
-        let string = try parse("{@footnote text|This is the footnote.}")
-        #expect(string.footnote == MarkupFootnote(text: "This is the footnote."))
-    }
-
-    @Test(arguments: [
-        ("{@homebrew changes|modifications}", MarkupHomebrew(replacing: "modifications")),
-        ("{@homebrew additions}", MarkupHomebrew()),
-        ("{@homebrew |removals}", MarkupHomebrew(replacing: "removals")),
-    ])
-    func `homebrew`(markup: String, homebrew: MarkupHomebrew) throws {
-        let string = try parse(markup)
-        #expect(string.homebrew == homebrew)
-    }
-
-    @Test
-    func `unit`() throws {
-        let string = try parse("{@unit {=amount1/v}|egg|eggs}")
-        #expect(string.unit == MarkupUnit(amount: "{=amount1/v}", singular: "egg", plural: "eggs"))
-    }
-
-    @Test
-    func `variable`() throws {
-        let string = try parse("{=amount1/v} eggs")
-        #expect(Self.runTexts(string) == ["{=amount1/v}", " eggs"])
-
-        let variables = string.runs.map(\.variable)
-        #expect(variables == ["amount1/v", nil])
-    }
-
-    static let expectedLabels: [(String, MarkupLabel)] = [
-        ("{@atk mw,rw}", .attack("mw,rw")),
-        ("{@atkr m}", .attackRoll("m")),
-        ("{@actSave dex}", .savingThrow("dex")),
-        ("{@actSaveSuccess}", .success),
-        ("{@actSaveFail}", .failure(ordinal: nil)),
-        ("{@actSaveFail 2}", .failure(ordinal: "2")),
-        ("{@actSaveFailBy 5}", .failureBy("5")),
-        ("{@actSaveSuccessOrFail}", .failureOrSuccess),
-        ("{@actTrigger}", .trigger),
-        ("{@actResponse}", .response),
-    ]
-
-    @Test(arguments: expectedLabels)
-    func `label`(markup: String, label: MarkupLabel) throws {
-        let string = try parse(markup)
-        #expect(string.label == label)
-        #expect(string.inlinePresentationIntent == .emphasized)
-    }
-
-    @Test(arguments: [
-        ("{@h}", "Hit:", MarkupLabel.hit),
-        ("{@m}", "Miss:", MarkupLabel.miss),
-        ("{@hom}", "Hit or Miss:", MarkupLabel.hitOrMiss),
-    ])
-    func `label followed by space`(markup: String, text: String, label: MarkupLabel) throws {
-        let string = try parse(markup)
-        #expect(Self.runTexts(string) == [text, " "])
-
-        let labels = string.runs.map(\.label)
-        #expect(labels == [label, nil])
-
-        let intents = string.runs.map(\.inlinePresentationIntent)
-        #expect(intents == [.emphasized, nil])
-    }
-
-    @Test(arguments: [
-        ("{@dc 13}", MarkupDifficultyClass.value(13)),
-        ("{@dc 13|thirteen}", MarkupDifficultyClass.value(13)),
-        ("{@dc <$spell_dc__cha$>}", MarkupDifficultyClass.template("<$spell_dc__cha$>")),
-        ("{@dcYourSpellSave}", MarkupDifficultyClass.spellSave),
-    ])
-    func `difficulty class`(markup: String, difficultyClass: MarkupDifficultyClass) throws {
-        let string = try parse(markup)
-        #expect(string.difficultyClass == difficultyClass)
-    }
-
-    static let expectedRolls: [(String, MarkupRoll)] = [
-        ("{@dice 1d6}", .dice(.dice(.dice(.d6)), name: nil)),
-        ("{@dice 1d20+2|display text|rolled by name}", .dice(.dice(.dice(.d20) + 2), name: "rolled by name")),
-        ("{@dice d6;d8}", .dice(.alternatives([.dice(.d6), .dice(.d8)]), name: nil)),
-        ("{@dice 1d8 + 3 + summonSpellLevel}",
-         .dice(.dice(.dice(.d8) + 3 + .variable(.summonSpellLevel)), name: nil)),
-        ("{@dice 2d6 + #$prompt_number:title=Enter a Modifier$#}",
-         .dice(.dice(.dice(.d6, count: 2) + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier")))), name: nil)),
-        ("{@dice 1d<$die$>}", .dice(.template("1d<$die$>"), name: nil)),
-        ("{@autodice 2d10+2}", .autoDice(.dice(.dice(.d10, count: 2) + 2), name: nil)),
-        ("{@damage 2d6 + 3}", .damage(.dice(.dice(.d6, count: 2) + 3), name: nil, type: nil)),
-        ("{@damage 2d6|||fire}", .damage(.dice(.dice(.d6, count: 2)), name: nil, type: "fire")),
-        ("{@d20 -4}", .d20(.modifier(-4), name: nil)),
-        ("{@hit 5}", .hit(.modifier(5), name: nil)),
-        ("{@hit +5}", .hit(.modifier(5), name: nil)),
-        ("{@hit <$to_hit__str$>}", .hit(.special("<$to_hit__str$>"), name: nil)),
-        ("{@initiative 2}", .initiative(.modifier(2))),
-        ("{@chance 50}", .chance(50, name: nil, success: nil, failure: nil)),
-        ("{@chance 25|||Capsizes!|No effect}", .chance(25, name: nil, success: "Capsizes!", failure: "No effect")),
-        ("{@coinflip}", .coinFlip(name: nil, success: nil, failure: nil)),
-        ("{@coinflip display text|rollee name|success text|failure text}",
-         .coinFlip(name: "rollee name", success: "success text", failure: "failure text")),
-        ("{@recharge}", .recharge(6)),
-        ("{@recharge 5}", .recharge(5)),
-        ("{@recharge 4|m}", .recharge(4)),
-        ("{@ability str 20}", .abilityCheck(ability: .strength, score: 20, name: nil)),
-        ("{@savingThrow str 5}", .savingThrow(ability: .strength, modifier: .modifier(5), name: nil)),
-        ("{@skillCheck animal_handling 5}", .skillCheck(skill: .animalHandling, modifier: .modifier(5), name: nil)),
-        ("{@scaledice 2d6|1,3,5,7,9|1d6|psi|extra amount}",
-         .leveledDice(MarkupLeveledDice(base: .dice(.dice(.d6, count: 2)),
-                                        increment: .dice(.d6),
-                                        levels: [1, 3, 5, 7, 9],
-                                        mode: .psiPoints))),
-        ("{@scaledice 2d6;3d6|2-8,9|1d6}",
-         .leveledDice(MarkupLeveledDice(base: .alternatives([.dice(.d6, count: 2), .dice(.d6, count: 3)]),
-                                        increment: .dice(.d6),
-                                        levels: [2, 3, 4, 5, 6, 7, 8, 9],
-                                        mode: .spellSlot))),
-        ("{@scaledamage 1d10|1-7|1d10}",
-         .leveledDamage(MarkupLeveledDice(base: .dice(.dice(.d10)),
-                                          increment: .dice(.d10),
-                                          levels: [1, 2, 3, 4, 5, 6, 7],
-                                          mode: .spellSlot))),
-        ("{@scaledamage 50|6-9|10}",
-         .leveledDamage(MarkupLeveledDice(base: .dice(50), increment: 10, levels: [6, 7, 8, 9], mode: .spellSlot))),
-        ("{@hitYourSpellAttack}", .spellAttack),
-    ]
-
-    @Test(arguments: expectedRolls)
-    func `roll`(markup: String, roll: MarkupRoll) throws {
-        let string = try parse(markup)
-        #expect(string.roll == roll)
-    }
-
-    @Test(arguments: expectedRolls.map(\.1))
-    func `roll round-trips through JSON`(roll: MarkupRoll) throws {
-        let data = try JSONEncoder().encode(roll)
-        #expect(try JSONDecoder().decode(MarkupRoll.self, from: data) == roll)
-    }
-
-    @Test(arguments: [
-        ("{@link Discord|https://discord.gg/5etools}", "https://discord.gg/5etools"),
-        ("{@link https://5e.tools}", "https://5e.tools"),
-        ("{@link the website|5e.tools}", "http://5e.tools"),
-        ("{@link mail|mailto:nobody@example.com}", "mailto:nobody@example.com"),
-    ])
-    func `link`(markup: String, url: String) throws {
-        let string = try parse(markup)
-        #expect(string.link == URL(string: url))
-    }
-
-    static let expectedReferences: [(String, MarkupReference)] = [
-        ("{@spell fireball}", .content(.spell, name: "fireball", source: nil)),
-        ("{@spell fireball|XPHB|a ball of fire}", .content(.spell, name: "fireball", source: "XPHB")),
-        ("{@item armor of resistance||Chain mail of resistance|}",
-         .content(.item, name: "armor of resistance", source: nil)),
-        ("{@card Vizier|Deck of Many Things|DMG|the vizier}",
-         .card(name: "Vizier", set: "Deck of Many Things", source: "DMG")),
-        ("{@deity Corellon Larethian|Elven|MTF|Corellon}",
-         .deity(name: "Corellon Larethian", pantheon: "Elven", source: "MTF")),
-        ("{@class fighter}",
-         .characterClass(name: "fighter", source: nil, subclassName: nil, subclassSource: nil, feature: nil)),
-        ("{@class fighter|phb|Battle Master|Battle Master|phb|2-0}",
-         .characterClass(
-             name: "fighter",
-             source: "phb",
-             subclassName: "Battle Master",
-             subclassSource: "phb",
-             feature: "2-0",
-         )),
-        ("{@subclass Knowledge|Cleric|XPHB|FRHoF|Knowledge Domain}",
-         .subclass(name: "Knowledge", className: "Cleric", classSource: "XPHB", source: "FRHoF")),
-        ("{@subclassFluff Ancestral Guardian|Barbarian||XGE}",
-         .subclassFluff(name: "Ancestral Guardian", className: "Barbarian", classSource: nil, source: "XGE")),
-        ("{@classFeature Rage|Barbarian||1||optional display text}",
-         .classFeature(name: "Rage", className: "Barbarian", classSource: nil, level: 1, source: nil)),
-        ("{@subclassFeature Combat Superiority|Fighter|XPHB|Battle Master|XPHB|3|XPHB|Superiority Die}",
-         .subclassFeature(
-             name: "Combat Superiority",
-             className: "Fighter",
-             classSource: "XPHB",
-             subclassName: "Battle Master",
-             subclassSource: "XPHB",
-             level: 3,
-             source: "XPHB",
-         )),
-        ("{@quickref Cover||3||total cover}", .quickReference(name: "Cover", source: nil, chapter: 3, header: nil)),
-        ("{@book Dungeon Master's Guide|DMG|7|Random Magic Items}",
-         .book(id: "DMG", chapter: 7, section: "Random Magic Items", index: nil)),
-        ("{@book Dungeon Master's Guide|DMG}", .book(id: "DMG", chapter: nil, section: nil, index: nil)),
-        ("{@adventure display text|CoS|3|Treasure|1}",
-         .adventure(id: "CoS", chapter: 3, section: "Treasure", index: 1)),
-        ("{@area 2|018|x}", .area(id: "018")),
-        ("{@filter Warlock Spells|spells|level=1;2|class=Warlock}",
-         .filter(page: "spells", filters: ["level=1;2", "class=Warlock"])),
-        ("{@5etools feat|feats.html}", .page(path: "feats.html", hash: nil)),
-        ("{@5etoolsImg Players Handbook Cover|covers/PHB.webp}", .image(path: "covers/PHB.webp")),
-        ("{@5etoolsAudio Saltmarsh Shanty|adventure/GoS/saltmarsh-shanty.opus}",
-         .audio(path: "adventure/GoS/saltmarsh-shanty.opus")),
-        ("{@loader Tome of Beasts|creature/Kobold Press; Tome of Beasts.json}",
-         .loader(path: "creature/Kobold Press; Tome of Beasts.json", mode: nil)),
-        ("{@loader UA: When Armies Clash|collection/Unearthed Arcana - When Armies Clash.json|prerelease}",
-         .loader(path: "collection/Unearthed Arcana - When Armies Clash.json", mode: "prerelease")),
-    ]
-
-    @Test(arguments: expectedReferences)
-    func `reference`(markup: String, reference: MarkupReference) throws {
-        let string = try parse(markup)
-        #expect(string.reference == reference)
-    }
-
-    @Test(arguments: expectedReferences.map(\.1) + [
-        .adventure(id: "LMoP", chapter: 2, section: "Cragmaw Hideout", index: nil),
-        .characterClass(name: "Fighter", source: "XPHB", subclassName: "Champion", subclassSource: nil, feature: nil),
-        .filter(page: "spells", filters: ["level=1;2", "class=wizard"]),
-        .quickReference(name: "Cover", source: nil, chapter: 3, header: nil),
-    ])
-    func `reference round-trips through JSON`(reference: MarkupReference) throws {
-        let data = try JSONEncoder().encode(reference)
-        #expect(try JSONDecoder().decode(MarkupReference.self, from: data) == reference)
-    }
-
-    @Test
-    func `reference applies only to its text`() throws {
-        let string = try parse("Cast {@spell fireball|XPHB} now.")
-        #expect(Self.runTexts(string) == ["Cast ", "fireball", " now."])
-
-        let references = string.runs.map(\.reference)
-        #expect(references == [nil, .content(.spell, name: "fireball", source: "XPHB"), nil])
     }
 }

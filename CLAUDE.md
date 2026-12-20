@@ -494,8 +494,9 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
 
 ## Tests
 
-- Swift Testing, one `struct` suite per area, sorted alphabetically within a file. Inline JSON fixtures. No helper
-  enum when a suite can hold the shared statics.
+- Swift Testing, one `struct` suite per area. Suites are sorted alphabetically within a file; the tests inside a suite
+  keep the logical order they were written in. Inline JSON fixtures. No helper enum when a suite can hold the shared
+  statics.
 - Build `Dice` fixtures in operator form, `.dice(.d6, count: 2) + 4`, except in tests of an `init`.
 - `Set` properties encode in no particular order; `testCodable` compares normalized JSON for that reason.
 - Coding tests use `testCodable(json:value:)`; don't repeat a long JSON as `encodedJson:`. Fix the input to the canonical

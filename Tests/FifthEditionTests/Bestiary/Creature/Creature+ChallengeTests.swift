@@ -111,6 +111,182 @@ struct CreatureChallengeCodableTests {
     }
 }
 
+struct CreatureChallengeEncounterFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `challengeEncounter() formats xp from rating`() {
+        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15))
+
+        let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "13,000")
+
+        let attributed = formatter.attributed.format(encounter)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.challengeEncounter == encounter)
+    }
+
+    @Test
+    func `challengeEncounter(width) formats cr and default xp`() throws {
+        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15))
+
+        let formatter = Creature.Challenge.Encounter.FormatStyle(width: .wide).locale(Self.locale)
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "15 (13,000 XP)")
+
+        let attributed = formatter.attributed.format(encounter)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.challengeEncounter == encounter)
+
+        var range = try #require(attributed.range(of: "15"))
+        #expect(attributed[range].challengeRating == .cr(15))
+
+        range = try #require(attributed.range(of: "13,000"))
+        #expect(attributed[range].experiencePoints == .xp(13000))
+    }
+
+    @Test
+    func `challengeEncounter() formats xp from encounter`() {
+        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15), experiencePoints: .xp(13500))
+
+        let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "13,500")
+
+        let attributed = formatter.attributed.format(encounter)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.challengeEncounter == encounter)
+        #expect(attributed.experiencePoints == encounter.experiencePoints)
+    }
+
+    @Test
+    func `challengeEncounter(width:) formats cr and xp from encounter`() throws {
+        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15), experiencePoints: .xp(13500))
+
+        let formatter = Creature.Challenge.Encounter.FormatStyle(width: .wide).locale(Self.locale)
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "15 (13,500 XP)")
+
+        let attributed = formatter.attributed.format(encounter)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.challengeEncounter == encounter)
+
+        var range = try #require(attributed.range(of: "15"))
+        #expect(attributed[range].challengeRating == .cr(15))
+
+        range = try #require(attributed.range(of: "13,500"))
+        #expect(attributed[range].experiencePoints == .xp(13500))
+    }
+
+    @Test
+    func `challengeEncounter() formats special cr when no xp`() {
+        let encounter = Creature.Challenge.Encounter(challengeRating: .special("equal to your pb"))
+
+        let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "equal to your pb")
+
+        let attributed = formatter.attributed.format(encounter)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.challengeEncounter == encounter)
+        #expect(attributed.challengeRating == .special("equal to your pb"))
+    }
+
+    @Test
+    func `challengeEncounter() formats xp from rating over special cr`() {
+        let encounter = Creature.Challenge.Encounter(
+            challengeRating: .special("equal to your pb"),
+            experiencePoints: 150,
+        )
+
+        let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "150")
+
+        let attributed = formatter.attributed.format(encounter)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.challengeEncounter == encounter)
+        #expect(attributed.experiencePoints == .xp(150))
+    }
+
+    @Test
+    func `challengeRating(width:) formats special cr with no xp`() {
+        let encounter = Creature.Challenge.Encounter(challengeRating: .special("equal to your pb"))
+
+        let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "equal to your pb")
+
+        let attributed = formatter.attributed.format(encounter)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.challengeEncounter == encounter)
+        #expect(attributed.challengeRating == .special("equal to your pb"))
+    }
+
+    @Test
+    func `challengeRating(width:) formats special cr and xp from rating`() throws {
+        let encounter = Creature.Challenge.Encounter(
+            challengeRating: .special("equal to your pb"),
+            experiencePoints: .xp(150),
+        )
+
+        let formatter = Creature.Challenge.Encounter.FormatStyle(width: .wide).locale(Self.locale)
+        let formatted = formatter.format(encounter)
+        #expect(formatted == "equal to your pb (150 XP)")
+
+        let attributed = formatter.attributed.format(encounter)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.creature.challengeEncounter == encounter)
+
+        var range = try #require(attributed.range(of: "equal to your pb"))
+        #expect(attributed[range].challengeRating == .special("equal to your pb"))
+
+        range = try #require(attributed.range(of: "150"))
+        #expect(attributed[range].experiencePoints == .xp(150))
+    }
+}
+
+struct CreatureChallengeEncounterInitTests {
+    @Test
+    func `init(challengeRating:) sets challenge rating`() {
+        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15))
+        #expect(encounter.challengeRating == .cr(15))
+    }
+
+    @Test
+    func `init(challengeRating:experiencePoints:) sets challenge rating and experience points`() {
+        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15),
+                                                     experiencePoints: .xp(13500))
+        #expect(encounter.challengeRating == .cr(15))
+        #expect(encounter.experiencePoints == .xp(13500))
+    }
+
+    @Test
+    func `init(experiencePoints:) sets experience points`() {
+        let encounter = Creature.Challenge.Encounter(experiencePoints: .xp(13000))
+        #expect(encounter.experiencePoints == .xp(13000))
+    }
+
+    @Test
+    func `init(integerLiteral:) sets challenge rating`() {
+        let encounter: Creature.Challenge.Encounter = 15
+        #expect(encounter.challengeRating == .cr(15))
+    }
+
+    @Test
+    func `init(integerLiteral:) sets experience points`() {
+        let encounter: Creature.Challenge.Encounter = 150
+        #expect(encounter.experiencePoints == .xp(150))
+    }
+
+    @Test
+    func `init(stringLiteral:) sets challenge rating special`() {
+        let encounter: Creature.Challenge.Encounter = "equal to your pb"
+        #expect(encounter.challengeRating == .special("equal to your pb"))
+    }
+}
+
 struct CreatureChallengeFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
@@ -378,181 +554,5 @@ struct CreatureChallengeInitTests {
     func `init(stringLiteral:) sets encounter special`() {
         let challenge: Creature.Challenge = "equal to your level"
         #expect(challenge.encounter?.challengeRating == .special("equal to your level"))
-    }
-}
-
-struct CreatureChallengeEncounterFormatStyleTests {
-    static let locale = Locale(identifier: "en_US")
-
-    @Test
-    func `challengeEncounter() formats xp from rating`() {
-        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15))
-
-        let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
-        let formatted = formatter.format(encounter)
-        #expect(formatted == "13,000")
-
-        let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.challengeEncounter == encounter)
-    }
-
-    @Test
-    func `challengeEncounter(width) formats cr and default xp`() throws {
-        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15))
-
-        let formatter = Creature.Challenge.Encounter.FormatStyle(width: .wide).locale(Self.locale)
-        let formatted = formatter.format(encounter)
-        #expect(formatted == "15 (13,000 XP)")
-
-        let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.challengeEncounter == encounter)
-
-        var range = try #require(attributed.range(of: "15"))
-        #expect(attributed[range].challengeRating == .cr(15))
-
-        range = try #require(attributed.range(of: "13,000"))
-        #expect(attributed[range].experiencePoints == .xp(13000))
-    }
-
-    @Test
-    func `challengeEncounter() formats xp from encounter`() {
-        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15), experiencePoints: .xp(13500))
-
-        let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
-        let formatted = formatter.format(encounter)
-        #expect(formatted == "13,500")
-
-        let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.challengeEncounter == encounter)
-        #expect(attributed.experiencePoints == encounter.experiencePoints)
-    }
-
-    @Test
-    func `challengeEncounter(width:) formats cr and xp from encounter`() throws {
-        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15), experiencePoints: .xp(13500))
-
-        let formatter = Creature.Challenge.Encounter.FormatStyle(width: .wide).locale(Self.locale)
-        let formatted = formatter.format(encounter)
-        #expect(formatted == "15 (13,500 XP)")
-
-        let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.challengeEncounter == encounter)
-
-        var range = try #require(attributed.range(of: "15"))
-        #expect(attributed[range].challengeRating == .cr(15))
-
-        range = try #require(attributed.range(of: "13,500"))
-        #expect(attributed[range].experiencePoints == .xp(13500))
-    }
-
-    @Test
-    func `challengeEncounter() formats special cr when no xp`() {
-        let encounter = Creature.Challenge.Encounter(challengeRating: .special("equal to your pb"))
-
-        let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
-        let formatted = formatter.format(encounter)
-        #expect(formatted == "equal to your pb")
-
-        let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.challengeEncounter == encounter)
-        #expect(attributed.challengeRating == .special("equal to your pb"))
-    }
-
-    @Test
-    func `challengeEncounter() formats xp from rating over special cr`() {
-        let encounter = Creature.Challenge.Encounter(
-            challengeRating: .special("equal to your pb"),
-            experiencePoints: 150,
-        )
-
-        let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
-        let formatted = formatter.format(encounter)
-        #expect(formatted == "150")
-
-        let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.challengeEncounter == encounter)
-        #expect(attributed.experiencePoints == .xp(150))
-    }
-
-    @Test
-    func `challengeRating(width:) formats special cr with no xp`() {
-        let encounter = Creature.Challenge.Encounter(challengeRating: .special("equal to your pb"))
-
-        let formatter = Creature.Challenge.Encounter.FormatStyle().locale(Self.locale)
-        let formatted = formatter.format(encounter)
-        #expect(formatted == "equal to your pb")
-
-        let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.challengeEncounter == encounter)
-        #expect(attributed.challengeRating == .special("equal to your pb"))
-    }
-
-    @Test
-    func `challengeRating(width:) formats special cr and xp from rating`() throws {
-        let encounter = Creature.Challenge.Encounter(
-            challengeRating: .special("equal to your pb"),
-            experiencePoints: .xp(150),
-        )
-
-        let formatter = Creature.Challenge.Encounter.FormatStyle(width: .wide).locale(Self.locale)
-        let formatted = formatter.format(encounter)
-        #expect(formatted == "equal to your pb (150 XP)")
-
-        let attributed = formatter.attributed.format(encounter)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.challengeEncounter == encounter)
-
-        var range = try #require(attributed.range(of: "equal to your pb"))
-        #expect(attributed[range].challengeRating == .special("equal to your pb"))
-
-        range = try #require(attributed.range(of: "150"))
-        #expect(attributed[range].experiencePoints == .xp(150))
-    }
-}
-
-struct CreatureChallengeEncounterInitTests {
-    @Test
-    func `init(challengeRating:) sets challenge rating`() {
-        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15))
-        #expect(encounter.challengeRating == .cr(15))
-    }
-
-    @Test
-    func `init(challengeRating:experiencePoints:) sets challenge rating and experience points`() {
-        let encounter = Creature.Challenge.Encounter(challengeRating: .cr(15),
-                                                     experiencePoints: .xp(13500))
-        #expect(encounter.challengeRating == .cr(15))
-        #expect(encounter.experiencePoints == .xp(13500))
-    }
-
-    @Test
-    func `init(experiencePoints:) sets experience points`() {
-        let encounter = Creature.Challenge.Encounter(experiencePoints: .xp(13000))
-        #expect(encounter.experiencePoints == .xp(13000))
-    }
-
-    @Test
-    func `init(integerLiteral:) sets challenge rating`() {
-        let encounter: Creature.Challenge.Encounter = 15
-        #expect(encounter.challengeRating == .cr(15))
-    }
-
-    @Test
-    func `init(integerLiteral:) sets experience points`() {
-        let encounter: Creature.Challenge.Encounter = 150
-        #expect(encounter.experiencePoints == .xp(150))
-    }
-
-    @Test
-    func `init(stringLiteral:) sets challenge rating special`() {
-        let encounter: Creature.Challenge.Encounter = "equal to your pb"
-        #expect(encounter.challengeRating == .special("equal to your pb"))
     }
 }
