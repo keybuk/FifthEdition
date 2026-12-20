@@ -78,10 +78,12 @@ public protocol MarkupStyle: Sendable {
 ///
 /// A tap on the link of a reference performs the action set with ``SwiftUICore/View/onOpenReference(perform:)``,
 /// and a tap on the link of a roll performs the action set with ``SwiftUICore/View/onRoll(perform:)``.
-public struct DefaultMarkupStyle: MarkupStyle {
+public struct DefaultMarkupStyle {
     /// Creates the default markup style.
     public init() {}
+}
 
+extension DefaultMarkupStyle: MarkupStyle {
     /// Resolves the attributes of parsed markup into those that SwiftUI displays.
     /// - Parameter markup: Attributed string with the attributes of inline markup.
     /// - Returns: Attributed string to display.

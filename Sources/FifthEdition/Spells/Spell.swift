@@ -13,7 +13,7 @@ import MemberwiseInit
 /// The collection of spells in the 5etools data is obtained by parsing each ``Spells`` file and iterating the
 /// ``Spells/spell`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Spell: Equatable, Hashable, PublishedContent, Sendable {
+public struct Spell: Equatable, Hashable, Sendable {
     // MARK: Name
 
     /// Name of the spell.
@@ -147,6 +147,8 @@ public struct Spell: Equatable, Hashable, PublishedContent, Sendable {
     /// Whether images are available for the spell.
     public var hasFluffImages: Bool = false
 }
+
+extension Spell: PublishedContent {}
 
 public extension Spell {
     /// Dice that scale with character level, e.g. for cantrips.

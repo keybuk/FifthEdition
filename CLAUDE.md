@@ -203,8 +203,10 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 
 ### Declarations and ordering
 
-- Protocol conformances go in their own extensions, even for a small enum. Nested types go in their own extension of the
-  parent, one extension per nested type.
+- A conformance the compiler or a macro synthesizes (`Equatable`, `Hashable`, `Sendable`, `Codable`, `CaseIterable`) is
+  listed with the type. A conformance the type implements goes in its own extension, even for a small enum, and so does
+  every conformance to one of the project's own protocols (`PublishedContent`, `Entry.Common`, `MarkupStyle`), even
+  an empty one. Nested types go in their own extension of the parent, one extension per nested type.
 - Extension order: Swift protocol conformances, then the project's own protocols, then other extensions. Helper
   extensions on other types come after the main type's extensions, or go in their own files.
 - Within a type: static members and nested types, then properties, then initializers; otherwise alphabetical (enum
@@ -216,7 +218,6 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
   extensions after the standard conformances.
 - Enum cases are alphabetical unless the order means something, such as precedence
   (`add, subtract, multiply, divide`); then say why.
-- Add `CaseIterable` in an extension, even on a struct of static constants.
 - No caseless enums as namespaces: make the members top-level types (`MarkupReference`, not `Markup.Reference`).
 - Plain public structs use `@MemberwiseInit(.public, optionalsDefaultNil: true)`, not hand-written initializers (but not
   for an `OptionSet`). A hand-written initializer that gives the call site a different shape (`Tag`, `Contents`) is

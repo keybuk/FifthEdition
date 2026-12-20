@@ -16,7 +16,7 @@ import MemberwiseInit
 /// The collection of rules in the 5etools data is obtained by parsing ``Rules`` and iterating the
 /// ``Rules/rule`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Rule: Equatable, Hashable, PublishedContent, Sendable {
+public struct Rule: Equatable, Hashable, Sendable {
     // MARK: Name
 
     /// Name of the rule.
@@ -70,6 +70,8 @@ public struct Rule: Equatable, Hashable, PublishedContent, Sendable {
     /// Rules text.
     public var entries: [Entry]
 }
+
+extension Rule: PublishedContent {}
 
 public extension Rule {
     /// Type of rule.

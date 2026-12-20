@@ -16,7 +16,7 @@ public extension Status {
     /// The collection of rules for statuses in the 5etools data is obtained by parsing ``ConditionsAndDiseases`` and
     /// iterating the ``ConditionsAndDiseases/status`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Rules: Equatable, Hashable, PublishedContent, Sendable {
+    struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name
 
         /// Name of the status.
@@ -70,3 +70,5 @@ public extension Status {
         public var hasFluffImages: Bool = false
     }
 }
+
+extension Status.Rules: PublishedContent {}
