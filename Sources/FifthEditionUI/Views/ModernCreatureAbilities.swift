@@ -1,5 +1,5 @@
 //
-//  CreatureAbilities.swift
+//  ModernCreatureAbilities.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 6/9/26.
@@ -8,9 +8,9 @@
 import FifthEdition
 import SwiftUI
 
-/// View displaying a Creature's ability scores.
+/// View displaying a modern Creature's ability scores.
 ///
-/// A ``CreatureAbilities`` view displays a creature's ability scores in the format used within stat blocks in the
+/// A ``ModernCreatureAbilities`` view displays a creature's ability scores in the format used within stat blocks in the
 /// books.
 ///
 /// ## Styling
@@ -26,7 +26,7 @@ import SwiftUI
 /// ``foregroundStyle(_:)`` at the
 /// same time:
 /// ```swift
-/// CreatureAbilities(creature: creature)
+/// ModernCreatureAbilities(creature: creature)
 ///     .foregroundStyle(.tint)
 ///     .tint(.statBlock)
 /// ```
@@ -34,7 +34,7 @@ import SwiftUI
 /// ## Rolls
 /// Each modifier and saving throw has the roll made with it, which the default markup style makes a link. A tap on it
 /// performs the action set with ``SwiftUICore/View/onRoll(perform:)``.
-public struct CreatureAbilities: View {
+public struct ModernCreatureAbilities: View {
     @Environment(\.locale) private var locale
     @Environment(\.markupStyle) private var markupStyle
 
@@ -200,7 +200,7 @@ public struct CreatureAbilities: View {
     )
 
     ScrollView {
-        CreatureAbilities(creature: creature)
+        ModernCreatureAbilities(creature: creature)
             .tint(.statBlock)
             .padding()
     }
