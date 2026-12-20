@@ -203,8 +203,8 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
   `Dice/Dice+Parsing.swift`, `Dice/Die.swift`). A type's properties don't live in its parsing extension.
   `StringInterpolation` files are allowed to be long; they're already split by folder.
 - Code lives with its feature: markup in `Markup/`, entries and spellcasting in `Entry/`, effects in `Effect/`,
-  creature parts in `Bestiary/Creature/`. A general enum lives with the feature that introduced it, while its TagCoding
-  tables stay in `Tag+Coding.swift`.
+  conditions, diseases and damage in `Afflictions/`, creature parts in `Bestiary/Creature/`. A general enum lives with
+  the feature that introduced it, while its TagCoding tables stay in `Tag+Coding.swift`.
 
 ### Declarations and ordering
 

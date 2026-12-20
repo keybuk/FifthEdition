@@ -1,5 +1,5 @@
 //
-//  Sense+Codable.swift
+//  Telepathy+Codable.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 6/19/26.
