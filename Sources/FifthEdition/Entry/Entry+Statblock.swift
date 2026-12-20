@@ -1,0 +1,79 @@
+//
+//  Entry+Statblock.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/28/25.
+//
+
+import MemberwiseInit
+
+public extension Entry {
+    /// Statblock, by reference to its `tag` or `prop`.
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
+    struct Statblock: Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
+        public var name: String?
+
+        /// Source the entry is from.
+        public var source: String?
+
+        /// Page within the source.
+        public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
+        public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
+        public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
+        public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
+        public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
+        public var id: String?
+
+        /// Tag of the referenced statblock, such as `spell` or `creature`.
+        public var tag: String?
+
+        /// Property of the referenced statblock, such as `monsterFluff`.
+        public var prop: String?
+
+        /// Abbreviation of the referenced statblock, for tags referenced by abbreviation.
+        public var abbreviation: String?
+
+        /// Name to display in place of the statblock's name.
+        public var displayName: String?
+
+        /// Hash of the referenced statblock.
+        public var hash: String?
+
+        /// Rendering style.
+        public var style: String?
+
+        /// Size of the slot the statblock is rendered in.
+        public var slotSize: String?
+
+        /// Whether the statblock is collapsed by default.
+        public var collapsed: Bool?
+
+        /// Pantheon of a referenced deity.
+        public var pantheon: String?
+
+        /// Set of a referenced card.
+        public var set: String?
+
+        /// Short name of a referenced subclass.
+        public var shortName: String?
+
+        /// Class name of a referenced subclass.
+        public var className: String?
+
+        /// Class source of a referenced subclass.
+        public var classSource: String?
+    }
+}
+
+extension Entry.Statblock: Entry.Common {}
