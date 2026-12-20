@@ -186,7 +186,11 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
   //
   ```
 
-- One top-level type per file, named for it: `SpellSchool.swift`.
+- One top-level type per file, named for it: `SpellSchool.swift`. Four exceptions may share a file: data types with
+  little code of their own beyond initializers, standard conformances and helpers about their own data
+  (`Ability.swift`); a format style's `String` and attributed versions (`GroupFormatStyle`); types that are read
+  together (`MarkupStyle` and `DefaultMarkupStyle`); and a private helper type used only by its file, which stays
+  private there (`ExternalSource` in `Creature+Codable.swift`).
 - An extension of a type is `Type+Feature.swift`, including nested types and Foundation types: `Creature+Skills.swift`,
   `Creature+Skills+Codable.swift`, `Creature+Skills+FormatStyle.swift`, `AttributedString+Markup.swift`,
   `Int+Roman.swift`. Tests are `<source file>Tests.swift`.
