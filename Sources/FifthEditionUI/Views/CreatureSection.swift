@@ -13,10 +13,19 @@ import SwiftUI
 /// The section has a heading in the active ``tint(_:)`` color with a rule beneath it, and then its entries. A section
 /// that has no entries is not displayed.
 struct CreatureSection: View {
+    /// Title of the section.
     private let title: LocalizedStringKey
+
+    /// Note shown alongside the title.
     private let note: String?
+
+    /// Entries displayed before those of the section.
     private let header: [Entry]
+
+    /// Entries of the section.
     private let entries: [Entry]
+
+    /// Whether the entries are displayed as the items of a hanging list.
     private let isHangingList: Bool
 
     /// Creates a view displaying a section of a stat block.

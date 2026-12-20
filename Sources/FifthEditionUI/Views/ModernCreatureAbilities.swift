@@ -35,9 +35,13 @@ import SwiftUI
 /// Each modifier and saving throw has the roll made with it, which the default markup style makes a link. A tap on it
 /// performs the action set with ``SwiftUICore/View/onRoll(perform:)``.
 public struct ModernCreatureAbilities: View {
+    /// Locale to format text in.
     @Environment(\.locale) private var locale
+
+    /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
+    /// Creature to display.
     private let creature: Creature
 
     /// Creates a view of a creature's abilities.
@@ -89,6 +93,7 @@ public struct ModernCreatureAbilities: View {
         }
     }
 
+    /// Row of the grid holding the headings of the modifier and saving throw columns.
     private var header: some View {
         GridRow {
             Color.clear
@@ -124,6 +129,9 @@ public struct ModernCreatureAbilities: View {
             .gridCellColumns(isSpecial ? 2 : 1)
     }
 
+    /// Returns the row of the grid for an ability.
+    /// - Parameter ability: Ability of the row.
+    /// - Returns: Row holding the name, score, modifier and saving throw of the ability.
     private func scores(for ability: Ability) -> some View {
         GridRow {
             cell(

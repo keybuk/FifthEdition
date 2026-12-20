@@ -15,6 +15,7 @@ extension Date: @retroactive CodableWithConfiguration {
         case iso8601
     }
 
+    /// Format style for coding a date as an ISO 8601 calendar date.
     static let formatStyle = Date.ISO8601FormatStyle(timeZone: .current)
         .year().month().day()
 

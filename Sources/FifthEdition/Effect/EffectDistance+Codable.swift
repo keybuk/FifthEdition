@@ -11,14 +11,30 @@ extension EffectDistance: Codable {
         case amount
     }
 
+    /// Values of the `type` key of a distance.
     enum DistanceType: String, Codable {
+        /// Distance in feet.
         case feet
+
+        /// Distance in yards.
         case yards
+
+        /// Distance in miles.
         case miles
+
+        /// Range of "Self", originating from the caster.
         case caster = "self"
+
+        /// Range of "Touch".
         case touch
+
+        /// Anywhere within sight.
         case sight
+
+        /// Anywhere on the same plane of existence.
         case plane
+
+        /// Unlimited distance.
         case unlimited
     }
 

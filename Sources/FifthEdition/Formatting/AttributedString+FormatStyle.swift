@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// Format style that returns an attributed string unchanged, for lists and groups of attributed strings.
 public struct AttributedStringStyle: FormatStyle, Sendable {
     /// Formats a value, using this style.
     public func format(_ value: AttributedString) -> AttributedString {

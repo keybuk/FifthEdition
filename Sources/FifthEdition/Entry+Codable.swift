@@ -320,6 +320,9 @@ extension Entry: Codable {
 }
 
 extension Entry.Common {
+    /// Decodes the properties that every kind of entry has.
+    /// - Parameter container: Container holding the entry.
+    /// - Throws: `DecodingError` if a property has the wrong type.
     mutating func decodeCommonProperties(from container: KeyedDecodingContainer<Entry.CodingKeys>) throws {
         name = try container.decodeIfPresent(String.self, forKey: .name)
         source = try container.decodeIfPresent(String.self, forKey: .source)
@@ -331,6 +334,9 @@ extension Entry.Common {
         id = try container.decodeIfPresent(String.self, forKey: .id)
     }
 
+    /// Encodes the properties that every kind of entry has.
+    /// - Parameter container: Container to hold the entry.
+    /// - Throws: `EncodingError` if a property cannot be encoded.
     func encodeCommonProperties(to container: inout KeyedEncodingContainer<Entry.CodingKeys>) throws {
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(source, forKey: .source)
@@ -992,6 +998,7 @@ extension Entry.FlowBlock: Codable {
 }
 
 extension Entry.Ingredient: Codable {
+    /// Prefix of the keys that hold the amounts of an ingredient, such as `amount1`.
     static let amountPrefix = "amount"
 
     public init(from decoder: any Decoder) throws {

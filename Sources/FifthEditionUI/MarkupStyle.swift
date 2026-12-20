@@ -169,6 +169,7 @@ public extension Text {
     }
 }
 
+/// FifthEdition attributes that styles read.
 private typealias Attributes = AttributeScopes.FifthEditionAttributes
 
 private extension Color {

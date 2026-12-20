@@ -25,9 +25,13 @@ import SwiftUI
 /// Inline markup in the casting time, components and duration is displayed in the style set by
 /// ``SwiftUICore/View/markupStyle(_:)``.
 public struct LegacySpellStats: View {
+    /// Locale to format text in.
     @Environment(\.locale) private var locale
+
+    /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
+    /// Spell to display.
     private let spell: Spell
 
     /// Creates a view of a spell's stats.

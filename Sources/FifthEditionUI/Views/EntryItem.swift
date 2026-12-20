@@ -14,13 +14,22 @@ import SwiftUI
 /// in italics, and a spell item, such as a line of spells that can be cast at will, has it in plain text. A block of
 /// entries can be displayed as an item, as it is in a set of options.
 struct EntryItem: View {
+    /// Locale to format text in.
     @Environment(\.locale) private var locale
+
+    /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
+    /// Name of the item, which may contain inline markup.
     private let name: String?
+
+    /// Entries of the item.
     private let entries: [Entry]
 
+    /// Whether a period follows the name.
     private let addsPeriod: Bool
+
+    /// Style of the name.
     private let nameStyle: NameStyle
 
     /// Creates a view displaying an item of a list.

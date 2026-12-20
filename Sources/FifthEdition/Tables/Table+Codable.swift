@@ -37,8 +37,12 @@ extension Table: Codable {
         case footnotes
     }
 
+    /// Values of the `type` key of a table.
     enum TypeCodingValues: String, Codable {
+        /// Table.
         case table
+
+        /// Group of tables.
         case tableGroup
     }
 

@@ -31,7 +31,10 @@ import SwiftUI
 /// Inline markup in the casting time, components and duration is displayed in the style set by
 /// ``SwiftUICore/View/markupStyle(_:)``.
 public struct SpellStats: View {
+    /// Spell to display.
     private let spell: Spell
+
+    /// Edition to display in, or `nil` to infer it.
     private let edition: Edition?
 
     /// Creates a view of a spell's stats.

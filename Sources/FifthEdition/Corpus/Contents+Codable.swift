@@ -65,12 +65,24 @@ extension Ordinal: Codable {
         case identifier
     }
 
+    /// Values of the `type` key of an ordinal.
     enum TypeCodingValues: String, Codable {
+        /// Chapter.
         case chapter
+
+        /// Appendix.
         case appendix
+
+        /// Part.
         case part
+
+        /// Episode.
         case episode
+
+        /// Level.
         case level
+
+        /// Section.
         case section
     }
 

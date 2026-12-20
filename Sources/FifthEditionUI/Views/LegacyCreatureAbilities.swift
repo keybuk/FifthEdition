@@ -35,9 +35,13 @@ import SwiftUI
 /// Each modifier has the roll made with it, which the default markup style makes a link. A tap on it performs the
 /// action set with ``SwiftUICore/View/onRoll(perform:)``.
 public struct LegacyCreatureAbilities: View {
+    /// Locale to format text in.
     @Environment(\.locale) private var locale
+
+    /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
+    /// Creature to display.
     private let creature: Creature
 
     /// Creates a view of a creature's abilities.

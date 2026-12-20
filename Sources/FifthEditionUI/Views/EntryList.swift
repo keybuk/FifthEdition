@@ -13,7 +13,10 @@ import SwiftUI
 /// The style of the list decides the marker before each item, and how the lines of an item are indented. A list
 /// that is an item of another is displayed within it, without a marker of its own.
 struct EntryList: View {
+    /// Locale to format text in.
     @Environment(\.locale) private var locale
+
+    /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
     /// Indentation of the lines of an item.
@@ -22,6 +25,7 @@ struct EntryList: View {
     /// Width of the number before an item.
     private static let numberWidth: CGFloat = 24
 
+    /// List to display.
     private let list: Entry.List
 
     /// Creates a view displaying a list of entries.

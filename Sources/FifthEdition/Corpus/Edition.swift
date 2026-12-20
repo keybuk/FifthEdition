@@ -15,7 +15,7 @@ public enum Edition: String, CaseIterable, Codable, Sendable {
     /// 5e (2014) rules.
     case legacy = "classic"
 
-    /// 5.5e (2014) rules.
+    /// 5.5e (2024) rules.
     case modern = "one"
 
     /// Alias for the ``legacy`` 5e (2014) edition, as used in the 5etools schema.
@@ -27,6 +27,7 @@ public enum Edition: String, CaseIterable, Codable, Sendable {
 
 /// Common ``published`` property for source books and adventures.
 public protocol PublishedCorpus {
+    /// Date of publication.
     var published: Date { get set }
 }
 

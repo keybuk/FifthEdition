@@ -26,9 +26,13 @@ import SwiftUI
 /// The headings of the first level of entries are displayed for the depth set by
 /// ``SwiftUICore/View/entryDepth(_:)``.
 public struct EntryView: View {
+    /// Locale to format text in.
     @Environment(\.locale) private var locale
+
+    /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
+    /// Entries to display.
     private let entries: [Entry]
 
     /// Creates a view of entries.
@@ -53,6 +57,9 @@ public struct EntryView: View {
         }
     }
 
+    /// Returns the view that displays an entry.
+    /// - Parameter entry: Entry to display.
+    /// - Returns: Text for an entry that is all text, and otherwise the view for its kind of entry.
     @ViewBuilder
     private func view(for entry: Entry) -> some View {
         if entry.isText {

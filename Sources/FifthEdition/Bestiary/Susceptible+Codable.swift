@@ -35,6 +35,9 @@ extension Susceptible: CodableWithConfiguration {
         case special
     }
 
+    /// Returns the coding key that holds the susceptibilities coded with a configuration.
+    /// - Parameter configuration: Kind of susceptibility being coded.
+    /// - Returns: Key of the creature property that holds that kind of susceptibility.
     static func codingKey(for configuration: CodingConfiguration) -> CodingKeys {
         switch configuration {
         case .conditionImmunity: .conditionImmune

@@ -14,8 +14,10 @@ import SwiftUI
 /// entries as a list, with a line for each way they can be cast, in the order a stat block shows them. Hidden lists
 /// and hidden spells are left out.
 struct EntrySpellcasting: View {
+    /// Locale to format text in.
     @Environment(\.locale) private var locale
 
+    /// Spellcasting to display.
     private let spellcasting: Spellcasting
 
     /// Creates a view displaying a spellcasting entry.

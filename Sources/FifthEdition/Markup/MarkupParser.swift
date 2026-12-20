@@ -7,7 +7,10 @@
 
 import Foundation
 
+/// FifthEdition attributes that tags set.
 private typealias Attributes = AttributeScopes.FifthEditionAttributes
+
+/// Foundation attributes that tags set.
 private typealias FoundationAttributes = AttributeScopes.FoundationAttributes
 
 /// Parser of inline `{@tag ...}` markup.
