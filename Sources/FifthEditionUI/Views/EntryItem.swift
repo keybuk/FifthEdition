@@ -17,8 +17,8 @@ struct EntryItem: View {
     @Environment(\.locale) private var locale
     @Environment(\.markupStyle) private var markupStyle
 
-    let name: String?
-    let entries: [Entry]
+    private let name: String?
+    private let entries: [Entry]
 
     private let addsPeriod: Bool
     private let nameStyle: NameStyle

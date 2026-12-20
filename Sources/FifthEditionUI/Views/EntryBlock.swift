@@ -18,7 +18,7 @@ struct EntryBlock: View {
     @Environment(\.locale) private var locale
     @Environment(\.markupStyle) private var markupStyle
 
-    let block: Entry.Entries
+    private let block: Entry.Entries
 
     private let explicitDepth: EntryDepth?
 

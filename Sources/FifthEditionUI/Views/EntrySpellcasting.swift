@@ -16,7 +16,7 @@ import SwiftUI
 struct EntrySpellcasting: View {
     @Environment(\.locale) private var locale
 
-    let spellcasting: Spellcasting
+    private let spellcasting: Spellcasting
 
     /// Creates a view displaying a spellcasting entry.
     /// - Parameter spellcasting: Spellcasting to display.

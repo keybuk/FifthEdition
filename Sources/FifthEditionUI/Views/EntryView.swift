@@ -29,7 +29,7 @@ public struct EntryView: View {
     @Environment(\.locale) private var locale
     @Environment(\.markupStyle) private var markupStyle
 
-    public let entries: [Entry]
+    private let entries: [Entry]
 
     /// Creates a view of entries.
     ///

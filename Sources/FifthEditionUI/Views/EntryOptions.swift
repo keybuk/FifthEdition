@@ -13,7 +13,7 @@ import SwiftUI
 /// The options are displayed in the order of their names, with those that have no name after the rest. Options with
 /// the style of a list are displayed as the items of one, and otherwise as a block of entries.
 struct EntryOptions: View {
-    let options: Entry.Options
+    private let options: Entry.Options
 
     /// Creates a view displaying a set of options.
     /// - Parameter options: Options to display.

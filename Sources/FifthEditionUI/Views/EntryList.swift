@@ -22,7 +22,7 @@ struct EntryList: View {
     /// Width of the number before an item.
     private static let numberWidth: CGFloat = 24
 
-    let list: Entry.List
+    private let list: Entry.List
 
     /// Creates a view displaying a list of entries.
     /// - Parameter list: List to display.
