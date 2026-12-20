@@ -172,6 +172,37 @@ struct DataTests {
         _ = try Self.decode(Bestiary.self, at: url)
     }
 
+    @Test
+    func `Resolve copies in every bestiary`() throws {
+        let bestiaryIndexURL = try #require(Self.bestiaryIndexURL)
+
+        // Decode each bestiary with the creatures of those decoded so far, retrying those that need more.
+        var configuration = Bestiary.DecodingConfiguration()
+        var pending = Self.bestiaryPaths
+        while !pending.isEmpty {
+            var unresolved: [String] = []
+            for path in pending {
+                let url = bestiaryIndexURL.deletingLastPathComponent().appending(path: path)
+                let data = try Data(contentsOf: url)
+                do {
+                    let bestiary = try JSONDecoder().decode(Bestiary.self, from: data, configuration: configuration)
+                    for creature in bestiary.creature {
+                        configuration.creatures[creature.uid] = creature
+                    }
+
+                    // Every creature is resolved, none left out.
+                    let json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+                    let objects = json["monster"] as? [Any] ?? []
+                    #expect(bestiary.creature.count == objects.count, "\(path)")
+                } catch is Bestiary.UnresolvedCopiesError {
+                    unresolved.append(path)
+                }
+            }
+            try #require(unresolved.count < pending.count, "Copies in \(unresolved) are never resolved")
+            pending = unresolved
+        }
+    }
+
     @Test(arguments: DataTests.bestiaryPaths)
     func `Creature keys are all known`(path: String) throws {
         let bestiaryIndexURL = try #require(Self.bestiaryIndexURL)
