@@ -228,8 +228,8 @@ public extension Resource.FormatStyle {
                 )
             case let .value(value, nil):
                 value.formatted(.number.locale(style.locale).attributed)
-            case let .value(value, formula):
-                AttributedString(localized: "\(value, format: .number.attributed) (\(formula!))",
+            case let .value(value, formula?):
+                AttributedString(localized: "\(value, format: .number.attributed) (\(formula))",
                                  bundle: .module,
                                  locale: style.locale)
             }

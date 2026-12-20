@@ -25,12 +25,9 @@ public extension AttributedString {
         case let .integer(integer):
             self.init(integer.formatted(.number.grouping(.never).locale(locale)))
         case let .inline(block), let .inlineBlock(block):
-            var result = AttributedString()
-            for entry in block.entries {
-                guard let text = AttributedString(entry: entry, locale: locale) else { return nil }
-                result += text
-            }
-            self = result
+            let texts = block.entries.compactMap { AttributedString(entry: $0, locale: locale) }
+            guard texts.count == block.entries.count else { return nil }
+            self = texts.reduce(AttributedString(), +)
         default:
             return nil
         }

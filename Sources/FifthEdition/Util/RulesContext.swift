@@ -46,7 +46,11 @@ public extension RulesIdentifier {
     ///
     /// This is `nil` until ``RulesContext/shared`` is set, and when its store has no rules for this identifier.
     var rules: Rules? {
-        RulesContext.shared.flatMap { $0.store.rules(for: self, edition: $0.edition) }
+        if let context = RulesContext.shared {
+            context.store.rules(for: self, edition: context.edition)
+        } else {
+            nil
+        }
     }
 
     /// Returns the rules for this identifier in the given edition, from the store of the shared context.

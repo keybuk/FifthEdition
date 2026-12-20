@@ -46,7 +46,9 @@ extension Dice.Prompt {
               let title = options.last(where: { $0[0] == "title" })?[1]
         else { return nil }
 
-        let number = { (name: String) in options.last { $0[0] == name }.flatMap { Int($0[1]) } }
+        let number = { (name: String) -> Int? in
+            if let option = options.last(where: { $0[0] == name }) { Int(option[1]) } else { nil }
+        }
         self.init(
             title: String(title),
             defaultValue: number("default"),

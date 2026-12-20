@@ -168,8 +168,9 @@ extension Dice {
             guard let rule = remaining.first, rule == "k" || rule == "d" else { return nil }
             remaining.removeFirst()
 
-            let end = remaining.first.flatMap { $0 == "h" || $0 == "l" ? $0 : nil }
-            if end != nil {
+            var end: Character?
+            if let next = remaining.first, next == "h" || next == "l" {
+                end = next
                 remaining.removeFirst()
             }
 
