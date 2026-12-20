@@ -86,7 +86,7 @@ public struct EntryView: View {
             case let .spellcasting(spellcasting):
                 EntrySpellcasting(spellcasting)
             case let .wrapper(wrapper):
-                EntryView((wrapper.wrapped.map { [$0] } ?? []) + (wrapper.wrappeds ?? []))
+                EntryView((wrapper.wrapped.map { [$0] } ?? []) + wrapper.wrappeds)
             case .hr:
                 Divider()
                     .background(.tint)

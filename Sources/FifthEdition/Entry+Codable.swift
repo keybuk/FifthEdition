@@ -353,7 +353,7 @@ extension Entry.Entries: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
         entries = try container.decode([Entry].self, forKey: .entries)
-        alias = try container.decodeIfPresent([String].self, forKey: .alias)
+        alias = try container.decodeIfPresent([String].self, forKey: .alias) ?? []
         style = try container.decodeIfPresent(String.self, forKey: .style)
         try decodeCommonProperties(from: container)
     }
@@ -361,7 +361,7 @@ extension Entry.Entries: Codable {
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: Entry.CodingKeys.self)
         try container.encode(entries, forKey: .entries)
-        try container.encodeIfPresent(alias, forKey: .alias)
+        try container.encodeIfPresent(!alias.isEmpty ? alias : nil, forKey: .alias)
         try container.encodeIfPresent(style, forKey: .style)
         try encodeCommonProperties(to: &container)
     }
@@ -370,17 +370,17 @@ extension Entry.Entries: Codable {
 extension Entry.Homebrew: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
-        entries = try container.decodeIfPresent([Entry].self, forKey: .entries)
+        entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
         movedTo = try container.decodeIfPresent(Entry.self, forKey: .movedTo)
-        oldEntries = try container.decodeIfPresent([Entry].self, forKey: .oldEntries)
+        oldEntries = try container.decodeIfPresent([Entry].self, forKey: .oldEntries) ?? []
         try decodeCommonProperties(from: container)
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: Entry.CodingKeys.self)
-        try container.encodeIfPresent(entries, forKey: .entries)
+        try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
         try container.encodeIfPresent(movedTo, forKey: .movedTo)
-        try container.encodeIfPresent(oldEntries, forKey: .oldEntries)
+        try container.encodeIfPresent(!oldEntries.isEmpty ? oldEntries : nil, forKey: .oldEntries)
         try encodeCommonProperties(to: &container)
     }
 }
@@ -392,7 +392,7 @@ extension Entry.Quote: Codable {
         if let value = try? container.decodeIfPresent(String.self, forKey: .by) {
             by = [value]
         } else {
-            by = try container.decodeIfPresent([String].self, forKey: .by)
+            by = try container.decodeIfPresent([String].self, forKey: .by) ?? []
         }
         from = try container.decodeIfPresent(String.self, forKey: .from)
         skipMarks = try container.decodeIfPresent(Bool.self, forKey: .skipMarks)
@@ -404,10 +404,10 @@ extension Entry.Quote: Codable {
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: Entry.CodingKeys.self)
         try container.encode(entries, forKey: .entries)
-        if let by, by.count == 1 {
+        if by.count == 1 {
             try container.encode(by[0], forKey: .by)
         } else {
-            try container.encodeIfPresent(by, forKey: .by)
+            try container.encodeIfPresent(!by.isEmpty ? by : nil, forKey: .by)
         }
         try container.encodeIfPresent(from, forKey: .from)
         try container.encodeIfPresent(skipMarks, forKey: .skipMarks)
@@ -439,36 +439,36 @@ extension Entry.Table: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
         caption = try container.decodeIfPresent(String.self, forKey: .caption)
-        intro = try container.decodeIfPresent([Entry].self, forKey: .intro)
-        outro = try container.decodeIfPresent([Entry].self, forKey: .outro)
+        intro = try container.decodeIfPresent([Entry].self, forKey: .intro) ?? []
+        outro = try container.decodeIfPresent([Entry].self, forKey: .outro) ?? []
         isStriped = try container.decodeIfPresent(Bool.self, forKey: .isStriped)
         isNameGenerator = try container.decodeIfPresent(Bool.self, forKey: .isNameGenerator)
         style = try container.decodeIfPresent(String.self, forKey: .style)
-        colLabels = try container.decodeIfPresent([Label].self, forKey: .colLabels)
-        colLabelRows = try container.decodeIfPresent([[Label]].self, forKey: .colLabelRows)
-        colStyles = try container.decodeIfPresent([String].self, forKey: .colStyles)
-        rowLabels = try container.decodeIfPresent([String].self, forKey: .rowLabels)
-        rowStyles = try container.decodeIfPresent([String].self, forKey: .rowStyles)
+        colLabels = try container.decodeIfPresent([Label].self, forKey: .colLabels) ?? []
+        colLabelRows = try container.decodeIfPresent([[Label]].self, forKey: .colLabelRows) ?? []
+        colStyles = try container.decodeIfPresent([String].self, forKey: .colStyles) ?? []
+        rowLabels = try container.decodeIfPresent([String].self, forKey: .rowLabels) ?? []
+        rowStyles = try container.decodeIfPresent([String].self, forKey: .rowStyles) ?? []
         rows = try container.decode([RowItem].self, forKey: .rows)
-        footnotes = try container.decodeIfPresent([Entry].self, forKey: .footnotes)
+        footnotes = try container.decodeIfPresent([Entry].self, forKey: .footnotes) ?? []
         try decodeCommonProperties(from: container)
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: Entry.CodingKeys.self)
         try container.encodeIfPresent(caption, forKey: .caption)
-        try container.encodeIfPresent(intro, forKey: .intro)
-        try container.encodeIfPresent(outro, forKey: .outro)
+        try container.encodeIfPresent(!intro.isEmpty ? intro : nil, forKey: .intro)
+        try container.encodeIfPresent(!outro.isEmpty ? outro : nil, forKey: .outro)
         try container.encodeIfPresent(isStriped, forKey: .isStriped)
         try container.encodeIfPresent(isNameGenerator, forKey: .isNameGenerator)
         try container.encodeIfPresent(style, forKey: .style)
-        try container.encodeIfPresent(colLabels, forKey: .colLabels)
-        try container.encodeIfPresent(colLabelRows, forKey: .colLabelRows)
-        try container.encodeIfPresent(colStyles, forKey: .colStyles)
-        try container.encodeIfPresent(rowLabels, forKey: .rowLabels)
-        try container.encodeIfPresent(rowStyles, forKey: .rowStyles)
+        try container.encodeIfPresent(!colLabels.isEmpty ? colLabels : nil, forKey: .colLabels)
+        try container.encodeIfPresent(!colLabelRows.isEmpty ? colLabelRows : nil, forKey: .colLabelRows)
+        try container.encodeIfPresent(!colStyles.isEmpty ? colStyles : nil, forKey: .colStyles)
+        try container.encodeIfPresent(!rowLabels.isEmpty ? rowLabels : nil, forKey: .rowLabels)
+        try container.encodeIfPresent(!rowStyles.isEmpty ? rowStyles : nil, forKey: .rowStyles)
         try container.encode(rows, forKey: .rows)
-        try container.encodeIfPresent(footnotes, forKey: .footnotes)
+        try container.encodeIfPresent(!footnotes.isEmpty ? footnotes : nil, forKey: .footnotes)
         try encodeCommonProperties(to: &container)
     }
 }
@@ -654,14 +654,14 @@ extension Entry.Bonus: Codable {
 extension Entry.Dice: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
-        toRoll = try container.decodeIfPresent([Roll].self, forKey: .toRoll)
+        toRoll = try container.decodeIfPresent([Roll].self, forKey: .toRoll) ?? []
         rollable = try container.decodeIfPresent(Bool.self, forKey: .rollable)
         try decodeCommonProperties(from: container)
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: Entry.CodingKeys.self)
-        try container.encodeIfPresent(toRoll, forKey: .toRoll)
+        try container.encodeIfPresent(!toRoll.isEmpty ? toRoll : nil, forKey: .toRoll)
         try container.encodeIfPresent(rollable, forKey: .rollable)
         try encodeCommonProperties(to: &container)
     }
@@ -685,14 +685,14 @@ extension Entry.AbilityGeneric: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
         entry = try container.decode(String.self, forKey: .entry)
-        attributes = try container.decodeIfPresent([String].self, forKey: .attributes)
+        attributes = try container.decodeIfPresent([String].self, forKey: .attributes) ?? []
         try decodeCommonProperties(from: container)
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: Entry.CodingKeys.self)
         try container.encode(entry, forKey: .entry)
-        try container.encodeIfPresent(attributes, forKey: .attributes)
+        try container.encodeIfPresent(!attributes.isEmpty ? attributes : nil, forKey: .attributes)
         try encodeCommonProperties(to: &container)
     }
 }
@@ -742,6 +742,34 @@ extension Entry.Link.Href: Codable {
     }
 }
 
+extension Entry.Link.Internal: Codable {
+    enum CodingKeys: String, CodingKey {
+        case path
+        case hash
+        case hashPreEncoded
+        case subhashes
+        case hover
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        path = try container.decode(String.self, forKey: .path)
+        hash = try container.decodeIfPresent(String.self, forKey: .hash)
+        hashPreEncoded = try container.decodeIfPresent(Bool.self, forKey: .hashPreEncoded)
+        subhashes = try container.decodeIfPresent([Subhash].self, forKey: .subhashes) ?? []
+        hover = try container.decodeIfPresent(Hover.self, forKey: .hover)
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(path, forKey: .path)
+        try container.encodeIfPresent(hash, forKey: .hash)
+        try container.encodeIfPresent(hashPreEncoded, forKey: .hashPreEncoded)
+        try container.encodeIfPresent(!subhashes.isEmpty ? subhashes : nil, forKey: .subhashes)
+        try container.encodeIfPresent(hover, forKey: .hover)
+    }
+}
+
 extension Entry.Link.Internal.Subhash: Codable {
     enum CodingKeys: String, CodingKey {
         case key
@@ -773,14 +801,14 @@ extension Entry.OptFeature: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
         prerequisite = try container.decodeIfPresent(String.self, forKey: .prerequisite)
-        entries = try container.decodeIfPresent([Entry].self, forKey: .entries)
+        entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
         try decodeCommonProperties(from: container)
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: Entry.CodingKeys.self)
         try container.encodeIfPresent(prerequisite, forKey: .prerequisite)
-        try container.encodeIfPresent(entries, forKey: .entries)
+        try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
         try encodeCommonProperties(to: &container)
     }
 }
@@ -789,7 +817,7 @@ extension Entry.Item: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
         entry = try container.decodeIfPresent(Entry.self, forKey: .entry)
-        entries = try container.decodeIfPresent([Entry].self, forKey: .entries)
+        entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
         style = try container.decodeIfPresent(String.self, forKey: .style)
         nameDot = try container.decodeIfPresent(Bool.self, forKey: .nameDot)
         try decodeCommonProperties(from: container)
@@ -798,7 +826,7 @@ extension Entry.Item: Codable {
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: Entry.CodingKeys.self)
         try container.encodeIfPresent(entry, forKey: .entry)
-        try container.encodeIfPresent(entries, forKey: .entries)
+        try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
         try container.encodeIfPresent(style, forKey: .style)
         try container.encodeIfPresent(nameDot, forKey: .nameDot)
         try encodeCommonProperties(to: &container)
@@ -829,7 +857,7 @@ extension Entry.Image: Codable {
         altText = try container.decodeIfPresent(String.self, forKey: .altText)
         imageType = try container.decodeIfPresent(ImageType.self, forKey: .imageType)
         grid = try container.decodeIfPresent(Grid.self, forKey: .grid)
-        mapRegions = try container.decodeIfPresent([MapRegion].self, forKey: .mapRegions)
+        mapRegions = try container.decodeIfPresent([MapRegion].self, forKey: .mapRegions) ?? []
         labelMapRegions = try container.decodeIfPresent(Bool.self, forKey: .labelMapRegions)
         mapParent = try container.decodeIfPresent(MapParent.self, forKey: .mapParent)
         mapName = try container.decodeIfPresent(String.self, forKey: .mapName)
@@ -854,7 +882,7 @@ extension Entry.Image: Codable {
         try container.encodeIfPresent(altText, forKey: .altText)
         try container.encodeIfPresent(imageType, forKey: .imageType)
         try container.encodeIfPresent(grid, forKey: .grid)
-        try container.encodeIfPresent(mapRegions, forKey: .mapRegions)
+        try container.encodeIfPresent(!mapRegions.isEmpty ? mapRegions : nil, forKey: .mapRegions)
         try container.encodeIfPresent(labelMapRegions, forKey: .labelMapRegions)
         try container.encodeIfPresent(mapParent, forKey: .mapParent)
         try container.encodeIfPresent(mapName, forKey: .mapName)
@@ -868,6 +896,25 @@ extension Entry.Image: Codable {
         try container.encodeIfPresent(expectsLightBackground, forKey: .expectsLightBackground)
         try container.encodeIfPresent(expectsDarkBackground, forKey: .expectsDarkBackground)
         try encodeCommonProperties(to: &container)
+    }
+}
+
+extension Entry.Image.MapRegion: Codable {
+    enum CodingKeys: String, CodingKey {
+        case area
+        case points
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        area = try container.decodeIfPresent(String.self, forKey: .area)
+        points = try container.decodeIfPresent([[Int]].self, forKey: .points) ?? []
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(area, forKey: .area)
+        try container.encodeIfPresent(!points.isEmpty ? points : nil, forKey: .points)
     }
 }
 
@@ -913,7 +960,7 @@ extension Entry.StatblockInline: Codable {
         default:
             statblock = .other(statblockType)
         }
-        dependencies = try container.decodeIfPresent([String].self, forKey: .dependencies)
+        dependencies = try container.decodeIfPresent([String].self, forKey: .dependencies) ?? []
         style = try container.decodeIfPresent(String.self, forKey: .style)
         collapsed = try container.decodeIfPresent(Bool.self, forKey: .collapsed)
     }
@@ -925,7 +972,7 @@ extension Entry.StatblockInline: Codable {
         case let .creature(value): try container.encode(value, forKey: .statblockData)
         case .other: break
         }
-        try container.encodeIfPresent(dependencies, forKey: .dependencies)
+        try container.encodeIfPresent(!dependencies.isEmpty ? dependencies : nil, forKey: .dependencies)
         try container.encodeIfPresent(style, forKey: .style)
         try container.encodeIfPresent(collapsed, forKey: .collapsed)
     }
@@ -986,13 +1033,13 @@ extension Entry.Flowchart: Codable {
 extension Entry.FlowBlock: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
-        entries = try container.decodeIfPresent([Entry].self, forKey: .entries)
+        entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
         try decodeCommonProperties(from: container)
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: Entry.CodingKeys.self)
-        try container.encodeIfPresent(entries, forKey: .entries)
+        try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
         try encodeCommonProperties(to: &container)
     }
 }
@@ -1015,8 +1062,7 @@ extension Entry.Ingredient: Codable {
                     debugDescription: "Unknown ingredient amount: \(key.stringValue)",
                 )
             }
-            amounts = amounts ?? [:]
-            amounts?[index] = try amountsContainer.decode(Double.self, forKey: key)
+            amounts[index] = try amountsContainer.decode(Double.self, forKey: key)
         }
     }
 
@@ -1025,7 +1071,7 @@ extension Entry.Ingredient: Codable {
         try container.encode(entry, forKey: .entry)
         try encodeCommonProperties(to: &container)
 
-        if let amounts {
+        if !amounts.isEmpty {
             var amountsContainer = encoder.container(keyedBy: DynamicCodingKey.self)
             for (index, amount) in amounts {
                 try amountsContainer.encode(amount, forKey: DynamicCodingKey("\(Self.amountPrefix)\(index)"))
@@ -1038,14 +1084,14 @@ extension Entry.Wrapper: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
         wrapped = try container.decodeIfPresent(Entry.self, forKey: .wrapped)
-        wrappeds = try container.decodeIfPresent([Entry].self, forKey: .wrappeds)
+        wrappeds = try container.decodeIfPresent([Entry].self, forKey: .wrappeds) ?? []
         try decodeCommonProperties(from: container)
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: Entry.CodingKeys.self)
         try container.encodeIfPresent(wrapped, forKey: .wrapped)
-        try container.encodeIfPresent(wrappeds, forKey: .wrappeds)
+        try container.encodeIfPresent(!wrappeds.isEmpty ? wrappeds : nil, forKey: .wrappeds)
         try encodeCommonProperties(to: &container)
     }
 }

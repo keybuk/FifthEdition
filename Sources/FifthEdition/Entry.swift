@@ -424,7 +424,7 @@ public extension Entry {
         public var entries: [Entry]
 
         /// Alternative names for the heading.
-        public var alias: [String]?
+        public var alias: [String] = []
 
         /// Rendering style.
         public var style: String?
@@ -460,13 +460,13 @@ public extension Entry {
         public var id: String?
 
         /// New entries added by the homebrew.
-        public var entries: [Entry]?
+        public var entries: [Entry] = []
 
         /// Entry to which the content was moved.
         public var movedTo: Entry?
 
         /// Original entries replaced by the homebrew.
-        public var oldEntries: [Entry]?
+        public var oldEntries: [Entry] = []
     }
 }
 
@@ -504,7 +504,7 @@ public extension Entry {
         /// People to whom the quote is attributed.
         ///
         /// Each may contain inline markup, see <doc:Markup>.
-        public var by: [String]?
+        public var by: [String] = []
 
         /// Work the quote is taken from.
         ///
@@ -761,10 +761,10 @@ public extension Entry {
         public var caption: String?
 
         /// Entries shown before the table (homebrew).
-        public var intro: [Entry]?
+        public var intro: [Entry] = []
 
         /// Entries shown after the table (homebrew).
-        public var outro: [Entry]?
+        public var outro: [Entry] = []
 
         /// Whether alternate rows are striped.
         public var isStriped: Bool?
@@ -776,25 +776,25 @@ public extension Entry {
         public var style: String?
 
         /// Column labels.
-        public var colLabels: [Label]?
+        public var colLabels: [Label] = []
 
         /// Multiple rows of column labels.
-        public var colLabelRows: [[Label]]?
+        public var colLabelRows: [[Label]] = []
 
         /// Column styles.
-        public var colStyles: [String]?
+        public var colStyles: [String] = []
 
         /// Row labels.
-        public var rowLabels: [String]?
+        public var rowLabels: [String] = []
 
         /// Row styles.
-        public var rowStyles: [String]?
+        public var rowStyles: [String] = []
 
         /// Rows of the table.
         public var rows: [RowItem]
 
         /// Footnotes shown below the table.
-        public var footnotes: [Entry]?
+        public var footnotes: [Entry] = []
     }
 }
 
@@ -986,7 +986,7 @@ public extension Entry {
         public var id: String?
 
         /// Dice to roll.
-        public var toRoll: [Roll]?
+        public var toRoll: [Roll] = []
 
         /// Whether the dice can be rolled.
         public var rollable: Bool?
@@ -1058,7 +1058,7 @@ public extension Entry {
         public var entry: String
 
         /// Ability abbreviations (`str`, `dex`, etc.) used in the formula.
-        public var attributes: [String]?
+        public var attributes: [String] = []
     }
 }
 
@@ -1077,7 +1077,7 @@ public extension Entry {
 
         /// Link to a page within 5etools.
         @MemberwiseInit(.public, optionalsDefaultNil: true)
-        public struct Internal: Codable, Equatable, Hashable, Sendable {
+        public struct Internal: Equatable, Hashable, Sendable {
             /// Additional key-value pair appended to the hash.
             @MemberwiseInit(.public, optionalsDefaultNil: true)
             public struct Subhash: Equatable, Hashable, Sendable {
@@ -1117,7 +1117,7 @@ public extension Entry {
             public var hashPreEncoded: Bool?
 
             /// Additional key-value pairs appended to the hash.
-            public var subhashes: [Subhash]?
+            public var subhashes: [Subhash] = []
 
             /// Hover information for the link.
             public var hover: Hover?
@@ -1187,7 +1187,7 @@ public extension Entry {
         public var prerequisite: String?
 
         /// Description of the feature.
-        public var entries: [Entry]?
+        public var entries: [Entry] = []
     }
 }
 
@@ -1225,7 +1225,7 @@ public extension Entry {
         public var entry: Entry?
 
         /// Multiple item contents.
-        public var entries: [Entry]?
+        public var entries: [Entry] = []
 
         /// Rendering style.
         public var style: String?
@@ -1329,12 +1329,12 @@ public extension Entry {
 
         /// Labelled region of a map.
         @MemberwiseInit(.public, optionalsDefaultNil: true)
-        public struct MapRegion: Codable, Equatable, Hashable, Sendable {
+        public struct MapRegion: Equatable, Hashable, Sendable {
             /// Identifier of the area entry for the region.
             public var area: String?
 
             /// Polygon points bounding the region.
-            public var points: [[Int]]?
+            public var points: [[Int]] = []
         }
 
         /// Position of a map within a parent map.
@@ -1407,7 +1407,7 @@ public extension Entry {
         public var grid: Grid?
 
         /// Labelled regions of a map.
-        public var mapRegions: [MapRegion]?
+        public var mapRegions: [MapRegion] = []
 
         /// Whether map regions should be labelled.
         public var labelMapRegions: Bool?
@@ -1556,7 +1556,7 @@ public extension Entry {
         public var statblock: Content
 
         /// Sources the statblock depends on.
-        public var dependencies: [String]?
+        public var dependencies: [String] = []
 
         /// Rendering style.
         public var style: String?
@@ -1762,7 +1762,7 @@ public extension Entry {
         public var id: String?
 
         /// Content of the block.
-        public var entries: [Entry]?
+        public var entries: [Entry] = []
     }
 }
 
@@ -1798,7 +1798,7 @@ public extension Entry {
         public var entry: Entry
 
         /// Scalable amounts, keyed by the number in `amountN`.
-        public var amounts: [Int: Double]?
+        public var amounts: [Int: Double] = [:]
     }
 }
 
@@ -1836,7 +1836,7 @@ public extension Entry {
         public var wrapped: Entry?
 
         /// Multiple wrapped entries.
-        public var wrappeds: [Entry]?
+        public var wrappeds: [Entry] = []
     }
 }
 
