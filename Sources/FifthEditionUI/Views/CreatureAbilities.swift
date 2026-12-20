@@ -38,7 +38,7 @@ public struct CreatureAbilities: View {
     @Environment(\.locale) private var locale
     @Environment(\.markupStyle) private var markupStyle
 
-    public let creature: Creature
+    private let creature: Creature
 
     /// Creates a view of a creature's abilities.
     ///

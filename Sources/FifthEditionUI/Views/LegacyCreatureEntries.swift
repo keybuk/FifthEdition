@@ -31,7 +31,7 @@ import SwiftUI
 public struct LegacyCreatureEntries: View {
     @Environment(\.locale) private var locale
 
-    public let creature: Creature
+    private let creature: Creature
 
     /// Creates a view of a legacy creature's traits and actions.
     ///
