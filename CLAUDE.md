@@ -197,6 +197,7 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 - A new helper family gets its own source file and its own test file.
 - When a file grows large, split it one type or concern per file in a folder named for the main type (`Dice/Dice.swift`,
   `Dice/Dice+Parsing.swift`, `Dice/Die.swift`). A type's properties don't live in its parsing extension.
+  `StringInterpolation` files are allowed to be long; they're already split by folder.
 - Code lives with its feature: markup in `Markup/`, effects in `Effect/`, creature parts in `Bestiary/Creature/`. A
   general enum lives with the feature that introduced it, while its TagCoding tables stay in `Tag+Coding.swift`.
 
@@ -218,8 +219,11 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 - Add `CaseIterable` in an extension, even on a struct of static constants.
 - No caseless enums as namespaces: make the members top-level types (`MarkupReference`, not `Markup.Reference`).
 - Plain public structs use `@MemberwiseInit(.public, optionalsDefaultNil: true)`, not hand-written initializers (but not
-  for an `OptionSet`).
-- Every public value type is `Equatable, Hashable, Sendable` from the start (SwiftUI helper types are exempt).
+  for an `OptionSet`). A hand-written initializer that gives the call site a different shape (`Tag`, `Contents`) is
+  fine.
+- Every type is `Sendable` unless it explicitly needn't be. Every public value type that holds data is also
+  `Equatable, Hashable` from the start; types that only do work, such as a parser or `RulesContext`, needn't be
+  (SwiftUI helper types are exempt).
 - Members are `private` unless another type needs them, then `fileprivate` when that type is in the same file
   (SwiftFormat's `redundantFileprivate` requires `private` at file scope). Be consistent within a file.
 - Don't add conformances or API to library types only for tests (such as `CaseIterable` on `CodingKeys`); keep test
@@ -233,9 +237,6 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 
 ### Control flow and idioms
 
-- `guard` is for error conditions only, including `guard let` that unwraps an optional and treats `nil` as an error
-  by returning. A normal early exit is `if cond { …; return }`, but prefer
-  `if !tags.isEmpty { … }` around the work to an early return unless it would indent a large amount of code.
 - Short `if`/`switch` expressions stay on one line (`if x { .a } else { .b }`); `wrapIfExpressionBodies` is disabled
   for that reason.
 - Prefer `reduce` (including `(0..<n).reduce`) to a `var` accumulator in a `for` loop.
@@ -348,7 +349,6 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   `SusceptibleComparableTests`).
 - Ranges of amounts are `ClosedRange` (`.timed(0...10, .minute)` is "up to 10 minutes").
 - Equality and hashing of `UID` ignore case on purpose; any deliberate departure like that carries a comment saying so.
-- No convenience subscripts on containers.
 - Open sets of names with no fixed members (`Disease("Cackle Fever")`, `Script("Draconic")`) are `RawRepresentable`
   structs over `String` with `init(_:)`, coded as a single string.
 - Open enumerations (values the data may extend) are `@RawRepresentableOptions` structs with
