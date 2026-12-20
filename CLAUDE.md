@@ -193,7 +193,9 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
   private there (`ExternalSource` in `Creature+Codable.swift`).
 - An extension of a type is `Type+Feature.swift`, including nested types and Foundation types: `Creature+Skills.swift`,
   `Creature+Skills+Codable.swift`, `Creature+Skills+FormatStyle.swift`, `AttributedString+Markup.swift`,
-  `Int+Roman.swift`. Tests are `<source file>Tests.swift`.
+  `Int+Roman.swift`. Tests are `<source file>Tests.swift`, one test file for each source file. The bestiary, spell and
+  effect types each have one test file covering their `+Codable` and `+FormatStyle` files; that layout is a one-off
+  that new code doesn't copy.
 - File basenames must be unique in a target (duplicate basenames break the build with "Multiple commands produce
   …stringsdata"). Check with `git ls-files | xargs -n1 basename | sort | uniq -d`. Fix a clash with the `Type+` form;
   never invent names like `SkillDefinitions.swift`.
