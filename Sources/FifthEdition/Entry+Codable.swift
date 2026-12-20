@@ -1001,7 +1001,13 @@ extension Entry.Ingredient: Codable {
 
         let amountsContainer = try decoder.container(keyedBy: DynamicCodingKey.self)
         for key in amountsContainer.allKeys where key.stringValue.hasPrefix(Self.amountPrefix) {
-            guard let index = Int(key.stringValue.dropFirst(Self.amountPrefix.count)) else { continue }
+            guard let index = Int(key.stringValue.dropFirst(Self.amountPrefix.count)) else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: key,
+                    in: amountsContainer,
+                    debugDescription: "Unknown ingredient amount: \(key.stringValue)",
+                )
+            }
             amounts = amounts ?? [:]
             amounts?[index] = try amountsContainer.decode(Double.self, forKey: key)
         }

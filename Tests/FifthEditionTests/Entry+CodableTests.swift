@@ -1031,6 +1031,19 @@ struct EntryCodableTests {
     }
 
     @Test
+    func `Ingredient with malformed amount`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Entry.self, from: Data("""
+            {
+                "type": "ingredient",
+                "entry": "{=amountOne} cups flour",
+                "amountOne": 1.5
+            }
+            """.utf8))
+        }
+    }
+
+    @Test
     func `Wrapper entries`() throws {
         try testCodable(
             json: """
