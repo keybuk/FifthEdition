@@ -54,7 +54,8 @@ struct EntrySpellcasting: View {
         (spellcasting.spells[list] ?? [:])
             .sorted { $0.key < $1.key }
             .compactMap { casting, spells -> Entry? in
-                let text = spells.filter { !$0.isHidden }.map(\.entry).joined(separator: ", ")
+                let separator = String(localized: ", ", bundle: .module, locale: locale)
+                let text = spells.filter { !$0.isHidden }.map(\.entry).joined(separator: separator)
 
                 // Only spell slots are shown without any spells.
                 if text.isEmpty, list != .spells {
