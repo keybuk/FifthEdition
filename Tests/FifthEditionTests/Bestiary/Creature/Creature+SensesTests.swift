@@ -245,32 +245,6 @@ struct CreatureSenseInitTests {
     }
 }
 
-struct CreatureSenseStringTests {
-    @Test
-    func `string returns string and range`() {
-        let creatureSense = Creature.Sense.sense(.blindsight, range: 60)
-        #expect(creatureSense.string == "blindsight 60 ft.")
-    }
-
-    @Test
-    func `string returns note`() {
-        let creatureSense = Creature.Sense.sense(.blindsight, range: 60, note: "(blind beyond this radius)")
-        #expect(creatureSense.string == "blindsight 60 ft. (blind beyond this radius)")
-    }
-
-    @Test
-    func `string returns special`() {
-        let creatureSense = Creature.Sense.special("can smell custard")
-        #expect(creatureSense.string == "can smell custard")
-    }
-
-    @Test
-    func `string returns unknown sense and range`() {
-        let creatureSense = Creature.Sense.sense(Sense(rawValue: "SpideySense"), range: 60)
-        #expect(creatureSense.string == "SpideySense 60 ft.")
-    }
-}
-
 struct CreatureSenseListFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
@@ -318,5 +292,31 @@ struct CreatureSenseListFormatStyleTests {
         range = try #require(attributed.range(of: "darkvision"))
         #expect(attributed[range].creature.sense == creatureSense[0])
         #expect(attributed[range].sense == .darkvision)
+    }
+}
+
+struct CreatureSenseStringTests {
+    @Test
+    func `string returns string and range`() {
+        let creatureSense = Creature.Sense.sense(.blindsight, range: 60)
+        #expect(creatureSense.string == "blindsight 60 ft.")
+    }
+
+    @Test
+    func `string returns note`() {
+        let creatureSense = Creature.Sense.sense(.blindsight, range: 60, note: "(blind beyond this radius)")
+        #expect(creatureSense.string == "blindsight 60 ft. (blind beyond this radius)")
+    }
+
+    @Test
+    func `string returns special`() {
+        let creatureSense = Creature.Sense.special("can smell custard")
+        #expect(creatureSense.string == "can smell custard")
+    }
+
+    @Test
+    func `string returns unknown sense and range`() {
+        let creatureSense = Creature.Sense.sense(Sense(rawValue: "SpideySense"), range: 60)
+        #expect(creatureSense.string == "SpideySense 60 ft.")
     }
 }

@@ -157,40 +157,6 @@ struct EffectDurationComparableTests {
     }
 }
 
-struct EffectDurationListFormatStyleTests {
-    static let locale = Locale(identifier: "en_US")
-
-    @Test
-    func `effectDurations() formats single duration`() {
-        let duration = EffectDuration(.timed(1...1, .hour))
-        let durations: Set<EffectDuration> = [duration]
-        let formatter = EffectDuration.ListFormatStyle<Set<EffectDuration>>().locale(Self.locale)
-        let formatted = formatter.format(durations)
-        #expect(formatted == "1 hour")
-
-        let attributed = formatter.attributed.format(durations)
-        #expect(String(attributed.characters) == formatted)
-        #expect(attributed.effectDuration == duration)
-    }
-
-    @Test
-    func `effectDurations() formats durations in order followed by see below`() {
-        let durations: Set<EffectDuration> = [EffectDuration(.timed(1...1, .hour)), EffectDuration(.instant)]
-        let formatter = EffectDuration.ListFormatStyle<Set<EffectDuration>>().locale(Self.locale)
-        let formatted = formatter.format(durations)
-        #expect(formatted == "Instantaneous or 1 hour (see below)")
-
-        let attributed = formatter.attributed.format(durations)
-        #expect(String(attributed.characters) == formatted)
-    }
-
-    @Test
-    func `effectDurations() returns format style`() {
-        let durations: [EffectDuration] = [EffectDuration(.instant)]
-        #expect(durations.formatted(.effectDurations().locale(Self.locale)) == "Instantaneous")
-    }
-}
-
 struct EffectDurationFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
@@ -307,5 +273,39 @@ struct EffectDurationLengthComparableTests {
                 #expect(a < c, "\(a) < \(b) < \(c)")
             }
         }
+    }
+}
+
+struct EffectDurationListFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `effectDurations() formats single duration`() {
+        let duration = EffectDuration(.timed(1...1, .hour))
+        let durations: Set<EffectDuration> = [duration]
+        let formatter = EffectDuration.ListFormatStyle<Set<EffectDuration>>().locale(Self.locale)
+        let formatted = formatter.format(durations)
+        #expect(formatted == "1 hour")
+
+        let attributed = formatter.attributed.format(durations)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.effectDuration == duration)
+    }
+
+    @Test
+    func `effectDurations() formats durations in order followed by see below`() {
+        let durations: Set<EffectDuration> = [EffectDuration(.timed(1...1, .hour)), EffectDuration(.instant)]
+        let formatter = EffectDuration.ListFormatStyle<Set<EffectDuration>>().locale(Self.locale)
+        let formatted = formatter.format(durations)
+        #expect(formatted == "Instantaneous or 1 hour (see below)")
+
+        let attributed = formatter.attributed.format(durations)
+        #expect(String(attributed.characters) == formatted)
+    }
+
+    @Test
+    func `effectDurations() returns format style`() {
+        let durations: [EffectDuration] = [EffectDuration(.instant)]
+        #expect(durations.formatted(.effectDurations().locale(Self.locale)) == "Instantaneous")
     }
 }

@@ -310,127 +310,6 @@ struct CreatureLanguagesFormatStyleTests {
     }
 }
 
-struct CreatureLanguagesInitTests {
-    @Test
-    func `init(_:) sets languages spoken`() {
-        let languages = Creature.Languages([.common, .draconic])
-        #expect(languages.spoken == [.common, .draconic])
-    }
-
-    @Test
-    func `init(_:plus:note:) sets languages spoken and additional`() {
-        let languages = Creature.Languages([.common, .draconic], plus: 1, note: "usually Celestial")
-        #expect(languages.spoken == [.common, .draconic])
-        #expect(languages.additionalSpokenCount == 1)
-        #expect(languages.additionalSpokenNote == "usually Celestial")
-    }
-
-    @Test
-    func `init(_:understood:) sets languages spoken and number understood`() {
-        let languages = Creature.Languages([.common, .draconic], understood: 3)
-        #expect(languages.spoken == [.common, .draconic])
-        #expect(languages.additionalUnderstoodCount == 3)
-    }
-
-    @Test
-    func `init(understood:...) sets languages understood`() {
-        let languages = Creature.Languages(understood: [.common, .draconic])
-        #expect(languages.understood == [.common, .draconic])
-    }
-
-    @Test
-    func `init(understood:plus:note:) sets languages understood and additional`() {
-        let languages = Creature.Languages(understood: [.common, .draconic], plus: 1, note: "usually Celestial")
-        #expect(languages.understood == [.common, .draconic])
-        #expect(languages.additionalUnderstoodCount == 1)
-        #expect(languages.additionalUnderstoodNote == "usually Celestial")
-    }
-
-    @Test
-    func `init(spoken:understood:...) sets languages understood and number spoken`() {
-        let languages = Creature.Languages(spoken: 3, understood: [.common, .draconic])
-        #expect(languages.additionalSpokenCount == 3)
-        #expect(languages.understood == [.common, .draconic])
-    }
-
-    @Test
-    func `init(_:understood) sets languages spoken and understood`() {
-        let languages = Creature.Languages([.common, .draconic], understood: [.abyssal, .infernal])
-        #expect(languages.spoken == [.common, .draconic])
-        #expect(languages.understood == [.abyssal, .infernal])
-    }
-
-    @Test
-    func `init(_:plus:note:understood:) sets languages spoken, additional, and understood`() {
-        let languages = Creature.Languages([.common, .draconic],
-                                           plus: 1,
-                                           note: "usually Celestial",
-                                           understood: [.abyssal, .infernal])
-        #expect(languages.spoken == [.common, .draconic])
-        #expect(languages.additionalSpokenCount == 1)
-        #expect(languages.additionalSpokenNote == "usually Celestial")
-        #expect(languages.understood == [.abyssal, .infernal])
-    }
-
-    @Test
-    func `init(_:understood:plus:note:) sets languages spoken, understood and additional`() {
-        let languages = Creature.Languages([.common, .draconic],
-                                           understood: [.abyssal, .infernal],
-                                           plus: 1,
-                                           note: "usually Celestial")
-        #expect(languages.spoken == [.common, .draconic])
-        #expect(languages.understood == [.abyssal, .infernal])
-        #expect(languages.additionalUnderstoodCount == 1)
-        #expect(languages.additionalUnderstoodNote == "usually Celestial")
-    }
-
-    @Test
-    func `init(_:plus:note:understood:plus:note:) sets languages spoken, understood and additional for both`() {
-        let languages = Creature.Languages([.common, .draconic],
-                                           plus: 2,
-                                           note: "usually Elvish and Sylvan",
-                                           understood: [.abyssal, .infernal],
-                                           plus: 1,
-                                           note: "usually Celestial")
-        #expect(languages.spoken == [.common, .draconic])
-        #expect(languages.additionalSpokenCount == 2)
-        #expect(languages.additionalSpokenNote == "usually Elvish and Sylvan")
-        #expect(languages.understood == [.abyssal, .infernal])
-        #expect(languages.additionalUnderstoodCount == 1)
-        #expect(languages.additionalUnderstoodNote == "usually Celestial")
-    }
-
-    @Test
-    func `init(_:telepathy:) sets languages spoken and telepathy`() {
-        let languages = Creature.Languages([.common, .draconic], telepathy: .telepathy(range: 60))
-        #expect(languages.spoken == [.common, .draconic])
-        #expect(languages.telepathy == .telepathy(range: 60))
-    }
-
-    @Test
-    func `init(understood:telepathy:) sets languages understood and telepathy`() {
-        let languages = Creature.Languages(understood: [.common, .draconic], telepathy: .telepathy(range: 60))
-        #expect(languages.understood == [.common, .draconic])
-        #expect(languages.telepathy == .telepathy(range: 60))
-    }
-
-    @Test
-    func `init(spoken:understood:telepathy:) sets languages spoken, understood and telepathy`() {
-        let languages = Creature.Languages([.common, .draconic],
-                                           understood: [.abyssal, .infernal],
-                                           telepathy: .telepathy(range: 60))
-        #expect(languages.spoken == [.common, .draconic])
-        #expect(languages.understood == [.abyssal, .infernal])
-        #expect(languages.telepathy == .telepathy(range: 60))
-    }
-
-    @Test
-    func `init(arrayLiteral:) sets languages spoken`() {
-        let languages: Creature.Languages = [.common, .draconic]
-        #expect(languages.spoken == [.common, .draconic])
-    }
-}
-
 struct CreatureLanguagesInitStringsTests {
     @Test
     func `init(strings:) sets spoken languages`() {
@@ -874,6 +753,127 @@ struct CreatureLanguagesInitStringsTests {
         let languageStrings: [String] = []
         let languages = Creature.Languages(strings: languageStrings)
         #expect(languages.spoken == [])
+    }
+}
+
+struct CreatureLanguagesInitTests {
+    @Test
+    func `init(_:) sets languages spoken`() {
+        let languages = Creature.Languages([.common, .draconic])
+        #expect(languages.spoken == [.common, .draconic])
+    }
+
+    @Test
+    func `init(_:plus:note:) sets languages spoken and additional`() {
+        let languages = Creature.Languages([.common, .draconic], plus: 1, note: "usually Celestial")
+        #expect(languages.spoken == [.common, .draconic])
+        #expect(languages.additionalSpokenCount == 1)
+        #expect(languages.additionalSpokenNote == "usually Celestial")
+    }
+
+    @Test
+    func `init(_:understood:) sets languages spoken and number understood`() {
+        let languages = Creature.Languages([.common, .draconic], understood: 3)
+        #expect(languages.spoken == [.common, .draconic])
+        #expect(languages.additionalUnderstoodCount == 3)
+    }
+
+    @Test
+    func `init(understood:...) sets languages understood`() {
+        let languages = Creature.Languages(understood: [.common, .draconic])
+        #expect(languages.understood == [.common, .draconic])
+    }
+
+    @Test
+    func `init(understood:plus:note:) sets languages understood and additional`() {
+        let languages = Creature.Languages(understood: [.common, .draconic], plus: 1, note: "usually Celestial")
+        #expect(languages.understood == [.common, .draconic])
+        #expect(languages.additionalUnderstoodCount == 1)
+        #expect(languages.additionalUnderstoodNote == "usually Celestial")
+    }
+
+    @Test
+    func `init(spoken:understood:...) sets languages understood and number spoken`() {
+        let languages = Creature.Languages(spoken: 3, understood: [.common, .draconic])
+        #expect(languages.additionalSpokenCount == 3)
+        #expect(languages.understood == [.common, .draconic])
+    }
+
+    @Test
+    func `init(_:understood) sets languages spoken and understood`() {
+        let languages = Creature.Languages([.common, .draconic], understood: [.abyssal, .infernal])
+        #expect(languages.spoken == [.common, .draconic])
+        #expect(languages.understood == [.abyssal, .infernal])
+    }
+
+    @Test
+    func `init(_:plus:note:understood:) sets languages spoken, additional, and understood`() {
+        let languages = Creature.Languages([.common, .draconic],
+                                           plus: 1,
+                                           note: "usually Celestial",
+                                           understood: [.abyssal, .infernal])
+        #expect(languages.spoken == [.common, .draconic])
+        #expect(languages.additionalSpokenCount == 1)
+        #expect(languages.additionalSpokenNote == "usually Celestial")
+        #expect(languages.understood == [.abyssal, .infernal])
+    }
+
+    @Test
+    func `init(_:understood:plus:note:) sets languages spoken, understood and additional`() {
+        let languages = Creature.Languages([.common, .draconic],
+                                           understood: [.abyssal, .infernal],
+                                           plus: 1,
+                                           note: "usually Celestial")
+        #expect(languages.spoken == [.common, .draconic])
+        #expect(languages.understood == [.abyssal, .infernal])
+        #expect(languages.additionalUnderstoodCount == 1)
+        #expect(languages.additionalUnderstoodNote == "usually Celestial")
+    }
+
+    @Test
+    func `init(_:plus:note:understood:plus:note:) sets languages spoken, understood and additional for both`() {
+        let languages = Creature.Languages([.common, .draconic],
+                                           plus: 2,
+                                           note: "usually Elvish and Sylvan",
+                                           understood: [.abyssal, .infernal],
+                                           plus: 1,
+                                           note: "usually Celestial")
+        #expect(languages.spoken == [.common, .draconic])
+        #expect(languages.additionalSpokenCount == 2)
+        #expect(languages.additionalSpokenNote == "usually Elvish and Sylvan")
+        #expect(languages.understood == [.abyssal, .infernal])
+        #expect(languages.additionalUnderstoodCount == 1)
+        #expect(languages.additionalUnderstoodNote == "usually Celestial")
+    }
+
+    @Test
+    func `init(_:telepathy:) sets languages spoken and telepathy`() {
+        let languages = Creature.Languages([.common, .draconic], telepathy: .telepathy(range: 60))
+        #expect(languages.spoken == [.common, .draconic])
+        #expect(languages.telepathy == .telepathy(range: 60))
+    }
+
+    @Test
+    func `init(understood:telepathy:) sets languages understood and telepathy`() {
+        let languages = Creature.Languages(understood: [.common, .draconic], telepathy: .telepathy(range: 60))
+        #expect(languages.understood == [.common, .draconic])
+        #expect(languages.telepathy == .telepathy(range: 60))
+    }
+
+    @Test
+    func `init(spoken:understood:telepathy:) sets languages spoken, understood and telepathy`() {
+        let languages = Creature.Languages([.common, .draconic],
+                                           understood: [.abyssal, .infernal],
+                                           telepathy: .telepathy(range: 60))
+        #expect(languages.spoken == [.common, .draconic])
+        #expect(languages.understood == [.abyssal, .infernal])
+        #expect(languages.telepathy == .telepathy(range: 60))
+    }
+
+    @Test
+    func `init(arrayLiteral:) sets languages spoken`() {
+        let languages: Creature.Languages = [.common, .draconic]
+        #expect(languages.spoken == [.common, .draconic])
     }
 }
 

@@ -52,20 +52,6 @@ struct TelepathyFormatStyleTests {
     }
 }
 
-struct TelepathyInitTests {
-    @Test
-    func `init(integerLiteral:) sets telepathy`() {
-        let telepathy: Telepathy = 60
-        #expect(telepathy == .telepathy(range: 60))
-    }
-
-    @Test
-    func `init(stringLiteral:) sets special`() {
-        let telepathy: Telepathy = "telepathy 1 mile"
-        #expect(telepathy == .special("telepathy 1 mile"))
-    }
-}
-
 struct TelepathyInitStringTests {
     @Test
     func `init(string:) parses telepathy with range`() {
@@ -119,6 +105,20 @@ struct TelepathyInitStringTests {
     func `init(string:) parses range too large for Int as special rule`() {
         let telepathy = Telepathy(string: "telepathy 99999999999999999999 ft.")
         #expect(telepathy == .special("telepathy 99999999999999999999 ft."))
+    }
+}
+
+struct TelepathyInitTests {
+    @Test
+    func `init(integerLiteral:) sets telepathy`() {
+        let telepathy: Telepathy = 60
+        #expect(telepathy == .telepathy(range: 60))
+    }
+
+    @Test
+    func `init(stringLiteral:) sets special`() {
+        let telepathy: Telepathy = "telepathy 1 mile"
+        #expect(telepathy == .special("telepathy 1 mile"))
     }
 }
 
