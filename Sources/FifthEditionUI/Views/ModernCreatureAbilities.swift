@@ -89,7 +89,7 @@ public struct ModernCreatureAbilities: View {
         }
     }
 
-    var header: some View {
+    private var header: some View {
         GridRow {
             Color.clear
                 .gridCellColumns(2)
@@ -112,10 +112,10 @@ public struct ModernCreatureAbilities: View {
     ///   - isSpecial: Whether the cell holds special rules in place of a score, which has the modifier background
     ///     and also takes the place of the modifier.
     /// - Returns: The view with the padding, size, background and columns of a cell.
-    func cell(_ content: some View,
-              for ability: Ability,
-              isModifier: Bool = false,
-              isSpecial: Bool = false) -> some View
+    private func cell(_ content: some View,
+                      for ability: Ability,
+                      isModifier: Bool = false,
+                      isSpecial: Bool = false) -> some View
     {
         content
             .padding([.top, .bottom], 4)
@@ -124,7 +124,7 @@ public struct ModernCreatureAbilities: View {
             .gridCellColumns(isSpecial ? 2 : 1)
     }
 
-    func scores(for ability: Ability) -> some View {
+    private func scores(for ability: Ability) -> some View {
         GridRow {
             cell(
                 Text(
