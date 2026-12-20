@@ -156,8 +156,9 @@ extension Creature.Languages {
                     languageListRegex
                 }
             } transform: { match in
+                // A capture keeps only the last repetition, so the list is matched again to find each language.
                 match.matches(of: languageListRegex)
-                    .map { $0[languageReference]! }
+                    .compactMap { $0[languageReference] }
             }
             ChoiceOf {
                 additionalRegex
