@@ -48,14 +48,31 @@ extension Alignment: Comparable {
 }
 
 public extension Set<Alignment> {
+    /// Lawful good.
     static let lawfulGood: Self = [.lawfulGood]
+
+    /// Lawful neutral.
     static let lawfulNeutral: Self = [.lawfulNeutral]
+
+    /// Lawful evil.
     static let lawfulEvil: Self = [.lawfulEvil]
+
+    /// Neutral good.
     static let neutralGood: Self = [.neutralGood]
+
+    /// Neutral.
     static let neutral: Self = [.neutral]
+
+    /// Neutral evil.
     static let neutralEvil: Self = [.neutralEvil]
+
+    /// Chaotic good.
     static let chaoticGood: Self = [.chaoticGood]
+
+    /// Chaotic neutral.
     static let chaoticNeutral: Self = [.chaoticNeutral]
+
+    /// Chaotic evil.
     static let chaoticEvil: Self = [.chaoticEvil]
 
     /// Unaligned.
@@ -85,7 +102,7 @@ public extension Set<Alignment> {
     /// Any non-good alignment.
     static let anyNonGood: Self = .any.subtracting(.anyGood)
 
-    /// Any alignment neutral on morarily.
+    /// Any alignment neutral on morality.
     static let anyNeutralMorality: Self = [.lawfulNeutral, .neutral, .chaoticNeutral]
 
     /// Any evil alignment.

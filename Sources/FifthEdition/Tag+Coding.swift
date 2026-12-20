@@ -6,6 +6,7 @@
 //
 
 extension AreaTag: TagCoding {
+    /// Maps each value to its tag.
     public static let tags: [(AreaTag, String)] = [
         (.singleTarget, "ST"),
         (.multipleTargets, "MT"),
@@ -23,6 +24,7 @@ extension AreaTag: TagCoding {
 }
 
 extension Damage: TagCoding {
+    /// Maps each value to its tag.
     public static let tags: [(Damage, String)] = [
         (.acid, "A"),
         (.bludgeoning, "B"),
@@ -41,6 +43,7 @@ extension Damage: TagCoding {
 }
 
 extension LanguageTag: TagCoding {
+    /// Maps each value to its tag.
     public static let tags: [(LanguageTag, String)] = [
         (.any, "X"),
         (.all, "XX"),
@@ -76,6 +79,7 @@ extension LanguageTag: TagCoding {
 }
 
 extension MiscTag: TagCoding {
+    /// Maps each value to its tag.
     public static let tags: [(MiscTag, String)] = [
         (.hasAreasOfEffect, "AOE"),
         (.inflictsCurse, "CUR"),
@@ -93,6 +97,7 @@ extension MiscTag: TagCoding {
 }
 
 extension Sense: TagCoding {
+    /// Maps each value to its tag.
     public static let tags: [(Sense, String)] = [
         (.blindsight, "B"),
         (.darkvision, "D"),
@@ -103,6 +108,7 @@ extension Sense: TagCoding {
 }
 
 extension SpellAttack: TagCoding {
+    /// Maps each value to its tag.
     public static let tags: [(SpellAttack, String)] = [
         (.melee, "M"),
         (.ranged, "R"),
@@ -111,6 +117,7 @@ extension SpellAttack: TagCoding {
 }
 
 extension SpellcastingTag: TagCoding {
+    /// Maps each value to its tag.
     public static let tags: [(SpellcastingTag, String)] = [
         (.psionics, "P"),
         (.innate, "I"),
@@ -130,6 +137,7 @@ extension SpellcastingTag: TagCoding {
 }
 
 extension SpellMiscTag: TagCoding {
+    /// Maps each value to its tag.
     public static let tags: [(SpellMiscTag, String)] = [
         (.additionalAttackDamage, "AAD"),
         (.grantsAdvantage, "ADV"),
@@ -160,6 +168,7 @@ extension SpellMiscTag: TagCoding {
 }
 
 extension SpellSchool: TagCoding {
+    /// Maps each value to its tag.
     public static let tags: [(SpellSchool, String)] = [
         (.abjuration, "A"),
         (.conjuration, "C"),

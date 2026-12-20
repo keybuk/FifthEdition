@@ -14,7 +14,7 @@ public extension Creature {
     /// ``alignment(_:chance:note:)``, which may be a single alignment such as ``FifthEdition/Alignment/lawfulGood`` or
     /// a set of possible alignments to choose from.
     ///
-    /// Where a creature has multiple such possible choices, `chance` provides the probaility of the creature having a
+    /// Where a creature has multiple such possible choices, `chance` provides the probability of the creature having a
     /// given alignment and `note` provides human-readable text about the choice.
     ///
     /// Special rules are given as human-readable text in the associated value of ``Alignment/special(_:)``.
@@ -36,28 +36,70 @@ extension Creature.Alignment: ExpressibleByStringLiteral {
 }
 
 public extension Creature.Alignment {
+    /// Lawful good.
     static let lawfulGood: Self = .alignment(.lawfulGood)
+
+    /// Lawful neutral.
     static let lawfulNeutral: Self = .alignment(.lawfulNeutral)
+
+    /// Lawful evil.
     static let lawfulEvil: Self = .alignment(.lawfulEvil)
+
+    /// Neutral good.
     static let neutralGood: Self = .alignment(.neutralGood)
+
+    /// Neutral.
     static let neutral: Self = .alignment(.neutral)
+
+    /// Neutral evil.
     static let neutralEvil: Self = .alignment(.neutralEvil)
+
+    /// Chaotic good.
     static let chaoticGood: Self = .alignment(.chaoticGood)
+
+    /// Chaotic neutral.
     static let chaoticNeutral: Self = .alignment(.chaoticNeutral)
+
+    /// Chaotic evil.
     static let chaoticEvil: Self = .alignment(.chaoticEvil)
 
+    /// Unaligned.
     static let unaligned: Self = .alignment(.unaligned)
+
+    /// Any alignment.
     static let any: Self = .alignment(.any)
+
+    /// Any lawful alignment.
     static let anyLawful: Self = .alignment(.anyLawful)
+
+    /// Any non-lawful alignment.
     static let anyNonLawful: Self = .alignment(.anyNonLawful)
+
+    /// Any alignment neutral on order.
     static let anyNeutralOrder: Self = .alignment(.anyNeutralOrder)
+
+    /// Any chaotic alignment.
     static let anyChaotic: Self = .alignment(.anyChaotic)
+
+    /// Any non-chaotic alignment.
     static let anyNonChaotic: Self = .alignment(.anyNonChaotic)
+
+    /// Any good alignment.
     static let anyGood: Self = .alignment(.anyGood)
+
+    /// Any non-good alignment.
     static let anyNonGood: Self = .alignment(.anyNonGood)
+
+    /// Any alignment neutral on morality.
     static let anyNeutralMorality: Self = .alignment(.anyNeutralMorality)
+
+    /// Any evil alignment.
     static let anyEvil: Self = .alignment(.anyEvil)
+
+    /// Any non-evil alignment.
     static let anyNonEvil: Self = .alignment(.anyNonEvil)
+
+    /// Any neutral alignment.
     static let anyNeutral: Self = .alignment(.anyNeutral)
 }
 
