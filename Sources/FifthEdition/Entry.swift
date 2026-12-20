@@ -396,13 +396,28 @@ public extension Entry {
     /// `variantSub`, and `actions` entries.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Entries: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Child entries.
@@ -420,13 +435,28 @@ public extension Entry {
     /// Homebrew modification marker, showing new and replaced content.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Homebrew: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// New entries added by the homebrew.
@@ -444,13 +474,28 @@ public extension Entry {
     /// Quotation.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Quote: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Quoted text.
@@ -481,13 +526,28 @@ public extension Entry {
     /// Set of options from which some may be chosen.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Options: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Number of options that may be chosen as permanent features; `nil` for transient choices.
@@ -558,13 +618,28 @@ public extension Entry {
         /// Table row with styling.
         @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct Row: Common, Equatable, Hashable, Sendable {
+            /// Name, or heading, of the entry, which may contain inline markup.
             public var name: String?
+
+            /// Source the entry is from.
             public var source: String?
+
+            /// Page within the source.
             public var page: Page?
+
+            /// Whether, or under which name, the entry is in the 5.1 SRD.
             public var inSrd: Reference?
+
+            /// Whether, or under which name, the entry is in the 5.2 SRD.
             public var inSrd52: Reference?
+
+            /// Whether the entry is in the 2014 Basic Rules.
             public var inBasicRules: Bool?
+
+            /// Whether the entry is in the 2024 Basic Rules.
             public var inBasicRules2024: Bool?
+
+            /// Identifier of the entry.
             public var id: String?
 
             /// Rendering style.
@@ -577,13 +652,28 @@ public extension Entry {
         /// Column header cell.
         @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct HeaderCell: Common, Equatable, Hashable, Sendable {
+            /// Name, or heading, of the entry, which may contain inline markup.
             public var name: String?
+
+            /// Source the entry is from.
             public var source: String?
+
+            /// Page within the source.
             public var page: Page?
+
+            /// Whether, or under which name, the entry is in the 5.1 SRD.
             public var inSrd: Reference?
+
+            /// Whether, or under which name, the entry is in the 5.2 SRD.
             public var inSrd52: Reference?
+
+            /// Whether the entry is in the 2014 Basic Rules.
             public var inBasicRules: Bool?
+
+            /// Whether the entry is in the 2024 Basic Rules.
             public var inBasicRules2024: Bool?
+
+            /// Identifier of the entry.
             public var id: String?
 
             /// Header text, which may contain inline markup, see <doc:Markup>.
@@ -609,13 +699,28 @@ public extension Entry {
                 case exact(Int, pad: Bool? = nil)
             }
 
+            /// Name, or heading, of the entry, which may contain inline markup.
             public var name: String?
+
+            /// Source the entry is from.
             public var source: String?
+
+            /// Page within the source.
             public var page: Page?
+
+            /// Whether, or under which name, the entry is in the 5.1 SRD.
             public var inSrd: Reference?
+
+            /// Whether, or under which name, the entry is in the 5.2 SRD.
             public var inSrd52: Reference?
+
+            /// Whether the entry is in the 2014 Basic Rules.
             public var inBasicRules: Bool?
+
+            /// Whether the entry is in the 2024 Basic Rules.
             public var inBasicRules2024: Bool?
+
+            /// Identifier of the entry.
             public var id: String?
 
             /// Cell content.
@@ -628,13 +733,28 @@ public extension Entry {
             public var roll: Roll?
         }
 
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Caption shown above the table.
@@ -682,13 +802,28 @@ public extension Entry {
     /// Group of related tables.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct TableGroup: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Tables in the group.
@@ -700,13 +835,28 @@ public extension Entry {
     /// List of items.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct List: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Items in the list.
@@ -762,13 +912,28 @@ public extension Entry {
     /// Numeric bonus, used for `bonus` and `bonusSpeed` entries.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Bonus: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Bonus value.
@@ -796,13 +961,28 @@ public extension Entry {
             public var hideModifier: Bool?
         }
 
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Dice to roll.
@@ -817,13 +997,28 @@ public extension Entry {
     /// Ability-based formula, used for `abilityDc` and `abilityAttackMod` entries.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct AbilityFormula: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Ability abbreviations (`str`, `dex`, etc.) or `spellcasting`.
@@ -835,13 +1030,28 @@ public extension Entry {
     /// Generic ability formula.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct AbilityGeneric: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Formula text, which may contain inline markup, see <doc:Markup>.
@@ -913,13 +1123,28 @@ public extension Entry {
             public var hover: Hover?
         }
 
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Link text, which may contain inline markup, see <doc:Markup>.
@@ -934,13 +1159,28 @@ public extension Entry {
     /// Optional feature with prerequisite text (deprecated).
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct OptFeature: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Prerequisite text, which may contain inline markup, see <doc:Markup>.
@@ -957,13 +1197,28 @@ public extension Entry {
     /// Exactly one of ``entry`` or ``entries`` should be present.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Item: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Single item content.
@@ -984,13 +1239,28 @@ public extension Entry {
     /// List item for a spell.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct ItemSpell: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Item content.
@@ -1089,13 +1359,28 @@ public extension Entry {
             public var autoScale: Bool?
         }
 
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Link to the image.
@@ -1166,13 +1451,28 @@ public extension Entry {
     /// Gallery of images.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Gallery: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Images in the gallery.
@@ -1193,13 +1493,28 @@ public extension Entry {
             case ranged = "RW"
         }
 
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Kind of attack.
@@ -1255,13 +1570,28 @@ public extension Entry {
     /// Statblock, by reference to its `tag` or `prop`.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Statblock: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Tag of the referenced statblock, such as `spell` or `creature`.
@@ -1374,13 +1704,28 @@ public extension Entry {
     /// Flowchart.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Flowchart: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Blocks of the flowchart.
@@ -1392,13 +1737,28 @@ public extension Entry {
     /// Flowchart block.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct FlowBlock: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Content of the block.
@@ -1410,13 +1770,28 @@ public extension Entry {
     /// Recipe ingredient.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Ingredient: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Ingredient text.
@@ -1433,13 +1808,28 @@ public extension Entry {
     /// Exactly one of ``wrapped`` or ``wrappeds`` should be present.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Wrapper: Common, Equatable, Hashable, Sendable {
+        /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
+
+        /// Source the entry is from.
         public var source: String?
+
+        /// Page within the source.
         public var page: Page?
+
+        /// Whether, or under which name, the entry is in the 5.1 SRD.
         public var inSrd: Reference?
+
+        /// Whether, or under which name, the entry is in the 5.2 SRD.
         public var inSrd52: Reference?
+
+        /// Whether the entry is in the 2014 Basic Rules.
         public var inBasicRules: Bool?
+
+        /// Whether the entry is in the 2024 Basic Rules.
         public var inBasicRules2024: Bool?
+
+        /// Identifier of the entry.
         public var id: String?
 
         /// Single wrapped entry.
