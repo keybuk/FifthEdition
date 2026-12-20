@@ -239,12 +239,16 @@ struct MarkupParser {
             return label(.savingThrow(text), text: savingThrowText(text), attributes: attributes)
         // {@actSaveSuccess}
         case "actSaveSuccess":
-            return label(.success, text: String(localized: "Success:", locale: locale), attributes: attributes)
+            return label(
+                .success,
+                text: String(localized: "Success:", bundle: .module, locale: locale),
+                attributes: attributes,
+            )
         // {@actSaveFail}, {@actSaveFail 2}
         case "actSaveFail":
             guard let ordinal = arguments[0] else {
                 return label(.failure(ordinal: nil),
-                             text: String(localized: "Failure:", locale: locale),
+                             text: String(localized: "Failure:", bundle: .module, locale: locale),
                              attributes: attributes)
             }
             return label(.failure(ordinal: ordinal), text: failureText(ordinal), attributes: attributes)
@@ -252,46 +256,65 @@ struct MarkupParser {
         case "actSaveFailBy":
             let amount = arguments[0, default: ""]
             return label(.failureBy(amount),
-                         text: String(localized: "Failure by \(amount) or More:", locale: locale),
+                         text: String(localized: "Failure by \(amount) or More:", bundle: .module, locale: locale),
                          attributes: attributes)
         // {@actSaveSuccessOrFail}
         case "actSaveSuccessOrFail":
             return label(.failureOrSuccess,
-                         text: String(localized: "Failure or Success:", locale: locale),
+                         text: String(localized: "Failure or Success:", bundle: .module, locale: locale),
                          attributes: attributes)
         // {@actTrigger}
         case "actTrigger":
-            return label(.trigger, text: String(localized: "Trigger:", locale: locale), attributes: attributes)
+            return label(
+                .trigger,
+                text: String(localized: "Trigger:", bundle: .module, locale: locale),
+                attributes: attributes,
+            )
         // {@actResponse}, {@actResponse d}
         case "actResponse":
             return label(.response,
                          text: text.contains("d")
-                             ? String(localized: "Response\u{2014}", locale: locale)
-                             : String(localized: "Response:", locale: locale),
+                             ? String(localized: "Response\u{2014}", bundle: .module, locale: locale)
+                             : String(localized: "Response:", bundle: .module, locale: locale),
                          attributes: attributes)
         // {@h}
         case "h":
-            return label(.hit, text: String(localized: "Hit:", locale: locale), suffix: " ", attributes: attributes)
+            return label(
+                .hit,
+                text: String(localized: "Hit:", bundle: .module, locale: locale),
+                suffix: " ",
+                attributes: attributes,
+            )
         // {@m}
         case "m":
-            return label(.miss, text: String(localized: "Miss:", locale: locale), suffix: " ", attributes: attributes)
+            return label(
+                .miss,
+                text: String(localized: "Miss:", bundle: .module, locale: locale),
+                suffix: " ",
+                attributes: attributes,
+            )
         // {@hom}
         case "hom":
             return label(.hitOrMiss,
-                         text: String(localized: "Hit or Miss:", locale: locale),
+                         text: String(localized: "Hit or Miss:", bundle: .module, locale: locale),
                          suffix: " ",
                          attributes: attributes)
         // {@dc 13|display text}
         case "dc":
             let value = arguments[0, default: ""]
             attributes[Attributes.DifficultyClassAttribute.self] = try difficultyClass(value)
-            return try AttributedString(String(localized: "DC ", locale: locale), attributes: attributes)
+            return try AttributedString(
+                String(localized: "DC ", bundle: .module, locale: locale),
+                attributes: attributes,
+            )
                 + parse(arguments[raw: 1, default: value], attributes: attributes)
         // {@dcYourSpellSave display text}
         case "dcYourSpellSave":
             attributes[Attributes.DifficultyClassAttribute.self] = .spellSave
-            return try parse(arguments[raw: 0] ?? String(localized: "your spell save DC", locale: locale),
-                             attributes: attributes)
+            return try parse(
+                arguments[raw: 0] ?? String(localized: "your spell save DC", bundle: .module, locale: locale),
+                attributes: attributes,
+            )
         // {@dice 1d6+2|display text|roll name}
         case "dice":
             let expression = arguments[raw: 0, default: ""]
@@ -334,14 +357,16 @@ struct MarkupParser {
                                                                     name: arguments[raw: 2],
                                                                     success: arguments[raw: 3],
                                                                     failure: arguments[raw: 4])
-            return try parse(arguments[raw: 1] ?? String(localized: "\(percent) percent", locale: locale),
-                             attributes: attributes)
+            return try parse(
+                arguments[raw: 1] ?? String(localized: "\(percent) percent", bundle: .module, locale: locale),
+                attributes: attributes,
+            )
         // {@coinflip display text|roll name|success text|failure text}
         case "coinflip":
             attributes[Attributes.RollAttribute.self] = .coinFlip(name: arguments[raw: 1],
                                                                   success: arguments[raw: 2],
                                                                   failure: arguments[raw: 3])
-            return try parse(arguments[raw: 0] ?? String(localized: "flip a coin", locale: locale),
+            return try parse(arguments[raw: 0] ?? String(localized: "flip a coin", bundle: .module, locale: locale),
                              attributes: attributes)
         // {@recharge 5|m}
         case "recharge":
@@ -350,8 +375,8 @@ struct MarkupParser {
             let isMinimal = arguments[1]?.contains("m") ?? false
             attributes[Attributes.RollAttribute.self] = .recharge(value)
             return try parse(isMinimal
-                ? String(localized: "Recharge \(range)", locale: locale)
-                : String(localized: "(Recharge \(range))", locale: locale),
+                ? String(localized: "Recharge \(range)", bundle: .module, locale: locale)
+                : String(localized: "(Recharge \(range))", bundle: .module, locale: locale),
                 attributes: attributes)
         // {@ability str 20|display text|roll name}
         case "ability":
@@ -363,7 +388,11 @@ struct MarkupParser {
                                                                       score: .score(value),
                                                                       name: arguments[raw: 2])
             return try parse(arguments[raw: 1]
-                ?? String(localized: "\(value)\u{A0}(\(modifierText(String(modifier))))", locale: locale),
+                ?? String(
+                    localized: "\(value)\u{A0}(\(modifierText(String(modifier))))",
+                    bundle: .module,
+                    locale: locale,
+                ),
                 attributes: attributes)
         // {@savingThrow str +5|display text|roll name}
         case "savingThrow":
@@ -392,8 +421,10 @@ struct MarkupParser {
         // {@hitYourSpellAttack display text}
         case "hitYourSpellAttack":
             attributes[Attributes.RollAttribute.self] = .spellAttack
-            return try parse(arguments[raw: 0] ?? String(localized: "your spell attack modifier", locale: locale),
-                             attributes: attributes)
+            return try parse(
+                arguments[raw: 0] ?? String(localized: "your spell attack modifier", bundle: .module, locale: locale),
+                attributes: attributes,
+            )
         // {@link text|https://example.com}, {@link https://example.com}
         case "link":
             attributes.link = URL(link: arguments[1] ?? arguments[0, default: ""])
@@ -440,9 +471,9 @@ struct MarkupParser {
             let areaText = if flags.contains("x") {
                 name
             } else if flags.contains("u") {
-                String(localized: "Area \(name)", locale: locale)
+                String(localized: "Area \(name)", bundle: .module, locale: locale)
             } else {
-                String(localized: "area \(name)", locale: locale)
+                String(localized: "area \(name)", bundle: .module, locale: locale)
             }
             attributes[Attributes.ReferenceAttribute.self] = .area(id: arguments[1])
             return try parse(areaText, attributes: attributes)
@@ -548,28 +579,28 @@ struct MarkupParser {
 
         let kinds = groups.compactMap { group -> String? in
             let type: String? = if group.contains("m") {
-                String(localized: "Melee", locale: locale)
+                String(localized: "Melee", bundle: .module, locale: locale)
             } else if group.contains("r") {
-                String(localized: "Ranged", locale: locale)
+                String(localized: "Ranged", bundle: .module, locale: locale)
             } else if group.contains("g") {
-                String(localized: "Magical", locale: locale)
+                String(localized: "Magical", bundle: .module, locale: locale)
             } else if group.contains("a") {
-                String(localized: "Area", locale: locale)
+                String(localized: "Area", bundle: .module, locale: locale)
             } else {
                 nil
             }
             let method: String? = if group.contains("w") {
-                String(localized: "Weapon", locale: locale)
+                String(localized: "Weapon", bundle: .module, locale: locale)
             } else if group.contains("s") {
-                String(localized: "Spell", locale: locale)
+                String(localized: "Spell", bundle: .module, locale: locale)
             } else if group.contains("p") {
-                String(localized: "Power", locale: locale)
+                String(localized: "Power", bundle: .module, locale: locale)
             } else {
                 nil
             }
 
             return switch (type, method) {
-            case let (type?, method?): String(localized: "\(type) \(method)", locale: locale)
+            case let (type?, method?): String(localized: "\(type) \(method)", bundle: .module, locale: locale)
             case let (type?, nil): type
             case let (nil, method?): method
             case (nil, nil): nil
@@ -578,14 +609,14 @@ struct MarkupParser {
 
         guard !kinds.isEmpty else {
             return isRoll
-                ? String(localized: "Attack Roll:", locale: locale)
-                : String(localized: "Attack:", locale: locale)
+                ? String(localized: "Attack Roll:", bundle: .module, locale: locale)
+                : String(localized: "Attack:", bundle: .module, locale: locale)
         }
 
         let kind = kinds.formatted(.list(type: .or).locale(locale))
         return isRoll
-            ? String(localized: "\(kind) Attack Roll:", locale: locale)
-            : String(localized: "\(kind) Attack:", locale: locale)
+            ? String(localized: "\(kind) Attack Roll:", bundle: .module, locale: locale)
+            : String(localized: "\(kind) Attack:", bundle: .module, locale: locale)
     }
 
     /// Returns the difficulty class for a value.
@@ -640,20 +671,20 @@ struct MarkupParser {
     /// - Returns: Localized text such as "Second Failure:".
     private func failureText(_ ordinal: String) -> String {
         guard let value = Int(ordinal) else {
-            return String(localized: "\(ordinal) Failure:", locale: locale)
+            return String(localized: "\(ordinal) Failure:", bundle: .module, locale: locale)
         }
 
         // NumberFormatter can spell out cardinals, but not ordinals, so the usual ones are whole strings.
         switch value {
-        case 1: return String(localized: "First Failure:", locale: locale)
-        case 2: return String(localized: "Second Failure:", locale: locale)
-        case 3: return String(localized: "Third Failure:", locale: locale)
+        case 1: return String(localized: "First Failure:", bundle: .module, locale: locale)
+        case 2: return String(localized: "Second Failure:", bundle: .module, locale: locale)
+        case 3: return String(localized: "Third Failure:", bundle: .module, locale: locale)
         default:
             let formatter = NumberFormatter()
             formatter.numberStyle = .ordinal
             formatter.locale = locale
             let number = formatter.string(from: value as NSNumber) ?? ordinal
-            return String(localized: "\(number) Failure:", locale: locale)
+            return String(localized: "\(number) Failure:", bundle: .module, locale: locale)
         }
     }
 
@@ -783,7 +814,7 @@ struct MarkupParser {
     /// - Returns: Localized text such as "Dexterity Saving Throw:", using `abbreviation` when it is not an ability.
     private func savingThrowText(_ abbreviation: String) -> String {
         let name = Ability(abbreviation: abbreviation.lowercased())?.formatted(.ability().locale(locale))
-        return String(localized: "\(name ?? abbreviation) Saving Throw:", locale: locale)
+        return String(localized: "\(name ?? abbreviation) Saving Throw:", bundle: .module, locale: locale)
     }
 
     /// Returns the skill for a name.
@@ -803,8 +834,11 @@ struct MarkupParser {
     /// - Returns: `displayText` with each name replaced by localized text, or `nil` if `displayText` is `nil`.
     private func substitutingVariables(in displayText: String?) -> String? {
         displayText?
-            .replacing("summonSpellLevel", with: String(localized: "the spell's level", locale: locale))
-            .replacing("summonClassLevel", with: String(localized: "your class level", locale: locale))
+            .replacing(
+                "summonSpellLevel",
+                with: String(localized: "the spell's level", bundle: .module, locale: locale),
+            )
+            .replacing("summonClassLevel", with: String(localized: "your class level", bundle: .module, locale: locale))
     }
 }
 
