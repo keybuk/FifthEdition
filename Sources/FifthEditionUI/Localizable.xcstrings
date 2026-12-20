@@ -14,7 +14,7 @@
       "comment" : "A formatted value on its own, such as a creature's name or an ability score. The argument is the formatted value."
     },
     "%@ (%@)" : {
-      "comment" : "A modifier followed by its passive score or an ability score followed by its modifier in parentheses, such as a creature's initiative. The first argument is the formatted first value. The second argument is the formatted value in parentheses.",
+      "comment" : "A value followed by another in parentheses: a modifier followed by its passive score or an ability score followed by its modifier, such as a creature's initiative; or the level and school of magic of a spell followed by its subschools of magic. The first argument is the formatted first value. The second argument is the formatted value in parentheses.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -24,8 +24,22 @@
         }
       }
     },
+    "%@ (%@; Technomagic)" : {
+      "comment" : "The level and school of magic of a technomagic spell with subschools of magic, as in 2024 stat blocks. The first argument is the formatted level and school. The second argument is the formatted list of subschools.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@; Technomagic)"
+          }
+        }
+      }
+    },
+    "%@ (Technomagic)" : {
+      "comment" : "The level and school of magic of a technomagic spell, as in 2024 stat blocks. The argument is the formatted level and school."
+    },
     "%@ %@" : {
-      "comment" : "A title and the text that follows it on the same line, such as a stat in a creature's stat block, or the heading of a block of entries and its first paragraph. The first argument is the title. The second argument is the text.",
+      "comment" : "A title and the text that follows it on the same line, such as a stat in a creature's stat block, or the heading of a block of entries and its first paragraph; or the level and school of magic of a spell, in the order of the stat block. The first argument is the title, or the first of the level and school. The second argument is the text, or the second of the level and school.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -82,6 +96,9 @@
           }
         }
       }
+    },
+    "%@ or Ritual" : {
+      "comment" : "The casting times of a spell that can also be cast as a ritual. The argument is the formatted list of casting times."
     },
     "%@ regains all expended uses at the start of each of its turns." : {
       "comment" : "Text that describes the recovery of legendary action uses for unnamed creatures.",
@@ -161,8 +178,14 @@
     "Bonus Actions" : {
       "comment" : "The heading of the bonus actions in a creature's stat block."
     },
+    "Casting Time:" : {
+      "comment" : "Title of the casting time stat of a spell."
+    },
     "Challenge" : {
       "comment" : "Title of the challenge rating stat in a creature's legacy stat block."
+    },
+    "Components:" : {
+      "comment" : "Title of the components stat of a spell."
     },
     "Condition Immunities" : {
       "comment" : "Title of the condition immunities stat in a creature's legacy stat block."
@@ -178,6 +201,9 @@
     },
     "Damage Vulnerabilities" : {
       "comment" : "Title of the damage vulnerabilities stat in a creature's legacy stat block."
+    },
+    "Duration:" : {
+      "comment" : "Title of the duration stat of a spell."
     },
     "Gear" : {
       "comment" : "Title of the gear stat in a creature's stat block."
@@ -262,6 +288,9 @@
     },
     "Resources" : {
       "comment" : "Title of the resources stat in a creature's stat block."
+    },
+    "Range:" : {
+      "comment" : "Title of the range stat of a spell."
     },
     "Roll" : {
       "comment" : "Label of the button that rolls dice, and of the slider of the roll."
