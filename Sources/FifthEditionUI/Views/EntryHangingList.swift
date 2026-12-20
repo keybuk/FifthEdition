@@ -13,6 +13,7 @@ import SwiftUI
 /// Every line of an entry but the first is indented. A block of entries is displayed as an item, with its name run
 /// in to its first paragraph, and other entries are displayed as they are in an ``EntryView``.
 struct EntryHangingList: View {
+    /// Entries to display.
     private let entries: [Entry]
 
     /// Creates a view displaying entries as the items of a hanging list.

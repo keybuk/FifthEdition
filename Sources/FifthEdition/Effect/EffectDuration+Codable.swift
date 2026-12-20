@@ -20,10 +20,18 @@ extension EffectDuration: Codable {
         case isUpTo = "upTo"
     }
 
+    /// Values of the `type` key of a duration.
     enum DurationType: String, Codable {
+        /// Effect is instantaneous.
         case instant
+
+        /// Effect lasts for an amount of time.
         case timed
+
+        /// Effect lasts until it is ended in one of the ways given by the `ends` key, or forever when there are none.
         case permanent
+
+        /// Effect has a duration described by the spell.
         case special
     }
 

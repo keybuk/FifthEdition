@@ -53,10 +53,16 @@ public protocol TagCoding: CodableWithConfiguration, Equatable
 }
 
 extension TagCoding {
+    /// Returns the value for a tag.
+    /// - Parameter tag: Tag from the data.
+    /// - Returns: Value the tag stands for, or `nil` if the tag is not known.
     static func value(for tag: Tag) -> Self? {
         tags.first { $0.1 == tag }?.0
     }
 
+    /// Returns the tag for a value.
+    /// - Parameter value: Value to code.
+    /// - Returns: Tag that stands for the value, or `nil` if the value has none.
     static func tag(for value: Self) -> Tag? {
         tags.first { $0.0 == value }?.1
     }

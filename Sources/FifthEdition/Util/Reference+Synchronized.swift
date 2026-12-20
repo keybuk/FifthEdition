@@ -8,6 +8,7 @@
 import Foundation
 import RegexBuilder
 
+/// Lock held while creating a reference.
 private let referenceLock = NSLock()
 
 extension RegexBuilder.Reference {

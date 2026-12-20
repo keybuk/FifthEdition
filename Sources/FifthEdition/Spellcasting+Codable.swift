@@ -39,6 +39,7 @@ extension Spellcasting: Codable {
         case chargesItem
     }
 
+    /// Value of the `type` key of a spellcasting entry.
     static let typeValue = "spellcasting"
 
     public init(from decoder: any Decoder) throws {

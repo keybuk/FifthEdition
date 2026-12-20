@@ -38,10 +38,16 @@ import SwiftUI
 ///
 /// A variable in the dice that has not been resolved rolls as its default value, or zero.
 public struct DiceView: View {
+    /// Action to perform when the value changes, which is passed the value.
     private let action: (@MainActor (Int) -> Void)?
+
+    /// ``Dice`` formula to roll.
     private let dice: Dice
+
+    /// Value that the view began with, or `nil` if it began with the average of the dice.
     private let initialValue: Int?
 
+    /// Value currently displayed.
     @State private var value: Int
 
     /// Creates a view displaying a roll of dice.

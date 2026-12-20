@@ -14,12 +14,19 @@ import SwiftUI
 /// of its own, and at that depth it runs in to the first paragraph of the block. The entries of the block are
 /// displayed at the next depth.
 struct EntryBlock: View {
+    /// Depth of the entries, from the environment.
     @Environment(\.entryDepth) private var environmentDepth
+
+    /// Locale to format text in.
     @Environment(\.locale) private var locale
+
+    /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
+    /// Block of entries to display.
     private let block: Entry.Entries
 
+    /// Depth of the block, when it is not that of the environment.
     private let explicitDepth: EntryDepth?
 
     /// Depth of the block.

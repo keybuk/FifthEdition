@@ -31,9 +31,13 @@ import SwiftUI
 ///     .tint(.statBlock)
 /// ```
 public struct LegacyCreatureStats: View {
+    /// Locale to format text in.
     @Environment(\.locale) private var locale
+
+    /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
+    /// Creature to display.
     private let creature: Creature
 
     /// Creates a view of a creature's stats.

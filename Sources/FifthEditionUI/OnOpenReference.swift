@@ -10,8 +10,10 @@ import SwiftUI
 
 /// Modifies a view so that an action is performed when a reference in its markup is tapped.
 private struct OnOpenReferenceModifier: ViewModifier {
+    /// Action that opens the URLs of links, which the modifier replaces for its own links.
     @Environment(\.openURL) private var openURL
 
+    /// Tracks the location of the pointer, to give the location of a tap.
     @State private var pointer = PointerTracker()
 
     /// Action to perform with the reference tapped, and the location of the tap.

@@ -29,8 +29,10 @@ import SwiftUI
 /// use the active ``tint(_:)`` color, and inline markup is displayed in the style set by
 /// ``SwiftUICore/View/markupStyle(_:)``.
 public struct LegacyCreatureEntries: View {
+    /// Locale to format text in.
     @Environment(\.locale) private var locale
 
+    /// Creature to display.
     private let creature: Creature
 
     /// Creates a view of a legacy creature's traits and actions.

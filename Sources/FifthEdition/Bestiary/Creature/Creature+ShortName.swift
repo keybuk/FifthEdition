@@ -27,6 +27,7 @@ extension Creature {
         }
     }
 
+    /// Short name without any article, as given by ``shortNameForm`` or taken from the name.
     private var shortNamePart: String {
         switch shortNameForm {
         case .name: return name

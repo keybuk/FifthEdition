@@ -53,6 +53,7 @@ extension Spell.Component.Material: Codable {
 }
 
 extension Spell.Component.Material.Consumed: Codable {
+    /// Value of the `consume` key for a material that is consumed only sometimes.
     static let optionallyValue = "optional"
 
     public init(from decoder: any Decoder) throws {

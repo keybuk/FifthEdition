@@ -487,5 +487,6 @@ extension Creature: Codable {
 
 /// An item of `externalSources`, which the schema gives as an object holding a single entry.
 private struct ExternalSource: Codable {
+    /// Entry naming the external source.
     var entry: Entry
 }

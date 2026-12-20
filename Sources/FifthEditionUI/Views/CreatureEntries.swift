@@ -33,7 +33,10 @@ import SwiftUI
 /// use the active ``tint(_:)`` color, and inline markup is displayed in the style set by
 /// ``SwiftUICore/View/markupStyle(_:)``.
 public struct CreatureEntries: View {
+    /// Creature to display.
     private let creature: Creature
+
+    /// Edition to display in, or `nil` to infer it.
     private let edition: Edition?
 
     /// Creates a view of a creature's traits and actions.

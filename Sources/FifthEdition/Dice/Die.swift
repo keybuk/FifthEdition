@@ -20,6 +20,8 @@ public struct Die: Equatable, Hashable, Sendable {
         self.sides = sides
     }
 
+    /// Initialize a die without checking the number of sides, for the static dice.
+    /// - Parameter sides: Number of sides, which must be at least one.
     fileprivate init(uncheckedSides sides: Int) {
         self.sides = sides
     }

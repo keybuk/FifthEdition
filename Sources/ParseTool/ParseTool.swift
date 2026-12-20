@@ -9,17 +9,23 @@ import ArgumentParser
 import FifthEdition
 import Foundation
 
+/// Command that decodes 5etools data and homebrew files, reporting the files that fail to decode.
 @main
 struct ParseTool: ParsableCommand {
+    /// Directory of the 5etools source.
     @Option(help: "5etools source directory.", transform: URL.init(fileURLWithPath:))
     var dataDirectory: URL
 
+    /// Directory of a 5etools homebrew repository.
     @Option(help: "Homebrew directory.", transform: URL.init(fileURLWithPath:))
     var homebrewDirectory: URL?
 
+    /// Homebrew file to decode.
     @Option(help: "Homebrew file to parse.", transform: URL.init(fileURLWithPath:))
     var homebrewFile: URL?
 
+    /// Checks that the directories and file given exist and hold 5etools data.
+    /// - Throws: `ValidationError` naming the directory or file that is missing or does not hold 5etools data.
     func validate() throws {
         guard FileManager.default.fileExists(atPath: dataDirectory.path(percentEncoded: false)) else {
             throw ValidationError("\(dataDirectory.path(percentEncoded: false)) does not exist")
@@ -52,6 +58,8 @@ struct ParseTool: ParsableCommand {
         }
     }
 
+    /// Decodes the data and homebrew files given.
+    /// - Throws: `ExitCode.failure` if any file fails to decode.
     func run() throws {
         let failures = parseDataDirectory() + parseHomebrewDirectory() + parseHomebrewFile()
         if failures > 0 {
@@ -175,6 +183,8 @@ struct ParseTool: ParsableCommand {
         return 0
     }
 
+    /// Prints the adventures, books and creatures of a homebrew file.
+    /// - Parameter homebrew: Decoded homebrew file.
     func checkHomebrew(_ homebrew: Homebrew) {
         for adventure in homebrew.adventure {
             checkAdventure(adventure)
@@ -189,14 +199,20 @@ struct ParseTool: ParsableCommand {
         }
     }
 
+    /// Prints the name of an adventure.
+    /// - Parameter adventure: Adventure to print.
     func checkAdventure(_ adventure: Adventure) {
         print("📗 \(adventure.name)")
     }
 
+    /// Prints the name of a book.
+    /// - Parameter book: Book to print.
     func checkBook(_ book: Book) {
         print("📕 \(book.name)")
     }
 
+    /// Prints the name of a creature.
+    /// - Parameter creature: Creature to print.
     func checkCreature(_ creature: Creature) {
         print("🧌 \(creature.name)")
     }
