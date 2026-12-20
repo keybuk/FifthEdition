@@ -80,7 +80,7 @@ public extension Creature.SavingThrows.FormatStyle {
                     )
                 }
 
-            // Special rules that are text; any other entry is left for a view to display
+            // Special rules that are text; any other entry is left for a view to display.
             if let special = value.special.flatMap({ AttributedString(entry: $0, locale: style.locale) }) {
                 attributedSavingThrows.append(special)
             }

@@ -64,7 +64,7 @@ public struct EntryView: View {
             case let .entries(block):
                 EntryBlock(block)
             case let .inline(block), let .inlineBlock(block):
-                // Inline entries that are not all text are displayed as paragraphs
+                // Inline entries that are not all text are displayed as paragraphs.
                 EntryView(block.entries)
             case let .options(options):
                 EntryOptions(options)
@@ -84,7 +84,7 @@ public struct EntryView: View {
                 Divider()
                     .background(.tint)
             default:
-                // TODO: display the other types of entry
+                // TODO: display the other types of entry.
                 EmptyView()
             }
         }

@@ -50,7 +50,7 @@ struct EntryBlock: View {
                         .bold()
                         .italic()
 
-                    // The heading is joined to the first entry when that is text
+                    // The heading is joined to the first entry when that is text.
                     if let first = block.entries.first, first.isText {
                         Text("\(heading) \(entry: first, style: markupStyle, locale: locale)", bundle: .module)
 

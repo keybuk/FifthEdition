@@ -245,7 +245,7 @@ public extension HitPoints.FormatStyle {
         public func format(_ value: HitPoints) -> AttributedString {
             var attributed = switch value {
             case let .hp(notation, given, _):
-                // The hit points can be rolled in place of using the average, and have a roll of their own to say so
+                // The hit points can be rolled in place of using the average, and have a roll of their own to say so.
                 AttributedString(
                     localized: "\(given ?? notation.average, format: .number.attributed) (\(notation, format: .dice(roll: .hitPoints(notation, given: given)).attributed))",
                     bundle: .module,

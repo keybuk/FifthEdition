@@ -10,16 +10,16 @@ import Foundation
 extension Homebrew: Codable {
     enum CodingKeys: String, CodingKey {
         case meta = "_meta"
-        // TODO: _test
-        // TODO: $schema
-        // TODO: blocklist
+        // TODO: _test.
+        // TODO: $schema.
+        // TODO: blocklist.
         case adventure
-        // TODO: adventureData
+        // TODO: adventureData.
         case creature = "monster"
-        // TODO: monsterFluff
-        // TODO: legendaryGroup
+        // TODO: monsterFluff.
+        // TODO: legendaryGroup.
         case book
-        // TODO: bookData
+        // TODO: bookData.
         // TODO: <lots of things>
     }
 
@@ -43,19 +43,19 @@ extension Homebrew: Codable {
 extension Homebrew.Meta: Codable {
     enum CodingKeys: String, CodingKey {
         case sources
-        // TODO: spellSchools
-        // TODO: spellDistanceUnits
-        // TODO: optionalFeatureTypes
-        // TODO: featCategories
-        // TODO: psionicTypes
-        // TODO: currencyConversions
+        // TODO: spellSchools.
+        // TODO: spellDistanceUnits.
+        // TODO: optionalFeatureTypes.
+        // TODO: featCategories.
+        // TODO: psionicTypes.
+        // TODO: currencyConversions.
         case added = "dateAdded"
         case lastModified = "dateLastModified"
         case lastModifiedHash = "_dateLastModifiedHash"
         case dependencies
         case includes
         case internalCopies
-        // TODO: fonts
+        // TODO: fonts.
         case isUnlisted = "unlisted"
         case status
         case edition
@@ -103,7 +103,7 @@ extension Homebrew.Meta.Source: Codable {
         case version
         case url
         case isPartnered = "partnered"
-        // TODO: targetSchema
+        // TODO: targetSchema.
     }
 
     public init(from decoder: any Decoder) throws {

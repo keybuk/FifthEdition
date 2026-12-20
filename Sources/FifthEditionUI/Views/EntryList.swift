@@ -72,14 +72,14 @@ struct EntryList: View {
     private func row(for item: Entry, at index: Int) -> some View {
         if let markerText = marker.text(for: (list.start ?? 1) + index, locale: locale) {
             HStack(alignment: .firstTextBaseline) {
-                // Markers are as wide as each other, so that the items line up
+                // Markers are as wide as each other, so that the items line up.
                 markerText
                     .monospacedDigit()
                     .frame(minWidth: marker == .bullet ? nil : Self.numberWidth, alignment: .trailing)
                 EntryView(item)
             }
         } else if list.style == .hangNoTitle || list.style == .caption {
-            // Every line of an item but the first is indented
+            // Every line of an item but the first is indented.
             EntryView(item)
                 .hangingIndent(Self.indent)
         } else if list.style == .hang || list.style == .hangSubtrait {

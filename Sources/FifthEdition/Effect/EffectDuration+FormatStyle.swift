@@ -63,10 +63,10 @@ public extension EffectDuration.FormatStyle {
             case .instant:
                 attributed = AttributedString(localized: "Instantaneous", bundle: .module, locale: style.locale)
             case let .timed(range, unit):
-                // A lower bound beneath the upper bound means "up to" the upper bound
+                // A lower bound beneath the upper bound means "up to" the upper bound.
                 let number = range.upperBound
 
-                // Units that Foundation has no format for are inflected to agree with the number
+                // Units that Foundation has no format for are inflected to agree with the number.
                 let length = switch unit {
                 case .turn:
                     AttributedString(

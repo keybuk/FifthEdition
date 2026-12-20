@@ -114,7 +114,7 @@ public struct LegacyCreatureStats: View {
             Divider()
                 .background(.tint)
 
-            // Special saving throws and skills are on the line when they are text, and beneath it otherwise
+            // Special saving throws and skills are on the line when they are text, and beneath it otherwise.
             if creature.savingThrows != [:] {
                 Stat("Saving Throws", "\(creature.savingThrows, style: markupStyle, locale: locale)")
             }
@@ -201,8 +201,8 @@ public struct LegacyCreatureStats: View {
                 }
             }
 
-            // TODO: spell level
-            // TODO: class level
+            // TODO: spell level.
+            // TODO: class level.
 
             Divider()
                 .background(.tint)

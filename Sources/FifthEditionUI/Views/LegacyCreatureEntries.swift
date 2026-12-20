@@ -93,7 +93,7 @@ public struct LegacyCreatureEntries: View {
             String(localized: "\(uses) legendary actions", bundle: .module, locale: locale)
         }
 
-        // A named creature is referred to as "they", and others as "it"
+        // A named creature is referred to as "they", and others as "it".
         let takesText = if lairUses != uses, let condition = creature.legendaryActionsLairCondition {
             String(
                 localized: "\(capitalizedName) can take \(usesText) (or \(lairUses) when \(condition)), choosing from the options below.",

@@ -28,12 +28,12 @@ private struct OnRollModifier: ViewModifier {
                     action(roll, pointer.location)
                 } else {
                     // Not `.systemAction`, which would pass over the action of a surrounding view, such as the one
-                    // for another kind of link in the same text
+                    // for another kind of link in the same text.
                     openURL(url)
                 }
                 return .handled
             })
-            // A link's action is only given its URL, so the pointer is followed to know where a tap was made
+            // A link's action is only given its URL, so the pointer is followed to know where a tap was made.
             .trackingPointer(with: pointer)
     }
 }

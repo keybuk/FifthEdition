@@ -45,7 +45,7 @@ extension Spell: Codable {
         case srd52
         case basicRules
         case basicRules2024
-        // TODO: _copy
+        // TODO: _copy.
     }
 
     enum ComponentCodingKeys: String, CodingKey {

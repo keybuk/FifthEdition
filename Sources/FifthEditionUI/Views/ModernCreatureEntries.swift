@@ -98,7 +98,7 @@ public struct ModernCreatureEntries: View {
             locale: locale,
         )
 
-        // A named creature is referred to as "they", and others as "it"
+        // A named creature is referred to as "they", and others as "it".
         let regainsText = if creature.isNamedCreature {
             String(localized: "\(capitalizedName) regains all expended uses at the start of each of their turns.",
                    bundle: .module,

@@ -208,7 +208,7 @@ public extension AbilityModifier.FormatStyle {
 
             attributed.abilityModifier = value
 
-            // Special rules are not rolled
+            // Special rules are not rolled.
             if let roll = style.roll, case .modifier = value {
                 attributed.roll = roll
             }

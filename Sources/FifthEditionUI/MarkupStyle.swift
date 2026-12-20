@@ -90,31 +90,31 @@ public struct DefaultMarkupStyle: MarkupStyle {
             let range = run.range
             let textStyle = run[Attributes.TextStyleAttribute.self] ?? []
 
-            // Underline and double underline
+            // Underline and double underline.
             if !textStyle.isDisjoint(with: [.doubleUnderline, .underline]) {
                 attributed[range].swiftUI.underlineStyle = .single
             }
 
-            // Superscript and subscript
+            // Superscript and subscript.
             if textStyle.contains(.superscript) {
                 attributed[range].swiftUI.baselineOffset = 4
             } else if textStyle.contains(.subscript) {
                 attributed[range].swiftUI.baselineOffset = -4
             }
 
-            // Sizes, small capitals, and keys
+            // Sizes, small capitals, and keys.
             if let font = Font(markupTextStyle: textStyle) {
                 attributed[range].swiftUI.font = font
             }
 
-            // Color, or less prominent text
+            // Color, or less prominent text.
             if let color = run[Attributes.ColorAttribute.self].flatMap(Color.init(markupColor:)) {
                 attributed[range].swiftUI.foregroundColor = color
             } else if !textStyle.isDisjoint(with: [.muted, .note]) {
                 attributed[range].swiftUI.foregroundColor = .secondary
             }
 
-            // References and rolls, as links that hold them
+            // References and rolls, as links that hold them.
             if run.link == nil {
                 attributed[range].link = if let reference = run[Attributes.ReferenceAttribute.self] {
                     reference.url
@@ -125,7 +125,7 @@ public struct DefaultMarkupStyle: MarkupStyle {
                 }
             }
 
-            // Highlight
+            // Highlight.
             if textStyle.contains(.highlight) {
                 let color = run[Attributes.HighlightColorAttribute.self].flatMap(Color.init(markupColor:))
                 attributed[range].swiftUI.backgroundColor = color ?? .yellow.opacity(0.4)
@@ -176,7 +176,7 @@ private extension Color {
     /// - Parameter markupColor: Three, four, six, or eight hexadecimal digits giving the red, green, blue, and
     ///   optionally alpha components of the color. The name of a color variable has no color here.
     init?(markupColor: String) {
-        // Expand each digit of the short form into a pair
+        // Expand each digit of the short form into a pair.
         let digits = if markupColor.count <= 4 {
             String(markupColor.flatMap { [$0, $0] })
         } else {
@@ -188,7 +188,7 @@ private extension Color {
               let value = UInt32(digits, radix: 16)
         else { return nil }
 
-        // Without an alpha component, the color is opaque
+        // Without an alpha component, the color is opaque.
         let rgba = if digits.count == 6 { value << 8 | 0xFF } else { value }
         self.init(.sRGB,
                   red: Double(rgba >> 24 & 0xFF) / 255,
@@ -203,7 +203,7 @@ private extension Font {
     /// - Parameter textStyle: Text styles of the markup.
     /// - Returns: `nil` if none of the text styles change the font.
     init?(markupTextStyle textStyle: MarkupTextStyle) {
-        // Larger and smaller text, including superscript and subscript
+        // Larger and smaller text, including superscript and subscript.
         let sized: Font? = if textStyle.contains(.large) {
             .title3
         } else if !textStyle.isDisjoint(with: [.small, .subscript, .superscript]) {
@@ -216,7 +216,7 @@ private extension Font {
             return nil
         }
 
-        // Keys and small capitals, in the size chosen
+        // Keys and small capitals, in the size chosen.
         var font = sized ?? .body
         if textStyle.contains(.keyboard) {
             font = font.monospaced()

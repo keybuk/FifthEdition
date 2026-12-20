@@ -349,7 +349,7 @@ extension Creature: Codable {
             try nestedContainer.encodeIfPresent(!type.tags.isEmpty ? type.tags : nil, forKey: .tags)
             try nestedContainer.encodeIfPresent(type.note, forKey: .note)
 
-            // Sidekick fields are encoded in type object,
+            // Sidekick fields are encoded in type object.
             if let sidekick {
                 try nestedContainer.encodeIfPresent(sidekick.type, forKey: .sidekickType)
                 try nestedContainer.encodeIfPresent(!sidekick.tags.isEmpty ? sidekick.tags : nil, forKey: .sidekickTags)

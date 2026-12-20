@@ -44,7 +44,7 @@ extension Spellcasting: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
-        // TODO: _copy replacements omit the type
+        // TODO: _copy replacements omit the type.
         let type = try container.decode(String.self, forKey: .type)
         guard type == Self.typeValue else {
             throw DecodingError.dataCorruptedError(

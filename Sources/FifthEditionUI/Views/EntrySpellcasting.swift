@@ -56,7 +56,7 @@ struct EntrySpellcasting: View {
             .compactMap { casting, spells -> Entry? in
                 let text = spells.filter { !$0.isHidden }.map(\.entry).joined(separator: ", ")
 
-                // Only spell slots are shown without any spells
+                // Only spell slots are shown without any spells.
                 if text.isEmpty, list != .spells {
                     return nil
                 }

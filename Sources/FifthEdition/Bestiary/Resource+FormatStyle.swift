@@ -220,7 +220,7 @@ public extension Resource.FormatStyle {
         public func format(_ value: Resource) -> AttributedString {
             var attributed = switch value {
             case let .resource(notation, value):
-                // The resource can be rolled in place of using the average
+                // The resource can be rolled in place of using the average.
                 AttributedString(
                     localized: "\(value ?? notation.average, format: .number.attributed) (\(notation, format: .dice(roll: .dice(.dice(notation), name: nil)).attributed))",
                     bundle: .module,

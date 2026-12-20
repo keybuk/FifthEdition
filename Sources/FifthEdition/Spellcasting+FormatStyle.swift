@@ -120,7 +120,7 @@ public extension Spellcasting.Casting.FormatStyle {
         ///   - level: Range of slot levels that can be used.
         ///   - slots: Number of slots, or zero when the spells can be cast at will.
         private func slots(level: ClosedRange<Int>, slots: Int) -> AttributedString {
-            // Cantrips have no level to name, and spells of a range of levels name the level of the slots
+            // Cantrips have no level to name, and spells of a range of levels name the level of the slots.
             let upper = ordinal(level.upperBound)
             let (name, uses) = if level.upperBound == 0 {
                 (AttributedString(localized: "Cantrips", bundle: .module, locale: style.locale),
