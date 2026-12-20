@@ -12,7 +12,7 @@ extension Creature.Challenge: Codable {
         case coven
         case experiencePoints = "xp"
         case xpLair
-        /// Not present in the schema, but implement anyway.
+        // Not present in the schema, but implemented for consistency with `xpLair`.
         case xpCoven
         case xpMythic
     }
