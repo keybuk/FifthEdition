@@ -8,7 +8,9 @@
 import Foundation
 
 public extension AttributeScopes {
+    /// Attributes for text formatted from 5etools data and markup.
     struct FifthEditionAttributes: AttributeScope {
+        /// Attributes for text formatted from the stats of a ``Creature``.
         public struct CreatureAttributes: AttributeScope {
             public enum AlignmentAttribute: AttributedStringKey {
                 public typealias Value = Creature.Alignment
@@ -85,20 +87,49 @@ public extension AttributeScopes {
                 public static let name = "Creature.Types"
             }
 
+            /// Attribute holding the ``Creature/Alignment`` that the text was formatted from.
             public let alignment: AlignmentAttribute
+
+            /// Attribute holding the ``Creature/Alignments`` that the text was formatted from.
             public let alignments: AlignmentsAttribute
+
+            /// Attribute holding the ``Creature/Challenge`` that the text was formatted from.
             public let challenge: ChallengeAttribute
+
+            /// Attribute holding the ``Creature/Challenge/Encounter`` that the text was formatted from.
             public let challengeEncounter: ChallengeEncounterAttribute
+
+            /// Attribute holding the ``Creature/Languages`` that the text was formatted from.
             public let languages: LanguagesAttribute
+
+            /// Attribute holding the ``Creature/Resources`` that the text was formatted from.
             public let resources: ResourcesAttribute
+
+            /// Attribute holding the ``Creature/SavingThrows`` that the text was formatted from.
             public let savingThrows: SavingThrowsAttribute
+
+            /// Attribute holding the ``Creature/Sense`` that the text was formatted from.
             public let sense: SenseAttribute
+
+            /// Attribute holding the ``Creature/Sidekick`` that the text was formatted from.
             public let sidekick: SidekickAttribute
+
+            /// Attribute holding the sidekick level that the text was formatted from.
             public let sidekickLevel: SidekickLevelAttribute
+
+            /// Attribute holding the ``Creature/Sizes`` that the text was formatted from.
             public let sizes: SizesAttribute
+
+            /// Attribute holding the ``Creature/Skills`` that the text was formatted from.
             public let skills: SkillsAttribute
+
+            /// Attribute holding the ``Creature/Speeds`` that the text was formatted from.
             public let speeds: SpeedsAttribute
+
+            /// Attribute holding the ``Creature/Tools`` that the text was formatted from.
             public let tools: ToolsAttribute
+
+            /// Attribute holding the ``Creature/Types`` that the text was formatted from.
             public let types: TypesAttribute
         }
 
@@ -362,64 +393,169 @@ public extension AttributeScopes {
             public static let name = "Variable"
         }
 
+        /// Attribute holding the ``Ability`` that the text was formatted from.
         public let ability: AbilityAttribute
+
+        /// Attribute holding the ``AbilityModifier`` that the text was formatted from.
         public let abilityModifier: AbilityModifierAttribute
+
+        /// Attribute holding the ``AbilityScore`` that the text was formatted from.
         public let abilityScore: AbilityScoreAttribute
+
+        /// Attribute holding the ``ActivationTime`` that the text was formatted from.
         public let activationTime: ActivationTimeAttribute
+
+        /// Attribute holding the ``Alignment`` that the text was formatted from.
         public let alignment: AlignmentAttribute
+
+        /// Attribute holding the ``ArmorClass`` that the text was formatted from.
         public let armorClass: ArmorClassAttribute
+
+        /// Attribute holding the ``ChallengeRating`` that the text was formatted from.
         public let challengeRating: ChallengeRatingAttribute
+
+        /// Attribute holding the text color given by inline markup.
         public let color: ColorAttribute
+
+        /// Attribute holding the ``Condition`` that the text was formatted from.
         public let condition: ConditionAttribute
+
+        /// Attribute holding the ``CreatureType`` that the text was formatted from.
         public let creatureType: CreatureTypeAttribute
+
+        /// Attribute holding the ``Damage`` that the text was formatted from.
         public let damage: DamageAttribute
+
+        /// Attribute holding the ``Dice`` formula that the text was formatted from.
         public let dice: DiceAttribute
+
+        /// Attribute holding the ``Die`` that the text was formatted from.
         public let die: DieAttribute
+
+        /// Attribute holding the ``MarkupDifficultyClass`` given by inline markup.
         public let difficultyClass: DifficultyClassAttribute
+
+        /// Attribute holding the ``EffectDistance`` that the text was formatted from.
         public let effectDistance: EffectDistanceAttribute
+
+        /// Attribute holding the ``EffectDuration`` that the text was formatted from.
         public let effectDuration: EffectDurationAttribute
+
+        /// Attribute holding the ``EffectRange`` that the text was formatted from.
         public let effectRange: EffectRangeAttribute
+
+        /// Attribute holding the ``EffectShape`` that the text was formatted from.
         public let effectShape: EffectShapeAttribute
+
+        /// Attribute holding the ``ExperiencePoints`` that the text was formatted from.
         public let experiencePoints: ExperiencePointsAttribute
+
+        /// Attribute holding the name of the font given by inline markup.
         public let font: FontAttribute
+
+        /// Attribute holding the ``MarkupFootnote`` given by inline markup.
         public let footnote: FootnoteAttribute
+
+        /// Attribute holding the ``Gear`` that the text was formatted from.
         public let gear: GearAttribute
+
+        /// Attribute holding the ``Habitat`` that the text was formatted from.
         public let habitat: HabitatAttribute
+
+        /// Attribute holding the highlight color given by inline markup.
         public let highlightColor: HighlightColorAttribute
+
+        /// Attribute holding the ``HitPoints`` that the text was formatted from.
         public let hitPoints: HitPointsAttribute
+
+        /// Attribute holding the ``MarkupHomebrew`` given by inline markup.
         public let homebrew: HomebrewAttribute
+
+        /// Attribute holding the ``MarkupLabel`` given by inline markup.
         public let label: LabelAttribute
+
+        /// Attribute holding the ``Language`` that the text was formatted from.
         public let language: LanguageAttribute
+
+        /// Attribute holding the ``Movement`` that the text was formatted from.
         public let movement: MovementAttribute
+
+        /// Attribute holding the ``Passive`` that the text was formatted from.
         public let passive: PassiveAttribute
+
+        /// Attribute holding the ``ProficiencyBonus`` that the text was formatted from.
         public let proficiencyBonus: ProficiencyBonusAttribute
+
+        /// Attribute holding the ``MarkupReference`` given by inline markup.
         public let reference: ReferenceAttribute
+
+        /// Attribute holding the ``Resource`` that the text was formatted from.
         public let resource: ResourceAttribute
+
+        /// Attribute holding the ``MarkupRoll`` that tapping the text rolls.
         public let roll: RollAttribute
+
+        /// Attribute holding the ``Sense`` that the text was formatted from.
         public let sense: SenseAttribute
+
+        /// Attribute holding the ``SidekickType`` that the text was formatted from.
         public let sidekickType: SidekickTypeAttribute
+
+        /// Attribute holding the ``Size`` that the text was formatted from.
         public let size: SizeAttribute
+
+        /// Attribute holding the ``Skill`` that the text was formatted from.
         public let skill: SkillAttribute
+
+        /// Attribute holding the ``Speed`` that the text was formatted from.
         public let speed: SpeedAttribute
+
+        /// Attribute holding the ``Spell/Component`` that the text was formatted from.
         public let spellComponent: SpellComponentAttribute
+
+        /// Attribute holding the spell level that the text was formatted from.
         public let spellLevel: SpellLevelAttribute
+
+        /// Attribute holding the ``SpellSchool`` that the text was formatted from.
         public let spellSchool: SpellSchoolAttribute
+
+        /// Attribute holding the ``SpellSchool/Subschool`` that the text was formatted from.
         public let spellSubschool: SpellSubschoolAttribute
+
+        /// Attribute holding the ``Susceptible`` that the text was formatted from.
         public let susceptible: SusceptibleAttribute
+
+        /// Attribute holding the ``Tag`` that the text was formatted from.
         public let tag: TagAttribute
+
+        /// Attribute holding the ``Telepathy`` that the text was formatted from.
         public let telepathy: TelepathyAttribute
+
+        /// Attribute holding the ``MarkupTextStyle`` given by inline markup.
         public let textStyle: TextStyleAttribute
+
+        /// Attribute holding the ``Tool`` that the text was formatted from.
         public let tool: ToolAttribute
+
+        /// Attribute holding the tooltip given by inline markup.
         public let tooltip: TooltipAttribute
+
+        /// Attribute holding the ``Treasure`` that the text was formatted from.
         public let treasure: TreasureAttribute
+
+        /// Attribute holding the ``MarkupUnit`` given by inline markup.
         public let unit: UnitAttribute
+
+        /// Attribute holding the name of a variable in inline markup, such as `{=amount}`.
         public let variable: VariableAttribute
     }
 
+    /// Attributes for text formatted from 5etools data and markup.
     var fifthEditionAttributes: FifthEditionAttributes.Type {
         FifthEditionAttributes.self
     }
 
+    /// Attributes for text formatted from the stats of a ``Creature``.
     var creature: FifthEditionAttributes.CreatureAttributes.Type {
         FifthEditionAttributes.CreatureAttributes.self
     }
