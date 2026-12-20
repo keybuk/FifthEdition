@@ -22,7 +22,7 @@ extension Rule: Codable {
         case srd52
         case basicRules
         case basicRules2024
-        // TODO: _copy
+        // TODO: _copy.
     }
 
     public init(from decoder: any Decoder) throws {

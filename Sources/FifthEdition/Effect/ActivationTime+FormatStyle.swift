@@ -104,7 +104,7 @@ public extension ActivationTime.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: ActivationTime) -> AttributedString {
-            // A single action is named without its number in 2024 stat blocks
+            // A single action is named without its number in 2024 stat blocks.
             let number: Int? = switch (value.unit, value.number) {
             case (.action, 1), (.bonusAction, 1), (.reaction, 1): style.singular == .counted ? 1 : nil
             default: value.number

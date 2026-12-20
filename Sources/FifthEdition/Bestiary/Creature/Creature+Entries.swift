@@ -61,7 +61,7 @@ public extension Creature {
             (key: action.name.lowercased(), entry: Entry.entries(.init(name: action.name, entries: action.entries)))
         }
 
-        // Spellcasting is not placed before the attacks that come before the last one
+        // Spellcasting is not placed before the attacks that come before the last one.
         let lastAttack = actions.lastIndex { action in
             if case let .string(string)? = action.entries.first {
                 string.contains("{@atk ") || string.contains("{@atkr ")
@@ -73,7 +73,7 @@ public extension Creature {
         return spellcasting
             .filter { $0.section == section }
             .reduce(into: keyed) { result, spellcasting in
-                // Spellcasting described by its header is an item like the legendary actions around it
+                // Spellcasting described by its header is an item like the legendary actions around it.
                 let isDescribed = !spellcasting.headerEntries.isEmpty && spellcasting.hidden.contains(.legendary)
                 let entry: Entry = if section == .legendary, isDescribed {
                     .item(.init(name: spellcasting.name, entries: spellcasting.headerEntries))
@@ -96,7 +96,7 @@ public extension Creature {
     ///
     /// A trait is a block of entries with its name, and spellcasting is an ``Entry/spellcasting(_:)`` entry.
     var sortedTraits: [Entry] {
-        // TODO: display inset traits as insets
+        // TODO: display inset traits as insets.
         let keyed = trait
             .map { trait in
                 (key: Self.traitSortKey(name: trait.name, sort: trait.sort),
@@ -104,7 +104,7 @@ public extension Creature {
             }
             .enumerated()
             .sorted { lhs, rhs in
-                // Traits that are placed alike stay in their order
+                // Traits that are placed alike stay in their order.
                 if lhs.element.key != rhs.element.key {
                     lhs.element.key < rhs.element.key
                 } else {
@@ -116,7 +116,7 @@ public extension Creature {
         return spellcasting
             .filter { $0.section == .trait }
             .reduce(into: keyed) { result, spellcasting in
-                // Spellcasting follows the traits that are placed alike
+                // Spellcasting follows the traits that are placed alike.
                 let key = Self.traitSortKey(name: spellcasting.name, sort: nil)
                 let index = result.firstIndex { $0.key > key } ?? result.endIndex
                 result.insert((key: key, entry: .spellcasting(spellcasting)), at: index)

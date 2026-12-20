@@ -10,7 +10,7 @@ extension Table: Codable {
         case name
         case source
         case page
-        // TODO: data, _copy
+        // TODO: data, _copy.
         case type
         case tables
         case isLegacy = "legacy"
@@ -23,7 +23,7 @@ extension Table: Codable {
         case basicRules
         case basicRules2024
 
-        // Coded by Entry.Table
+        // Coded by Entry.Table.
         case caption
         case isStriped
         case isNameGenerator

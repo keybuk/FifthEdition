@@ -33,7 +33,7 @@ extension View {
                 tracker.location = location
             }
         }
-        // The press is taken at its start, which comes before the action of a link that it taps
+        // The press is taken at its start, which comes before the action of a link that it taps.
         .simultaneousGesture(DragGesture(minimumDistance: 0, coordinateSpace: .local).onChanged { value in
             tracker.location = value.startLocation
         })

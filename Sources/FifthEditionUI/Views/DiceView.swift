@@ -66,7 +66,7 @@ public struct DiceView: View {
                     .contentTransition(.numericText(value: Double(value)))
 
                 Button {
-                    // The action is performed for every roll, even one that gives the same value again
+                    // The action is performed for every roll, even one that gives the same value again.
                     let roll = dice.roll()
                     withAnimation { value = roll }
                     action?(roll)
@@ -80,9 +80,9 @@ public struct DiceView: View {
                 .labelStyle(.iconOnly)
             }
 
-            // A slider can't cover a range of a single value, which fixed dice have
+            // A slider can't cover a range of a single value, which fixed dice have.
             if dice.range.lowerBound < dice.range.upperBound {
-                // The step makes the slider snap to each possible roll, and draw a tick for it
+                // The step makes the slider snap to each possible roll, and draw a tick for it.
                 Slider(value: sliderValue, in: bounds, step: 1) { rollText }
                     .labelsHidden()
             }
@@ -107,7 +107,7 @@ public struct DiceView: View {
         Binding {
             Double(value)
         } set: {
-            // Moving the slider only changes the value when it reaches the next whole number
+            // Moving the slider only changes the value when it reaches the next whole number.
             let newValue = Int($0.rounded())
             if newValue != value {
                 value = newValue

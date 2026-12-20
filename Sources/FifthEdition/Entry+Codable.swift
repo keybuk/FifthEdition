@@ -14,7 +14,7 @@ extension Entry: Codable {
     enum CodingKeys: String, CodingKey {
         case type
 
-        // Common
+        // Common.
         case name
         case source
         case page
@@ -24,25 +24,25 @@ extension Entry: Codable {
         case inBasicRules2024 = "basicRules2024"
         case id
 
-        // Entries
+        // Entries.
         case entries
         case alias
         case style
 
-        // Homebrew
+        // Homebrew.
         case movedTo
         case oldEntries
 
-        // Quote
+        // Quote.
         case by
         case from
         case skipMarks
         case skipItalics
 
-        // Options
+        // Options.
         case count
 
-        // Table
+        // Table.
         case caption
         case intro
         case outro
@@ -56,44 +56,44 @@ extension Entry: Codable {
         case rows
         case footnotes
 
-        // Table.Row
+        // Table.Row.
         case row
 
-        // Table.HeaderCell
+        // Table.HeaderCell.
         case entry
         case width
 
-        // Table.Cell
+        // Table.Cell.
         case roll
 
-        // TableGroup
+        // TableGroup.
         case tables
 
-        // List
+        // List.
         case items
         case columns
         case start
 
-        // Bonus
+        // Bonus.
         case value
 
-        // Dice
+        // Dice.
         case toRoll
         case rollable
 
-        // AbilityFormula
+        // AbilityFormula.
         case attributes
 
-        // Link
+        // Link.
         case href
 
-        // OptFeature
+        // OptFeature.
         case prerequisite
 
-        // Item
+        // Item.
         case nameDot
 
-        // Image
+        // Image.
         case hrefThumbnail
         case title
         case credit
@@ -112,21 +112,21 @@ extension Entry: Codable {
         case expectsLightBackground
         case expectsDarkBackground
 
-        // Gallery
+        // Gallery.
         case images
 
-        // Attack
+        // Attack.
         case attackType
         case attackEntries
         case hitEntries
 
-        // StatblockInline
+        // StatblockInline.
         case statblockType
         case statblockData
         case dependencies
         case collapsed
 
-        // Statblock
+        // Statblock.
         case tag
         case prop
         case abbreviation
@@ -139,10 +139,10 @@ extension Entry: Codable {
         case className
         case classSource
 
-        // Flowchart
+        // Flowchart.
         case blocks
 
-        // Wrapper
+        // Wrapper.
         case wrapped
         case wrappeds
     }

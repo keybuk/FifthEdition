@@ -45,7 +45,7 @@ public struct ModernSpellStats: View {
                 .foregroundStyle(.tint)
 
             // TODO: classes that can cast the spell, after the school, which need looking up from `SpellSources` through a
-            // store that is not written yet
+            // store that is not written yet.
             let levelAndSchool = if spell.level == 0 {
                 Text(
                     "\(spell.school, style: markupStyle, locale: locale) \(spell.level, format: .spellLevel(), style: markupStyle, locale: locale)",

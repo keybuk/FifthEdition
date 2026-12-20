@@ -62,13 +62,13 @@ public extension Creature {
             guard case let .dice(notation) = dice else { return nil }
             return notation.resolving(diceVariables)
 
-        // Dice of the creature's hit points
+        // Dice of the creature's hit points.
         case let .hitPoints(notation, _):
             return notation.resolving(diceVariables)
 
         // {@scaledamage 1d10|1-7|1d10}, {@scaledice 2d6|1,3,5,7,9|1d6|psi}
         case .leveledDamage, .leveledDice:
-            // Creatures don't roll leveled damage or dice directly, since they have no levels
+            // Creatures don't roll leveled damage or dice directly, since they have no levels.
             return nil
 
         // {@chance 50}
@@ -85,7 +85,7 @@ public extension Creature {
 
         // {@hitYourSpellAttack}
         case .spellAttack:
-            // The attack is made with the modifiers of the caster that summoned the creature, not its own
+            // The attack is made with the modifiers of the caster that summoned the creature, not its own.
             return Dice(.d20) + .variable(.spellcastingModifier) + .variable(.proficiencyBonus)
         }
     }

@@ -104,7 +104,7 @@ public struct ModernCreatureStats: View {
 
             ModernCreatureAbilities(creature: creature)
 
-            // Special saving throws and skills are on the line when they are text, and beneath it otherwise
+            // Special saving throws and skills are on the line when they are text, and beneath it otherwise.
             if let special = creature.savingThrows.special {
                 Stat("Saving Throws", "\(entry: special, style: markupStyle, locale: locale)")
                 if !special.isText {
@@ -161,8 +161,8 @@ public struct ModernCreatureStats: View {
             if let challenge = creature.challenge {
                 Stat("CR", "\(challenge, style: markupStyle, locale: locale)")
             }
-            // TODO: spell level
-            // TODO: class level
+            // TODO: spell level.
+            // TODO: class level.
         }
     }
 }

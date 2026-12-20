@@ -732,14 +732,14 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     // MARK: Media
 
-    // TODO: brew foundryImg
-    // TODO: brew foundryAdvice
-    // TODO: brew foundryPrototypeToken
+    // TODO: brew foundryImg.
+    // TODO: brew foundryAdvice.
+    // TODO: brew foundryPrototypeToken.
 
-    // TODO: brew tokenUrl
-    // TODO: brew tokenHref3d
-    // TODO: brew foundryTokenSubjectHref
-    // TODO: brew foundryTokenSubjectScale
+    // TODO: brew tokenUrl.
+    // TODO: brew tokenHref3d.
+    // TODO: brew foundryTokenSubjectHref.
+    // TODO: brew foundryTokenSubjectScale.
 
     // Href {
     //   case local(name: String, source: String)
@@ -783,14 +783,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var art: [ArtItem] = [] // TODO: HERE
     public var soundClip: MediaHref?
 
-    // TODO: brew fluff
+    // TODO: brew fluff.
 
     public var hasFluff: Bool = false
     public var hasFluffImages: Bool = false
 
-    // TODO: _copy
-    // TODO: variant
-    // TODO: _versions
+    // TODO: _copy.
+    // TODO: variant.
+    // TODO: _versions.
 }
 
 public extension Creature {
