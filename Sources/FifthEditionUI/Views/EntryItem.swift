@@ -38,7 +38,7 @@ struct EntryItem: View {
     ///   - isSub: Whether the item is within another item.
     init(_ item: Entry.Item, isSub: Bool = false) {
         name = item.name
-        entries = (item.entry.map { [$0] } ?? []) + (item.entries ?? [])
+        entries = (item.entry.map { [$0] } ?? []) + item.entries
         addsPeriod = item.nameDot ?? true
         nameStyle = isSub ? .italic : .bold
     }
