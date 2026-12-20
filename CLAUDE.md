@@ -202,8 +202,9 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 - When a file grows large, split it one type or concern per file in a folder named for the main type (`Dice/Dice.swift`,
   `Dice/Dice+Parsing.swift`, `Dice/Die.swift`). A type's properties don't live in its parsing extension.
   `StringInterpolation` files are allowed to be long; they're already split by folder.
-- Code lives with its feature: markup in `Markup/`, effects in `Effect/`, creature parts in `Bestiary/Creature/`. A
-  general enum lives with the feature that introduced it, while its TagCoding tables stay in `Tag+Coding.swift`.
+- Code lives with its feature: markup in `Markup/`, entries and spellcasting in `Entry/`, effects in `Effect/`,
+  creature parts in `Bestiary/Creature/`. A general enum lives with the feature that introduced it, while its TagCoding
+  tables stay in `Tag+Coding.swift`.
 
 ### Declarations and ordering
 
