@@ -719,8 +719,6 @@ public extension LocalizedStringKey.StringInterpolation {
                 .padding(.top, 8)
             let tools: Creature.Tools = [
                 .brewersSupplies: .modifier(2),
-                // FIXME: keep item?
-//                .item(name: "Manacles", source: "XPHB"): .modifier(3),
             ]
             Text("\(tools, style: .default)")
 

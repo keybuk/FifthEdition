@@ -27,24 +27,6 @@ struct CreatureToolsCodableTests {
     }
 
     @Test
-    func `Tools encodes items in uid format`() throws {
-        try testCodable(
-            json: """
-            {
-                "brewer's supplies": "+2",
-                "lute": "+4",
-            }
-            """,
-//            "manacles|phb": "-1"
-            value: Creature.Tools([
-                .brewersSupplies: .modifier(2),
-                .lute: .modifier(4),
-//                .item(name: "Manacles", source: "PHB"): .modifier(-1),
-            ]),
-        )
-    }
-
-    @Test
     func `Tools encodes unknown case`() throws {
         try testCodable(
             json: """

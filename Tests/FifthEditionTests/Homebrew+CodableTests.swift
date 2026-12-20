@@ -342,50 +342,6 @@ struct HomebrewMetaCodableTests {
         )
     }
 
-    #if FIXME
-    @Test
-    func `Meta with includes`() throws {
-        try testCodable(
-            json: """
-            {
-                "sources": [
-                    {
-                        "json": "SandsOfDoom",
-                        "abbreviation": "SoD'24",
-                        "full": "Sands of Doom",
-                        "version": "1.0"
-                    }
-                ],
-                "dateAdded": 1763070112,
-                "dateLastModified": 1773323977,
-                "edition": "one",
-                "includes": {
-                    "monster": [
-                        "HumblewoodCampaignSetting",
-                    ],
-                    "spell": [
-                        "HumblewoodCampaignSetting",
-                    ]
-                }
-            }
-            """,
-            value: Homebrew.Meta(sources: [
-                .init(source: "SandsOfDoom",
-                      abbreviation: "SoD'24",
-                      name: "Sands of Doom",
-                      version: "1.0"),
-            ],
-            added: Date(timeIntervalSince1970: 1_763_070_112),
-            lastModified: Date(timeIntervalSince1970: 1_773_323_977),
-            includes: [
-                .monster: ["HumblewoodCampaignSetting"],
-                .spell: ["HumblewoodCampaignSetting"],
-            ],
-            edition: .one),
-        )
-    }
-    #endif
-
     @Test
     func `Meta with internalCopies`() throws {
         try testCodable(

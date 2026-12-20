@@ -255,7 +255,8 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 - A `switch` over markup tags or a parsed format has a comment on each case showing what it parses.
 - Any new `RegexBuilder.Reference` uses `.synchronized(_:)` (a toolchain race; see `Reference+Synchronized.swift`).
 - Never search `allCases` to test whether a value is a known option: write `X(option: value.rawValue) != nil`.
-- No force unwraps on data. Mark unfinished work `// TODO:`, never `FIXME`.
+- No force unwraps on data. Mark unfinished work `// TODO:`. `FIXME` is Scotty's own marker: never write one, and remove
+  one only when he asks.
 - Comments explain why, not what; don't narrate the logic or document the obvious. A blank line and a short `//` comment
   go before each logical block of a longer function, with no blank line between a comment and its code.
 
