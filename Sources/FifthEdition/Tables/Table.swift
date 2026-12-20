@@ -16,7 +16,7 @@ import MemberwiseInit
 /// The collection of tables in the 5etools data is obtained by parsing ``Tables`` and iterating the ``Tables/table``
 /// collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Table: Equatable, Hashable, PublishedContent, Sendable {
+public struct Table: Equatable, Hashable, Sendable {
     // MARK: Name
 
     /// Name of the table.
@@ -62,6 +62,8 @@ public struct Table: Equatable, Hashable, PublishedContent, Sendable {
     /// Table, or group of tables.
     public var content: Content
 }
+
+extension Table: PublishedContent {}
 
 public extension Table {
     /// Content of a table.

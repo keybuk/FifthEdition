@@ -395,7 +395,7 @@ public extension Entry {
     /// Used for `section`, `entries`, `inline`, `inlineBlock`, `inset`, `insetReadaloud`, `variant`, `variantInner`,
     /// `variantSub`, and `actions` entries.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Entries: Common, Equatable, Hashable, Sendable {
+    struct Entries: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -431,10 +431,12 @@ public extension Entry {
     }
 }
 
+extension Entry.Entries: Entry.Common {}
+
 public extension Entry {
     /// Homebrew modification marker, showing new and replaced content.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Homebrew: Common, Equatable, Hashable, Sendable {
+    struct Homebrew: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -470,10 +472,12 @@ public extension Entry {
     }
 }
 
+extension Entry.Homebrew: Entry.Common {}
+
 public extension Entry {
     /// Quotation.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Quote: Common, Equatable, Hashable, Sendable {
+    struct Quote: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -522,10 +526,12 @@ public extension Entry {
     }
 }
 
+extension Entry.Quote: Entry.Common {}
+
 public extension Entry {
     /// Set of options from which some may be chosen.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Options: Common, Equatable, Hashable, Sendable {
+    struct Options: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -561,6 +567,8 @@ public extension Entry {
     }
 }
 
+extension Entry.Options: Entry.Common {}
+
 public extension Entry.Options {
     /// Options in the order that they are displayed.
     ///
@@ -594,7 +602,7 @@ private extension Entry {
 public extension Entry {
     /// Table.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Table: Common, Equatable, Hashable, Sendable {
+    struct Table: Equatable, Hashable, Sendable {
         /// Column label: either a plain string or a header cell.
         ///
         /// The plain string may contain inline markup, see <doc:Markup>.
@@ -617,7 +625,7 @@ public extension Entry {
 
         /// Table row with styling.
         @MemberwiseInit(.public, optionalsDefaultNil: true)
-        public struct Row: Common, Equatable, Hashable, Sendable {
+        public struct Row: Equatable, Hashable, Sendable {
             /// Name, or heading, of the entry, which may contain inline markup.
             public var name: String?
 
@@ -651,7 +659,7 @@ public extension Entry {
 
         /// Column header cell.
         @MemberwiseInit(.public, optionalsDefaultNil: true)
-        public struct HeaderCell: Common, Equatable, Hashable, Sendable {
+        public struct HeaderCell: Equatable, Hashable, Sendable {
             /// Name, or heading, of the entry, which may contain inline markup.
             public var name: String?
 
@@ -688,7 +696,7 @@ public extension Entry {
 
         /// Table cell with roll or width information.
         @MemberwiseInit(.public, optionalsDefaultNil: true)
-        public struct Cell: Common, Equatable, Hashable, Sendable {
+        public struct Cell: Equatable, Hashable, Sendable {
             /// Dice roll result matched by a cell.
             public enum Roll: Equatable, Hashable, Sendable {
                 /// Cell matches any roll from `min` to `max` inclusive; `pad` is `true` when the numbers are
@@ -798,10 +806,15 @@ public extension Entry {
     }
 }
 
+extension Entry.Table: Entry.Common {}
+extension Entry.Table.Row: Entry.Common {}
+extension Entry.Table.HeaderCell: Entry.Common {}
+extension Entry.Table.Cell: Entry.Common {}
+
 public extension Entry {
     /// Group of related tables.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct TableGroup: Common, Equatable, Hashable, Sendable {
+    struct TableGroup: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -831,10 +844,12 @@ public extension Entry {
     }
 }
 
+extension Entry.TableGroup: Entry.Common {}
+
 public extension Entry {
     /// List of items.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct List: Common, Equatable, Hashable, Sendable {
+    struct List: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -872,6 +887,8 @@ public extension Entry {
         public var start: Int?
     }
 }
+
+extension Entry.List: Entry.Common {}
 
 public extension Entry.List {
     /// Style of a list.
@@ -911,7 +928,7 @@ public extension Entry.List {
 public extension Entry {
     /// Numeric bonus, used for `bonus` and `bonusSpeed` entries.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Bonus: Common, Equatable, Hashable, Sendable {
+    struct Bonus: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -941,10 +958,12 @@ public extension Entry {
     }
 }
 
+extension Entry.Bonus: Entry.Common {}
+
 public extension Entry {
     /// Dice roll.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Dice: Common, Equatable, Hashable, Sendable {
+    struct Dice: Equatable, Hashable, Sendable {
         /// Dice to roll.
         @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct Roll: Codable, Equatable, Hashable, Sendable {
@@ -993,10 +1012,12 @@ public extension Entry {
     }
 }
 
+extension Entry.Dice: Entry.Common {}
+
 public extension Entry {
     /// Ability-based formula, used for `abilityDc` and `abilityAttackMod` entries.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct AbilityFormula: Common, Equatable, Hashable, Sendable {
+    struct AbilityFormula: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -1026,10 +1047,12 @@ public extension Entry {
     }
 }
 
+extension Entry.AbilityFormula: Entry.Common {}
+
 public extension Entry {
     /// Generic ability formula.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct AbilityGeneric: Common, Equatable, Hashable, Sendable {
+    struct AbilityGeneric: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -1062,10 +1085,12 @@ public extension Entry {
     }
 }
 
+extension Entry.AbilityGeneric: Entry.Common {}
+
 public extension Entry {
     /// Hyperlink.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Link: Common, Equatable, Hashable, Sendable {
+    struct Link: Equatable, Hashable, Sendable {
         /// Link target.
         public enum Href: Equatable, Hashable, Sendable {
             /// Link to a page within 5etools.
@@ -1155,10 +1180,12 @@ public extension Entry {
     }
 }
 
+extension Entry.Link: Entry.Common {}
+
 public extension Entry {
     /// Optional feature with prerequisite text (deprecated).
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct OptFeature: Common, Equatable, Hashable, Sendable {
+    struct OptFeature: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -1191,12 +1218,14 @@ public extension Entry {
     }
 }
 
+extension Entry.OptFeature: Entry.Common {}
+
 public extension Entry {
     /// List item, used for `item` and `itemSub` entries.
     ///
     /// Exactly one of ``entry`` or ``entries`` should be present.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Item: Common, Equatable, Hashable, Sendable {
+    struct Item: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -1235,10 +1264,12 @@ public extension Entry {
     }
 }
 
+extension Entry.Item: Entry.Common {}
+
 public extension Entry {
     /// List item for a spell.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct ItemSpell: Common, Equatable, Hashable, Sendable {
+    struct ItemSpell: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -1268,10 +1299,12 @@ public extension Entry {
     }
 }
 
+extension Entry.ItemSpell: Entry.Common {}
+
 public extension Entry {
     /// Image.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Image: Common, Equatable, Hashable, Sendable {
+    struct Image: Equatable, Hashable, Sendable {
         /// Kind of image.
         public enum ImageType: String, Codable, Sendable {
             /// Map intended for the Dungeon Master.
@@ -1447,10 +1480,12 @@ public extension Entry {
     }
 }
 
+extension Entry.Image: Entry.Common {}
+
 public extension Entry {
     /// Gallery of images.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Gallery: Common, Equatable, Hashable, Sendable {
+    struct Gallery: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -1480,10 +1515,12 @@ public extension Entry {
     }
 }
 
+extension Entry.Gallery: Entry.Common {}
+
 public extension Entry {
     /// Attack.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Attack: Common, Equatable, Hashable, Sendable {
+    struct Attack: Equatable, Hashable, Sendable {
         /// Kind of attack.
         public enum AttackType: String, Codable, Sendable {
             /// Melee weapon attack.
@@ -1528,6 +1565,8 @@ public extension Entry {
     }
 }
 
+extension Entry.Attack: Entry.Common {}
+
 public extension Entry {
     /// Inline statblock, with the data embedded.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
@@ -1569,7 +1608,7 @@ public extension Entry {
 public extension Entry {
     /// Statblock, by reference to its `tag` or `prop`.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Statblock: Common, Equatable, Hashable, Sendable {
+    struct Statblock: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -1634,6 +1673,8 @@ public extension Entry {
         public var classSource: String?
     }
 }
+
+extension Entry.Statblock: Entry.Common {}
 
 public extension Entry {
     /// Reference to a class feature.
@@ -1703,7 +1744,7 @@ public extension Entry {
 public extension Entry {
     /// Flowchart.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Flowchart: Common, Equatable, Hashable, Sendable {
+    struct Flowchart: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -1733,10 +1774,12 @@ public extension Entry {
     }
 }
 
+extension Entry.Flowchart: Entry.Common {}
+
 public extension Entry {
     /// Flowchart block.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct FlowBlock: Common, Equatable, Hashable, Sendable {
+    struct FlowBlock: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -1766,10 +1809,12 @@ public extension Entry {
     }
 }
 
+extension Entry.FlowBlock: Entry.Common {}
+
 public extension Entry {
     /// Recipe ingredient.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Ingredient: Common, Equatable, Hashable, Sendable {
+    struct Ingredient: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -1802,12 +1847,14 @@ public extension Entry {
     }
 }
 
+extension Entry.Ingredient: Entry.Common {}
+
 public extension Entry {
     /// Wrapper around one or more entries.
     ///
     /// Exactly one of ``wrapped`` or ``wrappeds`` should be present.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Wrapper: Common, Equatable, Hashable, Sendable {
+    struct Wrapper: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -1839,6 +1886,8 @@ public extension Entry {
         public var wrappeds: [Entry] = []
     }
 }
+
+extension Entry.Wrapper: Entry.Common {}
 
 /// Link to media.
 public enum MediaHref: Equatable, Hashable, Sendable {

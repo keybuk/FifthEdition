@@ -14,7 +14,7 @@ public extension Language {
     /// The collection of rules for languages in the 5etools data is obtained by parsing ``Languages`` and iterating
     /// the ``Languages/language`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Rules: Equatable, Hashable, PublishedContent, Sendable {
+    struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name
 
         /// Name of the language.
@@ -95,6 +95,8 @@ public extension Language {
         public var hasFluffImages: Bool = false
     }
 }
+
+extension Language.Rules: PublishedContent {}
 
 public extension Language {
     /// Type of language.

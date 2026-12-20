@@ -14,7 +14,7 @@ public extension Disease {
     /// The collection of rules for diseases in the 5etools data is obtained by parsing ``ConditionsAndDiseases`` and
     /// iterating the ``ConditionsAndDiseases/disease`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Rules: Equatable, Hashable, PublishedContent, Sendable {
+    struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name
 
         /// Name of the disease.
@@ -73,3 +73,5 @@ public extension Disease {
         public var hasFluffImages: Bool = false
     }
 }
+
+extension Disease.Rules: PublishedContent {}

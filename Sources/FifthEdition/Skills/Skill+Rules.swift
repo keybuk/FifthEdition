@@ -14,7 +14,7 @@ public extension Skill {
     /// The collection of rules for skills in the 5etools data is obtained by parsing ``Skills`` and iterating the
     /// ``Skills/skill`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Rules: Equatable, Hashable, PublishedContent, Sendable {
+    struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name
 
         /// Name of the skill.
@@ -54,3 +54,5 @@ public extension Skill {
         public var entries: [Entry]
     }
 }
+
+extension Skill.Rules: PublishedContent {}

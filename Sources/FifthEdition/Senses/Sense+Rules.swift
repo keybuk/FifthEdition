@@ -14,7 +14,7 @@ public extension Sense {
     /// The collection of rules for senses in the 5etools data is obtained by parsing ``Senses`` and iterating the
     /// ``Senses/sense`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Rules: Equatable, Hashable, PublishedContent, Sendable {
+    struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name
 
         /// Name of the sense.
@@ -49,3 +49,5 @@ public extension Sense {
         public var entries: [Entry]
     }
 }
+
+extension Sense.Rules: PublishedContent {}

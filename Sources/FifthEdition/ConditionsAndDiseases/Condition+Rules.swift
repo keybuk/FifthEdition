@@ -14,7 +14,7 @@ public extension Condition {
     /// The collection of rules for conditions in the 5etools data is obtained by parsing ``ConditionsAndDiseases`` and
     /// iterating the ``ConditionsAndDiseases/condition`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Rules: Equatable, Hashable, PublishedContent, Sendable {
+    struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name
 
         /// Name of the condition.
@@ -68,3 +68,5 @@ public extension Condition {
         public var hasFluffImages: Bool = false
     }
 }
+
+extension Condition.Rules: PublishedContent {}
