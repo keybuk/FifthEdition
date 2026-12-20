@@ -1,0 +1,37 @@
+//
+//  MediaHref+Codable.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/28/25.
+//
+
+import Foundation
+
+extension MediaHref: Codable {
+    enum CodingKeys: String, CodingKey {
+        case type
+        case path
+        case url
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        if let url = try? container.decode(URL.self, forKey: .url) {
+            self = .url(url)
+        } else {
+            self = try .path(container.decode(String.self, forKey: .path))
+        }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        switch self {
+        case let .url(url):
+            try container.encode("external", forKey: .type)
+            try container.encode(url, forKey: .url)
+        case let .path(path):
+            try container.encode("internal", forKey: .type)
+            try container.encode(path, forKey: .path)
+        }
+    }
+}
