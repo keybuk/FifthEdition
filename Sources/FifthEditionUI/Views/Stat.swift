@@ -36,7 +36,7 @@ struct Stat: View {
         VStack(alignment: .leading) {
             // Prevent preview text from appearing in string catalog.
             let armorClass = String("12")
-            let languages = "Common, Draconic, Elvlish; understands Abyssal and Infernal but can't speak them; "
+            let languages = "Common, Draconic, Elvish; understands Abyssal and Infernal but can't speak them; "
                 + "telepathy 60 ft."
             Stat("Armor Class", "\(armorClass)")
             Stat("Languages", "\(languages)")

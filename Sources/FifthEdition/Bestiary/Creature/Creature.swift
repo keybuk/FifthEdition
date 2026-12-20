@@ -693,7 +693,7 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     // MARK: Tags
 
-    /// Creature can summoned as a familiar.
+    /// Creature can be summoned as a familiar.
     public var canBeFamiliar: Bool = false
 
     public var summonedBySpell: String?
