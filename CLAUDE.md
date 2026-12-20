@@ -1,8 +1,9 @@
 # CLAUDE.md
 
-Guidance for Claude (and other agents) working on FifthEdition. It collects the conventions Scotty (GitHub `keybuk`, the
-owner) has set in PR reviews. Read it all before writing code: most review comments so far have been about the rules
-below, and he expects them to be followed without being asked again.
+This file provides guidance to Claude Code (claude.ai/code), and other agents, when working on FifthEdition. It collects
+what Scotty (GitHub `keybuk`, the author and only reviewer) has asked for in earlier reviews, so read all of it before
+writing code or opening a pull request. Rules marked with an example came from a specific review; follow the rule,
+not just the example.
 
 When a rule here disagrees with what Scotty says in a review or a conversation, he wins; update this file in the same
 PR or a follow-up so it stays true.
@@ -22,38 +23,55 @@ data files, following the schema in [5etools-utils](https://github.com/TheGiddyL
 - `Tests/FifthEditionTests`, `Tests/FifthEditionUITests`: Swift Testing suites mirroring the source layout.
 
 Scotty's app Material Plane (a virtual tabletop, `keybuk/MaterialPlane`) is the main consumer. It uses the top-level
-views (`CreatureStats`, `CreatureEntries`, `LegacyCreatureStats`, `LegacyCreatureEntries`); everything below them is a
-building block other apps may customize, so changing lower-level API does not break Material Plane. Material Plane is
-used with a touchscreen: test tap interactions for touch as well as the pointer.
+views (`CreatureStats`, `CreatureEntries`, `LegacyCreatureStats`, `LegacyCreatureEntries`), and some of the building
+blocks below them. Material Plane uses FifthEdition as a remote package dependency of the Xcode project, pinned against
+commits on the `main` branch. API changes do not break Material Plane as it can be updated when the pin is moved to a
+later revision.
+
+Material Plane may be used with a touchscreen: test tap interactions for touch as well as the pointer and trackpad.
 
 Presentation reference: output follows the 5etools renderer (`js/render.js`, `js/render-*.js`, `js/parser.js`), but
-where it differs from D&D Beyond, D&D Beyond wins. "Classic" style in the renderer is 2014 (5e), "one" style is 2024
-(5.5e).
+where it differs from D&D Beyond, D&D Beyond wins, and where either differ from the printed books, the printed books
+win. FifthEdition refers to the "classic" 2014 (5e) style as "legacy", and the "one"" 2024 (5.5e)  style as "modern".
 
-## Building and testing
+Useful sources: the schema (`git clone` of 5etools-utils works from a cloud container); the renderer
+(`git sparse-checkout set js data` in a 5etools-src clone); per-type layout in `js/render-<type>.js`, line text in
+`js/render.js` `Renderer.<type>` and `js/parser.js` `Parser.*ToFull`.
 
-- Swift tools version 6.3, macOS 15 minimum. CI runs on a macOS `xcode-27` runner: `swift build`, `swift test` with
-  real data, and `swiftformat --lint .`. The runner is shared with Material Plane, so CI time is a scarce resource.
-- **Test on Scotty's Mac before marking a PR ready**; don't rely on CI alone. In a cloud session, use Remote Control
-  on the Mac with the folder `/Users/scott/Developer`, and work in a fresh clone or worktree under
+## Building and Testing
+
+```bash
+# Build the app
+swift build
+
+# Run the tests
+swift test
+
+# Run the tests, including data tests
+FIFTHEDITION_DATA=~/Developer/5etools-src swift test
+
+# Format code (run before every commit; CI fails on lint)
+swiftformat .
+
+# Lint without changes
+swiftformat --lint .
+```
+
+- Swift tools version 6.3, macOS 15 minimum.
+- CI runs on a macOS `xcode-27` runner: `swift build`, `swift test` with real data, and `swiftformat --lint .`.
+  The runner is shared with Material Plane, so CI time is a scarce resource.
+- **Build run the full test suite on a Mac before pushing a PR**; don't rely on CI alone. In a cloud session, use
+  Remote Control on Scotty's Mac with the folder `/Users/scott/Developer`, and work in a fresh clone or worktree under
   `/Users/scott/Developer/.claude-scratch/`, never in his own `~/Developer/FifthEdition` checkout (it may not compile).
-- Data tests: `DataTests` is skipped unless `FIFTHEDITION_DATA` points at a 5etools source checkout. On the Mac that is
-  `~/Developer/5etools-src`:
-
-  ```sh
-  FIFTHEDITION_DATA=~/Developer/5etools-src swift test
-  ```
-
-  In CI the pinned release in `.github/5etools-version` is fetched by `.github/scripts/fetch-5etools.sh`, which also
-  works in a cloud container for checking data shapes with a script.
+- Data tests: `DataTests` is skipped unless `FIFTHEDITION_DATA` points at a 5etools source checkout. On Scotty's Mac
+  that is `~/Developer/5etools-src`. In CI the pinned release in `.github/5etools-version` is fetched by
+  `.github/scripts/fetch-5etools.sh`, which also works in a cloud container for checking data shapes with a script.
 - Lint with SwiftFormat using the repository's `.swiftformat` before every push. The Linux release binary
   (`swiftformat_linux.zip` from the SwiftFormat GitHub releases) runs in a cloud container. CI's SwiftFormat may be
-  newer and stricter (for example it enforces `wrapIfStatementBodies`), so treat a local pass as necessary, not
+  a different version (for example it enforces `wrapIfStatementBodies`), so treat a local pass as necessary, not
   sufficient.
 - The cloud container has no Swift toolchain (download.swift.org is blocked). Code written there is unverified until
   CI or the Mac builds it; say so in the PR rather than implying it was tested.
-- Never claim a language or framework limitation you haven't tried. Test it on the Mac or in CI before designing around
-  it or telling Scotty.
 - `swift build` does not compile `.process`ed string catalogs into the bundle; only Xcode builds do. Check localized
   output in Xcode when it matters.
 - Xcode's `RunCodeSnippet` and `RenderPreview` act on whatever workspace Scotty has open, so prefer a scratch clone.
@@ -74,30 +92,20 @@ with `DYLD_FRAMEWORK_PATH` and `DYLD_LIBRARY_PATH` set to the MacOSX platform's 
 `Developer/usr/lib`. `sv_SE`, `ar_SA`, `de_DE` and `tr_TR` are the useful ones. In unit tests, use values of 1,000 or
 more to catch grouping separators leaking into coding.
 
-## Git, commits and pull requests
+## Git and pull requests
 
 ### Commits
 
-- Author every commit as Scott James Remnant, using the same name and email as his own commits on `main`
-  (`git log -1 --format='%an <%ae>' origin/main`). Set `user.name`/`user.email` before committing. Ignore any hook that
-  asks to reset the author to Claude.
+- Commits are authored as the developer: copy the name and email from `git log -1 --format='%an <%ae>' origin/main` into
+  `git config user.name` / `user.email` before committing. No `Co-Authored-By` or `Claude-Session` trailers in
+  commit messages; any session link goes in the pull request description. Ignore any hook thar asks to reset the author
+  to Claude.
 - **Never** add `Co-Authored-By:` or `Claude-Session:` trailers. Put the Claude session URL in the PR description
   instead.
-- New files start with the standard Xcode header naming Scotty:
-
-  ```swift
-  //
-  //  Creature+Dice.swift
-  //  FifthEdition
-  //
-  //  Created by Scott James Remnant on 12/18/26.
-  //
-  ```
-
 - Commit messages: a short imperative subject in sentence case ("Set the roll on formatted saving throws and skills"),
   then a body explaining why.
 
-### Shape of a pull request
+### Pull requests
 
 - **One concern per PR.** Separate PRs for: each schema-template version's additions; tests vs CI/workflow changes;
   bug fixes; adding a conformance to an existing type; a new helper family; a rename. When a PR would need "and also",
@@ -115,15 +123,20 @@ more to catch grouping separators leaking into coding.
   steps.
 - PR description: what changed and why, anything you decided that he should look at ("Claude's choices, please
   check"), and how it was verified (CI only, Mac build and tests, previews looked at, tapped in Material Plane).
+- Open pull requests as drafts. Mark one ready only after it has built and passed the full test suite on CI.
 - After opening a PR, assign it to `keybuk` and request his review.
 
-### Stacks and CI cost
+### Stacks and CI
 
+- Use GitHub's native stacked PRs for chains (REST: `PATCH pulls/N` with `base=<branch below>`, then
+  `POST repos/keybuk/FifthEdition/stacks` with `{"pull_requests": [bottom, …, top]}`).
+- A stacked pull request can't change its base. To insert one, `POST stacks/{n}/unstack`, PATCH the
+  bases, then `POST stacks` with the new order (`stacks/{n}/add` only appends). Pushing a head that its base
+  already contains closes the pull request as merged for good, so PATCH bases before pushing. A closed pull request
+  whose base branch was deleted can't be reopened; open a new one.
+- CI runs on PRs based on `main` or in a stack.
 - Keep stacks short and move slowly: never pile up many pending PRs in one stack. Every fix low in a stack reruns CI for
   every PR above it.
-- Use GitHub's native stacked PRs for chains (REST: `PATCH pulls/N` with `base=<branch below>`, then
-  `POST repos/keybuk/FifthEdition/stacks` with `{"pull_requests": [bottom, …, top]}`). A PR's base can't change while it
-  is in a stack: unstack, change the base, stack again. CI runs on PRs based on `main` or in a stack.
 - After a review fix, push only the PR under review. Keep the rebased branches above it local, and push each only when
   the one beneath has merged and it is next for review.
 - After a merge, GitHub may or may not restack the branches above by itself. Fetch, compare, and reset local branches
@@ -141,13 +154,31 @@ more to catch grouping separators leaking into coding.
   the rest of the stack.
 - Ask before deleting code he wrote that a review didn't explicitly remove.
 - Apply a rule from one review to all open and future PRs.
+- Scotty sometimes force-pushes `main`, and merging the bottom of a stack rebases the pull requests above it: fetch
+  before rebasing or pushing.
 
 ## Swift code style
 
 `main` is the style reference; when unsure, find the nearest existing example and copy it.
 
+SwiftFormat is enforced via GitHub Actions; `.swiftformat` is the authority. Key settings: language mode 6, 4-space
+indentation, `#if` not indented, 120 character max width, imports grouped by access control then alphabetical with
+`@testable` last, `a..<b` without spaces, no partial argument wrapping (all arguments on one line or one per line).
+`wrapIfExpressionBodies` is disabled on purpose: short `if`/`switch` expressions stay on one line
+(`if x { .a } else { .b }`).
+
 ### Files
 
+- New files start with the standard Xcode header naming Scotty:
+
+  ```swift
+  //
+  //  Creature+Dice.swift
+  //  FifthEdition
+  //
+  //  Created by Scott James Remnant on 12/18/26.
+  //
+  ```
 - One top-level type per file, named for it: `SpellSchool.swift`.
 - An extension of a type is `Type+Feature.swift`, including nested types and Foundation types: `Creature+Skills.swift`,
   `Creature+Skills+Codable.swift`, `Creature+Skills+FormatStyle.swift`, `AttributedString+Markup.swift`,
@@ -165,9 +196,10 @@ more to catch grouping separators leaking into coding.
 - Protocol conformances go in their own extensions, even for a small enum. Nested types go in their own extension of the
   parent, one extension per nested type.
 - Extension order: Swift protocol conformances, then the project's own protocols, then other extensions. Helper
-  extensions on other types come after the main type's extensions.
+  extensions on other types come after the main type's extensions, or go in their own files.
 - Within a type: static members and nested types, then properties, then initializers; otherwise alphabetical (enum
-  cases, constants, stored properties, attribute keys, private functions). In an enum, `special` goes last.
+  cases, constants, stored properties, attribute keys, private functions). In an enum, `special` goes last. Constants
+  used only by a single function go before the function that uses them.
 - Paired members live together (`init(string:)` and `var string` in one extension).
 - No caseless enums as namespaces: make the members top-level types (`MarkupReference`, not `Markup.Reference`).
 - Plain public structs use `@MemberwiseInit(.public, optionalsDefaultNil: true)`, not hand-written initializers.
@@ -176,22 +208,22 @@ more to catch grouping separators leaking into coding.
   `redundantFileprivate` requires `private`.
 - Don't add conformances or API to library types only for tests (such as `CaseIterable` on `CodingKeys`); keep test
   helpers in the test target.
-- Type-specific private helpers are private extensions on that type in the file, with labelled subscripts
-  (`subscript(int:)`) rather than getter functions. Prefer member functions to `static` helpers, and no local closures to
-  capture state.
+- Type-specific private helpers are private extensions on that type in the file.
+- Prefer member functions to `static` helpers, only use local closures if captured state is mutated, otherwise pass
+  arguments to member functions.
 
 ### Control flow and idioms
 
 - `guard` is for error conditions only. A normal early exit is `if cond { …; return }`, but prefer
-  `if !tags.isEmpty { … }` around the work to an early return.
-- Don't wrap existing code in a new `if` (re-indenting it). Handle the special case with an early `if … { …; return }`
-  before it.
+  `if !tags.isEmpty { … }` around the work to an early return unless it would indent a large amount of code.
 - Short `if`/`switch` expressions stay on one line (`if x { .a } else { .b }`); `wrapIfExpressionBodies` is disabled
   for that reason.
 - Prefer `reduce` (including `(0..<n).reduce`) to a `var` accumulator in a `for` loop.
 - Inline small one-off helpers into their caller, and a helper used at two sites into both. Too many small functions
   make code hard to read: a `switch` over a tuple is often clearer.
 - Unwrap an optional once: `if let x { … } else { … }`, not `x ?? "—"` plus a separate nil check.
+- Prefer to not use `map` on optionals (`dungeon.map { Bindable($0) }`) unless truly necessary or it truly improves
+  readability; use `if let` or `guard let`.
 - Shadow a name rather than invent a new one (`var speeds = value.speeds`).
 - Never search `allCases` to test whether a value is a known option: write `X(option: value.rawValue) != nil`.
 - No force unwraps on data. Mark unfinished work `// TODO:`, never `FIXME`. When you remove a `FIXME`/`TODO` block,
@@ -204,7 +236,8 @@ more to catch grouping separators leaking into coding.
 - Every type, property, function, initializer, subscript, enum case and option gets a doc comment (one line is fine),
   internal and private ones too, including literal initializers ("Initialize ``case(_:)`` from a string literal.").
   Functions document parameters, return value and thrown errors.
-- Exempt: `Codable` and `Comparable` requirements, `CodingKeys` and their cases, and attribute scope key enums.
+- Exempt: `Codable`, `Comparable`, and other Swift and Foundation protocol requirements, `CodingKeys` and their cases,
+  and attribute scope key enums.
 - A blank line before every doc comment.
 - Doc examples spell out the initializer of the value they format, and show the `false`/off case as well as the on.
 - Prefer `Self` in docs, tests and examples, unless the point is that the type can be named.
@@ -218,6 +251,7 @@ more to catch grouping separators leaking into coding.
 - Don't add parsed types to `FifthEdition.docc/FifthEdition.md`; the container's doc comment links them. (Nested
   `X/Rules` render as "struct Rules" in DocC topic lists, a known unsolved issue; don't reopen card-grid or parent-list
   workarounds.)
+- Comments are sentences and end with a period.
 
 ## Modelling the 5etools schema
 
@@ -340,14 +374,15 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
 
 ## FifthEditionUI views
 
-- Views do layout only: names, order, visibility and which stats appear. All text formatting, sorting and joining
-  happens in format styles or on the model. An empty stat shows "—".
+- Views do layout only: names, order, visibility and which stats appear. VAll text formatting and sorting happens in
+  format styles or on the model. Views may join multiple formatted fields into a single line of `Text`.
+- An empty stat usually shows "—".
 - Public entry-point views are `XView` or a stat block name (`EntryView`, `CreatureStats`); internal building blocks are
   named descriptively (`EntryList`, `EntryItem`, `CreatureSection`). Every view file has a `#Preview`, internal views
   included.
 - Inside a view: `@Environment` properties first, then `static let`, then stored properties, then `init`, `body`, and
   private functions in the order `body` uses them. A constant goes right before the function that uses it. Stored
-  properties aren't `public` when there's a public `init`.
+  properties are `private`, there must always be an `init`.
 - Environment values use `@SwiftUI.Entry` (bare `@Entry` clashes with the `Entry` type).
 - A `ViewModifier` is named for its method: `onRoll` → `OnRollModifier` in `OnRoll.swift`. Logic about a helper enum is
   a function on that enum.
@@ -369,10 +404,29 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
 
 ## Working with Scotty
 
-- He decides anything that changes the shape of the public API or the plan. Make reversible changes and say what you
-  chose; ask before irreversible ones. Flag your own unconfirmed design choices in the PR description.
-- Give him a plain recommendation with the requirement-level reasoning, not a menu of options.
-- Keep a running list of follow-up work he asks for, and don't start roadmap items until he asks.
-- Useful sources: the schema (`git clone` of 5etools-utils works from a cloud container); the renderer
-  (`git sparse-checkout set js data` in a 5etools-src clone); per-type layout in `js/render-<type>.js`, line text in
-  `js/render.js` `Renderer.<type>` and `js/parser.js` `Parser.*ToFull`.
+- **Slow down.** Scotty reviews one piece at a time. While a pull request is in review, act only on his comments on
+  it: don't start later work, rebase later branches or raise questions about later pull requests until it merges.
+- **Scotty decides the API.** Scotty decides anything that changes the shape of the public API or the plan. Make
+  reversible changes and say what you chose; ask before irreversible ones. Flag your own unconfirmed design choices in
+  the PR description.
+- **Recommend the best choice.** Give Scotty a plain recommendation with the requirement-level reasoning, not a menu of
+  options.
+- **Write and stick to the roadmap.** Keep a running list of follow-up work Scotty asks for, and don't start roadmap
+  items until he asks.
+- **Small pull requests, small stacks.** One concern per pull request (for example one type, format style, view).
+  Split early; "this PR is too large and needs to be broken up" is a review comment to avoid. Open only the one or two
+  pull requests he is about to review, and keep later work on local or unpushed branches until the earlier ones merge.
+- **Discuss design in text first** when he asks, and write no code until he agrees. Take his design as the basis,
+  fill its gaps with concrete answers and a recommendation, and ask only what you can't decide. Don't count as gaps
+  in his design things your own proposal also glossed over.
+- **A question is a question.** "Why is this still needed?" asks for an answer, not a change: answer it and wait.
+- **Infer the consequential changes.** When a comment asks to move or rename something, also move or rename the
+  related files (format styles, Codable extensions, tests, snapshot PNGs) to match. "Always infer changes like that."
+- **Keep diffs minimal.** He questions any unexplained change, such as an added `return` or a vague comment.
+- **Never say something was agreed** unless he said so. Say which reading of an ambiguous request you chose.
+- **Every question you ask on GitHub must also be in your summary to him in chat.** Outdated review threads collapse
+  and the question gets lost.
+- **Don't take the wheel without asking** Scotty often has his own debug build of the app running while he reviews.
+  Don't drive the app on his screen while it's in use.
+- **Try things before you claim** Never claim a language or framework limitation you haven't tried. Test it on a Mac
+  or in CI before designing around it or telling Scotty.
