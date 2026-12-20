@@ -36,6 +36,7 @@ public extension Gear {
     init?(uid: String, displayName: String? = nil, quantity: Int = 1) {
         guard let index = uid.firstIndex(of: "|") else { return nil }
 
+        // Capitalization of English game term not localized.
         name = uid[..<index].capitalized
         source = uid[uid.index(after: index)...].uppercased()
 

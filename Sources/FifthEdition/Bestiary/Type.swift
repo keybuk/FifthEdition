@@ -272,7 +272,7 @@ extension Size: Comparable {
 
 /// Tag conveying further information about a creature type.
 ///
-/// For convenience,. ``init(stringLiteral:)`` permits ``Tag`` values to be specified as string literals.
+/// For convenience, ``init(stringLiteral:)`` permits ``Tag`` values to be specified as string literals.
 public struct Tag: Equatable, Hashable, Sendable {
     /// Tag.
     public var tag: String
