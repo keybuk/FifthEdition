@@ -65,4 +65,86 @@ struct CreatureChangeableTests {
             try Self.goblin.applying(Creature.Change(action: [.removeNamed(["Bite"])]))
         }
     }
+
+    @Test
+    func `applying(_:) limits the size`() throws {
+        var creature = Self.goblin
+        creature.size.sizes = [.medium, .gargantuan]
+        #expect(try creature.applying(Creature.Change(size: [.limit(to: .large)])).size.sizes == [.medium])
+        creature.size.sizes = [.gargantuan]
+        #expect(try creature.applying(Creature.Change(size: [.limit(to: .large)])).size.sizes == [.large])
+    }
+
+    @Test
+    func `applying(_:) changes the hit points`() throws {
+        var creature = Self.goblin
+        creature.hitPoints = .hp(.dice(.d6, count: 2), given: 7)
+        let changed = try creature.applying(Creature.Change(hitPoints: [
+            .multiplyAverage(by: 0.5, roundingDown: true),
+            .wrapFormula(prefix: "floor((", suffix: ") ÷ 2)"),
+        ]))
+        #expect(changed.hitPoints == .other(3, formula: "floor((2d6) ÷ 2)"))
+        #expect(try creature.applying(Creature.Change(hitPoints: [.removeAll])).hitPoints == nil)
+    }
+
+    @Test
+    func `applying(_:) adds to bonuses`() throws {
+        var creature = Self.goblin
+        creature.skills = [.stealth: 6, .perception: 2]
+        #expect(try creature.applying(Creature.Change(skills: [.add(-2)])).skills == [.stealth: 4, .perception: 0])
+        #expect(try creature.applying(Creature.Change(skills: [.add(1, to: .stealth)])).skills ==
+            [.stealth: 7, .perception: 2])
+    }
+
+    @Test
+    func `applying(_:) adds proficiency, keeping a higher bonus`() throws {
+        var creature = Self.goblin
+        creature.abilities = [.dexterity: 14, .wisdom: 8]
+        creature.challenge = Creature.Challenge(.cr(0.25))
+        creature.skills = [.stealth: 6]
+        let changed = try creature.applying(Creature.Change(
+            savingThrows: [.addProficiency([.dexterity: .proficient])],
+            skills: [.addProficiency([.stealth: .proficient, .perception: .expertise])],
+        ))
+        #expect(changed.savingThrows == [.dexterity: 4])
+        #expect(changed.skills == [.stealth: 6, .perception: 3])
+    }
+
+    @Test
+    func `applying(_:) adds senses, keeping a longer range`() throws {
+        var creature = Self.goblin
+        creature.senses = [.sense(.darkvision, range: 120)]
+        let changed = try creature.applying(Creature.Change(senses: [
+            .append([.sense(.darkvision, range: 60), .sense(.blindsight, range: 10)]),
+        ]))
+        #expect(changed.senses == [.sense(.darkvision, range: 120), .sense(.blindsight, range: 10)])
+        #expect(try creature.applying(Creature.Change(senses: [.append([.sense(.darkvision, range: 240)])])).senses ==
+            [.sense(.darkvision, range: 240)])
+    }
+
+    @Test
+    func `applying(_:) multiplies experience points, starting from the challenge rating`() throws {
+        var creature = Self.goblin
+        creature.challenge = Creature.Challenge(.cr(0.25))
+        let changed = try creature.applying(Creature.Change(challenge: [
+            .multiplyExperiencePoints(by: 0.5, roundingDown: true),
+        ]))
+        #expect(changed.challenge?.encounter?.experiencePoints == .xp(25))
+        #expect(changed.challenge?.encounter?.challengeRating == .cr(0.25))
+    }
+
+    @Test
+    func `applying(_:) changes spellcasting, and its text last`() throws {
+        var creature = Self.goblin
+        creature.spellcasting = [Spellcasting("Innate Spellcasting", headerEntries: ["The goblin casts."])]
+        let changed = try creature.applying(Creature.Change(
+            spellcasting: [.change(.index(0), .append([.will: [.always: ["{@spell darkness}"]]]))],
+            entries: [.replace(Replacement("goblin", replacement: "hobgoblin"))],
+        ))
+        #expect(changed.spellcasting == [Spellcasting(
+            "Innate Spellcasting",
+            headerEntries: ["The hobgoblin casts."],
+            spells: [.will: [.always: ["{@spell darkness}"]]],
+        )])
+    }
 }

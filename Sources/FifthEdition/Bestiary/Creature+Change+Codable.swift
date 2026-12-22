@@ -9,11 +9,15 @@ import Foundation
 
 extension Creature.Change: Codable {
     enum CodingKeys: String, CodingKey {
+        case hitPoints = "hp"
+        case savingThrows = "save"
+        case skills = "skill"
         case damageVulnerabilities = "vulnerable"
         case damageResistances = "resist"
         case damageImmunities = "immune"
         case conditionImmunities = "conditionImmune"
         case languages
+        case spellcasting
         case trait
         case actionHeader
         case action
@@ -27,6 +31,14 @@ extension Creature.Change: Codable {
         case mythic
         case miscTags
         case entries = "*"
+        case other = "_"
+    }
+
+    enum OtherCodingKeys: String, CodingKey {
+        case mode
+        case name
+        case prop
+        case value
     }
 
     public init(from decoder: any Decoder) throws {
@@ -44,6 +56,9 @@ extension Creature.Change: Codable {
         // {"resist": {"mode": "appendArr", ...}, "trait": [...], "*": {"mode": "replaceTxt", ...}}: each key holds one
         // change or an array of them, and "*" holds the text changes for every list of entries.
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        hitPoints = try container.decodeChanges(forKey: .hitPoints)
+        savingThrows = try container.decodeChanges(forKey: .savingThrows)
+        skills = try container.decodeChanges(forKey: .skills)
         damageVulnerabilities = try container.decodeChanges(forKey: .damageVulnerabilities,
                                                             configuration: .damageVulnerability)
         damageResistances = try container.decodeChanges(forKey: .damageResistances, configuration: .damageResistance)
@@ -51,6 +66,7 @@ extension Creature.Change: Codable {
         conditionImmunities = try container.decodeChanges(forKey: .conditionImmunities,
                                                           configuration: .conditionImmunity)
         languages = try container.decodeChanges(forKey: .languages)
+        spellcasting = try container.decodeChanges(forKey: .spellcasting)
         trait = try container.decodeChanges(forKey: .trait)
         actionHeader = try container.decodeChanges(forKey: .actionHeader)
         action = try container.decodeChanges(forKey: .action)
@@ -64,10 +80,36 @@ extension Creature.Change: Codable {
         mythic = try container.decodeChanges(forKey: .mythic)
         miscTags = try container.decodeChanges(forKey: .miscTags, configuration: .tag)
         entries = try container.decodeChanges(forKey: .entries)
+
+        // Changes under "_" go at the end of the property each changes.
+        if container.contains(.other) {
+            if var arrayContainer = try? container.nestedUnkeyedContainer(forKey: .other) {
+                while !arrayContainer.isAtEnd {
+                    try appendOther(from: arrayContainer.superDecoder())
+                }
+            } else {
+                try appendOther(from: container.superDecoder(forKey: .other))
+            }
+        }
     }
 
     public func encode(to encoder: any Encoder) throws {
+        // Proficiencies, and changes to one spellcasting entry, can only be under "_", which comes after the changes
+        // under each property's own key.
+        let (savingThrows, otherSavingThrows) = try savingThrows.partitionedOther(codingPath: encoder.codingPath) {
+            if case .addProficiency = $0 { true } else { false }
+        }
+        let (skills, otherSkills) = try skills.partitionedOther(codingPath: encoder.codingPath) {
+            if case .addProficiency = $0 { true } else { false }
+        }
+        let (spellcasting, otherSpellcasting) = try spellcasting.partitionedOther(codingPath: encoder.codingPath) {
+            if case .change = $0 { true } else { false }
+        }
+
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeChanges(hitPoints, forKey: .hitPoints)
+        try container.encodeChanges(savingThrows, forKey: .savingThrows)
+        try container.encodeChanges(skills, forKey: .skills)
         try container.encodeChanges(damageVulnerabilities,
                                     forKey: .damageVulnerabilities,
                                     configuration: .damageVulnerability)
@@ -77,6 +119,7 @@ extension Creature.Change: Codable {
                                     forKey: .conditionImmunities,
                                     configuration: .conditionImmunity)
         try container.encodeChanges(languages, forKey: .languages)
+        try container.encodeChanges(spellcasting, forKey: .spellcasting)
         try container.encodeChanges(trait, forKey: .trait)
         try container.encodeChanges(actionHeader, forKey: .actionHeader)
         try container.encodeChanges(action, forKey: .action)
@@ -90,6 +133,135 @@ extension Creature.Change: Codable {
         try container.encodeChanges(mythic, forKey: .mythic)
         try container.encodeChanges(miscTags, forKey: .miscTags, configuration: .tag)
         try container.encodeChanges(entries, forKey: .entries)
+
+        // Removing every item is under each property's own key, so "_" never sets a property.
+        let entryChanges = otherSpellcasting.compactMap { change -> SpellcastingEntryChange? in
+            guard case let .change(target, change) = change else { return nil }
+            return SpellcastingEntryChange(target: target, change: change)
+        }
+        let others: [[any Encodable]] = [otherSavingThrows, senses, otherSkills, entryChanges, size, challenge]
+        if others.contains(where: { !$0.isEmpty }) {
+            var othersContainer = container.nestedUnkeyedContainer(forKey: .other)
+            for other in others.joined() {
+                try othersContainer.encode(other)
+            }
+        }
+    }
+}
+
+private extension Creature.Change {
+    /// Change to one spellcasting entry, together with the way it finds the entry.
+    struct SpellcastingEntryChange: Encodable {
+        /// Way in which the change finds the spellcasting entry.
+        var target: ListChange<Spellcasting>.Target
+
+        /// Change to the spellcasting entry.
+        var change: SpellcastingChange
+
+        func encode(to encoder: any Encoder) throws {
+            // Without a name, the change is to the first spellcasting entry.
+            try change.encode(to: encoder)
+            switch target {
+            case .index(0):
+                break
+            case let .named(name):
+                var container = encoder.container(keyedBy: OtherCodingKeys.self)
+                try container.encode(name, forKey: .name)
+            case .index, .matching:
+                let context = EncodingError.Context(codingPath: encoder.codingPath,
+                                                    debugDescription: "Spellcasting entry can only be found by name")
+                throw EncodingError.invalidValue(target, context)
+            }
+        }
+    }
+}
+
+private extension Creature.Change {
+    /// Decodes a change to a property that has no changes of its own kind, and appends it to the changes of the
+    /// property it changes.
+    /// - Parameter decoder: Decoder of the change.
+    /// - Throws: `DecodingError` when the change is not valid.
+    mutating func appendOther(from decoder: any Decoder) throws {
+        // The "_" key holds changes to properties that have no key of their own, or that their key's changes can't
+        // describe. Each goes at the end of the list of the property it changes, since 5etools makes them after the
+        // others.
+        let container = try decoder.container(keyedBy: OtherCodingKeys.self)
+        let mode = try container.decode(String.self, forKey: .mode)
+        switch mode {
+        case "addSaves", "addAllSaves":
+            // {"mode": "addSaves", "saves": {"con": 1}}
+            try savingThrows.append(BonusChange(from: decoder))
+        case "addSenses":
+            // {"mode": "addSenses", "senses": {"type": "darkvision", "range": 60}}
+            try senses.append(SenseChange(from: decoder))
+        case "addSkills", "addAllSkills":
+            // {"mode": "addSkills", "skills": {"perception": 1}}
+            try skills.append(BonusChange(from: decoder))
+        case "addSpells", "removeSpells", "replaceSpells":
+            // {"mode": "addSpells", "name": "Innate Spellcasting", "will": ["{@spell darkness}"]}
+            let target: ListChange<Spellcasting>.Target = if let name = try container.decodeIfPresent(String.self,
+                                                                                                      forKey: .name)
+            {
+                .named(name)
+            } else {
+                .index(0)
+            }
+            try spellcasting.append(.change(target, SpellcastingChange(from: decoder)))
+        case "maxSize":
+            // {"mode": "maxSize", "max": "L"}
+            try size.append(SizeChange(from: decoder))
+        case "scalarMultXp":
+            // {"mode": "scalarMultXp", "scalar": 0.5, "floor": true}
+            try challenge.append(ChallengeChange(from: decoder))
+        case "setProp":
+            // {"mode": "setProp", "prop": "languages", "value": null}
+            try appendRemoveAll(from: container)
+        default:
+            throw DecodingError.dataCorruptedError(forKey: .mode,
+                                                   in: container,
+                                                   debugDescription: "Unknown change: \(mode)")
+        }
+    }
+
+    /// Appends a change that removes every item of the property a change names.
+    /// - Parameter container: Container of the change.
+    /// - Throws: `DecodingError` when the change sets a value, or the property is not one a change can remove.
+    mutating func appendRemoveAll(from container: KeyedDecodingContainer<OtherCodingKeys>) throws {
+        // setProp only ever sets a property to null in the data, which removes every item.
+        guard try container.decodeNil(forKey: .value) else {
+            throw DecodingError.dataCorruptedError(forKey: .value,
+                                                   in: container,
+                                                   debugDescription: "Value other than null cannot be set")
+        }
+
+        let prop = try container.decode(String.self, forKey: .prop)
+        switch CodingKeys(stringValue: prop) {
+        case .hitPoints: hitPoints.append(.removeAll)
+        case .savingThrows: savingThrows.append(.removeAll)
+        case .skills: skills.append(.removeAll)
+        case .damageVulnerabilities: damageVulnerabilities.append(.removeAll)
+        case .damageResistances: damageResistances.append(.removeAll)
+        case .damageImmunities: damageImmunities.append(.removeAll)
+        case .conditionImmunities: conditionImmunities.append(.removeAll)
+        case .languages: languages.append(.removeAll)
+        case .spellcasting: spellcasting.append(.removeAll)
+        case .trait: trait.append(.removeAll)
+        case .actionHeader: actionHeader.append(.removeAll)
+        case .action: action.append(.removeAll)
+        case .bonusHeader: bonusHeader.append(.removeAll)
+        case .bonus: bonus.append(.removeAll)
+        case .reactionHeader: reactionHeader.append(.removeAll)
+        case .reaction: reaction.append(.removeAll)
+        case .legendaryHeader: legendaryHeader.append(.removeAll)
+        case .legendary: legendary.append(.removeAll)
+        case .mythicHeader: mythicHeader.append(.removeAll)
+        case .mythic: mythic.append(.removeAll)
+        case .miscTags: miscTags.append(.removeAll)
+        case .entries, .other, nil:
+            throw DecodingError.dataCorruptedError(forKey: .prop,
+                                                   in: container,
+                                                   debugDescription: "Unknown property: \(prop)")
+        }
     }
 }
 
@@ -155,5 +327,26 @@ private extension KeyedEncodingContainer<Creature.Change.CodingKeys> {
         if !changes.isEmpty {
             try encode(changes, forKey: key, configuration: configuration)
         }
+    }
+}
+
+private extension Array {
+    /// Splits changes into those under a property's own key, and those under "_" that come after them.
+    /// - Parameters:
+    ///   - codingPath: Coding path of the changes.
+    ///   - isOther: Function that returns whether a change can only be under "_".
+    /// - Returns: The changes under the property's own key, and those under "_".
+    /// - Throws: `EncodingError` when a change under the property's own key follows one under "_".
+    func partitionedOther(
+        codingPath: [any CodingKey],
+        isOther: (Element) -> Bool,
+    ) throws -> (own: [Element], other: [Element]) {
+        let index = firstIndex(where: isOther) ?? endIndex
+        guard self[index...].allSatisfy(isOther) else {
+            let context = EncodingError.Context(codingPath: codingPath,
+                                                debugDescription: "Change cannot follow a change under _")
+            throw EncodingError.invalidValue(self, context)
+        }
+        return (Array(self[..<index]), Array(self[index...]))
     }
 }
