@@ -22,6 +22,18 @@ public extension Creature {
     /// ```
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Change: Equatable, Hashable, Sendable {
+        /// Changes to the creature's size.
+        public var size: [SizeChange] = []
+
+        /// Changes to the creature's hit points.
+        public var hitPoints: [HitPointsChange] = []
+
+        /// Changes to the creature's saving throw bonuses.
+        public var savingThrows: [BonusChange<Ability>] = []
+
+        /// Changes to the creature's skill bonuses.
+        public var skills: [BonusChange<Skill>] = []
+
         /// Changes to the creature's damage vulnerabilities.
         public var damageVulnerabilities: [SetChange<Susceptible>] = []
 
@@ -34,8 +46,17 @@ public extension Creature {
         /// Changes to the creature's condition immunities.
         public var conditionImmunities: [SetChange<Susceptible>] = []
 
+        /// Changes to the creature's senses.
+        public var senses: [SenseChange] = []
+
         /// Changes to the languages the creature speaks or understands, each as a string such as "Common".
         public var languages: [SetChange<String>] = []
+
+        /// Changes to the creature's challenge.
+        public var challenge: [ChallengeChange] = []
+
+        /// Changes to the creature's spellcasting entries.
+        public var spellcasting: [ListChange<Spellcasting>] = []
 
         /// Changes to the creature's special traits.
         public var trait: [ListChange<Trait>] = []

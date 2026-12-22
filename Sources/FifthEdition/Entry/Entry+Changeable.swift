@@ -25,11 +25,11 @@ extension Entry: Changeable {
     public func applying(_ change: TextChange) throws(CopyError) -> Self {
         switch self {
         case let .string(string): try .string(string.applying(change))
-        // TODO: Change the text of spellcasting entries, once they describe their own changes.
         case .integer, .bonus, .bonusSpeed, .dice, .abilityDc, .abilityAttackMod, .image, .gallery, .statblockInline,
-             .statblock, .refClassFeature, .refSubclassFeature, .refOptionalFeature, .refFeat, .hr, .spellcasting:
+             .statblock, .refClassFeature, .refSubclassFeature, .refOptionalFeature, .refFeat, .hr:
             self
         case let .section(entries): try .section(entries.applying(change))
+        case let .spellcasting(spellcasting): try .spellcasting(spellcasting.applying(.text(change)))
         case let .entries(entries): try .entries(entries.applying(change))
         case let .homebrew(homebrew): try .homebrew(homebrew.applying(change))
         case let .quote(quote): try .quote(quote.applying(change))

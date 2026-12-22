@@ -68,6 +68,8 @@ public struct Spellcasting: Equatable, Hashable, Sendable {
     public var chargesItem: UID?
 }
 
+extension Spellcasting: Named {}
+
 public extension Spellcasting {
     /// How often the spells in part of a list can be cast.
     ///

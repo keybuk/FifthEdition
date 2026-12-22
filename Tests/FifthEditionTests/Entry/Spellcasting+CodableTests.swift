@@ -9,6 +9,24 @@ import Foundation
 import Testing
 @testable import FifthEdition
 
+struct SpellcastingCastingCodableTests {
+    @Test
+    func `init(key:in:) reads the key of each list`() {
+        #expect(Spellcasting.Casting(key: "5", in: .recharge) == .recharge(5...6))
+        #expect(Spellcasting.Casting(key: "3e", in: .daily) == .uses(3, each: true))
+        #expect(Spellcasting.Casting(key: "1", in: .rest) == .uses(1))
+        #expect(Spellcasting.Casting(key: "4", in: .spells) == .slots(level: 4...4, slots: 0))
+    }
+
+    @Test
+    func `init(key:in:) is nil for a key that is not valid`() {
+        #expect(Spellcasting.Casting(key: "1", in: .will) == nil)
+        #expect(Spellcasting.Casting(key: "7", in: .recharge) == nil)
+        #expect(Spellcasting.Casting(key: "0", in: .daily) == nil)
+        #expect(Spellcasting.Casting(key: "x", in: .spells) == nil)
+    }
+}
+
 struct SpellcastingCodableTests {
     @Test
     func `Minimal spellcasting`() throws {
@@ -24,14 +42,12 @@ struct SpellcastingCodableTests {
     }
 
     @Test
-    func `Missing type`() {
-        #expect(throws: DecodingError.self) {
-            try JSONDecoder().decode(Spellcasting.self, from: Data("""
-            {
-                "name": "Spellcasting"
-            }
-            """.utf8))
+    func `Missing type, as in a spellcasting entry a copy adds`() throws {
+        #expect(try JSONDecoder().decode(Spellcasting.self, from: Data("""
+        {
+            "name": "Spellcasting"
         }
+        """.utf8)) == Spellcasting("Spellcasting"))
     }
 
     @Test

@@ -47,6 +47,97 @@ struct CreatureChangeCodableTests {
     }
 
     @Test
+    func `Codes the changes to single values`() throws {
+        try testCodable(json: """
+        {
+            "hp": [{"mode": "scalarMultProp", "prop": "average", "scalar": 0.5, "floor": true}],
+            "save": [{"mode": "scalarAddProp", "prop": "*", "scalar": -2}],
+            "skill": ["remove"],
+            "spellcasting": [{"mode": "scalarAddDc", "scalar": -2}]
+        }
+        """, value: Creature.Change(
+            hitPoints: [.multiplyAverage(by: 0.5, roundingDown: true)],
+            savingThrows: [.add(-2)],
+            skills: [.removeAll],
+            spellcasting: [.each(.text(.addToDC(-2)))],
+        ))
+    }
+
+    @Test
+    func `Codes changes under _ after their property's changes`() throws {
+        try testCodable(json: """
+        {
+            "skill": [{"mode": "scalarAddProp", "prop": "*", "scalar": -2}],
+            "_": [
+                {"mode": "addSkills", "skills": {"perception": 1}},
+                {"mode": "addSaves", "saves": {"con": 2}},
+                {"mode": "addSenses", "senses": [{"type": "darkvision", "range": 60}]},
+                {"mode": "addSpells", "name": "Innate Spellcasting", "will": ["{@spell darkness}"]},
+                {"mode": "replaceSpells", "spells": {"3": [{"replace": "{@spell fly}", "with": ["{@spell sending}"]}]}},
+                {"mode": "maxSize", "max": "L"},
+                {"mode": "scalarMultXp", "scalar": 0.5, "floor": true}
+            ]
+        }
+        """, value: Creature.Change(
+            size: [.limit(to: .large)],
+            savingThrows: [.addProficiency([.constitution: .expertise])],
+            skills: [.add(-2), .addProficiency([.perception: .proficient])],
+            senses: [.append([.sense(.darkvision, range: 60)])],
+            challenge: [.multiplyExperiencePoints(by: 0.5, roundingDown: true)],
+            spellcasting: [
+                .change(.named("Innate Spellcasting"), .append([.will: [.always: ["{@spell darkness}"]]])),
+                .change(.index(0), .replace([
+                    .spells: [.slots(level: 3...3, slots: 0): [
+                        SpellReplacement("{@spell fly}", with: ["{@spell sending}"]),
+                    ]],
+                ])),
+            ],
+        ))
+    }
+
+    @Test
+    func `Decodes setting a property to null as removing every item`() throws {
+        #expect(try JSONDecoder().decode(Creature.Change.self, from: Data("""
+        {
+            "languages": [{"mode": "appendArr", "items": ["Sylvan"]}],
+            "_": {"mode": "setProp", "prop": "languages", "value": null}
+        }
+        """.utf8)) == Creature.Change(languages: [.append(["Sylvan"]), .removeAll]))
+    }
+
+    @Test
+    func `Encoding throws on a change after one under _`() {
+        #expect(throws: EncodingError.self) {
+            try JSONEncoder().encode(Creature.Change(skills: [.addProficiency([.perception: .proficient]), .add(-2)]))
+        }
+    }
+
+    @Test
+    func `Decodes a single change under _`() throws {
+        #expect(try JSONDecoder().decode(Creature.Change.self, from: Data("""
+        {"_": {"mode": "maxSize", "max": "L"}}
+        """.utf8)) == Creature.Change(size: [.limit(to: .large)]))
+    }
+
+    @Test
+    func `Setting a value other than null throws`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Creature.Change.self, from: Data("""
+            {"_": {"mode": "setProp", "prop": "languages", "value": ["Common"]}}
+            """.utf8))
+        }
+    }
+
+    @Test
+    func `Unknown mode under _ throws`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Creature.Change.self, from: Data("""
+            {"_": {"mode": "addTelepathy", "range": 60}}
+            """.utf8))
+        }
+    }
+
+    @Test
     func `Codes no changes`() throws {
         try testCodable(json: "{}", value: Creature.Change())
     }
