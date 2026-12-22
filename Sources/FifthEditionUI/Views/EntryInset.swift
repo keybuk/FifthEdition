@@ -1,0 +1,125 @@
+//
+//  EntryInset.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/22/26.
+//
+
+import FifthEdition
+import SwiftUI
+
+/// View displaying a block of entries set apart in a box, with its heading.
+///
+/// The heading of the box is the name of the block. A box given a title has that before the name, as the box of a
+/// variant does, and is headed by the title alone when the block has no name. The entries of the block are displayed
+/// at ``EntryDepth/inline``.
+///
+/// The box and its heading use the active ``tint(_:)`` color.
+struct EntryInset: View {
+    /// Locale to format text in.
+    @Environment(\.locale) private var locale
+
+    /// Style to display inline markup in.
+    @Environment(\.markupStyle) private var markupStyle
+
+    /// Block of entries to display.
+    private let block: Entry.Entries
+
+    /// Title displayed before the name of the block.
+    private let title: LocalizedStringKey?
+
+    /// Creates a view displaying a block of entries in a box.
+    /// - Parameters:
+    ///   - block: Block of entries to display.
+    ///   - title: Title displayed before the name of the block.
+    init(_ block: Entry.Entries, title: LocalizedStringKey? = nil) {
+        self.block = block
+        self.title = title
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let heading {
+                heading
+                    .font(.title3.lowercaseSmallCaps())
+                    .bold()
+                    .foregroundStyle(.tint)
+            }
+
+            EntryView(block.entries)
+        }
+        .entryDepth(.inline)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(.tint.opacity(0.1))
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(.tint)
+                .frame(height: 2)
+        }
+        .overlay(alignment: .bottom) {
+            Rectangle()
+                .fill(.tint)
+                .frame(height: 2)
+        }
+    }
+
+    /// Heading of the box, or `nil` when it has neither a title nor a name.
+    private var heading: Text? {
+        switch (title, block.name) {
+        case let (title?, name?):
+            Text("\(Text(title, bundle: .module)): \(markup: name, style: markupStyle, locale: locale)",
+                 bundle: .module)
+        case let (title?, nil):
+            Text(title, bundle: .module)
+        case let (nil, name?):
+            Text(markup: name, style: markupStyle, locale: locale)
+        case (nil, nil):
+            nil
+        }
+    }
+}
+
+#Preview("Inset") {
+    ScrollView {
+        EntryInset(.init(name: "Hag Covens", entries: [
+            .string("When hags must work together, they form covens, in spite of their selfish natures. A coven is "
+                + "made up of hags of any type, all of whom are equals within the group."),
+            .entries(.init(name: "Hag Eye", entries: [
+                .string("A hag coven can craft a magic item called a hag eye, which is made from a real eye coated "
+                    + "in varnish and often fitted to a pendant or other wearable item."),
+            ])),
+        ]))
+    }
+    .textSelection(.enabled)
+    .tint(.legacyStatBlock)
+    .padding()
+}
+
+#Preview("Variant") {
+    ScrollView {
+        EntryInset(.init(name: "Yugoloth Summoning", entries: [
+            "Some yugoloths have an action option that allows them to summon other yugoloths.",
+            .entries(.init(name: "Summon Yugoloth (1/Day)", entries: [
+                "The yugoloth attempts a magical summoning.",
+                .string("An arcanaloth has a {@chance 40|40 percent|40% summoning chance} chance of summoning one "
+                    + "arcanaloth."),
+            ])),
+        ]), title: "Variant")
+    }
+    .textSelection(.enabled)
+    .tint(.legacyStatBlock)
+    .padding()
+}
+
+#Preview("Variant (No Name)") {
+    ScrollView {
+        EntryInset(.init(entries: [
+            "Some yugoloths have an action option that allows them to summon other yugoloths.",
+        ]), title: "Variant")
+    }
+    .textSelection(.enabled)
+    .tint(.legacyStatBlock)
+    .padding()
+}
