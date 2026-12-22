@@ -24,8 +24,9 @@ Swift support for 5etools schema.
 - ``SpellSources``
 - ``Tables``
 
-### Inline Markup
+### Formatting
 
+- <doc:Formatting>
 - <doc:Markup>
 - ``MarkupDice``
 - ``MarkupDifficultyClass``
