@@ -66,7 +66,13 @@ private extension Bestiary {
         }
 
         var resolver = CopyResolver(elements: elements, configuration: configuration ?? DecodingConfiguration())
-        creature = try elements.indices.compactMap { try resolver.creature(at: $0) }
+        // Each creature is followed by its versions, built from it once it is complete.
+        creature = try elements.indices.flatMap { index in
+            guard let creature = try resolver.creature(at: index) else {
+                return [Creature]()
+            }
+            return try [creature] + creature.decodeVersions(from: elements[index].decoder)
+        }
 
         if configuration != nil, !resolver.missingCreatures.isEmpty || !resolver.missingTemplates.isEmpty {
             throw UnresolvedCopiesError(meta: meta,

@@ -92,6 +92,18 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// it took from its parent.
     public var copyOf: UID?
 
+    /// Versions of the creature: alternative stat blocks printed alongside it.
+    ///
+    /// Each is a complete creature that ``Bestiary`` decodes right after this one, with ``versionOf`` set to its
+    /// ``uid``. A creature decoded on its own holds the identities of its versions without them.
+    public var versions: [UID] = []
+
+    /// Creature that this creature is a version of.
+    ///
+    /// Set on each of the ``versions`` that ``Bestiary`` decodes. It isn't encoded: a version encodes complete, as a
+    /// creature of its own.
+    public var versionOf: UID?
+
     // MARK: Stats
 
     /// Sidekick role.
@@ -815,7 +827,6 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var hasFluffImages: Bool = false
 
     // TODO: variant.
-    // TODO: _versions.
 }
 
 public extension Creature {
