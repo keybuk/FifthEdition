@@ -36,12 +36,14 @@ import MemberwiseInit
 ///
 /// ## Copies
 /// A creature may be a ``Copy`` of another, its parent, which may be in the same bestiary or another.
-/// Decoding a bestiary resolves each copy whose parent is in the same bestiary, decoding the parent first, and leaves
-/// out any creature whose parent is not, along with anything that copies it.
+/// A copy may also apply templates from ``CreatureTemplates``. Decoding a bestiary resolves each copy whose parent is
+/// in the same bestiary, decoding the parent first, and leaves out any creature whose parent is not, or that applies a
+/// template, along with anything that copies it.
 ///
-/// To resolve copies of creatures in other bestiaries, decode with a ``DecodingConfiguration`` holding them. When
-/// some are missing, decoding throws ``UnresolvedCopiesError``, which lists every creature the bestiary needs and
-/// carries its ``meta``, whose dependencies say which bestiaries hold them. Decode those, then decode again:
+/// To resolve copies of creatures in other bestiaries, and those that apply templates, decode with a
+/// ``DecodingConfiguration`` holding them. When some are missing, decoding throws ``UnresolvedCopiesError``, which
+/// lists every creature and template the bestiary needs and carries its ``meta``, whose dependencies say which
+/// bestiaries hold them. Decode those, then decode again:
 ///
 /// ```swift
 /// var configuration = Bestiary.DecodingConfiguration()
@@ -50,6 +52,7 @@ import MemberwiseInit
 /// } catch let error as Bestiary.UnresolvedCopiesError {
 ///     // Use error.meta to find the bestiaries holding error.creatures.
 ///     configuration.creatures = ...
+///     configuration.templates = ...
 ///     bestiary = try decoder.decode(Bestiary.self, from: bestiaryData, configuration: configuration)
 /// }
 /// ```

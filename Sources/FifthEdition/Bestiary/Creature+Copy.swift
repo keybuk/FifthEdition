@@ -6,25 +6,59 @@
 //
 
 public extension Creature {
-    /// Returns a copy of the creature, as new content of its own.
+    /// Returns a copy of the creature, as new content of its own, with templates applied.
     ///
     /// The copy has every property of the creature, except the properties of ``PreservableProperty`` that `preserve`
     /// doesn't hold, which describe the printing of the creature rather than its stat block. Its ``copyOf`` is the
-    /// creature's ``uid``.
+    /// creature's ``uid``. Each template then sets its ``CreatureTemplate/replacements``, and makes its
+    /// ``CreatureTemplate/changes``, in order. Prerequisites aren't checked; ``meets(_:)`` does that.
     ///
     /// ```swift
-    /// let archer = goblin.copy(name: "Goblin Archer", source: "HB")
+    /// let archer = try goblin.copy(name: "Goblin Archer", source: "HB")
     /// archer.armorClass  // goblin.armorClass
     /// archer.page        // nil
     /// archer.copyOf      // "Goblin|MM"
+    ///
+    /// let zombie = try ogre.copy(name: "Ogre Zombie", source: "HB", applying: [zombieTemplate])
     /// ```
     ///
     /// - Parameters:
     ///   - name: Name of the copy.
     ///   - source: Source the copy comes from.
     ///   - preserve: Properties of ``PreservableProperty`` the copy takes from the creature.
+    ///   - templates: Templates to apply to the copy, in order.
     /// - Returns: The copy.
-    func copy(name: String, source: String, preserving preserve: Set<PreservableProperty> = []) -> Creature {
+    /// - Throws: ``CopyError`` when a template makes a change that the creature can't take.
+    func copy(
+        name: String,
+        source: String,
+        preserving preserve: Set<PreservableProperty> = [],
+        applying templates: [CreatureTemplate] = [],
+    ) throws(CopyError) -> Creature {
+        var copy = copy(name: name, source: source, preserving: preserve, replacing: templates)
+        try copy.apply(templates.reduce(into: Change()) { $0 += $1.changes })
+        return copy
+    }
+}
+
+extension Creature {
+    /// Returns a copy of the creature with the replacements of templates set, but not their changes.
+    ///
+    /// Decoding a ``Copy`` makes this copy, takes the properties the copy leaves out from it, then makes the copy's
+    /// changes before those of the templates.
+    ///
+    /// - Parameters:
+    ///   - name: Name of the copy.
+    ///   - source: Source the copy comes from.
+    ///   - preserve: Properties of ``PreservableProperty`` the copy takes from the creature.
+    ///   - templates: Templates whose replacements to set, in order.
+    /// - Returns: The copy.
+    func copy(
+        name: String,
+        source: String,
+        preserving preserve: Set<PreservableProperty>,
+        replacing templates: [CreatureTemplate],
+    ) -> Creature {
         var copy = self
         copy.name = name
         copy.source = source
@@ -56,6 +90,27 @@ public extension Creature {
             case .hasFluffImages: copy.hasFluffImages = false
             }
         }
+
+        // Each template sets the values it replaces, keeping the notes that go with them.
+        for replacements in templates.map(\.replacements) {
+            if let size = replacements.size {
+                copy.size.sizes = size
+            }
+            if let type = replacements.type {
+                let typeNote = copy.type.typeNote
+                copy.type = type
+                copy.type.typeNote = typeNote
+            }
+            if let speeds = replacements.speeds {
+                copy.speeds = speeds
+            }
+            if let intelligence = replacements.intelligence {
+                copy.abilities[.intelligence] = intelligence
+            }
+            if let legendaryGroup = replacements.legendaryGroup {
+                copy.legendaryGroup = legendaryGroup
+            }
+        }
         return copy
     }
 }
@@ -69,7 +124,7 @@ extension Creature {
     ///
     /// - Parameters:
     ///   - key: Key that the copy leaves out.
-    ///   - base: Copy of the parent, from ``copy(name:source:preserving:)``.
+    ///   - base: Copy of the parent, from ``copy(name:source:preserving:replacing:)``.
     mutating func inherit(_ key: CodingKeys, from base: Creature) {
         switch key {
         // Identity is always stated by the copy.

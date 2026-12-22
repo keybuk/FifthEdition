@@ -15,38 +15,43 @@ extension Bestiary {
 }
 
 extension Bestiary: Decodable {
-    /// Decodes a bestiary, resolving the copies whose parents it holds and leaving out the rest.
+    /// Decodes a bestiary, resolving the copies whose parents it holds and leaving out the rest, along with those that
+    /// apply templates.
     ///
     /// - Parameter decoder: Decoder to read data from.
     /// - Throws: `DecodingError` when the data is not valid, or a copy leads back to itself.
     public init(from decoder: any Decoder) throws {
-        try self.init(from: decoder, creatures: nil)
+        try self.init(from: decoder, configuration: nil)
     }
 }
 
 extension Bestiary: DecodableWithConfiguration {
-    /// Decodes a bestiary, resolving every copy with parents from the bestiary or the configuration.
+    /// Decodes a bestiary, resolving every copy with parents from the bestiary or the configuration, and templates
+    /// from the configuration.
     ///
     /// - Parameters:
     ///   - decoder: Decoder to read data from.
-    ///   - configuration: Creatures from other bestiaries that the bestiary's creatures may copy.
-    /// - Throws: ``UnresolvedCopiesError`` when a parent is in neither, and `DecodingError` when the data is not
-    ///   valid, or a copy leads back to itself.
+    ///   - configuration: Creatures from other bestiaries that the bestiary's creatures may copy, and templates they
+    ///     may apply.
+    /// - Throws: ``UnresolvedCopiesError`` when a parent is in neither, or a template is not in the configuration,
+    ///   and `DecodingError` when the data is not valid, or a copy leads back to itself.
     public init(from decoder: any Decoder, configuration: DecodingConfiguration) throws {
-        try self.init(from: decoder, creatures: configuration.creatures)
+        // Calls the initializer that takes an optional configuration, not this one.
+        try self.init(from: decoder, configuration: .some(configuration))
     }
 }
 
 private extension Bestiary {
-    /// Decodes a bestiary, resolving copies with parents from the bestiary and from `creatures`.
+    /// Decodes a bestiary, resolving copies with parents from the bestiary and the configuration, and templates from
+    /// the configuration.
     ///
     /// - Parameters:
     ///   - decoder: Decoder to read data from.
-    ///   - creatures: Creatures from other bestiaries, or `nil` to leave out copies whose parent is not in the
-    /// bestiary.
-    /// - Throws: ``UnresolvedCopiesError`` when `creatures` is not `nil` and lacks a parent, and `DecodingError` when
-    ///   the data is not valid, or a copy leads back to itself.
-    init(from decoder: any Decoder, creatures: [UID: Creature]?) throws {
+    ///   - configuration: Creatures from other bestiaries and templates, or `nil` to leave out copies whose parent is
+    ///     not in the bestiary, and those that apply templates.
+    /// - Throws: ``UnresolvedCopiesError`` when `configuration` is not `nil` and lacks a parent or template, and
+    ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
+    init(from decoder: any Decoder, configuration: DecodingConfiguration?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
 
@@ -60,11 +65,13 @@ private extension Bestiary {
             }
         }
 
-        var resolver = CopyResolver(elements: elements, creatures: creatures ?? [:])
+        var resolver = CopyResolver(elements: elements, configuration: configuration ?? DecodingConfiguration())
         creature = try elements.indices.compactMap { try resolver.creature(at: $0) }
 
-        if creatures != nil, !resolver.missingCreatures.isEmpty {
-            throw UnresolvedCopiesError(meta: meta, creatures: resolver.missingCreatures)
+        if configuration != nil, !resolver.missingCreatures.isEmpty || !resolver.missingTemplates.isEmpty {
+            throw UnresolvedCopiesError(meta: meta,
+                                        creatures: resolver.missingCreatures,
+                                        templates: resolver.missingTemplates)
         }
     }
 }
@@ -103,8 +110,8 @@ private struct CreatureElement {
 
 /// Decodes the creatures of a bestiary, each after its parent.
 private struct CopyResolver {
-    /// Creatures from other bestiaries.
-    let creatures: [UID: Creature]
+    /// Creatures from other bestiaries, and templates.
+    let configuration: Bestiary.DecodingConfiguration
 
     /// Creatures decoded so far, by index, with `nil` for those left out.
     private var decoded: [Int: Creature?] = [:]
@@ -118,22 +125,25 @@ private struct CopyResolver {
     /// Index of the first creature of the bestiary with each identity.
     let indexes: [UID: Int]
 
-    /// Parents that are in neither the bestiary nor ``creatures``.
+    /// Parents that are in neither the bestiary nor the configuration.
     private(set) var missingCreatures: Set<UID> = []
+
+    /// Templates that are not in the configuration.
+    private(set) var missingTemplates: Set<UID> = []
 
     /// Creates a resolver for the creatures of a bestiary.
     /// - Parameters:
     ///   - elements: Creatures of the bestiary.
-    ///   - creatures: Creatures from other bestiaries.
-    init(elements: [CreatureElement], creatures: [UID: Creature]) {
+    ///   - configuration: Creatures from other bestiaries, and templates.
+    init(elements: [CreatureElement], configuration: Bestiary.DecodingConfiguration) {
         self.elements = elements
-        self.creatures = creatures
+        self.configuration = configuration
         indexes = elements.indices.reversed().reduce(into: [:]) { $0[elements[$1].uid] = $1 }
     }
 
     /// Returns the creature at an index, decoding its parent first when it is a copy.
     /// - Parameter index: Index of the creature in the bestiary.
-    /// - Returns: The creature, or `nil` when it copies a creature that is missing.
+    /// - Returns: The creature, or `nil` when it copies a creature, or applies a template, that is missing.
     /// - Throws: `DecodingError` when the data is not valid, or a copy leads back to itself.
     mutating func creature(at index: Int) throws -> Creature? {
         if let creature = decoded[index] {
@@ -154,14 +164,17 @@ private struct CopyResolver {
         if let copy = element.copy {
             if let parentIndex = indexes[copy.uid] {
                 parent = try creature(at: parentIndex)
-            } else if let creature = creatures[copy.uid] {
+            } else if let creature = configuration.creatures[copy.uid] {
                 parent = creature
             } else {
                 missingCreatures.insert(copy.uid)
             }
 
-            // A copy of a missing creature is left out.
-            guard parent != nil else {
+            let missing = Set(copy.templates).subtracting(configuration.templates.keys)
+            missingTemplates.formUnion(missing)
+
+            // A copy of a missing creature, or with a missing template, is left out.
+            guard parent != nil, missing.isEmpty else {
                 decoded[index] = .some(nil)
                 return nil
             }
@@ -169,7 +182,7 @@ private struct CopyResolver {
 
         let creature = try Creature(
             from: element.decoder,
-            configuration: Creature.DecodingConfiguration(parent: parent),
+            configuration: Creature.DecodingConfiguration(parent: parent, templates: configuration.templates),
         )
         decoded[index] = creature
         return creature

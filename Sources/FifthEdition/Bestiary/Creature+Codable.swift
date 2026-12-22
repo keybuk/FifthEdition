@@ -134,20 +134,22 @@ extension Creature: Codable {
     }
 
     public init(from decoder: any Decoder) throws {
-        try self.init(from: decoder, parent: nil)
+        try self.init(from: decoder, parent: nil, templates: [:])
     }
 
     /// Decodes a creature, as a copy of a parent when the data describes a ``Copy``.
     ///
-    /// The copy starts as ``copy(name:source:preserving:)`` of the parent, and each property the data states replaces
-    /// the parent's. Then the copy makes its changes, as a ``Change``.
+    /// The copy starts as ``copy(name:source:preserving:replacing:)`` of the parent with the replacements of each
+    /// template the copy names, and each property the data states replaces the parent's. Then the copy makes its
+    /// changes, as a ``Change``, followed by the changes of each template.
     ///
     /// - Parameters:
     ///   - decoder: Decoder to read data from.
     ///   - parent: Creature that the copy names, or `nil` to decode only the properties the data states.
-    /// - Throws: `DecodingError` when the data is not valid, `parent` is not the creature that the copy names, or a
-    ///   change can't be made.
-    private init(from decoder: any Decoder, parent: Creature?) throws {
+    ///   - templates: Templates that the copy may name.
+    /// - Throws: `DecodingError` when the data is not valid, `parent` is not the creature that the copy names,
+    ///   `templates` lacks one that it names, or a change can't be made.
+    private init(from decoder: any Decoder, parent: Creature?, templates: [UID: CreatureTemplate]) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         shortNameForm = try container.decodeIfPresent(ShortName.self, forKey: .shortNameForm)
@@ -156,36 +158,16 @@ extension Creature: Codable {
         size.sizes = try container.decodeIfPresent(Set<Size>.self, forKey: .size) ?? []
         size.note = try container.decodeIfPresent(String.self, forKey: .sizeNote)
 
-        // type is an object or a CreatureType string, initializing both type and sidekick properties.
-        if let _ = try? container.decode(String.self, forKey: .type) {
-            type = try Types(container.decode(CreatureType.self, forKey: .type))
-        } else if container.contains(.type) {
-            let nestedContainer = try container.nestedContainer(keyedBy: TypeCodingKeys.self, forKey: .type)
-            // type is an object containing an array of CreatureType or a CreatureType string.
-            if let value = try? nestedContainer.decode(CreatureType.self, forKey: .type) {
-                type = Types(value)
-            } else {
-                let chooseContainer = try nestedContainer.nestedContainer(keyedBy: ChooseCodingKeys.self, forKey: .type)
-                type = try Types(chooseContainer.decode(
-                    Set<CreatureType>.self,
-                    forKey: .choose,
-                ))
-            }
-
-            type.isHidden = try nestedContainer.decodeIfPresent(Bool.self, forKey: .isHidden) ?? false
-            type.swarmSize = try nestedContainer.decodeIfPresent(Size.self, forKey: .swarmSize)
-            type.tags = try nestedContainer.decodeIfPresent(Set<Tag>.self, forKey: .tags) ?? []
-            type.note = try nestedContainer.decodeIfPresent(String.self, forKey: .note)
-
-            // sidekick fields set Sidekick properties.
-            if nestedContainer.contains(.sidekickType) || nestedContainer.contains(.sidekickTags)
-                || nestedContainer.contains(.sidekickHidden)
-            {
-                sidekick = try Sidekick(type: nestedContainer.decodeIfPresent(SidekickType.self, forKey: .sidekickType),
-                                        isHidden: nestedContainer
-                                            .decodeIfPresent(Bool.self, forKey: .sidekickHidden) ?? false)
-                sidekick!.tags = try nestedContainer.decodeIfPresent(Set<Tag>.self, forKey: .sidekickTags) ?? []
-            }
+        // type is an object or a CreatureType string, and its object also holds the sidekick properties.
+        type = try container.decodeIfPresent(Types.self, forKey: .type) ?? []
+        if let nestedContainer = try? container.nestedContainer(keyedBy: TypeCodingKeys.self, forKey: .type),
+           nestedContainer.contains(.sidekickType) || nestedContainer.contains(.sidekickTags)
+           || nestedContainer.contains(.sidekickHidden)
+        {
+            sidekick = try Sidekick(type: nestedContainer.decodeIfPresent(SidekickType.self, forKey: .sidekickType),
+                                    isHidden: nestedContainer
+                                        .decodeIfPresent(Bool.self, forKey: .sidekickHidden) ?? false)
+            sidekick!.tags = try nestedContainer.decodeIfPresent(Set<Tag>.self, forKey: .sidekickTags) ?? []
         }
 
         // level is a value stored in the Sidekick type.
@@ -337,22 +319,30 @@ extension Creature: Codable {
                                                        debugDescription: "Parent \(parent.uid.string) is not \(copy.uid.string)")
             }
 
-            let base = parent.copy(name: name, source: source, preserving: copy.preserve)
+            let copyTemplates = try copy.templates.map { uid in
+                guard let template = templates[uid] else {
+                    throw DecodingError.dataCorruptedError(forKey: .copy,
+                                                           in: container,
+                                                           debugDescription: "Template \(uid.string) not supplied")
+                }
+                return template
+            }
+            let base = parent.copy(name: name, source: source, preserving: copy.preserve, replacing: copyTemplates)
             for key in CodingKeys.allCases where !container.contains(key) {
                 inherit(key, from: base)
             }
             copyOf = base.copyOf
 
-            // Then makes its changes.
+            // Then makes its changes, followed by those of its templates.
             let copyContainer = try container.nestedContainer(keyedBy: Copy<Creature>.CodingKeys.self, forKey: .copy)
-            if let change = try copyContainer.decodeIfPresent(Change.self, forKey: .change) {
-                do {
-                    try apply(change)
-                } catch {
-                    throw DecodingError.dataCorruptedError(forKey: .change,
-                                                           in: copyContainer,
-                                                           debugDescription: "Cannot make change: \(error)")
-                }
+            let ownChange = try copyContainer.decodeIfPresent(Change.self, forKey: .change) ?? Change()
+            let change = copyTemplates.reduce(into: ownChange) { $0 += $1.changes }
+            do {
+                try apply(change)
+            } catch {
+                throw DecodingError.dataCorruptedError(forKey: .change,
+                                                       in: copyContainer,
+                                                       debugDescription: "Cannot make change: \(error)")
             }
         }
     }
@@ -368,30 +358,15 @@ extension Creature: Codable {
         try container.encodeIfPresent(size.note, forKey: .sizeNote)
 
         // CreatureType is encoded as a single CreatureType, or together with Sidekick in the type object.
-        if type.types.count == 1,
-           !type.isHidden,
-           type.swarmSize == nil,
-           type.tags.isEmpty,
-           type.note == nil,
+        if type.isCodedAsCreatureType,
            sidekick?.type == nil,
            sidekick?.tags.isEmpty ?? true,
            !(sidekick?.isHidden == true)
         {
-            try container.encode(type.types.first, forKey: .type)
+            try container.encode(type, forKey: .type)
         } else if !type.types.isEmpty {
             var nestedContainer = container.nestedContainer(keyedBy: TypeCodingKeys.self, forKey: .type)
-            // type is encoded as a single CreatureType, or an object containing an array of CreatureType.
-            if type.types.count == 1 {
-                try nestedContainer.encode(type.types.first, forKey: .type)
-            } else {
-                var chooseContainer = nestedContainer.nestedContainer(keyedBy: ChooseCodingKeys.self, forKey: .type)
-                try chooseContainer.encode(type.types, forKey: .choose)
-            }
-
-            try nestedContainer.encodeIfPresent(type.isHidden ? true : nil, forKey: .isHidden)
-            try nestedContainer.encodeIfPresent(type.swarmSize, forKey: .swarmSize)
-            try nestedContainer.encodeIfPresent(!type.tags.isEmpty ? type.tags : nil, forKey: .tags)
-            try nestedContainer.encodeIfPresent(type.note, forKey: .note)
+            try type.encode(to: &nestedContainer)
 
             // Sidekick fields are encoded in type object.
             if let sidekick {
@@ -533,13 +508,14 @@ extension Creature: DecodableWithConfiguration {
     /// Decodes a creature, as a copy of the parent in the configuration when the data describes a ``Copy``.
     ///
     /// The copy takes each property it leaves out from the parent, except the properties of ``PreservableProperty``
-    /// that ``Copy/preserve`` doesn't hold, and ``copyOf`` is set to the parent.
+    /// that ``Copy/preserve`` doesn't hold, and ``copyOf`` is set to the parent. Each template that the copy names sets
+    /// the values it replaces where the copy leaves them out, and makes its changes after the copy's own.
     ///
     /// - Parameters:
     ///   - decoder: Decoder to read data from.
-    ///   - configuration: Parent of the creature, when it is a copy.
-    /// - Throws: `DecodingError` when the data is not valid, or it is a copy and the configuration has no parent, or
-    ///   not the one the copy names.
+    ///   - configuration: Parent and templates of the creature, when it is a copy.
+    /// - Throws: `DecodingError` when the data is not valid, or it is a copy and the configuration has no parent, not
+    ///   the one the copy names, or lacks a template the copy names.
     public init(from decoder: any Decoder, configuration: DecodingConfiguration) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         guard configuration.parent != nil || !container.contains(.copy) else {
@@ -547,7 +523,7 @@ extension Creature: DecodableWithConfiguration {
                                                    in: container,
                                                    debugDescription: "Copy decoded without its parent")
         }
-        try self.init(from: decoder, parent: configuration.parent)
+        try self.init(from: decoder, parent: configuration.parent, templates: configuration.templates)
     }
 }
 

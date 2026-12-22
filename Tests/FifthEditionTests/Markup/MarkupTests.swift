@@ -397,6 +397,32 @@ struct MarkupAttributeTests {
     }
 }
 
+struct MarkupEntityTests {
+    @Test(arguments: [
+        (Entity.spell, "spell"),
+        (Entity.race, "race"),
+        (Entity.monster, "creature"),
+        (Entity.legendaryGroup, "legroup"),
+    ])
+    func `markupTag names the tag for content of the entity`(entity: Entity, tag: String) {
+        #expect(entity.markupTag == tag)
+    }
+
+    @Test
+    func `markupTag is nil for an entity without a tag`() {
+        #expect(Entity.book.markupTag == nil)
+    }
+
+    @Test
+    func `markupTag is the tag that refers to the entity`() {
+        for entity in Entity.allCases {
+            if let tag = entity.markupTag {
+                #expect(Entity(markupTag: tag) == entity)
+            }
+        }
+    }
+}
+
 struct MarkupSplitTests {
     @Test
     func `text without tags`() {
