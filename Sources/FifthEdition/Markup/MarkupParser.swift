@@ -922,7 +922,7 @@ private extension AttributeContainer {
     }
 }
 
-private extension Entity {
+extension Entity {
     /// Creates the entity that a tag for content identified by name and source refers to.
     /// - Parameter tag: Name of the tag.
     /// - Returns: `nil` if `tag` is not such a tag.
@@ -943,6 +943,21 @@ private extension Entity {
         case "optfeature": self = .optionalfeature
         case "vehupgrade": self = .vehicleUpgrade
         default: return nil
+        }
+    }
+
+    /// Name of the tag for content of the entity identified by name and source, or `nil` when there is no such tag.
+    var markupTag: String? {
+        switch self {
+        case .citation: "cite"
+        case .monster: "creature"
+        case .monsterFluff: "creatureFluff"
+        case .crochetPattern: "crochet"
+        case Entity(rawValue: "crochetPatternFluff"): "crochetFluff"
+        case .legendaryGroup: "legroup"
+        case .optionalfeature: "optfeature"
+        case .vehicleUpgrade: "vehupgrade"
+        default: Entity(markupTag: rawValue) == self ? rawValue : nil
         }
     }
 }

@@ -1,0 +1,48 @@
+//
+//  CreatureTemplates.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/22/26.
+//
+
+import MemberwiseInit
+
+/// Templates that turn creatures into other kinds of creature.
+///
+/// Templates are parsed as ``CreatureTemplate`` and available through the ``template`` property. Templates that copy
+/// other templates in the file are resolved while parsing.
+///
+/// ## Parsing
+/// The collection of templates in the 5etools data can be obtained by parsing ``jsonPath``, and supplied to a
+/// bestiary whose copies apply them.
+///
+/// ```swift
+/// let decoder = JSONDecoder()
+///
+/// let templatesURL = sourceURL.appending(path: CreatureTemplates.jsonPath)
+/// let templatesData = try Data(contentsOf: templatesURL)
+/// let templates = try decoder.decode(CreatureTemplates.self, from: templatesData)
+///
+/// let configuration = Bestiary.DecodingConfiguration(
+///     templates: Dictionary(templates.template.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
+/// )
+/// ```
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct CreatureTemplates: Equatable, Hashable, Sendable {
+    /// Relative path of the data file within the 5etools source archive.
+    public static let jsonPath: String = "data/bestiary/template.json"
+
+    /// Collection of templates.
+    @Init(label: "_")
+    public var template: [CreatureTemplate]
+
+    /// Metadata.
+    public var meta: Meta?
+}
+
+extension CreatureTemplates: ExpressibleByArrayLiteral {
+    /// Initialize ``template`` from an array literal.
+    public init(arrayLiteral elements: CreatureTemplate...) {
+        self.init(elements)
+    }
+}

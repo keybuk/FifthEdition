@@ -10,6 +10,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/adventures.json`: 1.10.36
  * `schema-template/bestiary/bestiary.json`: 1.21.69
  * `schema-template/bestiary/index.json`: 1.0.0
+ * `schema-template/bestiary/template.json`: 2.0.2
  * `schema-template/books.json`: 1.2.21
  * `schema-template/conditionsdiseases.json`: 1.2.13
  * `schema-template/corpus-shared.json`: 1.0.2
@@ -31,7 +32,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
 
 ## Data tests
 
-`DataTests` decodes the adventures, books, bestiary, spell and renderer demo files from a 5etools source checkout, and parses the inline markup of every string in the renderer demo. The tests are skipped unless `FIFTHEDITION_DATA` points to one:
+`DataTests` decodes the adventures, books, bestiary, creature template, spell and renderer demo files from a 5etools source checkout, and parses the inline markup of every string in the renderer demo. The tests are skipped unless `FIFTHEDITION_DATA` points to one:
 
 ```sh
 FIFTHEDITION_DATA=/path/to/5etools-src swift test --filter DataTests

@@ -176,8 +176,16 @@ struct DataTests {
     func `Resolve copies in every bestiary`() throws {
         let bestiaryIndexURL = try #require(Self.bestiaryIndexURL)
 
-        // Decode each bestiary with the creatures of those decoded so far, retrying those that need more.
-        var configuration = Bestiary.DecodingConfiguration()
+        // Decode each bestiary with every template, and the creatures of those decoded so far, retrying those that
+        // need more.
+        let directory = try #require(Self.directory)
+        let templates = try Self.decode(
+            CreatureTemplates.self,
+            at: directory.appending(path: CreatureTemplates.jsonPath),
+        )
+        var configuration = Bestiary.DecodingConfiguration(
+            templates: Dictionary(templates.template.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
+        )
         var pending = Self.bestiaryPaths
         while !pending.isEmpty {
             var unresolved: [String] = []
@@ -209,6 +217,34 @@ struct DataTests {
         let url = bestiaryIndexURL.deletingLastPathComponent().appending(path: path)
         let unknownKeys = try Self.unknownKeys(in: "monster", at: url, for: Creature.CodingKeys.self)
         #expect(unknownKeys.subtracting(Self.unimplementedCreatureKeys) == [])
+    }
+
+    @Test
+    func `Decode creature templates`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: CreatureTemplates.jsonPath)
+        let templates = try Self.decode(CreatureTemplates.self, at: url)
+        #expect(!templates.template.isEmpty)
+    }
+
+    @Test
+    func `Encode creature templates`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: CreatureTemplates.jsonPath)
+        let templates = try Self.decode(CreatureTemplates.self, at: url)
+        let data = try JSONEncoder().encode(templates)
+        #expect(try JSONDecoder().decode(CreatureTemplates.self, from: data) == templates)
+    }
+
+    @Test
+    func `Creature template keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "monsterTemplate",
+            at: directory.appending(path: CreatureTemplates.jsonPath),
+            for: CreatureTemplate.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
     }
 
     @Test

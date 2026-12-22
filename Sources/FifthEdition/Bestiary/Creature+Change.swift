@@ -98,3 +98,56 @@ public extension Creature {
         public var entries: [TextChange] = []
     }
 }
+
+public extension Creature.Change {
+    /// Returns the changes of both, those of `lhs` first.
+    ///
+    /// ```swift
+    /// let change = Creature.Change(languages: [.append(["Common"])])
+    ///     + Creature.Change(languages: [.append(["Draconic"])])
+    /// change.languages  // [.append(["Common"]), .append(["Draconic"])]
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - lhs: Changes to make first.
+    ///   - rhs: Changes to make after them.
+    /// - Returns: The changes of both.
+    static func + (lhs: Self, rhs: Self) -> Self {
+        var result = lhs
+        result += rhs
+        return result
+    }
+
+    /// Appends the changes of `rhs` after those of `lhs`.
+    ///
+    /// - Parameters:
+    ///   - lhs: Changes to make first.
+    ///   - rhs: Changes to make after them.
+    static func += (lhs: inout Self, rhs: Self) {
+        lhs.size += rhs.size
+        lhs.hitPoints += rhs.hitPoints
+        lhs.savingThrows += rhs.savingThrows
+        lhs.skills += rhs.skills
+        lhs.damageVulnerabilities += rhs.damageVulnerabilities
+        lhs.damageResistances += rhs.damageResistances
+        lhs.damageImmunities += rhs.damageImmunities
+        lhs.conditionImmunities += rhs.conditionImmunities
+        lhs.senses += rhs.senses
+        lhs.languages += rhs.languages
+        lhs.challenge += rhs.challenge
+        lhs.spellcasting += rhs.spellcasting
+        lhs.trait += rhs.trait
+        lhs.actionHeader += rhs.actionHeader
+        lhs.action += rhs.action
+        lhs.bonusHeader += rhs.bonusHeader
+        lhs.bonus += rhs.bonus
+        lhs.reactionHeader += rhs.reactionHeader
+        lhs.reaction += rhs.reaction
+        lhs.legendaryHeader += rhs.legendaryHeader
+        lhs.legendary += rhs.legendary
+        lhs.mythicHeader += rhs.mythicHeader
+        lhs.mythic += rhs.mythic
+        lhs.miscTags += rhs.miscTags
+        lhs.entries += rhs.entries
+    }
+}

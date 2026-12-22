@@ -12,6 +12,12 @@ import Testing
 struct BestiaryCopyTests {
     static let goblin = Creature(name: "Goblin", source: "MM", abilities: [.strength: 8])
 
+    static let zombie = CreatureTemplate(
+        "Zombie",
+        source: "HB",
+        replacements: CreatureTemplate.Replacements(type: [.undead]),
+    )
+
     /// Decodes a bestiary.
     /// - Parameters:
     ///   - json: Data of the bestiary.
@@ -85,6 +91,63 @@ struct BestiaryCopyTests {
         """, configuration: Bestiary.DecodingConfiguration(creatures: [Self.goblin.uid: Self.goblin]))
         #expect(bestiary.creature.map(\.name) == ["Goblin Boss", "Goblin Chief"])
         #expect(bestiary.creature.map { $0.abilities[.strength] } == [8, 8])
+    }
+
+    @Test
+    func `Copy that applies a template is left out`() throws {
+        let bestiary = try Self.decode("""
+        {
+            "monster": [
+                {"name": "Goblin", "source": "MM", "str": 8},
+                {
+                    "name": "Goblin Zombie",
+                    "source": "HB",
+                    "_copy": {"name": "Goblin", "source": "MM", "_templates": [{"name": "Zombie", "source": "HB"}]}
+                },
+                {"name": "Goblin Zombie Boss", "source": "HB", "_copy": {"name": "Goblin Zombie", "source": "HB"}}
+            ]
+        }
+        """)
+        #expect(bestiary.creature.map(\.name) == ["Goblin"])
+    }
+
+    @Test
+    func `Copy of a missing template throws with the configuration`() throws {
+        let error = try #require(throws: Bestiary.UnresolvedCopiesError.self) {
+            try Self.decode("""
+            {
+                "monster": [
+                    {"name": "Goblin", "source": "MM", "str": 8},
+                    {
+                        "name": "Goblin Zombie",
+                        "source": "HB",
+                        "_copy": {"name": "Goblin", "source": "MM", "_templates": [{"name": "Zombie", "source": "HB"}]}
+                    }
+                ]
+            }
+            """, configuration: Bestiary.DecodingConfiguration())
+        }
+        #expect(error.creatures == [])
+        #expect(error.templates == [UID("Zombie", source: "HB")])
+    }
+
+    @Test
+    func `Copy of a template in the configuration is resolved`() throws {
+        let bestiary = try Self.decode("""
+        {
+            "monster": [
+                {"name": "Goblin", "source": "MM", "type": "humanoid", "str": 8},
+                {
+                    "name": "Goblin Zombie",
+                    "source": "HB",
+                    "_copy": {"name": "Goblin", "source": "MM", "_templates": [{"name": "Zombie", "source": "HB"}]}
+                }
+            ]
+        }
+        """, configuration: Bestiary.DecodingConfiguration(templates: [Self.zombie.uid: Self.zombie]))
+        #expect(bestiary.creature.map(\.name) == ["Goblin", "Goblin Zombie"])
+        #expect(bestiary.creature[1].type == [.undead])
+        #expect(bestiary.creature[1].abilities[.strength] == 8)
     }
 
     @Test
