@@ -85,6 +85,13 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Whether the creature has been reprinted.
     public var hasReprint: Bool = false
 
+    /// Creature that this creature is a copy of.
+    ///
+    /// Set when the creature is decoded from a `_copy` block with its parent, or made with
+    /// ``copy(name:source:preserving:)``. It isn't encoded: a creature encodes complete, with every property it took
+    /// from its parent.
+    public var copyOf: UID?
+
     // MARK: Stats
 
     /// Sidekick role.
@@ -807,7 +814,6 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Whether images are available for the creature.
     public var hasFluffImages: Bool = false
 
-    // TODO: _copy.
     // TODO: variant.
     // TODO: _versions.
 }

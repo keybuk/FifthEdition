@@ -5,8 +5,10 @@
 //  Created by Scott James Remnant on 12/25/25.
 //
 
+import Foundation
+
 extension Creature: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case shortNameForm = "shortName"
         case alias
@@ -113,6 +115,7 @@ extension Creature: Codable {
         case summonedScaleByPlayerLevel
         case hasFluff
         case hasFluffImages
+        case copy = "_copy"
     }
 
     enum TypeCodingKeys: String, CodingKey {
@@ -131,6 +134,19 @@ extension Creature: Codable {
     }
 
     public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, parent: nil)
+    }
+
+    /// Decodes a creature, as a copy of a parent when the data has a `_copy` block.
+    ///
+    /// The copy starts as ``copy(name:source:preserving:)`` of the parent, and each key the data states replaces the
+    /// parent's.
+    ///
+    /// - Parameters:
+    ///   - decoder: Decoder to read data from.
+    ///   - parent: Creature that the `_copy` block names, or `nil` to decode only the keys the data states.
+    /// - Throws: `DecodingError` when the data is not valid, or `parent` is not the creature that `_copy` names.
+    private init(from decoder: any Decoder, parent: Creature?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         shortNameForm = try container.decodeIfPresent(ShortName.self, forKey: .shortNameForm)
@@ -311,6 +327,21 @@ extension Creature: Codable {
                                                                    forKey: .summonedScaleByPlayerLevel) ?? false
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
+
+        // A copy takes each key it leaves out from its parent.
+        if let parent, let copy = try container.decodeIfPresent(Copy<Creature>.self, forKey: .copy) {
+            guard parent.uid == copy.uid else {
+                throw DecodingError.dataCorruptedError(forKey: .copy,
+                                                       in: container,
+                                                       debugDescription: "Parent \(parent.uid.string) is not \(copy.uid.string)")
+            }
+
+            let base = parent.copy(name: name, source: source, preserving: copy.preserve)
+            for key in CodingKeys.allCases where !container.contains(key) {
+                inherit(key, from: base)
+            }
+            copyOf = base.copyOf
+        }
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -482,6 +513,28 @@ extension Creature: Codable {
         try container.encodeIfPresent(summonedScaleByPlayerLevel ? true : nil, forKey: .summonedScaleByPlayerLevel)
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
         try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
+    }
+}
+
+extension Creature: DecodableWithConfiguration {
+    /// Decodes a creature, as a copy of the parent in the configuration when the data has a `_copy` block.
+    ///
+    /// The copy takes each key it leaves out from the parent, except the properties of ``PreservableProperty`` that
+    /// its `_preserve` doesn't name, and ``copyOf`` is set to the parent.
+    ///
+    /// - Parameters:
+    ///   - decoder: Decoder to read data from.
+    ///   - configuration: Parent of the creature, when it is a copy.
+    /// - Throws: `DecodingError` when the data is not valid, or it is a copy and the configuration has no parent, or
+    ///   not the one the copy names.
+    public init(from decoder: any Decoder, configuration: DecodingConfiguration) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        guard configuration.parent != nil || !container.contains(.copy) else {
+            throw DecodingError.dataCorruptedError(forKey: .copy,
+                                                   in: container,
+                                                   debugDescription: "Copy decoded without its parent")
+        }
+        try self.init(from: decoder, parent: configuration.parent)
     }
 }
 
