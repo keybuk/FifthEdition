@@ -44,7 +44,7 @@ public struct Spellcasting: Equatable, Hashable, Sendable {
     /// Whether this entry is present in 5.5e/2024 Basic Rules
     public var inBasicRules2024: Bool?
 
-    /// Entries rendered before the spell lists.
+    /// Entries shown before the spell lists.
     public var headerEntries: [Entry] = []
 
     /// Spells.
@@ -52,10 +52,10 @@ public struct Spellcasting: Equatable, Hashable, Sendable {
     /// Provides the spells in each ``List``, grouped by the ``Casting`` that says how often they can be cast.
     public var spells: [List: [Casting: [Spell]]] = [:]
 
-    /// Lists that are specified but not rendered, e.g. because they are described in the header.
+    /// Lists in ``spells`` that are not shown, e.g. because ``headerEntries`` describes them.
     public var hidden: Set<List> = []
 
-    /// Entries rendered after the spell lists.
+    /// Entries shown after the spell lists.
     public var footerEntries: [Entry] = []
 
     /// Spellcasting ability.
@@ -200,13 +200,14 @@ public extension Spellcasting {
     /// A spell within a spellcasting list.
     @MemberwiseInit(.public)
     struct Spell: Equatable, Hashable, Sendable {
-        /// Spell, usually as a `{@spell}` tag.
+        /// Text naming the spell.
         ///
-        /// May contain other text and inline markup, see <doc:Markup>.
+        /// Usually inline markup that refers to the spell with a ``MarkupReference``, see <doc:Markup>. It may also
+        /// contain other text.
         @Init(label: "_")
         public var entry: String
 
-        /// Whether the spell is hidden from the rendered list.
+        /// Whether the spell is not shown in the list.
         public var isHidden: Bool = false
     }
 }
