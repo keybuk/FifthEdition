@@ -14,16 +14,18 @@ public extension Entry {
         /// Dice to roll.
         @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct Roll: Codable, Equatable, Hashable, Sendable {
+            // The 5etools schema warns that its "modifier" and "hideModifier" are unused.
+
             /// Number of dice.
             public var number: Int
 
             /// Number of faces on each die.
             public var faces: Int
 
-            /// Modifier added to the roll (unused).
+            /// Modifier added to the roll.
             public var modifier: Int?
 
-            /// Whether the modifier is hidden (unused).
+            /// Whether the modifier is hidden.
             public var hideModifier: Bool?
         }
 

@@ -6,7 +6,7 @@
 //
 
 extension Entry.Ingredient: Codable {
-    /// Prefix of the keys that hold the amounts of an ingredient, such as `amount1`.
+    /// Prefix of the coding keys for the amounts of an ingredient.
     static let amountPrefix = "amount"
 
     public init(from decoder: any Decoder) throws {
@@ -14,6 +14,7 @@ extension Entry.Ingredient: Codable {
         entry = try container.decode(Entry.self, forKey: .entry)
         try decodeCommonProperties(from: container)
 
+        // {"type": "ingredient", "entry": "{=amount1/v} cups of flour", "amount1": 2}
         let amountsContainer = try decoder.container(keyedBy: DynamicCodingKey.self)
         for key in amountsContainer.allKeys where key.stringValue.hasPrefix(Self.amountPrefix) {
             guard let index = Int(key.stringValue.dropFirst(Self.amountPrefix.count)) else {

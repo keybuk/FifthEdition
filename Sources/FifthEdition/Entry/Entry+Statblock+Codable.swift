@@ -8,6 +8,8 @@
 extension Entry.Statblock: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
+        // {"type": "statblock", "tag": "spell", "name": "Fireball", "source": "XPHB"}
+        // {"type": "statblock", "prop": "monsterFluff", "name": "Goblin", "source": "MM"}
         tag = try container.decodeIfPresent(String.self, forKey: .tag)
         prop = try container.decodeIfPresent(String.self, forKey: .prop)
         abbreviation = try container.decodeIfPresent(String.self, forKey: .abbreviation)

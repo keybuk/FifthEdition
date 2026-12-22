@@ -8,7 +8,7 @@
 import MemberwiseInit
 
 public extension Entry {
-    /// Ability-based formula, used for `abilityDc` and `abilityAttackMod` entries.
+    /// Ability-based formula, used by ``Entry/abilityDc(_:)`` and ``Entry/abilityAttackMod(_:)``.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct AbilityFormula: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
@@ -35,7 +35,10 @@ public extension Entry {
         /// Identifier of the entry.
         public var id: String?
 
-        /// Ability abbreviations (`str`, `dex`, etc.) or `spellcasting`.
+        /// Abilities the formula may use.
+        ///
+        /// Each is the abbreviation of an ability, such as "str" or "dex", or "spellcasting" for the spellcasting
+        /// ability.
         public var attributes: [String]
     }
 }

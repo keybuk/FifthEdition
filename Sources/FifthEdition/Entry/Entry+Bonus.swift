@@ -8,7 +8,7 @@
 import MemberwiseInit
 
 public extension Entry {
-    /// Numeric bonus, used for `bonus` and `bonusSpeed` entries.
+    /// Numeric bonus, used by ``Entry/bonus(_:)`` and ``Entry/bonusSpeed(_:)``.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Bonus: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.

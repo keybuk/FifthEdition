@@ -8,7 +8,9 @@
 import MemberwiseInit
 
 public extension Entry {
-    /// Statblock, by reference to its `tag` or `prop`.
+    /// Statblock, by reference.
+    ///
+    /// Either ``tag`` or ``prop`` gives the kind of content that the statblock is for.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Statblock: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
@@ -35,13 +37,13 @@ public extension Entry {
         /// Identifier of the entry.
         public var id: String?
 
-        /// Tag of the referenced statblock, such as `spell` or `creature`.
+        /// Kind of content, as the name of the markup tag that refers to it, such as "spell" or "creature".
         public var tag: String?
 
-        /// Property of the referenced statblock, such as `monsterFluff`.
+        /// Kind of content, as the raw value of its ``Entity``, such as "monsterFluff".
         public var prop: String?
 
-        /// Abbreviation of the referenced statblock, for tags referenced by abbreviation.
+        /// Abbreviation of the referenced statblock, for content referenced by abbreviation.
         public var abbreviation: String?
 
         /// Name to display in place of the statblock's name.
