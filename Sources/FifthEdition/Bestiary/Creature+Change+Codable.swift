@@ -29,6 +29,7 @@ extension Creature.Change: Codable {
         case legendary
         case mythicHeader
         case mythic
+        case variants = "variant"
         case miscTags
         case entries = "*"
         case other = "_"
@@ -43,11 +44,8 @@ extension Creature.Change: Codable {
 
     public init(from decoder: any Decoder) throws {
         // Changes the creature can't make yet would otherwise be lost.
-        // TODO: Change variants, once creatures have them; until then they are left out, as the creature's own are.
         let keysContainer = try decoder.container(keyedBy: DynamicCodingKey.self)
-        for codingKey in keysContainer.allKeys
-            where CodingKeys(stringValue: codingKey.stringValue) == nil && codingKey.stringValue != "variant"
-        {
+        for codingKey in keysContainer.allKeys where CodingKeys(stringValue: codingKey.stringValue) == nil {
             throw DecodingError.dataCorruptedError(forKey: codingKey,
                                                    in: keysContainer,
                                                    debugDescription: "Unknown change: \(codingKey.stringValue)")
@@ -78,6 +76,7 @@ extension Creature.Change: Codable {
         legendary = try container.decodeChanges(forKey: .legendary)
         mythicHeader = try container.decodeChanges(forKey: .mythicHeader)
         mythic = try container.decodeChanges(forKey: .mythic)
+        variants = try container.decodeChanges(forKey: .variants)
         miscTags = try container.decodeChanges(forKey: .miscTags, configuration: .tag)
         entries = try container.decodeChanges(forKey: .entries)
 
@@ -131,6 +130,7 @@ extension Creature.Change: Codable {
         try container.encodeChanges(legendary, forKey: .legendary)
         try container.encodeChanges(mythicHeader, forKey: .mythicHeader)
         try container.encodeChanges(mythic, forKey: .mythic)
+        try container.encodeChanges(variants, forKey: .variants)
         try container.encodeChanges(miscTags, forKey: .miscTags, configuration: .tag)
         try container.encodeChanges(entries, forKey: .entries)
 
@@ -256,6 +256,7 @@ private extension Creature.Change {
         case .legendary: legendary.append(.removeAll)
         case .mythicHeader: mythicHeader.append(.removeAll)
         case .mythic: mythic.append(.removeAll)
+        case .variants: variants.append(.removeAll)
         case .miscTags: miscTags.append(.removeAll)
         case .entries, .other, nil:
             throw DecodingError.dataCorruptedError(forKey: .prop,

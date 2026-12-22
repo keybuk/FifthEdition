@@ -186,6 +186,9 @@ extension Creature: Changeable {
         for listChange in change.mythic {
             try creature.mythic.apply(listChange)
         }
+        for listChange in change.variants {
+            try creature.variants.apply(listChange)
+        }
         for setChange in change.miscTags {
             try creature.miscTags.apply(setChange)
         }
@@ -204,6 +207,7 @@ extension Creature: Changeable {
             creature.legendary = try creature.legendary.applying(each: textChange)
             creature.mythicHeader = try creature.mythicHeader.applying(each: textChange)
             creature.mythic = try creature.mythic.applying(each: textChange)
+            creature.variants = try creature.variants.applying(each: textChange)
         }
         return creature
     }

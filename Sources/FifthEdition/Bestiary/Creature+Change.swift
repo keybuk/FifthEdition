@@ -91,6 +91,9 @@ public extension Creature {
         /// Changes to the creature's mythic actions.
         public var mythic: [ListChange<Action>] = []
 
+        /// Changes to the creature's variants.
+        public var variants: [ListChange<Variant>] = []
+
         /// Changes to the creature's miscellaneous tags.
         public var miscTags: [SetChange<MiscTag>] = []
 
@@ -147,6 +150,7 @@ public extension Creature.Change {
         lhs.legendary += rhs.legendary
         lhs.mythicHeader += rhs.mythicHeader
         lhs.mythic += rhs.mythic
+        lhs.variants += rhs.variants
         lhs.miscTags += rhs.miscTags
         lhs.entries += rhs.entries
     }

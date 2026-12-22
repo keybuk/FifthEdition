@@ -166,3 +166,64 @@ private struct Implementation: Decodable {
         variables = try container.decode([String: String].self, forKey: .variables)
     }
 }
+
+extension Creature {
+    /// Makes the stat blocks of the creature's variants that have a ``Variant/version``.
+    ///
+    /// Each is a version of the complete creature, named for the variant's version or the variant, without its
+    /// versions, variants, token or fluff flags, nor the other sources that are its own source. The variant is added
+    /// to it as the version says: whole, as one item named after the variant, or as one item for each named entry
+    /// that has entries of its own. ``Bestiary`` adds these after the creature's other ``versions``.
+    ///
+    /// - Returns: The stat blocks, in the order of the variants.
+    /// - Throws: ``CopyError`` when a variant can't be added.
+    func variantVersions() throws(CopyError) -> [Creature] {
+        // 5etools also makes these after the versions in _versions.
+        var versions: [Creature] = []
+        for variant in variants {
+            guard let version = variant.version else {
+                continue
+            }
+
+            var creature = self
+            creature.name = version.name ?? variant.name
+            creature.source = version.source ?? variant.source ?? source
+            creature.copyOf = nil
+            creature.versionOf = uid
+            creature.versions = []
+            creature.variants = []
+            creature.hasToken = false
+            creature.hasFluff = false
+            creature.hasFluffImages = false
+            creature.otherSources = otherSources.filter { $0.source != creature.source }
+            creature.additionalSources = additionalSources.filter { $0.source != creature.source }
+            creature.referenceSources = referenceSources.filter { $0 != creature.source }
+
+            // The variant becomes one item, or each named entry with entries of its own becomes one.
+            let items: [(name: String, entries: [Entry])] = switch version.adds {
+            case .variant:
+                [(variant.name, variant.entries)]
+            case .namedEntries:
+                variant.entries.compactMap { entry in
+                    if case let .entries(entries) = entry, let name = entries.name, !entries.entries.isEmpty {
+                        (name, entries.entries)
+                    } else {
+                        nil
+                    }
+                }
+            }
+
+            let change = switch version.adds {
+            case .namedEntries(.action), .variant(.action):
+                Change(action: [.append(items.map { Action($0.name, entries: $0.entries) })])
+            case .namedEntries(.bonus), .variant(.bonus):
+                Change(bonus: [.append(items.map { Action($0.name, entries: $0.entries) })])
+            case .namedEntries(.trait), .variant(.trait):
+                Change(trait: [.append(items.map { Trait($0.name, entries: $0.entries) })])
+            }
+            try creature.apply(change)
+            versions.append(creature)
+        }
+        return versions
+    }
+}

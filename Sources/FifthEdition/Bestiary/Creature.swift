@@ -95,7 +95,8 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Versions of the creature: alternative stat blocks printed alongside it.
     ///
     /// Each is a complete creature that ``Bestiary`` decodes right after this one, with ``versionOf`` set to its
-    /// ``uid``. A creature decoded on its own holds the identities of its versions without them.
+    /// ``uid``, followed by the stat blocks of its ``variants``. A creature decoded on its own holds the identities of
+    /// the versions it writes, without them or those of its variants.
     public var versions: [UID] = []
 
     /// Creature that this creature is a version of.
@@ -669,6 +670,9 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Mythic actions.
     public var mythic: [Action] = []
 
+    /// Variants of the creature, shown beneath its stat block.
+    public var variants: [Variant] = []
+
     /// Text shown after the rest of the stat block.
     public var footer: [Entry] = []
 
@@ -825,8 +829,6 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     /// Whether images are available for the creature.
     public var hasFluffImages: Bool = false
-
-    // TODO: variant.
 }
 
 public extension Creature {

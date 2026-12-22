@@ -66,12 +66,25 @@ private extension Bestiary {
         }
 
         var resolver = CopyResolver(elements: elements, configuration: configuration ?? DecodingConfiguration())
-        // Each creature is followed by its versions, built from it once it is complete.
+        // Each creature is followed by its versions, then the stat blocks of its variants, built from it once it is
+        // complete.
         creature = try elements.indices.flatMap { index in
-            guard let creature = try resolver.creature(at: index) else {
+            guard var creature = try resolver.creature(at: index) else {
                 return [Creature]()
             }
-            return try [creature] + creature.decodeVersions(from: elements[index].decoder)
+            let decoder = elements[index].decoder
+            let versions = try creature.decodeVersions(from: decoder)
+            let variantVersions: [Creature]
+            do {
+                variantVersions = try creature.variantVersions()
+            } catch {
+                throw DecodingError.dataCorrupted(DecodingError.Context(
+                    codingPath: decoder.codingPath,
+                    debugDescription: "Cannot make the stat block of a variant: \(error)",
+                ))
+            }
+            creature.versions += variantVersions.map(\.uid)
+            return [creature] + versions + variantVersions
         }
 
         if configuration != nil, !resolver.missingCreatures.isEmpty || !resolver.missingTemplates.isEmpty {

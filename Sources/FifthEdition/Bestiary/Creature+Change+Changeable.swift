@@ -28,6 +28,7 @@ extension Creature.Change: Changeable {
         value.legendary = try legendary.applying(each: change)
         value.mythicHeader = try mythicHeader.applying(each: change)
         value.mythic = try mythic.applying(each: change)
+        value.variants = try variants.applying(each: change)
         value.entries = try entries.applying(each: change)
         return value
     }
