@@ -48,21 +48,6 @@ public extension PublishedContent {
     }
 }
 
-extension Collection where Element: PublishedContent {
-    /// Returns the content with the given name in the given edition.
-    ///
-    /// When no content with the name is inferred to belong to the edition, content with the name from the other
-    /// edition is returned, so that content published only once is returned for both.
-    /// - Parameters:
-    ///   - name: Name of the content, compared ignoring case.
-    ///   - edition: Edition of the rules to prefer.
-    /// - Returns: Content named `name`, or `nil` if none is published.
-    func first(named name: String, edition: Edition) -> Element? {
-        let matches = filter { $0.name.lowercased() == name.lowercased() }
-        return matches.first { $0.inferredEdition == edition } ?? matches.first
-    }
-}
-
 extension Creature: PublishedContent {}
 
 public extension PublishedContent {

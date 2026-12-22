@@ -230,8 +230,8 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
   for an `OptionSet`). A hand-written initializer that gives the call site a different shape (`Tag`, `Contents`) is
   fine.
 - Every type is `Sendable` unless it explicitly needn't be. Every public value type that holds data is also
-  `Equatable, Hashable` from the start; types that only do work, such as a parser or `RulesContext`, needn't be
-  (SwiftUI helper types are exempt).
+  `Equatable, Hashable` from the start; types that only do work, such as a parser, needn't be (SwiftUI helper
+  types are exempt).
 - Members are `private` unless another type needs them, then `fileprivate` when that type is in the same file
   (SwiftFormat's `redundantFileprivate` requires `private` at file scope). Be consistent within a file.
 - Don't add conformances or API to library types only for tests (such as `CaseIterable` on `CodingKeys`); keep test
@@ -372,9 +372,9 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   type it describes (`SpellSchool.Subschool`).
 - An enum decoded from a JSON `type` key is `XType` with property `type` (`Language.LanguageType`); if the schema's
   own `type` key gets in the way, rename that one instead (`entryType`).
-- Rules text is `X.Rules` nested under the identifier `X` (always plural: `.rules`, `.Rules`, `RulesEntry`), looked up
-  through `RulesStore`/`RulesContext` (`@MainActor`). Content lookup, images and `_copy` resolution follow the same store
-  pattern, each with its own protocol so Material Plane can back it with SwiftData.
+- Rules text is `X.Rules` nested under the identifier `X` (always plural: `.rules`, `.Rules`, `RulesEntry`). Don't
+  add lookup methods, stores or a shared context for finding content; Scotty will revisit stores once all the data is
+  in.
 - Containers are plain plurals named for the Swift type (`Spells`, `Skills`, `Bestiary.creature` for the `monster` key);
   never "Compendium", never `XList`; use `XRegister` when a plural is awkward (`SpeciesRegister`). Don't use the
   5etools name when it is awkward in Swift (`Rule`, not `VariantRule`). Avoid names FifthEditionUI would itself use for a
