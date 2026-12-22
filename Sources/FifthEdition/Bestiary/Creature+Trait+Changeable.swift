@@ -1,0 +1,25 @@
+//
+//  Creature+Trait+Changeable.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/22/26.
+//
+
+extension Creature.Trait: Changeable {
+    /// Returns the value with a change made.
+    /// - Parameter change: Change to make.
+    /// - Returns: The changed trait.
+    /// - Throws: ``CopyError`` when the change can't be made.
+    public func applying(_ change: TextChange) throws(CopyError) -> Self {
+        var value = self
+        if change.changes(.name) {
+            value.name = try name.applying(change.nested)
+        }
+        if change.changes(.entries) {
+            value.entries = try entries.applying(each: change.nested)
+        }
+        return value
+    }
+}
+
+extension Creature.Trait: TextChangeable {}

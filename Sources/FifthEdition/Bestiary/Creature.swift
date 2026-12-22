@@ -831,6 +831,8 @@ public extension Creature {
     }
 }
 
+extension Creature.Action: Named {}
+
 public extension Creature {
     /// Legendary group that holds the lair actions and regional effects of a creature.
     @MemberwiseInit(.public)
@@ -870,3 +872,5 @@ public extension Creature {
         public var sort: Int?
     }
 }
+
+extension Creature.Trait: Named {}
