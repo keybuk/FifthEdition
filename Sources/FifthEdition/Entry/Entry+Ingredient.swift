@@ -38,7 +38,9 @@ public extension Entry {
         /// Ingredient text.
         public var entry: Entry
 
-        /// Scalable amounts, keyed by the number in `amountN`.
+        /// Scalable amounts, by number.
+        ///
+        /// The markup of ``entry`` has a variable for each amount, which refers to it by this number.
         public var amounts: [Int: Double] = [:]
     }
 }

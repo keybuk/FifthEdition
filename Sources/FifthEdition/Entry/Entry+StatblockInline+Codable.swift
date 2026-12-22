@@ -11,8 +11,10 @@ extension Entry.StatblockInline: Codable {
         let statblockType = try container.decode(String.self, forKey: .statblockType)
         switch statblockType {
         case "monster":
+            // {"type": "statblockInline", "statblockType": "monster", "statblockData": {...}}
             statblock = try .creature(container.decode(Creature.self, forKey: .statblockData))
         default:
+            // The statblockData of any other type is ignored.
             statblock = .other(statblockType)
         }
         dependencies = try container.decodeIfPresent([String].self, forKey: .dependencies) ?? []

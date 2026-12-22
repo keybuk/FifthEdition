@@ -8,7 +8,7 @@
 import MemberwiseInit
 
 public extension Entry {
-    /// List item, used for `item` and `itemSub` entries.
+    /// List item, used by ``Entry/item(_:)`` and ``Entry/itemSub(_:)``.
     ///
     /// Exactly one of ``entry`` or ``entries`` should be present.
     @MemberwiseInit(.public, optionalsDefaultNil: true)

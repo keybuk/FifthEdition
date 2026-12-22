@@ -8,20 +8,20 @@
 import MemberwiseInit
 
 public extension Entry {
-    /// Inline statblock, with the data embedded.
+    /// Inline statblock, with its content embedded.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct StatblockInline: Equatable, Hashable, Sendable {
-        /// Embedded statblock data.
+        /// Content of the statblock.
         public enum Content: Equatable, Hashable, Sendable {
-            /// Creature statblock (`statblockType` of `monster`).
+            /// Creature statblock.
             case creature(Creature)
 
             // TODO: other statblock types, such as `spell`, `item` and `object`.
 
-            /// Statblock of any other type, with its data ignored.
+            /// Statblock of any other type, holding only the name of the type.
             case other(String)
 
-            /// Value of `statblockType` for the content.
+            /// Name of the type of content.
             public var statblockType: String {
                 switch self {
                 case .creature: "monster"
@@ -30,7 +30,7 @@ public extension Entry {
             }
         }
 
-        /// Embedded statblock data.
+        /// Content of the statblock.
         @Init(label: "_")
         public var statblock: Content
 

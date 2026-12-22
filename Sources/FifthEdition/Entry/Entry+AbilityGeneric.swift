@@ -38,7 +38,7 @@ public extension Entry {
         /// Formula text, which may contain inline markup, see <doc:Markup>.
         public var entry: String
 
-        /// Ability abbreviations (`str`, `dex`, etc.) used in the formula.
+        /// Abbreviations of the abilities the formula may use, such as "str" or "dex".
         public var attributes: [String] = []
     }
 }

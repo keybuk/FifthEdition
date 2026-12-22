@@ -8,7 +8,7 @@
 extension Entry: Codable {
     // swiftformat:disable docComments
 
-    /// Coding keys shared by all entry objects, grouped by the first object to use each.
+    /// Coding keys shared by all types of entry, grouped by the first type to use each.
     enum CodingKeys: String, CodingKey {
         case type
 

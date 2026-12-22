@@ -8,7 +8,7 @@
 import RawRepresentableOptions
 
 public extension Entry {
-    /// Type of an entry object.
+    /// Type of an entry.
     @RawRepresentableOptions
     struct EntryType: CaseIterable, Codable, Equatable, Hashable, Sendable {
         /// Named section, rendered as a top-level heading.
@@ -68,7 +68,7 @@ public extension Entry {
         /// Hyperlink.
         public static var link: Self
 
-        /// Optional feature with prerequisite text (deprecated).
+        /// Optional feature with prerequisite text.
         @Option("optfeature") public static var optFeature: Self
 
         /// Inset box.
@@ -107,7 +107,7 @@ public extension Entry {
         /// Attack.
         public static var attack: Self
 
-        /// Inline statblock, with the data embedded.
+        /// Inline statblock, with its content embedded.
         public static var statblockInline: Self
 
         /// Statblock, by reference.
@@ -144,7 +144,7 @@ public extension Entry {
         public static var wrapper: Self
     }
 
-    /// Type of the entry object, or `nil` for a string or integer.
+    /// Type of the entry, or `nil` for a string or integer.
     var type: EntryType? {
         switch self {
         case .integer, .string: nil

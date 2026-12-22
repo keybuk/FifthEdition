@@ -6,7 +6,7 @@
 //
 
 extension Entry {
-    /// Properties common to most entry objects.
+    /// Properties common to most types of entry.
     protocol Common {
         /// Name, or heading, of the entry, which may contain inline markup.
         var name: String? { get set }

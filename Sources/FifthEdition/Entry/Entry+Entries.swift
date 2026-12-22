@@ -10,8 +10,9 @@ import MemberwiseInit
 public extension Entry {
     /// Entries with an optional heading.
     ///
-    /// Used for `section`, `entries`, `inline`, `inlineBlock`, `inset`, `insetReadaloud`, `variant`, `variantInner`,
-    /// `variantSub`, and `actions` entries.
+    /// Used by ``Entry/section(_:)``, ``Entry/entries(_:)``, ``Entry/inline(_:)``, ``Entry/inlineBlock(_:)``,
+    /// ``Entry/inset(_:)``, ``Entry/insetReadaloud(_:)``, ``Entry/variant(_:)``, ``Entry/variantInner(_:)``,
+    /// ``Entry/variantSub(_:)``, and ``Entry/actions(_:)``.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Entries: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.

@@ -8,7 +8,7 @@
 import MemberwiseInit
 
 public extension Entry {
-    /// Optional feature with prerequisite text (deprecated).
+    /// Optional feature with prerequisite text.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct OptFeature: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.

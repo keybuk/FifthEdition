@@ -7,6 +7,7 @@
 
 extension Entry.OptFeature: Codable {
     public init(from decoder: any Decoder) throws {
+        // Deprecated in the 5etools schema, which prefers "refOptionalfeature" and "statblock" entries.
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
         prerequisite = try container.decodeIfPresent(String.self, forKey: .prerequisite)
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []

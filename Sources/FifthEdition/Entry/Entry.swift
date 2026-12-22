@@ -5,14 +5,16 @@
 //  Created by Scott James Remnant on 12/28/25.
 //
 
-/// A recursively renderable object.
+/// Descriptive text, or a structure made up of other entries.
 ///
-/// Entries are the building blocks of all descriptive text in 5etools data. An entry is either a plain string (which
-/// may contain `{@tag ...}` markup), an integer, or an object whose `type` determines its structure.
+/// Entries are the building blocks of all descriptive text. An entry is either plain text in a ``string(_:)``, an
+/// ``integer(_:)``, or a structure such as a ``list(_:)`` or ``table(_:)``, whose associated value describes it and
+/// usually holds further entries.
 ///
-/// The `name` of an entry object is its heading, and may also contain inline markup, see <doc:Markup>.
+/// Most structures have a `name`, which is the heading of the entry. Both it and plain text may contain inline markup,
+/// see <doc:Markup>.
 public indirect enum Entry: Equatable, Hashable, Sendable {
-    /// Plain text, which may contain inline `{@tag ...}` markup, see <doc:Markup>.
+    /// Plain text, which may contain inline markup, see <doc:Markup>.
     case string(String)
 
     /// Integer value.
@@ -75,7 +77,7 @@ public indirect enum Entry: Equatable, Hashable, Sendable {
     /// Hyperlink.
     case link(Link)
 
-    /// Optional feature with prerequisite text (deprecated).
+    /// Optional feature with prerequisite text.
     case optFeature(OptFeature)
 
     /// Inset box.
@@ -114,7 +116,7 @@ public indirect enum Entry: Equatable, Hashable, Sendable {
     /// Attack.
     case attack(Attack)
 
-    /// Inline statblock, with the data embedded.
+    /// Inline statblock, with its content embedded.
     case statblockInline(StatblockInline)
 
     /// Statblock, by reference.
