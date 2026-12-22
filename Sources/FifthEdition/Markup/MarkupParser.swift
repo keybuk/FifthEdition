@@ -50,46 +50,26 @@ struct MarkupParser {
     /// - Returns: Parts of `string` in order, omitting any text that would be empty.
     func split(_ string: String) -> [Part] {
         var parts: [Part] = []
-        var current = ""
-        var depth = 0
-
-        let characters = Array(string)
-        var index = 0
-        while index < characters.count {
-            let character = characters[index]
-            let next = index + 1 < characters.count ? characters[index + 1] : nil
-
-            if character == "{", next == "@" || next == "=" {
-                if depth == 0, !current.isEmpty {
-                    parts.append(.text(current))
-                    current = ""
-                }
-                depth += 1
-                current.append(character)
-            } else if character == "}", depth > 0 {
-                current.append(character)
-                depth -= 1
-                if depth == 0 {
-                    let body = current.dropFirst(2).dropLast()
-                    if current.hasPrefix("{=") {
-                        parts.append(.variable(String(body)))
-                    } else if let space = body.firstIndex(of: " ") {
-                        parts.append(.tag(name: String(body[..<space]),
-                                          text: String(body[body.index(after: space)...])))
-                    } else {
-                        parts.append(.tag(name: String(body), text: ""))
-                    }
-                    current = ""
-                }
-            } else {
-                current.append(character)
+        var start = string.startIndex
+        for range in string.tagRanges() {
+            if start < range.lowerBound {
+                parts.append(.text(String(string[start..<range.lowerBound])))
             }
 
-            index += 1
+            // {=variable}, {@tag text} or {@tag}.
+            let body = string[range].dropFirst(2).dropLast()
+            if string[range].hasPrefix("{=") {
+                parts.append(.variable(String(body)))
+            } else if let space = body.firstIndex(of: " ") {
+                parts.append(.tag(name: String(body[..<space]), text: String(body[body.index(after: space)...])))
+            } else {
+                parts.append(.tag(name: String(body), text: ""))
+            }
+            start = range.upperBound
         }
 
-        if !current.isEmpty {
-            parts.append(.text(current))
+        if start < string.endIndex {
+            parts.append(.text(String(string[start...])))
         }
         return parts
     }

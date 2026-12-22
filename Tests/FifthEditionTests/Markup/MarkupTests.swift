@@ -439,7 +439,7 @@ struct MarkupSplitTests {
 
     @Test
     func `unclosed tag is text`() {
-        #expect(split("a {@b c") == [.text("a "), .text("{@b c")])
+        #expect(split("a {@b c") == [.text("a {@b c")])
     }
 
     @Test

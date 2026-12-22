@@ -295,6 +295,10 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 - Prefer `Self` in docs, tests and examples, unless the point is that the type can be named.
 - Fields that contain 5etools markup say so and link `<doc:Markup>`. Formats are described in DocC articles
   (`FifthEdition.docc/`), not by pointing at a data file.
+- Doc comments describe FifthEdition types and operations on them, never the 5etools JSON (its keys, modes and
+  blocks such as `_copy`) or its JavaScript. Keep that relationship, where it's worth keeping, in ordinary comments
+  inside the code, such as a JSON example on each case of a decoding `switch`. A `## Format` section is for text a
+  parser reads, such as dice notation.
 - Wording for rules types: "rules for conditions", never "condition rules"; the nested type is "Rules for a condition, as
   published in a source book."
 - Format style option docs say where each is used: "Capitalize each word, as in 2024 stat blocks." / "Use lowercase, as
