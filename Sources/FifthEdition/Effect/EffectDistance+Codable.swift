@@ -11,7 +11,7 @@ extension EffectDistance: Codable {
         case amount
     }
 
-    /// Values of the `type` key of a distance.
+    /// Distance of an effect.
     enum DistanceType: String, Codable {
         /// Distance in feet.
         case feet
