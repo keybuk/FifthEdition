@@ -18,7 +18,7 @@ import Foundation
 ///
 /// Use ``attributed`` to also record what each tag meant in the attributes of its text.
 ///
-/// Since formatting cannot fail, a string that uses a tag that is not known is formatted as written.
+/// Since formatting cannot fail, a string with markup that is not valid is formatted as written.
 public struct MarkupFormatStyle: FormatStyle, Sendable {
     /// The locale of the format style.
     public var locale: Locale

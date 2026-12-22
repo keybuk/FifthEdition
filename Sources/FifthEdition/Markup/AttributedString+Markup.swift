@@ -17,7 +17,7 @@ public extension AttributedString {
     /// - Parameters:
     ///   - markup: String containing markup.
     ///   - locale: Locale of the text generated for tags.
-    /// - Throws: ``MarkupError/unknownTag(_:)`` if the markup uses a tag that is not known.
+    /// - Throws: ``MarkupError`` if the markup uses a tag that is not known, or gives a tag a value that is not valid.
     init(markup: String, locale: Locale = .autoupdatingCurrent) throws(MarkupError) {
         self = try MarkupParser(locale: locale).parse(markup, attributes: AttributeContainer())
     }
