@@ -8,7 +8,7 @@
 import Foundation
 
 public extension AttributeScopes {
-    /// Attributes for text formatted from 5etools data and markup.
+    /// Attributes for text formatted from FifthEdition types and inline markup.
     struct FifthEditionAttributes: AttributeScope {
         /// Attributes for text formatted from the stats of a ``Creature``.
         public struct CreatureAttributes: AttributeScope {
@@ -546,11 +546,11 @@ public extension AttributeScopes {
         /// Attribute holding the ``MarkupUnit`` given by inline markup.
         public let unit: UnitAttribute
 
-        /// Attribute holding the name of a variable in inline markup, such as `{=amount}`.
+        /// Attribute holding the name of a variable in inline markup.
         public let variable: VariableAttribute
     }
 
-    /// Attributes for text formatted from 5etools data and markup.
+    /// Attributes for text formatted from FifthEdition types and inline markup.
     var fifthEditionAttributes: FifthEditionAttributes.Type {
         FifthEditionAttributes.self
     }

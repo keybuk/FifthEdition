@@ -182,7 +182,7 @@ public enum MarkupReference: Codable, Equatable, Hashable, Sendable {
     /// Homebrew or prerelease content to load.
     case loader(path: String?, mode: String?)
 
-    /// Page of the 5etools site.
+    /// Page of the 5etools website.
     case page(path: String?, hash: String?)
 
     /// Quick reference section.

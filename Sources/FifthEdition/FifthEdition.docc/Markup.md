@@ -4,9 +4,9 @@ Parse the `{@tag ...}` markup found in strings into attributed strings.
 
 ## Overview
 
-Strings in 5etools data, such as those of an ``Entry``, may contain inline markup that styles text, links to other
-content, and marks up dice that can be rolled. The properties holding these strings keep them as written. To display
-one, parse it with ``Foundation/AttributedString/init(markup:locale:)``:
+Strings such as those of an ``Entry`` may contain inline markup that styles text, links to other content, and marks up
+dice that can be rolled. The properties holding these strings keep them as written. To display one, parse it with
+``Foundation/AttributedString/init(markup:locale:)``:
 
 ```swift
 let string = try AttributedString(markup: "{@atk mw} {@hit 5} to hit, reach 5 ft. {@h}{@damage 1d8 + 3} slashing.")
@@ -201,7 +201,7 @@ tag refers to. The name of the tag is usually the name of the entity: `action`, 
 | `{@creature}` | `monster` |
 | `{@creatureFluff}` | `monsterFluff` |
 | `{@crochet}` | `crochetPattern` |
-| `{@crochetFluff}` | `crochetPatternFluff`, which is not in the schema |
+| `{@crochetFluff}` | `crochetPatternFluff` |
 | `{@legroup}` | `legendaryGroup` |
 | `{@optfeature}` | `optionalfeature` |
 | `{@vehupgrade}` | `vehicleUpgrade` |
