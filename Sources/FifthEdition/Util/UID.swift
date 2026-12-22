@@ -12,7 +12,7 @@ import MemberwiseInit
 /// Content refers to other content by UID, written in data files as `name|source`. Case is not significant, so
 /// `longsword|phb` identifies the same item as `Longsword|PHB`.
 @MemberwiseInit(.public)
-public struct UID: Sendable {
+public struct UID: Codable, Sendable {
     /// Name of the content.
     @Init(label: "_")
     public var name: String
