@@ -27,7 +27,8 @@
 /// | `scalarAddHit` | ``addToHit(_:)`` |
 ///
 /// A replacement holds its pattern under `replace`, with JavaScript flags under `flags`, its replacement under `with`,
-/// and `tagInsensitive`.
+/// and `tagInsensitive`. Variables are filled when a copy applies its changes, so ``replaceVariables(_:)`` is never
+/// decoded.
 public enum TextChange: Equatable, Hashable, Sendable {
     /// Adds to the save DC in every `{@dc}` tag.
     case addToDC(Int)
@@ -37,6 +38,9 @@ public enum TextChange: Equatable, Hashable, Sendable {
 
     /// Replaces matches of a pattern in some fields of the value.
     case replace(Replacement, in: Set<TextField> = TextField.defaults)
+
+    /// Fills each `<$variable$>` placeholder.
+    case replaceVariables(CopyVariables)
 }
 
 extension TextChange {

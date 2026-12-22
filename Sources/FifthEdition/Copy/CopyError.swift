@@ -10,6 +10,9 @@ public enum CopyError: Error, Equatable, Hashable, Sendable {
     /// A regular expression is not valid.
     case invalidPattern(String)
 
+    /// A `<$variable$>` names an ability that does not exist, or its arithmetic is not valid.
+    case invalidVariable(String)
+
     /// A change finds no item at an index of a list.
     case missingIndex(Int)
 
