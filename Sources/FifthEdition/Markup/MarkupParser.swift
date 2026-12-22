@@ -23,7 +23,7 @@ struct MarkupParser {
     ///   - string: String containing markup.
     ///   - attributes: Attributes applied to all of the text, on top of which each tag adds its own.
     /// - Returns: Display text of `string`, with attributes recording what each tag meant.
-    /// - Throws: ``MarkupError/unknownTag(_:)`` if the markup uses a tag that is not known.
+    /// - Throws: ``MarkupError`` if the markup uses a tag that is not known, or gives a tag a value that is not valid.
     func parse(_ string: String, attributes: AttributeContainer) throws(MarkupError) -> AttributedString {
         var result = AttributedString()
         for part in split(string) {
@@ -80,7 +80,8 @@ struct MarkupParser {
     ///   - text: Text of the tag following its name, which holds its arguments.
     ///   - attributes: Attributes inherited from the surrounding text, on top of which the tag adds its own.
     /// - Returns: Display text of the tag, with attributes recording what the tag meant.
-    /// - Throws: ``MarkupError/unknownTag(_:)`` if the tag, or one nested in its display text, is not known.
+    /// - Throws: ``MarkupError`` if the tag, or one nested in its display text, is not known or has a value that is not
+    ///   valid.
     private func parseTag(_ tag: String,
                           text: String,
                           attributes: AttributeContainer)

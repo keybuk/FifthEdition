@@ -16,8 +16,8 @@ let string = try AttributedString(markup: "{@atk mw} {@hit 5} to hit, reach 5 ft
 Each tag is replaced by its display text, and what the tag meant is recorded in the attributes of that text.
 
 Properties that may contain markup say so in their documentation. Format styles parse the markup of the values they
-format, and ``MarkupFormatStyle`` does the same for a string on its own, formatting a string that uses a tag that is
-not known as written rather than throwing an error.
+format, and ``MarkupFormatStyle`` does the same for a string on its own, formatting a string with markup that
+is not valid as written rather than throwing an error.
 
 ### Format
 
@@ -35,9 +35,9 @@ with a backslash.
 The text of a tag may itself contain tags, such as `{@b {@dice 1d6} fire}`. The attributes of the outer tag apply to
 the text of the inner tag as well, and where both set the same style, the styles are combined.
 
-Parsing is lenient about everything except the name of a tag: missing arguments, values that are not numbers, and
-braces that are never closed are all kept as written, while a tag that is not known throws
-``MarkupError/unknownTag(_:)``.
+Parsing throws a ``MarkupError`` for a tag that is not known, and for a value that does not have the form its tag needs,
+such as dice that are not a ``Dice`` notation, a modifier that is not a whole number, or an ability or skill that is
+not known. Optional arguments may be missing, and text beginning with a tag that is never closed is kept as written.
 
 Two other forms use braces. A variable such as `{=amount1/v}` is filled in by the entry it appears in, so is kept in
 the text as written, and marked with the `variable` attribute. Text beginning `{#`, such as `{#itemEntry ...}`, is a
