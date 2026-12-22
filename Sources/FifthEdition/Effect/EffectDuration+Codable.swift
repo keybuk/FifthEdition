@@ -20,7 +20,7 @@ extension EffectDuration: Codable {
         case isUpTo = "upTo"
     }
 
-    /// Values of the `type` key of a duration.
+    /// Duration of an effect.
     enum DurationType: String, Codable {
         /// Effect is instantaneous.
         case instant
@@ -28,7 +28,7 @@ extension EffectDuration: Codable {
         /// Effect lasts for an amount of time.
         case timed
 
-        /// Effect lasts until it is ended in one of the ways given by the `ends` key, or forever when there are none.
+        /// Effect lasts until it is ended in one of the given ways, or forever when there are none.
         case permanent
 
         /// Effect has a duration described by the spell.
@@ -59,6 +59,8 @@ extension EffectDuration: Codable {
             )
         case .permanent:
             // A permanent effect that can be ended lasts until then.
+            // {"type": "permanent"}
+            // {"type": "permanent", "ends": ["dispel", "trigger"]}
             let until = try container.decodeIfPresent(Set<Until>.self, forKey: .until) ?? []
             length = if !until.isEmpty { .until(until) } else { .permanent }
         case .special:
