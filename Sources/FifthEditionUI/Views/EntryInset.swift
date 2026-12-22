@@ -123,3 +123,42 @@ struct EntryInset: View {
     .tint(.legacyStatBlock)
     .padding()
 }
+
+#Preview("Variant (Inner and Sub)") {
+    ScrollView {
+        VStack(alignment: .leading, spacing: 16) {
+            EntryInset(.init(name: "Quori Vessel", entries: [
+                .string("The Inspired are vessels for quori spirits, allowing the quori to manifest a portion of "
+                    + "their power while the vessel is possessed."),
+                .variantInner(.init(name: "Hashalaq", entries: [
+                    .entries(.init(name: "Suggestion (3/Day)", entries: [
+                        .string("The Inspired can cast the {@spell suggestion} spell (spell save {@dc 13}), "
+                            + "requiring no material components."),
+                    ])),
+                ])),
+                .variantInner(.init(name: "Kalaraq", entries: [
+                    .entries(.init(name: "All Around Vision", entries: [
+                        "The Inspired can't be {@status surprised}.",
+                    ])),
+                ])),
+            ]), title: "Variant")
+
+            EntryInset(.init(name: "Satyr Pipes", entries: [
+                "A satyr might carry panpipes that it can play to create magical effects.",
+                .entries(.init(name: "Panpipes", entries: [
+                    .string("The satyr plays its pipes and chooses one of the following magical effects: a "
+                        + "charming melody, a frightening strain, or a gentle lullaby."),
+                    .variantSub(.init(name: "Charming Melody", entries: [
+                        "The creature is {@condition charmed} by the satyr for 1 minute.",
+                    ])),
+                    .variantSub(.init(name: "Frightening Strain", entries: [
+                        "The creature is {@condition frightened} for 1 minute.",
+                    ])),
+                ])),
+            ]), title: "Variant")
+        }
+    }
+    .textSelection(.enabled)
+    .tint(.legacyStatBlock)
+    .padding()
+}
