@@ -12,7 +12,8 @@ import SwiftUI
 ///
 /// A ``ModernCreatureEntries`` view displays the part of a stat block beneath the creature's statistics, in the format
 /// used in the 2024 5.5e edition books: its traits, actions, bonus actions, reactions, legendary actions, and mythic
-/// actions, each under a heading, and then its footer. Spellcasting is displayed in the section that it names.
+/// actions, each under a heading, and then its variants and its footer. Spellcasting is displayed in the section that
+/// it names. Each variant is displayed in a box.
 ///
 /// Together with ``ModernCreatureStats`` it makes a complete stat block:
 /// ```swift
@@ -64,6 +65,10 @@ public struct ModernCreatureEntries: View {
                             header: creature.mythicHeader,
                             entries: creature.sortedMythicActions,
                             isHangingList: true)
+
+            if !creature.variants.isEmpty {
+                EntryView(creature.variants.map(\.entry))
+            }
 
             if !creature.footer.isEmpty {
                 EntryView(creature.footer)
@@ -163,6 +168,47 @@ public struct ModernCreatureEntries: View {
             .init("Pounce", entries: [
                 "The dragon moves up to half its {@variantrule Speed|XPHB}, and it makes one Rend attack.",
             ]),
+        ],
+    )
+
+    ScrollView {
+        VStack(alignment: .leading) {
+            ModernCreatureStats(creature: creature)
+            ModernCreatureEntries(creature: creature)
+        }
+    }
+    .textSelection(.enabled)
+    .tint(.statBlock)
+    .padding()
+}
+
+#Preview("With Variants") {
+    let creature = Creature(
+        name: "Arcanaloth",
+        source: "MM",
+        size: [.medium],
+        type: .init(.fiend, tags: ["yugoloth"]),
+        alignment: [.neutralEvil],
+        action: [
+            .init("Claws", entries: [
+                .string("{@atk mw} {@hit 7} to hit, reach 5 ft., one target. {@h}8 ({@damage 2d4 + 3}) slashing "
+                    + "damage. The target must make a {@dc 14} Constitution saving throw, taking 10 "
+                    + "({@damage 3d6}) poison damage on a failed save, or half as much damage on a successful one."),
+            ]),
+            .init("Teleport", entries: [
+                .string("The arcanaloth magically teleports, along with any equipment it is wearing or carrying, "
+                    + "up to 60 feet to an unoccupied space it can see."),
+            ]),
+        ],
+        variants: [
+            Creature.Variant(.variant(.init(name: "Yugoloth Summoning", entries: [
+                "Some yugoloths have an action option that allows them to summon other yugoloths.",
+                .entries(.init(name: "Summon Yugoloth (1/Day)", entries: [
+                    "The yugoloth attempts a magical summoning.",
+                    .string("An arcanaloth has a {@chance 40|40 percent|40% summoning chance} chance of summoning "
+                        + "one arcanaloth."),
+                ])),
+            ]))),
         ],
     )
 
