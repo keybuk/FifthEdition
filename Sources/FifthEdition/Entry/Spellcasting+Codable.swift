@@ -39,7 +39,7 @@ extension Spellcasting: Codable {
         case chargesItem
     }
 
-    /// Value of the `type` key of a spellcasting entry.
+    /// Coded type of a spellcasting entry.
     static let typeValue = "spellcasting"
 
     public init(from decoder: any Decoder) throws {
@@ -245,7 +245,7 @@ extension Spellcasting {
 }
 
 extension Spellcasting.List {
-    /// Key of the list within the spellcasting entry.
+    /// Coding key for the list.
     var codingKey: Spellcasting.CodingKeys {
         switch self {
         case .charges: .charges
@@ -274,9 +274,11 @@ extension Spellcasting.Spell: Codable {
     public init(from decoder: any Decoder) throws {
         // A spell that isn't hidden is given as a string, rather than as an object.
         if let value = try? decoder.singleValueContainer().decode(String.self) {
+            // "{@spell fireball}"
             entry = value
             isHidden = false
         } else {
+            // {"entry": "{@spell fireball}", "hidden": true}
             let container = try decoder.container(keyedBy: CodingKeys.self)
             entry = try container.decode(String.self, forKey: .entry)
             isHidden = try container.decodeIfPresent(Bool.self, forKey: .isHidden) ?? false
