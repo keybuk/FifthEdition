@@ -89,6 +89,10 @@ public struct EntryView: View {
                 EntryInset(block)
             case let .variant(block):
                 EntryInset(block, title: "Variant")
+            case let .variantInner(block):
+                EntryBlock(block, depth: .subtitle)
+            case let .variantSub(block):
+                EntryBlock(block, depth: .inline)
             case let .wrapper(wrapper):
                 EntryView((wrapper.wrapped.map { [$0] } ?? []) + wrapper.wrappeds)
             case .hr:
