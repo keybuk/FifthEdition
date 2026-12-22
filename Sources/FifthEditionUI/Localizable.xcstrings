@@ -181,6 +181,17 @@
     "%@:" : {
       "comment" : "The heading of a line of spells in a spellcasting entry. The argument is how often the spells can be cast."
     },
+    "%@: %@" : {
+      "comment" : "The heading of a box of entries that has a title before its name, such as the box of a variant in a creature's stat block. The first argument is the title of the box. The second argument is the name of the entries.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
     "%@." : {
       "comment" : "The heading of a block of entries that runs in to its first paragraph. The argument is the name of the block."
     },
@@ -351,6 +362,9 @@
     },
     "Traits" : {
       "comment" : "The heading of the traits in a creature's stat block."
+    },
+    "Variant" : {
+      "comment" : "The title of the box of a variant, shown before its name or alone when the variant has no name."
     },
     "Vulnerabilities" : {
       "comment" : "Title of the damage vulnerabilities stat in a creature's stat block."

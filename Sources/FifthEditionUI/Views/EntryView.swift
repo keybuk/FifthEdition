@@ -85,6 +85,10 @@ public struct EntryView: View {
                 EntryItem(item)
             case let .spellcasting(spellcasting):
                 EntrySpellcasting(spellcasting)
+            case let .inset(block):
+                EntryInset(block)
+            case let .variant(block):
+                EntryInset(block, title: "Variant")
             case let .wrapper(wrapper):
                 EntryView((wrapper.wrapped.map { [$0] } ?? []) + wrapper.wrappeds)
             case .hr:
