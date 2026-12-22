@@ -140,12 +140,13 @@ extension Creature: Codable {
     /// Decodes a creature, as a copy of a parent when the data describes a ``Copy``.
     ///
     /// The copy starts as ``copy(name:source:preserving:)`` of the parent, and each property the data states replaces
-    /// the parent's.
+    /// the parent's. Then the copy makes its changes, as a ``Change``.
     ///
     /// - Parameters:
     ///   - decoder: Decoder to read data from.
     ///   - parent: Creature that the copy names, or `nil` to decode only the properties the data states.
-    /// - Throws: `DecodingError` when the data is not valid, or `parent` is not the creature that the copy names.
+    /// - Throws: `DecodingError` when the data is not valid, `parent` is not the creature that the copy names, or a
+    ///   change can't be made.
     private init(from decoder: any Decoder, parent: Creature?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
@@ -341,6 +342,18 @@ extension Creature: Codable {
                 inherit(key, from: base)
             }
             copyOf = base.copyOf
+
+            // Then makes its changes.
+            let copyContainer = try container.nestedContainer(keyedBy: Copy<Creature>.CodingKeys.self, forKey: .copy)
+            if let change = try copyContainer.decodeIfPresent(Change.self, forKey: .change) {
+                do {
+                    try apply(change)
+                } catch {
+                    throw DecodingError.dataCorruptedError(forKey: .change,
+                                                           in: copyContainer,
+                                                           debugDescription: "Cannot make change: \(error)")
+                }
+            }
         }
     }
 

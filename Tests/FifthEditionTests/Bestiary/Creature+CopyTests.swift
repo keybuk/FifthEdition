@@ -174,6 +174,39 @@ struct CreatureCopyDecodingTests {
     }
 
     @Test
+    func `Copy makes its changes`() throws {
+        let creature = try Self.decode("""
+        {
+            "name": "Goblin Archer",
+            "source": "MM",
+            "_copy": {
+                "name": "Goblin",
+                "source": "MM",
+                "_mod": {
+                    "languages": {"mode": "appendArr", "items": "Sylvan"},
+                    "trait": {"mode": "appendArr", "items": {"name": "<$name$> Shot", "entries": ["Aim."]}}
+                }
+            }
+        }
+        """)
+        #expect(creature.languages.strings == ["Common", "Goblin", "Sylvan"])
+        #expect(creature.trait.map(\.name) == ["Nimble Escape", "Goblin Archer Shot"])
+    }
+
+    @Test
+    func `Copy that can't make a change throws`() {
+        #expect(throws: DecodingError.self) {
+            try Self.decode("""
+            {
+                "name": "Goblin Archer",
+                "source": "MM",
+                "_copy": {"name": "Goblin", "source": "MM", "_mod": {"trait": {"mode": "removeArr", "names": "Bite"}}}
+            }
+            """)
+        }
+    }
+
+    @Test
     func `Copy of another creature throws`() {
         #expect(throws: DecodingError.self) {
             try Self.decode("""

@@ -11,6 +11,7 @@ extension Copy: Decodable {
         case source
         case templates = "_templates"
         case preserve = "_preserve"
+        case change = "_mod"
     }
 
     public init(from decoder: any Decoder) throws {
