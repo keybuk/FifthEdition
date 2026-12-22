@@ -56,7 +56,7 @@ struct DataTests {
     /// Creature keys present in the data that ``Creature`` is known not to handle yet.
     ///
     /// Remove a key from here when implementing it.
-    static let unimplementedCreatureKeys: Set<String> = ["_copy", "_versions", "variant"]
+    static let unimplementedCreatureKeys: Set<String> = ["_versions", "variant"]
 
     static func decode<T: Decodable>(_ type: T.Type, at url: URL) throws -> T {
         let data = try Data(contentsOf: url)
