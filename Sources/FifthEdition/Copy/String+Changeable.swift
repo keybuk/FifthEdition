@@ -18,7 +18,8 @@ extension String: Changeable {
     ///
     /// - Parameter change: Change to make.
     /// - Returns: The changed string.
-    /// - Throws: Never, since a ``Pattern`` is checked when it is created.
+    /// - Throws: ``CopyError/invalidVariable(_:)`` when filling a variable that names an ability that does not exist,
+    ///   or whose arithmetic is not valid.
     public func applying(_ change: TextChange) throws(CopyError) -> String {
         switch change {
         case let .addToDC(scalar):
@@ -44,6 +45,8 @@ extension String: Changeable {
             }
         case .replace:
             self
+        case let .replaceVariables(variables):
+            try replacingVariables(with: variables)
         }
     }
 }
@@ -51,6 +54,24 @@ extension String: Changeable {
 extension String: TextChangeable {}
 
 private extension String {
+    /// Returns the string with each `<$variable$>` filled.
+    /// - Parameter variables: Values of the variables.
+    /// - Returns: The string with each variable whose mode is known replaced by its value.
+    /// - Throws: ``CopyError/invalidVariable(_:)`` when a variable names an ability that does not exist, or its
+    ///   arithmetic is not valid.
+    func replacingVariables(with variables: CopyVariables) throws(CopyError) -> String {
+        do {
+            // <$name$>, <$dc__cha$>
+            return try replacing(/<\$(?<variable>[^$]+)\$>/) { match in
+                try variables.value(of: String(match.variable)) ?? String(match.0)
+            }
+        } catch let error as CopyError {
+            throw error
+        } catch {
+            throw .invalidVariable(self)
+        }
+    }
+
     /// Returns the string with each match of a replacement's pattern replaced.
     /// - Parameter replacement: Replacement to make.
     /// - Returns: The changed string.

@@ -60,3 +60,25 @@ struct StringChangeableTests {
         #expect(try "the wolf".applying(.replace(replacement)) == "the big wolf, $5 (the wolf) $3 $")
     }
 }
+
+struct StringReplaceVariablesTests {
+    static let variables = CopyVariables(name: "Wolf", shortName: "the wolf", proficiencyBonus: 2)
+
+    @Test
+    func `replaceVariables(_:) fills each variable`() throws {
+        let text = "<$title_short_name$> bites ({@hit <$to_hit__str$>})."
+        #expect(try text.applying(.replaceVariables(Self.variables)) == "The wolf bites ({@hit +2}).")
+    }
+
+    @Test
+    func `replaceVariables(_:) leaves an unknown variable as written`() throws {
+        #expect(try "<$spideysense$>".applying(.replaceVariables(Self.variables)) == "<$spideysense$>")
+    }
+
+    @Test
+    func `replaceVariables(_:) throws on an invalid variable`() {
+        #expect(throws: CopyError.invalidVariable("dc__luck")) {
+            try "DC <$dc__luck$>".applying(.replaceVariables(Self.variables))
+        }
+    }
+}

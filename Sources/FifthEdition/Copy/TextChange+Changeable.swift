@@ -16,7 +16,7 @@ extension TextChange: Changeable {
     /// - Throws: ``CopyError`` when the change can't be made.
     public func applying(_ change: TextChange) throws(CopyError) -> Self {
         switch self {
-        case .addToDC, .addToHit:
+        case .addToDC, .addToHit, .replaceVariables:
             self
         case let .replace(replacement, properties):
             try .replace(Replacement(replacement.pattern,
