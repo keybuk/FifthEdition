@@ -60,6 +60,14 @@ struct TextChangeCodableTests {
         try testCodable(json: #"{"mode": "scalarAddHit", "scalar": 1000}"#, value: TextChange.addToHit(1000))
     }
 
+    @Test
+    func `encoding throws on replaceVariables(_:)`() {
+        let variables = CopyVariables(name: "Wolf", shortName: "the wolf", proficiencyBonus: 2)
+        #expect(throws: EncodingError.self) {
+            try JSONEncoder().encode(TextChange.replaceVariables(variables))
+        }
+    }
+
     @Test(arguments: [
         #"{"mode": "appendArr", "items": []}"#,
         #"{"mode": "replaceTxt", "replace": "(wolf", "with": "dog"}"#,

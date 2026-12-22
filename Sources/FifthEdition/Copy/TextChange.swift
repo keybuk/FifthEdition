@@ -24,6 +24,9 @@ public enum TextChange: Equatable, Hashable, Sendable {
 
     /// Replaces matches of a pattern in some properties of the value.
     case replace(Replacement, in: Set<TextProperty> = TextProperty.defaults)
+
+    /// Fills each `<$variable$>` placeholder.
+    case replaceVariables(CopyVariables)
 }
 
 extension TextChange {

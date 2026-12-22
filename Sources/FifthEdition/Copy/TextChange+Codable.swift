@@ -66,6 +66,7 @@ extension TextChange: Codable {
             // {"mode": "scalarAddHit", "scalar": -2}
             self = try .addToHit(container.decode(Int.self, forKey: .scalar))
         default:
+            // Variables are filled when a copy applies its changes, so replaceVariables(_:) is never decoded.
             throw DecodingError.dataCorruptedError(forKey: .mode,
                                                    in: container,
                                                    debugDescription: "Unknown text change mode: \(mode)")
@@ -106,6 +107,11 @@ extension TextChange: Codable {
             if replacement.isTagInsensitive {
                 try container.encode(true, forKey: .tagInsensitive)
             }
+        case .replaceVariables:
+            // Variables are filled when a copy applies its changes, so there is nothing to write.
+            let context = EncodingError.Context(codingPath: encoder.codingPath,
+                                                debugDescription: "Variables are filled before encoding")
+            throw EncodingError.invalidValue(self, context)
         }
     }
 }
