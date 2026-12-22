@@ -13,7 +13,7 @@ private typealias Attributes = AttributeScopes.FifthEditionAttributes
 /// Foundation attributes that tags set.
 private typealias FoundationAttributes = AttributeScopes.FoundationAttributes
 
-/// Parser of inline `{@tag ...}` markup.
+/// Parser of inline markup, whose format is described in <doc:Markup>.
 struct MarkupParser {
     /// Locale of the text generated for tags.
     var locale: Locale
@@ -43,8 +43,8 @@ struct MarkupParser {
 
     /// Splits a string into its top-level tags, and the text between them.
     ///
-    /// A tag or variable ends at the closing brace matching its opening `{@` or `{=`, so the text of a tag may
-    /// itself contain tags. One that is never closed is returned as text.
+    /// The text of a tag may itself contain tags, which are left within it. A tag or variable that is never closed is
+    /// returned as text.
     ///
     /// - Parameter string: String containing markup.
     /// - Returns: Parts of `string` in order, omitting any text that would be empty.
@@ -96,7 +96,7 @@ struct MarkupParser {
 
     /// Parses a single tag.
     /// - Parameters:
-    ///   - tag: Name of the tag, without the `@`.
+    ///   - tag: Name of the tag.
     ///   - text: Text of the tag following its name, which holds its arguments.
     ///   - attributes: Attributes inherited from the surrounding text, on top of which the tag adds its own.
     /// - Returns: Display text of the tag, with attributes recording what the tag meant.
@@ -565,10 +565,11 @@ struct MarkupParser {
 
     /// Returns the display text for an attack.
     /// - Parameters:
-    ///   - codes: Comma-separated groups of attack type codes, such as `mw,rw`.
+    ///   - codes: Attack type codes, as held by ``MarkupLabel/attack(_:)`` and ``MarkupLabel/attackRoll(_:)``.
     ///   - isRoll: Whether the label is for an attack roll, rather than an attack.
     /// - Returns: Localized text such as "Melee or Ranged Weapon Attack:".
     private func attackText(_ codes: String, isRoll: Bool) -> String {
+        // Codes are groups of letters separated by commas, such as "mw,rw".
         var groups = codes.lowercased().split(separator: ",")
             .map { Array($0.trimmingCharacters(in: .whitespaces)) }
             .filter { !$0.isEmpty }
@@ -636,14 +637,15 @@ struct MarkupParser {
 
     /// Returns the dice for a dice expression.
     /// - Parameter expression: Dice expression as written in the markup.
-    /// - Returns: The dice notation, the alternatives when several are separated by `;`, or the template when
-    ///   the expression has parts to be filled in.
+    /// - Returns: The dice notation, the alternatives when there are several, or the template when the expression has
+    ///   parts to be filled in.
     /// - Throws: ``MarkupError/invalidDice(_:)`` if the expression is not a template or dice notation.
     private func dice(_ expression: String) throws(MarkupError) -> MarkupDice {
         if expression.contains("<$") {
             return .template(expression)
         }
 
+        // 1d6, or 1d6;1d8 for alternatives.
         let alternatives = expression.split(separator: ";", omittingEmptySubsequences: false)
         let notations = alternatives.compactMap { Dice(string: String($0)) }
         guard notations.count == alternatives.count else {
@@ -734,12 +736,12 @@ struct MarkupParser {
     }
 
     /// Returns the levels for a list of them.
-    /// - Parameter text: Levels as written in the markup, each a whole number or a range of them such as `3-9`,
-    ///   separated by commas.
+    /// - Parameter text: Levels as written in the markup, each a whole number or a range of them.
     /// - Returns: The levels.
     /// - Throws: ``MarkupError/invalidLevels(_:)`` if the list is empty, or has a part that is not a whole number
     ///   or range.
     private func levels(_ text: String) throws(MarkupError) -> Set<Int> {
+        // 1,3,5 or 3-9.
         let ranges = text.split(separator: ",", omittingEmptySubsequences: false).map { part -> ClosedRange<Int>? in
             // A whole number alone is a range of only itself.
             let bounds = part.split(separator: "-", omittingEmptySubsequences: false).map {
@@ -796,9 +798,10 @@ struct MarkupParser {
     }
 
     /// Returns text with each prompt for a number replaced by a placeholder.
-    /// - Parameter text: Text that may contain `#$prompt_number...$#` prompts.
+    /// - Parameter text: Text that may contain prompts.
     /// - Returns: `text` with each prompt replaced by `(𝑛)`.
     private func replacingPrompts(in text: String) -> String {
+        // #$prompt_number:title=Enter a Number$#
         var result = ""
         var remainder = text[...]
         while let start = remainder.firstRange(of: "#$prompt_number"),
@@ -813,7 +816,7 @@ struct MarkupParser {
     }
 
     /// Returns the display text for a saving throw.
-    /// - Parameter abbreviation: Abbreviation of the ability as written in the markup, such as `dex`.
+    /// - Parameter abbreviation: Abbreviation of the ability as written in the markup.
     /// - Returns: Localized text such as "Dexterity Saving Throw:", using `abbreviation` when it is not an ability.
     private func savingThrowText(_ abbreviation: String) -> String {
         let name = Ability(abbreviation: abbreviation.lowercased())?.formatted(.ability().locale(locale))
@@ -821,10 +824,11 @@ struct MarkupParser {
     }
 
     /// Returns the skill for a name.
-    /// - Parameter name: Name as written in the markup, such as `stealth` or `animal_handling`.
+    /// - Parameter name: Name as written in the markup.
     /// - Returns: The skill.
     /// - Throws: ``MarkupError/unknownSkill(_:)`` if the name is not that of a skill.
     private func skill(_ name: String) throws(MarkupError) -> Skill {
+        // stealth or animal_handling.
         guard let skill = Skill(rawValue: name.replacing("_", with: " ").lowercased()) else {
             throw MarkupError.unknownSkill(name)
         }
@@ -833,7 +837,7 @@ struct MarkupParser {
     }
 
     /// Returns display text with the names of summoning variables replaced by their descriptions.
-    /// - Parameter displayText: Text that may contain `summonSpellLevel` or `summonClassLevel`.
+    /// - Parameter displayText: Text that may contain the names of variables.
     /// - Returns: `displayText` with each name replaced by localized text, or `nil` if `displayText` is `nil`.
     private func substitutingVariables(in displayText: String?) -> String? {
         displayText?
@@ -853,10 +857,9 @@ extension MarkupParser {
 
         /// Creates the arguments of a tag by splitting its text.
         ///
-        /// Arguments are separated by pipes, except for those inside a nested tag or escaped with a backslash.
-        ///
         /// - Parameter text: Text of the tag following its name.
         init(_ text: String) {
+            // Pipes separate arguments, except for those inside a nested tag or escaped with a backslash.
             values = []
             var current = ""
             var depth = 0
@@ -916,13 +919,13 @@ extension MarkupParser {
 extension MarkupParser {
     /// Part of a string split by its top-level tags.
     enum Part: Equatable {
-        /// Tag, with its name omitting the `@` and the text that follows the name, which holds its arguments.
+        /// Tag, with its name and the text that follows the name, which holds its arguments.
         case tag(name: String, text: String)
 
         /// Text outside of any tag.
         case text(String)
 
-        /// Variable, with the name written between `{=` and `}`.
+        /// Variable, with its name.
         case variable(String)
     }
 }
@@ -941,7 +944,7 @@ private extension AttributeContainer {
 
 private extension Entity {
     /// Creates the entity that a tag for content identified by name and source refers to.
-    /// - Parameter tag: Name of the tag, without the `@`.
+    /// - Parameter tag: Name of the tag.
     /// - Returns: `nil` if `tag` is not such a tag.
     init?(markupTag tag: String) {
         switch tag {
@@ -965,7 +968,7 @@ private extension Entity {
 }
 
 private extension String {
-    /// Color with any leading `#` removed.
+    /// Color without the prefix that marks it as hexadecimal.
     var colorValue: String {
         if hasPrefix("#") { String(dropFirst()) } else { self }
     }
@@ -979,9 +982,8 @@ private extension String {
 }
 
 private extension URL {
-    /// Creates a URL from the target of a `{@link}` tag.
-    /// - Parameter link: Target as written in the markup, which is assumed to be `http` if it has no scheme such
-    ///   as `https:` or `mailto:`.
+    /// Creates a URL from the target of a link.
+    /// - Parameter link: Target as written in the markup, which is assumed to be `http` if it has no scheme.
     init?(link: String) {
         let hasScheme = if let colon = link.firstIndex(of: ":"), colon != link.startIndex {
             link[..<colon].allSatisfy { $0.isASCII && $0.isLetter }
