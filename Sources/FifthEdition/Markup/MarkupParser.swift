@@ -841,13 +841,15 @@ extension MarkupParser {
         /// - Parameter text: Text of the tag following its name.
         init(_ text: String) {
             // Pipes separate arguments, except for those inside a nested tag or escaped with a backslash.
+            // A brace that doesn't begin a tag or variable is text, as it is when finding tags.
             values = []
             var current = ""
             var depth = 0
 
             var previous: Character?
-            for character in text {
-                if character == "{" {
+            for index in text.indices {
+                let character = text[index]
+                if character == "{", ["@", "="].contains(text[text.index(after: index)...].first) {
                     depth += 1
                     current.append(character)
                 } else if character == "}" {

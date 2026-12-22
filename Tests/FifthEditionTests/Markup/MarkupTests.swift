@@ -485,6 +485,18 @@ struct MarkupSplitTests {
     }
 
     @Test
+    func `pipes after braces that are not tags`() {
+        #expect(arguments("a {b|c") == ["a {b", "c"])
+        #expect(arguments("a {b} c|d") == ["a {b} c", "d"])
+    }
+
+    @Test
+    func `variable in argument`() {
+        #expect(arguments("{=amount1/v}|egg|eggs") == ["{=amount1/v}", "egg", "eggs"])
+        #expect(arguments("{@b {=amount1/v} egg|eggs}|b") == ["{@b {=amount1/v} egg|eggs}", "b"])
+    }
+
+    @Test
     func `escaped pipe`() {
         #expect(arguments(#"a\|b|c"#) == [#"a\|b"#, "c"])
     }
