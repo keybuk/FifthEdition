@@ -11,4 +11,13 @@ public enum CopyError: Error, Equatable, Hashable, Sendable {
 
     /// A regular expression is not valid.
     case invalidPattern(String)
+
+    /// A change finds no item at an index of a list.
+    case missingIndex(Int)
+
+    /// A change finds an item missing from a list, and isn't forced.
+    case missingItem
+
+    /// A change finds no item with a name, or whose name matches a pattern, in a list.
+    case missingName(String)
 }
