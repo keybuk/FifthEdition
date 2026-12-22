@@ -115,6 +115,7 @@ extension Creature: Codable {
         case summonedScaleByPlayerLevel
         case hasFluff
         case hasFluffImages
+        case versions = "_versions"
         case copy = "_copy"
     }
 
@@ -155,7 +156,12 @@ extension Creature: Codable {
         shortNameForm = try container.decodeIfPresent(ShortName.self, forKey: .shortNameForm)
         alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
         group = try container.decodeIfPresent(Set<String>.self, forKey: .group) ?? []
-        size.sizes = try container.decodeIfPresent(Set<Size>.self, forKey: .size) ?? []
+        // size is an array of sizes, or a single size in some versions.
+        size.sizes = if let value = try? container.decodeIfPresent(Size.self, forKey: .size) {
+            [value]
+        } else {
+            try container.decodeIfPresent(Set<Size>.self, forKey: .size) ?? []
+        }
         size.note = try container.decodeIfPresent(String.self, forKey: .sizeNote)
 
         // type is an object or a CreatureType string, and its object also holds the sidekick properties.
@@ -271,23 +277,42 @@ extension Creature: Codable {
         dragonAge = try container.decodeIfPresent(DragonAge.self, forKey: .dragonAge)
         traitTags = try container.decodeIfPresent(Set<TraitTag>.self, forKey: .traitTags) ?? []
         actionTags = try container.decodeIfPresent(Set<ActionTag>.self, forKey: .actionTags) ?? []
-        languageTags = try container.decodeIfPresent(Set<LanguageTag>.self,
-                                                     forKey: .languageTags,
-                                                     configuration: .tag) ?? []
-        senseTags = try container.decodeIfPresent(Set<FifthEdition.Sense>.self,
-                                                  forKey: .senseTags,
-                                                  configuration: .tag) ?? []
-        spellcastingTags = try container.decodeIfPresent(Set<SpellcastingTag>.self,
-                                                         forKey: .spellcastingTags,
-                                                         configuration: .tag) ?? []
-        damageDealt = try container.decodeIfPresent(Set<Damage>.self, forKey: .damageDealt, configuration: .tag) ?? []
-        damageDealtSpell = try container.decodeIfPresent(Set<Damage>.self,
-                                                         forKey: .damageDealtSpell,
-                                                         configuration: .tag) ?? []
-        damageDealtLegendary = try container.decodeIfPresent(Set<Damage>.self,
-                                                             forKey: .damageDealtLegendary,
-                                                             configuration: .tag) ?? []
-        miscTags = try container.decodeIfPresent(Set<MiscTag>.self, forKey: .miscTags, configuration: .tag) ?? []
+        languageTags = if try container.decodeNilIfPresent(forKey: .languageTags) {
+            []
+        } else {
+            try container.decodeIfPresent(Set<LanguageTag>.self, forKey: .languageTags, configuration: .tag) ?? []
+        }
+        senseTags = if try container.decodeNilIfPresent(forKey: .senseTags) {
+            []
+        } else {
+            try container.decodeIfPresent(Set<FifthEdition.Sense>.self, forKey: .senseTags, configuration: .tag) ?? []
+        }
+        spellcastingTags = if try container.decodeNilIfPresent(forKey: .spellcastingTags) {
+            []
+        } else {
+            try container
+                .decodeIfPresent(Set<SpellcastingTag>.self, forKey: .spellcastingTags, configuration: .tag) ?? []
+        }
+        damageDealt = if try container.decodeNilIfPresent(forKey: .damageDealt) {
+            []
+        } else {
+            try container.decodeIfPresent(Set<Damage>.self, forKey: .damageDealt, configuration: .tag) ?? []
+        }
+        damageDealtSpell = if try container.decodeNilIfPresent(forKey: .damageDealtSpell) {
+            []
+        } else {
+            try container.decodeIfPresent(Set<Damage>.self, forKey: .damageDealtSpell, configuration: .tag) ?? []
+        }
+        damageDealtLegendary = if try container.decodeNilIfPresent(forKey: .damageDealtLegendary) {
+            []
+        } else {
+            try container.decodeIfPresent(Set<Damage>.self, forKey: .damageDealtLegendary, configuration: .tag) ?? []
+        }
+        miscTags = if try container.decodeNilIfPresent(forKey: .miscTags) {
+            []
+        } else {
+            try container.decodeIfPresent(Set<MiscTag>.self, forKey: .miscTags, configuration: .tag) ?? []
+        }
         equipment = try container.decodeIfPresent(Set<String>.self, forKey: .equipment) ?? []
         conditionInflict = try container.decodeIfPresent(Set<Condition>.self, forKey: .conditionInflict) ?? []
         conditionInflictLegendary = try container.decodeIfPresent(Set<Condition>.self,
@@ -310,6 +335,7 @@ extension Creature: Codable {
                                                                    forKey: .summonedScaleByPlayerLevel) ?? false
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
+        versions = try Self.decodeVersions(from: container).map { try $0.uid(in: source) }
 
         // A copy takes each key it leaves out from its parent.
         if let parent, let copy = try container.decodeIfPresent(Copy<Creature>.self, forKey: .copy) {

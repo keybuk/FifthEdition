@@ -74,8 +74,9 @@ extension Creature {
             case .otherSources: copy.otherSources = []
             case .referenceSources: copy.referenceSources = []
             case .reprintedAs: copy.reprintedAs = []
-            // TODO: Leave out versions and variants, once creatures have them.
-            case .versions, .variants: break
+            case .versions: copy.versions = []
+            // TODO: Leave out variants, once creatures have them.
+            case .variants: break
             case .legendaryGroup: copy.legendaryGroup = nil
             case .habitat: copy.habitat = []
             case .canBeFamiliar: copy.canBeFamiliar = false
@@ -267,6 +268,7 @@ extension Creature {
         case .summonedScaleByPlayerLevel: summonedScaleByPlayerLevel = base.summonedScaleByPlayerLevel
         case .hasFluff: hasFluff = base.hasFluff
         case .hasFluffImages: hasFluffImages = base.hasFluffImages
+        case .versions: versions = base.versions
         }
     }
 }
