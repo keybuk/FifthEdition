@@ -56,8 +56,6 @@ struct DataTests {
     /// Creature keys present in the data that ``Creature`` is known not to handle yet.
     ///
     /// Remove a key from here when implementing it.
-    static let unimplementedCreatureKeys: Set<String> = ["variant"]
-
     static func decode<T: Decodable>(_ type: T.Type, at url: URL) throws -> T {
         let data = try Data(contentsOf: url)
         return try JSONDecoder().decode(type, from: data)
@@ -204,7 +202,9 @@ struct DataTests {
                     let objects = json["monster"] as? [[String: Any]] ?? []
                     let versionCount = objects.reduce(0) { count, object in
                         let versions = object["_versions"] as? [[String: Any]] ?? []
+                        let variants = object["variant"] as? [[String: Any]] ?? []
                         return versions.reduce(count) { $0 + (($1["_implementations"] as? [Any])?.count ?? 1) }
+                            + variants.count { $0["_version"] != nil }
                     }
                     #expect(bestiary.creature.count == objects.count + versionCount, "\(path)")
                     #expect(Set(bestiary.creature.map(\.uid)).count == bestiary.creature.count, "\(path)")
@@ -222,7 +222,7 @@ struct DataTests {
         let bestiaryIndexURL = try #require(Self.bestiaryIndexURL)
         let url = bestiaryIndexURL.deletingLastPathComponent().appending(path: path)
         let unknownKeys = try Self.unknownKeys(in: "monster", at: url, for: Creature.CodingKeys.self)
-        #expect(unknownKeys.subtracting(Self.unimplementedCreatureKeys) == [])
+        #expect(unknownKeys == [])
     }
 
     @Test

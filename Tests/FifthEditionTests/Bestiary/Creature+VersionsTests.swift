@@ -216,4 +216,94 @@ struct CreatureVersionsTests {
         #expect(bestiary.creature.map(\.name) == ["Shadow Mastiff", "Shadow Mastiff Alpha", "Gloom Hound"])
         #expect(bestiary.creature[2].versions == [])
     }
+
+    @Test
+    func `Variant with a version makes a stat block of its named entries`() throws {
+        let bestiary = try Self.decode("""
+        {
+            "monster": [{
+                "name": "Arcanaloth",
+                "source": "MM",
+                "otherSources": [{"source": "MPMM"}],
+                "hasToken": true,
+                "action": [{"name": "Claws", "entries": ["Slash."]}],
+                "_versions": [{"name": "Arcanaloth (Elder)", "source": "MM", "variant": null}],
+                "variant": [{
+                    "type": "variant",
+                    "name": "Yugoloth Summoning",
+                    "entries": [
+                        "Some yugoloths can summon other yugoloths.",
+                        {"type": "entries", "name": "Summon Yugoloth (1/Day)", "entries": ["Summon."]},
+                        {"type": "entries", "name": "Empty", "entries": []}
+                    ],
+                    "_version": {"name": "Arcanaloth (Summoner)", "source": "MPMM", "addHeadersAs": "action"}
+                }]
+            }]
+        }
+        """)
+        #expect(bestiary.creature.map(\.name) == ["Arcanaloth", "Arcanaloth (Elder)", "Arcanaloth (Summoner)"])
+        #expect(bestiary.creature[0].versions == [UID("Arcanaloth (Elder)", source: "MM"),
+                                                  UID("Arcanaloth (Summoner)", source: "MPMM")])
+        #expect(bestiary.creature[0].variants.count == 1)
+        #expect(bestiary.creature[1].variants == [])
+
+        let summoner = bestiary.creature[2]
+        #expect(summoner.source == "MPMM")
+        #expect(summoner.versionOf == UID("Arcanaloth", source: "MM"))
+        #expect(summoner.variants == [])
+        #expect(summoner.otherSources == [])
+        #expect(summoner.hasToken == false)
+        #expect(summoner.action.map(\.name) == ["Claws", "Summon Yugoloth (1/Day)"])
+    }
+
+    @Test
+    func `Variant with a version makes a stat block of the whole variant`() throws {
+        let bestiary = try Self.decode("""
+        {
+            "monster": [{
+                "name": "Goblin",
+                "source": "MM",
+                "variant": [
+                    {"type": "variant", "name": "Ambusher", "entries": ["Hides."], "_version": {"addAs": "trait"}},
+                    {"type": "variant", "name": "Lore", "entries": ["Goblins are small."]}
+                ]
+            }]
+        }
+        """)
+        #expect(bestiary.creature.map(\.name) == ["Goblin", "Ambusher"])
+        #expect(bestiary.creature[1].source == "MM")
+        #expect(bestiary.creature[1].trait == [Creature.Trait("Ambusher", entries: ["Hides."])])
+    }
+
+    @Test
+    func `Copy that adds a variant with a version makes its stat block`() throws {
+        let bestiary = try Self.decode("""
+        {
+            "monster": [
+                {"name": "Goblin", "source": "MM"},
+                {
+                    "name": "Goblin Boss",
+                    "source": "MM",
+                    "_copy": {
+                        "name": "Goblin",
+                        "source": "MM",
+                        "_mod": {
+                            "variant": {
+                                "mode": "appendArr",
+                                "items": {
+                                    "type": "variant",
+                                    "name": "Boss Bonus",
+                                    "entries": ["Commands."],
+                                    "_version": {"name": "Goblin Boss (Commander)", "addAs": "bonus"}
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+        """)
+        #expect(bestiary.creature.map(\.name) == ["Goblin", "Goblin Boss", "Goblin Boss (Commander)"])
+        #expect(bestiary.creature[2].bonus == [Creature.Action("Boss Bonus", entries: ["Commands."])])
+    }
 }

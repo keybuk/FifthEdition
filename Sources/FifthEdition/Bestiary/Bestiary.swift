@@ -10,7 +10,7 @@ import MemberwiseInit
 /// Bestiary of creatures published in an adventure or source book.
 ///
 /// Each creature in the bestiary is parsed as a ``Creature`` and available through the ``creature`` property, followed
-/// by each of its ``Creature/versions``.
+/// by each of its ``Creature/versions``: those it writes, then the stat blocks of its ``Creature/variants``.
 ///
 /// ## Parsing
 /// The collection of bestiaries in the 5etools data can be iterated by parsing ``jsonIndexPath`` using ``Index``. Each

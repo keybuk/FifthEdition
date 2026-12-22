@@ -75,8 +75,7 @@ extension Creature {
             case .referenceSources: copy.referenceSources = []
             case .reprintedAs: copy.reprintedAs = []
             case .versions: copy.versions = []
-            // TODO: Leave out variants, once creatures have them.
-            case .variants: break
+            case .variants: copy.variants = []
             case .legendaryGroup: copy.legendaryGroup = nil
             case .habitat: copy.habitat = []
             case .canBeFamiliar: copy.canBeFamiliar = false
@@ -221,6 +220,7 @@ extension Creature {
         case .legendary: legendary = base.legendary
         case .mythicHeader: mythicHeader = base.mythicHeader
         case .mythic: mythic = base.mythic
+        case .variants: variants = base.variants
         case .page: page = base.page
         case .canBeFamiliar: canBeFamiliar = base.canBeFamiliar
         case .additionalSources: additionalSources = base.additionalSources

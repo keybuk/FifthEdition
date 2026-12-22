@@ -68,6 +68,7 @@ extension Creature: Codable {
         case legendary
         case mythicHeader
         case mythic
+        case variants = "variant"
         case page
         case canBeFamiliar = "familiar"
         case additionalSources
@@ -255,6 +256,7 @@ extension Creature: Codable {
         legendary = try container.decodeIfPresent([Action].self, forKey: .legendary) ?? []
         mythicHeader = try container.decodeIfPresent([Entry].self, forKey: .mythicHeader) ?? []
         mythic = try container.decodeIfPresent([Action].self, forKey: .mythic) ?? []
+        variants = try container.decodeIfPresent([Variant].self, forKey: .variants) ?? []
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         canBeFamiliar = try container.decodeIfPresent(Bool.self, forKey: .canBeFamiliar) ?? false
         additionalSources = try container.decodeIfPresent(Set<Source>.self, forKey: .additionalSources) ?? []
@@ -463,6 +465,7 @@ extension Creature: Codable {
         try container.encodeIfPresent(!legendary.isEmpty ? legendary : nil, forKey: .legendary)
         try container.encodeIfPresent(!mythicHeader.isEmpty ? mythicHeader : nil, forKey: .mythicHeader)
         try container.encodeIfPresent(!mythic.isEmpty ? mythic : nil, forKey: .mythic)
+        try container.encodeIfPresent(!variants.isEmpty ? variants : nil, forKey: .variants)
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(canBeFamiliar ? true : nil, forKey: .canBeFamiliar)
         try container.encodeIfPresent(!additionalSources.isEmpty ? additionalSources : nil, forKey: .additionalSources)

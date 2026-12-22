@@ -143,10 +143,8 @@ struct CreatureChangeCodableTests {
     }
 
     @Test
-    func `Changes to variants are left out`() throws {
-        #expect(try JSONDecoder().decode(Creature.Change.self, from: Data("""
-        {"variant": "remove"}
-        """.utf8)) == Creature.Change())
+    func `Changes to variants`() throws {
+        try testCodable(json: #"{"variant": ["remove"]}"#, value: Creature.Change(variants: [.removeAll]))
     }
 
     @Test
