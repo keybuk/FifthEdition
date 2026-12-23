@@ -16,7 +16,7 @@ extension Entry.Table: Codable {
         style = try container.decodeIfPresent(String.self, forKey: .style)
         colLabels = try container.decodeIfPresent([Label].self, forKey: .colLabels) ?? []
         colLabelRows = try container.decodeIfPresent([[Label]].self, forKey: .colLabelRows) ?? []
-        colStyles = try container.decodeIfPresent([String].self, forKey: .colStyles) ?? []
+        colStyles = try container.decodeIfPresent([ColumnStyle].self, forKey: .colStyles) ?? []
         rowLabels = try container.decodeIfPresent([String].self, forKey: .rowLabels) ?? []
         rowStyles = try container.decodeIfPresent([String].self, forKey: .rowStyles) ?? []
         rows = try container.decode([RowItem].self, forKey: .rows)
@@ -86,7 +86,7 @@ extension Entry.Table.RowItem: Codable {
 extension Entry.Table.Row: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
-        style = try container.decodeIfPresent(String.self, forKey: .style)
+        style = try container.decodeIfPresent(Style.self, forKey: .style)
         row = try container.decode([Entry].self, forKey: .row)
         try decodeCommonProperties(from: container)
     }
@@ -104,7 +104,7 @@ extension Entry.Table.HeaderCell: Codable {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
         entry = try container.decode(String.self, forKey: .entry)
         width = try container.decodeIfPresent(Int.self, forKey: .width)
-        style = try container.decodeIfPresent(String.self, forKey: .style)
+        style = try container.decodeIfPresent(Entry.Table.ColumnStyle.self, forKey: .style)
         try decodeCommonProperties(from: container)
     }
 
