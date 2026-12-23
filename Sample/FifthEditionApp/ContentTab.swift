@@ -36,4 +36,7 @@ enum ContentTab: Equatable, Hashable, Sendable {
 
     /// Statuses.
     case statuses
+
+    /// Tables.
+    case tables
 }

@@ -92,6 +92,9 @@ struct ContentView: View {
                 Tab("Spells", systemImage: "wand.and.stars", value: .spells) {
                     SpellBrowser(groups: library.spells, selection: $navigation.spell)
                 }
+                Tab("Tables", systemImage: "tablecells", value: .tables) {
+                    TableBrowser(groups: library.tables, selection: $navigation.table)
+                }
             }
             // A tab bar with this many tabs is hidden unless the window is wide.
             .tabViewStyle(.sidebarAdaptable)

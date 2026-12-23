@@ -38,6 +38,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
 
     /// Rules for a status.
     case status(Status.Rules)
+
+    /// Table.
+    case table(Table)
 }
 
 extension ReferencedContent: Identifiable {

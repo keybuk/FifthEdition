@@ -45,6 +45,9 @@ final class Navigation {
     /// Tab selected.
     var tab: ContentTab = .creatures
 
+    /// Identity of the table selected.
+    var table: UID?
+
     /// Displays content in the tab for its kind.
     /// - Parameter content: Content to display.
     func open(_ content: ReferencedContent) {
@@ -79,6 +82,9 @@ final class Navigation {
         case let .status(rules):
             status = rules.uid
             tab = .statuses
+        case let .table(table):
+            self.table = table.uid
+            tab = .tables
         }
     }
 }
