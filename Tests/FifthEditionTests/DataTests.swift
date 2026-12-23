@@ -117,6 +117,34 @@ struct DataTests {
     }
 
     @Test
+    func `Decode actions`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Actions.jsonPath)
+        let actions = try Self.decode(Actions.self, at: url)
+        #expect(!actions.action.isEmpty)
+    }
+
+    @Test
+    func `Every action in the Player's Handbook is known`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Actions.jsonPath)
+        let actions = try Self.decode(Actions.self, at: url)
+        let names = Set(actions.action.filter { ["PHB", "XPHB"].contains($0.source) }.map(\.name))
+        #expect(names.filter { Action(option: $0) == nil } == [])
+    }
+
+    @Test
+    func `Action rules keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "action",
+            at: directory.appending(path: Actions.jsonPath),
+            for: Action.Rules.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
     func `Decode adventures`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Adventures.jsonPath)

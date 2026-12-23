@@ -1,0 +1,42 @@
+//
+//  Actions.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/23/26.
+//
+
+import MemberwiseInit
+
+/// Rules for actions.
+///
+/// Rules for actions are parsed as ``Action/Rules`` and available through the ``action`` property.
+///
+/// ## Parsing
+/// The collection of rules for actions in the 5etools data can be obtained by parsing ``jsonPath``.
+///
+/// ```swift
+/// let decoder = JSONDecoder()
+///
+/// let actionsURL = sourceURL.appending(path: Actions.jsonPath)
+/// let actionsData = try Data(contentsOf: actionsURL)
+/// let actions = try decoder.decode(Actions.self, from: actionsData)
+/// ```
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct Actions: Codable, Equatable, Hashable, Sendable {
+    /// Relative path of the data file within the 5etools source archive.
+    public static let jsonPath: String = "data/actions.json"
+
+    /// Collection of rules for actions.
+    @Init(label: "_")
+    public var action: [Action.Rules]
+
+    /// Metadata.
+    public var meta: Meta?
+}
+
+extension Actions: ExpressibleByArrayLiteral {
+    /// Initialize ``action`` from an array literal.
+    public init(arrayLiteral elements: Action.Rules...) {
+        self.init(elements)
+    }
+}

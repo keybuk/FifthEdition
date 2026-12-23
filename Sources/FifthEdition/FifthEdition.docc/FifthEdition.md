@@ -10,6 +10,7 @@ Swift support for 5etools schema.
 
 ### Parsing 5etools Data
 
+- ``Actions``
 - ``Adventures``
 - ``Bestiary``
 - ``Books``
