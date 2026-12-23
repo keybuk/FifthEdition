@@ -303,6 +303,11 @@ public extension AttributeScopes {
             public static let name = "MarkupRoll"
         }
 
+        public enum RuleTypeAttribute: AttributedStringKey {
+            public typealias Value = Rule.RuleType
+            public static let name = "Rule.RuleType"
+        }
+
         public enum SenseAttribute: AttributedStringKey {
             public typealias Value = Sense
             public static let name = "Sense"
@@ -494,6 +499,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``MarkupRoll`` that tapping the text rolls.
         public let roll: RollAttribute
+
+        /// Attribute holding the ``Rule/RuleType`` that the text was formatted from.
+        public let ruleType: RuleTypeAttribute
 
         /// Attribute holding the ``Sense`` that the text was formatted from.
         public let sense: SenseAttribute
