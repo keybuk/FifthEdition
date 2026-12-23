@@ -21,7 +21,8 @@ struct EntryTableCodableTests {
                     {
                         "type": "cellHeader",
                         "entry": "Trinket",
-                        "width": 2
+                        "width": 2,
+                        "style": "text-center"
                     }
                 ],
                 "colStyles": ["col-2 text-center", "col-10"],
@@ -68,12 +69,12 @@ struct EntryTableCodableTests {
                 isStriped: false,
                 colLabels: [
                     .string("{@dice d4}"),
-                    .header(.init(entry: "Trinket", width: 2)),
+                    .header(.init(entry: "Trinket", width: 2, style: "text-center")),
                 ],
                 colStyles: ["col-2 text-center", "col-10"],
                 rows: [
                     .cells(["1", "A mummified goblin hand"]),
-                    .row(.init(style: "row-indent-first", row: ["2", "A piece of crystal"])),
+                    .row(.init(style: .indentFirst, row: ["2", "A piece of crystal"])),
                     .cells([.tableCell(.init(roll: .range(min: 3, max: 4, pad: true))), "A tiny doll"]),
                     .cells([
                         .tableCell(.init(roll: .exact(5))),
@@ -130,7 +131,7 @@ struct EntryTableCodableTests {
                 "row": ["1", 2]
             }
             """,
-            value: Entry.tableRow(.init(style: "row-indent-first", row: ["1", 2])),
+            value: Entry.tableRow(.init(style: .indentFirst, row: ["1", 2])),
         )
     }
 }

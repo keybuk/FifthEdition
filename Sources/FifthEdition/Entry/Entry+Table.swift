@@ -6,6 +6,7 @@
 //
 
 import MemberwiseInit
+import RawRepresentableOptions
 
 public extension Entry {
     /// Table.
@@ -58,8 +59,8 @@ public extension Entry {
             /// Identifier of the entry.
             public var id: String?
 
-            /// Rendering style.
-            public var style: String?
+            /// Style of the row.
+            public var style: Style?
 
             /// Cells of the row.
             public var row: [Entry]
@@ -98,8 +99,8 @@ public extension Entry {
             /// Number of columns spanned by the header.
             public var width: Int?
 
-            /// Rendering style.
-            public var style: String?
+            /// Style of the columns the header spans.
+            public var style: ColumnStyle?
         }
 
         /// Table cell with roll or width information.
@@ -197,8 +198,8 @@ public extension Entry {
         /// Multiple rows of column labels.
         public var colLabelRows: [[Label]] = []
 
-        /// Column styles.
-        public var colStyles: [String] = []
+        /// Styles of the columns, giving their widths and the alignment of their text.
+        public var colStyles: [ColumnStyle] = []
 
         /// Row labels.
         public var rowLabels: [String] = []
@@ -218,3 +219,12 @@ extension Entry.Table: Entry.Common {}
 extension Entry.Table.Row: Entry.Common {}
 extension Entry.Table.HeaderCell: Entry.Common {}
 extension Entry.Table.Cell: Entry.Common {}
+
+public extension Entry.Table.Row {
+    /// Style of a row of a table.
+    @RawRepresentableOptions
+    struct Style: CaseIterable, Codable, Equatable, Hashable, Sendable {
+        /// Row with its first cell indented, as in the rows beneath a heading.
+        @Option("row-indent-first") public static var indentFirst: Self
+    }
+}
