@@ -6,6 +6,7 @@
 //
 
 import MemberwiseInit
+import RawRepresentableOptions
 
 public extension Entry {
     /// Quotation.
@@ -54,9 +55,18 @@ public extension Entry {
         /// Whether the quote should not be rendered in italics.
         public var skipItalics: Bool?
 
-        /// Rendering style.
-        public var style: String?
+        /// Style of the quote.
+        public var style: Style?
     }
 }
 
 extension Entry.Quote: Entry.Common {}
+
+public extension Entry.Quote {
+    /// Style of a quote.
+    @RawRepresentableOptions
+    struct Style: CaseIterable, Codable, Equatable, Hashable, Sendable {
+        /// Quote pulled out of the text around it, centered, and in larger type.
+        @Option("quote-pull") public static var pull: Self
+    }
+}

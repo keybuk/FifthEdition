@@ -29,7 +29,7 @@ struct EntryQuoteCodableTests {
                 from: "Gallic Wars",
                 skipMarks: true,
                 skipItalics: false,
-                style: "quote-pull",
+                style: .pull,
             )),
         )
     }

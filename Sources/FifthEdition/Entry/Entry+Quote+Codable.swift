@@ -17,7 +17,7 @@ extension Entry.Quote: Codable {
         from = try container.decodeIfPresent(String.self, forKey: .from)
         skipMarks = try container.decodeIfPresent(Bool.self, forKey: .skipMarks)
         skipItalics = try container.decodeIfPresent(Bool.self, forKey: .skipItalics)
-        style = try container.decodeIfPresent(String.self, forKey: .style)
+        style = try container.decodeIfPresent(Style.self, forKey: .style)
         try decodeCommonProperties(from: container)
     }
 
