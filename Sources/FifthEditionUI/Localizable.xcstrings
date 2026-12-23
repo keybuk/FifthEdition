@@ -212,6 +212,9 @@
     "%lld legendary actions" : {
       "comment" : "Number of legendary actions a creature can take, in a 2014 stat block, when there is more than one."
     },
+    "Ability: %@" : {
+      "comment" : "Line beneath the name of a skill in its rules. The argument is the name of the ability used for its checks."
+    },
     "AC" : {
       "comment" : "Title of the armor class stat in a creature's stat block."
     },
