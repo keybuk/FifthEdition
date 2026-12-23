@@ -70,6 +70,8 @@ public struct EntryView: View {
                 EntryBlock(block, depth: .section)
             case let .entries(block):
                 EntryBlock(block)
+            case let .quote(quote):
+                EntryQuote(quote)
             case let .inline(block), let .inlineBlock(block):
                 // Inline entries that are not all text are displayed as paragraphs.
                 EntryView(block.entries)
