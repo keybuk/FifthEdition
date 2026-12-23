@@ -33,6 +33,12 @@ Include `"FifthEdition"` as a dependency for your executable target:
 
 Add `import FifthEdition` to your source code.
 
+## Sample App
+
+`Sample/FifthEditionApp.xcodeproj` is a SwiftUI app that browses the creatures and spells of a
+[5etools-src](https://github.com/5etools-mirror-3/5etools-src) checkout using `FifthEditionUI`. Open the project in Xcode,
+run it, and open the checkout's directory.
+
 ## Documentation
 
 [API Documentation](https://keybuk.github.io/FifthEdition/documentation/fifthedition/).

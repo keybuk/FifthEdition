@@ -8,6 +8,7 @@ let package = Package(
     name: "FifthEdition",
     defaultLocalization: "en",
     platforms: [
+        .iOS(.v18),
         .macOS(.v15),
     ],
     products: [

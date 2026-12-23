@@ -1,0 +1,36 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "“%@” can’t be read." : {
+      "comment" : "Title of an alert. The argument is the path of a file."
+    },
+    "Creatures" : {
+      "comment" : "Title of the tab that lists creatures."
+    },
+    "Loading…" : {
+      "comment" : "Shown while the 5etools data is being read."
+    },
+    "No Data" : {
+      "comment" : "Title shown before a directory of 5etools data has been opened."
+    },
+    "No Selection" : {
+      "comment" : "Shown beside a list when nothing in it is selected."
+    },
+    "OK" : {
+      "comment" : "Button that dismisses an alert."
+    },
+    "Open the 5etools-src directory to browse its creatures and spells." : {
+      "comment" : "Explains what to open, shown before a directory of 5etools data has been opened."
+    },
+    "Open…" : {
+      "comment" : "Button and menu command that show the dialog for choosing a directory of 5etools data."
+    },
+    "Page %@" : {
+      "comment" : "Page of a book that content is printed on. The argument is a page number or Roman numeral."
+    },
+    "Spells" : {
+      "comment" : "Title of the tab that lists spells."
+    }
+  },
+  "version" : "1.0"
+}
