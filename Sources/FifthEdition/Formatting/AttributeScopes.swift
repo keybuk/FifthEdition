@@ -273,6 +273,11 @@ public extension AttributeScopes {
             public static let name = "Language"
         }
 
+        public enum LanguageTypeAttribute: AttributedStringKey {
+            public typealias Value = Language.LanguageType
+            public static let name = "Language.LanguageType"
+        }
+
         public enum MovementAttribute: AttributedStringKey {
             public typealias Value = Movement
             public static let name = "Movement"
@@ -481,6 +486,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Language`` that the text was formatted from.
         public let language: LanguageAttribute
+
+        /// Attribute holding the ``Language/LanguageType`` that the text was formatted from.
+        public let languageType: LanguageTypeAttribute
 
         /// Attribute holding the ``Movement`` that the text was formatted from.
         public let movement: MovementAttribute
