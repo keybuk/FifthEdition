@@ -427,6 +427,9 @@
     "equal to your walking speed" : {
       "comment" : "A speed that is the same as the walking speed of the character the creature accompanies."
     },
+    "Exotic language" : {
+      "comment" : "The type of a language that is less widespread, as termed by the 2014 rules, displayed beneath the name of the language."
+    },
     "Failure by %@ or More:" : {
       "comment" : "Label for the effect of failing a saving throw by at least an amount, from {@actSaveFailBy} markup. The argument is the amount."
     },
@@ -517,6 +520,9 @@
     "Ranged" : {
       "comment" : "Kind of attack made at range, as in “Ranged Weapon Attack:”, from {@atk} markup."
     },
+    "Rare language" : {
+      "comment" : "The type of a language that is less widespread, as termed by the 2024 rules, displayed beneath the name of the language."
+    },
     "reaction" : {
       "comment" : "A reaction as the time taken to activate something, in lowercase."
     },
@@ -558,6 +564,9 @@
     "Second Failure:" : {
       "comment" : "Label for the effect of failing a saving throw for the second time, from {@actSaveFail 2} markup."
     },
+    "Secret language" : {
+      "comment" : "The type of a language that is taught only to members of a group, displayed beneath the name of the language."
+    },
     "Self" : {
       "comment" : "Range of an effect that originates from its caster."
     },
@@ -575,6 +584,9 @@
     },
     "Spell" : {
       "comment" : "Means of an attack made with a spell, as in “Ranged Spell Attack:”, from {@atk} markup."
+    },
+    "Standard language" : {
+      "comment" : "The type of a language that is widespread, displayed beneath the name of the language."
     },
     "Success:" : {
       "comment" : "Label for the effect of succeeding on a saving throw, from {@actSaveSuccess} markup."
