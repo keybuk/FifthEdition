@@ -7,8 +7,14 @@
     "Actions" : {
       "comment" : "Title of the tab that lists actions."
     },
+    "Conditions" : {
+      "comment" : "Title of the tab that lists conditions."
+    },
     "Creatures" : {
       "comment" : "Title of the tab that lists creatures."
+    },
+    "Diseases" : {
+      "comment" : "Title of the tab that lists diseases."
     },
     "Languages" : {
       "comment" : "Title of the tab that lists languages."
@@ -37,8 +43,17 @@
     "Rules" : {
       "comment" : "Title of the tab that lists rules."
     },
+    "Senses" : {
+      "comment" : "Title of the tab that lists senses."
+    },
+    "Skills" : {
+      "comment" : "Title of the tab that lists skills."
+    },
     "Spells" : {
       "comment" : "Title of the tab that lists spells."
+    },
+    "Statuses" : {
+      "comment" : "Title of the tab that lists statuses."
     }
   },
   "version" : "1.0"
