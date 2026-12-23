@@ -363,6 +363,11 @@ public extension AttributeScopes {
             public static let name = "Susceptible"
         }
 
+        public enum TableRollAttribute: AttributedStringKey {
+            public typealias Value = Entry.Table.Cell.Roll
+            public static let name = "Entry.Table.Cell.Roll"
+        }
+
         public enum TagAttribute: AttributedStringKey {
             public typealias Value = Tag
             public static let name = "Tag"
@@ -540,6 +545,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Susceptible`` that the text was formatted from.
         public let susceptible: SusceptibleAttribute
+
+        /// Attribute holding the ``Entry/Table/Cell/Roll`` that the text was formatted from.
+        public let tableRoll: TableRollAttribute
 
         /// Attribute holding the ``Tag`` that the text was formatted from.
         public let tag: TagAttribute

@@ -107,6 +107,16 @@ public extension Entry {
         @MemberwiseInit(.public, optionalsDefaultNil: true)
         public struct Cell: Equatable, Hashable, Sendable {
             /// Dice roll result matched by a cell.
+            ///
+            /// ## Formatting
+            /// Format as a string with ``FormatStyle``, or as an attributed string with ``FormatStyle/Attributed``.
+            /// ```swift
+            /// Entry.Table.Cell.Roll.range(min: 1, max: 4).formatted()
+            /// // "1–4"
+            ///
+            /// Entry.Table.Cell.Roll.range(min: 97, max: 0, pad: true).formatted()
+            /// // "97–00"
+            /// ```
             public enum Roll: Equatable, Hashable, Sendable {
                 /// Cell matches any roll from `min` to `max` inclusive; `pad` is `true` when the numbers are
                 /// zero-padded to two digits, e.g. `01–05`.
