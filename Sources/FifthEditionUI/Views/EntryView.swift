@@ -87,6 +87,12 @@ public struct EntryView: View {
                 EntryItem(item)
             case let .spellcasting(spellcasting):
                 EntrySpellcasting(spellcasting)
+            case let .table(table):
+                EntryTable(table)
+            case let .tableGroup(group):
+                ForEach(group.tables.indices, id: \.self) { index in
+                    EntryTable(group.tables[index])
+                }
             case let .inset(block):
                 EntryInset(block)
             case let .insetReadaloud(block):
