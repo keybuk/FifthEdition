@@ -8,12 +8,12 @@
 import FifthEdition
 import SwiftUI
 
-/// View displaying the rules for an action, condition, disease, sense, skill, or status.
+/// View displaying a rule, or the rules for an action, condition, disease, sense, skill, or status.
 ///
 /// A ``RulesEntry`` view displays the name of what the rules are for, followed by the rules text. Rules for a skill
 /// also have the ability used for its checks beneath the name, rules for a disease its type when it has one, and rules
 /// for an action the time that it takes. The text for an action is followed by the optional rule that adds it to the
-/// game, and the other actions to read about.
+/// game, and the other actions to read about. A rule has its type beneath the name.
 /// ```swift
 /// ForEach(conditionsAndDiseases.condition, id: \.uid) { rules in
 ///     RulesEntry(rules)
@@ -30,6 +30,9 @@ public struct RulesEntry: View {
     /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
+    /// Depth of the headings within the rules text.
+    private let depth: EntryDepth
+
     /// Rules text.
     private let entries: [Entry]
 
@@ -45,6 +48,7 @@ public struct RulesEntry: View {
     /// Creates a view of the rules for an action.
     /// - Parameter rules: Rules to display.
     public init(_ rules: Action.Rules) {
+        depth = .inline
         entries = rules.entries
         extraStat = if !rules.time.isEmpty { .activationTimes(rules.time) } else { nil }
         followUp = .action(optionalRule: rules.optionalRule, seeAlso: rules.seeAlso)
@@ -54,6 +58,7 @@ public struct RulesEntry: View {
     /// Creates a view of the rules for a condition.
     /// - Parameter rules: Rules to display.
     public init(_ rules: Condition.Rules) {
+        depth = .inline
         entries = rules.entries
         extraStat = nil
         followUp = nil
@@ -63,15 +68,29 @@ public struct RulesEntry: View {
     /// Creates a view of the rules for a disease.
     /// - Parameter rules: Rules to display.
     public init(_ rules: Disease.Rules) {
+        depth = .inline
         entries = rules.entries
         extraStat = if let type = rules.type { .diseaseType(type) } else { nil }
         followUp = nil
         name = rules.name
     }
 
+    /// Creates a view of a rule.
+    /// - Parameter rule: Rule to display.
+    public init(_ rule: Rule) {
+        // Rules are long enough for headings with lines of their own, which are larger in a rule that is a section of
+        // a book.
+        depth = if rule.entryType == "section" { .title } else { .subtitle }
+        entries = rule.entries
+        extraStat = if let type = rule.type { .ruleType(type) } else { nil }
+        followUp = nil
+        name = rule.name
+    }
+
     /// Creates a view of the rules for a sense.
     /// - Parameter rules: Rules to display.
     public init(_ rules: Sense.Rules) {
+        depth = .inline
         entries = rules.entries
         extraStat = nil
         followUp = nil
@@ -81,6 +100,7 @@ public struct RulesEntry: View {
     /// Creates a view of the rules for a skill.
     /// - Parameter rules: Rules to display.
     public init(_ rules: Skill.Rules) {
+        depth = .inline
         entries = rules.entries
         extraStat = if let ability = rules.ability { .ability(ability) } else { nil }
         followUp = nil
@@ -90,6 +110,7 @@ public struct RulesEntry: View {
     /// Creates a view of the rules for a status.
     /// - Parameter rules: Rules to display.
     public init(_ rules: Status.Rules) {
+        depth = .inline
         entries = rules.entries
         extraStat = nil
         followUp = nil
@@ -111,6 +132,8 @@ public struct RulesEntry: View {
                     Text("\(times, style: markupStyle, locale: locale)", bundle: .module)
                 case let .diseaseType(type):
                     Text("\(type.rawValue)", bundle: .module)
+                case let .ruleType(type):
+                    Text("\(type, style: markupStyle, locale: locale)", bundle: .module)
                 case nil:
                     EmptyView()
                 }
@@ -119,7 +142,7 @@ public struct RulesEntry: View {
             .italic()
 
             EntryView(entries)
-                .entryDepth(.inline)
+                .entryDepth(depth)
                 .padding(.top, 8)
 
             Group {
@@ -162,6 +185,9 @@ private extension RulesEntry {
 
         /// Type of a disease.
         case diseaseType(Disease.DiseaseType)
+
+        /// Type of a rule.
+        case ruleType(Rule.RuleType)
     }
 
     /// Text displayed after some rules.
@@ -222,6 +248,26 @@ private extension RulesEntry {
 
     ScrollView {
         RulesEntry(rules)
+            .tint(.statBlock)
+            .padding()
+    }
+}
+
+#Preview("Rule") {
+    let rule = Rule(
+        name: "Flanking",
+        source: "DMG",
+        type: .optional,
+        entries: [
+            "This rule gives combatants a simple way to help each other, by standing on either side of an enemy.",
+            .entries(.init(name: "Flanking on Squares", entries: [
+                "Draw a line between the centers of the spaces of the two creatures.",
+            ])),
+        ],
+    )
+
+    ScrollView {
+        RulesEntry(rule)
             .tint(.statBlock)
             .padding()
     }
