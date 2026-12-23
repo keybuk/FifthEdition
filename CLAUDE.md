@@ -23,7 +23,7 @@ data files, following the schema in [5etools-utils](https://github.com/TheGiddyL
 - `Tests/FifthEditionTests`, `Tests/FifthEditionUITests`: Swift Testing suites mirroring the source layout.
 - `Sample/FifthEditionApp.xcodeproj`: a sample SwiftUI app that browses a 5etools source checkout with FifthEditionUI. It
   isn't part of `Package.swift`, so `swift build` doesn't build it: build it in Xcode when changing the API it uses.
-  When a new content type has its views, add a tab for it.
+  When a new content type has its views, add it to the sidebar.
 
 Scotty's app Material Plane (a virtual tabletop, `keybuk/MaterialPlane`) is the main consumer. It uses the top-level
 views (`CreatureStats`, `CreatureEntries`, `LegacyCreatureStats`, `LegacyCreatureEntries`), and some of the building

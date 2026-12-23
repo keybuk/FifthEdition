@@ -5,19 +5,19 @@
       "comment" : "Title of an alert. The argument is the path of a file."
     },
     "Actions" : {
-      "comment" : "Title of the tab that lists actions."
+      "comment" : "Title of the list of actions, shown in the sidebar."
     },
     "Conditions" : {
-      "comment" : "Title of the tab that lists conditions."
+      "comment" : "Title of the list of conditions, shown in the sidebar."
     },
     "Creatures" : {
-      "comment" : "Title of the tab that lists creatures."
+      "comment" : "Title of the list of creatures, shown in the sidebar."
     },
     "Diseases" : {
-      "comment" : "Title of the tab that lists diseases."
+      "comment" : "Title of the list of diseases, shown in the sidebar."
     },
     "Languages" : {
-      "comment" : "Title of the tab that lists languages."
+      "comment" : "Title of the list of languages, shown in the sidebar."
     },
     "Loading…" : {
       "comment" : "Shown while the 5etools data is being read."
@@ -41,22 +41,22 @@
       "comment" : "Page of a book that content is printed on. The argument is a page number or Roman numeral."
     },
     "Rules" : {
-      "comment" : "Title of the tab that lists rules."
+      "comment" : "Title of the list of rules, shown in the sidebar."
     },
     "Senses" : {
-      "comment" : "Title of the tab that lists senses."
+      "comment" : "Title of the list of senses, shown in the sidebar."
     },
     "Skills" : {
-      "comment" : "Title of the tab that lists skills."
+      "comment" : "Title of the list of skills, shown in the sidebar."
     },
     "Spells" : {
-      "comment" : "Title of the tab that lists spells."
+      "comment" : "Title of the list of spells, shown in the sidebar."
     },
     "Statuses" : {
-      "comment" : "Title of the tab that lists statuses."
+      "comment" : "Title of the list of statuses, shown in the sidebar."
     },
     "Tables" : {
-      "comment" : "Title of the tab that lists tables."
+      "comment" : "Title of the list of tables, shown in the sidebar."
     }
   },
   "version" : "1.0"
