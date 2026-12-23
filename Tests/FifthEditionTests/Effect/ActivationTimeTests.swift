@@ -42,10 +42,42 @@ struct ActivationTimeCodableTests {
             value: ActivationTime(.bonusAction, number: 1),
         )
     }
+
+    @Test(arguments: [(ActivationTime.Unit.free, "Free"), (.varies, "Varies")])
+    func `Time without an amount as string`(unit: ActivationTime.Unit, string: String) throws {
+        try testCodable(
+            json: """
+            "\(string)"
+            """,
+            value: ActivationTime(unit),
+        )
+    }
+
+    @Test
+    func `Time without an amount encodes its condition and note`() throws {
+        try testCodable(
+            json: """
+            {
+                "unit": "Varies",
+                "condition": "a condition",
+                "note": "a note"
+            }
+            """,
+            value: ActivationTime(.varies, condition: "a condition", note: "a note"),
+        )
+    }
+
+    @Test(arguments: ["Occasionally", "action", "free"])
+    func `Other strings throw an error`(string: String) {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(ActivationTime.self, from: Data("\"\(string)\"".utf8))
+        }
+    }
 }
 
 struct ActivationTimeComparableTests {
     static let ordered: [ActivationTime] = [
+        ActivationTime(.free),
         ActivationTime(.action),
         ActivationTime(.action, number: 1),
         ActivationTime(.action, number: 1, condition: "a condition"),
@@ -58,6 +90,7 @@ struct ActivationTimeComparableTests {
         ActivationTime(.minute, number: 10),
         ActivationTime(.hour, number: 1),
         ActivationTime(.hour, number: 8),
+        ActivationTime(.varies),
         ActivationTime(.special),
     ]
 
@@ -88,6 +121,7 @@ struct ActivationTimeFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
     @Test(arguments: [
+        (ActivationTime(.free), "Free"),
         (ActivationTime(.action, number: 1), "Action"),
         (ActivationTime(.bonusAction, number: 1), "Bonus Action"),
         (ActivationTime(.reaction, number: 1), "Reaction"),
@@ -98,6 +132,7 @@ struct ActivationTimeFormatStyleTests {
         (ActivationTime(.minute, number: 10), "10 minutes"),
         (ActivationTime(.hour, number: 1), "1 hour"),
         (ActivationTime(.hour, number: 8), "8 hours"),
+        (ActivationTime(.varies), "Varies"),
         (ActivationTime(.special), "Special"),
     ])
     func `activationTime() formats capitalized time`(time: ActivationTime, expected: String) {
@@ -111,11 +146,13 @@ struct ActivationTimeFormatStyleTests {
     }
 
     @Test(arguments: [
+        (ActivationTime(.free), "free"),
         (ActivationTime(.action, number: 1), "action"),
         (ActivationTime(.bonusAction, number: 1), "bonus action"),
         (ActivationTime(.reaction, number: 1), "reaction"),
         (ActivationTime(.action, number: 2), "2 actions"),
         (ActivationTime(.minute, number: 10), "10 minutes"),
+        (ActivationTime(.varies), "varies"),
         (ActivationTime(.special), "special"),
     ])
     func `activationTime(case:) formats lowercased time`(time: ActivationTime, expected: String) {

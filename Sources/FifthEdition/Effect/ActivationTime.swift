@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Time taken to activate something, such as casting a spell.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct ActivationTime: Codable, Equatable, Hashable, Sendable {
+public struct ActivationTime: Equatable, Hashable, Sendable {
     /// Unit of time.
     @Init(label: "_")
     public var unit: Unit
@@ -42,7 +42,12 @@ extension ActivationTime: Comparable {
 
 public extension ActivationTime {
     /// Unit of activation time.
+    ///
+    /// The units are in order of the time that they take, followed by those that don't say.
     enum Unit: String, CaseIterable, Codable, Sendable {
+        /// Takes no time.
+        case free = "Free"
+
         /// Takes an action.
         case action
 
@@ -60,6 +65,9 @@ public extension ActivationTime {
 
         /// Takes a number of hours.
         case hour
+
+        /// Takes a time that varies, as described by the rules text.
+        case varies = "Varies"
 
         /// Takes a time described by the rules text.
         case special
