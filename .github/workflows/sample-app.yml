@@ -1,0 +1,49 @@
+# This workflow builds the sample app with Xcode, since it isn't part of the package that the Swift workflow builds. It
+# is also the only check that the package builds for iOS
+
+name: Sample App
+
+on:
+  push:
+    branches: ["main"]
+    paths: &paths
+      - ".github/workflows/sample-app.yml"
+      - "Package.swift"
+      - "Sample/**"
+      - "Sources/**"
+  pull_request:
+    branches: ["main"]
+    paths: *paths
+
+# A new commit on a pull request cancels the runs of the commit it replaces. A push to main is in a group of its own,
+# named for its commit, so every push to main is checked
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: xcode-27
+
+    # Nobody is there to trust the macros of the package's dependencies, which Xcode otherwise asks for
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build for macOS
+        run: >
+          xcodebuild build
+          -project Sample/FifthEditionApp.xcodeproj
+          -scheme FifthEditionApp
+          -destination "platform=macOS"
+          -skipMacroValidation
+          CODE_SIGNING_ALLOWED=NO
+
+      - name: Build for iOS
+        run: >
+          xcodebuild build
+          -project Sample/FifthEditionApp.xcodeproj
+          -scheme FifthEditionApp
+          -destination "generic/platform=iOS Simulator"
+          -skipMacroValidation
+          ARCHS=arm64
+          CODE_SIGNING_ALLOWED=NO
