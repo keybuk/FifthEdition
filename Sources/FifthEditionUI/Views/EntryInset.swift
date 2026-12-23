@@ -14,6 +14,9 @@ import SwiftUI
 /// variant does, and is headed by the title alone when the block has no name. The entries of the block are displayed
 /// at ``EntryDepth/inline``.
 ///
+/// A box has a rule along its top and bottom edges, or along the edges it is given, as a box of text to be read aloud
+/// has along all of them.
+///
 /// The box and its heading use the active ``tint(_:)`` color.
 struct EntryInset: View {
     /// Locale to format text in.
@@ -25,6 +28,9 @@ struct EntryInset: View {
     /// Block of entries to display.
     private let block: Entry.Entries
 
+    /// Edges of the box that have a rule along them.
+    private let edges: Edge.Set
+
     /// Title displayed before the name of the block.
     private let title: LocalizedStringKey?
 
@@ -32,8 +38,10 @@ struct EntryInset: View {
     /// - Parameters:
     ///   - block: Block of entries to display.
     ///   - title: Title displayed before the name of the block.
-    init(_ block: Entry.Entries, title: LocalizedStringKey? = nil) {
+    ///   - edges: Edges of the box that have a rule along them.
+    init(_ block: Entry.Entries, title: LocalizedStringKey? = nil, edges: Edge.Set = .vertical) {
         self.block = block
+        self.edges = edges
         self.title = title
     }
 
@@ -53,16 +61,10 @@ struct EntryInset: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .background(.tint.opacity(0.1))
-        .overlay(alignment: .top) {
-            Rectangle()
-                .fill(.tint)
-                .frame(height: 2)
-        }
-        .overlay(alignment: .bottom) {
-            Rectangle()
-                .fill(.tint)
-                .frame(height: 2)
-        }
+        .overlay(alignment: .top) { rule(along: .top) }
+        .overlay(alignment: .bottom) { rule(along: .bottom) }
+        .overlay(alignment: .leading) { rule(along: .leading) }
+        .overlay(alignment: .trailing) { rule(along: .trailing) }
     }
 
     /// Heading of the box, or `nil` when it has neither a title nor a name.
@@ -79,6 +81,18 @@ struct EntryInset: View {
             nil
         }
     }
+
+    /// Returns the rule along an edge of the box, when it has one.
+    /// - Parameter edge: Edge of the box.
+    @ViewBuilder
+    private func rule(along edge: Edge) -> some View {
+        if edges.contains(Edge.Set(edge)) {
+            let isHorizontal = edge == .top || edge == .bottom
+            Rectangle()
+                .fill(.tint)
+                .frame(width: isHorizontal ? nil : 2, height: isHorizontal ? 2 : nil)
+        }
+    }
 }
 
 #Preview("Inset") {
@@ -91,6 +105,19 @@ struct EntryInset: View {
                     + "in varnish and often fitted to a pendant or other wearable item."),
             ])),
         ]))
+    }
+    .textSelection(.enabled)
+    .tint(.legacyStatBlock)
+    .padding()
+}
+
+#Preview("Read Aloud") {
+    ScrollView {
+        EntryInset(.init(entries: [
+            .string("The air grows colder as the stairs descend. Somewhere below, water drips onto stone, and "
+                + "something else drips onto something softer."),
+            "A door of black iron stands at the bottom, slightly open.",
+        ]), edges: .all)
     }
     .textSelection(.enabled)
     .tint(.legacyStatBlock)
