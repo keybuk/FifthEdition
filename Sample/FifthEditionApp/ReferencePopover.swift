@@ -52,36 +52,21 @@ private struct ReferencePopoverModifier: ViewModifier {
 
     /// Returns the view of the content of a reference.
     /// - Parameter content: Content to display.
-    /// - Returns: Rules, or a button that opens the content in the window.
+    /// - Returns: Button that opens the content in the window.
     @ViewBuilder
     private func detail(for content: ReferencedContent) -> some View {
         switch content {
         case let .action(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
-        case let .condition(rules): rulesDetail(RulesEntry(rules))
+        case let .condition(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
         case let .creature(creature): button(opening: content, label: CreatureDetail(creature: creature))
-        case let .disease(rules): rulesDetail(RulesEntry(rules))
+        case let .disease(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
         case let .language(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
         case let .rule(rule): button(opening: content, label: RulesDetail(RulesEntry(rule)))
-        case let .sense(rules): rulesDetail(RulesEntry(rules))
-        case let .skill(rules): rulesDetail(RulesEntry(rules))
+        case let .sense(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
+        case let .skill(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
         case let .spell(spell): button(opening: content, label: SpellDetail(spell: spell))
-        case let .status(rules): rulesDetail(RulesEntry(rules))
+        case let .status(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
         }
-    }
-
-    /// Returns a view of rules, in which a tapped reference replaces the content of the popover.
-    /// - Parameter rules: View of the rules.
-    /// - Returns: View of the rules, with actions for the rolls and references in them.
-    private func rulesDetail(_ rules: RulesEntry) -> some View {
-        rules
-            .rollPopover(dice: \.dice)
-            .onOpenReference { reference in
-                if let content = library.content(for: reference) {
-                    opened = content
-                }
-            }
-            .tint(.statBlock)
-            .popoverContent()
     }
 
     /// Returns a button that closes the popover and opens its content in the window.
@@ -118,8 +103,8 @@ private extension View {
 extension View {
     /// Shows the content of the references tapped in the markup within this view in a popover.
     ///
-    /// Tapping content that has a tab, such as a creature, in the popover opens it in the window. References to
-    /// content that isn't in the ``Library`` of the environment are ignored.
+    /// Tapping the content in the popover opens it in the window. References to content that isn't in the
+    /// ``Library`` of the environment are ignored.
     /// - Returns: Modified view.
     func referencePopover() -> some View {
         modifier(ReferencePopoverModifier())

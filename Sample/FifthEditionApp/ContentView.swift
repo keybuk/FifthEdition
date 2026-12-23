@@ -47,9 +47,7 @@ struct ContentView: View {
         if library.isLoading {
             ProgressView("Loading…")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else if library.actions.isEmpty, library.creatures.isEmpty, library.languages.isEmpty, library.rules.isEmpty,
-                  library.spells.isEmpty
-        {
+        } else if library.isEmpty {
             ContentUnavailableView {
                 Label("No Data", systemImage: "books.vertical")
             } description: {
@@ -73,10 +71,30 @@ struct ContentView: View {
                 Tab("Languages", systemImage: "character.book.closed", value: .languages) {
                     LanguageBrowser(groups: library.languages, selection: $navigation.language)
                 }
+                // No more than ten tabs can be listed without grouping them.
+                Group {
+                    Tab("Conditions", systemImage: "bandage", value: ContentTab.conditions) {
+                        ConditionBrowser(groups: library.conditions, selection: $navigation.condition)
+                    }
+                    Tab("Diseases", systemImage: "cross.vial", value: ContentTab.diseases) {
+                        DiseaseBrowser(groups: library.diseases, selection: $navigation.disease)
+                    }
+                    Tab("Statuses", systemImage: "heart.text.square", value: ContentTab.statuses) {
+                        StatusBrowser(groups: library.statuses, selection: $navigation.status)
+                    }
+                    Tab("Senses", systemImage: "eye", value: ContentTab.senses) {
+                        SenseBrowser(groups: library.senses, selection: $navigation.sense)
+                    }
+                    Tab("Skills", systemImage: "dice", value: ContentTab.skills) {
+                        SkillBrowser(groups: library.skills, selection: $navigation.skill)
+                    }
+                }
                 Tab("Spells", systemImage: "wand.and.stars", value: .spells) {
                     SpellBrowser(groups: library.spells, selection: $navigation.spell)
                 }
             }
+            // A tab bar with this many tabs is hidden unless the window is wide.
+            .tabViewStyle(.sidebarAdaptable)
         }
     }
 

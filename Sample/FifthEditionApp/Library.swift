@@ -16,11 +16,14 @@ final class Library {
     /// Rules for actions, grouped by source.
     private(set) var actions: [SourceGroup<Action.Rules>] = []
 
-    /// Rules for conditions, diseases and statuses.
-    private(set) var conditionsAndDiseases = ConditionsAndDiseases(condition: [], disease: [], status: [])
+    /// Rules for conditions, grouped by source.
+    private(set) var conditions: [SourceGroup<Condition.Rules>] = []
 
     /// Creatures, grouped by source.
     private(set) var creatures: [SourceGroup<Creature>] = []
+
+    /// Rules for diseases, grouped by source.
+    private(set) var diseases: [SourceGroup<Disease.Rules>] = []
 
     /// Whether a directory is being read.
     private(set) var isLoading = false
@@ -31,14 +34,23 @@ final class Library {
     /// Rules, grouped by source.
     private(set) var rules: [SourceGroup<Rule>] = []
 
-    /// Rules for senses.
-    private(set) var senses: Senses = []
+    /// Rules for senses, grouped by source.
+    private(set) var senses: [SourceGroup<Sense.Rules>] = []
 
-    /// Rules for skills.
-    private(set) var skills: Skills = []
+    /// Rules for skills, grouped by source.
+    private(set) var skills: [SourceGroup<Skill.Rules>] = []
 
     /// Spells, grouped by source.
     private(set) var spells: [SourceGroup<Spell>] = []
+
+    /// Rules for statuses, grouped by source.
+    private(set) var statuses: [SourceGroup<Status.Rules>] = []
+
+    /// Whether nothing has been read.
+    var isEmpty: Bool {
+        actions.isEmpty && conditions.isEmpty && creatures.isEmpty && diseases.isEmpty && languages.isEmpty
+            && rules.isEmpty && senses.isEmpty && skills.isEmpty && spells.isEmpty && statuses.isEmpty
+    }
 
     /// Returns the content that a reference in markup refers to.
     ///
@@ -57,13 +69,13 @@ final class Library {
 
         // {@condition prone|XPHB}
         case .condition:
-            guard let rules = conditionsAndDiseases.condition.first(named: name, source: source ?? "PHB")
+            guard let rules = conditions.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
             else { return nil }
             return .condition(rules)
 
         // {@disease cackle fever|XDMG}
         case .disease:
-            guard let rules = conditionsAndDiseases.disease.first(named: name, source: source ?? "DMG")
+            guard let rules = diseases.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
             else { return nil }
             return .disease(rules)
 
@@ -81,12 +93,14 @@ final class Library {
 
         // {@sense blindsight|XPHB}
         case .sense:
-            guard let rules = senses.sense.first(named: name, source: source ?? "PHB") else { return nil }
+            guard let rules = senses.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
+            else { return nil }
             return .sense(rules)
 
         // {@skill Acrobatics|XPHB}
         case .skill:
-            guard let rules = skills.skill.first(named: name, source: source ?? "PHB") else { return nil }
+            guard let rules = skills.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
+            else { return nil }
             return .skill(rules)
 
         // {@spell fireball|XPHB}
@@ -97,7 +111,7 @@ final class Library {
 
         // {@status concentration|XPHB}
         case .status:
-            guard let rules = conditionsAndDiseases.status.first(named: name, source: source ?? "PHB")
+            guard let rules = statuses.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
             else { return nil }
             return .status(rules)
 
@@ -131,34 +145,40 @@ final class Library {
 
         let loader = DataLoader(directory: directory)
         async let actions = loader.actions()
-        async let conditionsAndDiseases = loader.conditionsAndDiseases()
+        async let conditions = loader.conditions()
         async let creatures = loader.creatures()
+        async let diseases = loader.diseases()
         async let languages = loader.languages()
         async let rules = loader.rules()
         async let senses = loader.senses()
         async let skills = loader.skills()
         async let spells = loader.spells()
+        async let statuses = loader.statuses()
 
         // Nothing is replaced until everything has been read.
         let content = try await (
             actions,
-            conditionsAndDiseases,
+            conditions,
             creatures,
+            diseases,
             languages,
             rules,
             senses,
             skills,
             spells,
+            statuses,
         )
         (
             self.actions,
-            self.conditionsAndDiseases,
+            self.conditions,
             self.creatures,
+            self.diseases,
             self.languages,
             self.rules,
             self.senses,
             self.skills,
             self.spells,
+            self.statuses,
         ) = content
     }
 }

@@ -10,8 +10,14 @@ enum ContentTab: Equatable, Hashable, Sendable {
     /// Actions.
     case actions
 
+    /// Conditions.
+    case conditions
+
     /// Creatures.
     case creatures
+
+    /// Diseases.
+    case diseases
 
     /// Languages.
     case languages
@@ -19,6 +25,15 @@ enum ContentTab: Equatable, Hashable, Sendable {
     /// Rules.
     case rules
 
+    /// Senses.
+    case senses
+
+    /// Skills.
+    case skills
+
     /// Spells.
     case spells
+
+    /// Statuses.
+    case statuses
 }
