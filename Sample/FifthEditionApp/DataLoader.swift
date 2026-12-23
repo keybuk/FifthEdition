@@ -122,6 +122,13 @@ struct DataLoader {
             .groupedBySource(names: sourceNames())
     }
 
+    /// Reads every published table.
+    /// - Returns: Tables grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func tables() async throws -> [SourceGroup<Table>] {
+        try decode(Tables.self, at: Tables.jsonPath).table.groupedBySource(names: sourceNames())
+    }
+
     /// Transforms the content of files concurrently.
     /// - Parameters:
     ///   - paths: Paths of the files within the 5etools source.

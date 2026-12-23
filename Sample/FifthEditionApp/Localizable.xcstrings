@@ -54,6 +54,9 @@
     },
     "Statuses" : {
       "comment" : "Title of the tab that lists statuses."
+    },
+    "Tables" : {
+      "comment" : "Title of the tab that lists tables."
     }
   },
   "version" : "1.0"

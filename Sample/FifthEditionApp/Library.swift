@@ -46,10 +46,13 @@ final class Library {
     /// Rules for statuses, grouped by source.
     private(set) var statuses: [SourceGroup<Status.Rules>] = []
 
+    /// Tables, grouped by source.
+    private(set) var tables: [SourceGroup<Table>] = []
+
     /// Whether nothing has been read.
     var isEmpty: Bool {
         actions.isEmpty && conditions.isEmpty && creatures.isEmpty && diseases.isEmpty && languages.isEmpty
-            && rules.isEmpty && senses.isEmpty && skills.isEmpty && spells.isEmpty && statuses.isEmpty
+            && rules.isEmpty && senses.isEmpty && skills.isEmpty && spells.isEmpty && statuses.isEmpty && tables.isEmpty
     }
 
     /// Returns the content that a reference in markup refers to.
@@ -115,6 +118,12 @@ final class Library {
             else { return nil }
             return .status(rules)
 
+        // {@table damage types|PHB}
+        case .table:
+            guard let table = tables.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
+            else { return nil }
+            return .table(table)
+
         // {@variantrule flanking|DMG}
         case .variantrule:
             guard let rule = rules.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
@@ -154,6 +163,7 @@ final class Library {
         async let skills = loader.skills()
         async let spells = loader.spells()
         async let statuses = loader.statuses()
+        async let tables = loader.tables()
 
         // Nothing is replaced until everything has been read.
         let content = try await (
@@ -167,6 +177,7 @@ final class Library {
             skills,
             spells,
             statuses,
+            tables,
         )
         (
             self.actions,
@@ -179,6 +190,7 @@ final class Library {
             self.skills,
             self.spells,
             self.statuses,
+            self.tables,
         ) = content
     }
 }
