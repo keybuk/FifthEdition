@@ -8,10 +8,12 @@
 import FifthEdition
 import SwiftUI
 
-/// View displaying the rules for a condition, disease, sense, skill, or status.
+/// View displaying the rules for an action, condition, disease, sense, skill, or status.
 ///
 /// A ``RulesEntry`` view displays the name of what the rules are for, followed by the rules text. Rules for a skill
-/// also have the ability used for its checks beneath the name, and rules for a disease its type when it has one.
+/// also have the ability used for its checks beneath the name, rules for a disease its type when it has one, and rules
+/// for an action the time that it takes. The text for an action is followed by the optional rule that adds it to the
+/// game, and the other actions to read about.
 /// ```swift
 /// ForEach(conditionsAndDiseases.condition, id: \.uid) { rules in
 ///     RulesEntry(rules)
@@ -34,14 +36,27 @@ public struct RulesEntry: View {
     /// Stat displayed beneath the name, or `nil` when there is none.
     private let extraStat: ExtraStat?
 
+    /// Text displayed after the rules, or `nil` when there is none.
+    private let followUp: FollowUp?
+
     /// Name of what the rules are for.
     private let name: String
+
+    /// Creates a view of the rules for an action.
+    /// - Parameter rules: Rules to display.
+    public init(_ rules: Action.Rules) {
+        entries = rules.entries
+        extraStat = if !rules.time.isEmpty { .activationTimes(rules.time) } else { nil }
+        followUp = .action(optionalRule: rules.optionalRule, seeAlso: rules.seeAlso)
+        name = rules.name
+    }
 
     /// Creates a view of the rules for a condition.
     /// - Parameter rules: Rules to display.
     public init(_ rules: Condition.Rules) {
         entries = rules.entries
         extraStat = nil
+        followUp = nil
         name = rules.name
     }
 
@@ -50,6 +65,7 @@ public struct RulesEntry: View {
     public init(_ rules: Disease.Rules) {
         entries = rules.entries
         extraStat = if let type = rules.type { .diseaseType(type) } else { nil }
+        followUp = nil
         name = rules.name
     }
 
@@ -58,6 +74,7 @@ public struct RulesEntry: View {
     public init(_ rules: Sense.Rules) {
         entries = rules.entries
         extraStat = nil
+        followUp = nil
         name = rules.name
     }
 
@@ -66,6 +83,7 @@ public struct RulesEntry: View {
     public init(_ rules: Skill.Rules) {
         entries = rules.entries
         extraStat = if let ability = rules.ability { .ability(ability) } else { nil }
+        followUp = nil
         name = rules.name
     }
 
@@ -74,6 +92,7 @@ public struct RulesEntry: View {
     public init(_ rules: Status.Rules) {
         entries = rules.entries
         extraStat = nil
+        followUp = nil
         name = rules.name
     }
 
@@ -88,6 +107,8 @@ public struct RulesEntry: View {
                 switch extraStat {
                 case let .ability(ability):
                     Text("Ability: \(ability, style: markupStyle, locale: locale)", bundle: .module)
+                case let .activationTimes(times):
+                    Text("\(times, style: markupStyle, locale: locale)", bundle: .module)
                 case let .diseaseType(type):
                     Text("\(type.rawValue)", bundle: .module)
                 case nil:
@@ -100,6 +121,32 @@ public struct RulesEntry: View {
             EntryView(entries)
                 .entryDepth(.inline)
                 .padding(.top, 8)
+
+            Group {
+                switch followUp {
+                case let .action(optionalRule, seeAlso):
+                    Group {
+                        if let optionalRule {
+                            Text(
+                                "This action is an optional addition to the game, from the rule \(optionalRule, format: .uid(.variantrule), style: markupStyle, locale: locale).",
+                                bundle: .module,
+                            )
+                        }
+
+                        if !seeAlso.isEmpty {
+                            Text(
+                                "See also: \(seeAlso, format: .uids(.action), style: markupStyle, locale: locale).",
+                                bundle: .module,
+                            )
+                        }
+                    }
+                    .foregroundStyle(Color.secondary)
+                    .italic()
+                case nil:
+                    EmptyView()
+                }
+            }
+            .padding(.top, 8)
         }
     }
 }
@@ -110,8 +157,36 @@ private extension RulesEntry {
         /// Ability used for checks with a skill.
         case ability(Ability)
 
+        /// Times that an action can take.
+        case activationTimes(Set<ActivationTime>)
+
         /// Type of a disease.
         case diseaseType(Disease.DiseaseType)
+    }
+
+    /// Text displayed after some rules.
+    enum FollowUp {
+        /// Optional rule that an action comes from, if any, and the other actions to read about.
+        case action(optionalRule: UID?, seeAlso: [UID])
+    }
+}
+
+#Preview("Action") {
+    let rules = Action.Rules(
+        name: "Shove Aside",
+        source: "DMG",
+        optionalRule: "Action Options|DMG",
+        seeAlso: ["Shove|PHB", "Attack|PHB"],
+        time: [ActivationTime(.action, number: 1)],
+        entries: [
+            "A creature can use the {@action Shove|PHB} attack to push a target to the side, rather than away.",
+        ],
+    )
+
+    ScrollView {
+        RulesEntry(rules)
+            .tint(.statBlock)
+            .padding()
     }
 }
 
