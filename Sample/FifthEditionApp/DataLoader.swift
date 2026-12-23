@@ -1,0 +1,160 @@
+//
+//  DataLoader.swift
+//  FifthEditionApp
+//
+//  Created by Scott James Remnant on 12/22/26.
+//
+
+import FifthEdition
+import Foundation
+
+/// Reads content from a 5etools source directory.
+struct DataLoader {
+    /// 5etools source directory.
+    let directory: URL
+
+    /// Reads the rules for conditions, diseases and statuses.
+    /// - Returns: Rules for every condition, disease and status.
+    /// - Throws: ``LoadError`` if the file can't be read.
+    func conditionsAndDiseases() async throws -> ConditionsAndDiseases {
+        try decode(ConditionsAndDiseases.self, at: ConditionsAndDiseases.jsonPath)
+    }
+
+    /// Reads every creature, resolving those that are copies.
+    /// - Returns: Creatures grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func creatures() async throws -> [SourceGroup<Creature>] {
+        let templates = try decode(CreatureTemplates.self, at: CreatureTemplates.jsonPath)
+        var configuration = Bestiary.DecodingConfiguration(
+            templates: Dictionary(templates.template.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
+        )
+
+        // Creatures may be copies of those in another bestiary, so each bestiary that needs more creatures is retried
+        // once those that can be decoded have been.
+        var creatures: [Creature] = []
+        var pending = try paths(inIndex: Bestiary.jsonIndexPath, basePath: Bestiary.jsonBasePath)
+        while !pending.isEmpty {
+            let results = try await concurrentMap(pending) { [configuration] path in
+                do {
+                    return try decode(Bestiary.self, at: path, configuration: configuration).creature
+                } catch let error as LoadError where error.underlyingError is Bestiary.UnresolvedCopiesError {
+                    return nil
+                }
+            }
+
+            for creature in results.values.joined() {
+                creatures.append(creature)
+                configuration.creatures[creature.uid] = creature
+            }
+
+            let unresolved = pending.filter { results[$0] == nil }
+            if unresolved.count == pending.count {
+                // Nothing more can be resolved, so decode one again for its error.
+                _ = try decode(Bestiary.self, at: unresolved[0], configuration: configuration)
+            }
+            pending = unresolved
+        }
+
+        return try creatures.groupedBySource(names: sourceNames())
+    }
+
+    /// Reads the rules for senses.
+    /// - Returns: Rules for every sense.
+    /// - Throws: ``LoadError`` if the file can't be read.
+    func senses() async throws -> Senses {
+        try decode(Senses.self, at: Senses.jsonPath)
+    }
+
+    /// Reads the rules for skills.
+    /// - Returns: Rules for every skill.
+    /// - Throws: ``LoadError`` if the file can't be read.
+    func skills() async throws -> Skills {
+        try decode(Skills.self, at: Skills.jsonPath)
+    }
+
+    /// Reads every spell.
+    /// - Returns: Spells grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func spells() async throws -> [SourceGroup<Spell>] {
+        let paths = try paths(inIndex: Spells.jsonIndexPath, basePath: Spells.jsonBasePath)
+        let spells = try await concurrentMap(paths) { path in
+            try decode(Spells.self, at: path).spell
+        }
+
+        return try spells.values.joined().groupedBySource(names: sourceNames())
+    }
+
+    /// Transforms the content of files concurrently.
+    /// - Parameters:
+    ///   - paths: Paths of the files within the 5etools source.
+    ///   - transform: Transforms the path of a file, returning `nil` to leave it out.
+    /// - Returns: Transformed values, by path.
+    /// - Throws: First error thrown by `transform`.
+    private func concurrentMap<Value: Sendable>(
+        _ paths: [String],
+        transform: @escaping @Sendable (String) throws -> Value?,
+    ) async throws -> [String: Value] {
+        try await withThrowingTaskGroup(of: (String, Value?).self) { group in
+            for path in paths {
+                group.addTask { try (path, transform(path)) }
+            }
+
+            return try await group.reduce(into: [:]) { values, result in
+                values[result.0] = result.1
+            }
+        }
+    }
+
+    /// Decodes a file.
+    /// - Parameters:
+    ///   - type: Type to decode.
+    ///   - path: Path of the file within the 5etools source.
+    /// - Returns: Decoded value.
+    /// - Throws: ``LoadError`` if the file can't be read.
+    private func decode<T: Decodable>(_ type: T.Type, at path: String) throws -> T {
+        do {
+            return try JSONDecoder().decode(type, from: Data(contentsOf: directory.appending(path: path)))
+        } catch {
+            throw LoadError(path: path, underlyingError: error)
+        }
+    }
+
+    /// Decodes a file with a configuration.
+    /// - Parameters:
+    ///   - type: Type to decode.
+    ///   - path: Path of the file within the 5etools source.
+    ///   - configuration: Configuration to decode with.
+    /// - Returns: Decoded value.
+    /// - Throws: ``LoadError`` if the file can't be read.
+    private func decode<T: DecodableWithConfiguration>(
+        _ type: T.Type,
+        at path: String,
+        configuration: T.DecodingConfiguration,
+    ) throws -> T {
+        do {
+            let data = try Data(contentsOf: directory.appending(path: path))
+            return try JSONDecoder().decode(type, from: data, configuration: configuration)
+        } catch {
+            throw LoadError(path: path, underlyingError: error)
+        }
+    }
+
+    /// Reads an index of files.
+    /// - Parameters:
+    ///   - indexPath: Path of the index within the 5etools source.
+    ///   - basePath: Path of the directory containing the files.
+    /// - Returns: Paths of the files within the 5etools source.
+    /// - Throws: ``LoadError`` if the index can't be read.
+    private func paths(inIndex indexPath: String, basePath: String) throws -> [String] {
+        try decode(Index.self, at: indexPath).entries.values.sorted().map { "\(basePath)/\($0)" }
+    }
+
+    /// Reads the names of the books and adventures.
+    /// - Returns: Names by source identifier.
+    /// - Throws: ``LoadError`` if either file can't be read.
+    private func sourceNames() throws -> [String: String] {
+        let books = try decode(Books.self, at: Books.jsonPath).book.map { ($0.source, $0.name) }
+        let adventures = try decode(Adventures.self, at: Adventures.jsonPath).adventure.map { ($0.source, $0.name) }
+        return Dictionary(books + adventures, uniquingKeysWith: { first, _ in first })
+    }
+}
