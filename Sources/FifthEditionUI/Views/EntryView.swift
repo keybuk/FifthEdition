@@ -89,6 +89,8 @@ public struct EntryView: View {
                 EntrySpellcasting(spellcasting)
             case let .inset(block):
                 EntryInset(block)
+            case let .insetReadaloud(block):
+                EntryInset(block, edges: .all)
             case let .variant(block):
                 EntryInset(block, title: "Variant")
             case let .variantInner(block):
