@@ -7,14 +7,45 @@
     "—" : {
       "comment" : "Shown in place of an ability modifier or saving throw that a creature does not have."
     },
+    "— %@" : {
+      "comment" : "Who or what a quote is from. The argument is the people quoted, or the work that the quote is taken from."
+    },
+    "— %@, %@" : {
+      "comment" : "Who and what a quote is from. The arguments are the people quoted, and the work that the quote is taken from.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "— %1$@, %2$@"
+          }
+        }
+      }
+    },
     ", " : {
       "comment" : "Separator between the spells that a creature can cast in the same way, in its spellcasting."
     },
     ", %@" : {
       "comment" : "A creature's alignment, placed after its size and type. The argument is the formatted alignment."
     },
+    "“%@" : {
+      "comment" : "First paragraph of a quote with more than one, with an opening quotation mark."
+    },
+    "“%@”" : {
+      "comment" : "Text of a quote with a single paragraph, in quotation marks."
+    },
     "%@" : {
       "comment" : "A formatted value on its own, such as a creature's name or an ability score. The argument is the formatted value."
+    },
+    "%@\n%@" : {
+      "comment" : "Two people that a quote is attributed to, each on their own line.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@\n%2$@"
+          }
+        }
+      }
     },
     "%@ (%@)" : {
       "comment" : "A value followed by another in parentheses: a modifier followed by its passive score or an ability score followed by its modifier, such as a creature's initiative; or the level and school of magic of a spell followed by its subschools of magic. The first argument is the formatted first value. The second argument is the formatted value in parentheses.",
@@ -194,6 +225,9 @@
     },
     "%@." : {
       "comment" : "The heading of a block of entries that runs in to its first paragraph. The argument is the name of the block."
+    },
+    "%@”" : {
+      "comment" : "Last paragraph of a quote with more than one, with a closing quotation mark."
     },
     "%@%@ %@%@" : {
       "comment" : "The line below a creature's name in its stat block. The first argument is the sidekick details, which may be empty. The second argument is the formatted size. The third argument is the formatted type. The fourth argument is the alignment, which may be empty.",
