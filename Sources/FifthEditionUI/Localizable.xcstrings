@@ -343,11 +343,17 @@
     "Mythic Actions" : {
       "comment" : "The heading of the mythic actions in a creature's stat block."
     },
+    "No information available." : {
+      "comment" : "Text displayed for a language that nothing is known about but its name."
+    },
     "None" : {
       "comment" : "Value of the languages stat for a creature that has no languages."
     },
     "Only one legendary action can be used at a time and only at the end of another creature's turn." : {
       "comment" : "Rule for when a creature can take its legendary actions, in a 2014 stat block."
+    },
+    "Origin:" : {
+      "comment" : "Title of the stat of a language giving where it originates."
     },
     "passive Perception %@" : {
       "comment" : "Value of the senses stat in a creature's legacy stat block, for a creature that has no other senses. The argument is the formatted passive Perception score."
@@ -379,6 +385,9 @@
     "Saving Throws" : {
       "comment" : "Title of the saving throws stat in a creature's stat block."
     },
+    "Script:" : {
+      "comment" : "Title of the stat of a language giving the script that it is written in."
+    },
     "See also: %@." : {
       "comment" : "Note after the rules for an action. The argument is a list of the names of other actions to read about."
     },
@@ -400,11 +409,17 @@
     "This action is an optional addition to the game, from the rule %@." : {
       "comment" : "Note after the rules for an action that isn't always part of the game. The argument is the name of the rule that adds it."
     },
+    "This language is a family which includes the following dialects: %@. Creatures that speak different dialects of the same language can communicate with one another." : {
+      "comment" : "Note after the rules for a language that has dialects. The argument is a list of the names of the dialects."
+    },
     "Tools" : {
       "comment" : "Title of the tools stat in a creature's stat block."
     },
     "Traits" : {
       "comment" : "The heading of the traits in a creature's stat block."
+    },
+    "Typical Speakers:" : {
+      "comment" : "Title of the stat of a language giving those who typically speak it."
     },
     "Variant" : {
       "comment" : "The title of the box of a variant, shown before its name or alone when the variant has no name."
