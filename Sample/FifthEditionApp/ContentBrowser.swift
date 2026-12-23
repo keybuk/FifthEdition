@@ -76,6 +76,10 @@ struct ContentBrowser<Content: PublishedContent, Row: View, Detail: View>: View 
                 ContentUnavailableView("No Selection", systemImage: "book")
             }
         }
+        #if os(macOS)
+        // A split view touching the sidebar of the tabs extends beneath it, and insets the detail by its width twice.
+        .padding(.leading, 1)
+        #endif
     }
 
     /// Content selected, or `nil` when none is.
