@@ -98,6 +98,16 @@ public extension Language {
 
 extension Language.Rules: PublishedContent {}
 
+public extension Language.Rules {
+    /// Names of the dialects of the language, in the order that they are displayed.
+    ///
+    /// Dialects are in alphabetical order, whatever the case of their names.
+    var sortedDialects: [String] {
+        // Lowercasing of English game term not localized.
+        dialects.sorted { ($0.lowercased(), $0) < ($1.lowercased(), $1) }
+    }
+}
+
 public extension Language {
     /// Type of language.
     ///

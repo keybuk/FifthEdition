@@ -141,3 +141,23 @@ struct LanguageRulesCodableTests {
         }
     }
 }
+
+struct LanguageRulesSortedDialectsTests {
+    @Test
+    func `sortedDialects is in alphabetical order`() {
+        let rules = Language.Rules(name: "Primordial", source: "PHB", dialects: ["Terran", "Ignan", "Auran", "Aquan"])
+        #expect(rules.sortedDialects == ["Aquan", "Auran", "Ignan", "Terran"])
+    }
+
+    @Test
+    func `sortedDialects ignores case`() {
+        let rules = Language.Rules(name: "Primordial", source: "PHB", dialects: ["Terran", "ignan", "Auran"])
+        #expect(rules.sortedDialects == ["Auran", "ignan", "Terran"])
+    }
+
+    @Test
+    func `sortedDialects is empty for a language without dialects`() {
+        let rules = Language.Rules(name: "Draconic", source: "PHB")
+        #expect(rules.sortedDialects == [])
+    }
+}
