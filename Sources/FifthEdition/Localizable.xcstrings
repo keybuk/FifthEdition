@@ -403,6 +403,9 @@
     "Constant" : {
       "comment" : "Heading for spells that are always in effect."
     },
+    "Core Rule" : {
+      "comment" : "The type of a rule that is a core rule of the game, displayed beneath the name of the rule."
+    },
     "d%@" : {
       "comment" : "A string that describes a die roll. The argument is the value of the die, formatted as a number."
     },
@@ -492,6 +495,9 @@
     },
     "None" : {
       "comment" : "Challenge rating shown for a creature that has none."
+    },
+    "Optional Rule" : {
+      "comment" : "The type of a rule that is an optional rule, displayed beneath the name of the rule."
     },
     "PB" : {
       "comment" : "Abbreviation of Proficiency Bonus, shown in a dice notation that adds the Proficiency Bonus of whoever rolls it."
@@ -620,6 +626,15 @@
     },
     "V" : {
       "comment" : "Abbreviation of the verbal component of a spell."
+    },
+    "Variant Optional Rule" : {
+      "comment" : "The type of a rule that is a variant of an optional rule, displayed beneath the name of the rule."
+    },
+    "Variant Rule" : {
+      "comment" : "The type of a rule that is a variant of a core rule, displayed beneath the name of the rule."
+    },
+    "Variant Variant Rule" : {
+      "comment" : "The type of a rule that is a variant of a variant rule, displayed beneath the name of the rule."
     },
     "varies" : {
       "comment" : "The speed of a creature, or the time taken to activate something, when it varies, in lowercase."
