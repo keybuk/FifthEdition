@@ -22,7 +22,7 @@ data files, following the schema in [5etools-utils](https://github.com/TheGiddyL
 - `Sources/ParseTool`: a command-line tool that decodes data files.
 - `Tests/FifthEditionTests`, `Tests/FifthEditionUITests`: Swift Testing suites mirroring the source layout.
 - `Sample/FifthEditionApp.xcodeproj`: a sample SwiftUI app that browses a 5etools source checkout with FifthEditionUI. It
-  isn't part of `Package.swift`, so `swift build` and CI don't build it: build it in Xcode when changing the API it uses.
+  isn't part of `Package.swift`, so `swift build` doesn't build it: build it in Xcode when changing the API it uses.
   When a new content type has its views, add a tab for it.
 
 Scotty's app Material Plane (a virtual tabletop, `keybuk/MaterialPlane`) is the main consumer. It uses the top-level
@@ -60,8 +60,9 @@ swiftformat .
 swiftformat --lint .
 ```
 
-- Swift tools version 6.3, macOS 15 and iOS 18 minimum. CI only builds for macOS.
+- Swift tools version 6.3, macOS 15 and iOS 18 minimum. CI only runs the tests on macOS.
 - CI runs on a macOS `xcode-27` runner: `swift build`, `swift test` with real data, and `swiftformat --lint .`.
+  Changes to `Sources`, `Sample` or `Package.swift` also build the sample app with Xcode, for macOS and iOS.
   The runner is shared with Material Plane, so CI time is a scarce resource.
 - **Build and run the full test suite on a Mac before pushing, when one is available; otherwise rely on CI.** CI is
   expensive, so get a PR right before pushing rather than pushing a dozen updates to find out. In a cloud session, use
