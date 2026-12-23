@@ -41,7 +41,7 @@ struct ContentView: View {
             }
     }
 
-    /// Tabs for each kind of content, or what to show before there is any.
+    /// Browser of the content, or what to show before there is any.
     @ViewBuilder
     private var content: some View {
         if library.isLoading {
@@ -58,46 +58,7 @@ struct ContentView: View {
                 }
             }
         } else {
-            TabView(selection: $navigation.tab) {
-                Tab("Creatures", systemImage: "pawprint", value: .creatures) {
-                    CreatureBrowser(groups: library.creatures, selection: $navigation.creature)
-                }
-                Tab("Actions", systemImage: "figure.run", value: .actions) {
-                    ActionBrowser(groups: library.actions, selection: $navigation.action)
-                }
-                Tab("Rules", systemImage: "book.closed", value: .rules) {
-                    RuleBrowser(groups: library.rules, selection: $navigation.rule)
-                }
-                Tab("Languages", systemImage: "character.book.closed", value: .languages) {
-                    LanguageBrowser(groups: library.languages, selection: $navigation.language)
-                }
-                // No more than ten tabs can be listed without grouping them.
-                Group {
-                    Tab("Conditions", systemImage: "bandage", value: ContentTab.conditions) {
-                        ConditionBrowser(groups: library.conditions, selection: $navigation.condition)
-                    }
-                    Tab("Diseases", systemImage: "cross.vial", value: ContentTab.diseases) {
-                        DiseaseBrowser(groups: library.diseases, selection: $navigation.disease)
-                    }
-                    Tab("Statuses", systemImage: "heart.text.square", value: ContentTab.statuses) {
-                        StatusBrowser(groups: library.statuses, selection: $navigation.status)
-                    }
-                    Tab("Senses", systemImage: "eye", value: ContentTab.senses) {
-                        SenseBrowser(groups: library.senses, selection: $navigation.sense)
-                    }
-                    Tab("Skills", systemImage: "dice", value: ContentTab.skills) {
-                        SkillBrowser(groups: library.skills, selection: $navigation.skill)
-                    }
-                }
-                Tab("Spells", systemImage: "wand.and.stars", value: .spells) {
-                    SpellBrowser(groups: library.spells, selection: $navigation.spell)
-                }
-                Tab("Tables", systemImage: "tablecells", value: .tables) {
-                    TableBrowser(groups: library.tables, selection: $navigation.table)
-                }
-            }
-            // A tab bar with this many tabs is hidden unless the window is wide.
-            .tabViewStyle(.sidebarAdaptable)
+            ContentBrowser()
         }
     }
 

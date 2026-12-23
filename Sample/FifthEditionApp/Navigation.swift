@@ -24,6 +24,9 @@ final class Navigation {
     /// Identity of the disease selected.
     var disease: UID?
 
+    /// Kind of content selected, or `nil` when none is.
+    var kind: ContentKind? = .creatures
+
     /// Identity of the language selected.
     var language: UID?
 
@@ -42,49 +45,46 @@ final class Navigation {
     /// Identity of the status selected.
     var status: UID?
 
-    /// Tab selected.
-    var tab: ContentTab = .creatures
-
     /// Identity of the table selected.
     var table: UID?
 
-    /// Displays content in the tab for its kind.
+    /// Displays content in the list for its kind.
     /// - Parameter content: Content to display.
     func open(_ content: ReferencedContent) {
         switch content {
         case let .action(rules):
             action = rules.uid
-            tab = .actions
+            kind = .actions
         case let .condition(rules):
             condition = rules.uid
-            tab = .conditions
+            kind = .conditions
         case let .creature(creature):
             self.creature = creature.uid
-            tab = .creatures
+            kind = .creatures
         case let .disease(rules):
             disease = rules.uid
-            tab = .diseases
+            kind = .diseases
         case let .language(rules):
             language = rules.uid
-            tab = .languages
+            kind = .languages
         case let .rule(rule):
             self.rule = rule.uid
-            tab = .rules
+            kind = .rules
         case let .sense(rules):
             sense = rules.uid
-            tab = .senses
+            kind = .senses
         case let .skill(rules):
             skill = rules.uid
-            tab = .skills
+            kind = .skills
         case let .spell(spell):
             self.spell = spell.uid
-            tab = .spells
+            kind = .spells
         case let .status(rules):
             status = rules.uid
-            tab = .statuses
+            kind = .statuses
         case let .table(table):
             self.table = table.uid
-            tab = .tables
+            kind = .tables
         }
     }
 }
