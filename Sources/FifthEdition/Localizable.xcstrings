@@ -442,6 +442,12 @@
     "floor(%@)" : {
       "comment" : "A dice notation rounded down to a whole number. The argument is the formatted notation."
     },
+    "free" : {
+      "comment" : "The time taken by something that takes none, in lowercase."
+    },
+    "Free" : {
+      "comment" : "The time taken by something that takes none, capitalized."
+    },
     "Hit or Miss:" : {
       "comment" : "Label for the effect of an attack whether it hits or misses, from {@hom} markup."
     },
@@ -616,10 +622,10 @@
       "comment" : "Abbreviation of the verbal component of a spell."
     },
     "varies" : {
-      "comment" : "The speed of a creature whose speed varies, in lowercase."
+      "comment" : "The speed of a creature, or the time taken to activate something, when it varies, in lowercase."
     },
     "Varies" : {
-      "comment" : "The speed of a creature whose speed varies, capitalized."
+      "comment" : "The speed of a creature, or the time taken to activate something, when it varies, capitalized."
     },
     "Weapon" : {
       "comment" : "Means of an attack made with a weapon, as in “Melee Weapon Attack:”, from {@atk} markup."

@@ -111,6 +111,10 @@ public extension ActivationTime.FormatStyle {
             }
 
             var attributed = switch (value.unit, number, style.case) {
+            case (.free, _, .capitalized):
+                AttributedString(localized: "Free", bundle: .module, locale: style.locale)
+            case (.free, _, .lowercased):
+                AttributedString(localized: "free", bundle: .module, locale: style.locale)
             case (.action, nil, .capitalized):
                 AttributedString(localized: "Action", bundle: .module, locale: style.locale)
             case (.action, nil, .lowercased):
@@ -169,6 +173,10 @@ public extension ActivationTime.FormatStyle {
                     Duration.seconds(number * 3600)
                         .formatted(.units(allowed: [.hours], width: .wide).locale(style.locale)),
                 )
+            case (.varies, _, .capitalized):
+                AttributedString(localized: "Varies", bundle: .module, locale: style.locale)
+            case (.varies, _, .lowercased):
+                AttributedString(localized: "varies", bundle: .module, locale: style.locale)
             case (.special, _, .capitalized):
                 AttributedString(localized: "Special", bundle: .module, locale: style.locale)
             case (.special, _, .lowercased):
