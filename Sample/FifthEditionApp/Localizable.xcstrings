@@ -4,8 +4,14 @@
     "“%@” can’t be read." : {
       "comment" : "Title of an alert. The argument is the path of a file."
     },
+    "Actions" : {
+      "comment" : "Title of the tab that lists actions."
+    },
     "Creatures" : {
       "comment" : "Title of the tab that lists creatures."
+    },
+    "Languages" : {
+      "comment" : "Title of the tab that lists languages."
     },
     "Loading…" : {
       "comment" : "Shown while the 5etools data is being read."
@@ -19,7 +25,7 @@
     "OK" : {
       "comment" : "Button that dismisses an alert."
     },
-    "Open the 5etools-src directory to browse its creatures and spells." : {
+    "Open the 5etools-src directory to browse its content." : {
       "comment" : "Explains what to open, shown before a directory of 5etools data has been opened."
     },
     "Open…" : {
@@ -27,6 +33,9 @@
     },
     "Page %@" : {
       "comment" : "Page of a book that content is printed on. The argument is a page number or Roman numeral."
+    },
+    "Rules" : {
+      "comment" : "Title of the tab that lists rules."
     },
     "Spells" : {
       "comment" : "Title of the tab that lists spells."

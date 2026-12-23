@@ -9,6 +9,9 @@ import FifthEdition
 
 /// Content that a reference in markup refers to.
 enum ReferencedContent: Equatable, Hashable, Sendable {
+    /// Rules for an action.
+    case action(Action.Rules)
+
     /// Rules for a condition.
     case condition(Condition.Rules)
 
@@ -17,6 +20,12 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
 
     /// Rules for a disease.
     case disease(Disease.Rules)
+
+    /// Rules for a language.
+    case language(Language.Rules)
+
+    /// Rule.
+    case rule(Rule)
 
     /// Rules for a sense.
     case sense(Sense.Rules)
