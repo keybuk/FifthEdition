@@ -13,6 +13,9 @@ import Observation
 @MainActor
 @Observable
 final class Library {
+    /// Rules for actions, grouped by source.
+    private(set) var actions: [SourceGroup<Action.Rules>] = []
+
     /// Rules for conditions, diseases and statuses.
     private(set) var conditionsAndDiseases = ConditionsAndDiseases(condition: [], disease: [], status: [])
 
@@ -21,6 +24,12 @@ final class Library {
 
     /// Whether a directory is being read.
     private(set) var isLoading = false
+
+    /// Rules for languages, grouped by source.
+    private(set) var languages: [SourceGroup<Language.Rules>] = []
+
+    /// Rules, grouped by source.
+    private(set) var rules: [SourceGroup<Rule>] = []
 
     /// Rules for senses.
     private(set) var senses: Senses = []
@@ -40,6 +49,12 @@ final class Library {
         guard case let .content(entity, name, source) = reference else { return nil }
 
         switch entity {
+        // {@action dash|XPHB}
+        case .action:
+            guard let rules = actions.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
+            else { return nil }
+            return .action(rules)
+
         // {@condition prone|XPHB}
         case .condition:
             guard let rules = conditionsAndDiseases.condition.first(named: name, source: source ?? "PHB")
@@ -51,6 +66,12 @@ final class Library {
             guard let rules = conditionsAndDiseases.disease.first(named: name, source: source ?? "DMG")
             else { return nil }
             return .disease(rules)
+
+        // {@language draconic|XPHB}
+        case .language:
+            guard let rules = languages.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
+            else { return nil }
+            return .language(rules)
 
         // {@creature aboleth|XMM}
         case .monster:
@@ -80,6 +101,12 @@ final class Library {
             else { return nil }
             return .status(rules)
 
+        // {@variantrule flanking|DMG}
+        case .variantrule:
+            guard let rule = rules.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
+            else { return nil }
+            return .rule(rule)
+
         default:
             return nil
         }
@@ -103,15 +130,36 @@ final class Library {
         }
 
         let loader = DataLoader(directory: directory)
+        async let actions = loader.actions()
         async let conditionsAndDiseases = loader.conditionsAndDiseases()
         async let creatures = loader.creatures()
+        async let languages = loader.languages()
+        async let rules = loader.rules()
         async let senses = loader.senses()
         async let skills = loader.skills()
         async let spells = loader.spells()
 
         // Nothing is replaced until everything has been read.
-        let content = try await (conditionsAndDiseases, creatures, senses, skills, spells)
-        (self.conditionsAndDiseases, self.creatures, self.senses, self.skills, self.spells) = content
+        let content = try await (
+            actions,
+            conditionsAndDiseases,
+            creatures,
+            languages,
+            rules,
+            senses,
+            skills,
+            spells,
+        )
+        (
+            self.actions,
+            self.conditionsAndDiseases,
+            self.creatures,
+            self.languages,
+            self.rules,
+            self.senses,
+            self.skills,
+            self.spells,
+        ) = content
     }
 }
 

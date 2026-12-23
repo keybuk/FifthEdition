@@ -56,9 +56,12 @@ private struct ReferencePopoverModifier: ViewModifier {
     @ViewBuilder
     private func detail(for content: ReferencedContent) -> some View {
         switch content {
+        case let .action(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
         case let .condition(rules): rulesDetail(RulesEntry(rules))
         case let .creature(creature): button(opening: content, label: CreatureDetail(creature: creature))
         case let .disease(rules): rulesDetail(RulesEntry(rules))
+        case let .language(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
+        case let .rule(rule): button(opening: content, label: RulesDetail(RulesEntry(rule)))
         case let .sense(rules): rulesDetail(RulesEntry(rules))
         case let .skill(rules): rulesDetail(RulesEntry(rules))
         case let .spell(spell): button(opening: content, label: SpellDetail(spell: spell))
@@ -115,8 +118,8 @@ private extension View {
 extension View {
     /// Shows the content of the references tapped in the markup within this view in a popover.
     ///
-    /// Tapping a creature or spell in the popover opens it in the window. References to content that isn't in the
-    /// ``Library`` of the environment are ignored.
+    /// Tapping content that has a tab, such as a creature, in the popover opens it in the window. References to
+    /// content that isn't in the ``Library`` of the environment are ignored.
     /// - Returns: Modified view.
     func referencePopover() -> some View {
         modifier(ReferencePopoverModifier())

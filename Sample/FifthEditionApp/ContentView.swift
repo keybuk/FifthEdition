@@ -47,11 +47,13 @@ struct ContentView: View {
         if library.isLoading {
             ProgressView("Loading…")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else if library.creatures.isEmpty, library.spells.isEmpty {
+        } else if library.actions.isEmpty, library.creatures.isEmpty, library.languages.isEmpty, library.rules.isEmpty,
+                  library.spells.isEmpty
+        {
             ContentUnavailableView {
                 Label("No Data", systemImage: "books.vertical")
             } description: {
-                Text("Open the 5etools-src directory to browse its creatures and spells.")
+                Text("Open the 5etools-src directory to browse its content.")
             } actions: {
                 Button("Open…") {
                     isOpening = true
@@ -61,6 +63,15 @@ struct ContentView: View {
             TabView(selection: $navigation.tab) {
                 Tab("Creatures", systemImage: "pawprint", value: .creatures) {
                     CreatureBrowser(groups: library.creatures, selection: $navigation.creature)
+                }
+                Tab("Actions", systemImage: "figure.run", value: .actions) {
+                    ActionBrowser(groups: library.actions, selection: $navigation.action)
+                }
+                Tab("Rules", systemImage: "book.closed", value: .rules) {
+                    RuleBrowser(groups: library.rules, selection: $navigation.rule)
+                }
+                Tab("Languages", systemImage: "character.book.closed", value: .languages) {
+                    LanguageBrowser(groups: library.languages, selection: $navigation.language)
                 }
                 Tab("Spells", systemImage: "wand.and.stars", value: .spells) {
                     SpellBrowser(groups: library.spells, selection: $navigation.spell)

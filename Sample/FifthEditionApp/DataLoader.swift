@@ -13,6 +13,13 @@ struct DataLoader {
     /// 5etools source directory.
     let directory: URL
 
+    /// Reads the rules for every action.
+    /// - Returns: Rules grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func actions() async throws -> [SourceGroup<Action.Rules>] {
+        try decode(Actions.self, at: Actions.jsonPath).action.groupedBySource(names: sourceNames())
+    }
+
     /// Reads the rules for conditions, diseases and statuses.
     /// - Returns: Rules for every condition, disease and status.
     /// - Throws: ``LoadError`` if the file can't be read.
@@ -56,6 +63,20 @@ struct DataLoader {
         }
 
         return try creatures.groupedBySource(names: sourceNames())
+    }
+
+    /// Reads the rules for every language.
+    /// - Returns: Rules grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func languages() async throws -> [SourceGroup<Language.Rules>] {
+        try decode(Languages.self, at: Languages.jsonPath).language.groupedBySource(names: sourceNames())
+    }
+
+    /// Reads every rule.
+    /// - Returns: Rules grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func rules() async throws -> [SourceGroup<Rule>] {
+        try decode(Rules.self, at: Rules.jsonPath).rule.groupedBySource(names: sourceNames())
     }
 
     /// Reads the rules for senses.
