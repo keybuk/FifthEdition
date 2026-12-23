@@ -379,6 +379,9 @@
     "Saving Throws" : {
       "comment" : "Title of the saving throws stat in a creature's stat block."
     },
+    "See also: %@." : {
+      "comment" : "Note after the rules for an action. The argument is a list of the names of other actions to read about."
+    },
     "Senses" : {
       "comment" : "Title of the senses stat in a creature's stat block."
     },
@@ -393,6 +396,9 @@
     },
     "Temporary Hit Points" : {
       "comment" : "Title of the hit points stat in a creature's legacy stat block, when the creature gains them as Temporary Hit Points."
+    },
+    "This action is an optional addition to the game, from the rule %@." : {
+      "comment" : "Note after the rules for an action that isn't always part of the game. The argument is the name of the rule that adds it."
     },
     "Tools" : {
       "comment" : "Title of the tools stat in a creature's stat block."
