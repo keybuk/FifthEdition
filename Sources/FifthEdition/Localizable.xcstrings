@@ -206,6 +206,17 @@
     "%@-yard" : {
       "comment" : "A distance in yards placed before the shape it measures, such as a cone. The argument is the formatted number of yards."
     },
+    "%@–%@" : {
+      "comment" : "A range of dice roll results in a cell of a table. The arguments are the lowest and highest results of the range, formatted as numbers.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@–%2$@"
+          }
+        }
+      }
+    },
     "%@/day" : {
       "comment" : "Number of times spells can be cast each day. The argument is the formatted number."
     },
