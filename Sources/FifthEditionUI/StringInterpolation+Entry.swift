@@ -38,12 +38,45 @@ public extension LocalizedStringKey.StringInterpolation {
     mutating func appendInterpolation(entry: Entry, style: any MarkupStyle, locale: Locale = .autoupdatingCurrent) {
         appendInterpolation(style.resolve(AttributedString(entry: entry, locale: locale) ?? AttributedString()))
     }
+
+    /// Appends a formatted ``FifthEdition/Entry/Table/Cell/Roll``.
+    ///
+    /// - Parameters:
+    ///   - tableRoll: Value to format.
+    ///   - style: Markup style to display the formatted value in, usually that of the environment.
+    ///   - locale: Locale to format the value in.
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
+    mutating func appendInterpolation(
+        _ tableRoll: Entry.Table.Cell.Roll,
+        style: any MarkupStyle,
+        locale: Locale = .autoupdatingCurrent,
+    ) {
+        appendInterpolation(tableRoll, format: .tableRoll, style: style, locale: locale)
+    }
+
+    /// Appends a ``FifthEdition/Entry/Table/Cell/Roll``, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - tableRoll: Value to format.
+    ///   - format: Format style to use.
+    ///   - style: Markup style to display the formatted value in, usually that of the environment.
+    ///   - locale: Locale to format the value in.
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
+    mutating func appendInterpolation(
+        _ tableRoll: Entry.Table.Cell.Roll,
+        format: Entry.Table.Cell.Roll.FormatStyle,
+        style: any MarkupStyle,
+        locale: Locale = .autoupdatingCurrent,
+    ) {
+        appendInterpolation(style.resolve(format.attributed.locale(locale).format(tableRoll)))
+    }
 }
 
 #Preview {
     VStack(alignment: .leading) {
         Text("\(entry: "The target has the {@condition poisoned} condition.", style: .default)")
         Text("\(entry: .string("{@hit 5} to hit, {@damage 1d8 + 3} slashing damage."), style: .default)")
+        Text("\(Entry.Table.Cell.Roll.range(min: 97, max: 0, pad: true), style: .default)")
     }
     .padding()
 }
