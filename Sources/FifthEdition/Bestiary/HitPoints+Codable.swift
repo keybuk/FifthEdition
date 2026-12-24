@@ -14,7 +14,12 @@ extension HitPoints: Codable {
     }
 
     public init(from decoder: any Decoder) throws {
-        // Value is an object with the formula field parsed into a Dice, or a special object.
+        // Value is an integer, or an object with the formula field parsed into a Dice, or a special object.
+        if let value = try? decoder.singleValueContainer().decode(Int.self) {
+            self = .hp(.fixed(Double(value)))
+            return
+        }
+
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let isTemporary = try container.decodeIfPresent(Bool.self, forKey: .isTemporary) ?? false
         if let special = try container.decodeIfPresent(String.self, forKey: .special) {
@@ -32,6 +37,12 @@ extension HitPoints: Codable {
     }
 
     public func encode(to encoder: any Encoder) throws {
+        if case let .hp(notation, nil, false) = self, notation.isFixed {
+            var container = encoder.singleValueContainer()
+            try container.encode(notation.average)
+            return
+        }
+
         var container = encoder.container(keyedBy: CodingKeys.self)
         let isTemporary: Bool
         switch self {
