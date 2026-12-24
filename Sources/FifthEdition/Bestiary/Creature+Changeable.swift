@@ -48,6 +48,9 @@ extension Creature: Changeable {
                 creature.hitPoints = .other(Int(average.rounded(roundingDown ? .down : .toNearestOrAwayFromZero)),
                                             formula: formula,
                                             isTemporary: isTemporary)
+            case let (.multiplyAverage(scalar, roundingDown), .fixed(value)?):
+                let value = Double(value) * scalar
+                creature.hitPoints = .fixed(Int(value.rounded(roundingDown ? .down : .toNearestOrAwayFromZero)))
             case (.removeAll, _):
                 creature.hitPoints = nil
             case let (.wrapFormula(prefix, suffix), .hp(dice, given, isTemporary)?):
@@ -56,8 +59,9 @@ extension Creature: Changeable {
                                             isTemporary: isTemporary)
             case let (.wrapFormula(prefix, suffix), .other(average, formula, isTemporary)?):
                 creature.hitPoints = .other(average, formula: prefix + formula + suffix, isTemporary: isTemporary)
-            case (.multiplyAverage, .special?), (.multiplyAverage, nil), (.wrapFormula, .special?), (.wrapFormula, nil):
-                // Special hit points have no average or formula to change, as in 5etools.
+            case (.multiplyAverage, .special?), (.multiplyAverage, nil),
+                 (.wrapFormula, .fixed?), (.wrapFormula, .special?), (.wrapFormula, nil):
+                // Special hit points have no average or formula to change, as in 5etools; fixed ones have no formula.
                 break
             }
         }

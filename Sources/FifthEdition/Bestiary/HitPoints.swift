@@ -14,6 +14,8 @@
 /// In the event the formula is not parseable, the average and formula are given in the associated values of
 /// ``other(_:formula:isTemporary:)``.
 ///
+/// Objects have a fixed number of hit points and no formula, given in the associated value of ``fixed(_:)``.
+///
 /// Special rules are given as human-readable text in the associated value of ``special(_:isTemporary:)``.
 ///
 /// The `isTemporary` associated value is `true` when the creature gains these as Temporary Hit Points.
@@ -28,6 +30,9 @@ public enum HitPoints: Equatable, Hashable, Sendable {
 
     /// Hit Points given as a fixed value, with the text of a formula that could not be parsed.
     case other(Int, formula: String, isTemporary: Bool = false)
+
+    /// Hit Points given as a fixed number with no formula, such as those of an object.
+    case fixed(Int)
 
     /// Special rules, given as human-readable text.
     case special(String, isTemporary: Bool = false)
@@ -75,6 +80,16 @@ extension HitPoints: Comparable {
             }
         case let (.other(lhsHp, _, _), .hp(rhsHp, rhsGiven, _)):
             lhsHp < (rhsGiven ?? rhsHp.average)
+        case let (.fixed(lhsHp), .fixed(rhsHp)):
+            lhsHp < rhsHp
+        case let (.hp(lhsHp, lhsGiven, _), .fixed(rhsHp)):
+            (lhsGiven ?? lhsHp.average) <= rhsHp
+        case let (.fixed(lhsHp), .hp(rhsHp, rhsGiven, _)):
+            lhsHp < (rhsGiven ?? rhsHp.average)
+        case let (.other(lhsHp, _, _), .fixed(rhsHp)):
+            lhsHp <= rhsHp
+        case let (.fixed(lhsHp), .other(rhsHp, _, _)):
+            lhsHp < rhsHp
         case let (.special(lhsSpecial, lhsIsTemporary), .special(rhsSpecial, rhsIsTemporary)):
             if lhsSpecial != rhsSpecial {
                 lhsSpecial < rhsSpecial
@@ -92,6 +107,7 @@ public extension HitPoints {
     var isTemporary: Bool {
         switch self {
         case let .hp(_, _, isTemporary), let .other(_, _, isTemporary), let .special(_, isTemporary): isTemporary
+        case .fixed: false
         }
     }
 }
