@@ -136,6 +136,54 @@ struct HazardTypeCodableTests {
     }
 }
 
+struct ItemPropertyCodableTests {
+    @Test(arguments: ItemProperty.tags)
+    func `Tagged item properties`(itemProperty: ItemProperty, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: itemProperty,
+            configuration: .tag,
+        )
+    }
+
+    @Test
+    func `Unknown tag is the name of a property of an item`() throws {
+        try testCodable(
+            json: """
+            "SpideySense"
+            """,
+            value: ItemProperty(rawValue: "SpideySense"),
+            configuration: .tag,
+        )
+    }
+}
+
+struct ItemTypeCodableTests {
+    @Test(arguments: ItemType.tags)
+    func `Tagged item types`(itemType: ItemType, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: itemType,
+            configuration: .tag,
+        )
+    }
+
+    @Test
+    func `Unknown tag is the name of a type of item`() throws {
+        try testCodable(
+            json: """
+            "SpideySense"
+            """,
+            value: ItemType(rawValue: "SpideySense"),
+            configuration: .tag,
+        )
+    }
+}
+
 struct LanguageTagCodableTests {
     @Test(arguments: LanguageTag.allCases)
     func `Language tag`(languageTag: LanguageTag) throws {
