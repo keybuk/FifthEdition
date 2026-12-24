@@ -439,6 +439,16 @@ struct DataTests {
     }
 
     @Test
+    func `Shared item text is all known`() throws {
+        let directory = try #require(Self.directory)
+        let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.jsonPath))
+        let items = try Self.decode(Items.self, at: directory.appending(path: Items.jsonPath))
+        for item in items.item + items.group {
+            #expect(!item.resolvingEntries(using: baseItems.entry).hasReferences, "\(item.uid.string)")
+        }
+    }
+
+    @Test
     func `Item keys are all known`() throws {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(

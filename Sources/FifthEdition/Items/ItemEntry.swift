@@ -22,3 +22,10 @@ public struct ItemEntry: Equatable, Hashable, Sendable {
     /// The text, in which `{{item.resist}}` and the like stand for properties of the item.
     public var entries: [Entry] = []
 }
+
+public extension ItemEntry {
+    /// Identifier used to refer to this text.
+    var uid: UID {
+        UID(name, source: source)
+    }
+}
