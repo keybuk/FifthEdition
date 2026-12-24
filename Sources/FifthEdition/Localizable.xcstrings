@@ -53,6 +53,28 @@
         }
       }
     },
+    "%@ (%@ threat)" : {
+      "comment" : "How dangerous a trap or hazard is, as in 2014 books. The first argument is the kind of danger, such as Simple trap, and the second is how serious the threat is.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@ threat)"
+          }
+        }
+      }
+    },
+    "%@ (%@ Threat)" : {
+      "comment" : "How dangerous a trap or hazard is, with each word capitalized. The first argument is the kind of danger, such as Simple Trap, and the second is how serious the threat is.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@ Threat)"
+          }
+        }
+      }
+    },
     "%@ (%@)" : {
       "comment" : "A value followed by a detail in parentheses, such as hit points and their dice. The first argument is the formatted value. The second argument is the formatted detail.",
       "localizations" : {
@@ -60,6 +82,28 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "%@ (%@, %@ threat)" : {
+      "comment" : "How dangerous a trap or hazard is, as in 2014 books. The first argument is the kind of danger, such as Simple trap, the second is the levels of the characters that it is a threat to, and the third is how serious the threat is.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@, %3$@ threat)"
+          }
+        }
+      }
+    },
+    "%@ (%@, %@ Threat)" : {
+      "comment" : "How dangerous a trap or hazard is, with each word capitalized. The first argument is the kind of danger, such as Simple Trap, the second is the levels of the characters that it is a threat to, and the third is how serious the threat is.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@, %3$@ Threat)"
           }
         }
       }
@@ -77,6 +121,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ %@ (%@)" : {
+      "comment" : "How dangerous a trap or hazard is, as in 2024 books. The first argument is how serious the threat is, the second is the kind of danger, such as Trap, and the third is the levels of the characters that it is a threat to.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ (%3$@)"
           }
         }
       }
@@ -235,6 +290,12 @@
     "%@ spell or a warlock feature that curses" : {
       "comment" : "A prerequisite of knowing a spell, or having a feature that does the same. The argument is the name of the spell, which is hex."
     },
+    "%@ threat" : {
+      "comment" : "How serious a threat is, as in 2014 books. The argument is a word such as deadly."
+    },
+    "%@ Threat" : {
+      "comment" : "How serious a threat is, with each word capitalized. The argument is a word such as Deadly."
+    },
     "%@ Weapon Proficiency" : {
       "comment" : "A prerequisite of proficiency with every weapon of a category. The argument is the category, such as Martial."
     },
@@ -251,6 +312,28 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@ threat" : {
+      "comment" : "How dangerous a trap or hazard is, as in 2014 books. The first argument is the levels of the characters that it is a threat to, and the second is how serious the threat is.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@ threat"
+          }
+        }
+      }
+    },
+    "%@, %@ Threat" : {
+      "comment" : "How dangerous a trap or hazard is, with each word capitalized. The first argument is the levels of the characters that it is a threat to, and the second is how serious the threat is.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@ Threat"
           }
         }
       }
@@ -686,8 +769,30 @@
     "Level %@" : {
       "comment" : "The level of a spell, capitalized. The argument is the formatted number of the level."
     },
+    "level %@–%@" : {
+      "comment" : "Range of levels of the characters that a trap or hazard is a threat to, as in 2014 books. The arguments are the lowest and the highest.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "level %1$@–%2$@"
+          }
+        }
+      }
+    },
     "Level %@+" : {
       "comment" : "The lowest level that a prerequisite needs. The argument is the formatted number of the level."
+    },
+    "Levels %@–%@" : {
+      "comment" : "Range of levels of the characters that a trap or hazard is a threat to, as in 2024 books. The arguments are the lowest and the highest.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Levels %1$@–%2$@"
+          }
+        }
+      }
     },
     "M" : {
       "comment" : "Abbreviation of the material component of a spell."
