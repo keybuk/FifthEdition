@@ -21,7 +21,56 @@ extension KeyedDecodingContainer {
         forKey key: Key,
         configuration: CopyDecodingConfiguration<Content>?,
     ) throws -> [Content] {
-        guard contains(key) else { return [] }
+        let (elements, unresolved) = try decodeCopyElements(Content.self, forKey: key, configuration: configuration)
+        if configuration != nil, unresolved != UnresolvedCopiesError() {
+            throw unresolved
+        }
+        return elements.map(\.content)
+    }
+
+    /// Decodes an array of content, in which some may be copies of others, each followed by its versions.
+    /// - Parameters:
+    ///   - type: Type of the content.
+    ///   - key: Key of the array.
+    ///   - configuration: Configuration that holds templates, and the parents from other files, or `nil` to leave out
+    ///     the copies whose parents aren't in the array, and the copies and versions that apply templates.
+    /// - Returns: The content in order, or an empty array when the key is absent.
+    /// - Throws: ``UnresolvedCopiesError`` when there is a configuration, and a parent is in neither it nor the array,
+    ///   or a template isn't in it; and `DecodingError` when the data is not valid, a copy leads back to itself, or
+    ///   can't make a change.
+    func decodeCopiesAndVersions<Content: VersionDecodable>(
+        _: Content.Type,
+        forKey key: Key,
+        configuration: CopyDecodingConfiguration<Content>?,
+    ) throws -> [Content] {
+        let copies = try decodeCopyElements(Content.self, forKey: key, configuration: configuration)
+        var unresolved = copies.unresolved
+        let contents = try copies.elements.flatMap { content, decoder in
+            try [content] + content.decodeVersions(
+                from: decoder,
+                templates: configuration?.templates ?? [:],
+                unresolved: &unresolved,
+            )
+        }
+        if configuration != nil, unresolved != UnresolvedCopiesError() {
+            throw unresolved
+        }
+        return contents
+    }
+
+    /// Decodes an array of content, in which some may be copies of others, keeping the decoder of each.
+    /// - Parameters:
+    ///   - type: Type of the content.
+    ///   - key: Key of the array.
+    ///   - configuration: Configuration that holds templates, and the parents from other files.
+    /// - Returns: The content in order, with the decoder of each, and an error that lists what is missing.
+    /// - Throws: `DecodingError` when the data is not valid, a copy leads back to itself, or can't make a change.
+    func decodeCopyElements<Content: CopyDecodable>(
+        _: Content.Type,
+        forKey key: Key,
+        configuration: CopyDecodingConfiguration<Content>?,
+    ) throws -> (elements: [(content: Content, decoder: any Decoder)], unresolved: UnresolvedCopiesError) {
+        guard contains(key) else { return ([], UnresolvedCopiesError()) }
 
         // Read the identity and parent of each first, keeping its decoder to decode it once its parent is known.
         var container = try nestedUnkeyedContainer(forKey: key)
@@ -31,11 +80,11 @@ extension KeyedDecodingContainer {
         }
 
         var resolver = CopyResolver(elements: elements, configuration: configuration ?? CopyDecodingConfiguration())
-        let contents = try elements.indices.compactMap { try resolver.content(at: $0) }
-        if configuration != nil, resolver.unresolved != UnresolvedCopiesError() {
-            throw resolver.unresolved
+        let copies: [(content: Content, decoder: any Decoder)] = try elements.indices.compactMap { index in
+            guard let content = try resolver.content(at: index) else { return nil }
+            return (content, elements[index].decoder)
         }
-        return contents
+        return (copies, resolver.unresolved)
     }
 }
 

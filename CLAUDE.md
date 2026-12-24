@@ -344,9 +344,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   `fatalError`s on failure. Their tests include the standard literal test.
 - Decode structured duplicates of a type's entries (background skills and the like, as with creature tags) for indexing,
   but don't format them; the entries are what is shown.
-- Resolve `_copy` while decoding: the caller supplies parents through a `DecodingConfiguration`
-  (`Creature.DecodingConfiguration`, `Bestiary.DecodingConfiguration`), with no store. Decode `_versions` as data;
-  resolving them is separate work.
+- Resolve `_copy` and `_versions` while decoding: the caller supplies parents through a `DecodingConfiguration`
+  (`Creature.DecodingConfiguration`, `Bestiary.DecodingConfiguration`), with no store. Each version follows its content.
 - Which string fields hold markup is decided by what the 5etools JavaScript passes through `render`; fields it inserts
   as raw HTML are plain text.
 
