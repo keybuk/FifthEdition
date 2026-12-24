@@ -11,6 +11,11 @@ import Testing
 
 struct HitPointsCodableTests {
     @Test
+    func `Hit points of a fixed number`() throws {
+        try testCodable(json: "50", value: HitPoints.hp(50))
+    }
+
+    @Test
     func `Hit points encodes formula and calculated average`() throws {
         try testCodable(
             json: """
@@ -227,6 +232,12 @@ struct HitPointsFormatStyleTests {
         let range = try #require(attributed.range(of: "19d12 + 133"))
         #expect(attributed[range].dice == notation)
         #expect(attributed[range].roll == .hitPoints(notation, given: 128))
+    }
+
+    @Test
+    func `hitPoints() formats a fixed number without a formula`() {
+        let formatted = HitPoints.hp(1500).formatted(.hitPoints.locale(Self.locale))
+        #expect(formatted == "1,500")
     }
 
     @Test

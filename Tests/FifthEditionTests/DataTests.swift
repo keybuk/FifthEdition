@@ -747,4 +747,23 @@ struct DataTests {
         )
         #expect(unknownKeys == [])
     }
+
+    @Test
+    func `Decode objects`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Objects.jsonPath)
+        let objects = try Self.decode(Objects.self, at: url)
+        #expect(!objects.object.isEmpty)
+    }
+
+    @Test
+    func `Object keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "object",
+            at: directory.appending(path: Objects.jsonPath),
+            for: Object.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
 }

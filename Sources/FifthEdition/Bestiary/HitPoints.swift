@@ -23,7 +23,7 @@
 /// The text of ``special(_:isTemporary:)`` may contain inline markup, see <doc:Markup>.
 public enum HitPoints: Equatable, Hashable, Sendable {
     /// Hit Points given as a dice formula; `given` is the Hit Points value when it differs from the average of the
-    /// formula.
+    /// formula. A fixed number, such as the Hit Points of an object, is a formula with no dice.
     case hp(Dice, given: Int? = nil, isTemporary: Bool = false)
 
     /// Hit Points given as a fixed value, with the text of a formula that could not be parsed.

@@ -180,6 +180,12 @@
         }
       }
     },
+    "%@ object" : {
+      "comment" : "Size of an object, as in 2014 books. The argument is the size, such as Large."
+    },
+    "%@ Object" : {
+      "comment" : "Size of an object, as in 2024 books. The argument is the size, such as Large."
+    },
     "%@ or Ritual" : {
       "comment" : "The casting times of a spell that can also be cast as a ritual. The argument is the formatted list of casting times."
     },
@@ -304,6 +310,9 @@
     "Condition Immunities" : {
       "comment" : "Title of the condition immunities stat in a creature's legacy stat block."
     },
+    "Condition Immunities:" : {
+      "comment" : "Title of the line that shows the conditions that an object is immune to."
+    },
     "Cost:" : {
       "comment" : "Title of the line that shows the cost of an item."
     },
@@ -319,11 +328,20 @@
     "Damage Immunities" : {
       "comment" : "Title of the damage immunities stat in a creature's legacy stat block."
     },
+    "Damage Immunities:" : {
+      "comment" : "Title of the line that shows the types of damage that an object is immune to."
+    },
     "Damage Resistances" : {
       "comment" : "Title of the damage resistances stat in a creature's legacy stat block."
     },
+    "Damage Resistances:" : {
+      "comment" : "Title of the line that shows the types of damage that an object resists."
+    },
     "Damage Vulnerabilities" : {
       "comment" : "Title of the damage vulnerabilities stat in a creature's legacy stat block."
+    },
+    "Damage Vulnerabilities:" : {
+      "comment" : "Title of the line that shows the types of damage that an object is vulnerable to."
     },
     "Damage:" : {
       "comment" : "Title of the line that shows the damage of a weapon."
@@ -339,6 +357,9 @@
     },
     "Hit Points" : {
       "comment" : "Title of the hit points stat in a creature's legacy stat block."
+    },
+    "Hit Points:" : {
+      "comment" : "Title of the line that shows the hit points of an object."
     },
     "HP" : {
       "comment" : "Title of the hit points stat in a creature's stat block."
@@ -458,6 +479,9 @@
     "Senses" : {
       "comment" : "Title of the senses stat in a creature's stat block."
     },
+    "Senses:" : {
+      "comment" : "Title of the line that shows the senses of an object."
+    },
     "Size:" : {
       "comment" : "Title of the line that shows the size of a species."
     },
@@ -493,6 +517,12 @@
     },
     "Typical Speakers:" : {
       "comment" : "Title of the stat of a language giving those who typically speak it."
+    },
+    "Variable size object" : {
+      "comment" : "Size of an object that may be any size, as in 2014 books."
+    },
+    "Variable Size Object" : {
+      "comment" : "Size of an object that may be any size, as in 2024 books."
     },
     "Variant" : {
       "comment" : "The title of the box of a variant, shown before its name or alone when the variant has no name."

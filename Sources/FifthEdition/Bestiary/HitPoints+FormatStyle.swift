@@ -48,6 +48,8 @@ public extension HitPoints.FormatStyle {
         /// Formats a value, using this style.
         public func format(_ value: HitPoints) -> AttributedString {
             var attributed = switch value {
+            case let .hp(notation, nil, _) where notation.isFixed:
+                notation.average.formatted(.number.attributed.locale(style.locale))
             case let .hp(notation, given, _):
                 // The hit points can be rolled in place of using the average, and have a roll of their own to say so.
                 AttributedString(

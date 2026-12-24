@@ -41,14 +41,21 @@ public struct LegacyCreatureAbilities: View {
     /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
-    /// Creature to display.
-    private let creature: Creature
+    /// Ability scores to display.
+    private let abilities: [Ability: AbilityScore]
 
     /// Creates a view of a creature's abilities.
     ///
     /// - Parameter creature: Creature to display.
     public init(creature: Creature) {
-        self.creature = creature
+        abilities = creature.abilities
+    }
+
+    /// Creates a view of an object's abilities.
+    ///
+    /// - Parameter object: Object to display.
+    public init(object: Object) {
+        abilities = object.abilities
     }
 
     public var body: some View {
@@ -67,8 +74,8 @@ public struct LegacyCreatureAbilities: View {
 
             GridRow {
                 ForEach(Ability.allCases, id: \.self) { ability in
-                    let abilityScore = creature.abilities[ability]
-                    if let abilityScore, let abilityModifier = creature[ability] {
+                    let abilityScore = abilities[ability]
+                    if let abilityScore, let abilityModifier = AbilityModifier(abilityScore) {
                         let roll = MarkupRoll.abilityCheck(ability: ability, score: abilityScore, name: nil)
                         Text(
                             "\(abilityScore, style: markupStyle, locale: locale) (\(abilityModifier, format: .abilityModifier(roll: roll), style: markupStyle, locale: locale))",
@@ -109,6 +116,21 @@ public struct LegacyCreatureAbilities: View {
 
     ScrollView {
         LegacyCreatureAbilities(creature: creature)
+            .tint(.legacyStatBlock)
+            .padding()
+    }
+}
+
+#Preview("Object") {
+    let object = Object(
+        name: "Captain",
+        source: "HB",
+        type: .unknown,
+        abilities: [.strength: 10, .dexterity: 1, .intelligence: 14, .wisdom: 10, .charisma: 16],
+    )
+
+    ScrollView {
+        LegacyCreatureAbilities(object: object)
             .tint(.legacyStatBlock)
             .padding()
     }

@@ -66,6 +66,8 @@ public struct EntryView: View {
             Text("\(entry: entry, style: markupStyle, locale: locale)", bundle: .module)
         } else {
             switch entry {
+            case let .actions(block):
+                EntryBlock(block, depth: .inline)
             case let .section(block):
                 EntryBlock(block, depth: .section)
             case let .entries(block):
@@ -140,6 +142,26 @@ public struct EntryView: View {
                 ])),
             ])),
         )
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    .textSelection(.enabled)
+    .tint(.statBlock)
+    .padding()
+}
+
+#Preview("With Actions") {
+    ScrollView {
+        EntryView([
+            "Before it can be fired, it must be loaded and aimed.",
+            .actions(.init(name: "Bolt", entries: [
+                .attack(.init(
+                    attackType: .ranged,
+                    attackEntries: ["{@hit 6} to hit, range 120/480 ft., one target."],
+                    hitEntries: ["16 ({@damage 3d10}) piercing damage."],
+                )),
+                "It must then be loaded again.",
+            ])),
+        ])
         .frame(maxWidth: .infinity, alignment: .leading)
     }
     .textSelection(.enabled)

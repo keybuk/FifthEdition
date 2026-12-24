@@ -41,14 +41,28 @@ public struct ModernCreatureAbilities: View {
     /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
-    /// Creature to display.
-    private let creature: Creature
+    /// Ability scores to display.
+    private let abilities: [Ability: AbilityScore]
+
+    /// Saving throw modifiers to display.
+    private let savingThrows: [Ability: AbilityModifier]
 
     /// Creates a view of a creature's abilities.
     ///
     /// - Parameter creature: Creature to display.
     public init(creature: Creature) {
-        self.creature = creature
+        abilities = creature.abilities
+        savingThrows = Ability.allCases.reduce(into: [:]) { savingThrows, ability in
+            savingThrows[ability] = creature[savingThrow: ability]
+        }
+    }
+
+    /// Creates a view of an object's abilities.
+    ///
+    /// - Parameter object: Object to display.
+    public init(object: Object) {
+        abilities = object.abilities
+        savingThrows = object.abilities.compactMapValues(AbilityModifier.init)
     }
 
     public var body: some View {
@@ -146,8 +160,8 @@ public struct ModernCreatureAbilities: View {
                 for: ability,
             )
 
-            let abilityScore = creature.abilities[ability]
-            let abilityModifier = creature[ability]
+            let abilityScore = abilities[ability]
+            let abilityModifier = abilityScore.flatMap(AbilityModifier.init)
             let isSpecial = (abilityScore != nil) != (abilityModifier != nil)
 
             cell(
@@ -170,7 +184,7 @@ public struct ModernCreatureAbilities: View {
                 cell(Text("—", bundle: .module), for: ability, isModifier: true)
             }
 
-            if let savingThrow = creature[savingThrow: ability] {
+            if let savingThrow = savingThrows[ability] {
                 let roll = MarkupRoll.savingThrow(ability: ability, modifier: savingThrow, name: nil)
                 cell(
                     Text(
@@ -209,6 +223,21 @@ public struct ModernCreatureAbilities: View {
 
     ScrollView {
         ModernCreatureAbilities(creature: creature)
+            .tint(.statBlock)
+            .padding()
+    }
+}
+
+#Preview("Object") {
+    let object = Object(
+        name: "Captain",
+        source: "HB",
+        type: .unknown,
+        abilities: [.strength: 10, .dexterity: 1, .intelligence: 14, .wisdom: 10, .charisma: 16],
+    )
+
+    ScrollView {
+        ModernCreatureAbilities(object: object)
             .tint(.statBlock)
             .padding()
     }
