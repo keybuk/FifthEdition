@@ -376,7 +376,7 @@
       "comment" : "A distance in yards placed before the shape it measures, such as a cone. The argument is the formatted number of yards."
     },
     "%@–%@" : {
-      "comment" : "A range of dice roll results in a cell of a table. The arguments are the lowest and highest results of the range, formatted as numbers.",
+      "comment" : "A range of numbers, such as the dice roll results in a cell of a table or the cost of a feature. The arguments are the lowest and highest numbers of the range, formatted as numbers.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
