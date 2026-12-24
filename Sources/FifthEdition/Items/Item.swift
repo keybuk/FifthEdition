@@ -84,6 +84,9 @@ public struct Item: Equatable, Hashable, Sendable {
     /// What kind of thing the item is, or `nil` when it isn't given.
     public var classification: Classification?
 
+    /// What a character needs in order to attune to the item, or `nil` when it needs no attunement.
+    public var attunement: Attunement?
+
     // MARK: Entry
 
     /// Description of the item.
