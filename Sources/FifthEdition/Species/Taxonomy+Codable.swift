@@ -22,10 +22,7 @@ extension Taxonomy: Decodable {
     /// - Parameter decoder: Decoder to read data from.
     /// - Throws: `DecodingError` when the data is not valid, or a copy leads back to itself.
     public init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        species = try container.decodeCopiesAndVersions(Species.self, forKey: .species, configuration: nil)
-        subspecies = try container.decodeCopies(Subspecies.self, forKey: .subspecies, configuration: nil)
-        meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
+        try self.init(from: decoder, resolvingWith: nil)
     }
 }
 
@@ -35,21 +32,61 @@ extension Taxonomy: DecodableWithConfiguration {
     ///
     /// - Parameters:
     ///   - decoder: Decoder to read data from.
-    ///   - configuration: Content from other files that may be copied.
-    /// - Throws: ``UnresolvedCopiesError`` when a parent is in neither, and `DecodingError` when the data is not valid,
-    ///   or a copy leads back to itself.
+    ///   - configuration: Content from other files that may be copied, and species that subspecies may belong to.
+    /// - Throws: ``UnresolvedCopiesError`` when a parent, or the species of a subspecies with versions, is in neither,
+    ///   and `DecodingError` when the data is not valid, or a copy leads back to itself.
     public init(from decoder: any Decoder, configuration: DecodingConfiguration) throws {
+        try self.init(from: decoder, resolvingWith: configuration)
+    }
+}
+
+private extension Taxonomy {
+    /// Decodes species, each followed by its versions, resolving copies with parents from among them and the
+    /// configuration.
+    ///
+    /// - Parameters:
+    ///   - decoder: Decoder to read data from.
+    ///   - configuration: Content from other files, or `nil` to leave out the copies whose parents aren't in this one,
+    ///     and the versions of subspecies whose species isn't.
+    /// - Throws: ``UnresolvedCopiesError`` when `configuration` is not `nil` and lacks a parent or species, and
+    ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
+    init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         species = try container.decodeCopiesAndVersions(
             Species.self,
             forKey: .species,
-            configuration: configuration.species,
+            configuration: configuration?.species,
         )
-        subspecies = try container.decodeCopies(
+        let copies = try container.decodeCopyElements(
             Subspecies.self,
             forKey: .subspecies,
-            configuration: configuration.subspecies,
+            configuration: configuration?.subspecies,
         )
+        subspecies = copies.elements.map(\.content)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
+
+        // A version of a subspecies changes the traits of its species as well as its own, so it starts from both.
+        var unresolved = copies.unresolved
+        let speciesByUID = species.reduce(into: configuration?.species.parents ?? [:]) { $0[$1.uid] = $1 }
+        for (subspecies, decoder) in copies.elements where !subspecies.versions.isEmpty {
+            guard let species = speciesByUID[subspecies.species] else {
+                unresolved.uids.insert(subspecies.species)
+                continue
+            }
+
+            let versions = try species.merging(subspecies).decodeVersions(
+                from: decoder,
+                templates: [:],
+                unresolved: &unresolved,
+            )
+            self.species += versions.map { version in
+                var version = version
+                version.versionOf = subspecies.uid
+                return version
+            }
+        }
+        if configuration != nil, unresolved != UnresolvedCopiesError() {
+            throw unresolved
+        }
     }
 }
