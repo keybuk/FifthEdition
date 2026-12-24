@@ -102,6 +102,17 @@
         }
       }
     },
+    "%@ (Prerequisite: %@)" : {
+      "comment" : "The category of a feat, followed by what a character needs in order to choose it. The first argument is the category, such as General Feat. The second argument is the prerequisites.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (Prerequisite: %2$@)"
+          }
+        }
+      }
+    },
     "%@ (ritual)" : {
       "comment" : "The level and school of magic of a spell that can be cast as a ritual, as in 2014 stat blocks. The argument is the formatted level and school."
     },
@@ -361,11 +372,17 @@
     "Passive Perception %@" : {
       "comment" : "Value of the senses stat in a creature's stat block, for a creature that has no other senses. The argument is the formatted passive Perception score."
     },
+    "Prerequisite: %@" : {
+      "comment" : "What a character needs in order to choose a feat or other feature. The argument is the prerequisites."
+    },
     "Proficiency Bonus" : {
       "comment" : "Title of the proficiency bonus stat in a creature's legacy stat block."
     },
     "Reactions" : {
       "comment" : "The heading of the reactions in a creature's stat block."
+    },
+    "Repeatable:" : {
+      "comment" : "Title of the stat that says whether a character can choose a feat more than once."
     },
     "Resistances" : {
       "comment" : "Title of the damage resistances stat in a creature's stat block."
@@ -426,6 +443,9 @@
     },
     "Vulnerabilities" : {
       "comment" : "Title of the damage vulnerabilities stat in a creature's stat block."
+    },
+    "Yes" : {
+      "comment" : "Says that a character can choose a feat more than once, after the title Repeatable."
     }
   },
   "version" : "1.3"
