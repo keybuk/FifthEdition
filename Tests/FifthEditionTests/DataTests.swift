@@ -401,6 +401,37 @@ struct DataTests {
     }
 
     @Test
+    func `Decode items`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Items.jsonPath)
+        let items = try Self.decode(Items.self, at: url)
+        #expect(!items.item.isEmpty)
+        #expect(!items.group.isEmpty)
+    }
+
+    @Test
+    func `Item keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "item",
+            at: directory.appending(path: Items.jsonPath),
+            for: Item.CodingKeys.self,
+        )
+        #expect(unknownKeys == ["_copy"])
+    }
+
+    @Test
+    func `Item group keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "itemGroup",
+            at: directory.appending(path: Items.jsonPath),
+            for: Item.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
     func `Decode senses`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Senses.jsonPath)

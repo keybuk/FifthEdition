@@ -126,8 +126,17 @@ extension Item: Codable {
         case bonusWeaponDamage
         case bonusWeapons = "bonusWeapon"
         case speedChanges = "modifySpeed"
+        case lights = "light"
+        case capacity = "containerCapacity"
+        case dimensions = "barDimensions"
+        case contents = "packContents"
+        case isSoldWhole = "atomicPackContents"
+        case items
+        case hidesItems = "itemsHidden"
         case givesProficiency = "grantsProficiency"
         case givesLanguage = "grantsLanguage"
+        case seeAlsoDecks = "seeAlsoDeck"
+        case seeAlsoVehicles = "seeAlsoVehicle"
         case traits = "miscTags"
         case lootTables
         case entries
@@ -234,8 +243,17 @@ extension Item: Codable {
             bonuses[bonus] = value
         }
         speedChanges = try container.decodeIfPresent(SpeedChanges.self, forKey: .speedChanges)
+        lights = try container.decodeIfPresent([Light].self, forKey: .lights) ?? []
+        capacity = try container.decodeIfPresent(Capacity.self, forKey: .capacity)
+        dimensions = try container.decodeIfPresent(Dimensions.self, forKey: .dimensions)
+        contents = try container.decodeIfPresent([Content].self, forKey: .contents) ?? []
+        isSoldWhole = try container.decodeIfPresent(Bool.self, forKey: .isSoldWhole) ?? false
+        items = try container.decodeUIDsIfPresent(forKey: .items, defaultSource: "DMG")
+        hidesItems = try container.decodeIfPresent(Bool.self, forKey: .hidesItems) ?? false
         givesProficiency = try container.decodeIfPresent(Bool.self, forKey: .givesProficiency) ?? false
         givesLanguage = try container.decodeIfPresent(Bool.self, forKey: .givesLanguage) ?? false
+        seeAlsoDecks = try Set(container.decodeUIDsIfPresent(forKey: .seeAlsoDecks, defaultSource: "DMG"))
+        seeAlsoVehicles = try Set(container.decodeUIDsIfPresent(forKey: .seeAlsoVehicles, defaultSource: "DMG"))
         traits = try container.decodeIfPresent(Set<Trait>.self, forKey: .traits, configuration: .tag) ?? []
         lootTables = try Set(container.decodeUIDsIfPresent(forKey: .lootTables, defaultSource: "DMG"))
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
@@ -324,8 +342,17 @@ extension Item: Codable {
             try bonusContainer.encode(value < 0 ? "\(value)" : "+\(value)", forKey: DynamicCodingKey(bonus.rawValue))
         }
         try container.encodeIfPresent(speedChanges, forKey: .speedChanges)
+        try container.encodeIfPresent(!lights.isEmpty ? lights : nil, forKey: .lights)
+        try container.encodeIfPresent(capacity, forKey: .capacity)
+        try container.encodeIfPresent(dimensions, forKey: .dimensions)
+        try container.encodeIfPresent(!contents.isEmpty ? contents : nil, forKey: .contents)
+        try container.encodeIfPresent(isSoldWhole ? true : nil, forKey: .isSoldWhole)
+        try container.encodeUIDsIfPresent(items, forKey: .items)
+        try container.encodeIfPresent(hidesItems ? true : nil, forKey: .hidesItems)
         try container.encodeIfPresent(givesProficiency ? true : nil, forKey: .givesProficiency)
         try container.encodeIfPresent(givesLanguage ? true : nil, forKey: .givesLanguage)
+        try container.encodeUIDsIfPresent(seeAlsoDecks, forKey: .seeAlsoDecks)
+        try container.encodeUIDsIfPresent(seeAlsoVehicles, forKey: .seeAlsoVehicles)
         try container.encodeIfPresent(!traits.isEmpty ? traits : nil, forKey: .traits, configuration: .tag)
         try container.encodeUIDsIfPresent(lootTables, forKey: .lootTables)
         try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
