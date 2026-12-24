@@ -5,12 +5,11 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
-/// Content that decodes as a copy of other content.
+/// Content that decodes as a copy of other content, one property at a time.
 ///
-/// A container decodes an array of these with ``decodeCopies(_:forKey:configuration:)``, which finds the parent of each
-/// copy, and has the content take the properties it leaves out from the parent before it makes its changes, and then
-/// those of its templates. ``Creature`` has more to its copies, with variables in their text, and decodes them itself.
-protocol CopyDecodable: CopyableContent, Decodable, PublishedContent, Sendable {
+/// The content takes each property it leaves out from its parent, before it makes its changes, and then those of its
+/// templates. ``Creature`` has more to its copies, with variables in their text, and decodes them itself.
+protocol CopyDecodable: CopyResolvable {
     /// Coding keys of the content.
     associatedtype CodingKeys: CaseIterable, CodingKey, Hashable
 
@@ -43,6 +42,27 @@ extension CopyDecodable where Template == Never {
 }
 
 extension CopyDecodable {
+    /// Decodes a copy of other content.
+    /// - Parameters:
+    ///   - decoder: Decoder for the content.
+    ///   - parent: Content that the copy starts from.
+    ///   - templates: Templates by identity, which include every one that the copy applies.
+    /// - Throws: `DecodingError` when the data is not valid, or a change can't be made.
+    init(from decoder: any Decoder, copying parent: Self, templates: [UID: Template]) throws {
+        // {"name": "Dagger of Doom", "source": "HB", "_copy": {"name": "Dagger", "source": "PHB", "_mod": {...}}}
+        let container = try decoder.container(keyedBy: DynamicCodingKey.self)
+        let key = DynamicCodingKey("_copy")
+        let copy = try container.decode(Copy<Self>.self, forKey: key)
+        try self.init(
+            from: decoder,
+            copying: parent,
+            preserving: copy.preserve,
+            changes: container.nestedContainer(keyedBy: Copy<Self>.CodingKeys.self, forKey: key),
+            applying: copy.templates.compactMap { templates[$0] },
+        )
+        copyOf = parent.uid
+    }
+
     /// Decodes content that takes what it leaves out from other content, then makes changes to it.
     /// - Parameters:
     ///   - decoder: Decoder for the content.

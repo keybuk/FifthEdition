@@ -42,17 +42,17 @@ import MemberwiseInit
 /// template, along with anything that copies it.
 ///
 /// To resolve copies of creatures in other bestiaries, and those that apply templates, decode with a
-/// ``DecodingConfiguration`` holding them. When some are missing, decoding throws ``UnresolvedCopiesError``, which
-/// lists every creature and template the bestiary needs and carries its ``meta``, whose dependencies say which
-/// bestiaries hold them. Decode those, then decode again:
+/// ``CopyDecodingConfiguration`` holding them. When some are missing, decoding throws ``UnresolvedCopiesError``, which
+/// lists every creature and template the bestiary needs, and whose sources say which bestiaries hold them. Decode
+/// those, then decode again:
 ///
 /// ```swift
-/// var configuration = Bestiary.DecodingConfiguration()
+/// var configuration = CopyDecodingConfiguration<Creature>()
 /// do {
 ///     bestiary = try decoder.decode(Bestiary.self, from: bestiaryData, configuration: configuration)
-/// } catch let error as Bestiary.UnresolvedCopiesError {
-///     // Use error.meta to find the bestiaries holding error.creatures.
-///     configuration.creatures = ...
+/// } catch let error as UnresolvedCopiesError {
+///     // Use the sources of error.uids to find the bestiaries holding them.
+///     configuration.parents = ...
 ///     configuration.templates = ...
 ///     bestiary = try decoder.decode(Bestiary.self, from: bestiaryData, configuration: configuration)
 /// }
