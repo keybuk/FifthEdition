@@ -22,6 +22,16 @@ extension Homebrew: Codable {
         // TODO: bookData.
         // TODO: class, classFluff, subclass, subclassFluff, classFeature, subclassFeature.
         case spell
+        // TODO: spellFluff.
+        case action
+        // TODO: item, itemGroup, baseitem, itemProperty, itemType, itemEntry, itemTypeAdditionalEntries, itemMastery,
+        // magicvariant, linkedLootTables, itemFluff, background, backgroundFluff, charoption, charoptionFluff.
+        case condition
+        // TODO: conditionFluff.
+        case disease
+        // TODO: diseaseFluff.
+        case status
+        // TODO: statusFluff.
     }
 
     public init(from decoder: any Decoder) throws {
@@ -31,6 +41,10 @@ extension Homebrew: Codable {
         creature = try container.decodeIfPresent([Creature].self, forKey: .creature) ?? []
         book = try container.decodeIfPresent([Book].self, forKey: .book) ?? []
         spell = try container.decodeIfPresent([Spell].self, forKey: .spell) ?? []
+        action = try container.decodeIfPresent([Action.Rules].self, forKey: .action) ?? []
+        condition = try container.decodeIfPresent([Condition.Rules].self, forKey: .condition) ?? []
+        disease = try container.decodeIfPresent([Disease.Rules].self, forKey: .disease) ?? []
+        status = try container.decodeIfPresent([Status.Rules].self, forKey: .status) ?? []
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -40,6 +54,10 @@ extension Homebrew: Codable {
         try container.encodeIfPresent(!creature.isEmpty ? creature : nil, forKey: .creature)
         try container.encodeIfPresent(!book.isEmpty ? book : nil, forKey: .book)
         try container.encodeIfPresent(!spell.isEmpty ? spell : nil, forKey: .spell)
+        try container.encodeIfPresent(!action.isEmpty ? action : nil, forKey: .action)
+        try container.encodeIfPresent(!condition.isEmpty ? condition : nil, forKey: .condition)
+        try container.encodeIfPresent(!disease.isEmpty ? disease : nil, forKey: .disease)
+        try container.encodeIfPresent(!status.isEmpty ? status : nil, forKey: .status)
     }
 }
 
