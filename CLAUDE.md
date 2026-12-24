@@ -417,7 +417,7 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   `Text` (as the creature and spell stat views do), and may append a tag or parenthesized list from another property
   with a localized string ("%@ or Ritual").
 - Name option enums for what varies, with cases that read as the choice (`singular: .named/.counted`,
-  `plural: .internal/.unmarked`, `case: .capitalized/.lowercased`, `number: .cardinal/.ordinal`).
+  `plural: .internal/.unmarked`, `case: .capitalized/.sentence/.lowercased`, `number: .cardinal/.ordinal`).
 - Don't add wrapper format styles or new attribute scopes. Prefer a property on the existing model format style
   (`AbilityModifier.FormatStyle(roll:)`). Attribute keys are top-level in `FifthEditionAttributes`, laid out as the
   existing ones in `Formatting/AttributeScopes.swift` (key enum with `typealias Value` and `static let name` on adjacent
