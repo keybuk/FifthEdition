@@ -55,7 +55,8 @@ extension Object: Codable {
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         size = try Sizes(container.decodeIfPresent(Set<Size>.self, forKey: .size) ?? [])
         creatureType = try container.decodeIfPresent(CreatureTypes.self, forKey: .creatureType)
-        type = try container.decode(ObjectType.self, forKey: .type, configuration: .tag)
+        // A vehicle that is an object has no type.
+        type = try container.decodeIfPresent(ObjectType.self, forKey: .type, configuration: .tag) ?? .unknown
         abilities[.strength] = try container.decodeIfPresent(AbilityScore.self, forKey: .str)
         abilities[.dexterity] = try container.decodeIfPresent(AbilityScore.self, forKey: .dex)
         abilities[.constitution] = try container.decodeIfPresent(AbilityScore.self, forKey: .con)
