@@ -201,6 +201,17 @@
     "%@ regains spent legendary actions at the start of their turn." : {
       "comment" : "Recovery of the legendary actions of a named creature in a 2014 stat block. The argument is the creature's name."
     },
+    "%@, %@" : {
+      "comment" : "Type and rarity of an item. The first argument is the type, and the second is the rarity.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
     "%@, passive Perception %@" : {
       "comment" : "Value of the senses stat in a creature's legacy stat block, for a creature that has senses. The first argument is the formatted list of senses. The second argument is the formatted passive Perception score.",
       "localizations" : {
@@ -279,7 +290,7 @@
       "comment" : "Title of the armor class stat in a creature's legacy stat block."
     },
     "Armor Class:" : {
-      "comment" : "Title of the line that shows the Armor Class of an object."
+      "comment" : "Title of the line that shows the Armor Class of an object, or the Armor Class that armor gives."
     },
     "As a Mythic Encounter" : {
       "comment" : "The heading of how to run a creature as a mythic encounter, in its stat block."
@@ -301,6 +312,9 @@
     },
     "Condition Immunities:" : {
       "comment" : "Title of the line that shows the conditions that an object is immune to."
+    },
+    "Cost:" : {
+      "comment" : "Title of the line that shows the cost of an item."
     },
     "Cost: %@" : {
       "comment" : "What a character spends to use an optional feature. The argument is the cost, such as 2 Sorcery Points."
@@ -328,6 +342,12 @@
     },
     "Damage Vulnerabilities:" : {
       "comment" : "Title of the line that shows the types of damage that an object is vulnerable to."
+    },
+    "Damage:" : {
+      "comment" : "Title of the line that shows the damage of a weapon."
+    },
+    "Dimensions:" : {
+      "comment" : "Title of the line that shows the size of an item."
     },
     "Duration:" : {
       "comment" : "Title of the duration stat of a spell."
@@ -390,6 +410,9 @@
     "Legendary Actions" : {
       "comment" : "The heading of the legendary actions in a creature's stat block."
     },
+    "Mastery:" : {
+      "comment" : "Title of the line that shows the mastery property of a weapon."
+    },
     "MOD" : {
       "comment" : "Heading of the ability modifier column in a creature's ability scores."
     },
@@ -419,6 +442,9 @@
     },
     "Proficiency Bonus" : {
       "comment" : "Title of the proficiency bonus stat in a creature's legacy stat block."
+    },
+    "Properties:" : {
+      "comment" : "Title of the line that shows the properties of a weapon."
     },
     "Reactions" : {
       "comment" : "The heading of the reactions in a creature's stat block."
@@ -489,6 +515,9 @@
     "Traits" : {
       "comment" : "The heading of the traits in a creature's stat block."
     },
+    "Transport:" : {
+      "comment" : "Title of the line that shows the speed and capacity of a mount or a vehicle."
+    },
     "Trigger:" : {
       "comment" : "Title of the line that shows what sets off a trap."
     },
@@ -506,6 +535,9 @@
     },
     "Vulnerabilities" : {
       "comment" : "Title of the damage vulnerabilities stat in a creature's stat block."
+    },
+    "Weight:" : {
+      "comment" : "Title of the line that shows the weight of an item."
     },
     "Yes" : {
       "comment" : "Says that a character can choose a feat more than once, after the title Repeatable."
