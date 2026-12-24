@@ -1,0 +1,104 @@
+//
+//  Spelljammer.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/24/26.
+//
+
+import MemberwiseInit
+
+/// Ship that travels through Wildspace and the Astral Sea.
+///
+/// A spelljammer has a magical chair, called a spelljamming helm, that moves it. Its crew operate its weapons.
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct Spelljammer: Equatable, Hashable, Sendable {
+    // MARK: Name
+
+    /// Name of the spelljammer.
+    public var name: String
+
+    // MARK: Source
+
+    /// Source identifier this spelljammer comes from.
+    public var source: String
+
+    /// Page number in ``source``.
+    public var page: Page?
+
+    /// Whether this spelljammer is present in SRD 5.1
+    public var srd: Reference?
+
+    /// Whether this spelljammer is present in SRD 5.2
+    public var srd52: Reference?
+
+    /// Whether this spelljammer is present in 5e/2014 Basic Rules.
+    public var basicRules: Reference?
+
+    /// Whether this spelljammer is present in 5.5e/2024 Basic Rules
+    public var basicRules2024: Reference?
+
+    /// Whether this spelljammer is from a legacy source.
+    public var isLegacy: Bool = false
+
+    /// Other sources that the spelljammer comes from.
+    public var otherSources: Set<Source> = []
+
+    /// Sources that reference the spelljammer.
+    public var referenceSources: Set<String> = []
+
+    /// Where the spelljammer is reprinted.
+    public var reprintedAs: Set<Reprint> = []
+
+    // MARK: Stats
+
+    /// How long and wide the spelljammer is.
+    public var dimensions: VehicleDimensions?
+
+    /// Where the spelljammer travels.
+    public var terrains: Set<VehicleTerrain> = []
+
+    /// How many creatures the spelljammer carries.
+    public var capacity: VehicleCapacity = .init()
+
+    /// How much cargo the spelljammer carries.
+    public var cargo: VehicleCargo?
+
+    /// How far the spelljammer travels in an hour, for each way that it moves.
+    public var paces: [Movement: VehiclePace] = [:]
+
+    /// Speeds of the spelljammer.
+    public var speeds: Speeds?
+
+    /// How hard the spelljammer is to damage.
+    public var hull: VehicleHull?
+
+    /// What the spelljammer costs.
+    public var cost: Item.Cost?
+
+    // MARK: Entry
+
+    /// Weapons of the spelljammer.
+    public var weapons: [VehicleStation] = []
+
+    // MARK: Media
+
+    /// Whether the spelljammer has a token image.
+    public var hasToken: Bool = false
+
+    /// Token image creator.
+    public var tokenCredit: String?
+
+    /// Whether token image is custom or otherwise unofficial.
+    public var isTokenCustom: Bool = false
+
+    /// Vehicle whose token image this spelljammer uses.
+    public var token: CreatureToken?
+
+    /// Whether there is lore about the spelljammer.
+    public var hasFluff: Bool = false
+
+    /// Whether there are images of the spelljammer.
+    public var hasFluffImages: Bool = false
+}
+
+extension Spelljammer: PublishedContent {}
