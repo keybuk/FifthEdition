@@ -13,10 +13,76 @@ public extension Entry {
     struct StatblockInline: Equatable, Hashable, Sendable {
         /// Content of the statblock.
         public enum Content: Equatable, Hashable, Sendable {
-            /// Creature statblock.
+            /// Rules for an action.
+            case action(Action.Rules)
+
+            /// Background.
+            case background(Background)
+
+            /// Character option.
+            case characterOption(CharacterOption)
+
+            /// Rules for a condition.
+            case condition(Condition.Rules)
+
+            /// Creature.
             case creature(Creature)
 
-            // TODO: other statblock types, such as `spell`, `item` and `object`.
+            /// Rules for a disease.
+            case disease(Disease.Rules)
+
+            /// Feat.
+            case feat(Feat)
+
+            /// Hazard.
+            case hazard(Hazard)
+
+            /// Item.
+            case item(FifthEdition.Item)
+
+            /// Rules for a language.
+            case language(Language.Rules)
+
+            /// Legendary group.
+            case legendaryGroup(LegendaryGroup)
+
+            /// Object.
+            case object(Object)
+
+            /// Optional feature.
+            case optionalFeature(OptionalFeature)
+
+            /// Rule.
+            case rule(Rule)
+
+            /// Rules for a sense.
+            case sense(Sense.Rules)
+
+            /// Rules for a skill.
+            case skill(Skill.Rules)
+
+            /// Species.
+            case species(Species)
+
+            /// Spell.
+            case spell(Spell)
+
+            /// Rules for a status.
+            case status(Status.Rules)
+
+            /// Table.
+            case table(FifthEdition.Table)
+
+            /// Trap.
+            case trap(Trap)
+
+            /// Vehicle.
+            case vehicle(Vehicle)
+
+            /// Vehicle upgrade.
+            case vehicleUpgrade(VehicleUpgrade)
+
+            // TODO: other statblock types, such as `deity`, `recipe` and `reward`.
 
             /// Statblock of any other type, holding only the name of the type.
             case other(String)
@@ -24,7 +90,29 @@ public extension Entry {
             /// Name of the type of content.
             public var statblockType: String {
                 switch self {
+                case .action: "action"
+                case .background: "background"
+                case .characterOption: "charoption"
+                case .condition: "condition"
                 case .creature: "monster"
+                case .disease: "disease"
+                case .feat: "feat"
+                case .hazard: "hazard"
+                case .item: "item"
+                case .language: "language"
+                case .legendaryGroup: "legendaryGroup"
+                case .object: "object"
+                case .optionalFeature: "optionalfeature"
+                case .rule: "variantrule"
+                case .sense: "sense"
+                case .skill: "skill"
+                case .species: "race"
+                case .spell: "spell"
+                case .status: "status"
+                case .table: "table"
+                case .trap: "trap"
+                case .vehicle: "vehicle"
+                case .vehicleUpgrade: "vehicleUpgrade"
                 case let .other(type): type
                 }
             }
