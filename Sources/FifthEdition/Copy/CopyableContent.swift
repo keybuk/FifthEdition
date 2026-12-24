@@ -13,4 +13,7 @@ public protocol CopyableContent {
     /// Property that a copy takes from its parent only when ``Copy/preserve`` holds it, with the coding key of the
     /// property as its raw value.
     associatedtype PreservableProperty: RawRepresentable<String>, CaseIterable, Equatable, Hashable, Sendable
+
+    /// Template that a copy may apply to the content, or `Never` when nothing changes it that way.
+    associatedtype Template: Equatable, Hashable, Sendable = Never
 }

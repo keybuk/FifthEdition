@@ -22,6 +22,11 @@ struct KeyedDecodingContainerCopiesTests {
 
         typealias PreservableProperty = PrintedProperty
 
+        /// Template that adds an entry to a note.
+        struct Template: Equatable, Hashable {
+            var entry: Entry
+        }
+
         var name: String
         var source: String
         var page: Page?
@@ -57,6 +62,10 @@ struct KeyedDecodingContainerCopiesTests {
             page = try container.decodeIfPresent(Page.self, forKey: .page)
             author = try container.decodeIfPresent(String.self, forKey: .author)
             entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
+        }
+
+        mutating func apply(_ template: Template) throws(CopyError) {
+            try entries.apply(ListChange.append([template.entry]))
         }
 
         mutating func change(_ key: CodingKeys, from container: KeyedDecodingContainer<CodingKeys>) throws {
@@ -96,13 +105,16 @@ struct KeyedDecodingContainerCopiesTests {
         }
     }
 
-    static func decode(_ json: String, parents: [Note]? = nil) throws -> [Note] {
+    static func decode(_ json: String, parents: [Note]? = nil, templates: [UID: Note.Template] = [:]) throws -> [Note] {
         let data = Data(#"{"note": [\#(json)]}"#.utf8)
         guard let parents else { return try JSONDecoder().decode(Notes.self, from: data).note }
         return try JSONDecoder().decode(
             Notes.self,
             from: data,
-            configuration: CopyDecodingConfiguration(Dictionary(uniqueKeysWithValues: parents.map { ($0.uid, $0) })),
+            configuration: CopyDecodingConfiguration(
+                Dictionary(uniqueKeysWithValues: parents.map { ($0.uid, $0) }),
+                templates: templates,
+            ),
         ).note
     }
 
@@ -186,6 +198,38 @@ struct KeyedDecodingContainerCopiesTests {
         let json = #"{"name": "Second", "source": "HB", "_copy": {"name": "First", "source": "HB"}}"#
         #expect(try Self.decode(json).isEmpty)
         #expect(throws: UnresolvedCopiesError([Self.parent.uid])) {
+            try Self.decode(json, parents: [])
+        }
+    }
+
+    static let templateJson = #"""
+    {
+        "name": "Second",
+        "source": "HB",
+        "_copy": {
+            "name": "First",
+            "source": "HB",
+            "_mod": {"entries": {"mode": "appendArr", "items": "Three."}},
+            "_templates": [{"name": "Signed", "source": "HB"}]
+        }
+    }
+    """#
+
+    @Test
+    func `Copy applies templates after its changes`() throws {
+        let notes = try Self.decode(
+            Self.templateJson,
+            parents: [Self.parent],
+            templates: [UID("Signed", source: "HB"): Note.Template(entry: "Yours, Volo.")],
+        )
+        #expect(notes.map(\.entries) == [["One.", "Two.", "Three.", "Yours, Volo."]])
+    }
+
+    @Test
+    func `Copy without its template is left out`() throws {
+        let json = "\(Self.parentJson), \(Self.templateJson)"
+        #expect(try Self.decode(json) == [Self.parent])
+        #expect(throws: UnresolvedCopiesError(templates: [UID("Signed", source: "HB")])) {
             try Self.decode(json, parents: [])
         }
     }
