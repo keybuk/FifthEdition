@@ -235,6 +235,13 @@ struct DataLoader {
         try decode(Tables.self, at: Tables.jsonPath).table.groupedBySource(sources())
     }
 
+    /// Reads every vehicle.
+    /// - Returns: Vehicles grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func vehicles() async throws -> [SourceGroup<Vehicle>] {
+        try decode(Vehicles.self, at: Vehicles.jsonPath).vehicle.groupedBySource(sources())
+    }
+
     /// Transforms the content of files concurrently.
     /// - Parameters:
     ///   - paths: Paths of the files within the 5etools source.

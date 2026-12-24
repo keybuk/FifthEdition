@@ -109,6 +109,9 @@
     "Tables" : {
       "comment" : "Title of the list of tables, shown in the sidebar."
     },
+    "Vehicles" : {
+      "comment" : "Title of the list of vehicles, shown in the sidebar."
+    },
     "Weapon Masteries" : {
       "comment" : "Title of the list of weapon masteries, shown in the sidebar."
     }

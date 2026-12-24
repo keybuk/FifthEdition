@@ -71,6 +71,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
 
     /// Table.
     case table(Table)
+
+    /// Vehicle.
+    case vehicle(Vehicle)
 }
 
 extension ReferencedContent: Identifiable {
