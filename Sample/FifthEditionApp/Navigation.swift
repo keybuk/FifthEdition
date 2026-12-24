@@ -113,6 +113,7 @@ final class Navigation {
         case let .spell(spell): ContentLocation(kind: .spells, uid: spell.uid)
         case let .status(rules): ContentLocation(kind: .statuses, uid: rules.uid)
         case let .table(table): ContentLocation(kind: .tables, uid: table.uid)
+        case let .trap(trap): ContentLocation(kind: .traps, uid: trap.uid)
         case let .vehicle(vehicle): ContentLocation(kind: .vehicles, uid: vehicle.uid)
         case let .vehicleUpgrade(vehicleUpgrade): ContentLocation(kind: .vehicleUpgrades, uid: vehicleUpgrade.uid)
         }

@@ -82,6 +82,9 @@ final class Library {
     /// Tables, grouped by source.
     private(set) var tables: [SourceGroup<Table>] = []
 
+    /// Traps, grouped by source.
+    private(set) var traps: [SourceGroup<Trap>] = []
+
     /// Vehicles, grouped by source.
     private(set) var vehicles: [SourceGroup<Vehicle>] = []
 
@@ -111,6 +114,7 @@ final class Library {
             && spells.isEmpty
             && statuses.isEmpty
             && tables.isEmpty
+            && traps.isEmpty
             && vehicles.isEmpty
             && vehicleUpgrades.isEmpty
     }
@@ -139,6 +143,7 @@ final class Library {
             spells.map(\.source),
             statuses.map(\.source),
             tables.map(\.source),
+            traps.map(\.source),
             vehicles.map(\.source),
             vehicleUpgrades.map(\.source),
         ]
@@ -285,6 +290,12 @@ final class Library {
             else { return nil }
             return .table(table)
 
+        // {@trap falling net|XDMG}
+        case .trap:
+            guard let trap = traps.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
+            else { return nil }
+            return .trap(trap)
+
         // {@variantrule flanking|DMG}
         case .variantrule:
             guard let rule = rules.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
@@ -335,6 +346,7 @@ final class Library {
             spells.searchResults(for: searchText, kind: .spells),
             statuses.searchResults(for: searchText, kind: .statuses),
             tables.searchResults(for: searchText, kind: .tables),
+            traps.searchResults(for: searchText, kind: .traps),
             vehicles.searchResults(for: searchText, kind: .vehicles),
             vehicleUpgrades.searchResults(for: searchText, kind: .vehicleUpgrades),
         ]
@@ -381,6 +393,7 @@ final class Library {
         async let spells = loader.spells()
         async let statuses = loader.statuses()
         async let tables = loader.tables()
+        async let traps = loader.traps()
         async let vehicles = loader.vehicles()
         async let vehicleUpgrades = loader.vehicleUpgrades()
 
@@ -408,6 +421,7 @@ final class Library {
             spells,
             statuses,
             tables,
+            traps,
             vehicles,
             vehicleUpgrades,
         )
@@ -434,6 +448,7 @@ final class Library {
             self.spells,
             self.statuses,
             self.tables,
+            self.traps,
             self.vehicles,
             self.vehicleUpgrades,
         ) = content

@@ -72,6 +72,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Table.
     case table(Table)
 
+    /// Trap.
+    case trap(Trap)
+
     /// Vehicle.
     case vehicle(Vehicle)
 

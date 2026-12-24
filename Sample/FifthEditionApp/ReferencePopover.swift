@@ -88,6 +88,7 @@ private struct ReferencePopoverModifier: ViewModifier {
         case let .spell(spell): button(opening: content, label: SpellDetail(spell: spell))
         case let .status(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
         case let .table(table): button(opening: content, label: TableDetail(table: table))
+        case let .trap(trap): button(opening: content, label: TrapDetail(trap: trap))
         case let .vehicle(vehicle): button(opening: content, label: VehicleDetail(vehicle: vehicle))
         case let .vehicleUpgrade(upgrade): button(
                 opening: content,
