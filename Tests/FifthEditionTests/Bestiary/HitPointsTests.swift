@@ -11,6 +11,11 @@ import Testing
 
 struct HitPointsCodableTests {
     @Test
+    func `Hit points of a fixed number`() throws {
+        try testCodable(json: "50", value: HitPoints.fixed(50))
+    }
+
+    @Test
     func `Hit points encodes formula and calculated average`() throws {
         try testCodable(
             json: """
@@ -132,6 +137,11 @@ struct HitPointsComparableTests {
     }
 
     @Test
+    func `fixed(:_) compare by value`() {
+        #expect(HitPoints.fixed(14) < HitPoints.fixed(15))
+    }
+
+    @Test
     func `special(:_) compare by value`() {
         #expect(HitPoints.special("a") < HitPoints.special("b"))
     }
@@ -153,9 +163,12 @@ struct HitPointsComparableTests {
         .other(14, formula: "coin toss"),
         .other(14, formula: "coin toss", isTemporary: true),
         .other(14, formula: "dice roll"),
+        .fixed(14),
+        .fixed(20),
         .hp(.dice(.d6, count: 4) + 10),
         .hp(.dice(.d8, count: 4) + 6),
         .other(24, formula: "coin toss"),
+        .fixed(24),
         .hp(.dice(.d8, count: 4) + 10),
         .special("a"),
         .special("a", isTemporary: true),
@@ -230,6 +243,19 @@ struct HitPointsFormatStyleTests {
     }
 
     @Test
+    func `hitPoints() formats a fixed number without a formula`() {
+        let hitPoints = HitPoints.fixed(1500)
+
+        let formatter = HitPoints.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(hitPoints)
+        #expect(formatted == "1,500")
+
+        let attributed = formatter.attributed.format(hitPoints)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.hitPoints == hitPoints)
+    }
+
+    @Test
     func `hitPoints() formats other`() {
         let hitPoints = HitPoints.other(2, formula: "coin toss")
 
@@ -281,6 +307,11 @@ struct HitPointsIsTemporaryTests {
     func `isTemporary returns other value`(isTemporary: Bool) {
         let hitPoints = HitPoints.other(2, formula: "coin toss", isTemporary: isTemporary)
         #expect(hitPoints.isTemporary == isTemporary)
+    }
+
+    @Test
+    func `isTemporary returns false for fixed`() {
+        #expect(!HitPoints.fixed(50).isTemporary)
     }
 
     @Test(arguments: [false, true])

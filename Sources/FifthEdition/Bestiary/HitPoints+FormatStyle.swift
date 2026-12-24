@@ -59,6 +59,8 @@ public extension HitPoints.FormatStyle {
                 AttributedString(localized: "\(average, format: .number.attributed) (\(formula))",
                                  bundle: .module,
                                  locale: style.locale)
+            case let .fixed(value):
+                value.formatted(.number.attributed.locale(style.locale))
             case let .special(special, _):
                 special.formatted(.markup.attributed.locale(style.locale))
             }

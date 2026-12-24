@@ -88,6 +88,17 @@ struct CreatureChangeableTests {
     }
 
     @Test
+    func `applying(_:) changes fixed hit points, which have no formula to wrap`() throws {
+        var creature = Self.goblin
+        creature.hitPoints = .fixed(7)
+        let changed = try creature.applying(Creature.Change(hitPoints: [
+            .multiplyAverage(by: 0.5, roundingDown: true),
+            .wrapFormula(prefix: "floor((", suffix: ") ÷ 2)"),
+        ]))
+        #expect(changed.hitPoints == .fixed(3))
+    }
+
+    @Test
     func `applying(_:) adds to bonuses`() throws {
         var creature = Self.goblin
         creature.skills = [.stealth: 6, .perception: 2]
