@@ -301,6 +301,11 @@ public extension AttributeScopes {
             public static let name = "Resource"
         }
 
+        public enum ResourceCostAttribute: AttributedStringKey {
+            public typealias Value = ResourceCost
+            public static let name = "ResourceCost"
+        }
+
         public enum RollAttribute: AttributedStringKey {
             public typealias Value = MarkupRoll
             public static let name = "MarkupRoll"
@@ -550,6 +555,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Resource`` that the text was formatted from.
         public let resource: ResourceAttribute
+
+        /// Attribute holding the ``ResourceCost`` that the text was formatted from.
+        public let resourceCost: ResourceCostAttribute
 
         /// Attribute holding the ``MarkupRoll`` that tapping the text rolls.
         public let roll: RollAttribute
