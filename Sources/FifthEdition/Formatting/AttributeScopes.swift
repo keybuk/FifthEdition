@@ -276,6 +276,11 @@ public extension AttributeScopes {
             public static let name = "Item.Cost"
         }
 
+        public enum ItemMasteryAttribute: AttributedStringKey {
+            public typealias Value = ItemMastery
+            public static let name = "ItemMastery"
+        }
+
         public enum ItemPropertyAttribute: AttributedStringKey {
             public typealias Value = ItemProperty
             public static let name = "ItemProperty"
@@ -585,6 +590,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Item/Cost`` that the text was formatted from.
         public let itemCost: ItemCostAttribute
+
+        /// Attribute holding the ``ItemMastery`` that the text was formatted from.
+        public let itemMastery: ItemMasteryAttribute
 
         /// Attribute holding the ``ItemProperty`` that the text was formatted from.
         public let itemProperty: ItemPropertyAttribute
