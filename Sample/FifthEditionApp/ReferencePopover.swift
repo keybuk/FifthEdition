@@ -42,10 +42,11 @@ private struct ReferencePopoverModifier: ViewModifier {
                 }
                 // Without its own identity, content that replaces another starts where that was scrolled to.
                 .id(content)
-                .frame(width: 400)
-                .frame(maxHeight: 480)
+                .frame(idealWidth: 400, maxWidth: 400, maxHeight: 480)
+                #if os(macOS)
                 // Without a fixed size, the popover keeps its height when its content is replaced.
-                .fixedSize(horizontal: false, vertical: true)
+                .fixedSize()
+                #endif
                 .presentationCompactAdaptation(.popover)
             }
     }
