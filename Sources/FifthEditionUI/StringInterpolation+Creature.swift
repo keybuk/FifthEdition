@@ -313,7 +313,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Sizes
 
-    /// Appends a formatted ``FifthEdition/Creature/Sizes``.
+    /// Appends a formatted ``FifthEdition/Sizes``.
     ///
     /// - Parameters:
     ///   - sizes: Value to format.
@@ -321,14 +321,14 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ sizes: Creature.Sizes,
+        _ sizes: Sizes,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(sizes, format: .sizes(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Sizes``, formatted using the specified style.
+    /// Appends a ``FifthEdition/Sizes``, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - sizes: Value to format.
@@ -337,8 +337,8 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ sizes: Creature.Sizes,
-        format: Creature.Sizes.FormatStyle,
+        _ sizes: Sizes,
+        format: Sizes.FormatStyle,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
@@ -636,11 +636,11 @@ public extension LocalizedStringKey.StringInterpolation {
             Text(verbatim: "Sizes")
                 .font(.headline)
                 .padding(.top, 8)
-            let size = Creature.Sizes(.huge)
+            let size = Sizes(.huge)
             Text("\(size, style: .default)")
             Text("\(size, format: .sizes(case: .lowercased), style: .default)")
 
-            let sizes = Creature.Sizes([.small, .medium], note: "depending on age")
+            let sizes = Sizes([.small, .medium], note: "depending on age")
             Text("\(sizes, style: .default)")
             Text("\(sizes, format: .sizes(case: .lowercased), style: .default)")
 

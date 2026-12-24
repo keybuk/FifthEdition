@@ -132,7 +132,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// ## Formatting
     /// ``Sizes/FormatStyle`` formats ``size`` in the representation used in stat blocks:
     /// ```swift
-    /// Creature.Sizes([.medium, .large])
+    /// Sizes([.medium, .large])
     ///     .formatted()
     /// // "Medium or Large"
     /// ```

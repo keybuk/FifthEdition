@@ -62,11 +62,6 @@ public extension AttributeScopes {
                 public static let name = "SidekickLevel"
             }
 
-            public enum SizesAttribute: AttributedStringKey {
-                public typealias Value = Creature.Sizes
-                public static let name = "Creature.Sizes"
-            }
-
             public enum SkillsAttribute: AttributedStringKey {
                 public typealias Value = Creature.Skills
                 public static let name = "Creature.Skills"
@@ -116,9 +111,6 @@ public extension AttributeScopes {
 
             /// Attribute holding the sidekick level that the text was formatted from.
             public let sidekickLevel: SidekickLevelAttribute
-
-            /// Attribute holding the ``Creature/Sizes`` that the text was formatted from.
-            public let sizes: SizesAttribute
 
             /// Attribute holding the ``Creature/Skills`` that the text was formatted from.
             public let skills: SkillsAttribute
@@ -328,6 +320,11 @@ public extension AttributeScopes {
             public static let name = "Size"
         }
 
+        public enum SizesAttribute: AttributedStringKey {
+            public typealias Value = Sizes
+            public static let name = "Sizes"
+        }
+
         public enum SkillAttribute: AttributedStringKey {
             public typealias Value = Skill
             public static let name = "Skill"
@@ -524,6 +521,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Size`` that the text was formatted from.
         public let size: SizeAttribute
+
+        /// Attribute holding the ``Sizes`` that the text was formatted from.
+        public let sizes: SizesAttribute
 
         /// Attribute holding the ``Skill`` that the text was formatted from.
         public let skill: SkillAttribute
