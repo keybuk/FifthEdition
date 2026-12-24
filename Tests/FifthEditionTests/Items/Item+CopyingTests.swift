@@ -1,0 +1,121 @@
+//
+//  Item+CopyingTests.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/24/26.
+//
+
+import Foundation
+import Testing
+@testable import FifthEdition
+
+struct ItemCopyingTests {
+    @Test
+    func `Copy takes what it leaves out and changes the rest`() throws {
+        let json = #"""
+        {
+            "item": [
+                {
+                    "name": "Doombringer (True State)",
+                    "source": "HB",
+                    "dmg1": "2d8",
+                    "bonusWeapon": "+3",
+                    "charges": 5,
+                    "_copy": {
+                        "name": "Doombringer",
+                        "source": "HB",
+                        "_mod": {
+                            "entries": {"mode": "appendArr", "items": "It is hungry."},
+                            "property": {"mode": "appendIfNotExistsArr", "items": ["Evo|AU"]},
+                            "weight": "remove",
+                            "reqAttune": "remove"
+                        }
+                    }
+                },
+                {
+                    "name": "Doombringer",
+                    "source": "HB",
+                    "page": 12,
+                    "type": "M|XPHB",
+                    "sword": true,
+                    "weight": 6,
+                    "reqAttune": true,
+                    "property": ["2H|XPHB"],
+                    "dmg1": "2d6",
+                    "dmgType": "S",
+                    "bonusWeapon": "+1",
+                    "bonusAc": "+1",
+                    "charges": 3,
+                    "recharge": "dawn",
+                    "tier": "major",
+                    "entries": ["It hums."]
+                }
+            ]
+        }
+        """#
+        let items = try JSONDecoder().decode(Items.self, from: Data(json.utf8))
+
+        #expect(items.item.first == Item(
+            name: "Doombringer (True State)",
+            source: "HB",
+            copyOf: "Doombringer|HB",
+            classification: .init(type: Sourced(.meleeWeapon, source: "XPHB"), kinds: [.sword]),
+            damage: .init(roll: .dice(.d8, count: 2), type: .slashing),
+            properties: .init(values: [Sourced(.evolvingItem, source: "AU"), Sourced(.twoHanded, source: "XPHB")]),
+            charges: .init(maximum: 5, recharge: .dawn),
+            bonuses: [.armorClass: 1, .weapons: 3],
+            entries: ["It hums.", "It is hungry."],
+        ))
+    }
+
+    @Test
+    func `Copy that removes only some of a value`() throws {
+        let json = #"""
+        {
+            "item": [
+                {
+                    "name": "Spent Wand",
+                    "source": "HB",
+                    "_copy": {
+                        "name": "Wand",
+                        "source": "HB",
+                        "_mod": {
+                            "recharge": "remove",
+                            "rechargeAmount": "remove"
+                        }
+                    }
+                },
+                {
+                    "name": "Wand",
+                    "source": "HB",
+                    "charges": 7,
+                    "recharge": "dawn",
+                    "rechargeAmount": 1
+                }
+            ]
+        }
+        """#
+        let items = try JSONDecoder().decode(Items.self, from: Data(json.utf8))
+
+        #expect(items.item.first?.charges == Item.Charges(maximum: 7))
+    }
+
+    @Test
+    func `Copy of an item in another file needs its parent`() throws {
+        let json = #"{"item": [{"name": "Shiv", "source": "HB", "_copy": {"name": "Dagger", "source": "PHB"}}]}"#
+        let data = Data(json.utf8)
+        #expect(try JSONDecoder().decode(Items.self, from: data).item == [])
+        #expect(throws: UnresolvedCopiesError.self) {
+            try JSONDecoder().decode(Items.self, from: data, configuration: Items.DecodingConfiguration())
+        }
+
+        let parent = Item(name: "Dagger", source: "PHB", weight: .pounds(1))
+        let items = try JSONDecoder().decode(
+            Items.self,
+            from: data,
+            configuration: Items.DecodingConfiguration(item: .init([parent.uid: parent])),
+        )
+        #expect(items.item.first?.weight == parent.weight)
+        #expect(items.item.first?.copyOf == parent.uid)
+    }
+}
