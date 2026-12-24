@@ -318,6 +318,17 @@
         }
       }
     },
+    "%lld (%lld while motionless)" : {
+      "comment" : "Armor Class of a war machine while it moves, and while it doesn't.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld (%2$lld while motionless)"
+          }
+        }
+      }
+    },
     "%lld %@" : {
       "comment" : "Number of creatures that it takes to operate a vehicle and a note about them, or number of a weapon and its name.",
       "localizations" : {
@@ -340,11 +351,17 @@
         }
       }
     },
+    "%lld ft." : {
+      "comment" : "Speed of a war machine in feet."
+    },
     "%lld legendary action" : {
       "comment" : "Number of legendary actions a creature can take, in a 2014 stat block, when there is one."
     },
     "%lld legendary actions" : {
       "comment" : "Number of legendary actions a creature can take, in a 2014 stat block, when there is more than one."
+    },
+    "%lld Medium creatures" : {
+      "comment" : "How many creatures a war machine has room for."
     },
     "Ability Scores:" : {
       "comment" : "Title of the line that shows the increases to ability scores that a species gives."
@@ -354,6 +371,9 @@
     },
     "AC" : {
       "comment" : "Title of the armor class stat in a creature's stat block."
+    },
+    "Action Stations" : {
+      "comment" : "Title of the section of a war machine that describes the places that its crew can take actions from."
     },
     "Actions" : {
       "comment" : "The heading of the actions in a creature's stat block."
