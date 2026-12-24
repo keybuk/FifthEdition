@@ -266,6 +266,11 @@ public extension AttributeScopes {
             public static let name = "Movement"
         }
 
+        public enum OptionalFeatureTypeAttribute: AttributedStringKey {
+            public typealias Value = OptionalFeatureType
+            public static let name = "OptionalFeatureType"
+        }
+
         public enum PassiveAttribute: AttributedStringKey {
             public typealias Value = Passive
             public static let name = "Passive"
@@ -509,6 +514,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Movement`` that the text was formatted from.
         public let movement: MovementAttribute
+
+        /// Attribute holding the ``OptionalFeatureType`` that the text was formatted from.
+        public let optionalFeatureType: OptionalFeatureTypeAttribute
 
         /// Attribute holding the ``Passive`` that the text was formatted from.
         public let passive: PassiveAttribute
