@@ -298,6 +298,10 @@ struct CreatureAlignmentInitStringsTests {
     ]
 
     static let expectedUnions: [(Set<String>, Creature.Alignment)] = [
+        (["L"], .anyLawful),
+        (["C"], .anyChaotic),
+        (["G"], .anyGood),
+        (["E"], .anyEvil),
         (["L", "NY", "G", "E"], .anyLawful),
         (["C", "NX", "NY", "G", "E"], .anyNonLawful),
         (["C", "NY", "G", "E"], .anyChaotic),
