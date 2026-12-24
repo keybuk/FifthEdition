@@ -1,5 +1,5 @@
 //
-//  ModernCreatureAbilities.swift
+//  ModernAbilities.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 6/9/26.
@@ -8,17 +8,17 @@
 import FifthEdition
 import SwiftUI
 
-/// View displaying a modern Creature's ability scores.
+/// View displaying ability scores in the modern style.
 ///
-/// A ``ModernCreatureAbilities`` view displays a creature's ability scores in the format used within stat blocks in the
-/// books.
+/// A ``ModernAbilities`` view displays the ability scores of a creature or an object in the format used within stat
+/// blocks in the books.
 ///
 /// ## Styling
 /// The names of the six abilities use the active ``tint(_:)`` color, and so do the modifiers, since they are
 /// links. The `statBlock` color can be used to apply the standard coloring to these elements while still using the
 /// primary UI color for the scores for higher contrast on a display:
 /// ```swift
-/// CreatureAbilities(creature: creature)
+/// ModernAbilities(creature: creature)
 ///     .tint(.statBlock)
 /// ```
 ///
@@ -26,7 +26,7 @@ import SwiftUI
 /// ``foregroundStyle(_:)`` at the
 /// same time:
 /// ```swift
-/// ModernCreatureAbilities(creature: creature)
+/// ModernAbilities(creature: creature)
 ///     .foregroundStyle(.tint)
 ///     .tint(.statBlock)
 /// ```
@@ -34,21 +34,35 @@ import SwiftUI
 /// ## Rolls
 /// Each modifier and saving throw has the roll made with it, which the default markup style makes a link. A tap on it
 /// performs the action set with ``SwiftUICore/View/onRoll(perform:)``.
-public struct ModernCreatureAbilities: View {
+public struct ModernAbilities: View {
     /// Locale to format text in.
     @Environment(\.locale) private var locale
 
     /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
-    /// Creature to display.
-    private let creature: Creature
+    /// Ability scores to display.
+    private let abilities: [Ability: AbilityScore]
+
+    /// Saving throw modifiers to display.
+    private let savingThrows: [Ability: AbilityModifier]
 
     /// Creates a view of a creature's abilities.
     ///
     /// - Parameter creature: Creature to display.
     public init(creature: Creature) {
-        self.creature = creature
+        abilities = creature.abilities
+        savingThrows = Ability.allCases.reduce(into: [:]) { savingThrows, ability in
+            savingThrows[ability] = creature[savingThrow: ability]
+        }
+    }
+
+    /// Creates a view of an object's abilities.
+    ///
+    /// - Parameter object: Object to display.
+    public init(object: Object) {
+        abilities = object.abilities
+        savingThrows = object.abilities.compactMapValues(AbilityModifier.init)
     }
 
     public var body: some View {
@@ -146,8 +160,8 @@ public struct ModernCreatureAbilities: View {
                 for: ability,
             )
 
-            let abilityScore = creature.abilities[ability]
-            let abilityModifier = creature[ability]
+            let abilityScore = abilities[ability]
+            let abilityModifier = abilityScore.flatMap(AbilityModifier.init)
             let isSpecial = (abilityScore != nil) != (abilityModifier != nil)
 
             cell(
@@ -170,7 +184,7 @@ public struct ModernCreatureAbilities: View {
                 cell(Text("—", bundle: .module), for: ability, isModifier: true)
             }
 
-            if let savingThrow = creature[savingThrow: ability] {
+            if let savingThrow = savingThrows[ability] {
                 let roll = MarkupRoll.savingThrow(ability: ability, modifier: savingThrow, name: nil)
                 cell(
                     Text(
@@ -208,7 +222,22 @@ public struct ModernCreatureAbilities: View {
     )
 
     ScrollView {
-        ModernCreatureAbilities(creature: creature)
+        ModernAbilities(creature: creature)
+            .tint(.statBlock)
+            .padding()
+    }
+}
+
+#Preview("Object") {
+    let object = Object(
+        name: "Captain",
+        source: "HB",
+        type: .unknown,
+        abilities: [.strength: 10, .dexterity: 1, .intelligence: 14, .wisdom: 10, .charisma: 16],
+    )
+
+    ScrollView {
+        ModernAbilities(object: object)
             .tint(.statBlock)
             .padding()
     }

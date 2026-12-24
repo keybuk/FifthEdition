@@ -106,7 +106,7 @@ public struct ModernCreatureStats: View {
                 Stat("Speed", "\(creature.speeds, style: markupStyle, locale: locale)")
             }
 
-            ModernCreatureAbilities(creature: creature)
+            ModernAbilities(creature: creature)
 
             // Special saving throws and skills are on the line when they are text, and beneath it otherwise.
             if let special = creature.savingThrows.special {
