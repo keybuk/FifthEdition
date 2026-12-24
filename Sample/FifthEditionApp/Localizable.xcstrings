@@ -7,6 +7,9 @@
     "Actions" : {
       "comment" : "Title of the list of actions, shown in the sidebar."
     },
+    "Back" : {
+      "comment" : "Toolbar button that displays the content that was displayed before."
+    },
     "Conditions" : {
       "comment" : "Title of the list of conditions, shown in the sidebar."
     },
@@ -21,6 +24,9 @@
     },
     "Filter Sources" : {
       "comment" : "Toolbar button that shows the sources whose content can be listed."
+    },
+    "Forward" : {
+      "comment" : "Toolbar button that displays the content that was displayed before going back."
     },
     "Hide All" : {
       "comment" : "Button that hides the content of every source."
