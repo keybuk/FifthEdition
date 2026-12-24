@@ -461,13 +461,10 @@ struct DataTests {
     func `Decode species`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Taxonomy.jsonPath)
-        // One subspecies is a copy, which has no species until it is resolved.
-        var json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
-        let subspecies = try #require(json["subrace"] as? [[String: Any]])
-        json["subrace"] = subspecies.filter { $0["_copy"] == nil }
         let taxonomy = try JSONDecoder().decode(
             Taxonomy.self,
-            from: JSONSerialization.data(withJSONObject: json),
+            from: Data(contentsOf: url),
+            configuration: Taxonomy.DecodingConfiguration(),
         )
         #expect(!taxonomy.species.isEmpty)
         #expect(!taxonomy.subspecies.isEmpty)
@@ -481,8 +478,8 @@ struct DataTests {
             at: directory.appending(path: Taxonomy.jsonPath),
             for: Species.CodingKeys.self,
         )
-        // Copies and versions aren't resolved yet, and sounds aren't decoded.
-        #expect(unknownKeys == ["_copy", "_versions", "soundClip"])
+        // Versions aren't resolved yet, and sounds aren't decoded.
+        #expect(unknownKeys == ["_versions", "soundClip"])
     }
 
     @Test
@@ -493,8 +490,8 @@ struct DataTests {
             at: directory.appending(path: Taxonomy.jsonPath),
             for: Subspecies.CodingKeys.self,
         )
-        // Copies and versions aren't resolved yet, and sounds aren't decoded.
-        #expect(unknownKeys == ["_copy", "_versions", "soundClip"])
+        // Versions aren't resolved yet, and sounds aren't decoded.
+        #expect(unknownKeys == ["_versions", "soundClip"])
     }
 
     @Test

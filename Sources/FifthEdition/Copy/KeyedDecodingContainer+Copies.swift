@@ -108,11 +108,12 @@ private struct CopyElement<Content: CopyResolvable> {
 
     /// Reads the identity and parent of content.
     /// - Parameter decoder: Decoder for the content.
-    /// - Throws: `DecodingError` when the content has no name or source, or its ``Copy`` is not valid.
+    /// - Throws: `DecodingError` when the content has no source, or its ``Copy`` is not valid.
     init(decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        // Some subspecies have no name of their own, and nothing copies those.
         uid = try UID(
-            container.decode(String.self, forKey: .name),
+            container.decodeIfPresent(String.self, forKey: .name) ?? "",
             source: container.decode(String.self, forKey: .source),
         )
         copy = try container.decodeIfPresent(Copy<Content>.self, forKey: .copy)

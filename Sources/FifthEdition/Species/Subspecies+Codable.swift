@@ -8,7 +8,7 @@
 import Foundation
 
 extension Subspecies: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case alias
         case source
@@ -62,15 +62,25 @@ extension Subspecies: Codable {
         case speciesName = "raceName"
         case speciesSource = "raceSource"
         case replacedProperties = "overwrite"
-        // TODO: _copy.
+        case copy = "_copy"
     }
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        species = try UID(
-            container.decode(String.self, forKey: .speciesName),
-            source: container.decode(String.self, forKey: .speciesSource),
-        )
+        let speciesName = try container.decodeIfPresent(String.self, forKey: .speciesName)
+        let speciesSource = try container.decodeIfPresent(String.self, forKey: .speciesSource)
+        if let speciesName, let speciesSource {
+            species = UID(speciesName, source: speciesSource)
+        } else if container.contains(.copy) {
+            // A copy takes the species of its parent, once decoded.
+            species = UID("", source: "")
+        } else {
+            throw DecodingError.keyNotFound(CodingKeys.speciesName, .init(
+                codingPath: container.codingPath,
+                debugDescription: "Subspecies has no species",
+            ))
+        }
+
         name = try container.decodeIfPresent(String.self, forKey: .name) ?? species.name
         alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
         source = try container.decode(String.self, forKey: .source)

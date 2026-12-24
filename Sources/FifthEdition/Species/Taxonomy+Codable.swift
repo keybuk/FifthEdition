@@ -5,10 +5,36 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
+
 extension Taxonomy {
     enum CodingKeys: String, CodingKey {
         case species = "race"
         case subspecies = "subrace"
         case meta = "_meta"
+    }
+}
+
+extension Taxonomy: CopyDecodableContainer {
+    /// Decodes a container, resolving copies with parents from the container and the configuration.
+    /// - Parameters:
+    ///   - decoder: Decoder to read data from.
+    ///   - configuration: Content from other files that may be copied, or `nil` to leave out the copies whose parents
+    ///     aren't in the container.
+    /// - Throws: ``UnresolvedCopiesError`` when `configuration` is not `nil` and lacks a parent, and `DecodingError`
+    ///   when the data is not valid, or a copy leads back to itself.
+    init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        species = try container.decodeCopies(
+            Species.self,
+            forKey: .species,
+            configuration: configuration?.species,
+        )
+        subspecies = try container.decodeCopies(
+            Subspecies.self,
+            forKey: .subspecies,
+            configuration: configuration?.subspecies,
+        )
+        meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
     }
 }

@@ -22,8 +22,14 @@ import MemberwiseInit
 /// let taxonomyData = try Data(contentsOf: taxonomyURL)
 /// let taxonomy = try decoder.decode(Taxonomy.self, from: taxonomyData)
 /// ```
+///
+/// ## Copies
+/// A species or subspecies may be a ``Copy`` of another, its parent. Decoding resolves each copy whose parent is in
+/// the same file, and leaves out any whose parent is not. To resolve those too, decode with a
+/// ``DecodingConfiguration`` that holds the parents; decoding then throws ``UnresolvedCopiesError`` when one is
+/// missing.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Taxonomy: Codable, Equatable, Hashable, Sendable {
+public struct Taxonomy: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/races.json"
 
