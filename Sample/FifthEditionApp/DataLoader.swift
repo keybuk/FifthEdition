@@ -242,6 +242,13 @@ struct DataLoader {
         try decode(Vehicles.self, at: Vehicles.jsonPath).vehicle.groupedBySource(sources())
     }
 
+    /// Reads every upgrade for vehicles.
+    /// - Returns: Vehicle upgrades grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func vehicleUpgrades() async throws -> [SourceGroup<VehicleUpgrade>] {
+        try decode(Vehicles.self, at: Vehicles.jsonPath).upgrade.groupedBySource(sources())
+    }
+
     /// Transforms the content of files concurrently.
     /// - Parameters:
     ///   - paths: Paths of the files within the 5etools source.

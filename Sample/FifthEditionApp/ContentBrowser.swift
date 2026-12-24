@@ -32,6 +32,7 @@ struct ContentBrowser: View {
         .itemMasteries,
         .objects,
         .vehicles,
+        .vehicleUpgrades,
         .actions,
         .rules,
         .languages,
@@ -156,6 +157,10 @@ struct ContentBrowser: View {
             ContentList(groups: library.tables, selection: $navigation.selection[.tables]) { ContentRow($0) }
         case .content(.vehicles):
             ContentList(groups: library.vehicles, selection: $navigation.selection[.vehicles]) { ContentRow($0) }
+        case .content(.vehicleUpgrades):
+            ContentList(groups: library.vehicleUpgrades, selection: $navigation.selection[.vehicleUpgrades]) {
+                ContentRow($0)
+            }
         case .searchResults:
             ContentList(
                 groups: library.searchResults(for: navigation.searchText),
@@ -259,6 +264,10 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.tables, selection: location?.uid) { TableDetail(table: $0) }
         case .vehicles:
             ContentDetail(groups: library.vehicles, selection: location?.uid) { VehicleDetail(vehicle: $0) }
+        case .vehicleUpgrades:
+            ContentDetail(groups: library.vehicleUpgrades, selection: location?.uid) {
+                VehicleUpgradeDetail(vehicleUpgrade: $0)
+            }
         case nil:
             ContentUnavailableView("No Selection", systemImage: "book")
         }
