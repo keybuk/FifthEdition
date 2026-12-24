@@ -120,6 +120,27 @@ public struct Item: Equatable, Hashable, Sendable {
     /// Charges that the item spends, or `nil` when it has none.
     public var charges: Charges?
 
+    /// Bonuses that the item gives.
+    public var bonuses: [Bonus: Int] = [:]
+
+    /// Ability scores that the item changes, or `nil` when it changes none.
+    public var abilityScores: AbilityScores?
+
+    /// Speeds that the item changes, or `nil` when it changes none.
+    public var speedChanges: SpeedChanges?
+
+    /// Types of damage that the item gives resistance to.
+    public var damageResistances: Set<Susceptible> = []
+
+    /// Types of damage that the item gives immunity to.
+    public var damageImmunities: Set<Susceptible> = []
+
+    /// Types of damage that the item gives vulnerability to.
+    public var damageVulnerabilities: Set<Susceptible> = []
+
+    /// Conditions that the item gives immunity to.
+    public var conditionImmunities: Set<Susceptible> = []
+
     // MARK: Entry
 
     /// Description of the item.
