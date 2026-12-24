@@ -309,7 +309,7 @@ struct CreatureCodableTests {
                                                         tags: [Tag("attacker")],
                                                         isHidden: true),
                             size: Sizes(.small),
-                            type: Creature.Types(.monstrosity)),
+                            type: CreatureTypes(.monstrosity)),
         )
     }
 
@@ -413,7 +413,7 @@ struct CreatureCodableTests {
             value: Creature(name: "Gremlin",
                             source: "XMM",
                             size: Sizes([.small, .medium]),
-                            type: Creature.Types(.monstrosity)),
+                            type: CreatureTypes(.monstrosity)),
         )
     }
 
@@ -452,7 +452,7 @@ struct CreatureCodableTests {
                             source: "XMM",
                             size: Sizes(.small,
                                         note: "or larger"),
-                            type: Creature.Types(.monstrosity)),
+                            type: CreatureTypes(.monstrosity)),
         )
     }
 
@@ -479,7 +479,7 @@ struct CreatureCodableTests {
             value: Creature(name: "Gremlin",
                             source: "XMM",
                             size: Sizes(.small),
-                            type: Creature.Types([.fiend, .monstrosity])),
+                            type: CreatureTypes([.fiend, .monstrosity])),
         )
     }
 
@@ -504,8 +504,8 @@ struct CreatureCodableTests {
             value: Creature(name: "Gremlin",
                             source: "XMM",
                             size: Sizes(.small),
-                            type: Creature.Types(.monstrosity,
-                                                 tags: [Tag("mogwai")])),
+                            type: CreatureTypes(.monstrosity,
+                                                tags: [Tag("mogwai")])),
         )
     }
 
@@ -528,8 +528,8 @@ struct CreatureCodableTests {
             value: Creature(name: "Gremlin",
                             source: "XMM",
                             size: Sizes(.small),
-                            type: Creature.Types(.fiend,
-                                                 note: "only when hungry")),
+                            type: CreatureTypes(.fiend,
+                                                note: "only when hungry")),
         )
     }
 
@@ -553,9 +553,9 @@ struct CreatureCodableTests {
             value: Creature(name: "Bear Form",
                             source: "XPHB",
                             size: Sizes(.large),
-                            type: Creature.Types(.special,
-                                                 isHidden: true,
-                                                 typeNote: "(Your Creature Type Doesn't Change)")),
+                            type: CreatureTypes(.special,
+                                                isHidden: true,
+                                                typeNote: "(Your Creature Type Doesn't Change)")),
         )
     }
 
@@ -572,7 +572,7 @@ struct CreatureCodableTests {
             """,
             value: Creature(name: "Dusk Elf",
                             source: "XPHB",
-                            type: Creature.Types(.humanoid, typeNote: "(or the type of its ancestor)")),
+                            type: CreatureTypes(.humanoid, typeNote: "(or the type of its ancestor)")),
         )
     }
 
@@ -598,7 +598,7 @@ struct CreatureCodableTests {
                             sidekick: Creature.Sidekick(level: 2,
                                                         type: .expert),
                             size: Sizes(.small),
-                            type: Creature.Types(.monstrosity)),
+                            type: CreatureTypes(.monstrosity)),
         )
     }
 
@@ -620,7 +620,7 @@ struct CreatureCodableTests {
                             source: "XMM",
                             sidekick: Creature.Sidekick(level: 2),
                             size: Sizes(.small),
-                            type: Creature.Types(.monstrosity)),
+                            type: CreatureTypes(.monstrosity)),
         )
     }
 
@@ -645,7 +645,7 @@ struct CreatureCodableTests {
             value: Creature(name: "Gremlin",
                             source: "XMM",
                             size: Sizes(.small),
-                            type: Creature.Types(.monstrosity),
+                            type: CreatureTypes(.monstrosity),
                             alignment: Creature.Alignments([.chaoticEvil], prefix: "Typically ")),
         )
     }
@@ -668,7 +668,7 @@ struct CreatureCodableTests {
             value: Creature(name: "Gremlin",
                             source: "XMM",
                             size: Sizes(.small),
-                            type: Creature.Types(.monstrosity),
+                            type: CreatureTypes(.monstrosity),
                             challenge: Creature.Challenge(.cr(5),
                                                           proficiencyBonus: .bonus(2))),
         )
@@ -691,7 +691,7 @@ struct CreatureCodableTests {
             value: Creature(name: "Gremlin",
                             source: "XMM",
                             size: Sizes(.small),
-                            type: Creature.Types(.monstrosity),
+                            type: CreatureTypes(.monstrosity),
                             challenge: Creature.Challenge(proficiencyBonus: .bonus(2))),
         )
     }

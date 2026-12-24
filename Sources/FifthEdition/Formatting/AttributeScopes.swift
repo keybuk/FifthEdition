@@ -72,11 +72,6 @@ public extension AttributeScopes {
                 public static let name = "Creature.Tools"
             }
 
-            public enum TypesAttribute: AttributedStringKey {
-                public typealias Value = Creature.Types
-                public static let name = "Creature.Types"
-            }
-
             /// Attribute holding the ``Creature/Alignment`` that the text was formatted from.
             public let alignment: AlignmentAttribute
 
@@ -112,9 +107,6 @@ public extension AttributeScopes {
 
             /// Attribute holding the ``Creature/Tools`` that the text was formatted from.
             public let tools: ToolsAttribute
-
-            /// Attribute holding the ``Creature/Types`` that the text was formatted from.
-            public let types: TypesAttribute
         }
 
         public enum AbilityAttribute: AttributedStringKey {
@@ -165,6 +157,11 @@ public extension AttributeScopes {
         public enum CreatureTypeAttribute: AttributedStringKey {
             public typealias Value = CreatureType
             public static let name = "CreatureType"
+        }
+
+        public enum CreatureTypesAttribute: AttributedStringKey {
+            public typealias Value = CreatureTypes
+            public static let name = "CreatureTypes"
         }
 
         public enum DamageAttribute: AttributedStringKey {
@@ -431,6 +428,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``CreatureType`` that the text was formatted from.
         public let creatureType: CreatureTypeAttribute
+
+        /// Attribute holding the ``CreatureTypes`` that the text was formatted from.
+        public let creatureTypes: CreatureTypesAttribute
 
         /// Attribute holding the ``Damage`` that the text was formatted from.
         public let damage: DamageAttribute

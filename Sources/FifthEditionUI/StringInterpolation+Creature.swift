@@ -415,7 +415,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Types
 
-    /// Appends a formatted ``FifthEdition/Creature/Types``.
+    /// Appends a formatted ``FifthEdition/CreatureTypes``.
     ///
     /// - Parameters:
     ///   - types: Value to format.
@@ -423,14 +423,14 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ types: Creature.Types,
+        _ types: CreatureTypes,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
-        appendInterpolation(types, format: .types(), style: style, locale: locale)
+        appendInterpolation(types, format: .creatureTypes(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Types``, formatted using the specified style.
+    /// Appends a ``FifthEdition/CreatureTypes``, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - types: Value to format.
@@ -439,8 +439,8 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ types: Creature.Types,
-        format: Creature.Types.FormatStyle,
+        _ types: CreatureTypes,
+        format: CreatureTypes.FormatStyle,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
@@ -725,22 +725,22 @@ public extension LocalizedStringKey.StringInterpolation {
             Text(verbatim: "Types")
                 .font(.headline)
                 .padding(.top, 8)
-            let type = Creature.Types(.aberration)
+            let type = CreatureTypes(.aberration)
             Text("\(type, style: .default)")
-            Text("\(type, format: .types(case: .lowercased), style: .default)")
+            Text("\(type, format: .creatureTypes(case: .lowercased), style: .default)")
 
-            let types = Creature.Types([.fiend, .monstrosity], note: "depending on time of day")
+            let types = CreatureTypes([.fiend, .monstrosity], note: "depending on time of day")
             Text("\(types, style: .default)")
-            Text("\(types, format: .types(case: .lowercased), style: .default)")
+            Text("\(types, format: .creatureTypes(case: .lowercased), style: .default)")
 
-            let typeTag = Creature.Types(.dragon, tags: ["chromatic"])
+            let typeTag = CreatureTypes(.dragon, tags: ["chromatic"])
             Text("\(typeTag, style: .default)")
-            Text("\(typeTag, format: .types(case: .lowercased), style: .default)")
+            Text("\(typeTag, format: .creatureTypes(case: .lowercased), style: .default)")
 
-            let typeSwarm = Creature.Types(.beast, swarmSize: .tiny)
+            let typeSwarm = CreatureTypes(.beast, swarmSize: .tiny)
             Text("\(typeSwarm, style: .default)")
-            Text("\(typeSwarm, format: .types(case: .lowercased), style: .default)")
-            Text("\(typeSwarm, format: .types(case: .lowercased, size: .lowercased), style: .default)")
+            Text("\(typeSwarm, format: .creatureTypes(case: .lowercased), style: .default)")
+            Text("\(typeSwarm, format: .creatureTypes(case: .lowercased, size: .lowercased), style: .default)")
         }
     }
     .padding()

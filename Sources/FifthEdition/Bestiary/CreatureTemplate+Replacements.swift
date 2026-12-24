@@ -16,7 +16,7 @@ public extension CreatureTemplate {
     /// ```swift
     /// let replacements = CreatureTemplate.Replacements(
     ///     size: [.medium],
-    ///     type: Creature.Types(.humanoid, tags: ["aarakocra"]),
+    ///     type: CreatureTypes(.humanoid, tags: ["aarakocra"]),
     ///     speeds: [.walk: [30], .fly: [50]],
     /// )
     /// ```
@@ -26,7 +26,7 @@ public extension CreatureTemplate {
         public var size: Set<Size>?
 
         /// Type of the creature.
-        public var type: Creature.Types?
+        public var type: CreatureTypes?
 
         /// Speeds of the creature.
         public var speeds: Speeds?
