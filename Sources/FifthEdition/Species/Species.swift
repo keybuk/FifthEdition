@@ -9,7 +9,8 @@ import MemberwiseInit
 
 /// Species of a character.
 ///
-/// Also known as a race in the 2014 books. A species may have ``Subspecies``.
+/// Also known as a race in the 2014 books. A species with ``Subspecies`` is only part of what a character gains; use
+/// ``merging(_:)`` for the whole.
 ///
 /// ## Parsing
 /// The collection of species in the 5etools data is obtained by parsing ``Taxonomy`` and iterating the
