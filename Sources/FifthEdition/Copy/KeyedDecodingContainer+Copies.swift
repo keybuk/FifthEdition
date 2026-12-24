@@ -92,8 +92,6 @@ extension KeyedDecodingContainer {
 private struct CopyElement<Content: CopyResolvable> {
     /// Coding keys that content of every type shares.
     enum CodingKeys: String, CodingKey {
-        case name
-        case source
         case copy = "_copy"
     }
 
@@ -111,11 +109,7 @@ private struct CopyElement<Content: CopyResolvable> {
     /// - Throws: `DecodingError` when the content has no source, or its ``Copy`` is not valid.
     init(decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        // Some subspecies have no name of their own, and nothing copies those.
-        uid = try UID(
-            container.decodeIfPresent(String.self, forKey: .name) ?? "",
-            source: container.decode(String.self, forKey: .source),
-        )
+        uid = try Content.decodeUID(from: decoder)
         copy = try container.decodeIfPresent(Copy<Content>.self, forKey: .copy)
         self.decoder = decoder
 

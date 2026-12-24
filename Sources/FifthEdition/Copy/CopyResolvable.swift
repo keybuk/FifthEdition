@@ -17,4 +17,25 @@ protocol CopyResolvable: CopyableContent, Decodable, PublishedContent, Sendable 
     ///   - templates: Templates by identity, which include every one that the copy applies.
     /// - Throws: `DecodingError` when the data is not valid, or a change can't be made.
     init(from decoder: any Decoder, copying parent: Self, templates: [UID: Template]) throws
+
+    /// Decodes only the identifier of the content.
+    /// - Parameter decoder: Decoder to read data from.
+    /// - Returns: The identifier.
+    /// - Throws: `DecodingError` when the name or the source is missing.
+    static func decodeUID(from decoder: any Decoder) throws -> UID
+}
+
+extension CopyResolvable {
+    /// Decodes only the identifier of the content.
+    /// - Parameter decoder: Decoder to read data from.
+    /// - Returns: The identifier.
+    /// - Throws: `DecodingError` when the name or the source is missing.
+    static func decodeUID(from decoder: any Decoder) throws -> UID {
+        // {"name": "Dagger of Doom", "source": "HB"}
+        let container = try decoder.container(keyedBy: DynamicCodingKey.self)
+        return try UID(
+            container.decode(String.self, forKey: DynamicCodingKey("name")),
+            source: container.decode(String.self, forKey: DynamicCodingKey("source")),
+        )
+    }
 }

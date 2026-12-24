@@ -13,6 +13,19 @@ extension Subspecies: CopyableContent {
 }
 
 extension Subspecies: CopyDecodable {
+    /// Decodes only the identifier of the content, which has an empty name when the subspecies has none of its own.
+    /// - Parameter decoder: Decoder to read data from.
+    /// - Returns: The identifier.
+    /// - Throws: `DecodingError` when the source is missing.
+    static func decodeUID(from decoder: any Decoder) throws -> UID {
+        // {"name": "High", "source": "PHB"}, or {"source": "PHB"}, which nothing copies.
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        return try UID(
+            container.decodeIfPresent(String.self, forKey: .name) ?? "",
+            source: container.decode(String.self, forKey: .source),
+        )
+    }
+
     /// Makes the changes to one property.
     /// - Parameters:
     ///   - key: Key of the property.
