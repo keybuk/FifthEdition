@@ -404,7 +404,11 @@ struct DataTests {
     func `Decode items`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Items.jsonPath)
-        let items = try Self.decode(Items.self, at: url)
+        let items = try JSONDecoder().decode(
+            Items.self,
+            from: Data(contentsOf: url),
+            configuration: Items.DecodingConfiguration(),
+        )
         #expect(!items.item.isEmpty)
         #expect(!items.group.isEmpty)
     }
@@ -417,7 +421,7 @@ struct DataTests {
             at: directory.appending(path: Items.jsonPath),
             for: Item.CodingKeys.self,
         )
-        #expect(unknownKeys == ["_copy"])
+        #expect(unknownKeys == [])
     }
 
     @Test
