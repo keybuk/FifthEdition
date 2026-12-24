@@ -12,6 +12,9 @@
         }
       }
     },
+    " × " : {
+      "comment" : "Separator between the dimensions of an item."
+    },
     " plus %@ other language" : {
       "comment" : "Additional languages of a creature's choice, placed after its other languages. The argument is the number of languages spelled out. The word language is inflected to agree with the number."
     },
@@ -263,6 +266,15 @@
     },
     "%@ in lair" : {
       "comment" : "Experience points for a creature encountered in its lair. The argument is the formatted experience points."
+    },
+    "%@ in. long" : {
+      "comment" : "Length of an item. The argument is the number of inches."
+    },
+    "%@ in. thick" : {
+      "comment" : "Thickness of an item. The argument is the number of inches."
+    },
+    "%@ in. wide" : {
+      "comment" : "Width of an item. The argument is the number of inches."
     },
     "%@ lb." : {
       "comment" : "Weight in pounds. The argument is how many."
