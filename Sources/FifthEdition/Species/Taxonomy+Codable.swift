@@ -25,7 +25,7 @@ extension Taxonomy: CopyDecodableContainer {
     ///   when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        species = try container.decodeCopies(
+        species = try container.decodeCopiesAndVersions(
             Species.self,
             forKey: .species,
             configuration: configuration?.species,
