@@ -164,6 +164,26 @@ struct DataTests {
     }
 
     @Test
+    func `Decode backgrounds`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Backgrounds.jsonPath)
+        let backgrounds = try Self.decode(Backgrounds.self, at: url)
+        #expect(!backgrounds.background.isEmpty)
+    }
+
+    @Test
+    func `Background keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "background",
+            at: directory.appending(path: Backgrounds.jsonPath),
+            for: Background.CodingKeys.self,
+        )
+        // Copies aren't resolved yet.
+        #expect(unknownKeys == ["_copy"])
+    }
+
+    @Test
     func `Decode books`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Books.jsonPath)
