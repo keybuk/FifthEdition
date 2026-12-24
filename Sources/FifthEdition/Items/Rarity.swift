@@ -46,3 +46,15 @@ extension Rarity: Comparable {
         allCases.firstIndex(of: lhs)! < allCases.firstIndex(of: rhs)!
     }
 }
+
+public extension Rarity {
+    /// Whether the books print the rarity with the item.
+    ///
+    /// They leave it out of an item that has none, or that isn't known to have one.
+    var isPrinted: Bool {
+        switch self {
+        case .none, .unknown, .unknownMagic: false
+        case .common, .uncommon, .rare, .veryRare, .legendary, .artifact, .varies: true
+        }
+    }
+}

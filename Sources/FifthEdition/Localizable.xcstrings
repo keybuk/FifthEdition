@@ -770,6 +770,12 @@
     "Rare language" : {
       "comment" : "The type of a language that is less widespread, as termed by the 2024 rules, displayed beneath the name of the language."
     },
+    "rarity varies" : {
+      "comment" : "Rarity of an item whose rarity depends on which form of it is used, in lowercase as in 2014 books."
+    },
+    "Rarity Varies" : {
+      "comment" : "Rarity of an item whose rarity depends on which form of it is used, capitalized as in 2024 books."
+    },
     "reaction" : {
       "comment" : "A reaction as the time taken to activate something, in lowercase."
     },

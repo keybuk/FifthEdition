@@ -281,6 +281,11 @@ public extension AttributeScopes {
             public static let name = "ProficiencyBonus"
         }
 
+        public enum RarityAttribute: AttributedStringKey {
+            public typealias Value = Rarity
+            public static let name = "Rarity"
+        }
+
         public enum ReferenceAttribute: AttributedStringKey {
             public typealias Value = MarkupReference
             public static let name = "MarkupReference"
@@ -518,6 +523,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``ProficiencyBonus`` that the text was formatted from.
         public let proficiencyBonus: ProficiencyBonusAttribute
+
+        /// Attribute holding the ``Rarity`` that the text was formatted from.
+        public let rarity: RarityAttribute
 
         /// Attribute holding the ``MarkupReference`` given by inline markup.
         public let reference: ReferenceAttribute
