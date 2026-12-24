@@ -169,6 +169,12 @@
         }
       }
     },
+    "%@ object" : {
+      "comment" : "Size of an object, as in 2014 books. The argument is the size, such as Large."
+    },
+    "%@ Object" : {
+      "comment" : "Size of an object, as in 2024 books. The argument is the size, such as Large."
+    },
     "%@ or Ritual" : {
       "comment" : "The casting times of a spell that can also be cast as a ritual. The argument is the formatted list of casting times."
     },
@@ -258,6 +264,9 @@
     "Armor Class" : {
       "comment" : "Title of the armor class stat in a creature's legacy stat block."
     },
+    "Armor Class:" : {
+      "comment" : "Title of the line that shows the Armor Class of an object."
+    },
     "Bonus Actions" : {
       "comment" : "The heading of the bonus actions in a creature's stat block."
     },
@@ -273,17 +282,29 @@
     "Condition Immunities" : {
       "comment" : "Title of the condition immunities stat in a creature's legacy stat block."
     },
+    "Condition Immunities:" : {
+      "comment" : "Title of the line that shows the conditions that an object is immune to."
+    },
     "CR" : {
       "comment" : "Title of the challenge rating stat in a creature's stat block."
     },
     "Damage Immunities" : {
       "comment" : "Title of the damage immunities stat in a creature's legacy stat block."
     },
+    "Damage Immunities:" : {
+      "comment" : "Title of the line that shows the types of damage that an object is immune to."
+    },
     "Damage Resistances" : {
       "comment" : "Title of the damage resistances stat in a creature's legacy stat block."
     },
+    "Damage Resistances:" : {
+      "comment" : "Title of the line that shows the types of damage that an object resists."
+    },
     "Damage Vulnerabilities" : {
       "comment" : "Title of the damage vulnerabilities stat in a creature's legacy stat block."
+    },
+    "Damage Vulnerabilities:" : {
+      "comment" : "Title of the line that shows the types of damage that an object is vulnerable to."
     },
     "Duration:" : {
       "comment" : "Title of the duration stat of a spell."
@@ -293,6 +314,9 @@
     },
     "Hit Points" : {
       "comment" : "Title of the hit points stat in a creature's legacy stat block."
+    },
+    "Hit Points:" : {
+      "comment" : "Title of the line that shows the hit points of an object."
     },
     "HP" : {
       "comment" : "Title of the hit points stat in a creature's stat block."
@@ -394,11 +418,17 @@
     "Senses" : {
       "comment" : "Title of the senses stat in a creature's stat block."
     },
+    "Senses:" : {
+      "comment" : "Title of the line that shows the senses of an object."
+    },
     "Skills" : {
       "comment" : "Title of the skills stat in a creature's stat block."
     },
     "Speed" : {
       "comment" : "Title of the speed stat in a creature's stat block."
+    },
+    "Speed:" : {
+      "comment" : "Title of the line that shows the speed of an object."
     },
     "Temp HP" : {
       "comment" : "Title of the hit points stat in a creature's stat block, when the creature gains them as Temporary Hit Points."
@@ -420,6 +450,12 @@
     },
     "Typical Speakers:" : {
       "comment" : "Title of the stat of a language giving those who typically speak it."
+    },
+    "Variable size object" : {
+      "comment" : "Size of an object that may be any size, as in 2014 books."
+    },
+    "Variable Size Object" : {
+      "comment" : "Size of an object that may be any size, as in 2024 books."
     },
     "Variant" : {
       "comment" : "The title of the box of a variant, shown before its name or alone when the variant has no name."
