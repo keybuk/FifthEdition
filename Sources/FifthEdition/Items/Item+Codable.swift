@@ -21,6 +21,42 @@ extension Item: Codable {
         case isLegacy = "legacy"
         case page
         case reprintedAs
+        case type
+        case alternativeType = "typeAlt"
+        case baseItem
+        case weaponCategory
+        case age
+        case poisonTypes
+        case ammunition = "ammo"
+        case armor
+        case arrow
+        case axe
+        case blowgunNeedle = "needleBlowgun"
+        case bolt
+        case bow
+        case club
+        case crossbow
+        case dagger
+        case energyCell = "cellEnergy"
+        case firearm
+        case firearmBullet = "bulletFirearm"
+        case glaive
+        case halberd
+        case hammer
+        case lance
+        case mace
+        case net
+        case poison
+        case polearm
+        case rapier
+        case slingBullet = "bulletSling"
+        case spear
+        case staff
+        case sword
+        case tattoo
+        case weapon
+        case whip
+        case wondrous
         case isCursed = "curse"
         case primaryDetail = "detail1"
         case secondaryDetail = "detail2"
@@ -58,6 +94,7 @@ extension Item: Codable {
         isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
+        classification = try decoder.decodeValue(Classification.self, unless: Classification())
         isCursed = try container.decodeIfPresent(Bool.self, forKey: .isCursed) ?? false
         primaryDetail = try container.decodeIfPresent(String.self, forKey: .primaryDetail)
         secondaryDetail = try container.decodeIfPresent(String.self, forKey: .secondaryDetail)
@@ -94,6 +131,7 @@ extension Item: Codable {
         try container.encodeIfPresent(isLegacy ? true : nil, forKey: .isLegacy)
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
+        try classification?.encode(to: encoder)
         try container.encodeIfPresent(isCursed ? true : nil, forKey: .isCursed)
         try container.encodeIfPresent(primaryDetail, forKey: .primaryDetail)
         try container.encodeIfPresent(secondaryDetail, forKey: .secondaryDetail)
@@ -114,5 +152,18 @@ extension Item: Codable {
         try container.encodeIfPresent(srd52, forKey: .srd52)
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
+    }
+}
+
+private extension Decoder {
+    /// Decodes a value that is coded with the keys of the item that has it.
+    /// - Parameters:
+    ///   - type: Type of the value.
+    ///   - empty: Value that an item with none of the keys has.
+    /// - Returns: The value, or `nil` when the item has none of the keys.
+    /// - Throws: `DecodingError` when one of the keys isn't valid.
+    func decodeValue<Value: Decodable & Equatable>(_: Value.Type, unless empty: Value) throws -> Value? {
+        let value = try Value(from: self)
+        return value != empty ? value : nil
     }
 }
