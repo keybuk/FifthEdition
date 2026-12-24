@@ -157,7 +157,8 @@ extension Entry: Codable {
         }
 
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        let type = try container.decode(EntryType.self, forKey: .type)
+        // An entry without a type is a block of entries, as in the versions of Magic Initiate.
+        let type = try container.decodeIfPresent(EntryType.self, forKey: .type) ?? .entries
         switch type {
         case .abilityAttackMod: self = try .abilityAttackMod(AbilityFormula(from: decoder))
         case .abilityDc: self = try .abilityDc(AbilityFormula(from: decoder))

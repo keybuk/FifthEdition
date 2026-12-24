@@ -190,14 +190,19 @@ struct EntryCodableTests {
     }
 
     @Test
-    func `Missing type`() {
+    func `Missing type is a block of entries`() throws {
+        #expect(try JSONDecoder().decode(Entry.self, from: Data("""
+        {
+            "name": "Name",
+            "entries": ["Text."]
+        }
+        """.utf8)) == .entries(.init(name: "Name", entries: ["Text."])))
+    }
+
+    @Test
+    func `Missing type and entries`() {
         #expect(throws: DecodingError.self) {
-            try JSONDecoder().decode(Entry.self, from: Data("""
-            {
-                "name": "Name",
-                "entries": []
-            }
-            """.utf8))
+            try JSONDecoder().decode(Entry.self, from: Data(#"{"name": "Name"}"#.utf8))
         }
     }
 
