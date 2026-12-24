@@ -1,5 +1,5 @@
 //
-//  Creature+Senses+FormatStyle.swift
+//  SenseRange+FormatStyle.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 7/14/26.
@@ -7,8 +7,8 @@
 
 import Foundation
 
-public extension Creature.Sense {
-    /// Converts between ``Creature/Sense`` values and their textual representations.
+public extension SenseRange {
+    /// Converts between ``SenseRange`` values and their textual representations.
     struct FormatStyle: Foundation.FormatStyle, Sendable {
         /// How to format the sense.
         public var sense: Sense.FormatStyle
@@ -55,14 +55,14 @@ public extension Creature.Sense {
     }
 }
 
-public extension Creature.Sense.FormatStyle {
-    /// Converts between ``Creature/Sense`` values and their attributed textual representations.
+public extension SenseRange.FormatStyle {
+    /// Converts between ``SenseRange`` values and their attributed textual representations.
     struct Attributed: Foundation.FormatStyle, Sendable {
         /// Format style to use.
-        public private(set) var style: Creature.Sense.FormatStyle
+        public private(set) var style: SenseRange.FormatStyle
 
         /// Formats a value, using this style.
-        public func format(_ value: Creature.Sense) -> AttributedString {
+        public func format(_ value: SenseRange) -> AttributedString {
             var attributed: AttributedString
             switch value {
             case let .sense(sense, range, note):
@@ -80,7 +80,7 @@ public extension Creature.Sense.FormatStyle {
                 attributed = MarkupFormatStyle(locale: style.locale).attributed.format(special)
             }
 
-            attributed.creature.sense = value
+            attributed.senseRange = value
             return attributed
         }
 
@@ -98,29 +98,29 @@ public extension Creature.Sense.FormatStyle {
     }
 
     /// Formats a value, using this style.
-    func format(_ value: Creature.Sense) -> String {
+    func format(_ value: SenseRange) -> String {
         String(attributed.format(value).characters)
     }
 }
 
-public extension FormatStyle where Self == Creature.Sense.FormatStyle {
-    /// Returns a format style to format a creature's senses.
+public extension FormatStyle where Self == SenseRange.FormatStyle {
+    /// Returns a format style to format the range of a sense.
     ///
     /// - Parameters:
     ///   - case: How to capitalize the formatted sense.
     /// - Returns: Formatted value.
-    static func sense(case: Sense.FormatStyle.Case = .capitalized) -> Self {
+    static func senseRange(case: Sense.FormatStyle.Case = .capitalized) -> Self {
         Self(case: `case`)
     }
 }
 
-public extension Creature.Sense {
-    /// Converts between collections of ``Creature/Sense`` values and their textual representations.
+public extension SenseRange {
+    /// Converts between collections of ``SenseRange`` values and their textual representations.
     struct ListFormatStyle<Base: Collection>: Foundation.FormatStyle, Sendable
-        where Base.Element == Creature.Sense
+        where Base.Element == SenseRange
     {
         /// Format style to use for values.
-        private(set) var memberStyle: Creature.Sense.FormatStyle
+        private(set) var memberStyle: SenseRange.FormatStyle
 
         /// The locale of the format style.
         public var locale: Locale
@@ -130,7 +130,7 @@ public extension Creature.Sense {
         /// - Parameters:
         ///   - memberStyle: Format style to use for values.
         ///   - locale: The locale of the format style.
-        public init(memberStyle: Creature.Sense.FormatStyle, locale: Locale = .autoupdatingCurrent) {
+        public init(memberStyle: SenseRange.FormatStyle, locale: Locale = .autoupdatingCurrent) {
             self.memberStyle = memberStyle
             self.locale = locale
         }
@@ -144,11 +144,11 @@ public extension Creature.Sense {
     }
 }
 
-public extension Creature.Sense.ListFormatStyle {
-    /// Converts between collections of ``Creature/Sense`` values and their attributed textual representations.
+public extension SenseRange.ListFormatStyle {
+    /// Converts between collections of ``SenseRange`` values and their attributed textual representations.
     struct Attributed: Foundation.FormatStyle, Sendable {
         /// Format style to use.
-        public private(set) var style: Creature.Sense.ListFormatStyle<Base>
+        public private(set) var style: SenseRange.ListFormatStyle<Base>
 
         /// Formats a value, using this style.
         public func format(_ value: Base) -> AttributedString {
@@ -180,23 +180,23 @@ public extension Creature.Sense.ListFormatStyle {
 }
 
 public extension FormatStyle {
-    /// Returns a format style to format collections of creature senses.
+    /// Returns a format style to format collections of the ranges of senses.
     /// - Parameters:
     ///   - memberStyle: Format style to use for values.
     /// - Returns: Format style.
-    static func senses<Base>(memberStyle: Creature.Sense.FormatStyle) -> Self
-        where Self == Creature.Sense.ListFormatStyle<Base>
+    static func senseRanges<Base>(memberStyle: SenseRange.FormatStyle) -> Self
+        where Self == SenseRange.ListFormatStyle<Base>
     {
         Self(memberStyle: memberStyle)
     }
 
-    /// Returns a format style to format collections of creature senses.
+    /// Returns a format style to format collections of the ranges of senses.
     /// - Parameters:
     ///   - case: How to capitalize the formatted sense.
     /// - Returns: Format style.
-    static func senses<Base>(case: Sense.FormatStyle.Case = .capitalized) -> Self
-        where Self == Creature.Sense.ListFormatStyle<Base>
+    static func senseRanges<Base>(case: Sense.FormatStyle.Case = .capitalized) -> Self
+        where Self == SenseRange.ListFormatStyle<Base>
     {
-        Self(memberStyle: Creature.Sense.FormatStyle(case: `case`))
+        Self(memberStyle: SenseRange.FormatStyle(case: `case`))
     }
 }

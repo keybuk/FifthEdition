@@ -1,11 +1,11 @@
 //
-//  Creature+Senses+Codable.swift
+//  SenseRange+Codable.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 7/14/26.
 //
 
-extension Creature.Sense: Codable {
+extension SenseRange: Codable {
     public init(from decoder: any Decoder) throws {
         // Value is a string we parse.
         let container = try decoder.singleValueContainer()

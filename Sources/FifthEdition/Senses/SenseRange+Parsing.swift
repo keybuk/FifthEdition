@@ -1,5 +1,5 @@
 //
-//  Creature+Senses+Parsing.swift
+//  SenseRange+Parsing.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 10/9/26.
@@ -7,7 +7,7 @@
 
 import RegexBuilder
 
-extension Creature.Sense {
+extension SenseRange {
     /// Initialize from the given string.
     /// - Parameter string: The string representation of the sense.
     /// - Returns: The parsed sense.
