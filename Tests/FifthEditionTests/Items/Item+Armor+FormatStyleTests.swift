@@ -1,0 +1,35 @@
+//
+//  Item+Armor+FormatStyleTests.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/24/26.
+//
+
+import Testing
+@testable import FifthEdition
+
+struct ItemArmorFormatStyleTests {
+    @Test
+    func `Light armor`() {
+        let formatted = Item.Armor(armorClass: 11, category: .light).formatted()
+        #expect(formatted == "11 + Dex modifier")
+    }
+
+    @Test
+    func `Medium armor`() {
+        let formatted = Item.Armor(armorClass: 14, category: .medium).formatted()
+        #expect(formatted == "14 + Dex modifier (max 2)")
+    }
+
+    @Test
+    func `Heavy armor`() {
+        let formatted = Item.Armor(armorClass: 18, category: .heavy).formatted()
+        #expect(formatted == "18")
+    }
+
+    @Test
+    func `Shield`() {
+        let formatted = Item.Armor(armorClass: 2, category: .shield).formatted()
+        #expect(formatted == "+2")
+    }
+}
