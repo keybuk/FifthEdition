@@ -308,7 +308,11 @@ struct DataTests {
     func `Decode legendary groups`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: LegendaryGroups.jsonPath)
-        let legendaryGroups = try Self.decode(LegendaryGroups.self, at: url)
+        let legendaryGroups = try JSONDecoder().decode(
+            LegendaryGroups.self,
+            from: Data(contentsOf: url),
+            configuration: CopyDecodingConfiguration(),
+        )
         #expect(!legendaryGroups.legendaryGroup.isEmpty)
     }
 
@@ -320,8 +324,8 @@ struct DataTests {
             at: directory.appending(path: LegendaryGroups.jsonPath),
             for: LegendaryGroup.CodingKeys.self,
         )
-        // Copies aren't resolved yet, and nor are versions.
-        #expect(unknownKeys == ["_copy", "_versions"])
+        // Versions aren't decoded yet.
+        #expect(unknownKeys == ["_versions"])
     }
 
     @Test
