@@ -10,6 +10,9 @@
     "Back" : {
       "comment" : "Toolbar button that displays the content that was displayed before."
     },
+    "Backgrounds" : {
+      "comment" : "Title of the list of backgrounds, shown in the sidebar."
+    },
     "Character Options" : {
       "comment" : "Title of the list of character options, shown in the sidebar."
     },

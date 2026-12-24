@@ -16,6 +16,9 @@ final class Library {
     /// Rules for actions, grouped by source.
     private(set) var actions: [SourceGroup<Action.Rules>] = []
 
+    /// Backgrounds, grouped by source.
+    private(set) var backgrounds: [SourceGroup<Background>] = []
+
     /// Character options, grouped by source.
     private(set) var characterOptions: [SourceGroup<CharacterOption>] = []
 
@@ -61,6 +64,7 @@ final class Library {
     /// Whether nothing has been read.
     var isEmpty: Bool {
         actions.isEmpty
+            && backgrounds.isEmpty
             && characterOptions.isEmpty
             && conditions.isEmpty
             && creatures.isEmpty
@@ -80,6 +84,7 @@ final class Library {
     var sources: [Source] {
         let sources: [[Source]] = [
             actions.map(\.source),
+            backgrounds.map(\.source),
             characterOptions.map(\.source),
             conditions.map(\.source),
             creatures.map(\.source),
@@ -111,6 +116,12 @@ final class Library {
             guard let rules = actions.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
             else { return nil }
             return .action(rules)
+
+        // {@background acolyte|XPHB}
+        case .background:
+            guard let background = backgrounds.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
+            else { return nil }
+            return .background(background)
 
         // {@charoption anvilwrought|MOT}
         case .charoption:
@@ -203,6 +214,7 @@ final class Library {
     func searchResults(for searchText: String) -> [SourceGroup<SearchResult>] {
         let results: [[SourceGroup<SearchResult>]] = [
             actions.searchResults(for: searchText, kind: .actions),
+            backgrounds.searchResults(for: searchText, kind: .backgrounds),
             characterOptions.searchResults(for: searchText, kind: .characterOptions),
             conditions.searchResults(for: searchText, kind: .conditions),
             creatures.searchResults(for: searchText, kind: .creatures),
@@ -239,6 +251,7 @@ final class Library {
 
         let loader = DataLoader(directory: directory)
         async let actions = loader.actions()
+        async let backgrounds = loader.backgrounds()
         async let characterOptions = loader.characterOptions()
         async let conditions = loader.conditions()
         async let creatures = loader.creatures()
@@ -256,6 +269,7 @@ final class Library {
         // Nothing is replaced until everything has been read.
         let content = try await (
             actions,
+            backgrounds,
             characterOptions,
             conditions,
             creatures,
@@ -272,6 +286,7 @@ final class Library {
         )
         (
             self.actions,
+            self.backgrounds,
             self.characterOptions,
             self.conditions,
             self.creatures,

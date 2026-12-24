@@ -93,6 +93,7 @@ final class Navigation {
     func open(_ content: ReferencedContent) {
         let location = switch content {
         case let .action(rules): ContentLocation(kind: .actions, uid: rules.uid)
+        case let .background(background): ContentLocation(kind: .backgrounds, uid: background.uid)
         case let .characterOption(characterOption): ContentLocation(kind: .characterOptions, uid: characterOption.uid)
         case let .condition(rules): ContentLocation(kind: .conditions, uid: rules.uid)
         case let .creature(creature): ContentLocation(kind: .creatures, uid: creature.uid)

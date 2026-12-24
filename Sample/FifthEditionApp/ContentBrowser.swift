@@ -21,6 +21,7 @@ struct ContentBrowser: View {
     /// Kinds of content, in the order they are shown in the sidebar.
     private static let kinds: [ContentKind] = [
         .creatures,
+        .backgrounds,
         .feats,
         .optionalFeatures,
         .characterOptions,
@@ -96,6 +97,8 @@ struct ContentBrowser: View {
         switch navigation.selection.sidebarItem {
         case .content(.actions):
             ContentList(groups: library.actions, selection: $navigation.selection[.actions]) { ContentRow($0) }
+        case .content(.backgrounds):
+            ContentList(groups: library.backgrounds, selection: $navigation.selection[.backgrounds]) { ContentRow($0) }
         case .content(.characterOptions):
             ContentList(groups: library.characterOptions, selection: $navigation.selection[.characterOptions]) {
                 ContentRow($0)
@@ -181,6 +184,8 @@ struct ContentBrowser: View {
         switch location?.kind {
         case .actions:
             ContentDetail(groups: library.actions, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+        case .backgrounds:
+            ContentDetail(groups: library.backgrounds, selection: location?.uid) { BackgroundDetail(background: $0) }
         case .characterOptions:
             ContentDetail(groups: library.characterOptions, selection: location?.uid) {
                 CharacterOptionDetail(option: $0)
