@@ -1,11 +1,11 @@
 //
-//  Creature+Speeds+Codable.swift
+//  Speeds+Codable.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 7/14/26.
 //
 
-extension Creature.Speeds: Codable {
+extension Speeds: Codable {
     enum CodingKeys: String, CodingKey {
         case canHover
         case choose

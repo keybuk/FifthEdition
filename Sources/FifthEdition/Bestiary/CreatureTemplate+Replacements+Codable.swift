@@ -14,7 +14,7 @@ extension CreatureTemplate.Replacements: Codable {
             switch Creature.CodingKeys(stringValue: key.stringValue) {
             case .size: size = try container.decode(Set<Size>.self, forKey: key)
             case .type: type = try container.decode(Creature.Types.self, forKey: key)
-            case .speeds: speeds = try container.decode(Creature.Speeds.self, forKey: key)
+            case .speeds: speeds = try container.decode(Speeds.self, forKey: key)
             case .int: intelligence = try container.decode(AbilityScore.self, forKey: key)
             case .legendaryGroup: legendaryGroup = try container.decode(Creature.LegendaryGroup.self, forKey: key)
             default:

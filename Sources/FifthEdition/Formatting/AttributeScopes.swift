@@ -67,11 +67,6 @@ public extension AttributeScopes {
                 public static let name = "Creature.Skills"
             }
 
-            public enum SpeedsAttribute: AttributedStringKey {
-                public typealias Value = Creature.Speeds
-                public static let name = "Creature.Speeds"
-            }
-
             public enum ToolsAttribute: AttributedStringKey {
                 public typealias Value = Creature.Tools
                 public static let name = "Creature.Tools"
@@ -114,9 +109,6 @@ public extension AttributeScopes {
 
             /// Attribute holding the ``Creature/Skills`` that the text was formatted from.
             public let skills: SkillsAttribute
-
-            /// Attribute holding the ``Creature/Speeds`` that the text was formatted from.
-            public let speeds: SpeedsAttribute
 
             /// Attribute holding the ``Creature/Tools`` that the text was formatted from.
             public let tools: ToolsAttribute
@@ -335,6 +327,11 @@ public extension AttributeScopes {
             public static let name = "Speed"
         }
 
+        public enum SpeedsAttribute: AttributedStringKey {
+            public typealias Value = Speeds
+            public static let name = "Speeds"
+        }
+
         public enum SpellComponentAttribute: AttributedStringKey {
             public typealias Value = Spell.Component
             public static let name = "SpellComponent"
@@ -530,6 +527,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Speed`` that the text was formatted from.
         public let speed: SpeedAttribute
+
+        /// Attribute holding the ``Speeds`` that the text was formatted from.
+        public let speeds: SpeedsAttribute
 
         /// Attribute holding the ``Spell/Component`` that the text was formatted from.
         public let spellComponent: SpellComponentAttribute
