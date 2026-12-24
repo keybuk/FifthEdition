@@ -27,6 +27,18 @@ public struct Homebrew: Equatable, Hashable, Sendable {
 
     /// List of spells.
     public var spell: [Spell] = []
+
+    /// List of rules for actions.
+    public var action: [Action.Rules] = []
+
+    /// List of rules for conditions.
+    public var condition: [Condition.Rules] = []
+
+    /// List of rules for diseases.
+    public var disease: [Disease.Rules] = []
+
+    /// List of rules for statuses.
+    public var status: [Status.Rules] = []
 }
 
 public extension Homebrew {

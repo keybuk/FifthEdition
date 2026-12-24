@@ -283,6 +283,106 @@ struct HomebrewCodableTests {
             ),
         )
     }
+
+    @Test
+    func `Homebrew with rules for actions, conditions, diseases, and statuses`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "action": [
+                    {
+                        "name": "Bury",
+                        "source": "SandsOfDoom",
+                        "entries": [
+                            "You cover a creature or an object with sand."
+                        ]
+                    }
+                ],
+                "condition": [
+                    {
+                        "name": "Parched",
+                        "source": "SandsOfDoom",
+                        "entries": [
+                            "A parched creature gains no benefit from a rest."
+                        ]
+                    }
+                ],
+                "disease": [
+                    {
+                        "name": "Sand Lung",
+                        "source": "SandsOfDoom",
+                        "entries": [
+                            "Grit fills the lungs of the infected creature."
+                        ]
+                    }
+                ],
+                "status": [
+                    {
+                        "name": "Half-Buried",
+                        "source": "SandsOfDoom",
+                        "entries": [
+                            "A half-buried creature can't move."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                action: [
+                    Action.Rules(
+                        name: "Bury",
+                        source: "SandsOfDoom",
+                        entries: ["You cover a creature or an object with sand."],
+                    ),
+                ],
+                condition: [
+                    Condition.Rules(
+                        name: "Parched",
+                        source: "SandsOfDoom",
+                        entries: ["A parched creature gains no benefit from a rest."],
+                    ),
+                ],
+                disease: [
+                    Disease.Rules(
+                        name: "Sand Lung",
+                        source: "SandsOfDoom",
+                        entries: ["Grit fills the lungs of the infected creature."],
+                    ),
+                ],
+                status: [
+                    Status.Rules(
+                        name: "Half-Buried",
+                        source: "SandsOfDoom",
+                        entries: ["A half-buried creature can't move."],
+                    ),
+                ],
+            ),
+        )
+    }
 }
 
 struct HomebrewMetaCodableTests {
