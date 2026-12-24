@@ -15,19 +15,21 @@ extension Feats {
 }
 
 extension Feats: Decodable {
-    /// Decodes feats, resolving the copies whose parents are among them and leaving out the rest.
+    /// Decodes feats, each followed by its versions, resolving the copies whose parents are among them and leaving out
+    /// the rest.
     ///
     /// - Parameter decoder: Decoder to read data from.
     /// - Throws: `DecodingError` when the data is not valid, or a copy leads back to itself.
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        feat = try container.decodeCopies(Feat.self, forKey: .feat, configuration: nil)
+        feat = try container.decodeCopiesAndVersions(Feat.self, forKey: .feat, configuration: nil)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
     }
 }
 
 extension Feats: DecodableWithConfiguration {
-    /// Decodes feats, resolving every copy with parents from among them or the configuration.
+    /// Decodes feats, each followed by its versions, resolving every copy with parents from among them or the
+    /// configuration.
     ///
     /// - Parameters:
     ///   - decoder: Decoder to read data from.
@@ -36,7 +38,7 @@ extension Feats: DecodableWithConfiguration {
     ///   or a copy leads back to itself.
     public init(from decoder: any Decoder, configuration: CopyDecodingConfiguration<Feat>) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        feat = try container.decodeCopies(Feat.self, forKey: .feat, configuration: configuration)
+        feat = try container.decodeCopiesAndVersions(Feat.self, forKey: .feat, configuration: configuration)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
     }
 }
