@@ -386,7 +386,7 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   add lookup methods, stores or a shared context for finding content; Scotty will revisit stores once all the data is
   in.
 - Containers are plain plurals named for the Swift type (`Spells`, `Skills`, `Bestiary.creature` for the `monster` key);
-  never "Compendium", never `XList`; use `XRegister` when a plural is awkward (`SpeciesRegister`). Don't use the
+  never "Compendium", never `XList`; use a collective noun when a plural is awkward (`Taxonomy`). Don't use the
   5etools name when it is awkward in Swift (`Rule`, not `VariantRule`). Avoid names FifthEditionUI would itself use for a
   view, and never shadow Swift types (`Range`). `Reference` in a type name is reserved for the SRD `Reference` type.
 - Don't use "Real" in names (`DataTests`). Environment variables start with `FIFTHEDITION_` and are named constants.
