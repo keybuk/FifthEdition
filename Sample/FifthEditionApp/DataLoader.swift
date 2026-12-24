@@ -20,6 +20,13 @@ struct DataLoader {
         try decode(Actions.self, at: Actions.jsonPath).action.groupedBySource(sources())
     }
 
+    /// Reads every character option.
+    /// - Returns: Character options grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func characterOptions() async throws -> [SourceGroup<CharacterOption>] {
+        try decode(CharacterOptions.self, at: CharacterOptions.jsonPath).characterOption.groupedBySource(sources())
+    }
+
     /// Reads the rules for every condition.
     /// - Returns: Rules grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.

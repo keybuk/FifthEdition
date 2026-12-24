@@ -65,6 +65,7 @@ private struct ReferencePopoverModifier: ViewModifier {
     private func detail(for content: ReferencedContent) -> some View {
         switch content {
         case let .action(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
+        case let .characterOption(option): button(opening: content, label: CharacterOptionDetail(option: option))
         case let .condition(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
         case let .creature(creature): button(opening: content, label: CreatureDetail(creature: creature))
         case let .disease(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
