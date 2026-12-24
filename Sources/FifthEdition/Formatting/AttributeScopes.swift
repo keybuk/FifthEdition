@@ -491,6 +491,26 @@ public extension AttributeScopes {
             public static let name = "Variable"
         }
 
+        public enum VehicleCapacityAttribute: AttributedStringKey {
+            public typealias Value = VehicleCapacity
+            public static let name = "VehicleCapacity"
+        }
+
+        public enum VehicleCargoAttribute: AttributedStringKey {
+            public typealias Value = VehicleCargo
+            public static let name = "VehicleCargo"
+        }
+
+        public enum VehicleDimensionsAttribute: AttributedStringKey {
+            public typealias Value = VehicleDimensions
+            public static let name = "VehicleDimensions"
+        }
+
+        public enum VehicleTerrainAttribute: AttributedStringKey {
+            public typealias Value = VehicleTerrain
+            public static let name = "VehicleTerrain"
+        }
+
         public enum WeaponDamageAttribute: AttributedStringKey {
             public typealias Value = Item.WeaponDamage
             public static let name = "Item.WeaponDamage"
@@ -729,6 +749,18 @@ public extension AttributeScopes {
 
         /// Attribute holding the name of a variable in inline markup.
         public let variable: VariableAttribute
+
+        /// Attribute holding the ``VehicleCapacity`` that the text was formatted from.
+        public let vehicleCapacity: VehicleCapacityAttribute
+
+        /// Attribute holding the ``VehicleCargo`` that the text was formatted from.
+        public let vehicleCargo: VehicleCargoAttribute
+
+        /// Attribute holding the ``VehicleDimensions`` that the text was formatted from.
+        public let vehicleDimensions: VehicleDimensionsAttribute
+
+        /// Attribute holding the ``VehicleTerrain`` that the text was formatted from.
+        public let vehicleTerrain: VehicleTerrainAttribute
 
         /// Attribute holding the ``Item/WeaponDamage`` that the text was formatted from.
         public let weaponDamage: WeaponDamageAttribute
