@@ -19,6 +19,49 @@ extension AttributedString {
         changingCase(to: String(characters).lowercased())
     }
 
+    /// A copy of the string with the first letter of each word changed to uppercase, except for short words such as
+    /// "of" that aren't at the start, and the rest to lowercase, keeping the attributes of the text.
+    var titleCased: AttributedString {
+        // Words that the books leave in lowercase in the names of spells, feats, and other content.
+        let minorWords: Set = [
+            "a",
+            "among",
+            "an",
+            "and",
+            "as",
+            "at",
+            "between",
+            "beyond",
+            "but",
+            "by",
+            "for",
+            "from",
+            "in",
+            "into",
+            "near",
+            "nor",
+            "of",
+            "on",
+            "onto",
+            "or",
+            "over",
+            "per",
+            "the",
+            "to",
+            "with",
+        ]
+
+        // Capitalization of English game term not localized.
+        let words = String(characters).capitalized.split(separator: " ", omittingEmptySubsequences: false)
+        return changingCase(to: words
+            .enumerated()
+            .map { index, word in
+                let lowercased = word.lowercased()
+                return if index > 0, minorWords.contains(lowercased) { lowercased } else { String(word) }
+            }
+            .joined(separator: " "))
+    }
+
     /// Returns the attributes of each run of the string applied to the same characters of another string.
     ///
     /// Runs are matched by their offsets in characters, so where changing the case of a character changes the number
