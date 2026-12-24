@@ -115,6 +115,9 @@ public struct Item: Equatable, Hashable, Sendable {
     /// Lowest roll that is a critical hit with the item, or `nil` for the usual 20.
     public var criticalThreshold: Int?
 
+    /// How the item carries people and things, or `nil` when it isn't a mount or a vehicle.
+    public var transport: Transport?
+
     // MARK: Entry
 
     /// Description of the item.
