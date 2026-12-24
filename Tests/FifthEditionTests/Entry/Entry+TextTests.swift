@@ -12,6 +12,7 @@ struct EntryTextTests {
     @Test(arguments: [
         Entry.string("advantage against humanoids"),
         .integer(1200),
+        .attack(.init(attackType: .melee, attackEntries: ["{@hit 5} to hit."], hitEntries: ["{@damage 1d6} damage."])),
         .inline(.init(entries: ["advantage against ", .integer(2), " {@b humanoids}"])),
         .inlineBlock(.init(entries: ["advantage against ", .integer(2), " {@b humanoids}"])),
     ])
@@ -21,6 +22,7 @@ struct EntryTextTests {
 
     @Test(arguments: [
         Entry.entries(.init(entries: ["advantage against humanoids"])),
+        .attack(.init(attackType: .melee, attackEntries: ["{@hit 5} to hit."], hitEntries: [.hr])),
         .inline(.init(entries: ["advantage against ", .entries(.init(entries: ["humanoids"]))])),
         .hr,
     ])

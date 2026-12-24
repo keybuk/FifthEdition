@@ -43,6 +43,18 @@ struct AttributedStringEntryTests {
         #expect(String(attributed.characters) == "advantage against 2 humanoids")
     }
 
+    @Test
+    func `attack is one line`() throws {
+        let entry: Entry = .attack(.init(
+            attackType: .ranged,
+            attackEntries: ["{@hit 6} to hit, one target."],
+            hitEntries: ["16 ({@damage 3d10}) piercing damage."],
+        ))
+        let attributed = try #require(AttributedString(entry: entry, locale: Self.locale))
+        #expect(String(attributed.characters)
+            == "Ranged Weapon Attack: +6 to hit, one target. Hit: 16 (3d10) piercing damage.")
+    }
+
     @Test(arguments: [
         Entry.entries(.init(entries: ["advantage against humanoids"])),
         .inline(.init(entries: ["advantage against ", .entries(.init(entries: ["humanoids"]))])),

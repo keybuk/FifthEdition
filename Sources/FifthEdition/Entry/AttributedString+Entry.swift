@@ -10,9 +10,9 @@ import Foundation
 public extension AttributedString {
     /// Creates an attributed string from an entry that is text.
     ///
-    /// Strings, integers, and inline entries made only of those are text. Inline markup in the strings is parsed
-    /// as by ``MarkupFormatStyle``, so each tag is replaced by its display text, with attributes recording what the
-    /// tag meant.
+    /// Strings, integers, and inline entries and attacks made only of those are text. Inline markup in the strings is
+    /// parsed as by ``MarkupFormatStyle``, so each tag is replaced by its display text, with attributes recording what
+    /// the tag meant.
     ///
     /// - Parameters:
     ///   - entry: Entry to format.
@@ -24,6 +24,8 @@ public extension AttributedString {
             self = string.formatted(.markup.attributed.locale(locale))
         case let .integer(integer):
             self.init(integer.formatted(.number.grouping(.never).locale(locale)))
+        case let .attack(attack):
+            self.init(entry: attack.text, locale: locale)
         case let .inline(block), let .inlineBlock(block):
             let texts = block.entries.compactMap { AttributedString(entry: $0, locale: locale) }
             guard texts.count == block.entries.count else { return nil }
