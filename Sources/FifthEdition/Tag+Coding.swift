@@ -23,6 +23,18 @@ extension AreaTag: TagCoding {
     ]
 }
 
+extension CharacterOption.OptionType: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(CharacterOption.OptionType, String)] = [
+        (.characterSecret, "CS"),
+        (.darkGift, "DG"),
+        (.optionalFeature, "OF"),
+        (.path, "PTH"),
+        (.replacementFeature, "RF:B"),
+        (.supernaturalGift, "SG"),
+    ]
+}
+
 extension Damage: TagCoding {
     /// Maps each value to its tag.
     public static let tags: [(Damage, String)] = [
