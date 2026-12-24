@@ -201,6 +201,11 @@ public extension AttributeScopes {
             public static let name = "ExperiencePoints"
         }
 
+        public enum FeatCategoryAttribute: AttributedStringKey {
+            public typealias Value = FeatCategory
+            public static let name = "FeatCategory"
+        }
+
         public enum FontAttribute: AttributedStringKey {
             public typealias Value = String
             public static let name = "Font"
@@ -455,6 +460,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``ExperiencePoints`` that the text was formatted from.
         public let experiencePoints: ExperiencePointsAttribute
+
+        /// Attribute holding the ``FeatCategory`` that the text was formatted from.
+        public let featCategory: FeatCategoryAttribute
 
         /// Attribute holding the name of the font given by inline markup.
         public let font: FontAttribute
