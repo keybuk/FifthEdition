@@ -85,6 +85,9 @@ final class Library {
     /// Vehicles, grouped by source.
     private(set) var vehicles: [SourceGroup<Vehicle>] = []
 
+    /// Vehicle upgrades, grouped by source.
+    private(set) var vehicleUpgrades: [SourceGroup<VehicleUpgrade>] = []
+
     /// Whether nothing has been read.
     var isEmpty: Bool {
         actions.isEmpty
@@ -109,6 +112,7 @@ final class Library {
             && statuses.isEmpty
             && tables.isEmpty
             && vehicles.isEmpty
+            && vehicleUpgrades.isEmpty
     }
 
     /// Sources of the content, sorted by date of publication.
@@ -136,6 +140,7 @@ final class Library {
             statuses.map(\.source),
             tables.map(\.source),
             vehicles.map(\.source),
+            vehicleUpgrades.map(\.source),
         ]
         return Set(sources.joined()).sorted()
     }
@@ -292,6 +297,13 @@ final class Library {
             else { return nil }
             return .vehicle(vehicle)
 
+        // {@vehupgrade acidic bile sprayer|BGDIA}
+        case .vehicleUpgrade:
+            guard let vehicleUpgrade = vehicleUpgrades.lazy.flatMap(\.contents)
+                .first(named: name, source: source ?? "GoS")
+            else { return nil }
+            return .vehicleUpgrade(vehicleUpgrade)
+
         default:
             return nil
         }
@@ -324,6 +336,7 @@ final class Library {
             statuses.searchResults(for: searchText, kind: .statuses),
             tables.searchResults(for: searchText, kind: .tables),
             vehicles.searchResults(for: searchText, kind: .vehicles),
+            vehicleUpgrades.searchResults(for: searchText, kind: .vehicleUpgrades),
         ]
         return results.joined().mergedBySource()
     }
@@ -369,6 +382,7 @@ final class Library {
         async let statuses = loader.statuses()
         async let tables = loader.tables()
         async let vehicles = loader.vehicles()
+        async let vehicleUpgrades = loader.vehicleUpgrades()
 
         // Nothing is replaced until everything has been read.
         let content = try await (
@@ -395,6 +409,7 @@ final class Library {
             statuses,
             tables,
             vehicles,
+            vehicleUpgrades,
         )
         (
             self.actions,
@@ -420,6 +435,7 @@ final class Library {
             self.statuses,
             self.tables,
             self.vehicles,
+            self.vehicleUpgrades,
         ) = content
     }
 }

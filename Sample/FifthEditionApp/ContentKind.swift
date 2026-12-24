@@ -72,4 +72,7 @@ enum ContentKind: Equatable, Hashable, Sendable {
 
     /// Vehicles.
     case vehicles
+
+    /// Vehicle upgrades.
+    case vehicleUpgrades
 }
