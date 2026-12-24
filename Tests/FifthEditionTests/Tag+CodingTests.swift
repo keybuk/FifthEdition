@@ -486,3 +486,16 @@ struct TrapTypeCodableTests {
         )
     }
 }
+
+struct VehicleUpgradeTypeCodableTests {
+    @Test(arguments: VehicleUpgradeType.tags)
+    func `Tagged values`(value: VehicleUpgradeType, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: value,
+            configuration: .tag,
+        )
+    }
+}
