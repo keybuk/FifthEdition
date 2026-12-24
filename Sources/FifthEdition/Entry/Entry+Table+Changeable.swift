@@ -12,10 +12,10 @@ extension Entry.Table: Changeable {
     /// - Throws: ``CopyError`` when the change can't be made.
     public func applying(_ change: TextChange) throws(CopyError) -> Self {
         var table = try applyingToName(change)
+        if let caption, change.changes(.caption) || change.changes(.entries) {
+            table.caption = try caption.applying(change.nested)
+        }
         if change.changes(.entries) {
-            if let caption {
-                table.caption = try caption.applying(change.nested)
-            }
             table.intro = try intro.applying(each: change.nested)
             table.outro = try outro.applying(each: change.nested)
             table.colLabels = try colLabels.applying(each: change.nested)
