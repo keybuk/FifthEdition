@@ -58,6 +58,20 @@ public struct LegacyAbilities: View {
         abilities = object.abilities
     }
 
+    /// Creates a view of a ship's abilities.
+    ///
+    /// - Parameter ship: Ship to display.
+    public init(ship: Ship) {
+        abilities = ship.abilities
+    }
+
+    /// Creates a view of a war machine's abilities.
+    ///
+    /// - Parameter infernalWarMachine: War machine to display.
+    public init(infernalWarMachine: InfernalWarMachine) {
+        abilities = infernalWarMachine.abilities
+    }
+
     public var body: some View {
         VStack(alignment: .leading) {
             SpecialAbilityScores(abilities: abilities, abilityStyle: .ability(case: .uppercased, width: .short))
