@@ -10,8 +10,31 @@ import Foundation
 public extension Speeds {
     /// Converts between ``Speeds`` values and their textual representations.
     struct FormatStyle: Foundation.FormatStyle, Sendable {
+        /// Whether to write the walking speed of something that has none.
+        ///
+        /// For example:
+        /// ```swift
+        /// Speeds([.fly: [.speed(35)]])
+        ///     .formatted(.speeds(noWalk: .shown))
+        /// // "0 ft., Fly 35 ft."
+        ///
+        /// Speeds([.fly: [.speed(35)]])
+        ///     .formatted(.speeds(noWalk: .hidden))
+        /// // "Fly 35 ft."
+        /// ```
+        public enum NoWalk: String, CaseIterable, Codable, Sendable {
+            /// Write a speed of 0 ft., as in the stat block of a creature.
+            case shown
+
+            /// Leave the speed out, as for a ship.
+            case hidden
+        }
+
         /// How to format the movement.
         public var movement: Movement.FormatStyle
+
+        /// Whether to write the walking speed of something that has none.
+        public var noWalk: NoWalk
 
         /// How to format each speed.
         public var speed: Speed.FormatStyle
@@ -24,14 +47,17 @@ public extension Speeds {
         /// - Parameters:
         ///   - style: How to format the movement.
         ///   - speed: How to format each speed.
+        ///   - noWalk: Whether to write the walking speed of something that has none.
         ///   - locale: The locale of the format style.
         public init(
             style: Movement.FormatStyle,
             speed: Speed.FormatStyle = .speed,
+            noWalk: NoWalk = .shown,
             locale: Locale = .autoupdatingCurrent,
         ) {
             movement = style
             self.speed = speed
+            self.noWalk = noWalk
             self.locale = locale
         }
 
@@ -40,13 +66,16 @@ public extension Speeds {
         /// - Parameters:
         ///   - case: How to capitalize the formatted value.
         ///   - unit: How to write the unit of each speed.
+        ///   - noWalk: Whether to write the walking speed of something that has none.
         ///   - locale: The locale of the format style.
         public init(case: Movement.FormatStyle.Case = .capitalized,
                     unit: Speed.FormatStyle.Unit = .abbreviated,
+                    noWalk: NoWalk = .shown,
                     locale: Locale = .autoupdatingCurrent)
         {
             movement = Movement.FormatStyle(case: `case`)
             speed = Speed.FormatStyle(unit: unit)
+            self.noWalk = noWalk
             self.locale = locale
         }
 
@@ -89,7 +118,7 @@ public extension Speeds.FormatStyle {
 
             // A creature without a walking speed has one of 0 ft. unless it is hidden.
             var speeds = value.speeds
-            if speeds[.walk] == nil, !value.hidden.contains(.walk) {
+            if speeds[.walk] == nil, !value.hidden.contains(.walk), style.noWalk == .shown {
                 speeds[.walk] = [.speed(0)]
             }
 
@@ -150,11 +179,13 @@ public extension FormatStyle where Self == Speeds.FormatStyle {
     /// - Parameters:
     ///   - case: How to capitalize the formatted movement.
     ///   - unit: How to write the unit of each speed.
+    ///   - noWalk: Whether to write the walking speed of something that has none.
     /// - Returns: Formatted value.
     static func speeds(
         case: Movement.FormatStyle.Case = .capitalized,
         unit: Speed.FormatStyle.Unit = .abbreviated,
+        noWalk: Self.NoWalk = .shown,
     ) -> Self {
-        Self(case: `case`, unit: unit)
+        Self(case: `case`, unit: unit, noWalk: noWalk)
     }
 }
