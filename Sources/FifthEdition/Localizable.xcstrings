@@ -234,6 +234,20 @@
     "%@ cantrip" : {
       "comment" : "A prerequisite of knowing a cantrip. The argument is the name of the cantrip."
     },
+    "%@ crew" : {
+      "comment" : "Number of creatures that it takes to operate a vehicle."
+    },
+    "%@ crew %@" : {
+      "comment" : "Number of creatures that it takes to operate a vehicle. The second argument is a note about them in parentheses, such as (plus the treant).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ crew %2$@"
+          }
+        }
+      }
+    },
     "%@ Culture" : {
       "comment" : "A prerequisite of being from a culture. The argument is a list of cultures, such as Elven."
     },
@@ -260,6 +274,28 @@
     },
     "%@ ft." : {
       "comment" : "A speed in feet. The argument is the formatted number of feet."
+    },
+    "%@ ft. by %@ ft." : {
+      "comment" : "Size of a ship. The arguments are its length and its width in feet.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ ft. by %2$@ ft."
+          }
+        }
+      }
+    },
+    "%@ ft./%@ ft." : {
+      "comment" : "Size of a spelljammer. The arguments are the length of its keel and the width of its beam in feet.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ ft./%2$@ ft."
+          }
+        }
+      }
     },
     "%@ Group" : {
       "comment" : "A prerequisite of a class being in a group. The argument is a list of groups, such as Mage."
@@ -349,8 +385,14 @@
     "%@ Threat" : {
       "comment" : "How serious a threat is, with each word capitalized. The argument is a word such as Deadly."
     },
+    "%@ ton" : {
+      "comment" : "Weight of the cargo that a vehicle carries, when it is no more than one ton."
+    },
     "%@ ton of cargo" : {
       "comment" : "Weight of cargo a vehicle can carry, when it is one ton. The argument is the number."
+    },
+    "%@ tons" : {
+      "comment" : "Weight of the cargo that a vehicle carries."
     },
     "%@ tons of cargo" : {
       "comment" : "Weight of cargo a vehicle can carry. The argument is the number of tons."
