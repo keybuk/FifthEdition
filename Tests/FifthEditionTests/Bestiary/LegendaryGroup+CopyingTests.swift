@@ -57,3 +57,62 @@ struct LegendaryGroupCopyingTests {
         ])
     }
 }
+
+struct LegendaryGroupVersionsTests {
+    @Test
+    func `Version applies its template`() throws {
+        let data = Data(#"""
+        {
+            "legendaryGroup": [{
+                "name": "Amethyst Dragon",
+                "source": "FTD",
+                "page": 168,
+                "lairActions": ["Crystals hum."],
+                "regionalEffects": ["Gems glow."],
+                "_versions": [{
+                    "name": "Shadow Dragon (Amethyst Dragon)",
+                    "source": "FTD",
+                    "_templates": [{"name": "Shadow Dragon", "source": "FTD"}]
+                }]
+            }]
+        }
+        """#.utf8)
+        let template = LegendaryGroupTemplate(
+            "Shadow Dragon",
+            source: "FTD",
+            changes: LegendaryGroup.Change(
+                lairActions: [.append(["The light goes out."])],
+                regionalEffects: [.append(["Despair broods."])],
+            ),
+        )
+        let parent = LegendaryGroup(
+            "Amethyst Dragon",
+            versions: ["Shadow Dragon (Amethyst Dragon)|FTD"],
+            source: "FTD",
+            page: 168,
+            lairActions: ["Crystals hum."],
+            regionalEffects: ["Gems glow."],
+        )
+        #expect(try JSONDecoder().decode(
+            LegendaryGroups.self,
+            from: data,
+            configuration: CopyDecodingConfiguration(templates: [template.uid: template]),
+        ).legendaryGroup == [
+            parent,
+            LegendaryGroup(
+                "Shadow Dragon (Amethyst Dragon)",
+                versionOf: parent.uid,
+                source: "FTD",
+                page: 168,
+                lairActions: ["Crystals hum.", "The light goes out."],
+                regionalEffects: ["Gems glow.", "Despair broods."],
+            ),
+        ])
+
+        // Without the template, there is no version.
+        #expect(try JSONDecoder().decode(LegendaryGroups.self, from: data).legendaryGroup == [parent])
+        #expect(throws: UnresolvedCopiesError(templates: [template.uid])) {
+            try JSONDecoder().decode(LegendaryGroups.self, from: data, configuration: CopyDecodingConfiguration())
+        }
+    }
+}
