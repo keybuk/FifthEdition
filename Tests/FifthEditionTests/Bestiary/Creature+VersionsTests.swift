@@ -163,21 +163,21 @@ struct CreatureVersionsTests {
     }
 
     @Test
-    func `Implementation with other keys throws`() {
-        #expect(throws: DecodingError.self) {
-            try Self.decode("""
-            {
-                "monster": [{
-                    "name": "Draconic Spirit",
-                    "source": "XPHB",
-                    "_versions": [{
-                        "_abstract": {"name": "Draconic Spirit ({{resist}})", "source": "XPHB"},
-                        "_implementations": [{"_variables": {"resist": "Acid"}, "int": 10}]
-                    }]
+    func `Implementation overrides keys of its abstract version`() throws {
+        let bestiary = try Self.decode("""
+        {
+            "monster": [{
+                "name": "Draconic Spirit",
+                "source": "XPHB",
+                "int": 8,
+                "_versions": [{
+                    "_abstract": {"name": "Draconic Spirit ({{resist}})", "source": "XPHB", "int": 10, "wis": 14},
+                    "_implementations": [{"_variables": {"resist": "Acid"}, "int": 12}]
                 }]
-            }
-            """)
+            }]
         }
+        """)
+        #expect(bestiary.creature[1].abilities == [.intelligence: 12, .wisdom: 14])
     }
 
     @Test
