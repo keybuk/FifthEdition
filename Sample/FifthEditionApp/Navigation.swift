@@ -103,6 +103,7 @@ final class Navigation {
         case let .itemMastery(itemMastery): ContentLocation(kind: .itemMasteries, uid: itemMastery.uid)
         case let .itemProperty(itemProperty): ContentLocation(kind: .itemProperties, uid: itemProperty.uid)
         case let .language(rules): ContentLocation(kind: .languages, uid: rules.uid)
+        case let .legendaryGroup(legendaryGroup): ContentLocation(kind: .legendaryGroups, uid: legendaryGroup.uid)
         case let .optionalFeature(optionalFeature): ContentLocation(kind: .optionalFeatures, uid: optionalFeature.uid)
         case let .rule(rule): ContentLocation(kind: .rules, uid: rule.uid)
         case let .sense(rules): ContentLocation(kind: .senses, uid: rules.uid)

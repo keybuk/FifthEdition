@@ -145,6 +145,21 @@ struct DataLoader {
         try decode(Languages.self, at: Languages.jsonPath).language.groupedBySource(sources())
     }
 
+    /// Reads every legendary group.
+    /// - Returns: Legendary groups grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func legendaryGroups() async throws -> [SourceGroup<LegendaryGroup>] {
+        let templates = try decode(CreatureTemplates.self, at: CreatureTemplates.jsonPath).legendaryGroupTemplate
+        let groups = try decode(
+            LegendaryGroups.self,
+            at: LegendaryGroups.jsonPath,
+            configuration: CopyDecodingConfiguration(
+                templates: Dictionary(templates.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
+            ),
+        ).legendaryGroup
+        return try groups.groupedBySource(sources())
+    }
+
     /// Reads every optional feature.
     /// - Returns: Optional features grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
