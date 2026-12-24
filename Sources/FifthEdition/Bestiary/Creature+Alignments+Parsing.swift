@@ -58,6 +58,15 @@ extension Creature.Alignment {
             morality.formUnion(Set<Alignment>.anyNeutralMorality)
         }
 
+        // Values for only one axis, without "N", mean any alignment in the other axis.
+        if !strings.contains("U") {
+            if order.isEmpty {
+                order = morality
+            } else if morality.isEmpty {
+                morality = order
+            }
+        }
+
         self = .alignment(order.intersection(morality), chance: chance, note: note)
     }
 
