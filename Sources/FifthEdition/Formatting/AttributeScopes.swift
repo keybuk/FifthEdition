@@ -266,6 +266,11 @@ public extension AttributeScopes {
             public static let name = "Passive"
         }
 
+        public enum PrerequisiteAttribute: AttributedStringKey {
+            public typealias Value = Prerequisite
+            public static let name = "Prerequisite"
+        }
+
         public enum ProficiencyBonusAttribute: AttributedStringKey {
             public typealias Value = ProficiencyBonus
             public static let name = "ProficiencyBonus"
@@ -499,6 +504,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Passive`` that the text was formatted from.
         public let passive: PassiveAttribute
+
+        /// Attribute holding the ``Prerequisite`` that the text was formatted from.
+        public let prerequisite: PrerequisiteAttribute
 
         /// Attribute holding the ``ProficiencyBonus`` that the text was formatted from.
         public let proficiencyBonus: ProficiencyBonusAttribute
