@@ -250,6 +250,9 @@
     "%@ in lair" : {
       "comment" : "Experience points for a creature encountered in its lair. The argument is the formatted experience points."
     },
+    "%@ lb." : {
+      "comment" : "Weight in pounds. The argument is how many."
+    },
     "%@ level" : {
       "comment" : "Spell level in the heading of spells cast with slots. The argument is the ordinal level, such as “1st”."
     },
@@ -274,6 +277,9 @@
           }
         }
       }
+    },
+    "%@ oz." : {
+      "comment" : "Weight in ounces. The argument is how many."
     },
     "%@ patron" : {
       "comment" : "A prerequisite of a warlock serving a patron. The argument is the name of the patron, such as The Archfey."
@@ -631,6 +637,9 @@
     },
     "base value ×%@" : {
       "comment" : "Cost of an item that is several times that of the item it is made from. The argument is how many times."
+    },
+    "base weight ×%@" : {
+      "comment" : "Weight of an item that is several times that of the item it is made from. The argument is how many times."
     },
     "bonus action" : {
       "comment" : "A bonus action as the time taken to activate something, in lowercase."
