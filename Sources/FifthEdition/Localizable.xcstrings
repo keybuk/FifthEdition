@@ -295,8 +295,20 @@
     "%@ oz." : {
       "comment" : "Weight in ounces. The argument is how many."
     },
+    "%@ passenger" : {
+      "comment" : "Number of people a vehicle can carry besides its crew, when it is one. The argument is the number."
+    },
+    "%@ passengers" : {
+      "comment" : "Number of people a vehicle can carry besides its crew. The argument is the number."
+    },
     "%@ patron" : {
       "comment" : "A prerequisite of a warlock serving a patron. The argument is the name of the patron, such as The Archfey."
+    },
+    "%@ per 100 pounds per mile" : {
+      "comment" : "Price of shipping goods in a vehicle. The argument is the price, such as “1 GP”."
+    },
+    "%@ per mile per passenger" : {
+      "comment" : "Price of travel in a vehicle. The argument is the price, such as “1 GP”."
     },
     "%@ percent" : {
       "comment" : "Default text for a percentage chance, from {@chance} markup. The argument is the percentage."
@@ -318,6 +330,12 @@
     },
     "%@ spell or a warlock feature that curses" : {
       "comment" : "A prerequisite of knowing a spell, or having a feature that does the same. The argument is the name of the spell, which is hex."
+    },
+    "%@ ton of cargo" : {
+      "comment" : "Weight of cargo a vehicle can carry, when it is one ton. The argument is the number."
+    },
+    "%@ tons of cargo" : {
+      "comment" : "Weight of cargo a vehicle can carry. The argument is the number of tons."
     },
     "%@ threat" : {
       "comment" : "How serious a threat is, as in 2014 books. The argument is a word such as deadly."
@@ -563,6 +581,9 @@
     "Ability to use a Spellcasting Focus" : {
       "comment" : "A prerequisite of being able to use any spellcasting focus, capitalized."
     },
+    "AC %@" : {
+      "comment" : "Armor Class of a vehicle. The argument is the Armor Class."
+    },
     "action" : {
       "comment" : "An action as the time taken to activate something, in lowercase."
     },
@@ -682,6 +703,9 @@
     "Cantrips" : {
       "comment" : "Spell level of cantrips in the heading of spells cast with slots."
     },
+    "Carrying Capacity %@ lb." : {
+      "comment" : "How much a mount can carry. The argument is the weight in pounds."
+    },
     "ceil(%@)" : {
       "comment" : "A dice notation rounded up to a whole number. The argument is the formatted notation."
     },
@@ -714,8 +738,14 @@
     "Countermeasures" : {
       "comment" : "Heading of a section of the description of a trap, for how to stop it."
     },
+    "Crew %@" : {
+      "comment" : "Number of people needed to run a vehicle. The argument is the number, or a range such as “1–3”."
+    },
     "d%@" : {
       "comment" : "A string that describes a die roll. The argument is the value of the die, formatted as a number."
+    },
+    "Damage Threshold %@" : {
+      "comment" : "Least damage from one attack that harms a vehicle. The argument is the number."
     },
     "DC " : {
       "comment" : "Difficulty class placed before its number, from {@dc} markup."
@@ -790,6 +820,9 @@
     },
     "hour" : {
       "comment" : "An hour as the time taken to activate something, without a number."
+    },
+    "HP %@" : {
+      "comment" : "Hit Points of a vehicle. The argument is the number."
     },
     "Increase one ability score of your choice by %@, to a maximum of %@." : {
       "comment" : "An increase to any one ability score. The first argument is the formatted amount. The second argument is the formatted maximum score.",
@@ -1028,6 +1061,12 @@
     },
     "Special" : {
       "comment" : "A special time taken to activate something, capitalized."
+    },
+    "Speed %@ ft." : {
+      "comment" : "Speed of a mount. The argument is the speed in feet."
+    },
+    "Speed %@ mph" : {
+      "comment" : "Speed of a vehicle. The argument is the speed in miles per hour."
     },
     "Spell" : {
       "comment" : "Means of an attack made with a spell, as in “Ranged Spell Attack:”, from {@atk} markup."
