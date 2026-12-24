@@ -80,6 +80,68 @@ extension HazardType: TagCoding {
     ]
 }
 
+extension ItemProperty: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(ItemProperty, String)] = [
+        (.ammunition, "A"),
+        (.burstFire, "BF"),
+        (.evolvingItem, "Evo"),
+        (.finesse, "F"),
+        (.firearmAmmunition, "AF"),
+        (.heavy, "H"),
+        (.light, "L"),
+        (.loading, "LD"),
+        (.reach, "R"),
+        (.reload, "RLD"),
+        (.thrown, "T"),
+        (.twoHanded, "2H"),
+        (.versatile, "V"),
+        (.vestige, "Vst"),
+        (.special, "S"),
+    ]
+}
+
+extension ItemType: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(ItemType, String)] = [
+        (.adventuringGear, "G"),
+        (.airVehicle, "AIR"),
+        (.ammunition, "A"),
+        (.artisansTools, "AT"),
+        (.artObject, "$A"),
+        (.coinage, "$C"),
+        (.explosive, "EXP"),
+        (.firearmAmmunition, "AF"),
+        (.foodAndDrink, "FD"),
+        (.gamingSet, "GS"),
+        (.gemstone, "$G"),
+        (.genericVariant, "GV"),
+        (.heavyArmor, "HA"),
+        (.instrument, "INS"),
+        (.landVehicle, "VEH"),
+        (.lightArmor, "LA"),
+        (.mediumArmor, "MA"),
+        (.meleeWeapon, "M"),
+        (.mount, "MNT"),
+        (.potion, "P"),
+        (.rangedWeapon, "R"),
+        (.ring, "RG"),
+        (.rod, "RD"),
+        (.scroll, "SC"),
+        (.shield, "S"),
+        (.spaceVehicle, "SPC"),
+        (.spellcastingFocus, "SCF"),
+        (.tackAndHarness, "TAH"),
+        (.tool, "T"),
+        (.tradeBar, "TB"),
+        (.tradeGood, "TG"),
+        (.treasure, "$"),
+        (.wand, "WD"),
+        (.waterVehicle, "SHP"),
+        (.other, "OTH"),
+    ]
+}
+
 extension LanguageTag: TagCoding {
     /// Maps each value to its tag.
     public static let tags: [(LanguageTag, String)] = [
