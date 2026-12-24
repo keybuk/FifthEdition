@@ -9,6 +9,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
 
  * `schema-template/actions.json`: 1.2.9
  * `schema-template/adventures.json`: 1.10.36
+ * `schema-template/backgrounds.json`: 1.3.15
  * `schema-template/bestiary/bestiary.json`: 1.21.69
  * `schema-template/bestiary/index.json`: 1.0.0
  * `schema-template/bestiary/template.json`: 2.0.2
