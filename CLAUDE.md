@@ -405,7 +405,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   `String(attributed.format(value).characters)`. Provide `.locale(_:)` and a static accessor (`.die`, `.dice(roll:)`).
 - **No `edition:` parameter.** Books shift style gradually, so each difference gets its own property: `case`
   (capitalized vs lowercase), `number` (cardinal "Level 1" vs ordinal "1st-level"), and so on. Options are enums
-  (`.shown`/`.hidden`), never `Bool`, with each case documented by the stat block generation that uses it.
+  (`.shown`/`.hidden`), never `Bool`, with each case documented by the stat block generation that uses it. The case for
+  2024 goes first, and the case for 2014 second.
 - A format style covers a value: each value type gets its own (`SpellSchool.FormatStyle`, `SpellLevelFormatStyle`,
   `EffectShape.FormatStyle`), never a style over the whole parent (`Spell`). Several properties may be grouped into a
   struct with its own style. Collections get a `ListFormatStyle` that takes the collection and sorts its elements
@@ -428,6 +429,7 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   special-case it. Foundation has no ordinal words ("second"), so a line that needs them is a whole localized string
   per case with `.ordinal` as the fallback. `AttributedStringStyle()` has no public initializer: outside the library,
   write the list style's type out in full.
+- Format markup with `text.formatted(.markup.attributed.locale(locale))`, not by calling `MarkupFormatStyle` directly.
 - To change the case of text that may hold markup, change the case of the finished `AttributedString` with the internal
   `AttributedString.capitalized`/`lowercased()`, which keep the runs.
 - Set the locale once, on the outermost style, after `.attributed` (`.dice().attributed.locale(x)`); list and group
