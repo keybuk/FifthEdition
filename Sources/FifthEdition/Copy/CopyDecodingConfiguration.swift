@@ -10,12 +10,15 @@ import MemberwiseInit
 /// Configuration for decoding content that may be a copy of content in another file.
 ///
 /// Copies of content in the same file need nothing more. The caller finds the parents of the others, usually from the
-/// ``UnresolvedCopiesError`` that decoding without them throws, and supplies them here.
+/// ``UnresolvedCopiesError`` that decoding without them throws, and supplies them here, along with any templates.
 @MemberwiseInit(.public)
 public struct CopyDecodingConfiguration<Content: CopyableContent & Sendable>: Sendable {
     /// Content from other files that copies may start from, by identity.
     @Init(label: "_")
     public var parents: [UID: Content] = [:]
+
+    /// Templates that copies may apply, by identity.
+    public var templates: [UID: Content.Template] = [:]
 }
 
 extension CopyDecodingConfiguration: Equatable where Content: Equatable {}
