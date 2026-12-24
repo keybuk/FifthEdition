@@ -40,6 +40,9 @@
     "Hide All" : {
       "comment" : "Button that hides the content of every source."
     },
+    "Item Properties" : {
+      "comment" : "Title of the list of item properties, shown in the sidebar."
+    },
     "Items" : {
       "comment" : "Title of the list of items, shown in the sidebar."
     },

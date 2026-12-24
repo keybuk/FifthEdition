@@ -102,6 +102,13 @@ struct DataLoader {
         try decode(Feats.self, at: Feats.jsonPath).feat.groupedBySource(sources())
     }
 
+    /// Reads the rules for every property of an item.
+    /// - Returns: Rules grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func itemProperties() async throws -> [SourceGroup<ItemProperty.Rules>] {
+        try decode(BaseItems.self, at: BaseItems.jsonPath).property.groupedBySource(sources())
+    }
+
     /// Reads every item, including those that magic variants make.
     /// - Returns: Items grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
