@@ -23,6 +23,7 @@ struct ContentBrowser: View {
         .creatures,
         .feats,
         .optionalFeatures,
+        .characterOptions,
         .actions,
         .rules,
         .languages,
@@ -95,6 +96,10 @@ struct ContentBrowser: View {
         switch navigation.selection.sidebarItem {
         case .content(.actions):
             ContentList(groups: library.actions, selection: $navigation.selection[.actions]) { ContentRow($0) }
+        case .content(.characterOptions):
+            ContentList(groups: library.characterOptions, selection: $navigation.selection[.characterOptions]) {
+                ContentRow($0)
+            }
         case .content(.conditions):
             ContentList(groups: library.conditions, selection: $navigation.selection[.conditions]) { ContentRow($0) }
         case .content(.creatures):
@@ -176,6 +181,10 @@ struct ContentBrowser: View {
         switch location?.kind {
         case .actions:
             ContentDetail(groups: library.actions, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+        case .characterOptions:
+            ContentDetail(groups: library.characterOptions, selection: location?.uid) {
+                CharacterOptionDetail(option: $0)
+            }
         case .conditions:
             ContentDetail(groups: library.conditions, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .creatures:

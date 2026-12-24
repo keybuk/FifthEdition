@@ -16,6 +16,9 @@ final class Library {
     /// Rules for actions, grouped by source.
     private(set) var actions: [SourceGroup<Action.Rules>] = []
 
+    /// Character options, grouped by source.
+    private(set) var characterOptions: [SourceGroup<CharacterOption>] = []
+
     /// Rules for conditions, grouped by source.
     private(set) var conditions: [SourceGroup<Condition.Rules>] = []
 
@@ -58,6 +61,7 @@ final class Library {
     /// Whether nothing has been read.
     var isEmpty: Bool {
         actions.isEmpty
+            && characterOptions.isEmpty
             && conditions.isEmpty
             && creatures.isEmpty
             && diseases.isEmpty
@@ -76,6 +80,7 @@ final class Library {
     var sources: [Source] {
         let sources: [[Source]] = [
             actions.map(\.source),
+            characterOptions.map(\.source),
             conditions.map(\.source),
             creatures.map(\.source),
             diseases.map(\.source),
@@ -106,6 +111,13 @@ final class Library {
             guard let rules = actions.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
             else { return nil }
             return .action(rules)
+
+        // {@charoption anvilwrought|MOT}
+        case .charoption:
+            guard let characterOption = characterOptions.lazy.flatMap(\.contents)
+                .first(named: name, source: source ?? "MOT")
+            else { return nil }
+            return .characterOption(characterOption)
 
         // {@condition prone|XPHB}
         case .condition:
@@ -191,6 +203,7 @@ final class Library {
     func searchResults(for searchText: String) -> [SourceGroup<SearchResult>] {
         let results: [[SourceGroup<SearchResult>]] = [
             actions.searchResults(for: searchText, kind: .actions),
+            characterOptions.searchResults(for: searchText, kind: .characterOptions),
             conditions.searchResults(for: searchText, kind: .conditions),
             creatures.searchResults(for: searchText, kind: .creatures),
             diseases.searchResults(for: searchText, kind: .diseases),
@@ -226,6 +239,7 @@ final class Library {
 
         let loader = DataLoader(directory: directory)
         async let actions = loader.actions()
+        async let characterOptions = loader.characterOptions()
         async let conditions = loader.conditions()
         async let creatures = loader.creatures()
         async let diseases = loader.diseases()
@@ -242,6 +256,7 @@ final class Library {
         // Nothing is replaced until everything has been read.
         let content = try await (
             actions,
+            characterOptions,
             conditions,
             creatures,
             diseases,
@@ -257,6 +272,7 @@ final class Library {
         )
         (
             self.actions,
+            self.characterOptions,
             self.conditions,
             self.creatures,
             self.diseases,
