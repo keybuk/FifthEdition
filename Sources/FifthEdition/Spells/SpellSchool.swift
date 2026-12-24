@@ -5,32 +5,35 @@
 //  Created by Scott James Remnant on 12/16/26.
 //
 
+import RawRepresentableOptions
+
 /// School of magic.
-public enum SpellSchool: String, CaseIterable, Codable, Sendable {
+@RawRepresentableOptions
+public struct SpellSchool: CaseIterable, Codable, Equatable, Hashable, Sendable {
     /// Prevents or reverses harmful effects.
-    case abjuration
+    public static var abjuration: Self
 
     /// Transports creatures or objects.
-    case conjuration
+    public static var conjuration: Self
 
     /// Reveals information.
-    case divination
+    public static var divination: Self
 
     /// Influences minds.
-    case enchantment
+    public static var enchantment: Self
 
     /// Channels energy to create effects that are often destructive.
-    case evocation
+    public static var evocation: Self
 
     /// Deceives the mind or senses.
-    case illusion
+    public static var illusion: Self
 
     /// Manipulates life and death.
-    case necromancy
+    public static var necromancy: Self
 
     /// Transforms creatures or objects.
-    case transmutation
+    public static var transmutation: Self
 
     /// Psionic powers, which belong to no school of magic.
-    case psionic
+    public static var psionic: Self
 }

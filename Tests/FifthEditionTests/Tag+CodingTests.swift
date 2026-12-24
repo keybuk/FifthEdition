@@ -291,6 +291,17 @@ struct SpellSchoolCodableTests {
     }
 
     @Test
+    func `Unknown tag is the name of a spell school`() throws {
+        try testCodable(
+            json: """
+            "HexCraft"
+            """,
+            value: SpellSchool(rawValue: "HexCraft"),
+            configuration: .tag,
+        )
+    }
+
+    @Test
     func `Tagged spell schools set`() throws {
         try testCodable(
             json: """
