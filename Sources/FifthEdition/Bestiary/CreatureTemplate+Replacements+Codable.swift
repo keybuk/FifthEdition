@@ -16,7 +16,7 @@ extension CreatureTemplate.Replacements: Codable {
             case .type: type = try container.decode(CreatureTypes.self, forKey: key)
             case .speeds: speeds = try container.decode(Speeds.self, forKey: key)
             case .int: intelligence = try container.decode(AbilityScore.self, forKey: key)
-            case .legendaryGroup: legendaryGroup = try container.decode(Creature.LegendaryGroup.self, forKey: key)
+            case .legendaryGroup: legendaryGroup = try container.decode(UID.self, forKey: key)
             default:
                 throw DecodingError.dataCorruptedError(forKey: key,
                                                        in: container,
