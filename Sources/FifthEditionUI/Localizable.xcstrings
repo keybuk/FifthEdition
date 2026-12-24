@@ -263,6 +263,9 @@
     "%lld legendary actions" : {
       "comment" : "Number of legendary actions a creature can take, in a 2014 stat block, when there is more than one."
     },
+    "Ability Scores:" : {
+      "comment" : "Title of the line that shows the increases to ability scores that a species gives."
+    },
     "Ability: %@" : {
       "comment" : "Line beneath the name of a skill in its rules. The argument is the name of the ability used for its checks."
     },
@@ -301,6 +304,9 @@
     },
     "CR" : {
       "comment" : "Title of the challenge rating stat in a creature's stat block."
+    },
+    "Creature Type:" : {
+      "comment" : "Title of the line that shows the creature type of a species."
     },
     "Damage Immunities" : {
       "comment" : "Title of the damage immunities stat in a creature's legacy stat block."
@@ -450,6 +456,9 @@
     "Senses:" : {
       "comment" : "Title of the line that shows the senses of an object."
     },
+    "Size:" : {
+      "comment" : "Title of the line that shows the size of a species."
+    },
     "Skills" : {
       "comment" : "Title of the skills stat in a creature's stat block."
     },
@@ -457,7 +466,7 @@
       "comment" : "Title of the speed stat in a creature's stat block."
     },
     "Speed:" : {
-      "comment" : "Title of the line that shows the speed of an object."
+      "comment" : "Title of the line that shows the speed of an object or a species."
     },
     "Temp HP" : {
       "comment" : "Title of the hit points stat in a creature's stat block, when the creature gains them as Temporary Hit Points."
