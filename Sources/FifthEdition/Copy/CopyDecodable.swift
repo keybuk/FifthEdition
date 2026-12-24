@@ -22,6 +22,12 @@ protocol CopyDecodable: CopyableContent, Decodable, PublishedContent, Sendable {
     /// - Throws: ``CopyError`` when a change can't be made.
     mutating func apply(_ template: Template) throws(CopyError)
 
+    /// Decodes only the identifier of the content.
+    /// - Parameter decoder: Decoder to read data from.
+    /// - Returns: The identifier.
+    /// - Throws: `DecodingError` when the name or the source is missing.
+    static func decodeUID(from decoder: any Decoder) throws -> UID
+
     /// Makes the changes to one property.
     /// - Parameters:
     ///   - key: Key of the property.
@@ -108,5 +114,18 @@ extension CopyDecodable {
                 debugDescription: "Cannot make change: \(error)",
             ))
         }
+    }
+
+    /// Decodes only the identifier of the content.
+    /// - Parameter decoder: Decoder to read data from.
+    /// - Returns: The identifier.
+    /// - Throws: `DecodingError` when the name or the source is missing.
+    static func decodeUID(from decoder: any Decoder) throws -> UID {
+        // {"name": "Dagger of Doom", "source": "HB"}
+        let container = try decoder.container(keyedBy: DynamicCodingKey.self)
+        return try UID(
+            container.decode(String.self, forKey: DynamicCodingKey("name")),
+            source: container.decode(String.self, forKey: DynamicCodingKey("source")),
+        )
     }
 }

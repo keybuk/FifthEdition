@@ -11,8 +11,20 @@ import MemberwiseInit
 ///
 /// The books describe the magic once, and which items can have it. ``requirements`` and ``exclusions`` say which those
 /// are, and ``inherited`` holds what each of them gets.
+///
+/// ## Parsing
+/// The collection of magic variants in the 5etools data is obtained by parsing ``MagicVariants`` and iterating the
+/// ``MagicVariants/variant`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct MagicVariant: Equatable, Hashable, Sendable {
+    // MARK: Source
+
+    /// Variant that this is a copy of.
+    ///
+    /// Set when the variant is decoded as a ``Copy`` of its parent. It isn't encoded, because every property that was
+    /// taken from the parent is.
+    public var copyOf: UID?
+
     // MARK: Stats
 
     /// Type that the variant has in lists of items.

@@ -538,4 +538,27 @@ struct DataTests {
         )
         #expect(unknownKeys == [])
     }
+
+    @Test
+    func `Decode magic variants`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: MagicVariants.jsonPath)
+        let magicVariants = try JSONDecoder().decode(
+            MagicVariants.self,
+            from: Data(contentsOf: url),
+            configuration: CopyDecodingConfiguration(),
+        )
+        #expect(!magicVariants.variant.isEmpty)
+    }
+
+    @Test
+    func `Magic variant keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "magicvariant",
+            at: directory.appending(path: MagicVariants.jsonPath),
+            for: MagicVariant.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
 }

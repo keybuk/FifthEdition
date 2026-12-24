@@ -6,8 +6,9 @@
 //
 
 extension MagicVariant: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
+        case source
         case referenceSources
         case edition
         case type
@@ -18,6 +19,21 @@ extension MagicVariant: Codable {
         case inherited = "inherits"
         case hasFluff
         case hasFluffImages
+        case copy = "_copy"
+
+        // Copies change what an item gets by the path of its key.
+        case inheritedEntries = "inherits.entries"
+        case inheritedNamePrefix = "inherits.namePrefix"
+        case inheritedNameSuffix = "inherits.nameSuffix"
+        case inheritedPage = "inherits.page"
+        case inheritedRarity = "inherits.rarity"
+        case inheritedSource = "inherits.source"
+        case inheritedAddedProperties = "inherits.propertyAdd"
+        case inheritedDamageResistances = "inherits.resist"
+        case inheritedClassFeatures = "inherits.classFeatures"
+        case inheritedLootTables = "inherits.lootTables"
+        case inheritedSRD52 = "inherits.srd52"
+        case inheritedBasicRules2024 = "inherits.basicRules2024"
     }
 
     /// Coding keys of what an item gets that an item itself doesn't have.
@@ -37,10 +53,18 @@ extension MagicVariant: Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let name = try container.decode(String.self, forKey: .name)
         type = try container.decodeIfPresent(Sourced<ItemType>.self, forKey: .type)
-        requirements = try container.decode([Requirement].self, forKey: .requirements)
+        requirements = try container.decodeIfPresent([Requirement].self, forKey: .requirements) ?? []
         exclusions = try container.decodeIfPresent(Requirement.self, forKey: .exclusions)?.parts ?? []
         isAmmunition = try container.decodeIfPresent(Bool.self, forKey: .isAmmunition) ?? false
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
+
+        // A copy has only a source, and takes the rest from its parent.
+        guard container.contains(.inherited) else {
+            inherited = try Item(name: name, source: container.decode(String.self, forKey: .source))
+            inherited.hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
+            inherited.hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
+            return
+        }
 
         let inheritedDecoder = try container.superDecoder(forKey: .inherited)
         inherited = try Item(from: inheritedDecoder, name: name)
