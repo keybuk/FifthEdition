@@ -454,11 +454,17 @@
     "Action" : {
       "comment" : "An action as the time taken to activate something, capitalized."
     },
+    "an ability score to increase by %@" : {
+      "comment" : "First of several ability scores that the player chooses, in a list of them. The argument is the formatted amount."
+    },
     "an Arcane Focus" : {
       "comment" : "One of the spellcasting focuses that a prerequisite needs, in the middle of a sentence."
     },
+    "another to increase by %@" : {
+      "comment" : "Another of several ability scores that the player chooses, in a list of them. The argument is the formatted amount."
+    },
     "Any %@" : {
-      "comment" : "A prerequisite of having a feat of a category. The argument is the formatted category, such as Fighting Style Feat."
+      "comment" : "Any one of a kind. The argument is the kind, such as a category of feats in a prerequisite, or the formatted amount that any ability score increases by."
     },
     "Any %@ %@" : {
       "comment" : "A prerequisite of having several feats of a category. The first argument is the formatted number of feats. The second argument is the formatted category, such as Origin Feats.",
@@ -504,6 +510,9 @@
     "any non-lawful alignment" : {
       "comment" : "Alignment of a creature that may have any non-lawful alignment."
     },
+    "Any Other %@" : {
+      "comment" : "An increase to abilities of the player's choice, other than the ones before it. The argument is the formatted amounts, such as +1/+1."
+    },
     "Area" : {
       "comment" : "Kind of attack that affects an area, as in “Area Attack:”, from {@atk} markup."
     },
@@ -545,6 +554,17 @@
     },
     "ceil(%@)" : {
       "comment" : "A dice notation rounded up to a whole number. The argument is the formatted notation."
+    },
+    "Choose %@, to a maximum of %@." : {
+      "comment" : "An increase to several ability scores of the player's choice. The first argument is a list of the scores to increase. The second argument is the formatted maximum score.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Choose %1$@, to a maximum of %2$@."
+          }
+        }
+      }
     },
     "Concentration" : {
       "comment" : "Duration of an effect that lasts as long as concentration is maintained."
@@ -609,6 +629,17 @@
     "Free" : {
       "comment" : "The time taken by something that takes none, capitalized."
     },
+    "From %@, choose %@, to a maximum of %@." : {
+      "comment" : "An increase to several ability scores, chosen from some of them. The first argument is a list of the abilities. The second argument is a list of the scores to increase. The third argument is the formatted maximum score.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "From %1$@, choose %2$@, to a maximum of %3$@."
+          }
+        }
+      }
+    },
     "Hit or Miss:" : {
       "comment" : "Label for the effect of an attack whether it hits or misses, from {@hom} markup."
     },
@@ -617,6 +648,28 @@
     },
     "hour" : {
       "comment" : "An hour as the time taken to activate something, without a number."
+    },
+    "Increase one ability score of your choice by %@, to a maximum of %@." : {
+      "comment" : "An increase to any one ability score. The first argument is the formatted amount. The second argument is the formatted maximum score.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Increase one ability score of your choice by %1$@, to a maximum of %2$@."
+          }
+        }
+      }
+    },
+    "Increase your %@ score by %@, to a maximum of %@." : {
+      "comment" : "An increase to an ability score. The first argument is the ability, or a list of them to choose from. The second argument is the formatted amount. The third argument is the formatted maximum score.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Increase your %1$@ score by %2$@, to a maximum of %3$@."
+          }
+        }
+      }
     },
     "Instantaneous" : {
       "comment" : "Duration of an effect that is instantaneous."
