@@ -88,6 +88,30 @@ struct DataTests {
         return try strings(in: JSONSerialization.jsonObject(with: data))
     }
 
+    /// Returns the source identifiers of the books and adventures in the data.
+    static func listedSources(in directory: URL) throws -> Set<String> {
+        let books = try decode(Books.self, at: directory.appending(path: Books.jsonPath))
+        let adventures = try decode(Adventures.self, at: directory.appending(path: Adventures.jsonPath))
+        return Set(books.book.map(\.source) + adventures.adventure.map(\.source))
+    }
+
+    /// Returns the source identifiers of the content in every data file.
+    ///
+    /// Content is the objects in the top-level arrays of each file. Sources only mentioned inside content, such as
+    /// where else it appears, are not included.
+    static func contentSources(in directory: URL) throws -> Set<String> {
+        let enumerator = try #require(FileManager.default.enumerator(
+            at: directory.appending(path: "data"),
+            includingPropertiesForKeys: nil,
+        ))
+        let urls = enumerator.compactMap { $0 as? URL }.filter { $0.pathExtension == "json" }
+        return try urls.reduce(into: []) { sources, url in
+            let json = try JSONSerialization.jsonObject(with: Data(contentsOf: url))
+            let arrays = (json as? [String: Any] ?? [:]).values.compactMap { $0 as? [Any] }
+            sources.formUnion(arrays.joined().compactMap { ($0 as? [String: Any])?["source"] as? String })
+        }
+    }
+
     @Test
     func `Decode renderer demo`() throws {
         let directory = try #require(Self.directory)
@@ -518,5 +542,25 @@ struct DataTests {
             for: Feat.CodingKeys.self,
         )
         #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Every source of content has a name`() throws {
+        let directory = try #require(Self.directory)
+        let sources = try Self.contentSources(in: directory)
+        #expect(!sources.isEmpty)
+
+        let unlisted = UnlistedSources().unlistedSource.map(\.source)
+        // Generic marks the renderer demo and the shapes of encounters, which weren't published in any source.
+        let named = try Self.listedSources(in: directory).union(unlisted).union(["Generic"])
+        #expect(sources.subtracting(named) == [])
+    }
+
+    @Test
+    func `Unlisted sources are not books or adventures`() throws {
+        let directory = try #require(Self.directory)
+        let listed = try Self.listedSources(in: directory)
+        let unlisted = UnlistedSources().unlistedSource.map(\.source)
+        #expect(listed.intersection(unlisted) == [])
     }
 }
