@@ -40,6 +40,9 @@ final class Library {
     /// Whether a directory is being read.
     private(set) var isLoading = false
 
+    /// Rules for properties of items, grouped by source.
+    private(set) var itemProperties: [SourceGroup<ItemProperty.Rules>] = []
+
     /// Items, grouped by source.
     private(set) var items: [SourceGroup<Item>] = []
 
@@ -79,6 +82,7 @@ final class Library {
             && creatures.isEmpty
             && diseases.isEmpty
             && feats.isEmpty
+            && itemProperties.isEmpty
             && items.isEmpty
             && languages.isEmpty
             && optionalFeatures.isEmpty
@@ -101,6 +105,7 @@ final class Library {
             creatures.map(\.source),
             diseases.map(\.source),
             feats.map(\.source),
+            itemProperties.map(\.source),
             items.map(\.source),
             languages.map(\.source),
             optionalFeatures.map(\.source),
@@ -166,6 +171,12 @@ final class Library {
             guard let item = items.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
             else { return nil }
             return .item(item)
+
+        // {@itemProperty F|XPHB|Finesse}
+        case .itemProperty:
+            guard let rules = itemProperties.lazy.flatMap(\.contents).first(for: name, source: source ?? "PHB")
+            else { return nil }
+            return .itemProperty(rules)
 
         // {@language draconic|XPHB}
         case .language:
@@ -245,6 +256,7 @@ final class Library {
             creatures.searchResults(for: searchText, kind: .creatures),
             diseases.searchResults(for: searchText, kind: .diseases),
             feats.searchResults(for: searchText, kind: .feats),
+            itemProperties.searchResults(for: searchText, kind: .itemProperties),
             items.searchResults(for: searchText, kind: .items),
             languages.searchResults(for: searchText, kind: .languages),
             optionalFeatures.searchResults(for: searchText, kind: .optionalFeatures),
@@ -285,6 +297,7 @@ final class Library {
         async let creatures = loader.creatures()
         async let diseases = loader.diseases()
         async let feats = loader.feats()
+        async let itemProperties = loader.itemProperties()
         async let items = loader.items()
         async let languages = loader.languages()
         async let optionalFeatures = loader.optionalFeatures()
@@ -306,6 +319,7 @@ final class Library {
             creatures,
             diseases,
             feats,
+            itemProperties,
             items,
             languages,
             optionalFeatures,
@@ -326,6 +340,7 @@ final class Library {
             self.creatures,
             self.diseases,
             self.feats,
+            self.itemProperties,
             self.items,
             self.languages,
             self.optionalFeatures,
@@ -349,6 +364,18 @@ private extension Sequence where Element: PublishedContent {
     func first(named name: String, source: String) -> Element? {
         let uid = UID(name, source: source)
         return first { $0.uid == uid }
+    }
+}
+
+private extension Sequence<ItemProperty.Rules> {
+    /// Returns the rules for a property.
+    /// - Parameters:
+    ///   - abbreviation: Abbreviation that identifies the property, in any case.
+    ///   - source: Source identifier the rules come from.
+    /// - Returns: `nil` if there are no such rules.
+    func first(for abbreviation: String, source: String) -> ItemProperty.Rules? {
+        let uid = UID(abbreviation, source: source)
+        return first { Sourced($0.property, source: $0.source).uid == uid }
     }
 }
 
