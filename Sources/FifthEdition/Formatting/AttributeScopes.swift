@@ -256,6 +256,11 @@ public extension AttributeScopes {
             public static let name = "Item.Classification"
         }
 
+        public enum ItemCostAttribute: AttributedStringKey {
+            public typealias Value = Item.Cost
+            public static let name = "Item.Cost"
+        }
+
         public enum LabelAttribute: AttributedStringKey {
             public typealias Value = MarkupLabel
             public static let name = "MarkupLabel"
@@ -518,6 +523,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Item/Classification`` that the text was formatted from.
         public let itemClassification: ItemClassificationAttribute
+
+        /// Attribute holding the ``Item/Cost`` that the text was formatted from.
+        public let itemCost: ItemCostAttribute
 
         /// Attribute holding the ``MarkupLabel`` given by inline markup.
         public let label: LabelAttribute
