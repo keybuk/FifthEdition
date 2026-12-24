@@ -11,6 +11,9 @@ import SwiftUI
 
 /// Modifies a view so that a roll tapped in its markup is made in a popover.
 private struct RollPopoverModifier: ViewModifier {
+    /// Opens this popover once any other has closed.
+    @Environment(PopoverQueue.self) private var popovers
+
     /// Where the popover is attached, which is where the roll was tapped.
     @State private var anchor: PopoverAttachmentAnchor = .rect(.bounds)
 
@@ -27,12 +30,14 @@ private struct RollPopoverModifier: ViewModifier {
         content
             .onRoll { roll, location in
                 guard dice(roll) != nil else { return }
-                anchor = if let location {
-                    .rect(.rect(CGRect(origin: location, size: .zero)))
-                } else {
-                    .rect(.bounds)
+                popovers.open {
+                    anchor = if let location {
+                        .rect(.rect(CGRect(origin: location, size: .zero)))
+                    } else {
+                        .rect(.bounds)
+                    }
+                    tapped = roll
                 }
-                tapped = roll
             }
             .popover(item: $tapped, attachmentAnchor: anchor) { roll in
                 if let dice = dice(roll) {
@@ -40,6 +45,8 @@ private struct RollPopoverModifier: ViewModifier {
                         .frame(minWidth: 200)
                         .padding()
                         .presentationCompactAdaptation(.popover)
+                        .onAppear { popovers.didOpen() }
+                        .onDisappear { popovers.didClose() }
                 }
             }
     }
@@ -67,4 +74,5 @@ extension View {
     CreatureStats(creature: creature)
         .rollPopover(dice: creature.dice(for:))
         .padding()
+        .environment(PopoverQueue())
 }

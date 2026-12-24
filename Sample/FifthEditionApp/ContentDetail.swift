@@ -63,6 +63,7 @@ struct ContentDetail<Content: PublishedContent, Detail: View>: View {
     }
     .environment(Library())
     .environment(Navigation())
+    .environment(PopoverQueue())
 }
 
 #Preview("No Selection") {
@@ -71,4 +72,5 @@ struct ContentDetail<Content: PublishedContent, Detail: View>: View {
     }
     .environment(Library())
     .environment(Navigation())
+    .environment(PopoverQueue())
 }

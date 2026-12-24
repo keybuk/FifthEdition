@@ -43,4 +43,5 @@ struct CreatureDetail: View {
         CreatureDetail(creature: Creature(name: "Aboleth", source: "XMM", hitPoints: "20d10 + 40"))
             .padding()
     }
+    .environment(PopoverQueue())
 }
