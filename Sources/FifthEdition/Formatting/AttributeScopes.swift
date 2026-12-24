@@ -391,6 +391,11 @@ public extension AttributeScopes {
             public static let name = "MarkupTextStyle"
         }
 
+        public enum ThreatRatingAttribute: AttributedStringKey {
+            public typealias Value = ThreatRating
+            public static let name = "ThreatRating"
+        }
+
         public enum ToolAttribute: AttributedStringKey {
             public typealias Value = Tool
             public static let name = "Tool"
@@ -594,6 +599,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``MarkupTextStyle`` given by inline markup.
         public let textStyle: TextStyleAttribute
+
+        /// Attribute holding the ``ThreatRating`` that the text was formatted from.
+        public let threatRating: ThreatRatingAttribute
 
         /// Attribute holding the ``Tool`` that the text was formatted from.
         public let tool: ToolAttribute
