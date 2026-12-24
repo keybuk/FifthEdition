@@ -167,7 +167,11 @@ struct DataTests {
     func `Decode backgrounds`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Backgrounds.jsonPath)
-        let backgrounds = try Self.decode(Backgrounds.self, at: url)
+        let backgrounds = try JSONDecoder().decode(
+            Backgrounds.self,
+            from: Data(contentsOf: url),
+            configuration: CopyDecodingConfiguration(),
+        )
         #expect(!backgrounds.background.isEmpty)
     }
 
@@ -179,8 +183,7 @@ struct DataTests {
             at: directory.appending(path: Backgrounds.jsonPath),
             for: Background.CodingKeys.self,
         )
-        // Copies aren't resolved yet.
-        #expect(unknownKeys == ["_copy"])
+        #expect(unknownKeys == [])
     }
 
     @Test

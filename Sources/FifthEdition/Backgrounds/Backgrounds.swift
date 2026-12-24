@@ -21,8 +21,13 @@ import MemberwiseInit
 /// let backgroundsData = try Data(contentsOf: backgroundsURL)
 /// let backgrounds = try decoder.decode(Backgrounds.self, from: backgroundsData)
 /// ```
+///
+/// ## Copies
+/// A background may be a ``Copy`` of another, its parent. Decoding resolves each copy whose parent is in the same
+/// file, and leaves out any whose parent is not. To resolve those too, decode with a ``CopyDecodingConfiguration``
+/// that holds the parents; decoding then throws ``UnresolvedCopiesError`` when one is missing.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Backgrounds: Codable, Equatable, Hashable, Sendable {
+public struct Backgrounds: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/backgrounds.json"
 
