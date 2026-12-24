@@ -5,77 +5,7 @@
 //  Created by Scott James Remnant on 12/22/26.
 //
 
-import Foundation
-
 extension Creature {
-    /// Version of a creature, read only as far as the decoder that holds it.
-    ///
-    /// A version states what differs from the creature it is a version of, with the changes and preserved properties
-    /// of a ``Copy``. An abstract version makes one version for each of its implementations, with each `{{variable}}`
-    /// in its name and in the items its changes add filled from the implementation's values.
-    struct VersionElement {
-        /// Decoder for the version, or for the abstract version that it implements.
-        var decoder: any Decoder
-
-        /// Values of the `{{variable}}` placeholders of an abstract version.
-        var variables: [String: String]
-
-        /// Returns the text with each `{{variable}}` placeholder filled.
-        /// - Parameter text: Text that may hold placeholders.
-        /// - Returns: The filled text.
-        func filling(_ text: String) -> String {
-            variables.reduce(text) { $0.replacing("{{\($1.key)}}", with: $1.value) }
-        }
-
-        /// Returns the identity of the version.
-        /// - Parameter source: Source of the creature, for a version that states none.
-        /// - Returns: The identity.
-        /// - Throws: `DecodingError` when the version has no name.
-        func uid(in source: String) throws -> UID {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            return try UID(filling(container.decode(String.self, forKey: .name)),
-                           source: container.decodeIfPresent(String.self, forKey: .source) ?? source)
-        }
-    }
-}
-
-extension Creature {
-    /// Coding keys of an abstract version.
-    enum VersionCodingKeys: String, CodingKey {
-        case abstract = "_abstract"
-        case implementations = "_implementations"
-    }
-}
-
-extension Creature {
-    /// Reads the versions of a creature.
-    /// - Parameter container: Container of the creature.
-    /// - Returns: The versions, in order, with one for each implementation of an abstract version.
-    /// - Throws: `DecodingError` when a version is not valid.
-    static func decodeVersions(from container: KeyedDecodingContainer<CodingKeys>) throws -> [VersionElement] {
-        // Each item of _versions is a creature with the _mod and _preserve of a copy, or an abstract version:
-        // {"_abstract": {...}, "_implementations": [{"_variables": {...}}]}.
-        guard container.contains(.versions) else {
-            return []
-        }
-
-        var versionsContainer = try container.nestedUnkeyedContainer(forKey: .versions)
-        var elements: [VersionElement] = []
-        while !versionsContainer.isAtEnd {
-            let decoder = try versionsContainer.superDecoder()
-            let versionContainer = try decoder.container(keyedBy: VersionCodingKeys.self)
-            if versionContainer.contains(.abstract) {
-                let abstractDecoder = try versionContainer.superDecoder(forKey: .abstract)
-                for implementation in try versionContainer.decode([Implementation].self, forKey: .implementations) {
-                    elements.append(VersionElement(decoder: abstractDecoder, variables: implementation.variables))
-                }
-            } else {
-                elements.append(VersionElement(decoder: decoder, variables: [:]))
-            }
-        }
-        return elements
-    }
-
     /// Decodes the versions of a creature, each as a version of this creature.
     ///
     /// ``Bestiary`` calls this once the creature is complete, after its own copy, templates and changes.
@@ -84,8 +14,7 @@ extension Creature {
     /// - Returns: The versions, in order.
     /// - Throws: `DecodingError` when a version is not valid, or it can't make a change.
     func decodeVersions(from decoder: any Decoder) throws -> [Creature] {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        return try Self.decodeVersions(from: container).map { try Creature(from: $0, versionOf: self) }
+        try VersionElement.elements(from: decoder).map { try Creature(from: $0, versionOf: self) }
     }
 
     /// Decodes a version of a creature.
@@ -129,10 +58,8 @@ extension Creature {
         // Then makes its changes, with the placeholders in the items they add filled.
         var change = try copyContainer.decodeIfPresent(Change.self, forKey: .change) ?? Change()
         do {
-            for (variable, value) in element.variables {
-                let pattern = try Pattern("\\{\\{" + NSRegularExpression.escapedPattern(for: variable) + "\\}\\}")
-                change = try change.applying(.replace(Replacement(pattern, replacement: value),
-                                                      in: Set(TextProperty.allCases)))
+            for textChange in try element.textChanges() {
+                change = try change.applying(textChange)
             }
             try apply(change)
         } catch {
@@ -140,30 +67,6 @@ extension Creature {
                                                    in: copyContainer,
                                                    debugDescription: "Cannot make change: \(error)")
         }
-    }
-}
-
-/// Implementation of an abstract version.
-private struct Implementation: Decodable {
-    /// Coding keys of an implementation.
-    enum CodingKeys: String, CodingKey {
-        case variables = "_variables"
-    }
-
-    /// Values of the `{{variable}}` placeholders of the abstract version.
-    var variables: [String: String]
-
-    init(from decoder: any Decoder) throws {
-        // Only variables are supported, not keys that the implementation sets.
-        let dynamicContainer = try decoder.container(keyedBy: DynamicCodingKey.self)
-        for key in dynamicContainer.allKeys where CodingKeys(stringValue: key.stringValue) == nil {
-            throw DecodingError.dataCorruptedError(forKey: key,
-                                                   in: dynamicContainer,
-                                                   debugDescription: "Unknown implementation key: \(key.stringValue)")
-        }
-
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        variables = try container.decode([String: String].self, forKey: .variables)
     }
 }
 

@@ -337,7 +337,7 @@ extension Creature: Codable {
                                                                    forKey: .summonedScaleByPlayerLevel) ?? false
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
-        versions = try Self.decodeVersions(from: container).map { try $0.uid(in: source) }
+        versions = try VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
 
         // A copy takes each key it leaves out from its parent.
         if let parent, let copy = try container.decodeIfPresent(Copy<Creature>.self, forKey: .copy) {
