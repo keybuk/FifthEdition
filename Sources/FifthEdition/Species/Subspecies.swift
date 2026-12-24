@@ -9,7 +9,8 @@ import MemberwiseInit
 
 /// Subspecies of a character's species.
 ///
-/// Also known as a subrace in the 2014 books. A subspecies adds to its species, and replaces some of it.
+/// Also known as a subrace in the 2014 books. A subspecies adds to its species, and replaces some of it; use
+/// ``Species/merging(_:)`` for the whole of what a character gains.
 ///
 /// ## Parsing
 /// The collection of subspecies in the 5etools data is obtained by parsing ``Taxonomy`` and iterating the
