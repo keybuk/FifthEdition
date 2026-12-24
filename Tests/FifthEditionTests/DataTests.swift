@@ -589,4 +589,26 @@ struct DataTests {
         )
         #expect(unknownKeys == [])
     }
+
+    @Test
+    func `Decode feats`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Feats.jsonPath)
+        let feats = try Self.decode(Feats.self, at: url)
+        #expect(!feats.feat.isEmpty)
+        // Every version that a feat writes follows it.
+        #expect(feats.feat.compactMap(\.versionOf).count == feats.feat.map(\.versions.count).reduce(0, +))
+        #expect(feats.feat.contains { $0.versionOf != nil })
+    }
+
+    @Test
+    func `Feat keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "feat",
+            at: directory.appending(path: Feats.jsonPath),
+            for: Feat.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
 }
