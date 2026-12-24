@@ -80,6 +80,11 @@ extension HazardType: TagCoding {
     ]
 }
 
+extension ItemMastery: TagCoding {
+    /// Maps each value to its tag, which is its name.
+    public static let tags: [(ItemMastery, String)] = allCases.map { ($0, $0.rawValue) }
+}
+
 extension ItemProperty: TagCoding {
     /// Maps each value to its tag.
     public static let tags: [(ItemProperty, String)] = [
