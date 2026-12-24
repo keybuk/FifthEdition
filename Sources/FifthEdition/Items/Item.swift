@@ -82,6 +82,9 @@ public struct Item: Equatable, Hashable, Sendable {
     /// Whether the item has a mind of its own.
     public var isSentient: Bool = false
 
+    /// What kind of thing the item is, or `nil` when it isn't given.
+    public var classification: Classification?
+
     // MARK: Entry
 
     /// Description of the item.
