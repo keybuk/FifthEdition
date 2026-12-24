@@ -552,6 +552,24 @@ struct DataTests {
     }
 
     @Test
+    func `Magic variants apply to base items`() throws {
+        let directory = try #require(Self.directory)
+        let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.jsonPath))
+        let magicVariants = try Self.decode(MagicVariants.self, at: directory.appending(path: MagicVariants.jsonPath))
+        let unusedVariants = magicVariants.variant.filter { variant in
+            !baseItems.item.contains { variant.applies(to: $0) }
+        }
+
+        // These need an item that is only in the legacy edition, but aren't marked as legacy magic themselves.
+        #expect(Set(unusedVariants.map(\.uid)) == [
+            "+1 Weapon (no damage)|DMG",
+            "+2 Weapon (no damage)|DMG",
+            "+3 Weapon (no damage)|DMG",
+            "Molten Bronze Skin|MOT",
+        ])
+    }
+
+    @Test
     func `Magic variant keys are all known`() throws {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
