@@ -8,7 +8,7 @@ on:
     branches: ["main"]
     paths: &paths
       - ".github/workflows/sample-app.yml"
-      - "Package.swift"
+      - "Package.*"
       - "Sample/**"
       - "Sources/**"
   pull_request:
