@@ -57,7 +57,7 @@ struct ContentDetail<Content: PublishedContent, Detail: View>: View {
     let aboleth = Creature(name: "Aboleth", source: "XMM", page: 12)
 
     ContentDetail(groups: [
-        SourceGroup(contents: [aboleth], name: "Monster Manual (2024)", source: "XMM"),
+        SourceGroup(contents: [aboleth], source: Source(id: "XMM", name: "Monster Manual (2024)", published: nil)),
     ], selection: aboleth.uid) { creature in
         Text(verbatim: creature.name)
     }

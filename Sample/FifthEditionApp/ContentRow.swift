@@ -9,13 +9,13 @@ import FifthEdition
 import SwiftUI
 
 /// View of content in a list, displaying its name and page.
-struct ContentRow<Content: PublishedContent>: View {
+struct ContentRow: View {
     /// Content to display.
-    private let content: Content
+    private let content: any PublishedContent
 
     /// Creates a view of content in a list.
     /// - Parameter content: Content to display.
-    init(_ content: Content) {
+    init(_ content: any PublishedContent) {
         self.content = content
     }
 
