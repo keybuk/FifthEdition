@@ -190,6 +190,16 @@ struct SpeedsFormatStyleTests {
     }
 
     @Test
+    func `speeds(unit:) formats the unit in full`() {
+        let speeds = Speeds([.walk: [30], .climb: [.walkingSpeed], .fly: [40]])
+
+        let formatter = Speeds.FormatStyle(unit: .full).locale(Self.locale)
+        let formatted = formatter.format(speeds)
+        #expect(formatted == "30 feet, Climb equal to your walking speed, Fly 40 feet")
+        #expect(String(formatter.attributed.format(speeds).characters) == formatted)
+    }
+
+    @Test
     func `speeds() formats alternate walking speeds`() throws {
         let speeds = Speeds([
             .walk: [
