@@ -980,6 +980,9 @@
         }
       }
     },
+    "Locomotion (%@)" : {
+      "comment" : "Name of the text about how a component moves a ship. The argument is where, such as water."
+    },
     "M" : {
       "comment" : "Abbreviation of the material component of a spell."
     },
@@ -1149,6 +1152,9 @@
     },
     "Special" : {
       "comment" : "A special time taken to activate something, capitalized."
+    },
+    "Speed (%@)" : {
+      "comment" : "Name of the text about how fast a component moves a ship. The argument is where, such as water."
     },
     "Speed %@ ft." : {
       "comment" : "Speed of a mount. The argument is the speed in feet."
