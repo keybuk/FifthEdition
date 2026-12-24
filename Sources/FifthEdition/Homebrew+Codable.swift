@@ -20,6 +20,8 @@ extension Homebrew: Codable {
         // TODO: legendaryGroup.
         case book
         // TODO: bookData.
+        // TODO: class, classFluff, subclass, subclassFluff, classFeature, subclassFeature.
+        case spell
     }
 
     public init(from decoder: any Decoder) throws {
@@ -28,6 +30,7 @@ extension Homebrew: Codable {
         adventure = try container.decodeIfPresent([Adventure].self, forKey: .adventure) ?? []
         creature = try container.decodeIfPresent([Creature].self, forKey: .creature) ?? []
         book = try container.decodeIfPresent([Book].self, forKey: .book) ?? []
+        spell = try container.decodeIfPresent([Spell].self, forKey: .spell) ?? []
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -36,6 +39,7 @@ extension Homebrew: Codable {
         try container.encodeIfPresent(!adventure.isEmpty ? adventure : nil, forKey: .adventure)
         try container.encodeIfPresent(!creature.isEmpty ? creature : nil, forKey: .creature)
         try container.encodeIfPresent(!book.isEmpty ? book : nil, forKey: .book)
+        try container.encodeIfPresent(!spell.isEmpty ? spell : nil, forKey: .spell)
     }
 }
 

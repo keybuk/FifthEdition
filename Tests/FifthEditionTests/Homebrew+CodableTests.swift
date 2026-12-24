@@ -206,6 +206,83 @@ struct HomebrewCodableTests {
                             ]),
         )
     }
+
+    @Test
+    func `Homebrew with spell`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "spell": [
+                    {
+                        "name": "Dust Devil",
+                        "source": "SandsOfDoom",
+                        "level": 2,
+                        "school": "V",
+                        "time": [
+                            {
+                                "number": 1,
+                                "unit": "action"
+                            }
+                        ],
+                        "range": {
+                            "type": "point",
+                            "distance": {
+                                "type": "feet",
+                                "amount": 60
+                            }
+                        },
+                        "duration": [
+                            {
+                                "type": "instant"
+                            }
+                        ],
+                        "entries": [
+                            "Sand whirls around the target."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                spell: [
+                    Spell(
+                        name: "Dust Devil",
+                        source: "SandsOfDoom",
+                        level: 2,
+                        school: .evocation,
+                        castingTime: [ActivationTime(.action, number: 1)],
+                        range: EffectRange(.point, distance: .feet(60)),
+                        duration: [EffectDuration(.instant)],
+                        entries: ["Sand whirls around the target."],
+                    ),
+                ],
+            ),
+        )
+    }
 }
 
 struct HomebrewMetaCodableTests {
