@@ -61,6 +61,14 @@ extension Item: Codable {
         case dexterityMaximum = "dexterityMax"
         case strength
         case stealth
+        case damageRoll = "dmg1"
+        case damageType = "dmgType"
+        case propertyValues = "property"
+        case versatileDamage = "dmg2"
+        case range
+        case reload
+        case ammunitionType = "ammoType"
+        case masteries = "mastery"
         case cost = "value"
         case costMultiplier = "valueMult"
         case costRarity = "valueRarity"
@@ -74,8 +82,10 @@ extension Item: Codable {
         case isCursed = "curse"
         case primaryDetail = "detail1"
         case secondaryDetail = "detail2"
+        case criticalThreshold = "critThreshold"
         case tier
         case isSentient = "sentient"
+        case reach
         case optionalFeatures = "optionalfeatures"
         case classFeatures
         case givesProficiency = "grantsProficiency"
@@ -110,6 +120,9 @@ extension Item: Codable {
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         classification = try decoder.decodeValue(Classification.self, unless: Classification())
         armor = try container.contains(.armorClass) ? Armor(from: decoder) : nil
+        damage = try decoder.decodeValue(WeaponDamage.self, unless: WeaponDamage())
+        properties = try decoder.decodeValue(Properties.self, unless: Properties())
+        masteries = try container.decodeIfPresent(Set<Sourced<ItemMastery>>.self, forKey: .masteries) ?? []
         cost = if let copper = try container.decodeIfPresent(Double.self, forKey: .cost) {
             .copper(copper)
         } else if let multiplier = try container.decodeIfPresent(Double.self, forKey: .costMultiplier) {
@@ -134,8 +147,10 @@ extension Item: Codable {
         isCursed = try container.decodeIfPresent(Bool.self, forKey: .isCursed) ?? false
         primaryDetail = try container.decodeIfPresent(String.self, forKey: .primaryDetail)
         secondaryDetail = try container.decodeIfPresent(String.self, forKey: .secondaryDetail)
+        criticalThreshold = try container.decodeIfPresent(Int.self, forKey: .criticalThreshold)
         tier = try container.decodeIfPresent(Tier.self, forKey: .tier)
         isSentient = try container.decodeIfPresent(Bool.self, forKey: .isSentient) ?? false
+        reach = try container.decodeIfPresent(Int.self, forKey: .reach)
         optionalFeatures = try Set(container.decodeUIDsIfPresent(forKey: .optionalFeatures, defaultSource: "PHB"))
         classFeatures = try container.decodeIfPresent(Set<String>.self, forKey: .classFeatures) ?? []
         givesProficiency = try container.decodeIfPresent(Bool.self, forKey: .givesProficiency) ?? false
@@ -169,6 +184,9 @@ extension Item: Codable {
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try classification?.encode(to: encoder)
         try armor?.encode(to: encoder)
+        try damage?.encode(to: encoder)
+        try properties?.encode(to: encoder)
+        try container.encodeIfPresent(!masteries.isEmpty ? masteries : nil, forKey: .masteries)
         switch cost {
         case let .copper(copper): try container.encode(copper, forKey: .cost)
         case let .multiple(multiplier): try container.encode(multiplier, forKey: .costMultiplier)
@@ -186,8 +204,10 @@ extension Item: Codable {
         try container.encodeIfPresent(isCursed ? true : nil, forKey: .isCursed)
         try container.encodeIfPresent(primaryDetail, forKey: .primaryDetail)
         try container.encodeIfPresent(secondaryDetail, forKey: .secondaryDetail)
+        try container.encodeIfPresent(criticalThreshold, forKey: .criticalThreshold)
         try container.encodeIfPresent(tier, forKey: .tier)
         try container.encodeIfPresent(isSentient ? true : nil, forKey: .isSentient)
+        try container.encodeIfPresent(reach, forKey: .reach)
         try container.encodeUIDsIfPresent(optionalFeatures, forKey: .optionalFeatures)
         try container.encodeIfPresent(!classFeatures.isEmpty ? classFeatures : nil, forKey: .classFeatures)
         try container.encodeIfPresent(givesProficiency ? true : nil, forKey: .givesProficiency)
