@@ -60,6 +60,11 @@ struct ContentBrowser: View {
                 }
         } detail: {
             detail
+                .toolbar {
+                    ToolbarItemGroup {
+                        historyButtons
+                    }
+                }
         }
     }
 
@@ -137,6 +142,22 @@ struct ContentBrowser: View {
                 .frame(idealWidth: 320, idealHeight: 480)
                 .presentationCompactAdaptation(.popover)
         }
+    }
+
+    /// Buttons that go back and forward through the content that has been displayed.
+    @ViewBuilder
+    private var historyButtons: some View {
+        Button("Back", systemImage: "chevron.backward") {
+            navigation.goBack()
+        }
+        .keyboardShortcut("[")
+        .disabled(!navigation.canGoBack)
+
+        Button("Forward", systemImage: "chevron.forward") {
+            navigation.goForward()
+        }
+        .keyboardShortcut("]")
+        .disabled(!navigation.canGoForward)
     }
 
     /// Content selected in the list.
