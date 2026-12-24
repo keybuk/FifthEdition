@@ -46,4 +46,6 @@ FIFTHEDITION_DATA=/path/to/5etools-src swift test --filter DataTests
 
 As well as decoding each file, the tests check that every top-level key of each adventure, book, creature and spell in the data has a coding key, since decoding silently ignores keys it doesn't know. Keys of nested objects are not checked, and nor is anything inside an `Entry`.
 
+They also check that the source of every piece of content has a name. When a new source is neither a book nor an adventure, add its name and date from `js/parser.js` to `UnlistedSources`.
+
 CI decodes the 5etools release pinned in `.github/5etools-version`; bump it alongside the schema versions above. The weekly "5etools Data" workflow decodes the latest upstream data, and can be run by hand against any ref.
