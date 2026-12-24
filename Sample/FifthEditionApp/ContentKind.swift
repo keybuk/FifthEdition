@@ -43,6 +43,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Skills.
     case skills
 
+    /// Species.
+    case species
+
     /// Spells.
     case spells
 

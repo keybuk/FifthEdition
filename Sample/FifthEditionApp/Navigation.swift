@@ -104,6 +104,7 @@ final class Navigation {
         case let .rule(rule): ContentLocation(kind: .rules, uid: rule.uid)
         case let .sense(rules): ContentLocation(kind: .senses, uid: rules.uid)
         case let .skill(rules): ContentLocation(kind: .skills, uid: rules.uid)
+        case let .species(species): ContentLocation(kind: .species, uid: species.uid)
         case let .spell(spell): ContentLocation(kind: .spells, uid: spell.uid)
         case let .status(rules): ContentLocation(kind: .statuses, uid: rules.uid)
         case let .table(table): ContentLocation(kind: .tables, uid: table.uid)

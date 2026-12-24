@@ -85,6 +85,9 @@
     "Skills" : {
       "comment" : "Title of the list of skills, shown in the sidebar."
     },
+    "Species" : {
+      "comment" : "Title of the list of species, shown in the sidebar."
+    },
     "Spells" : {
       "comment" : "Title of the list of spells, shown in the sidebar."
     },

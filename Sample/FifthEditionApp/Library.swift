@@ -52,6 +52,9 @@ final class Library {
     /// Rules for skills, grouped by source.
     private(set) var skills: [SourceGroup<Skill.Rules>] = []
 
+    /// Species, grouped by source.
+    private(set) var species: [SourceGroup<Species>] = []
+
     /// Spells, grouped by source.
     private(set) var spells: [SourceGroup<Spell>] = []
 
@@ -75,6 +78,7 @@ final class Library {
             && rules.isEmpty
             && senses.isEmpty
             && skills.isEmpty
+            && species.isEmpty
             && spells.isEmpty
             && statuses.isEmpty
             && tables.isEmpty
@@ -95,6 +99,7 @@ final class Library {
             rules.map(\.source),
             senses.map(\.source),
             skills.map(\.source),
+            species.map(\.source),
             spells.map(\.source),
             statuses.map(\.source),
             tables.map(\.source),
@@ -167,6 +172,12 @@ final class Library {
             else { return nil }
             return .optionalFeature(optionalFeature)
 
+        // {@race human|PHB}
+        case .race:
+            guard let species = species.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
+            else { return nil }
+            return .species(species)
+
         // {@sense blindsight|XPHB}
         case .sense:
             guard let rules = senses.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
@@ -225,6 +236,7 @@ final class Library {
             rules.searchResults(for: searchText, kind: .rules),
             senses.searchResults(for: searchText, kind: .senses),
             skills.searchResults(for: searchText, kind: .skills),
+            species.searchResults(for: searchText, kind: .species),
             spells.searchResults(for: searchText, kind: .spells),
             statuses.searchResults(for: searchText, kind: .statuses),
             tables.searchResults(for: searchText, kind: .tables),
@@ -262,6 +274,7 @@ final class Library {
         async let rules = loader.rules()
         async let senses = loader.senses()
         async let skills = loader.skills()
+        async let species = loader.species()
         async let spells = loader.spells()
         async let statuses = loader.statuses()
         async let tables = loader.tables()
@@ -280,6 +293,7 @@ final class Library {
             rules,
             senses,
             skills,
+            species,
             spells,
             statuses,
             tables,
@@ -297,6 +311,7 @@ final class Library {
             self.rules,
             self.senses,
             self.skills,
+            self.species,
             self.spells,
             self.statuses,
             self.tables,

@@ -45,6 +45,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Rules for a skill.
     case skill(Skill.Rules)
 
+    /// Species.
+    case species(Species)
+
     /// Spell.
     case spell(Spell)
 
