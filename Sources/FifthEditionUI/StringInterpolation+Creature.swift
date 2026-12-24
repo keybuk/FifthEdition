@@ -381,7 +381,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Speeds
 
-    /// Appends a formatted ``FifthEdition/Creature/Speeds``.
+    /// Appends a formatted ``FifthEdition/Speeds``.
     ///
     /// - Parameters:
     ///   - speeds: Value to format.
@@ -389,14 +389,14 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ speeds: Creature.Speeds,
+        _ speeds: Speeds,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(speeds, format: .speeds(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Speeds``, formatted using the specified style.
+    /// Appends a ``FifthEdition/Speeds``, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - speeds: Value to format.
@@ -405,8 +405,8 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ speeds: Creature.Speeds,
-        format: Creature.Speeds.FormatStyle,
+        _ speeds: Speeds,
+        format: Speeds.FormatStyle,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
@@ -670,11 +670,11 @@ public extension LocalizedStringKey.StringInterpolation {
             Text(verbatim: "Speeds")
                 .font(.headline)
                 .padding(.top, 8)
-            let walkingSpeed: Creature.Speeds = 30
+            let walkingSpeed: Speeds = 30
             Text("\(walkingSpeed, style: .default)")
             Text("\(walkingSpeed, format: .speeds(case: .lowercased), style: .default)")
 
-            let flySpeeds = Creature.Speeds(
+            let flySpeeds = Speeds(
                 [
                     .walk: [30],
                     .fly: [40],
@@ -684,7 +684,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(flySpeeds, style: .default)")
             Text("\(flySpeeds, format: .speeds(case: .lowercased), style: .default)")
 
-            let alternateSpeeds: Creature.Speeds = [
+            let alternateSpeeds: Speeds = [
                 .walk: [
                     30,
                     .speed(40, condition: "(in bear form)"),
@@ -696,14 +696,14 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(alternateSpeeds, style: .default)")
             Text("\(alternateSpeeds, format: .speeds(case: .lowercased), style: .default)")
 
-            let chooseSpeeds = Creature.Speeds([.walk: [30]],
-                                               choose: [.climb, .fly],
-                                               speed: 30,
-                                               note: "(DM's choice)")
+            let chooseSpeeds = Speeds([.walk: [30]],
+                                      choose: [.climb, .fly],
+                                      speed: 30,
+                                      note: "(DM's choice)")
             Text("\(chooseSpeeds, style: .default)")
             Text("\(chooseSpeeds, format: .speeds(case: .lowercased), style: .default)")
 
-            let hiddenSpeeds = Creature.Speeds(
+            let hiddenSpeeds = Speeds(
                 [
                     .walk: [.speed(30)],
                     .climb: [.speed(40)],

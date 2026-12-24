@@ -1,5 +1,5 @@
 //
-//  Creature+SpeedsTests.swift
+//  SpeedsTests.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 7/14/26.
@@ -9,7 +9,7 @@ import Foundation
 import Testing
 @testable import FifthEdition
 
-struct CreatureSpeedsCodableTests {
+struct SpeedsCodableTests {
     @Test
     func `Speeds encodes as object`() throws {
         try testCodable(
@@ -19,7 +19,7 @@ struct CreatureSpeedsCodableTests {
                 "fly": 40,
             }
             """,
-            value: Creature.Speeds([
+            value: Speeds([
                 .walk: [.speed(30)],
                 .fly: [.speed(40)],
             ]),
@@ -36,7 +36,7 @@ struct CreatureSpeedsCodableTests {
                 "canHover": true
             }
             """,
-            value: Creature.Speeds(
+            value: Speeds(
                 [
                     .walk: [.speed(30)],
                     .fly: [.speed(40)],
@@ -69,7 +69,7 @@ struct CreatureSpeedsCodableTests {
                 }
             }
             """,
-            value: Creature.Speeds([
+            value: Speeds([
                 .walk: [
                     .speed(30),
                     .speed(35, condition: "(when raging)"),
@@ -98,7 +98,7 @@ struct CreatureSpeedsCodableTests {
                 }
             }
             """,
-            value: Creature.Speeds(
+            value: Speeds(
                 [
                     .walk: [.speed(30)],
                 ],
@@ -115,7 +115,7 @@ struct CreatureSpeedsCodableTests {
             json: """
             30
             """,
-            value: Creature.Speeds([
+            value: Speeds([
                 .walk: [.speed(30)],
             ]),
             encodedJson: """
@@ -136,7 +136,7 @@ struct CreatureSpeedsCodableTests {
                 "hidden": ["fly"]
             }
             """,
-            value: Creature.Speeds(
+            value: Speeds(
                 [
                     .walk: [.speed(30)],
                     .fly: [.speed(40)],
@@ -152,7 +152,7 @@ struct CreatureSpeedsCodableTests {
             json: """
             "Varies"
             """,
-            value: Creature.Speeds.varies,
+            value: Speeds.varies,
         )
     }
 
@@ -165,46 +165,46 @@ struct CreatureSpeedsCodableTests {
         }
         """
         #expect(throws: DecodingError.self) {
-            try JSONDecoder().decode(Creature.Speeds.self, from: #require(json.data(using: .utf8)))
+            try JSONDecoder().decode(Speeds.self, from: #require(json.data(using: .utf8)))
         }
     }
 }
 
-struct CreatureSpeedsFormatStyleTests {
+struct SpeedsFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
     @Test
     func `speeds() formats single walking speed`() throws {
-        let speeds = Creature.Speeds([
+        let speeds = Speeds([
             .walk: [30],
         ])
 
-        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatter = Speeds.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "30 ft.")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
         #expect(try attributed.speed == #require(speeds[.walk]?[0]))
     }
 
     @Test
     func `speeds() formats alternate walking speeds`() throws {
-        let speeds = Creature.Speeds([
+        let speeds = Speeds([
             .walk: [
                 30,
                 .speed(40, condition: "(bear form only)"),
             ],
         ])
 
-        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatter = Speeds.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "30 ft., 40 ft. (bear form only)")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
         #expect(try attributed[range].speed == #require(speeds[.walk]?[0]))
@@ -215,18 +215,18 @@ struct CreatureSpeedsFormatStyleTests {
 
     @Test
     func `speeds() formats multiple speeds with capitalized movement`() throws {
-        let speeds = Creature.Speeds([
+        let speeds = Speeds([
             .walk: [30],
             .fly: [40],
         ])
 
-        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatter = Speeds.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "30 ft., Fly 40 ft.")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
         #expect(try attributed[range].speed == #require(speeds[.walk]?[0]))
@@ -240,18 +240,18 @@ struct CreatureSpeedsFormatStyleTests {
 
     @Test
     func `speeds(case:) formats multiple speeds with lowercased movement`() throws {
-        let speeds = Creature.Speeds([
+        let speeds = Speeds([
             .walk: [30],
             .fly: [40],
         ])
 
-        let formatter = Creature.Speeds.FormatStyle(case: .lowercased).locale(Self.locale)
+        let formatter = Speeds.FormatStyle(case: .lowercased).locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "30 ft., fly 40 ft.")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
         #expect(try attributed[range].speed == #require(speeds[.walk]?[0]))
@@ -265,7 +265,7 @@ struct CreatureSpeedsFormatStyleTests {
 
     @Test
     func `speeds() formats hover with fly speed`() throws {
-        let speeds = Creature.Speeds(
+        let speeds = Speeds(
             [
                 .walk: [30],
                 .fly: [.speed(40, condition: "(hover)")],
@@ -273,13 +273,13 @@ struct CreatureSpeedsFormatStyleTests {
             canHover: true,
         )
 
-        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatter = Speeds.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "30 ft., Fly 40 ft. (hover)")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
         #expect(try attributed[range].speed == #require(speeds[.walk]?[0]))
@@ -293,18 +293,18 @@ struct CreatureSpeedsFormatStyleTests {
 
     @Test
     func `speeds() formats walking speed with capitalized movement`() throws {
-        let speeds = Creature.Speeds([
+        let speeds = Speeds([
             .walk: [30],
             .fly: [.walkingSpeed],
         ])
 
-        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatter = Speeds.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "30 ft., Fly equal to your walking speed")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
         #expect(try attributed[range].speed == #require(speeds[.walk]?[0]))
@@ -318,18 +318,18 @@ struct CreatureSpeedsFormatStyleTests {
 
     @Test
     func `speeds(case:) formats walking speed with lowercased movement`() throws {
-        let speeds = Creature.Speeds([
+        let speeds = Speeds([
             .walk: [30],
             .fly: [.walkingSpeed],
         ])
 
-        let formatter = Creature.Speeds.FormatStyle(case: .lowercased).locale(Self.locale)
+        let formatter = Speeds.FormatStyle(case: .lowercased).locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "30 ft., fly equal to your walking speed")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
         #expect(try attributed[range].speed == #require(speeds[.walk]?[0]))
@@ -343,7 +343,7 @@ struct CreatureSpeedsFormatStyleTests {
 
     @Test
     func `speeds() formats choice of speeds with capitalized movement`() throws {
-        let speeds = Creature.Speeds(
+        let speeds = Speeds(
             [
                 .walk: [30],
             ],
@@ -352,13 +352,13 @@ struct CreatureSpeedsFormatStyleTests {
             note: "(DM's choice)",
         )
 
-        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatter = Speeds.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "30 ft., Climb or Fly 40 ft. (DM's choice)")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
         #expect(try attributed[range].speed == #require(speeds[.walk]?[0]))
@@ -375,7 +375,7 @@ struct CreatureSpeedsFormatStyleTests {
 
     @Test
     func `speeds(case:) formats choice of speeds with lowercased movement`() throws {
-        let speeds = Creature.Speeds(
+        let speeds = Speeds(
             [
                 .walk: [30],
             ],
@@ -384,13 +384,13 @@ struct CreatureSpeedsFormatStyleTests {
             note: "(DM's choice)",
         )
 
-        let formatter = Creature.Speeds.FormatStyle(case: .lowercased).locale(Self.locale)
+        let formatter = Speeds.FormatStyle(case: .lowercased).locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "30 ft., climb or fly 40 ft. (DM's choice)")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
         #expect(try attributed[range].speed == #require(speeds[.walk]?[0]))
@@ -407,7 +407,7 @@ struct CreatureSpeedsFormatStyleTests {
 
     @Test
     func `speeds() does not format hidden speeds`() throws {
-        let speeds = Creature.Speeds(
+        let speeds = Speeds(
             [
                 .walk: [30],
                 .climb: [40],
@@ -416,13 +416,13 @@ struct CreatureSpeedsFormatStyleTests {
             hidden: [.fly],
         )
 
-        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatter = Speeds.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "30 ft., Climb 40 ft.")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
 
         var range = try #require(attributed.range(of: "30 ft."))
         #expect(try attributed[range].speed == #require(speeds[.walk]?[0]))
@@ -436,17 +436,17 @@ struct CreatureSpeedsFormatStyleTests {
 
     @Test
     func `speeds() formats missing walking speed as zero`() throws {
-        let speeds = Creature.Speeds([
+        let speeds = Speeds([
             .swim: [50],
         ])
 
-        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatter = Speeds.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "0 ft., Swim 50 ft.")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
 
         var range = try #require(attributed.range(of: "0 ft."))
         #expect(attributed[range].speed == .speed(0))
@@ -460,20 +460,20 @@ struct CreatureSpeedsFormatStyleTests {
 
     @Test
     func `speeds() does not format missing walking speed when hidden`() throws {
-        let speeds = Creature.Speeds(
+        let speeds = Speeds(
             [
                 .swim: [50],
             ],
             hidden: [.walk],
         )
 
-        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatter = Speeds.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "Swim 50 ft.")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
 
         var range = try #require(attributed.range(of: "Swim"))
         #expect(attributed[range].movement == .swim)
@@ -484,48 +484,48 @@ struct CreatureSpeedsFormatStyleTests {
 
     @Test
     func `speeds() formats missing walking speed before choice of speeds`() {
-        let speeds = Creature.Speeds(choose: [.climb, .fly], speed: 40)
+        let speeds = Speeds(choose: [.climb, .fly], speed: 40)
 
-        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatter = Speeds.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "0 ft., Climb or Fly 40 ft.")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
     }
 
     @Test
     func `speeds() formats varies capitalized`() {
-        let speeds = Creature.Speeds.varies
+        let speeds = Speeds.varies
 
-        let formatter = Creature.Speeds.FormatStyle().locale(Self.locale)
+        let formatter = Speeds.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "Varies")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
     }
 
     @Test
     func `speeds(case:) formats varies lowercased`() {
-        let speeds = Creature.Speeds.varies
+        let speeds = Speeds.varies
 
-        let formatter = Creature.Speeds.FormatStyle(case: .lowercased).locale(Self.locale)
+        let formatter = Speeds.FormatStyle(case: .lowercased).locale(Self.locale)
         let formatted = formatter.format(speeds)
         #expect(formatted == "varies")
 
         let attributed = formatter.attributed.format(speeds)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.speeds == speeds)
+        #expect(attributed.speeds == speeds)
     }
 }
 
-struct CreatureSpeedsInitTests {
+struct SpeedsInitTests {
     @Test
     func `init(_:) sets speeds`() {
-        let speeds = Creature.Speeds([
+        let speeds = Speeds([
             .walk: [30],
             .fly: [40],
         ])
@@ -537,7 +537,7 @@ struct CreatureSpeedsInitTests {
 
     @Test
     func `init(_:canHover:) sets speeds and canHover`() {
-        let speeds = Creature.Speeds(
+        let speeds = Speeds(
             [
                 .walk: [30],
                 .fly: [40],
@@ -553,7 +553,7 @@ struct CreatureSpeedsInitTests {
 
     @Test
     func `init(_:hidden:) sets speeds and hidden`() {
-        let speeds = Creature.Speeds(
+        let speeds = Speeds(
             [
                 .walk: [30],
                 .fly: [40],
@@ -569,7 +569,7 @@ struct CreatureSpeedsInitTests {
 
     @Test
     func `init(_:choose:speed:) sets speeds and choice`() {
-        let speeds = Creature.Speeds(
+        let speeds = Speeds(
             [
                 .walk: [30],
             ],
@@ -586,7 +586,7 @@ struct CreatureSpeedsInitTests {
 
     @Test
     func `init(choose:speed:) sets choice`() {
-        let speeds = Creature.Speeds(
+        let speeds = Speeds(
             choose: [.climb, .fly],
             speed: 30,
             note: "(DM's choice)",
@@ -598,7 +598,7 @@ struct CreatureSpeedsInitTests {
 
     @Test
     func `init(integerLiteral:) sets walking speed`() {
-        let speeds: Creature.Speeds = 30
+        let speeds: Speeds = 30
         #expect(speeds.speeds == [
             .walk: [.speed(30)],
         ])
@@ -606,7 +606,7 @@ struct CreatureSpeedsInitTests {
 
     @Test
     func `init(dictionaryLiteral:) sets speeds`() {
-        let speeds: Creature.Speeds = [
+        let speeds: Speeds = [
             .walk: [.speed(30)],
             .fly: [.speed(40)],
         ]
@@ -617,10 +617,10 @@ struct CreatureSpeedsInitTests {
     }
 }
 
-struct CreatureSpeedsSubscriptTests {
+struct SpeedsSubscriptTests {
     @Test
     func `subscript(_:)`() {
-        let speeds: Creature.Speeds = [
+        let speeds: Speeds = [
             .walk: [30],
             .fly: [40],
         ]

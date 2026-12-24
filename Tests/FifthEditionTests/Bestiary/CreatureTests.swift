@@ -190,7 +190,7 @@ struct CreatureCodableTests {
                 alignment: [.chaoticEvil],
                 armorClass: [.ac(20)],
                 hitPoints: .hp(.dice(.d8, count: 10) + 10),
-                speeds: Creature.Speeds(
+                speeds: Speeds(
                     [
                         .walk: [60],
                         .fly: [.speed(60, condition: "(while dancing)")],
