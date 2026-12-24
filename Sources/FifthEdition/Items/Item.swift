@@ -88,6 +88,15 @@ public struct Item: Equatable, Hashable, Sendable {
     /// What a character needs in order to attune to the item, or `nil` when it needs no attunement.
     public var attunement: Attunement?
 
+    /// What the item costs, or `nil` when it has no price.
+    public var cost: Cost?
+
+    /// Rarity of the magic items that the item costs as much as, or `nil` when ``cost`` is all there is to say.
+    public var costRarity: Rarity?
+
+    /// What the item weighs, or `nil` when it isn't given.
+    public var weight: Weight?
+
     // MARK: Entry
 
     /// Description of the item.

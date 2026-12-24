@@ -57,6 +57,12 @@ extension Item: Codable {
         case weapon
         case whip
         case wondrous
+        case cost = "value"
+        case costMultiplier = "valueMult"
+        case costRarity = "valueRarity"
+        case weight
+        case weightMultiplier = "weightMult"
+        case weightNote
         case attunement = "reqAttune"
         case attuners = "reqAttuneTags"
         case alternativeAttunement = "reqAttuneAlt"
@@ -99,6 +105,21 @@ extension Item: Codable {
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         classification = try decoder.decodeValue(Classification.self, unless: Classification())
+        cost = if let copper = try container.decodeIfPresent(Double.self, forKey: .cost) {
+            .copper(copper)
+        } else if let multiplier = try container.decodeIfPresent(Double.self, forKey: .costMultiplier) {
+            .multiple(multiplier)
+        } else {
+            nil
+        }
+        costRarity = try container.decodeIfPresent(Rarity.self, forKey: .costRarity)
+        weight = if let pounds = try container.decodeIfPresent(Double.self, forKey: .weight) {
+            try .pounds(pounds, note: container.decodeIfPresent(String.self, forKey: .weightNote))
+        } else if let multiplier = try container.decodeIfPresent(Double.self, forKey: .weightMultiplier) {
+            .multiple(multiplier)
+        } else {
+            nil
+        }
         // An item that says it needs no attunement is the same as one that says nothing.
         if let isRequired = try? container.decodeIfPresent(Bool.self, forKey: .attunement), !isRequired {
             attunement = nil
@@ -142,6 +163,19 @@ extension Item: Codable {
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try classification?.encode(to: encoder)
+        switch cost {
+        case let .copper(copper): try container.encode(copper, forKey: .cost)
+        case let .multiple(multiplier): try container.encode(multiplier, forKey: .costMultiplier)
+        case nil: break
+        }
+        try container.encodeIfPresent(costRarity, forKey: .costRarity)
+        switch weight {
+        case let .pounds(pounds, note: note):
+            try container.encode(pounds, forKey: .weight)
+            try container.encodeIfPresent(note, forKey: .weightNote)
+        case let .multiple(multiplier): try container.encode(multiplier, forKey: .weightMultiplier)
+        case nil: break
+        }
         try attunement?.encode(to: encoder)
         try container.encodeIfPresent(isCursed ? true : nil, forKey: .isCursed)
         try container.encodeIfPresent(primaryDetail, forKey: .primaryDetail)
