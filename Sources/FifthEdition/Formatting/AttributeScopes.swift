@@ -276,6 +276,11 @@ public extension AttributeScopes {
             public static let name = "ItemProperty"
         }
 
+        public enum ItemTransportAttribute: AttributedStringKey {
+            public typealias Value = Item.Transport
+            public static let name = "Item.Transport"
+        }
+
         public enum ItemWeightAttribute: AttributedStringKey {
             public typealias Value = Item.Weight
             public static let name = "Item.Weight"
@@ -560,6 +565,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``ItemProperty`` that the text was formatted from.
         public let itemProperty: ItemPropertyAttribute
+
+        /// Attribute holding the ``Item/Transport`` that the text was formatted from.
+        public let itemTransport: ItemTransportAttribute
 
         /// Attribute holding the ``Item/Weight`` that the text was formatted from.
         public let itemWeight: ItemWeightAttribute
