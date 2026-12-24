@@ -92,6 +92,28 @@
         }
       }
     },
+    "%@ %@ or higher" : {
+      "comment" : "The lowest ability score that a prerequisite needs, spelled out. The first argument is the formatted abilities. The second argument is the formatted score.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ or higher"
+          }
+        }
+      }
+    },
+    "%@ %@+" : {
+      "comment" : "The lowest ability score that a prerequisite needs, abbreviated. The first argument is the formatted abilities. The second argument is the formatted score.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@+"
+          }
+        }
+      }
+    },
     "%@ + %@" : {
       "comment" : "A dice notation adding two notations. Each argument is one of the formatted notations.",
       "localizations" : {
@@ -125,11 +147,23 @@
         }
       }
     },
+    "%@ Armor Training" : {
+      "comment" : "A prerequisite of training with a category of armor. The argument is the category, such as Medium."
+    },
     "%@ Attack Roll:" : {
       "comment" : "Label at the start of an attack in a 2024 stat block, from {@atkr} markup. The argument is the kinds of attack, such as “Melee or Ranged”."
     },
     "%@ Attack:" : {
       "comment" : "Label at the start of an attack in a 2014 stat block, from {@atk} markup. The argument is the kinds of attack, such as “Melee or Ranged Weapon”."
+    },
+    "%@ Campaign" : {
+      "comment" : "A prerequisite of a campaign that must be being played. The argument is a list of campaigns, such as Eberron."
+    },
+    "%@ cantrip" : {
+      "comment" : "A prerequisite of knowing a cantrip. The argument is the name of the cantrip."
+    },
+    "%@ Culture" : {
+      "comment" : "A prerequisite of being from a culture. The argument is a list of cultures, such as Elven."
     },
     "%@ each" : {
       "comment" : "Number of times each of the spells in a list can be cast, as in “3/day each”. The argument is the formatted number of uses, such as “3/day”."
@@ -143,8 +177,17 @@
     "%@ Feats" : {
       "comment" : "The category of several feats. The argument is the category, such as Origin."
     },
+    "%@ Feature" : {
+      "comment" : "A prerequisite of having a feature. The argument is the name of the feature."
+    },
+    "%@ Features" : {
+      "comment" : "A prerequisite of having any one of several features. The argument is a list of the names of the features."
+    },
     "%@ ft." : {
       "comment" : "A speed in feet. The argument is the formatted number of feet."
+    },
+    "%@ Group" : {
+      "comment" : "A prerequisite of a class being in a group. The argument is a list of groups, such as Mage."
     },
     "%@ in lair" : {
       "comment" : "Experience points for a creature encountered in its lair. The argument is the formatted experience points."
@@ -152,11 +195,37 @@
     "%@ level" : {
       "comment" : "Spell level in the heading of spells cast with slots. The argument is the ordinal level, such as “1st”."
     },
+    "%@ Or, %@" : {
+      "comment" : "Two alternative prerequisites, when either ends in a note. The first argument is the first formatted prerequisite, which may end with a period. The second argument is the second formatted prerequisite.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ Or, %2$@"
+          }
+        }
+      }
+    },
+    "%@ patron" : {
+      "comment" : "A prerequisite of a warlock serving a patron. The argument is the name of the patron, such as The Archfey."
+    },
     "%@ percent" : {
       "comment" : "Default text for a percentage chance, from {@chance} markup. The argument is the percentage."
     },
+    "%@ Property" : {
+      "comment" : "A prerequisite of an item having properties. The argument is a list of properties."
+    },
     "%@ Saving Throw:" : {
       "comment" : "Label at the start of an effect that forces a saving throw, from {@actSave} markup. The argument is the name of the ability, or its abbreviation when the ability isn't known."
+    },
+    "%@ Species" : {
+      "comment" : "A prerequisite of being one of several species. The argument is a list of species, such as Elf."
+    },
+    "%@ spell or a warlock feature that curses" : {
+      "comment" : "A prerequisite of knowing a spell, or having a feature that does the same. The argument is the name of the spell, which is hex."
+    },
+    "%@ Weapon Proficiency" : {
+      "comment" : "A prerequisite of proficiency with every weapon of a category. The argument is the category, such as Martial."
     },
     "%@ when encountered in lair" : {
       "comment" : "Challenge rating of a creature encountered in its lair. The argument is the formatted challenge rating."
@@ -219,6 +288,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@–%2$@"
+          }
+        }
+      }
+    },
+    "%@. %@" : {
+      "comment" : "A prerequisite followed by a note. The first argument is the formatted prerequisite. The second argument is the note.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@. %2$@"
           }
         }
       }
@@ -336,11 +416,49 @@
     "1/8" : {
       "comment" : "Challenge rating of one eighth."
     },
+    "a Druidic Focus" : {
+      "comment" : "One of the spellcasting focuses that a prerequisite needs, in the middle of a sentence."
+    },
+    "a Holy Symbol" : {
+      "comment" : "One of the spellcasting focuses that a prerequisite needs, in the middle of a sentence."
+    },
+    "a tool" : {
+      "comment" : "One of the spellcasting focuses that a prerequisite needs, in the middle of a sentence."
+    },
+    "Ability to use %@ as a spellcasting focus" : {
+      "comment" : "A prerequisite of being able to use a kind of spellcasting focus, in lowercase. The argument is a list of focuses, such as a Holy Symbol."
+    },
+    "Ability to use %@ as a Spellcasting Focus" : {
+      "comment" : "A prerequisite of being able to use a kind of spellcasting focus, capitalized. The argument is a list of focuses, such as a Holy Symbol."
+    },
+    "Ability to use a spellcasting focus" : {
+      "comment" : "A prerequisite of being able to use any spellcasting focus, in lowercase."
+    },
+    "Ability to use a Spellcasting Focus" : {
+      "comment" : "A prerequisite of being able to use any spellcasting focus, capitalized."
+    },
     "action" : {
       "comment" : "An action as the time taken to activate something, in lowercase."
     },
     "Action" : {
       "comment" : "An action as the time taken to activate something, capitalized."
+    },
+    "an Arcane Focus" : {
+      "comment" : "One of the spellcasting focuses that a prerequisite needs, in the middle of a sentence."
+    },
+    "Any %@" : {
+      "comment" : "A prerequisite of having a feat of a category. The argument is the formatted category, such as Fighting Style Feat."
+    },
+    "Any %@ %@" : {
+      "comment" : "A prerequisite of having several feats of a category. The first argument is the formatted number of feats. The second argument is the formatted category, such as Origin Feats.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Any %1$@ %2$@"
+          }
+        }
+      }
     },
     "any %@ language" : {
       "comment" : "Languages of a creature's choice. The argument is the number of languages spelled out. The word language is inflected to agree with the number."
@@ -384,6 +502,9 @@
     "Area %@" : {
       "comment" : "Reference to a numbered area of an adventure at the start of a sentence, from {@area} markup. The argument is the name or number of the area."
     },
+    "Artisan’s Tools" : {
+      "comment" : "One of the spellcasting focuses that a prerequisite needs, in the middle of a sentence."
+    },
     "At will" : {
       "comment" : "Heading for spells that can be cast at will."
     },
@@ -398,6 +519,9 @@
     },
     "Bonus Action" : {
       "comment" : "A bonus action as the time taken to activate something, capitalized."
+    },
+    "Can’t Have Another %@" : {
+      "comment" : "A prerequisite of not having a feat of a category. The argument is the formatted category, such as Dragonmark Feat."
     },
     "cantrip" : {
       "comment" : "The level of a spell that is a cantrip, in lowercase."
@@ -447,6 +571,9 @@
     "Exotic language" : {
       "comment" : "The type of a language that is less widespread, as termed by the 2014 rules, displayed beneath the name of the language."
     },
+    "Expertise in a skill" : {
+      "comment" : "A prerequisite of having expertise in any skill."
+    },
     "Failure by %@ or More:" : {
       "comment" : "Label for the effect of failing a saving throw by at least an amount, from {@actSaveFailBy} markup. The argument is the amount."
     },
@@ -495,6 +622,9 @@
     "Level %@" : {
       "comment" : "The level of a spell, capitalized. The argument is the formatted number of the level."
     },
+    "Level %@+" : {
+      "comment" : "The lowest level that a prerequisite needs. The argument is the formatted number of the level."
+    },
     "M" : {
       "comment" : "Abbreviation of the material component of a spell."
     },
@@ -507,17 +637,26 @@
     "Melee" : {
       "comment" : "Kind of attack made in melee, as in “Melee Weapon Attack:”, from {@atk} markup."
     },
+    "Membership in the %@" : {
+      "comment" : "A prerequisite of being a member of an organization. The argument is a list of organizations, such as Harpers."
+    },
     "minute" : {
       "comment" : "A minute as the time taken to activate something, without a number."
     },
     "Miss:" : {
       "comment" : "Label for the effect of an attack that misses, from {@m} markup."
     },
+    "No Other Properties" : {
+      "comment" : "A prerequisite of an item having no properties."
+    },
     "None" : {
       "comment" : "Challenge rating shown for a creature that has none."
     },
     "Optional Rule" : {
       "comment" : "The type of a rule that is an optional rule, displayed beneath the name of the rule."
+    },
+    "Pact of the %@" : {
+      "comment" : "A prerequisite of a warlock having made a pact. The argument is the name of the pact, such as Blade."
     },
     "PB" : {
       "comment" : "Abbreviation of Proficiency Bonus, shown in a dice notation that adds the Proficiency Bonus of whoever rolls it."
@@ -530,6 +669,33 @@
     },
     "Power" : {
       "comment" : "Means of an attack made with a psionic power, as in “Melee Power Attack:”, from {@atk} markup."
+    },
+    "Proficiency in a skill" : {
+      "comment" : "A prerequisite of proficiency in any skill."
+    },
+    "Proficiency in the %@ skill" : {
+      "comment" : "A prerequisite of proficiency in a skill. The argument is the name of the skill, or a choice of skills."
+    },
+    "Proficiency in the %@ skills" : {
+      "comment" : "A prerequisite of proficiency in every one of several skills. The argument is a list of skills."
+    },
+    "Proficiency with %@" : {
+      "comment" : "A prerequisite of proficiency with a tool. The argument is a list of tools."
+    },
+    "Proficiency with %@ armor" : {
+      "comment" : "A prerequisite of proficiency with a category of armor. The argument is the category, such as medium."
+    },
+    "Proficiency with a %@ weapon" : {
+      "comment" : "A prerequisite of proficiency with any weapon of a category. The argument is the category, such as martial."
+    },
+    "Proficiency with a tool" : {
+      "comment" : "A prerequisite of proficiency with any tool."
+    },
+    "Proficiency with shields" : {
+      "comment" : "A prerequisite of proficiency with shields."
+    },
+    "Psionic Talent feature or Wild Talent feat" : {
+      "comment" : "A prerequisite of having psionic powers."
     },
     "R" : {
       "comment" : "Abbreviation of the royalty component of a spell."
@@ -590,6 +756,9 @@
     "Self (%@)" : {
       "comment" : "Range of an effect that originates from its caster, followed by its area. The argument is the formatted area."
     },
+    "Shield Training" : {
+      "comment" : "A prerequisite of training with shields."
+    },
     "Sight" : {
       "comment" : "Range of an effect that reaches anywhere within sight."
     },
@@ -602,6 +771,21 @@
     "Spell" : {
       "comment" : "Means of an attack made with a spell, as in “Ranged Spell Attack:”, from {@atk} markup."
     },
+    "Spellcasting feature" : {
+      "comment" : "A prerequisite of having the Spellcasting feature, in lowercase."
+    },
+    "Spellcasting Feature" : {
+      "comment" : "A prerequisite of having the Spellcasting feature, capitalized."
+    },
+    "Spellcasting feature from a class that prepares spells" : {
+      "comment" : "A prerequisite of having the Spellcasting feature from a class that prepares spells."
+    },
+    "Spellcasting or Pact Magic feature" : {
+      "comment" : "A prerequisite of having the Spellcasting or Pact Magic feature, in lowercase."
+    },
+    "Spellcasting or Pact Magic Feature" : {
+      "comment" : "A prerequisite of having the Spellcasting or Pact Magic feature, capitalized."
+    },
     "Standard language" : {
       "comment" : "The type of a language that is widespread, displayed beneath the name of the language."
     },
@@ -613,6 +797,9 @@
     },
     "telepathy %@ ft." : {
       "comment" : "Telepathy and its range in feet. The argument is the formatted number of feet."
+    },
+    "The ability to cast at least one spell" : {
+      "comment" : "A prerequisite of being able to cast any spell."
     },
     "the spell's level" : {
       "comment" : "Shown in a dice notation of a summoned creature in place of the level of the spell that summoned it."
