@@ -6,7 +6,7 @@
 //
 
 extension LegendaryGroup: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case source
         case page
@@ -14,6 +14,7 @@ extension LegendaryGroup: Codable {
         case lairActions
         case regionalEffects
         case mythicEncounter
+        case copy = "_copy"
     }
 
     public init(from decoder: any Decoder) throws {

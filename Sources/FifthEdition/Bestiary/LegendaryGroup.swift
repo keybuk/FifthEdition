@@ -49,6 +49,12 @@ public struct LegendaryGroup: Equatable, Hashable, Sendable {
     /// Where the legendary group is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Legendary group that this is a copy of.
+    ///
+    /// Set when the legendary group is decoded as a ``Copy`` of its parent. It isn't encoded, because every property
+    /// that was taken from the parent is.
+    public var copyOf: UID?
+
     // MARK: Entry
 
     /// Actions that the creature can take in its lair, on initiative count 20.
