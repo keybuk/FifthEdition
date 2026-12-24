@@ -530,6 +530,13 @@ struct SpeedsFormatStyleTests {
         #expect(String(attributed.characters) == formatted)
         #expect(attributed.speeds == speeds)
     }
+
+    @Test
+    func `speeds() without a walking speed`() {
+        let speeds: Speeds = [.fly: [.speed(35)]]
+        #expect(speeds.formatted(.speeds().locale(Locale(identifier: "en_US"))) == "0 ft., Fly 35 ft.")
+        #expect(speeds.formatted(.speeds(walk: .hidden).locale(Locale(identifier: "en_US"))) == "Fly 35 ft.")
+    }
 }
 
 struct SpeedsInitTests {
