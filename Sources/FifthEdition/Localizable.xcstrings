@@ -793,6 +793,9 @@
     "kl%@" : {
       "comment" : "Dice notation suffix for keeping the lowest dice rolled, short for \"keep lowest\". The argument is the number of dice kept, formatted as a number."
     },
+    "Languages" : {
+      "comment" : "Name of the trait of a species that says which languages its members know."
+    },
     "level %@" : {
       "comment" : "The level of a spell, in lowercase. The argument is the formatted number of the level."
     },
@@ -1079,6 +1082,9 @@
     },
     "XP %@" : {
       "comment" : "Experience points of a challenge. The argument is the formatted experience points."
+    },
+    "You can speak, read, and write Common and one other language that you and your DM agree is appropriate for your character." : {
+      "comment" : "Text of the Languages trait of a species that gives no languages of its own. DM is the Dungeon Master."
     },
     "your class level" : {
       "comment" : "Shown in a dice notation of a summoned creature in place of the class level of its summoner."
