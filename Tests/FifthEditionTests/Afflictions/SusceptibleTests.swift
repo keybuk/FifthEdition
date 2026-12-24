@@ -361,6 +361,44 @@ struct SusceptibleCodableTests {
             configuration: .damageVulnerability,
         )
     }
+
+    @Test
+    func `Susceptible encodes choice of damage`() throws {
+        try testCodable(
+            json: """
+            {
+                "choose": {
+                    "from": [
+                        "fire",
+                        "cold"
+                    ]
+                }
+            }
+            """,
+            value: Susceptible.choice([.damage(.fire), .damage(.cold)]),
+            configuration: .damageResistance,
+        )
+    }
+
+    @Test
+    func `Susceptible encodes choice of several damage`() throws {
+        try testCodable(
+            json: """
+            {
+                "choose": {
+                    "from": [
+                        "fire",
+                        "cold",
+                        "acid"
+                    ],
+                    "count": 2
+                }
+            }
+            """,
+            value: Susceptible.choice([.damage(.fire), .damage(.cold), .damage(.acid)], count: 2),
+            configuration: .damageResistance,
+        )
+    }
 }
 
 struct SusceptibleComparableTests {
@@ -427,6 +465,9 @@ struct SusceptibleComparableTests {
         .susceptible([.damage(.psychic)]),
         .susceptible([.susceptible([])]),
         .susceptible([.susceptible([.damage(.fire)])]),
+        .choice([.damage(.fire), .damage(.thunder)]),
+        .choice([.damage(.fire), .damage(.thunder)], count: 2),
+        .choice([.damage(.lightning), .damage(.necrotic)]),
         .special("a"),
         .special("b"),
     ]
@@ -690,6 +731,27 @@ struct SusceptibleFormatStyleTests {
 
         range = try #require(attributed.range(of: "Deafened"))
         #expect(attributed[range].condition == .deafened)
+    }
+
+    @Test
+    func `susceptible() formats choice of damage`() {
+        let susceptible = Susceptible.choice([.damage(.fire), .damage(.cold), .damage(.acid)])
+
+        let formatter = Susceptible.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(susceptible)
+        #expect(formatted == "Acid, Cold, or Fire")
+
+        let attributed = formatter.attributed.format(susceptible)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.susceptible == susceptible)
+    }
+
+    @Test
+    func `susceptible() formats choice of several damage`() {
+        let susceptible = Susceptible.choice([.damage(.fire), .damage(.cold), .damage(.acid)], count: 2)
+
+        let formatter = Susceptible.FormatStyle(case: .lowercased).locale(Self.locale)
+        #expect(formatter.format(susceptible) == "2 of acid, cold, or fire")
     }
 }
 
