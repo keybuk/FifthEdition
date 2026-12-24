@@ -153,6 +153,27 @@ public struct Item: Equatable, Hashable, Sendable {
     /// Type of spellcasting focus that the item is, or `nil` when it isn't one of these.
     public var focusType: FocusType?
 
+    /// What the item can hold, or `nil` when it isn't a container.
+    public var capacity: Capacity?
+
+    /// Things that come with the item, in the order that it lists them.
+    public var contents: [Content] = []
+
+    /// Whether ``contents`` can't be bought or sold apart, such as the arrows of a bundle.
+    public var isSoldWhole: Bool = false
+
+    /// Items that this one stands for, such as each kind of a musical instrument, in the order that it lists them.
+    public var items: [UID] = []
+
+    /// Whether ``items`` are left out of the text of the item.
+    public var hidesItems: Bool = false
+
+    /// Light that the item sheds, with one for each way that it can.
+    public var lights: [Light] = []
+
+    /// Size of the item, or `nil` when it isn't given.
+    public var dimensions: Dimensions?
+
     // MARK: Entry
 
     /// Description of the item.
@@ -169,6 +190,12 @@ public struct Item: Equatable, Hashable, Sendable {
 
     /// Second detail that completes the text that several items share.
     public var secondaryDetail: String?
+
+    /// Decks of cards that the item is.
+    public var seeAlsoDecks: Set<UID> = []
+
+    /// Vehicles that the item is.
+    public var seeAlsoVehicles: Set<UID> = []
 
     // MARK: Tags
 
