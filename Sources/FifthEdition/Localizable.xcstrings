@@ -307,6 +307,12 @@
     "%@ Saving Throw:" : {
       "comment" : "Label at the start of an effect that forces a saving throw, from {@actSave} markup. The argument is the name of the ability, or its abbreviation when the ability isn't known."
     },
+    "%@ shots" : {
+      "comment" : "Number of shots a firearm has before it needs to be reloaded, in lowercase as in 2014 books. The argument is the number."
+    },
+    "%@ Shots" : {
+      "comment" : "Number of shots a firearm has before it needs to be reloaded, capitalized as in 2024 books. The argument is the number."
+    },
     "%@ Species" : {
       "comment" : "A prerequisite of being one of several species. The argument is a list of species, such as Elf."
     },
@@ -565,6 +571,9 @@
     },
     "Active Elements" : {
       "comment" : "Heading of a section of the description of a trap, for what it does on its turns."
+    },
+    "alt. %@" : {
+      "comment" : "Second roll for damage of a weapon that isn’t versatile. The argument is the dice."
     },
     "an ability score to increase by %@" : {
       "comment" : "First of several ability scores that the player chooses, in a list of them. The argument is the formatted amount."
@@ -933,6 +942,12 @@
     },
     "R" : {
       "comment" : "Abbreviation of the royalty component of a spell."
+    },
+    "range %@" : {
+      "comment" : "Range of a weapon in feet, in lowercase as in 2014 books. The argument is the range, such as “20/60”."
+    },
+    "Range %@" : {
+      "comment" : "Range of a weapon in feet, capitalized as in 2024 books. The argument is the range, such as “20/60”."
     },
     "Ranged" : {
       "comment" : "Kind of attack made at range, as in “Ranged Weapon Attack:”, from {@atk} markup."
