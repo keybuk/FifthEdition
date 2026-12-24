@@ -13,6 +13,9 @@ public extension Speeds {
         /// How to format the movement.
         public var movement: Movement.FormatStyle
 
+        /// How to format each speed.
+        public var speed: Speed.FormatStyle
+
         /// The locale of the format style.
         public var locale: Locale
 
@@ -20,9 +23,15 @@ public extension Speeds {
         ///
         /// - Parameters:
         ///   - style: How to format the movement.
+        ///   - speed: How to format each speed.
         ///   - locale: The locale of the format style.
-        public init(style: Movement.FormatStyle, locale: Locale = .autoupdatingCurrent) {
+        public init(
+            style: Movement.FormatStyle,
+            speed: Speed.FormatStyle = .speed,
+            locale: Locale = .autoupdatingCurrent,
+        ) {
             movement = style
+            self.speed = speed
             self.locale = locale
         }
 
@@ -30,11 +39,14 @@ public extension Speeds {
         ///
         /// - Parameters:
         ///   - case: How to capitalize the formatted value.
+        ///   - unit: How to write the unit of each speed.
         ///   - locale: The locale of the format style.
         public init(case: Movement.FormatStyle.Case = .capitalized,
+                    unit: Speed.FormatStyle.Unit = .abbreviated,
                     locale: Locale = .autoupdatingCurrent)
         {
             movement = Movement.FormatStyle(case: `case`)
+            speed = Speed.FormatStyle(unit: unit)
             self.locale = locale
         }
 
@@ -87,13 +99,13 @@ public extension Speeds.FormatStyle {
                 .map { movement, speeds in
                     if movement == .walk {
                         speeds.formatted(.list(
-                            memberStyle: .speed.attributed,
+                            memberStyle: style.speed.attributed,
                             type: .and,
                             width: .narrow,
                         ).locale(style.locale))
                     } else {
                         AttributedString(
-                            localized: "\(movement, format: style.movement.attributed) \(speeds, format: .list(memberStyle: .speed.attributed, type: .and, width: .narrow))",
+                            localized: "\(movement, format: style.movement.attributed) \(speeds, format: .list(memberStyle: style.speed.attributed, type: .and, width: .narrow))",
                             bundle: .module,
                             locale: style.locale,
                         )
@@ -102,7 +114,7 @@ public extension Speeds.FormatStyle {
 
             if !value.chooseMovement.isEmpty, let choiceSpeed = value.choiceSpeed {
                 attributedSpeeds.append(AttributedString(
-                    localized: "\(value.chooseMovement.sorted(), format: .list(memberStyle: style.movement.attributed, type: .or)) \(choiceSpeed, format: .speed.attributed)",
+                    localized: "\(value.chooseMovement.sorted(), format: .list(memberStyle: style.movement.attributed, type: .or)) \(choiceSpeed, format: style.speed.attributed)",
                     bundle: .module,
                     locale: style.locale,
                 ))
@@ -137,8 +149,12 @@ public extension FormatStyle where Self == Speeds.FormatStyle {
     ///
     /// - Parameters:
     ///   - case: How to capitalize the formatted movement.
+    ///   - unit: How to write the unit of each speed.
     /// - Returns: Formatted value.
-    static func speeds(case: Movement.FormatStyle.Case = .capitalized) -> Self {
-        Self(style: Movement.FormatStyle(case: `case`))
+    static func speeds(
+        case: Movement.FormatStyle.Case = .capitalized,
+        unit: Speed.FormatStyle.Unit = .abbreviated,
+    ) -> Self {
+        Self(case: `case`, unit: unit)
     }
 }

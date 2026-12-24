@@ -238,6 +238,9 @@
     "%@ Features" : {
       "comment" : "A prerequisite of having any one of several features. The argument is a list of the names of the features."
     },
+    "%@ feet" : {
+      "comment" : "A speed or distance in feet, with the unit in full, as in the traits of a species. The argument is the number of feet."
+    },
     "%@ ft." : {
       "comment" : "A speed in feet. The argument is the formatted number of feet."
     },
