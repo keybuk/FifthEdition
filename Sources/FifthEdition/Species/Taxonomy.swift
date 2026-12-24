@@ -28,6 +28,10 @@ import MemberwiseInit
 /// the same file, and leaves out any whose parent is not. To resolve those too, decode with a
 /// ``DecodingConfiguration`` that holds the parents; decoding then throws ``UnresolvedCopiesError`` when one is
 /// missing.
+///
+/// ## Versions
+/// A species may have versions, such as a dragonborn of each color. Each is a complete species, and follows the species
+/// that it is a version of.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Taxonomy: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
