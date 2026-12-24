@@ -31,7 +31,7 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to use for the display text of tags.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(markup: String, style: any MarkupStyle, locale: Locale = .autoupdatingCurrent) {
-        appendInterpolation(style.resolve(MarkupFormatStyle(locale: locale).attributed.format(markup)))
+        appendInterpolation(style.resolve(markup.formatted(.markup.attributed.locale(locale))))
     }
 }
 

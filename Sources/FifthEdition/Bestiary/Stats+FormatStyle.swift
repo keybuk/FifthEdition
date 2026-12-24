@@ -55,13 +55,13 @@ public extension ArmorClass.FormatStyle {
                 if let from {
                     attributed += " "
                     attributed += from
-                        .map { MarkupFormatStyle(locale: style.locale).attributed.format($0) }
+                        .map { $0.formatted(.markup.attributed.locale(style.locale)) }
                         .formatted(.group(style: .list(type: .and, width: .narrow)).locale(style.locale))
                 }
 
                 if let condition {
                     attributed += " "
-                    attributed += MarkupFormatStyle(locale: style.locale).attributed.format(condition)
+                    attributed += condition.formatted(.markup.attributed.locale(style.locale))
                 }
 
                 if inParens {
@@ -256,7 +256,7 @@ public extension HitPoints.FormatStyle {
                                  bundle: .module,
                                  locale: style.locale)
             case let .special(special, _):
-                MarkupFormatStyle(locale: style.locale).attributed.format(special)
+                special.formatted(.markup.attributed.locale(style.locale))
             }
 
             attributed.hitPoints = value
@@ -446,7 +446,7 @@ public extension Speed.FormatStyle {
 
                 if let condition {
                     attributed += " "
-                    attributed += MarkupFormatStyle(locale: style.locale).attributed.format(condition)
+                    attributed += condition.formatted(.markup.attributed.locale(style.locale))
                 }
             case .walkingSpeed:
                 attributed = AttributedString(

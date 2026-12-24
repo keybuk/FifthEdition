@@ -116,7 +116,7 @@ public extension CreatureTypes.FormatStyle {
 
             if value.isHidden {
                 if let typeNote = value.typeNote {
-                    attributed += MarkupFormatStyle(locale: style.locale).attributed.format(typeNote)
+                    attributed += typeNote.formatted(.markup.attributed.locale(style.locale))
                 }
 
                 attributed.creatureTypes = value
@@ -155,7 +155,7 @@ public extension CreatureTypes.FormatStyle {
 
             if let typeNote = value.typeNote {
                 attributed += " "
-                attributed += MarkupFormatStyle(locale: style.locale).attributed.format(typeNote)
+                attributed += typeNote.formatted(.markup.attributed.locale(style.locale))
             }
 
             attributed.creatureTypes = value

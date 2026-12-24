@@ -56,10 +56,10 @@ public extension Telepathy.FormatStyle {
 
                 if let note {
                     attributed += " "
-                    attributed += MarkupFormatStyle(locale: style.locale).attributed.format(note)
+                    attributed += note.formatted(.markup.attributed.locale(style.locale))
                 }
             case let .special(special):
-                attributed = MarkupFormatStyle(locale: style.locale).attributed.format(special)
+                attributed = special.formatted(.markup.attributed.locale(style.locale))
             }
 
             attributed.telepathy = value

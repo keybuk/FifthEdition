@@ -104,15 +104,15 @@ public extension Susceptible.FormatStyle {
                 )
 
                 if let preNote {
-                    attributed = MarkupFormatStyle(locale: style.locale).attributed.format(preNote) + " " + attributed
+                    attributed = preNote.formatted(.markup.attributed.locale(style.locale)) + " " + attributed
                 }
 
                 if let note {
                     attributed += " "
-                    attributed += MarkupFormatStyle(locale: style.locale).attributed.format(note)
+                    attributed += note.formatted(.markup.attributed.locale(style.locale))
                 }
             case let .special(special):
-                attributed = MarkupFormatStyle(locale: style.locale).attributed.format(special)
+                attributed = special.formatted(.markup.attributed.locale(style.locale))
             }
 
             attributed.susceptible = value
