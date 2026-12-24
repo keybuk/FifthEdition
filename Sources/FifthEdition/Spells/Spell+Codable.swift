@@ -108,8 +108,8 @@ extension Spell: Codable {
         entriesHigherLevel = try container.decodeIfPresent([Entry].self, forKey: .entriesHigherLevel) ?? []
         source = try container.decode(String.self, forKey: .source)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
-        additionalSources = try container.decodeIfPresent(Set<Source>.self, forKey: .additionalSources) ?? []
-        otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources) ?? []
+        additionalSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .additionalSources) ?? []
+        otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         damageInflict = try container.decodeIfPresent(Set<Damage>.self, forKey: .damageInflict) ?? []

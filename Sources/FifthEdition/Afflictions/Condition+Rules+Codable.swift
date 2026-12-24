@@ -30,7 +30,7 @@ extension Condition.Rules: Codable {
         entries = try container.decode([Entry].self, forKey: .entries)
         source = try container.decode(String.self, forKey: .source)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
-        otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources) ?? []
+        otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false

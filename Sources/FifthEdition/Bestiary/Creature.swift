@@ -66,10 +66,10 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var isLegacy: Bool = false
 
     /// Other sources that the creature comes from.
-    public var otherSources: Set<Source> = []
+    public var otherSources: Set<Citation> = []
 
     /// Sources that provide additional information about the creature.
-    public var additionalSources: Set<Source> = []
+    public var additionalSources: Set<Citation> = []
 
     /// Sources that reference the creature.
     public var referenceSources: Set<String> = []

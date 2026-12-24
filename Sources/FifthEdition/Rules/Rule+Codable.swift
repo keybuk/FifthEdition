@@ -34,8 +34,8 @@ extension Rule: Codable {
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         type = try container.decodeIfPresent(RuleType.self, forKey: .type)
         isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
-        additionalSources = try container.decodeIfPresent(Set<Source>.self, forKey: .additionalSources) ?? []
-        otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources) ?? []
+        additionalSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .additionalSources) ?? []
+        otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)

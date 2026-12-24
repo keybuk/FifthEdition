@@ -46,7 +46,7 @@ public struct Table: Equatable, Hashable, Sendable {
     public var isLegacy: Bool = false
 
     /// Other sources that the table comes from.
-    public var otherSources: Set<Source> = []
+    public var otherSources: Set<Citation> = []
 
     /// Sources that reference the table.
     public var referenceSources: Set<String> = []

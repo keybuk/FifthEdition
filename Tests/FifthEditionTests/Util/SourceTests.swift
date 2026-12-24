@@ -8,6 +8,41 @@
 import Testing
 @testable import FifthEdition
 
+struct CitationCodableTests {
+    @Test
+    func `Citation encodes object`() throws {
+        try testCodable(
+            json: """
+            {
+                "source": "XMM"
+            }
+            """,
+            value: Citation("XMM"),
+        )
+    }
+
+    @Test
+    func `Citation encodes page`() throws {
+        try testCodable(
+            json: """
+            {
+                "source": "XPHB",
+                "page": 346
+            }
+            """,
+            value: Citation("XPHB", page: .number(346)),
+        )
+    }
+}
+
+struct CitationTests {
+    @Test
+    func `init(stringLiteral:) sets source`() {
+        let citation: Citation = "XMM"
+        #expect(citation.source == "XMM")
+    }
+}
+
 struct PageCodableTests {
     @Test
     func `Page encodes numeric page`() throws {
@@ -236,40 +271,5 @@ struct ReprintUidTests {
                               source: "XMM",
                               displayName: "Acolyte")
         #expect(reprint.uid == "Priest Acolyte|XMM|Acolyte")
-    }
-}
-
-struct SourceCodableTests {
-    @Test
-    func `Source encodes object`() throws {
-        try testCodable(
-            json: """
-            {
-                "source": "XMM"
-            }
-            """,
-            value: Source("XMM"),
-        )
-    }
-
-    @Test
-    func `Source encodes page`() throws {
-        try testCodable(
-            json: """
-            {
-                "source": "XPHB",
-                "page": 346
-            }
-            """,
-            value: Source("XPHB", page: .number(346)),
-        )
-    }
-}
-
-struct SourceTests {
-    @Test
-    func `init(stringLiteral:) sets source`() {
-        let source: Source = "XMM"
-        #expect(source.source == "XMM")
     }
 }

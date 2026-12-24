@@ -48,7 +48,7 @@ public extension Status {
         public var basicRules2024: Reference?
 
         /// Other sources that the rules come from.
-        public var otherSources: Set<Source> = []
+        public var otherSources: Set<Citation> = []
 
         /// Sources that reference the status.
         public var referenceSources: Set<String> = []

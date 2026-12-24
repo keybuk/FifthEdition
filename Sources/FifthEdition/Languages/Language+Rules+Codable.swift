@@ -38,14 +38,14 @@ extension Language.Rules: Codable {
         source = try container.decode(String.self, forKey: .source)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
-        otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources) ?? []
+        otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         typicalSpeakers = try container.decodeIfPresent([String].self, forKey: .typicalSpeakers) ?? []
         origin = try container.decodeIfPresent(String.self, forKey: .origin)
         script = try container.decodeIfPresent(Script.self, forKey: .script)
         type = try container.decodeIfPresent(Language.LanguageType.self, forKey: .type)
-        additionalSources = try container.decodeIfPresent(Set<Source>.self, forKey: .additionalSources) ?? []
+        additionalSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .additionalSources) ?? []
         dialects = try container.decodeIfPresent(Set<String>.self, forKey: .dialects) ?? []
         fonts = try container.decodeIfPresent([String].self, forKey: .fonts) ?? []
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false

@@ -46,10 +46,10 @@ public struct Rule: Equatable, Hashable, Sendable {
     public var isLegacy: Bool = false
 
     /// Other sources that the rule comes from.
-    public var otherSources: Set<Source> = []
+    public var otherSources: Set<Citation> = []
 
     /// Sources that provide additional information about the rule.
-    public var additionalSources: Set<Source> = []
+    public var additionalSources: Set<Citation> = []
 
     /// Sources that reference the rule.
     public var referenceSources: Set<String> = []

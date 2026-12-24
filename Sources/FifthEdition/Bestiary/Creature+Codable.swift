@@ -190,7 +190,7 @@ extension Creature: Codable {
         type.typeNote = try container.decodeIfPresent(String.self, forKey: .typeNote)
         source = try container.decode(String.self, forKey: .source)
         sourceHover = try container.decodeIfPresent(String.self, forKey: .sourceHover)
-        otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources) ?? []
+        otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         hasReprint = try container.decodeIfPresent(Bool.self, forKey: .hasReprint) ?? false
@@ -259,7 +259,7 @@ extension Creature: Codable {
         variants = try container.decodeIfPresent([Variant].self, forKey: .variants) ?? []
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         canBeFamiliar = try container.decodeIfPresent(Bool.self, forKey: .canBeFamiliar) ?? false
-        additionalSources = try container.decodeIfPresent(Set<Source>.self, forKey: .additionalSources) ?? []
+        additionalSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .additionalSources) ?? []
         hasToken = try container.decodeIfPresent(Bool.self, forKey: .hasToken) ?? false
         tokenCredit = try container.decodeIfPresent(String.self, forKey: .tokenCredit)
         isTokenCustom = try container.decodeIfPresent(Bool.self, forKey: .isTokenCustom) ?? false

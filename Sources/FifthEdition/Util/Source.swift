@@ -7,6 +7,26 @@
 
 import MemberwiseInit
 
+/// Source reference.
+///
+/// For convenience, ``init(stringLiteral:)`` permits ``Citation`` values to be specified as string literals.
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct Citation: Codable, Equatable, Hashable, Sendable {
+    /// Source identifier.
+    @Init(label: "_")
+    public var source: String
+
+    /// Page number.
+    public var page: Page?
+}
+
+extension Citation: ExpressibleByStringLiteral {
+    /// Initialize ``source`` from a string literal.
+    public init(stringLiteral value: String) {
+        self.init(value)
+    }
+}
+
 /// Reference to page or chapter.
 ///
 /// For convenience, ``init(integerLiteral:)`` and ``init(stringLiteral:)`` permit ``Page`` values to be
@@ -110,25 +130,5 @@ extension Reprint: ExpressibleByStringLiteral {
         [name, source, displayName]
             .compactMap(\.self)
             .joined(separator: "|")
-    }
-}
-
-/// Source reference.
-///
-/// For convenience, ``init(stringLiteral:)`` permits ``Source`` values to be specified as string literals.
-@MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Source: Codable, Equatable, Hashable, Sendable {
-    /// Source identifier.
-    @Init(label: "_")
-    public var source: String
-
-    /// Page number.
-    public var page: Page?
-}
-
-extension Source: ExpressibleByStringLiteral {
-    /// Initialize ``source`` from a string literal.
-    public init(stringLiteral value: String) {
-        self.init(value)
     }
 }

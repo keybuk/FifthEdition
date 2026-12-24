@@ -46,7 +46,7 @@ public extension Condition {
         public var basicRules2024: Reference?
 
         /// Other sources that the rules come from.
-        public var otherSources: Set<Source> = []
+        public var otherSources: Set<Citation> = []
 
         /// Sources that reference the condition.
         public var referenceSources: Set<String> = []

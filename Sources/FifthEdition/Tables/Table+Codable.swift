@@ -52,7 +52,7 @@ extension Table: Codable {
         source = try container.decode(String.self, forKey: .source)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
-        otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources) ?? []
+        otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         chapter = try container.decodeIfPresent(Chapter.self, forKey: .chapter)

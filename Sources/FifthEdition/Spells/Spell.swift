@@ -48,10 +48,10 @@ public struct Spell: Equatable, Hashable, Sendable {
     public var isLegacy: Bool = false
 
     /// Other sources that the spell comes from.
-    public var otherSources: Set<Source> = []
+    public var otherSources: Set<Citation> = []
 
     /// Sources that add to the spell.
-    public var additionalSources: Set<Source> = []
+    public var additionalSources: Set<Citation> = []
 
     /// Sources that reference the spell.
     public var referenceSources: Set<String> = []
