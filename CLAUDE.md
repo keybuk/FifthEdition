@@ -143,6 +143,7 @@ more to catch grouping separators leaking into coding.
   `PATCH pulls/N` with `state=open` reopens it. A closed pull request whose base branch was deleted can't be reopened;
   open a new one.
 - CI runs on PRs based on `main` or in a stack.
+- Before pushing any stack, review every pull request in it against this file, and fix any mistakes.
 - Keep stacks short and move slowly: never pile up many pending PRs in one stack. Every fix low in a stack reruns CI for
   every PR above it.
 - Scotty reviews a stack one PR at a time, walking up it. Rebasing the PRs above while he reviews creates churn, so
