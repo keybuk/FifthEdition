@@ -37,6 +37,9 @@ final class Library {
     /// Feats, grouped by source.
     private(set) var feats: [SourceGroup<Feat>] = []
 
+    /// Hazards, grouped by source.
+    private(set) var hazards: [SourceGroup<Hazard>] = []
+
     /// Whether a directory is being read.
     private(set) var isLoading = false
 
@@ -100,6 +103,7 @@ final class Library {
             && creatures.isEmpty
             && diseases.isEmpty
             && feats.isEmpty
+            && hazards.isEmpty
             && itemMasteries.isEmpty
             && itemProperties.isEmpty
             && items.isEmpty
@@ -129,6 +133,7 @@ final class Library {
             creatures.map(\.source),
             diseases.map(\.source),
             feats.map(\.source),
+            hazards.map(\.source),
             itemMasteries.map(\.source),
             itemProperties.map(\.source),
             items.map(\.source),
@@ -203,6 +208,12 @@ final class Library {
             guard let feat = feats.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
             else { return nil }
             return .feat(feat)
+
+        // {@hazard green slime|XDMG}
+        case .hazard:
+            guard let hazard = hazards.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
+            else { return nil }
+            return .hazard(hazard)
 
         // {@item bag of holding|XDMG}
         case .item:
@@ -332,6 +343,7 @@ final class Library {
             creatures.searchResults(for: searchText, kind: .creatures),
             diseases.searchResults(for: searchText, kind: .diseases),
             feats.searchResults(for: searchText, kind: .feats),
+            hazards.searchResults(for: searchText, kind: .hazards),
             itemMasteries.searchResults(for: searchText, kind: .itemMasteries),
             itemProperties.searchResults(for: searchText, kind: .itemProperties),
             items.searchResults(for: searchText, kind: .items),
@@ -379,6 +391,7 @@ final class Library {
         async let creatures = loader.creatures()
         async let diseases = loader.diseases()
         async let feats = loader.feats()
+        async let hazards = loader.hazards()
         async let itemMasteries = loader.itemMasteries()
         async let itemProperties = loader.itemProperties()
         async let items = loader.items()
@@ -407,6 +420,7 @@ final class Library {
             creatures,
             diseases,
             feats,
+            hazards,
             itemMasteries,
             itemProperties,
             items,
@@ -434,6 +448,7 @@ final class Library {
             self.creatures,
             self.diseases,
             self.feats,
+            self.hazards,
             self.itemMasteries,
             self.itemProperties,
             self.items,

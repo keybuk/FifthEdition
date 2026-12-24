@@ -102,6 +102,13 @@ struct DataLoader {
         try decode(Feats.self, at: Feats.jsonPath).feat.groupedBySource(sources())
     }
 
+    /// Reads every hazard.
+    /// - Returns: Hazards grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func hazards() async throws -> [SourceGroup<Hazard>] {
+        try decode(TrapsAndHazards.self, at: TrapsAndHazards.jsonPath).hazard.groupedBySource(sources())
+    }
+
     /// Reads the rules for every mastery property.
     /// - Returns: Rules grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
