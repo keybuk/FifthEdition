@@ -8,6 +8,7 @@
 extension CreatureTemplates {
     enum CodingKeys: String, CodingKey {
         case template = "monsterTemplate"
+        case legendaryGroupTemplate
         case meta = "_meta"
     }
 }
@@ -19,9 +20,12 @@ extension CreatureTemplates: Codable {
     /// - Throws: `DecodingError` when the data is not valid, a template copies one that the collection doesn't hold,
     ///   or a copy leads back to itself.
     public init(from decoder: any Decoder) throws {
-        // TODO: Decode legendaryGroupTemplate once legendary groups are modelled.
         let container = try decoder.container(keyedBy: CodingKeys.self)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
+        legendaryGroupTemplate = try container.decodeIfPresent(
+            [LegendaryGroupTemplate].self,
+            forKey: .legendaryGroupTemplate,
+        ) ?? []
 
         // Read each template's identity and parent first, keeping its decoder to decode it once its parent is known.
         var elements: [TemplateElement] = []
@@ -41,6 +45,10 @@ extension CreatureTemplates: Codable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(meta, forKey: .meta)
         try container.encode(template, forKey: .template)
+        try container.encodeIfPresent(
+            !legendaryGroupTemplate.isEmpty ? legendaryGroupTemplate : nil,
+            forKey: .legendaryGroupTemplate,
+        )
     }
 }
 
