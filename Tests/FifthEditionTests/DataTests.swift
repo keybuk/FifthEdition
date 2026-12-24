@@ -65,12 +65,17 @@ struct DataTests {
     ///
     /// Decoding ignores keys it doesn't know about, so this is what catches fields added to the data that the
     /// library silently drops. It only looks at the top-level keys of each object.
-    static func unknownKeys<Key: CodingKey>(in arrayKey: String, at url: URL, for _: Key.Type) throws -> Set<String> {
+    static func unknownKeys<Key: CodingKey>(
+        in arrayKey: String,
+        at url: URL,
+        for _: Key.Type,
+        where isIncluded: ([String: Any]) -> Bool = { _ in true },
+    ) throws -> Set<String> {
         let data = try Data(contentsOf: url)
         let json = try JSONSerialization.jsonObject(with: data)
         let root = try #require(json as? [String: Any])
         let objects = root[arrayKey] as? [[String: Any]] ?? []
-        return Set(objects.flatMap(\.keys)).filter { Key(stringValue: $0) == nil }
+        return Set(objects.filter(isIncluded).flatMap(\.keys)).filter { Key(stringValue: $0) == nil }
     }
 
     /// Returns every string value in the JSON file, at any depth.
@@ -794,6 +799,44 @@ struct DataTests {
             in: "hazard",
             at: directory.appending(path: TrapsAndHazards.jsonPath),
             for: Hazard.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode vehicles`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Vehicles.jsonPath)
+        let vehicles = try Self.decode(Vehicles.self, at: url)
+        #expect(!vehicles.vehicle.isEmpty)
+        #expect(!vehicles.upgrade.isEmpty)
+    }
+
+    @Test
+    func `Vehicle keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Vehicles.jsonPath)
+
+        // Each kind of vehicle has the keys of the type that describes it, besides those of any vehicle.
+        func unknownKeys(of type: String, for key: (some CodingKey).Type) throws -> Set<String> {
+            try Self.unknownKeys(in: "vehicle", at: url, for: key) { $0["vehicleType"] as? String == type }
+                .filter { Vehicle.CodingKeys(stringValue: $0) == nil }
+        }
+        #expect(try unknownKeys(of: "CREATURE", for: Creature.CodingKeys.self) == [])
+        #expect(try unknownKeys(of: "ELEMENTAL_AIRSHIP", for: ElementalAirship.CodingKeys.self) == [])
+        #expect(try unknownKeys(of: "INFWAR", for: InfernalWarMachine.CodingKeys.self) == [])
+        #expect(try unknownKeys(of: "OBJECT", for: Object.CodingKeys.self) == [])
+        #expect(try unknownKeys(of: "SHIP", for: Ship.CodingKeys.self) == [])
+        #expect(try unknownKeys(of: "SPELLJAMMER", for: Spelljammer.CodingKeys.self) == [])
+    }
+
+    @Test
+    func `Vehicle upgrade keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "vehicleUpgrade",
+            at: directory.appending(path: Vehicles.jsonPath),
+            for: VehicleUpgrade.CodingKeys.self,
         )
         #expect(unknownKeys == [])
     }

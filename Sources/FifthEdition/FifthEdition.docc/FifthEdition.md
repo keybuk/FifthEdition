@@ -35,6 +35,7 @@ Swift support for 5etools schema.
 - ``Tables``
 - ``Taxonomy``
 - ``TrapsAndHazards``
+- ``Vehicles``
 
 ### Formatting
 

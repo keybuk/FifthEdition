@@ -42,6 +42,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/util-token.json`: 1.0.3
  * `schema-template/util.json`: 1.19.11
  * `schema-template/variantrules.json`: 1.2.0
+ * `schema-template/vehicles.json`: 1.10.2
 
 ## Data tests
 
