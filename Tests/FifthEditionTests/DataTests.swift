@@ -259,6 +259,7 @@ struct DataTests {
         let url = directory.appending(path: CreatureTemplates.jsonPath)
         let templates = try Self.decode(CreatureTemplates.self, at: url)
         #expect(!templates.template.isEmpty)
+        #expect(!templates.legendaryGroupTemplate.isEmpty)
     }
 
     @Test
