@@ -28,6 +28,11 @@ import SwiftUI
 /// .tint(.statBlock)
 /// ```
 ///
+/// A legendary creature refers to its lair actions and regional effects, which are displayed when they are given:
+/// ```swift
+/// CreatureEntries(creature: creature, legendaryGroup: legendaryGroup)
+/// ```
+///
 /// ## Styling
 /// The heading of each section, and the names of traits and actions, follow the styling of ``EntryView``: headings
 /// use the active ``tint(_:)`` color, and inline markup is displayed in the style set by
@@ -36,6 +41,9 @@ public struct CreatureEntries: View {
     /// Creature to display.
     private let creature: Creature
 
+    /// Legendary group that the creature refers to, or `nil` when it has none.
+    private let legendaryGroup: LegendaryGroup?
+
     /// Edition to display in, or `nil` to infer it.
     private let edition: Edition?
 
@@ -43,17 +51,20 @@ public struct CreatureEntries: View {
     ///
     /// - Parameters:
     ///   - creature: Creature to display.
+    ///   - legendaryGroup: Legendary group that the creature refers to with ``FifthEdition/Creature/legendaryGroup``,
+    ///     or `nil` to display none.
     ///   - edition: Edition whose format to display the creature in, or `nil` for the edition inferred from the
     ///     creature.
-    public init(creature: Creature, edition: Edition? = nil) {
+    public init(creature: Creature, legendaryGroup: LegendaryGroup? = nil, edition: Edition? = nil) {
         self.creature = creature
+        self.legendaryGroup = legendaryGroup
         self.edition = edition
     }
 
     public var body: some View {
         switch edition ?? creature.inferredEdition {
-        case .legacy: LegacyCreatureEntries(creature: creature)
-        case .modern: ModernCreatureEntries(creature: creature)
+        case .legacy: LegacyCreatureEntries(creature: creature, legendaryGroup: legendaryGroup)
+        case .modern: ModernCreatureEntries(creature: creature, legendaryGroup: legendaryGroup)
         }
     }
 }
@@ -342,6 +353,44 @@ public struct CreatureEntries: View {
         VStack(alignment: .leading) {
             CreatureStats(creature: creature)
             CreatureEntries(creature: creature)
+        }
+    }
+    .textSelection(.enabled)
+    .tint(.legacyStatBlock)
+    .padding()
+}
+
+#Preview("With Legendary Group") {
+    let creature = Creature(
+        name: "Adult Red Dragon",
+        source: "MM",
+        reprintedAs: ["Adult Red Dragon|XMM"],
+        size: [.huge],
+        type: [.dragon],
+        alignment: [.chaoticEvil],
+        action: [.init("Multiattack", entries: ["The dragon makes three attacks."])],
+        legendaryGroup: "Red Dragon|MM",
+    )
+    let legendaryGroup = LegendaryGroup(
+        "Red Dragon",
+        source: "MM",
+        lairActions: [
+            "On initiative count 20 (losing initiative ties), the dragon takes a lair action:",
+            .list(.init(items: [
+                "Magma erupts from a point on the ground the dragon can see within 120 feet of it.",
+                "A tremor shakes the lair in a 60-foot radius around the dragon.",
+            ])),
+        ],
+        regionalEffects: [
+            .list(.init(items: ["Small earthquakes are common within 6 miles of the dragon's lair."])),
+            "If the dragon dies, these effects fade over the course of {@dice 1d10} days.",
+        ],
+    )
+
+    ScrollView {
+        VStack(alignment: .leading) {
+            CreatureStats(creature: creature)
+            CreatureEntries(creature: creature, legendaryGroup: legendaryGroup)
         }
     }
     .textSelection(.enabled)
