@@ -178,7 +178,7 @@ private extension CreatureTemplate {
         }
 
         /// Type that the template replaces.
-        var value: Creature.Types
+        var value: CreatureTypes
 
         init(from decoder: any Decoder) throws {
             // {"mode": "setProp", "prop": "apply._root.type", "value": {"type": "humanoid", ...}}; any other mode or
@@ -196,7 +196,7 @@ private extension CreatureTemplate {
                                                        in: container,
                                                        debugDescription: "Unknown property: \(prop)")
             }
-            value = try container.decode(Creature.Types.self, forKey: .value)
+            value = try container.decode(CreatureTypes.self, forKey: .value)
         }
     }
 
