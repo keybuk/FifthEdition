@@ -22,6 +22,7 @@ struct ContentBrowser: View {
     private static let kinds: [ContentKind] = [
         .creatures,
         .feats,
+        .optionalFeatures,
         .actions,
         .rules,
         .languages,
@@ -104,6 +105,10 @@ struct ContentBrowser: View {
             ContentList(groups: library.feats, selection: $navigation.selection[.feats]) { ContentRow($0) }
         case .content(.languages):
             ContentList(groups: library.languages, selection: $navigation.selection[.languages]) { ContentRow($0) }
+        case .content(.optionalFeatures):
+            ContentList(groups: library.optionalFeatures, selection: $navigation.selection[.optionalFeatures]) {
+                ContentRow($0)
+            }
         case .content(.rules):
             ContentList(groups: library.rules, selection: $navigation.selection[.rules]) { ContentRow($0) }
         case .content(.senses):
@@ -181,6 +186,10 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.feats, selection: location?.uid) { FeatDetail(feat: $0) }
         case .languages:
             ContentDetail(groups: library.languages, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+        case .optionalFeatures:
+            ContentDetail(groups: library.optionalFeatures, selection: location?.uid) {
+                OptionalFeatureDetail(feature: $0)
+            }
         case .rules:
             ContentDetail(groups: library.rules, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .senses:

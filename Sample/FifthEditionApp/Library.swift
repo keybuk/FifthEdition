@@ -34,6 +34,9 @@ final class Library {
     /// Rules for languages, grouped by source.
     private(set) var languages: [SourceGroup<Language.Rules>] = []
 
+    /// Optional features, grouped by source.
+    private(set) var optionalFeatures: [SourceGroup<OptionalFeature>] = []
+
     /// Rules, grouped by source.
     private(set) var rules: [SourceGroup<Rule>] = []
 
@@ -60,6 +63,7 @@ final class Library {
             && diseases.isEmpty
             && feats.isEmpty
             && languages.isEmpty
+            && optionalFeatures.isEmpty
             && rules.isEmpty
             && senses.isEmpty
             && skills.isEmpty
@@ -77,6 +81,7 @@ final class Library {
             diseases.map(\.source),
             feats.map(\.source),
             languages.map(\.source),
+            optionalFeatures.map(\.source),
             rules.map(\.source),
             senses.map(\.source),
             skills.map(\.source),
@@ -132,6 +137,13 @@ final class Library {
             else { return nil }
             return .creature(creature)
 
+        // {@optfeature agonizing blast|XPHB}
+        case .optionalfeature:
+            guard let optionalFeature = optionalFeatures.lazy.flatMap(\.contents)
+                .first(named: name, source: source ?? "PHB")
+            else { return nil }
+            return .optionalFeature(optionalFeature)
+
         // {@sense blindsight|XPHB}
         case .sense:
             guard let rules = senses.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
@@ -184,6 +196,7 @@ final class Library {
             diseases.searchResults(for: searchText, kind: .diseases),
             feats.searchResults(for: searchText, kind: .feats),
             languages.searchResults(for: searchText, kind: .languages),
+            optionalFeatures.searchResults(for: searchText, kind: .optionalFeatures),
             rules.searchResults(for: searchText, kind: .rules),
             senses.searchResults(for: searchText, kind: .senses),
             skills.searchResults(for: searchText, kind: .skills),
@@ -218,6 +231,7 @@ final class Library {
         async let diseases = loader.diseases()
         async let feats = loader.feats()
         async let languages = loader.languages()
+        async let optionalFeatures = loader.optionalFeatures()
         async let rules = loader.rules()
         async let senses = loader.senses()
         async let skills = loader.skills()
@@ -233,6 +247,7 @@ final class Library {
             diseases,
             feats,
             languages,
+            optionalFeatures,
             rules,
             senses,
             skills,
@@ -247,6 +262,7 @@ final class Library {
             self.diseases,
             self.feats,
             self.languages,
+            self.optionalFeatures,
             self.rules,
             self.senses,
             self.skills,

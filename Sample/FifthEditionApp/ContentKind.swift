@@ -25,6 +25,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Languages.
     case languages
 
+    /// Optional features.
+    case optionalFeatures
+
     /// Rules.
     case rules
 
