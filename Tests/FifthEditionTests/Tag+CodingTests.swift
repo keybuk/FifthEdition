@@ -80,6 +80,36 @@ struct DamageTagCodableTests {
     }
 }
 
+struct FeatCategoryCodableTests {
+    @Test(arguments: FeatCategory.tags)
+    func `Tagged feat categories`(featCategory: FeatCategory, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: featCategory,
+            configuration: .tag,
+        )
+    }
+
+    @Test
+    func `Tagged feat categories set`() throws {
+        try testCodable(
+            json: """
+            [
+                "FS",
+                "O"
+            ]
+            """,
+            value: Set<FeatCategory>([
+                .fightingStyle,
+                .origin,
+            ]),
+            configuration: .tag,
+        )
+    }
+}
+
 struct LanguageTagCodableTests {
     @Test(arguments: LanguageTag.allCases)
     func `Language tag`(languageTag: LanguageTag) throws {
