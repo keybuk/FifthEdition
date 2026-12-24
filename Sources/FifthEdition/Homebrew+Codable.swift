@@ -32,6 +32,17 @@ extension Homebrew: Codable {
         // TODO: diseaseFluff.
         case status
         // TODO: statusFluff.
+        // TODO: cult, boon, deity, encounter, feat, featFluff.
+        case language
+        // TODO: languageFluff, monsterfeatures, name, object, objectFluff, optionalfeature, optionalfeatureFluff,
+        // psionic, race, subrace, raceFluff, recipe, recipeFluff, reward, rewardFluff.
+        case table
+        // TODO: trap, trapFluff, hazard, hazardFluff.
+        case rule = "variantrule"
+        // TODO: vehicle, vehicleUpgrade, vehicleFluff.
+        case skill
+        case sense
+        // TODO: spellList, deck, card, citation, facility, facilityFluff, encounterShape.
     }
 
     public init(from decoder: any Decoder) throws {
@@ -45,6 +56,11 @@ extension Homebrew: Codable {
         condition = try container.decodeIfPresent([Condition.Rules].self, forKey: .condition) ?? []
         disease = try container.decodeIfPresent([Disease.Rules].self, forKey: .disease) ?? []
         status = try container.decodeIfPresent([Status.Rules].self, forKey: .status) ?? []
+        language = try container.decodeIfPresent([Language.Rules].self, forKey: .language) ?? []
+        table = try container.decodeIfPresent([Table].self, forKey: .table) ?? []
+        rule = try container.decodeIfPresent([Rule].self, forKey: .rule) ?? []
+        skill = try container.decodeIfPresent([Skill.Rules].self, forKey: .skill) ?? []
+        sense = try container.decodeIfPresent([Sense.Rules].self, forKey: .sense) ?? []
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -58,6 +74,11 @@ extension Homebrew: Codable {
         try container.encodeIfPresent(!condition.isEmpty ? condition : nil, forKey: .condition)
         try container.encodeIfPresent(!disease.isEmpty ? disease : nil, forKey: .disease)
         try container.encodeIfPresent(!status.isEmpty ? status : nil, forKey: .status)
+        try container.encodeIfPresent(!language.isEmpty ? language : nil, forKey: .language)
+        try container.encodeIfPresent(!table.isEmpty ? table : nil, forKey: .table)
+        try container.encodeIfPresent(!rule.isEmpty ? rule : nil, forKey: .rule)
+        try container.encodeIfPresent(!skill.isEmpty ? skill : nil, forKey: .skill)
+        try container.encodeIfPresent(!sense.isEmpty ? sense : nil, forKey: .sense)
     }
 }
 
