@@ -57,6 +57,10 @@ extension Item: Codable {
         case weapon
         case whip
         case wondrous
+        case attunement = "reqAttune"
+        case attuners = "reqAttuneTags"
+        case alternativeAttunement = "reqAttuneAlt"
+        case alternativeAttuners = "reqAttuneAltTags"
         case isCursed = "curse"
         case primaryDetail = "detail1"
         case secondaryDetail = "detail2"
@@ -95,6 +99,12 @@ extension Item: Codable {
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         classification = try decoder.decodeValue(Classification.self, unless: Classification())
+        // An item that says it needs no attunement is the same as one that says nothing.
+        if let isRequired = try? container.decodeIfPresent(Bool.self, forKey: .attunement), !isRequired {
+            attunement = nil
+        } else if container.contains(.attunement) {
+            attunement = try Attunement(from: decoder)
+        }
         isCursed = try container.decodeIfPresent(Bool.self, forKey: .isCursed) ?? false
         primaryDetail = try container.decodeIfPresent(String.self, forKey: .primaryDetail)
         secondaryDetail = try container.decodeIfPresent(String.self, forKey: .secondaryDetail)
@@ -132,6 +142,7 @@ extension Item: Codable {
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try classification?.encode(to: encoder)
+        try attunement?.encode(to: encoder)
         try container.encodeIfPresent(isCursed ? true : nil, forKey: .isCursed)
         try container.encodeIfPresent(primaryDetail, forKey: .primaryDetail)
         try container.encodeIfPresent(secondaryDetail, forKey: .secondaryDetail)
