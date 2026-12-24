@@ -141,6 +141,11 @@ public extension AttributeScopes {
             public static let name = "ChallengeRating"
         }
 
+        public enum CharacterOptionTypeAttribute: AttributedStringKey {
+            public typealias Value = CharacterOption.OptionType
+            public static let name = "CharacterOption.OptionType"
+        }
+
         public enum ColorAttribute: AttributedStringKey {
             public typealias Value = String
             public static let name = "Color"
@@ -444,6 +449,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``ChallengeRating`` that the text was formatted from.
         public let challengeRating: ChallengeRatingAttribute
+
+        /// Attribute holding the ``CharacterOption/OptionType`` that the text was formatted from.
+        public let characterOptionType: CharacterOptionTypeAttribute
 
         /// Attribute holding the text color given by inline markup.
         public let color: ColorAttribute
