@@ -37,6 +37,9 @@
     "Forward" : {
       "comment" : "Toolbar button that displays the content that was displayed before going back."
     },
+    "Hazards" : {
+      "comment" : "Title of the list of hazards, shown in the sidebar."
+    },
     "Hide All" : {
       "comment" : "Button that hides the content of every source."
     },

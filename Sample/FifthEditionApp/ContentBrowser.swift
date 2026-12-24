@@ -34,6 +34,7 @@ struct ContentBrowser: View {
         .vehicles,
         .vehicleUpgrades,
         .traps,
+        .hazards,
         .actions,
         .rules,
         .languages,
@@ -120,6 +121,8 @@ struct ContentBrowser: View {
             ContentList(groups: library.diseases, selection: $navigation.selection[.diseases]) { ContentRow($0) }
         case .content(.feats):
             ContentList(groups: library.feats, selection: $navigation.selection[.feats]) { ContentRow($0) }
+        case .content(.hazards):
+            ContentList(groups: library.hazards, selection: $navigation.selection[.hazards]) { ContentRow($0) }
         case .content(.itemMasteries):
             ContentList(groups: library.itemMasteries, selection: $navigation.selection[.itemMasteries]) {
                 ContentRow($0)
@@ -233,6 +236,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.diseases, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .feats:
             ContentDetail(groups: library.feats, selection: location?.uid) { FeatDetail(feat: $0) }
+        case .hazards:
+            ContentDetail(groups: library.hazards, selection: location?.uid) { HazardDetail(hazard: $0) }
         case .itemMasteries:
             ContentDetail(groups: library.itemMasteries, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .itemProperties:

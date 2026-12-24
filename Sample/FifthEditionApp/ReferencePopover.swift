@@ -71,6 +71,7 @@ private struct ReferencePopoverModifier: ViewModifier {
         case let .creature(creature): button(opening: content, label: CreatureDetail(creature: creature))
         case let .disease(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
         case let .feat(feat): button(opening: content, label: FeatDetail(feat: feat))
+        case let .hazard(hazard): button(opening: content, label: HazardDetail(hazard: hazard))
         case let .item(item): button(opening: content, label: ItemDetail(item: item))
         case let .itemMastery(itemMastery): button(opening: content, label: RulesDetail(RulesEntry(itemMastery)))
         case let .itemProperty(itemProperty): button(opening: content, label: RulesDetail(RulesEntry(itemProperty)))

@@ -30,6 +30,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Feat.
     case feat(Feat)
 
+    /// Hazard.
+    case hazard(Hazard)
+
     /// Item.
     case item(Item)
 
