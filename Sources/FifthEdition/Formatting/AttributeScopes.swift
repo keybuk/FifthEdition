@@ -441,6 +441,11 @@ public extension AttributeScopes {
             public static let name = "Variable"
         }
 
+        public enum WeaponDamageAttribute: AttributedStringKey {
+            public typealias Value = Item.WeaponDamage
+            public static let name = "Item.WeaponDamage"
+        }
+
         /// Attribute holding the ``Ability`` that the text was formatted from.
         public let ability: AbilityAttribute
 
@@ -644,6 +649,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the name of a variable in inline markup.
         public let variable: VariableAttribute
+
+        /// Attribute holding the ``Item/WeaponDamage`` that the text was formatted from.
+        public let weaponDamage: WeaponDamageAttribute
     }
 
     /// Attributes for text formatted from FifthEdition types and inline markup.
