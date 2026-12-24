@@ -39,7 +39,7 @@ struct KeyedDecodingContainerCopiesTests {
         var basicRules2024: Reference?
         var reprintedAs: Set<Reprint> = []
         var author: String?
-        var otherSources: Set<Source> = []
+        var otherSources: Set<Citation> = []
         var entries: [Entry] = []
         var hasFluff: Bool = false
         var copyOf: UID?
@@ -68,7 +68,7 @@ struct KeyedDecodingContainerCopiesTests {
             source = try container.decode(String.self, forKey: .source)
             page = try container.decodeIfPresent(Page.self, forKey: .page)
             author = try container.decodeIfPresent(String.self, forKey: .author)
-            otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources) ?? []
+            otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
             entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
             hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
             versions = try VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
