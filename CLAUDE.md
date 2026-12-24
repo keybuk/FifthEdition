@@ -488,7 +488,7 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   before that function. Stored properties are `private`, so every view has an explicit `init`.
 - Environment values use `@SwiftUI.Entry` (bare `@Entry` clashes with the `Entry` type).
 - Views that differ by edition are `ModernX` and `LegacyX`, with an entry-point `X(x:edition: Edition? = nil)` that
-  uses `inferredEdition` when `edition` is `nil`. Every view of the set takes `edition:`, even one that ignores it.
+  uses the content's own `edition` when it is `nil`. Every view of the set takes `edition:`, even one that ignores it.
   Previews: "Inferred (Modern)", "Inferred (Legacy)", "Modern (Forced)", "Legacy (Forced)".
 - Specialized building blocks are top-level internal views (`EntryList`, not `EntryView.List`), so they don't shadow
   SwiftUI's `List`, `Table` or `Image`.

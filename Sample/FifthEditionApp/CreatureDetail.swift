@@ -31,7 +31,7 @@ struct CreatureDetail: View {
 
     /// Color used for stat blocks by the books of the creature's edition.
     private var tint: Color {
-        switch creature.inferredEdition {
+        switch creature.edition {
         case .legacy: .legacyStatBlock
         case .modern: .statBlock
         }

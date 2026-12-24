@@ -51,7 +51,7 @@ public struct CreatureEntries: View {
     }
 
     public var body: some View {
-        switch edition ?? creature.inferredEdition {
+        switch edition ?? creature.edition {
         case .legacy: LegacyCreatureEntries(creature: creature)
         case .modern: ModernCreatureEntries(creature: creature)
         }

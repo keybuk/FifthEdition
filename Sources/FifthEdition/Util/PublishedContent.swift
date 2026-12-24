@@ -36,14 +36,18 @@ public protocol PublishedContent {
 
     /// Where the content is reprinted.
     var reprintedAs: Set<Reprint> { get set }
+
+    /// Edition of the rules this content belongs to.
+    var edition: Edition { get }
 }
 
 public extension PublishedContent {
-    /// Edition of the rules this content is inferred to belong to.
+    /// Edition of the rules this content belongs to.
     ///
-    /// Content that has been reprinted belongs to the ``Edition/legacy`` rules, and content that has not, including
-    /// the content that reprints it, to the ``Edition/modern`` rules.
-    var inferredEdition: Edition {
+    /// The edition is inferred for content that doesn't say. Content that has been reprinted belongs to the
+    /// ``Edition/legacy`` rules, and content that has not, including the content that reprints it, to the
+    /// ``Edition/modern`` rules.
+    var edition: Edition {
         if reprintedAs.isEmpty { .modern } else { .legacy }
     }
 }

@@ -48,7 +48,7 @@ public struct SpellStats: View {
     }
 
     public var body: some View {
-        switch edition ?? spell.inferredEdition {
+        switch edition ?? spell.edition {
         case .legacy: LegacySpellStats(spell: spell)
         case .modern: ModernSpellStats(spell: spell)
         }
