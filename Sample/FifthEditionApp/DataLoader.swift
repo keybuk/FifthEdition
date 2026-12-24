@@ -74,6 +74,13 @@ struct DataLoader {
             .groupedBySource(sources())
     }
 
+    /// Reads every feat.
+    /// - Returns: Feats grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func feats() async throws -> [SourceGroup<Feat>] {
+        try decode(Feats.self, at: Feats.jsonPath).feat.groupedBySource(sources())
+    }
+
     /// Reads the rules for every language.
     /// - Returns: Rules grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.

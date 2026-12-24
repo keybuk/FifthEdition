@@ -22,6 +22,9 @@
     "Every source with this content is hidden." : {
       "comment" : "Shown in place of a list when the source filter hides everything in it."
     },
+    "Feats" : {
+      "comment" : "Title of the list of feats, shown in the sidebar."
+    },
     "Filter Sources" : {
       "comment" : "Toolbar button that shows the sources whose content can be listed."
     },

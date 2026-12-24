@@ -25,6 +25,9 @@ final class Library {
     /// Rules for diseases, grouped by source.
     private(set) var diseases: [SourceGroup<Disease.Rules>] = []
 
+    /// Feats, grouped by source.
+    private(set) var feats: [SourceGroup<Feat>] = []
+
     /// Whether a directory is being read.
     private(set) var isLoading = false
 
@@ -51,8 +54,18 @@ final class Library {
 
     /// Whether nothing has been read.
     var isEmpty: Bool {
-        actions.isEmpty && conditions.isEmpty && creatures.isEmpty && diseases.isEmpty && languages.isEmpty
-            && rules.isEmpty && senses.isEmpty && skills.isEmpty && spells.isEmpty && statuses.isEmpty && tables.isEmpty
+        actions.isEmpty
+            && conditions.isEmpty
+            && creatures.isEmpty
+            && diseases.isEmpty
+            && feats.isEmpty
+            && languages.isEmpty
+            && rules.isEmpty
+            && senses.isEmpty
+            && skills.isEmpty
+            && spells.isEmpty
+            && statuses.isEmpty
+            && tables.isEmpty
     }
 
     /// Sources of the content, sorted by date of publication.
@@ -62,6 +75,7 @@ final class Library {
             conditions.map(\.source),
             creatures.map(\.source),
             diseases.map(\.source),
+            feats.map(\.source),
             languages.map(\.source),
             rules.map(\.source),
             senses.map(\.source),
@@ -99,6 +113,12 @@ final class Library {
             guard let rules = diseases.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
             else { return nil }
             return .disease(rules)
+
+        // {@feat alert|XPHB}
+        case .feat:
+            guard let feat = feats.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
+            else { return nil }
+            return .feat(feat)
 
         // {@language draconic|XPHB}
         case .language:
@@ -162,6 +182,7 @@ final class Library {
             conditions.searchResults(for: searchText, kind: .conditions),
             creatures.searchResults(for: searchText, kind: .creatures),
             diseases.searchResults(for: searchText, kind: .diseases),
+            feats.searchResults(for: searchText, kind: .feats),
             languages.searchResults(for: searchText, kind: .languages),
             rules.searchResults(for: searchText, kind: .rules),
             senses.searchResults(for: searchText, kind: .senses),
@@ -195,6 +216,7 @@ final class Library {
         async let conditions = loader.conditions()
         async let creatures = loader.creatures()
         async let diseases = loader.diseases()
+        async let feats = loader.feats()
         async let languages = loader.languages()
         async let rules = loader.rules()
         async let senses = loader.senses()
@@ -209,6 +231,7 @@ final class Library {
             conditions,
             creatures,
             diseases,
+            feats,
             languages,
             rules,
             senses,
@@ -222,6 +245,7 @@ final class Library {
             self.conditions,
             self.creatures,
             self.diseases,
+            self.feats,
             self.languages,
             self.rules,
             self.senses,

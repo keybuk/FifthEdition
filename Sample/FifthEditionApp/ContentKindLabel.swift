@@ -24,6 +24,7 @@ struct ContentKindLabel: View {
         case .conditions: Label("Conditions", systemImage: "bandage")
         case .creatures: Label("Creatures", systemImage: "pawprint")
         case .diseases: Label("Diseases", systemImage: "cross.vial")
+        case .feats: Label("Feats", systemImage: "star")
         case .languages: Label("Languages", systemImage: "character.book.closed")
         case .rules: Label("Rules", systemImage: "book.closed")
         case .senses: Label("Senses", systemImage: "eye")

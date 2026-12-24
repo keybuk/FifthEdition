@@ -19,6 +19,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Diseases.
     case diseases
 
+    /// Feats.
+    case feats
+
     /// Languages.
     case languages
 
