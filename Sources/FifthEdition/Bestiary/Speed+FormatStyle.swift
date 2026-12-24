@@ -10,13 +10,28 @@ import Foundation
 public extension Speed {
     /// Converts between ``Speed`` values and their textual representations.
     struct FormatStyle: Foundation.FormatStyle, Sendable {
+        /// How to write the unit.
+        public enum Unit: String, CaseIterable, Codable, Sendable {
+            /// Abbreviate the unit, as in stat blocks.
+            case abbreviated
+
+            /// Write the unit in full, as in the traits of a species.
+            case full
+        }
+
+        /// How to write the unit.
+        public var unit: Unit
+
         /// The locale of the format style.
         public var locale: Locale
 
         /// Creates a format style.
         ///
-        /// - Parameter locale: The locale of the format style.
-        public init(locale: Locale = .autoupdatingCurrent) {
+        /// - Parameters:
+        ///   - unit: How to write the unit.
+        ///   - locale: The locale of the format style.
+        public init(unit: Unit = .abbreviated, locale: Locale = .autoupdatingCurrent) {
+            self.unit = unit
             self.locale = locale
         }
 
@@ -50,11 +65,20 @@ public extension Speed.FormatStyle {
             var attributed: AttributedString
             switch value {
             case let .speed(speed, condition):
-                attributed = AttributedString(
-                    localized: "\(speed, format: .number.attributed) ft.",
-                    bundle: .module,
-                    locale: style.locale,
-                )
+                attributed = switch style.unit {
+                case .abbreviated:
+                    AttributedString(
+                        localized: "\(speed, format: .number.attributed) ft.",
+                        bundle: .module,
+                        locale: style.locale,
+                    )
+                case .full:
+                    AttributedString(
+                        localized: "\(speed, format: .number.attributed) feet",
+                        bundle: .module,
+                        locale: style.locale,
+                    )
+                }
 
                 if let condition {
                     attributed += " "
@@ -95,5 +119,13 @@ public extension FormatStyle where Self == Speed.FormatStyle {
     /// Returns a format style to format a speed.
     static var speed: Self {
         Self()
+    }
+
+    /// Returns a format style to format a speed.
+    ///
+    /// - Parameter unit: How to write the unit.
+    /// - Returns: Format style.
+    static func speed(unit: Speed.FormatStyle.Unit) -> Self {
+        Self(unit: unit)
     }
 }
