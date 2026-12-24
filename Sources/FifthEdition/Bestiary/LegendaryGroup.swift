@@ -55,6 +55,19 @@ public struct LegendaryGroup: Equatable, Hashable, Sendable {
     /// that was taken from the parent is.
     public var copyOf: UID?
 
+    /// Versions of the legendary group: one for each template that it is printed with.
+    ///
+    /// Each is a complete legendary group that ``LegendaryGroups`` decodes right after this one, with ``versionOf`` set
+    /// to its ``uid``. A legendary group decoded on its own holds the identities of the versions it writes, without
+    /// them.
+    public var versions: [UID] = []
+
+    /// Legendary group that this is a version of.
+    ///
+    /// Set on each of the ``versions`` that ``LegendaryGroups`` decodes. It isn't encoded: a version encodes complete,
+    /// as a legendary group of its own.
+    public var versionOf: UID?
+
     // MARK: Entry
 
     /// Actions that the creature can take in its lair, on initiative count 20.

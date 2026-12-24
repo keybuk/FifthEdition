@@ -20,11 +20,11 @@ extension LegendaryGroups: CopyDecodableContainer {
     ///   - decoder: Decoder to read data from.
     ///   - configuration: Content from other files that may be copied, or `nil` to leave out the copies whose parents
     ///     aren't in the container.
-    /// - Throws: ``UnresolvedCopiesError`` when `configuration` is not `nil` and lacks a parent, and `DecodingError`
-    ///   when the data is not valid, or a copy leads back to itself.
+    /// - Throws: ``UnresolvedCopiesError`` when `configuration` is not `nil` and lacks a parent or template, and
+    ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: CopyDecodingConfiguration<LegendaryGroup>?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        legendaryGroup = try container.decodeCopies(
+        legendaryGroup = try container.decodeCopiesAndVersions(
             LegendaryGroup.self,
             forKey: .legendaryGroup,
             configuration: configuration,

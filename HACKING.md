@@ -12,6 +12,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/backgrounds.json`: 1.3.15
  * `schema-template/bestiary/bestiary.json`: 1.21.69
  * `schema-template/bestiary/index.json`: 1.0.0
+ * `schema-template/bestiary/legendarygroups.json`: 1.2.4
  * `schema-template/bestiary/template.json`: 2.0.2
  * `schema-template/books.json`: 1.2.21
  * `schema-template/conditionsdiseases.json`: 1.2.13
