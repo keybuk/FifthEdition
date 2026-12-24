@@ -585,6 +585,25 @@ struct DataTests {
     }
 
     @Test
+    func `Decode character options`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: CharacterOptions.jsonPath)
+        let characterOptions = try Self.decode(CharacterOptions.self, at: url)
+        #expect(!characterOptions.characterOption.isEmpty)
+    }
+
+    @Test
+    func `Character option keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "charoption",
+            at: directory.appending(path: CharacterOptions.jsonPath),
+            for: CharacterOption.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
     func `Decode spell index`() throws {
         let spellIndexURL = try #require(Self.spellIndexURL)
         let index = try Self.decode(Index.self, at: spellIndexURL)

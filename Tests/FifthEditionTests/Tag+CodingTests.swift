@@ -50,6 +50,19 @@ struct AreaTagCodableTests {
     }
 }
 
+struct CharacterOptionOptionTypeCodableTests {
+    @Test(arguments: CharacterOption.OptionType.tags)
+    func `Tagged values`(value: CharacterOption.OptionType, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: value,
+            configuration: .tag,
+        )
+    }
+}
+
 struct DamageTagCodableTests {
     @Test(arguments: Damage.tags)
     func `Tagged damage types`(damage: Damage, tag: String) throws {
