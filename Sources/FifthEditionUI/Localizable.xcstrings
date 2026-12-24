@@ -361,6 +361,9 @@
     "Passive Perception %@" : {
       "comment" : "Value of the senses stat in a creature's stat block, for a creature that has no other senses. The argument is the formatted passive Perception score."
     },
+    "Prerequisite: %@" : {
+      "comment" : "What a character needs in order to choose a feat or other feature. The argument is the prerequisites."
+    },
     "Proficiency Bonus" : {
       "comment" : "Title of the proficiency bonus stat in a creature's legacy stat block."
     },
