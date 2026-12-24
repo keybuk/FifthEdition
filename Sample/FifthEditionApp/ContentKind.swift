@@ -43,6 +43,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Legendary groups.
     case legendaryGroups
 
+    /// Objects.
+    case objects
+
     /// Optional features.
     case optionalFeatures
 

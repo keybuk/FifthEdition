@@ -30,6 +30,7 @@ struct ContentBrowser: View {
         .items,
         .itemProperties,
         .itemMasteries,
+        .objects,
         .actions,
         .rules,
         .languages,
@@ -132,6 +133,8 @@ struct ContentBrowser: View {
             ContentList(groups: library.legendaryGroups, selection: $navigation.selection[.legendaryGroups]) {
                 ContentRow($0)
             }
+        case .content(.objects):
+            ContentList(groups: library.objects, selection: $navigation.selection[.objects]) { ContentRow($0) }
         case .content(.optionalFeatures):
             ContentList(groups: library.optionalFeatures, selection: $navigation.selection[.optionalFeatures]) {
                 ContentRow($0)
@@ -231,6 +234,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.legendaryGroups, selection: location?.uid) {
                 LegendaryGroupDetail(legendaryGroup: $0)
             }
+        case .objects:
+            ContentDetail(groups: library.objects, selection: location?.uid) { ObjectDetail(object: $0) }
         case .optionalFeatures:
             ContentDetail(groups: library.optionalFeatures, selection: location?.uid) {
                 OptionalFeatureDetail(feature: $0)

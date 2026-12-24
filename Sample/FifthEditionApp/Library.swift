@@ -55,6 +55,9 @@ final class Library {
     /// Legendary groups, grouped by source.
     private(set) var legendaryGroups: [SourceGroup<LegendaryGroup>] = []
 
+    /// Objects, grouped by source.
+    private(set) var objects: [SourceGroup<Object>] = []
+
     /// Optional features, grouped by source.
     private(set) var optionalFeatures: [SourceGroup<OptionalFeature>] = []
 
@@ -93,6 +96,7 @@ final class Library {
             && items.isEmpty
             && languages.isEmpty
             && legendaryGroups.isEmpty
+            && objects.isEmpty
             && optionalFeatures.isEmpty
             && rules.isEmpty
             && senses.isEmpty
@@ -118,6 +122,7 @@ final class Library {
             items.map(\.source),
             languages.map(\.source),
             legendaryGroups.map(\.source),
+            objects.map(\.source),
             optionalFeatures.map(\.source),
             rules.map(\.source),
             senses.map(\.source),
@@ -221,6 +226,12 @@ final class Library {
             else { return nil }
             return .creature(creature)
 
+        // {@object ballista|DMG}
+        case .object:
+            guard let object = objects.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
+            else { return nil }
+            return .object(object)
+
         // {@optfeature agonizing blast|XPHB}
         case .optionalfeature:
             guard let optionalFeature = optionalFeatures.lazy.flatMap(\.contents)
@@ -292,6 +303,7 @@ final class Library {
             items.searchResults(for: searchText, kind: .items),
             languages.searchResults(for: searchText, kind: .languages),
             legendaryGroups.searchResults(for: searchText, kind: .legendaryGroups),
+            objects.searchResults(for: searchText, kind: .objects),
             optionalFeatures.searchResults(for: searchText, kind: .optionalFeatures),
             rules.searchResults(for: searchText, kind: .rules),
             senses.searchResults(for: searchText, kind: .senses),
@@ -335,6 +347,7 @@ final class Library {
         async let items = loader.items()
         async let languages = loader.languages()
         async let legendaryGroups = loader.legendaryGroups()
+        async let objects = loader.objects()
         async let optionalFeatures = loader.optionalFeatures()
         async let rules = loader.rules()
         async let senses = loader.senses()
@@ -359,6 +372,7 @@ final class Library {
             items,
             languages,
             legendaryGroups,
+            objects,
             optionalFeatures,
             rules,
             senses,
@@ -382,6 +396,7 @@ final class Library {
             self.items,
             self.languages,
             self.legendaryGroups,
+            self.objects,
             self.optionalFeatures,
             self.rules,
             self.senses,

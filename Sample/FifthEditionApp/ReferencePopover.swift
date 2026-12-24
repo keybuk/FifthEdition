@@ -79,6 +79,7 @@ private struct ReferencePopoverModifier: ViewModifier {
                 opening: content,
                 label: LegendaryGroupDetail(legendaryGroup: legendaryGroup),
             )
+        case let .object(object): button(opening: content, label: ObjectDetail(object: object))
         case let .optionalFeature(feature): button(opening: content, label: OptionalFeatureDetail(feature: feature))
         case let .rule(rule): button(opening: content, label: RulesDetail(RulesEntry(rule)))
         case let .sense(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))

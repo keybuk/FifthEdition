@@ -45,6 +45,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Legendary group.
     case legendaryGroup(LegendaryGroup)
 
+    /// Object.
+    case object(Object)
+
     /// Optional feature.
     case optionalFeature(OptionalFeature)
 

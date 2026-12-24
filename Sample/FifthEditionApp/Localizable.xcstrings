@@ -64,6 +64,9 @@
     "No Sources Selected" : {
       "comment" : "Title shown in place of a list when the source filter hides everything in it."
     },
+    "Objects" : {
+      "comment" : "Title of the list of objects, shown in the sidebar."
+    },
     "OK" : {
       "comment" : "Button that dismisses an alert."
     },

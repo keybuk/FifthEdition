@@ -15,11 +15,15 @@ extension MarkupRoll {
     /// rolls in a stat block, which may need the values of the creature.
     var dice: Dice? {
         switch self {
+        // {@ability str 20}
+        case let .abilityCheck(_, score, _): AbilityModifier(score)?.dice
+
         // {@damage 8d6}, {@dice 1d4}
         case let .autoDice(.dice(dice), _), let .damage(.dice(dice), _, _), let .dice(.dice(dice), _): dice
 
-        // {@d20 -4}, {@hit 5}
-        case let .d20(.modifier(modifier), _), let .hit(.modifier(modifier), _): Dice(.d20, modifier: modifier)
+        // {@d20 -4}, {@hit 5}, {@initiative 2}, {@savingThrow str 5}, {@skillCheck animal_handling 5}
+        case let .d20(modifier, _), let .hit(modifier, _), let .initiative(modifier),
+             let .savingThrow(_, modifier, _), let .skillCheck(_, modifier, _): modifier.dice
 
         // {@scaledamage 8d6|3-9|1d6}, {@scaledice 5d8|2-9|1d8}
         case let .leveledDamage(dice), let .leveledDice(dice): dice.increment
@@ -29,5 +33,12 @@ extension MarkupRoll {
 
         default: nil
         }
+    }
+}
+
+private extension AbilityModifier {
+    /// Dice to roll with the modifier, or `nil` if its value isn't known.
+    var dice: Dice? {
+        if case let .modifier(value) = self { Dice(.d20, modifier: value) } else { nil }
     }
 }

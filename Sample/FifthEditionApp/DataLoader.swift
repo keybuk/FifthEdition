@@ -160,6 +160,13 @@ struct DataLoader {
         return try groups.groupedBySource(sources())
     }
 
+    /// Reads every object.
+    /// - Returns: Objects grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func objects() async throws -> [SourceGroup<Object>] {
+        try decode(Objects.self, at: Objects.jsonPath).object.groupedBySource(sources())
+    }
+
     /// Reads every optional feature.
     /// - Returns: Optional features grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
