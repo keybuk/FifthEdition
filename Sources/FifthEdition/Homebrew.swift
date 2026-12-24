@@ -39,6 +39,21 @@ public struct Homebrew: Equatable, Hashable, Sendable {
 
     /// List of rules for statuses.
     public var status: [Status.Rules] = []
+
+    /// List of rules for languages.
+    public var language: [Language.Rules] = []
+
+    /// List of tables.
+    public var table: [Table] = []
+
+    /// List of rules.
+    public var rule: [Rule] = []
+
+    /// List of rules for skills.
+    public var skill: [Skill.Rules] = []
+
+    /// List of rules for senses.
+    public var sense: [Sense.Rules] = []
 }
 
 public extension Homebrew {

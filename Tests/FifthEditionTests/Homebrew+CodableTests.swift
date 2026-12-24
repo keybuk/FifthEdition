@@ -383,6 +383,122 @@ struct HomebrewCodableTests {
             ),
         )
     }
+
+    @Test
+    func `Homebrew with languages, tables, and rules`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "language": [
+                    {
+                        "name": "Dunespeech",
+                        "source": "SandsOfDoom",
+                        "script": "Draconic"
+                    }
+                ],
+                "table": [
+                    {
+                        "name": "Desert Finds",
+                        "source": "SandsOfDoom",
+                        "rows": [
+                            [
+                                "A buried coin"
+                            ]
+                        ]
+                    }
+                ],
+                "variantrule": [
+                    {
+                        "name": "Heatstroke",
+                        "source": "SandsOfDoom",
+                        "entries": [
+                            "Travel by day costs a creature its strength."
+                        ]
+                    }
+                ],
+                "skill": [
+                    {
+                        "name": "Sandcraft",
+                        "source": "SandsOfDoom",
+                        "entries": [
+                            "Your Wisdom (Sandcraft) check tells firm ground from quicksand."
+                        ]
+                    }
+                ],
+                "sense": [
+                    {
+                        "name": "Sandsight",
+                        "source": "SandsOfDoom",
+                        "entries": [
+                            "A creature with sandsight sees through blowing sand."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                language: [
+                    Language.Rules(
+                        name: "Dunespeech",
+                        source: "SandsOfDoom",
+                        script: Script("Draconic"),
+                    ),
+                ],
+                table: [
+                    Table(
+                        name: "Desert Finds",
+                        source: "SandsOfDoom",
+                        content: .table(Entry.Table(rows: [.cells(["A buried coin"])])),
+                    ),
+                ],
+                rule: [
+                    Rule(
+                        name: "Heatstroke",
+                        source: "SandsOfDoom",
+                        entries: ["Travel by day costs a creature its strength."],
+                    ),
+                ],
+                skill: [
+                    Skill.Rules(
+                        name: "Sandcraft",
+                        source: "SandsOfDoom",
+                        entries: ["Your Wisdom (Sandcraft) check tells firm ground from quicksand."],
+                    ),
+                ],
+                sense: [
+                    Sense.Rules(
+                        name: "Sandsight",
+                        source: "SandsOfDoom",
+                        entries: ["A creature with sandsight sees through blowing sand."],
+                    ),
+                ],
+            ),
+        )
+    }
 }
 
 struct HomebrewMetaCodableTests {
