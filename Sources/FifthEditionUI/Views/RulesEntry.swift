@@ -8,7 +8,8 @@
 import FifthEdition
 import SwiftUI
 
-/// View displaying a rule, or the rules for an action, condition, disease, language, sense, skill, or status.
+/// View displaying a rule, or the rules for an action, condition, disease, language, sense, skill, status, or the
+/// property or mastery property of an item.
 ///
 /// A ``RulesEntry`` view displays the name of what the rules are for, followed by the rules text. Rules for a skill
 /// also have the ability used for its checks beneath the name, rules for a disease its type when it has one, and rules
@@ -78,6 +79,35 @@ public struct RulesEntry: View {
         depth = .inline
         entries = rules.entries
         extraStat = if let type = rules.type { .diseaseType(type) } else { nil }
+        followUp = nil
+        language = nil
+        name = rules.name
+    }
+
+    /// Creates a view of the rules for a mastery property.
+    /// - Parameter rules: Rules to display.
+    public init(_ rules: ItemMastery.Rules) {
+        depth = .inline
+        entries = rules.entries
+        extraStat = nil
+        followUp = nil
+        language = nil
+        name = rules.name
+    }
+
+    /// Creates a view of the rules for a property of an item.
+    /// - Parameter rules: Rules to display.
+    public init(_ rules: ItemProperty.Rules) {
+        depth = .inline
+        // The text has the name as its heading, which is already displayed above it.
+        entries = if case let .entries(value) = rules.entries.first, rules.entries.count == 1,
+                     value.name == rules.name
+        {
+            value.entries
+        } else {
+            rules.entries
+        }
+        extraStat = nil
         followUp = nil
         language = nil
         name = rules.name
@@ -304,6 +334,39 @@ private extension RulesEntry {
         type: .magicalContagion,
         entries: [
             "While infected, the creature has the {@condition Poisoned|XPHB} condition and giggles.",
+        ],
+    )
+
+    ScrollView {
+        RulesEntry(rules)
+            .tint(.statBlock)
+            .padding()
+    }
+}
+
+#Preview("Item Mastery") {
+    let rules = ItemMastery.Rules(
+        name: "Graze",
+        source: "XPHB",
+        entries: ["If your attack roll with this weapon misses a creature, you can deal damage to that creature."],
+    )
+
+    ScrollView {
+        RulesEntry(rules)
+            .tint(.statBlock)
+            .padding()
+    }
+}
+
+#Preview("Item Property") {
+    let rules = ItemProperty.Rules(
+        name: "Reach",
+        source: "XPHB",
+        property: .reach,
+        entries: [
+            .entries(.init(name: "Reach", entries: [
+                "A Reach weapon adds 5 feet to your reach when you attack with it.",
+            ])),
         ],
     )
 
