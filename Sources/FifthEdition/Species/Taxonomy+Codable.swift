@@ -16,13 +16,15 @@ extension Taxonomy {
 }
 
 extension Taxonomy: CopyDecodableContainer {
-    /// Decodes a container, resolving copies with parents from the container and the configuration.
+    /// Decodes species, each followed by its versions, resolving copies with parents from the container and the
+    /// configuration.
     /// - Parameters:
     ///   - decoder: Decoder to read data from.
-    ///   - configuration: Content from other files that may be copied, or `nil` to leave out the copies whose parents
-    ///     aren't in the container.
-    /// - Throws: ``UnresolvedCopiesError`` when `configuration` is not `nil` and lacks a parent, and `DecodingError`
-    ///   when the data is not valid, or a copy leads back to itself.
+    ///   - configuration: Content from other files that may be copied, and species that subspecies may belong to, or
+    ///     `nil` to leave out the copies whose parents aren't in the container, and the versions of subspecies whose
+    ///     species isn't.
+    /// - Throws: ``UnresolvedCopiesError`` when `configuration` is not `nil` and lacks a parent or species, and
+    ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         species = try container.decodeCopiesAndVersions(
@@ -30,11 +32,36 @@ extension Taxonomy: CopyDecodableContainer {
             forKey: .species,
             configuration: configuration?.species,
         )
-        subspecies = try container.decodeCopies(
+        let copies = try container.decodeCopyElements(
             Subspecies.self,
             forKey: .subspecies,
             configuration: configuration?.subspecies,
         )
+        subspecies = copies.elements.map(\.content)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
+
+        // A version of a subspecies changes the traits of its species as well as its own, so it starts from both.
+        var unresolved = copies.unresolved
+        let speciesByUID = species.reduce(into: configuration?.species.parents ?? [:]) { $0[$1.uid] = $1 }
+        for (subspecies, decoder) in copies.elements where !subspecies.versions.isEmpty {
+            guard let species = speciesByUID[subspecies.species] else {
+                unresolved.uids.insert(subspecies.species)
+                continue
+            }
+
+            let versions = try species.merging(subspecies).decodeVersions(
+                from: decoder,
+                templates: [:],
+                unresolved: &unresolved,
+            )
+            self.species += versions.map { version in
+                var version = version
+                version.versionOf = subspecies.uid
+                return version
+            }
+        }
+        if configuration != nil, unresolved != UnresolvedCopiesError() {
+            throw unresolved
+        }
     }
 }

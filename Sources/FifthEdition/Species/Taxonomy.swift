@@ -31,7 +31,7 @@ import MemberwiseInit
 ///
 /// ## Versions
 /// A species may have versions, such as a dragonborn of each color. Each is a complete species, and follows the species
-/// that it is a version of.
+/// that it is a version of. The versions of a subspecies are complete species too, which come after all of the others.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Taxonomy: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.

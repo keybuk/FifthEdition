@@ -54,7 +54,7 @@ extension Subspecies: Codable {
         case age
         case hasFluff
         case hasFluffImages
-        // TODO: _versions.
+        case versions = "_versions"
         case srd
         case srd52
         case basicRules
@@ -178,6 +178,7 @@ extension Subspecies: Codable {
         age = try container.decodeIfPresent(Species.Age.self, forKey: .age)
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
+        versions = try VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)

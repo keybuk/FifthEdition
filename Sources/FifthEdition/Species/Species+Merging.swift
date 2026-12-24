@@ -43,6 +43,7 @@ public extension Species {
             reprintedAs: subspecies.reprintedAs,
             edition: subspecies.edition,
             copyOf: subspecies.copyOf,
+            versions: subspecies.versions,
             types: subspecies.types ?? types,
             sizes: subspecies.sizes ?? sizes,
             // Text that describes the size of the species would be wrong beside another size.
