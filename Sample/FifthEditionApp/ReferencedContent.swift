@@ -12,6 +12,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Rules for an action.
     case action(Action.Rules)
 
+    /// Background.
+    case background(Background)
+
     /// Character option.
     case characterOption(CharacterOption)
 

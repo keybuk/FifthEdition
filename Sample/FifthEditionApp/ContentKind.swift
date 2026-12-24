@@ -10,6 +10,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Actions.
     case actions
 
+    /// Backgrounds.
+    case backgrounds
+
     /// Character options.
     case characterOptions
 

@@ -20,6 +20,13 @@ struct DataLoader {
         try decode(Actions.self, at: Actions.jsonPath).action.groupedBySource(sources())
     }
 
+    /// Reads every background.
+    /// - Returns: Backgrounds grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func backgrounds() async throws -> [SourceGroup<Background>] {
+        try decode(Backgrounds.self, at: Backgrounds.jsonPath).background.groupedBySource(sources())
+    }
+
     /// Reads every character option.
     /// - Returns: Character options grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
