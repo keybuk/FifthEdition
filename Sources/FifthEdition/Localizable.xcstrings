@@ -534,6 +534,9 @@
     "Attack:" : {
       "comment" : "Label at the start of an attack in a 2014 stat block when the kind of attack isn't given, from {@atk} markup."
     },
+    "Attunement Optional" : {
+      "comment" : "Shown for an item that has more magic for a character who attunes to it."
+    },
     "bonus action" : {
       "comment" : "A bonus action as the time taken to activate something, in lowercase."
     },
@@ -795,6 +798,12 @@
           }
         }
       }
+    },
+    "Requires Attunement" : {
+      "comment" : "Shown for an item that a character must attune to before using its magic."
+    },
+    "Requires Attunement %@" : {
+      "comment" : "Shown for an item that only some characters can attune to. The argument is which, such as “by a wizard”."
     },
     "Response—" : {
       "comment" : "Label for a creature's response to a trigger, followed by a dash, from {@actResponse d} markup."

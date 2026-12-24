@@ -246,6 +246,11 @@ public extension AttributeScopes {
             public static let name = "MarkupHomebrew"
         }
 
+        public enum ItemAttunementAttribute: AttributedStringKey {
+            public typealias Value = Item.Attunement
+            public static let name = "Item.Attunement"
+        }
+
         public enum ItemClassificationAttribute: AttributedStringKey {
             public typealias Value = Item.Classification
             public static let name = "Item.Classification"
@@ -507,6 +512,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``MarkupHomebrew`` given by inline markup.
         public let homebrew: HomebrewAttribute
+
+        /// Attribute holding the ``Item/Attunement`` that the text was formatted from.
+        public let itemAttunement: ItemAttunementAttribute
 
         /// Attribute holding the ``Item/Classification`` that the text was formatted from.
         public let itemClassification: ItemClassificationAttribute
