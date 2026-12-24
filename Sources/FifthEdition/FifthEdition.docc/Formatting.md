@@ -5,8 +5,7 @@ Turn values into the text of a stat block, as plain or attributed strings, and d
 ## Overview
 
 The types in FifthEdition hold what a source book means, rather than the text it prints. A creature's speeds are a
-``Creature/Speeds``, and its hit points a ``HitPoints``. Getting from there to a line of a stat block takes up to three
-steps:
+``Speeds``, and its hit points a ``HitPoints``. Getting from there to a line of a stat block takes up to three steps:
 
 1. A format style turns the value into text, as a string or an attributed string.
 2. Interpolation joins the text of several values into a line.
@@ -24,7 +23,7 @@ let hitPoints: HitPoints = "19d12 + 133"
 hitPoints.formatted()
 // "256 (19d12 + 133)"
 
-let speeds: Creature.Speeds = [.walk: [40], .climb: [40], .fly: [80]]
+let speeds: Speeds = [.walk: [40], .climb: [40], .fly: [80]]
 speeds.formatted(.speeds(case: .capitalized))
 // "40 ft., Climb 40 ft., Fly 80 ft."
 
