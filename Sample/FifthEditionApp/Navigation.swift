@@ -96,6 +96,7 @@ final class Navigation {
         case let .condition(rules): ContentLocation(kind: .conditions, uid: rules.uid)
         case let .creature(creature): ContentLocation(kind: .creatures, uid: creature.uid)
         case let .disease(rules): ContentLocation(kind: .diseases, uid: rules.uid)
+        case let .feat(feat): ContentLocation(kind: .feats, uid: feat.uid)
         case let .language(rules): ContentLocation(kind: .languages, uid: rules.uid)
         case let .rule(rule): ContentLocation(kind: .rules, uid: rule.uid)
         case let .sense(rules): ContentLocation(kind: .senses, uid: rules.uid)

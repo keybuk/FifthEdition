@@ -21,6 +21,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Rules for a disease.
     case disease(Disease.Rules)
 
+    /// Feat.
+    case feat(Feat)
+
     /// Rules for a language.
     case language(Language.Rules)
 

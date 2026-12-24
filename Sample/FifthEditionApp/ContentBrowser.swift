@@ -21,6 +21,7 @@ struct ContentBrowser: View {
     /// Kinds of content, in the order they are shown in the sidebar.
     private static let kinds: [ContentKind] = [
         .creatures,
+        .feats,
         .actions,
         .rules,
         .languages,
@@ -99,6 +100,8 @@ struct ContentBrowser: View {
             ContentList(groups: library.creatures, selection: $navigation.selection[.creatures]) { CreatureRow($0) }
         case .content(.diseases):
             ContentList(groups: library.diseases, selection: $navigation.selection[.diseases]) { ContentRow($0) }
+        case .content(.feats):
+            ContentList(groups: library.feats, selection: $navigation.selection[.feats]) { ContentRow($0) }
         case .content(.languages):
             ContentList(groups: library.languages, selection: $navigation.selection[.languages]) { ContentRow($0) }
         case .content(.rules):
@@ -174,6 +177,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.creatures, selection: location?.uid) { CreatureDetail(creature: $0) }
         case .diseases:
             ContentDetail(groups: library.diseases, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+        case .feats:
+            ContentDetail(groups: library.feats, selection: location?.uid) { FeatDetail(feat: $0) }
         case .languages:
             ContentDetail(groups: library.languages, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .rules:
