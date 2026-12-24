@@ -302,6 +302,9 @@
     "Gear" : {
       "comment" : "Title of the gear stat in a creature's stat block."
     },
+    "Haunt Bonus:" : {
+      "comment" : "Title of the line that shows the bonus of a haunted trap."
+    },
     "Hit Points" : {
       "comment" : "Title of the hit points stat in a creature's legacy stat block."
     },
@@ -434,6 +437,9 @@
     },
     "Traits" : {
       "comment" : "The heading of the traits in a creature's stat block."
+    },
+    "Trigger:" : {
+      "comment" : "Title of the line that shows what sets off a trap."
     },
     "Typical Speakers:" : {
       "comment" : "Title of the stat of a language giving those who typically speak it."
