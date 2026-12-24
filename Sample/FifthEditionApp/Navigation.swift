@@ -8,83 +8,121 @@
 import FifthEdition
 import Observation
 
-/// What a window is displaying.
+/// What a window is displaying, and has displayed.
 @MainActor
 @Observable
 final class Navigation {
-    /// Identity of the action selected.
-    var action: UID?
+    /// Selections that can be gone back to, with the most recent last.
+    private var backSelections: [ContentSelection] = []
 
-    /// Identity of the condition selected.
-    var condition: UID?
+    /// What is selected, without a change to it being added to the history.
+    private var currentSelection = ContentSelection()
 
-    /// Identity of the creature selected.
-    var creature: UID?
+    /// Selections that can be gone forward to, with the next last.
+    private var forwardSelections: [ContentSelection] = []
 
-    /// Identity of the disease selected.
-    var disease: UID?
+    /// Identifiers of the sources whose content isn't listed.
+    var hiddenSources: Set<String> = []
 
-    /// Kind of content selected, or `nil` when none is.
-    var kind: ContentKind? = .creatures
+    /// Text that the names of the search results contain, or an empty string when there is no search.
+    ///
+    /// Changing this shows the search results, and clearing it returns to the content of a kind.
+    var searchText = "" {
+        didSet {
+            guard searchText != oldValue else { return }
+            if searchText.isEmpty { selection.stopSearching() } else { selection.startSearching() }
+        }
+    }
 
-    /// Identity of the language selected.
-    var language: UID?
+    /// Whether there is content to go back to.
+    var canGoBack: Bool {
+        !backSelections.isEmpty
+    }
 
-    /// Identity of the rule selected.
-    var rule: UID?
+    /// Whether there is content to go forward to.
+    var canGoForward: Bool {
+        !forwardSelections.isEmpty
+    }
 
-    /// Identity of the sense selected.
-    var sense: UID?
+    /// What is selected.
+    ///
+    /// Displaying other content by changing this allows going back to the content it replaces.
+    var selection: ContentSelection {
+        get {
+            currentSelection
+        }
+        set {
+            let location = newValue.location
+            if currentSelection.location == nil, location != nil, location == backSelections.last?.location {
+                // Going back to the list that content was selected in displays the same content, not other content.
+                backSelections.removeLast()
+            } else if location != currentSelection.location {
+                if currentSelection.location != nil {
+                    backSelections.append(currentSelection)
+                }
 
-    /// Identity of the skill selected.
-    var skill: UID?
+                // A list with nothing selected isn't content, so looking at one doesn't lose the way forward.
+                if location != nil {
+                    forwardSelections = []
+                }
+            }
+            currentSelection = newValue
+        }
+    }
 
-    /// Identity of the spell selected.
-    var spell: UID?
+    /// Displays the content that was displayed before this.
+    func goBack() {
+        guard let selection = backSelections.popLast() else { return }
+        if currentSelection.location != nil {
+            forwardSelections.append(currentSelection)
+        }
+        restore(selection)
+    }
 
-    /// Identity of the status selected.
-    var status: UID?
+    /// Displays the content that was displayed before going back.
+    func goForward() {
+        guard let selection = forwardSelections.popLast() else { return }
+        if currentSelection.location != nil {
+            backSelections.append(currentSelection)
+        }
+        restore(selection)
+    }
 
-    /// Identity of the table selected.
-    var table: UID?
-
-    /// Displays content in the list for its kind.
+    /// Displays content in the search results while they are shown, or otherwise in the list for its kind.
     /// - Parameter content: Content to display.
     func open(_ content: ReferencedContent) {
-        switch content {
-        case let .action(rules):
-            action = rules.uid
-            kind = .actions
-        case let .condition(rules):
-            condition = rules.uid
-            kind = .conditions
-        case let .creature(creature):
-            self.creature = creature.uid
-            kind = .creatures
-        case let .disease(rules):
-            disease = rules.uid
-            kind = .diseases
-        case let .language(rules):
-            language = rules.uid
-            kind = .languages
-        case let .rule(rule):
-            self.rule = rule.uid
-            kind = .rules
-        case let .sense(rules):
-            sense = rules.uid
-            kind = .senses
-        case let .skill(rules):
-            skill = rules.uid
-            kind = .skills
-        case let .spell(spell):
-            self.spell = spell.uid
-            kind = .spells
-        case let .status(rules):
-            status = rules.uid
-            kind = .statuses
-        case let .table(table):
-            self.table = table.uid
-            kind = .tables
+        let location = switch content {
+        case let .action(rules): ContentLocation(kind: .actions, uid: rules.uid)
+        case let .condition(rules): ContentLocation(kind: .conditions, uid: rules.uid)
+        case let .creature(creature): ContentLocation(kind: .creatures, uid: creature.uid)
+        case let .disease(rules): ContentLocation(kind: .diseases, uid: rules.uid)
+        case let .language(rules): ContentLocation(kind: .languages, uid: rules.uid)
+        case let .rule(rule): ContentLocation(kind: .rules, uid: rule.uid)
+        case let .sense(rules): ContentLocation(kind: .senses, uid: rules.uid)
+        case let .skill(rules): ContentLocation(kind: .skills, uid: rules.uid)
+        case let .spell(spell): ContentLocation(kind: .spells, uid: spell.uid)
+        case let .status(rules): ContentLocation(kind: .statuses, uid: rules.uid)
+        case let .table(table): ContentLocation(kind: .tables, uid: table.uid)
+        }
+
+        if selection.isShowingSearchResults {
+            selection.searchResult = location
+        } else {
+            selection.open(location)
+        }
+    }
+
+    /// Displays the content of an earlier selection, in the list that it was selected in.
+    ///
+    /// Content selected in the search results is displayed in the list for its kind when there is no longer a search.
+    /// - Parameter selection: Selection to return to.
+    private func restore(_ selection: ContentSelection) {
+        guard let location = selection.location else { return }
+        if selection.isShowingSearchResults, !searchText.isEmpty {
+            currentSelection.searchResult = location
+            currentSelection.sidebarItem = .searchResults
+        } else {
+            currentSelection.open(location)
         }
     }
 }

@@ -9,6 +9,8 @@ import FifthEditionUI
 import SwiftUI
 
 /// View displaying the kinds of content, a list of the content of the kind selected, and the content selected in it.
+///
+/// While there is a search, its results are another item beside the kinds, with a list of content of any kind.
 struct ContentBrowser: View {
     /// Content to display.
     @Environment(Library.self) private var library
@@ -16,109 +18,176 @@ struct ContentBrowser: View {
     /// What the window is displaying.
     @Environment(Navigation.self) private var navigation
 
+    /// Kinds of content, in the order they are shown in the sidebar.
+    private static let kinds: [ContentKind] = [
+        .creatures,
+        .actions,
+        .rules,
+        .languages,
+        .conditions,
+        .diseases,
+        .statuses,
+        .senses,
+        .skills,
+        .spells,
+        .tables,
+    ]
+
+    /// Whether the sources to list are being chosen.
+    @State private var isFiltering = false
+
     /// Creates a view of the content in the library.
     init() {}
 
     var body: some View {
+        @Bindable var navigation = navigation
+
         NavigationSplitView {
             sidebar
+                #if os(macOS)
+                // The default width truncates "Search Results". Setting one on iPad would narrow the list in portrait.
+                .navigationSplitViewColumnWidth(min: 180, ideal: 200)
+                #endif
         } content: {
             list
                 .navigationSplitViewColumnWidth(min: 200, ideal: 280)
+                .searchable(text: $navigation.searchText)
+                .searchPresentationToolbarBehavior(.avoidHidingContent)
+                .toolbar {
+                    ToolbarItem {
+                        filterButton
+                    }
+                }
         } detail: {
             detail
+                .toolbar {
+                    ToolbarItemGroup {
+                        historyButtons
+                    }
+                }
         }
     }
 
-    /// Kinds of content.
+    /// Kinds of content, and the search results while there is a search.
     private var sidebar: some View {
         @Bindable var navigation = navigation
 
-        return List(selection: $navigation.kind) {
-            Label("Creatures", systemImage: "pawprint")
-                .tag(ContentKind.creatures)
-            Label("Actions", systemImage: "figure.run")
-                .tag(ContentKind.actions)
-            Label("Rules", systemImage: "book.closed")
-                .tag(ContentKind.rules)
-            Label("Languages", systemImage: "character.book.closed")
-                .tag(ContentKind.languages)
-            Label("Conditions", systemImage: "bandage")
-                .tag(ContentKind.conditions)
-            Label("Diseases", systemImage: "cross.vial")
-                .tag(ContentKind.diseases)
-            Label("Statuses", systemImage: "heart.text.square")
-                .tag(ContentKind.statuses)
-            Label("Senses", systemImage: "eye")
-                .tag(ContentKind.senses)
-            Label("Skills", systemImage: "dice")
-                .tag(ContentKind.skills)
-            Label("Spells", systemImage: "wand.and.stars")
-                .tag(ContentKind.spells)
-            Label("Tables", systemImage: "tablecells")
-                .tag(ContentKind.tables)
+        return List(selection: $navigation.selection.sidebarItem) {
+            if !navigation.searchText.isEmpty {
+                Label("Search Results", systemImage: "magnifyingglass")
+                    .tag(SidebarItem.searchResults)
+            }
+
+            ForEach(Self.kinds, id: \.self) { kind in
+                ContentKindLabel(kind)
+                    .tag(SidebarItem.content(kind))
+            }
         }
     }
 
-    /// List of the content of the kind selected.
+    /// List of the content of the kind selected, or of the search results.
     @ViewBuilder
     private var list: some View {
         @Bindable var navigation = navigation
 
-        switch navigation.kind {
-        case .actions:
-            ContentList(groups: library.actions, selection: $navigation.action) { ContentRow($0) }
-        case .conditions:
-            ContentList(groups: library.conditions, selection: $navigation.condition) { ContentRow($0) }
-        case .creatures:
-            ContentList(groups: library.creatures, selection: $navigation.creature) { CreatureRow($0) }
-        case .diseases:
-            ContentList(groups: library.diseases, selection: $navigation.disease) { ContentRow($0) }
-        case .languages:
-            ContentList(groups: library.languages, selection: $navigation.language) { ContentRow($0) }
-        case .rules:
-            ContentList(groups: library.rules, selection: $navigation.rule) { ContentRow($0) }
-        case .senses:
-            ContentList(groups: library.senses, selection: $navigation.sense) { ContentRow($0) }
-        case .skills:
-            ContentList(groups: library.skills, selection: $navigation.skill) { ContentRow($0) }
-        case .spells:
-            ContentList(groups: library.spells, selection: $navigation.spell) { ContentRow($0) }
-        case .statuses:
-            ContentList(groups: library.statuses, selection: $navigation.status) { ContentRow($0) }
-        case .tables:
-            ContentList(groups: library.tables, selection: $navigation.table) { ContentRow($0) }
+        switch navigation.selection.sidebarItem {
+        case .content(.actions):
+            ContentList(groups: library.actions, selection: $navigation.selection[.actions]) { ContentRow($0) }
+        case .content(.conditions):
+            ContentList(groups: library.conditions, selection: $navigation.selection[.conditions]) { ContentRow($0) }
+        case .content(.creatures):
+            ContentList(groups: library.creatures, selection: $navigation.selection[.creatures]) { CreatureRow($0) }
+        case .content(.diseases):
+            ContentList(groups: library.diseases, selection: $navigation.selection[.diseases]) { ContentRow($0) }
+        case .content(.languages):
+            ContentList(groups: library.languages, selection: $navigation.selection[.languages]) { ContentRow($0) }
+        case .content(.rules):
+            ContentList(groups: library.rules, selection: $navigation.selection[.rules]) { ContentRow($0) }
+        case .content(.senses):
+            ContentList(groups: library.senses, selection: $navigation.selection[.senses]) { ContentRow($0) }
+        case .content(.skills):
+            ContentList(groups: library.skills, selection: $navigation.selection[.skills]) { ContentRow($0) }
+        case .content(.spells):
+            ContentList(groups: library.spells, selection: $navigation.selection[.spells]) { ContentRow($0) }
+        case .content(.statuses):
+            ContentList(groups: library.statuses, selection: $navigation.selection[.statuses]) { ContentRow($0) }
+        case .content(.tables):
+            ContentList(groups: library.tables, selection: $navigation.selection[.tables]) { ContentRow($0) }
+        case .searchResults:
+            ContentList(
+                groups: library.searchResults(for: navigation.searchText),
+                id: \.id,
+                selection: $navigation.selection.searchResult,
+            ) { SearchResultRow($0) }
         case nil:
             EmptyView()
         }
     }
 
+    /// Button that shows the sources whose content can be listed.
+    private var filterButton: some View {
+        @Bindable var navigation = navigation
+
+        return Button {
+            isFiltering = true
+        } label: {
+            Label(
+                "Filter Sources",
+                systemImage: navigation.hiddenSources.isEmpty
+                    ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill",
+            )
+        }
+        .popover(isPresented: $isFiltering) {
+            SourceFilter(sources: library.sources, hiddenSources: $navigation.hiddenSources)
+                .frame(idealWidth: 320, idealHeight: 480)
+                .presentationCompactAdaptation(.popover)
+        }
+    }
+
+    /// Buttons that go back and forward through the content that has been displayed.
+    @ViewBuilder
+    private var historyButtons: some View {
+        Button("Back", systemImage: "chevron.backward") {
+            navigation.goBack()
+        }
+        .keyboardShortcut("[")
+        .disabled(!navigation.canGoBack)
+
+        Button("Forward", systemImage: "chevron.forward") {
+            navigation.goForward()
+        }
+        .keyboardShortcut("]")
+        .disabled(!navigation.canGoForward)
+    }
+
     /// Content selected in the list.
     @ViewBuilder
     private var detail: some View {
-        switch navigation.kind {
+        let location = navigation.selection.location
+
+        switch location?.kind {
         case .actions:
-            ContentDetail(groups: library.actions, selection: navigation.action) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.actions, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .conditions:
-            ContentDetail(groups: library.conditions, selection: navigation.condition) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.conditions, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .creatures:
-            ContentDetail(groups: library.creatures, selection: navigation.creature) { CreatureDetail(creature: $0) }
+            ContentDetail(groups: library.creatures, selection: location?.uid) { CreatureDetail(creature: $0) }
         case .diseases:
-            ContentDetail(groups: library.diseases, selection: navigation.disease) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.diseases, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .languages:
-            ContentDetail(groups: library.languages, selection: navigation.language) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.languages, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .rules:
-            ContentDetail(groups: library.rules, selection: navigation.rule) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.rules, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .senses:
-            ContentDetail(groups: library.senses, selection: navigation.sense) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.senses, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .skills:
-            ContentDetail(groups: library.skills, selection: navigation.skill) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.skills, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .spells:
-            ContentDetail(groups: library.spells, selection: navigation.spell) { SpellDetail(spell: $0) }
+            ContentDetail(groups: library.spells, selection: location?.uid) { SpellDetail(spell: $0) }
         case .statuses:
-            ContentDetail(groups: library.statuses, selection: navigation.status) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.statuses, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .tables:
-            ContentDetail(groups: library.tables, selection: navigation.table) { TableDetail(table: $0) }
+            ContentDetail(groups: library.tables, selection: location?.uid) { TableDetail(table: $0) }
         case nil:
             ContentUnavailableView("No Selection", systemImage: "book")
         }

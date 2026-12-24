@@ -7,6 +7,9 @@
     "Actions" : {
       "comment" : "Title of the list of actions, shown in the sidebar."
     },
+    "Back" : {
+      "comment" : "Toolbar button that displays the content that was displayed before."
+    },
     "Conditions" : {
       "comment" : "Title of the list of conditions, shown in the sidebar."
     },
@@ -15,6 +18,18 @@
     },
     "Diseases" : {
       "comment" : "Title of the list of diseases, shown in the sidebar."
+    },
+    "Every source with this content is hidden." : {
+      "comment" : "Shown in place of a list when the source filter hides everything in it."
+    },
+    "Filter Sources" : {
+      "comment" : "Toolbar button that shows the sources whose content can be listed."
+    },
+    "Forward" : {
+      "comment" : "Toolbar button that displays the content that was displayed before going back."
+    },
+    "Hide All" : {
+      "comment" : "Button that hides the content of every source."
     },
     "Languages" : {
       "comment" : "Title of the list of languages, shown in the sidebar."
@@ -27,6 +42,9 @@
     },
     "No Selection" : {
       "comment" : "Shown beside a list when nothing in it is selected."
+    },
+    "No Sources Selected" : {
+      "comment" : "Title shown in place of a list when the source filter hides everything in it."
     },
     "OK" : {
       "comment" : "Button that dismisses an alert."
@@ -42,6 +60,12 @@
     },
     "Rules" : {
       "comment" : "Title of the list of rules, shown in the sidebar."
+    },
+    "Search Results" : {
+      "comment" : "Title of the list of content that matches a search, shown in the sidebar while there is a search."
+    },
+    "Select All" : {
+      "comment" : "Button that lists the content of every source."
     },
     "Senses" : {
       "comment" : "Title of the list of senses, shown in the sidebar."

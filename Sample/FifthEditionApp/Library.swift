@@ -55,6 +55,24 @@ final class Library {
             && rules.isEmpty && senses.isEmpty && skills.isEmpty && spells.isEmpty && statuses.isEmpty && tables.isEmpty
     }
 
+    /// Sources of the content, sorted by date of publication.
+    var sources: [Source] {
+        let sources: [[Source]] = [
+            actions.map(\.source),
+            conditions.map(\.source),
+            creatures.map(\.source),
+            diseases.map(\.source),
+            languages.map(\.source),
+            rules.map(\.source),
+            senses.map(\.source),
+            skills.map(\.source),
+            spells.map(\.source),
+            statuses.map(\.source),
+            tables.map(\.source),
+        ]
+        return Set(sources.joined()).sorted()
+    }
+
     /// Returns the content that a reference in markup refers to.
     ///
     /// Each kind of content has a source that a reference to it means when it doesn't give one.
@@ -135,6 +153,26 @@ final class Library {
         }
     }
 
+    /// Returns the content of any kind whose name contains text.
+    /// - Parameter searchText: Text to search for.
+    /// - Returns: Content grouped by source.
+    func searchResults(for searchText: String) -> [SourceGroup<SearchResult>] {
+        let results: [[SourceGroup<SearchResult>]] = [
+            actions.searchResults(for: searchText, kind: .actions),
+            conditions.searchResults(for: searchText, kind: .conditions),
+            creatures.searchResults(for: searchText, kind: .creatures),
+            diseases.searchResults(for: searchText, kind: .diseases),
+            languages.searchResults(for: searchText, kind: .languages),
+            rules.searchResults(for: searchText, kind: .rules),
+            senses.searchResults(for: searchText, kind: .senses),
+            skills.searchResults(for: searchText, kind: .skills),
+            spells.searchResults(for: searchText, kind: .spells),
+            statuses.searchResults(for: searchText, kind: .statuses),
+            tables.searchResults(for: searchText, kind: .tables),
+        ]
+        return results.joined().mergedBySource()
+    }
+
     /// Replaces the content with that of a 5etools source directory.
     ///
     /// The content is left as it was if the directory can't be read.
@@ -204,5 +242,24 @@ private extension Sequence where Element: PublishedContent {
     func first(named name: String, source: String) -> Element? {
         let uid = UID(name, source: source)
         return first { $0.uid == uid }
+    }
+}
+
+private extension Sequence {
+    /// Returns the content whose name contains text.
+    /// - Parameters:
+    ///   - searchText: Text to search for.
+    ///   - kind: Kind of the content.
+    /// - Returns: Groups that have matching content.
+    func searchResults<Content: PublishedContent & Sendable>(
+        for searchText: String,
+        kind: ContentKind,
+    ) -> [SourceGroup<SearchResult>] where Element == SourceGroup<Content> {
+        compactMap { group in
+            let results = group.contents
+                .filter { $0.name.localizedStandardContains(searchText) }
+                .map { SearchResult(content: $0, kind: kind) }
+            return if results.isEmpty { nil } else { SourceGroup(contents: results, source: group.source) }
+        }
     }
 }

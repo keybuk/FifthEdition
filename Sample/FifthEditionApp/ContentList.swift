@@ -9,40 +9,71 @@ import FifthEdition
 import SwiftUI
 
 /// View displaying a list of content grouped by source.
-struct ContentList<Content: PublishedContent, Row: View>: View {
+///
+/// Only the content of sources that the window's ``Navigation`` doesn't hide is listed.
+struct ContentList<Content, ID: Hashable, Row: View>: View {
+    /// What the window is displaying.
+    @Environment(Navigation.self) private var navigation
+
     /// Content to list.
     private let groups: [SourceGroup<Content>]
+
+    /// Identity of content in the list.
+    private let id: KeyPath<Content, ID>
 
     /// Makes the view of content in the list.
     private let row: (Content) -> Row
 
+    /// Number of times that the list has been rebuilt.
+    @State private var rebuildCount = 0
+
     /// Identity of the content selected.
-    @Binding private var selection: UID?
+    @Binding private var selection: ID?
 
     /// Creates a view of a list of content.
     /// - Parameters:
     ///   - groups: Content to list.
+    ///   - id: Identity of content in the list.
     ///   - selection: Identity of the content selected.
     ///   - row: Makes the view of content in the list.
     init(
         groups: [SourceGroup<Content>],
-        selection: Binding<UID?>,
+        id: KeyPath<Content, ID>,
+        selection: Binding<ID?>,
         @ViewBuilder row: @escaping (Content) -> Row,
     ) {
         self.groups = groups
+        self.id = id
         self.row = row
         _selection = selection
     }
 
     var body: some View {
+        let shownGroups = groups.filter { !navigation.hiddenSources.contains($0.source.id) }
+        let listedSelection = ListedSelection(
+            isListed: shownGroups.contains { $0.contents.contains { $0[keyPath: id] == selection } },
+            selection: selection,
+        )
+
         ScrollViewReader { list in
             List(selection: $selection) {
-                ForEach(groups) { group in
-                    Section(group.name) {
-                        ForEach(group.contents, id: \.uid) { content in
+                ForEach(shownGroups) { group in
+                    Section(group.source.name) {
+                        ForEach(group.contents, id: id) { content in
                             row(content)
                         }
                     }
+                }
+            }
+            .overlay {
+                if groups.isEmpty, navigation.selection.isShowingSearchResults {
+                    ContentUnavailableView.search(text: navigation.searchText)
+                } else if !groups.isEmpty, shownGroups.isEmpty {
+                    ContentUnavailableView(
+                        "No Sources Selected",
+                        systemImage: "line.3.horizontal.decrease.circle",
+                        description: Text("Every source with this content is hidden."),
+                    )
                 }
             }
             // Content may be selected by opening a reference to it, rather than in the list.
@@ -52,7 +83,38 @@ struct ContentList<Content: PublishedContent, Row: View>: View {
                     Task { list.scrollTo(selection) }
                 }
             }
+            .id(rebuildCount)
         }
+        .onChange(of: listedSelection) { old, new in
+            // A list doesn't highlight its selection again when the row for it returns, but a new list does.
+            if new.isListed, !old.isListed, new.selection == old.selection {
+                rebuildCount += 1
+            }
+        }
+    }
+}
+
+/// Content selected, and whether there is a row for it.
+private struct ListedSelection<ID: Hashable>: Equatable {
+    /// Whether the content is in the list.
+    let isListed: Bool
+
+    /// Identity of the content selected.
+    let selection: ID?
+}
+
+extension ContentList where Content: PublishedContent, ID == UID {
+    /// Creates a view of a list of content of one kind.
+    /// - Parameters:
+    ///   - groups: Content to list.
+    ///   - selection: Identity of the content selected.
+    ///   - row: Makes the view of content in the list.
+    init(
+        groups: [SourceGroup<Content>],
+        selection: Binding<UID?>,
+        @ViewBuilder row: @escaping (Content) -> Row,
+    ) {
+        self.init(groups: groups, id: \.uid, selection: selection, row: row)
     }
 }
 
@@ -63,8 +125,9 @@ struct ContentList<Content: PublishedContent, Row: View>: View {
         SourceGroup(contents: [
             Creature(name: "Aarakocra Aeromancer", source: "XMM", page: 10),
             Creature(name: "Aboleth", source: "XMM", page: 12),
-        ], name: "Monster Manual (2024)", source: "XMM"),
+        ], source: Source(id: "XMM", name: "Monster Manual (2024)", published: nil)),
     ], selection: $selection) { creature in
         ContentRow(creature)
     }
+    .environment(Navigation())
 }
