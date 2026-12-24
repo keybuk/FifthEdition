@@ -436,6 +436,9 @@
     "a tool" : {
       "comment" : "One of the spellcasting focuses that a prerequisite needs, in the middle of a sentence."
     },
+    "Ability Score Increase" : {
+      "comment" : "Name of the first benefit of a feat, which increases ability scores."
+    },
     "Ability to use %@ as a spellcasting focus" : {
       "comment" : "A prerequisite of being able to use a kind of spellcasting focus, in lowercase. The argument is a list of focuses, such as a Holy Symbol."
     },
