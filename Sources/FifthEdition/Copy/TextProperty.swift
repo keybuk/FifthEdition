@@ -13,6 +13,9 @@
 public enum TextProperty: CaseIterable, Equatable, Hashable, Sendable {
     // These are the properties that 5etools names in a replaceTxt change.
 
+    /// Caption of a table, which also counts as one of its ``entries``.
+    case caption
+
     /// Entries of the value, and any other text it holds that isn't a name.
     case entries
 
@@ -31,5 +34,5 @@ public enum TextProperty: CaseIterable, Equatable, Hashable, Sendable {
 
 public extension TextProperty {
     /// Properties a text change reaches unless it names others: every property except ``name``.
-    static let defaults: Set<Self> = [.entries, .footerEntries, .headerEntries, .text]
+    static let defaults: Set<Self> = [.caption, .entries, .footerEntries, .headerEntries, .text]
 }

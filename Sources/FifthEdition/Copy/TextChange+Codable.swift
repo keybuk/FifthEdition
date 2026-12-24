@@ -41,6 +41,7 @@ extension TextChange: Codable {
                 try Set(props.map { prop in
                     switch prop {
                     case nil: .text
+                    case "caption": .caption
                     case "entries": .entries
                     case "footerEntries": .footerEntries
                     case "headerEntries": .headerEntries
@@ -94,6 +95,7 @@ extension TextChange: Codable {
             if properties != [.name], properties != TextProperty.defaults {
                 let props: [String?] = TextProperty.allCases.filter(properties.contains).map { property in
                     switch property {
+                    case .caption: "caption"
                     case .entries: "entries"
                     case .footerEntries: "footerEntries"
                     case .headerEntries: "headerEntries"

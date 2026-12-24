@@ -40,6 +40,13 @@ struct EntryTableChangeableTests {
     }
 
     @Test
+    func `Table applying(_:) changes only the caption of a change in the caption`() throws {
+        let value = Entry.Table(name: "wolf", caption: "wolf", rows: [.cells(["wolf"])])
+        let change = TextChange.replace(Replacement("wolf", replacement: "dog"), in: [.caption])
+        #expect(try value.applying(change) == Entry.Table(name: "wolf", caption: "dog", rows: [.cells(["wolf"])]))
+    }
+
+    @Test
     func `Cell applying(_:) changes the entry, and not the name`() throws {
         let value = Entry.Table.Cell(name: "wolf", entry: "wolf")
         #expect(try value.applying(Self.change) == Entry.Table.Cell(name: "wolf", entry: "dog"))
