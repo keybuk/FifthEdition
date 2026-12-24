@@ -424,4 +424,24 @@ struct DataTests {
         let sources = try Self.decode(SpellSources.self, at: url)
         #expect(!sources.spells.isEmpty)
     }
+
+    @Test
+    func `Decode species`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Taxonomy.jsonPath)
+        let taxonomy = try Self.decode(Taxonomy.self, at: url)
+        #expect(!taxonomy.species.isEmpty)
+    }
+
+    @Test
+    func `Species keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "race",
+            at: directory.appending(path: Taxonomy.jsonPath),
+            for: Species.CodingKeys.self,
+        )
+        // Copies and versions aren't resolved yet, and sounds aren't decoded.
+        #expect(unknownKeys == ["_copy", "_versions", "soundClip"])
+    }
 }
