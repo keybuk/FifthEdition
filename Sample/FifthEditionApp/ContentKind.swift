@@ -28,6 +28,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Feats.
     case feats
 
+    /// Weapon masteries.
+    case itemMasteries
+
     /// Item properties.
     case itemProperties
 

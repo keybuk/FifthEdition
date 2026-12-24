@@ -40,6 +40,9 @@ final class Library {
     /// Whether a directory is being read.
     private(set) var isLoading = false
 
+    /// Rules for mastery properties, grouped by source.
+    private(set) var itemMasteries: [SourceGroup<ItemMastery.Rules>] = []
+
     /// Rules for properties of items, grouped by source.
     private(set) var itemProperties: [SourceGroup<ItemProperty.Rules>] = []
 
@@ -82,6 +85,7 @@ final class Library {
             && creatures.isEmpty
             && diseases.isEmpty
             && feats.isEmpty
+            && itemMasteries.isEmpty
             && itemProperties.isEmpty
             && items.isEmpty
             && languages.isEmpty
@@ -105,6 +109,7 @@ final class Library {
             creatures.map(\.source),
             diseases.map(\.source),
             feats.map(\.source),
+            itemMasteries.map(\.source),
             itemProperties.map(\.source),
             items.map(\.source),
             languages.map(\.source),
@@ -171,6 +176,12 @@ final class Library {
             guard let item = items.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
             else { return nil }
             return .item(item)
+
+        // {@itemMastery Cleave}
+        case .itemMastery:
+            guard let itemMastery = itemMasteries.lazy.flatMap(\.contents).first(named: name, source: source ?? "XPHB")
+            else { return nil }
+            return .itemMastery(itemMastery)
 
         // {@itemProperty F|XPHB|Finesse}
         case .itemProperty:
@@ -256,6 +267,7 @@ final class Library {
             creatures.searchResults(for: searchText, kind: .creatures),
             diseases.searchResults(for: searchText, kind: .diseases),
             feats.searchResults(for: searchText, kind: .feats),
+            itemMasteries.searchResults(for: searchText, kind: .itemMasteries),
             itemProperties.searchResults(for: searchText, kind: .itemProperties),
             items.searchResults(for: searchText, kind: .items),
             languages.searchResults(for: searchText, kind: .languages),
@@ -297,6 +309,7 @@ final class Library {
         async let creatures = loader.creatures()
         async let diseases = loader.diseases()
         async let feats = loader.feats()
+        async let itemMasteries = loader.itemMasteries()
         async let itemProperties = loader.itemProperties()
         async let items = loader.items()
         async let languages = loader.languages()
@@ -319,6 +332,7 @@ final class Library {
             creatures,
             diseases,
             feats,
+            itemMasteries,
             itemProperties,
             items,
             languages,
@@ -340,6 +354,7 @@ final class Library {
             self.creatures,
             self.diseases,
             self.feats,
+            self.itemMasteries,
             self.itemProperties,
             self.items,
             self.languages,
