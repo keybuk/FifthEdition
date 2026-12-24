@@ -318,6 +318,20 @@
     "%@ level" : {
       "comment" : "Spell level in the heading of spells cast with slots. The argument is the ordinal level, such as “1st”."
     },
+    "%@ miles per hour (%@ miles per day)" : {
+      "comment" : "How far a ship travels. The arguments are numbers of miles.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ miles per hour (%2$@ miles per day)"
+          }
+        }
+      }
+    },
+    "%@ mph" : {
+      "comment" : "How far a vehicle travels in an hour. The argument is a number of miles."
+    },
     "%@ of %@" : {
       "comment" : "A number of susceptibilities that a player chooses. The first argument is the formatted number to choose. The second argument is a list of susceptibilities, such as acid, cold, or fire.",
       "localizations" : {
@@ -483,6 +497,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@–%2$@"
+          }
+        }
+      }
+    },
+    "%@; %@" : {
+      "comment" : "Hit points of a component of a ship, and what happens as it takes damage.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@; %2$@"
           }
         }
       }
@@ -798,6 +823,9 @@
     "d%@" : {
       "comment" : "A string that describes a die roll. The argument is the value of the die, formatted as a number."
     },
+    "damage threshold %@" : {
+      "comment" : "Least amount of damage that harms a vehicle."
+    },
     "Damage Threshold %@" : {
       "comment" : "Least damage from one attack that harms a vehicle. The argument is the number."
     },
@@ -978,6 +1006,9 @@
     },
     "minute" : {
       "comment" : "A minute as the time taken to activate something, without a number."
+    },
+    "mishap threshold %@" : {
+      "comment" : "Least amount of damage that causes a vehicle a mishap."
     },
     "Miss:" : {
       "comment" : "Label for the effect of an attack that misses, from {@m} markup."

@@ -506,9 +506,29 @@ public extension AttributeScopes {
             public static let name = "VehicleDimensions"
         }
 
+        public enum VehicleHitPointsAttribute: AttributedStringKey {
+            public typealias Value = VehicleHitPoints
+            public static let name = "VehicleHitPoints"
+        }
+
+        public enum VehiclePaceAttribute: AttributedStringKey {
+            public typealias Value = VehiclePace
+            public static let name = "VehiclePace"
+        }
+
+        public enum VehicleStationCostAttribute: AttributedStringKey {
+            public typealias Value = VehicleStation.Cost
+            public static let name = "VehicleStation.Cost"
+        }
+
         public enum VehicleTerrainAttribute: AttributedStringKey {
             public typealias Value = VehicleTerrain
             public static let name = "VehicleTerrain"
+        }
+
+        public enum VehicleUpgradeTypeAttribute: AttributedStringKey {
+            public typealias Value = VehicleUpgradeType
+            public static let name = "VehicleUpgradeType"
         }
 
         public enum WeaponDamageAttribute: AttributedStringKey {
@@ -759,8 +779,20 @@ public extension AttributeScopes {
         /// Attribute holding the ``VehicleDimensions`` that the text was formatted from.
         public let vehicleDimensions: VehicleDimensionsAttribute
 
+        /// Attribute holding the ``VehicleHitPoints`` that the text was formatted from.
+        public let vehicleHitPoints: VehicleHitPointsAttribute
+
+        /// Attribute holding the ``VehiclePace`` that the text was formatted from.
+        public let vehiclePace: VehiclePaceAttribute
+
+        /// Attribute holding the ``VehicleStation/Cost`` that the text was formatted from.
+        public let vehicleStationCost: VehicleStationCostAttribute
+
         /// Attribute holding the ``VehicleTerrain`` that the text was formatted from.
         public let vehicleTerrain: VehicleTerrainAttribute
+
+        /// Attribute holding the ``VehicleUpgradeType`` that the text was formatted from.
+        public let vehicleUpgradeType: VehicleUpgradeTypeAttribute
 
         /// Attribute holding the ``Item/WeaponDamage`` that the text was formatted from.
         public let weaponDamage: WeaponDamageAttribute
