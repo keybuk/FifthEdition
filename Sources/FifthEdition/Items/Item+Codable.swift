@@ -93,6 +93,10 @@ extension Item: Codable {
         case alternativeAttunement = "reqAttuneAlt"
         case alternativeAttuners = "reqAttuneAltTags"
         case isCursed = "curse"
+        case damageVulnerabilities = "vulnerable"
+        case damageResistances = "resist"
+        case damageImmunities = "immune"
+        case conditionImmunities = "conditionImmune"
         case primaryDetail = "detail1"
         case secondaryDetail = "detail2"
         case criticalThreshold = "critThreshold"
@@ -104,6 +108,20 @@ extension Item: Codable {
         case rechargeAmount
         case optionalFeatures = "optionalfeatures"
         case classFeatures
+        case abilityScores = "ability"
+        case bonusAbilityChecks = "bonusAbilityCheck"
+        case bonusArmorClass = "bonusAc"
+        case bonusConcentration = "bonusSavingThrowConcentration"
+        case bonusProficiency = "bonusProficiencyBonus"
+        case bonusSavingThrows = "bonusSavingThrow"
+        case bonusSpellAttacks = "bonusSpellAttack"
+        case bonusSpellDamage
+        case bonusSpellSaveDC = "bonusSpellSaveDc"
+        case bonusWeaponAttacks = "bonusWeaponAttack"
+        case bonusWeaponCriticalDamage = "bonusWeaponCritDamage"
+        case bonusWeaponDamage
+        case bonusWeapons = "bonusWeapon"
+        case speedChanges = "modifySpeed"
         case givesProficiency = "grantsProficiency"
         case givesLanguage = "grantsLanguage"
         case traits = "miscTags"
@@ -162,6 +180,26 @@ extension Item: Codable {
             attunement = try Attunement(from: decoder)
         }
         isCursed = try container.decodeIfPresent(Bool.self, forKey: .isCursed) ?? false
+        damageVulnerabilities = try container.decodeIfPresent(
+            Set<Susceptible>.self,
+            forKey: .damageVulnerabilities,
+            configuration: .damageVulnerability,
+        ) ?? []
+        damageResistances = try container.decodeIfPresent(
+            Set<Susceptible>.self,
+            forKey: .damageResistances,
+            configuration: .damageResistance,
+        ) ?? []
+        damageImmunities = try container.decodeIfPresent(
+            Set<Susceptible>.self,
+            forKey: .damageImmunities,
+            configuration: .damageImmunity,
+        ) ?? []
+        conditionImmunities = try container.decodeIfPresent(
+            Set<Susceptible>.self,
+            forKey: .conditionImmunities,
+            configuration: .conditionImmunity,
+        ) ?? []
         primaryDetail = try container.decodeIfPresent(String.self, forKey: .primaryDetail)
         secondaryDetail = try container.decodeIfPresent(String.self, forKey: .secondaryDetail)
         criticalThreshold = try container.decodeIfPresent(Int.self, forKey: .criticalThreshold)
@@ -171,6 +209,23 @@ extension Item: Codable {
         charges = try decoder.decodeValue(Charges.self, unless: Charges())
         optionalFeatures = try Set(container.decodeUIDsIfPresent(forKey: .optionalFeatures, defaultSource: "PHB"))
         classFeatures = try container.decodeIfPresent(Set<String>.self, forKey: .classFeatures) ?? []
+        abilityScores = try container.decodeIfPresent(AbilityScores.self, forKey: .abilityScores)
+
+        let bonusContainer = try decoder.container(keyedBy: DynamicCodingKey.self)
+        bonuses = try Bonus.allCases.reduce(into: [:]) { bonuses, bonus in
+            // "+1"
+            let key = DynamicCodingKey(bonus.rawValue)
+            guard let string = try bonusContainer.decodeIfPresent(String.self, forKey: key) else { return }
+            guard let value = Int(string) else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: key,
+                    in: bonusContainer,
+                    debugDescription: "Bonus is not a number: \(string)",
+                )
+            }
+            bonuses[bonus] = value
+        }
+        speedChanges = try container.decodeIfPresent(SpeedChanges.self, forKey: .speedChanges)
         givesProficiency = try container.decodeIfPresent(Bool.self, forKey: .givesProficiency) ?? false
         givesLanguage = try container.decodeIfPresent(Bool.self, forKey: .givesLanguage) ?? false
         traits = try container.decodeIfPresent(Set<Trait>.self, forKey: .traits, configuration: .tag) ?? []
@@ -221,6 +276,26 @@ extension Item: Codable {
         }
         try attunement?.encode(to: encoder)
         try container.encodeIfPresent(isCursed ? true : nil, forKey: .isCursed)
+        try container.encodeIfPresent(
+            !damageVulnerabilities.isEmpty ? damageVulnerabilities : nil,
+            forKey: .damageVulnerabilities,
+            configuration: .damageVulnerability,
+        )
+        try container.encodeIfPresent(
+            !damageResistances.isEmpty ? damageResistances : nil,
+            forKey: .damageResistances,
+            configuration: .damageResistance,
+        )
+        try container.encodeIfPresent(
+            !damageImmunities.isEmpty ? damageImmunities : nil,
+            forKey: .damageImmunities,
+            configuration: .damageImmunity,
+        )
+        try container.encodeIfPresent(
+            !conditionImmunities.isEmpty ? conditionImmunities : nil,
+            forKey: .conditionImmunities,
+            configuration: .conditionImmunity,
+        )
         try container.encodeIfPresent(primaryDetail, forKey: .primaryDetail)
         try container.encodeIfPresent(secondaryDetail, forKey: .secondaryDetail)
         try container.encodeIfPresent(criticalThreshold, forKey: .criticalThreshold)
@@ -230,6 +305,13 @@ extension Item: Codable {
         try charges?.encode(to: encoder)
         try container.encodeUIDsIfPresent(optionalFeatures, forKey: .optionalFeatures)
         try container.encodeIfPresent(!classFeatures.isEmpty ? classFeatures : nil, forKey: .classFeatures)
+        try container.encodeIfPresent(abilityScores, forKey: .abilityScores)
+
+        var bonusContainer = encoder.container(keyedBy: DynamicCodingKey.self)
+        for (bonus, value) in bonuses {
+            try bonusContainer.encode(value < 0 ? "\(value)" : "+\(value)", forKey: DynamicCodingKey(bonus.rawValue))
+        }
+        try container.encodeIfPresent(speedChanges, forKey: .speedChanges)
         try container.encodeIfPresent(givesProficiency ? true : nil, forKey: .givesProficiency)
         try container.encodeIfPresent(givesLanguage ? true : nil, forKey: .givesLanguage)
         try container.encodeIfPresent(!traits.isEmpty ? traits : nil, forKey: .traits, configuration: .tag)
