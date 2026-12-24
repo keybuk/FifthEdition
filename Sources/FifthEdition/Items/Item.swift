@@ -117,6 +117,9 @@ public struct Item: Equatable, Hashable, Sendable {
     /// How the item carries people and things, or `nil` when it isn't a mount or a vehicle.
     public var transport: Transport?
 
+    /// Charges that the item spends, or `nil` when it has none.
+    public var charges: Charges?
+
     // MARK: Entry
 
     /// Description of the item.
