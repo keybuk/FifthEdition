@@ -58,6 +58,17 @@
         }
       }
     },
+    "%@ (%@; %@)" : {
+      "comment" : "Size of a ship. The first argument is its size, such as Gargantuan vehicle, the second is where it travels, and the third is its length and width.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@; %3$@)"
+          }
+        }
+      }
+    },
     "%@ (%@; ritual)" : {
       "comment" : "The level and school of magic of a spell with subschools of magic that can be cast as a ritual, as in 2014 stat blocks. The first argument is the formatted level and school. The second argument is the formatted list of subschools.",
       "localizations" : {
@@ -201,6 +212,12 @@
     "%@ regains spent legendary actions at the start of their turn." : {
       "comment" : "Recovery of the legendary actions of a named creature in a 2014 stat block. The argument is the creature's name."
     },
+    "%@ vehicle" : {
+      "comment" : "Size of a vehicle, as in 2014 books. The argument is the size, such as Gargantuan."
+    },
+    "%@ Vehicle" : {
+      "comment" : "Size of a vehicle, as in 2024 books. The argument is the size, such as Gargantuan."
+    },
     "%@, %@" : {
       "comment" : "Type and rarity of an item. The first argument is the type, and the second is the rarity.",
       "localizations" : {
@@ -298,6 +315,9 @@
     "Bonus Actions" : {
       "comment" : "The heading of the bonus actions in a creature's stat block."
     },
+    "Cargo Capacity:" : {
+      "comment" : "Title of the line that shows how much cargo a vehicle carries."
+    },
     "Casting Time:" : {
       "comment" : "Title of the casting time stat of a spell."
     },
@@ -313,6 +333,12 @@
     "Condition Immunities:" : {
       "comment" : "Title of the line that shows the conditions that an object is immune to."
     },
+    "Control and Movement: %@" : {
+      "comment" : "Title of the section of a ship that describes a component that both steers and moves it. The argument is the name of the component."
+    },
+    "Control: %@" : {
+      "comment" : "Title of the section of a ship that describes a component that steers it. The argument is the name of the component."
+    },
     "Cost:" : {
       "comment" : "Title of the line that shows the cost of an item."
     },
@@ -321,6 +347,9 @@
     },
     "CR" : {
       "comment" : "Title of the challenge rating stat in a creature's stat block."
+    },
+    "Creature Capacity:" : {
+      "comment" : "Title of the line that shows how many creatures a vehicle carries."
     },
     "Creature Type:" : {
       "comment" : "Title of the line that shows the creature type of a species."
@@ -366,6 +395,9 @@
     },
     "HP" : {
       "comment" : "Title of the hit points stat in a creature's stat block."
+    },
+    "Hull" : {
+      "comment" : "Title of the section of a ship that describes its hull."
     },
     "Immediately after another creature's turn, %@ can expend a use to take one of the following actions." : {
       "comment" : "Introduction to the legendary actions of a creature in a 2024 stat block. The argument is the creature's name."
@@ -415,6 +447,9 @@
     },
     "MOD" : {
       "comment" : "Heading of the ability modifier column in a creature's ability scores."
+    },
+    "Movement: %@" : {
+      "comment" : "Title of the section of a ship that describes a component that moves it. The argument is the name of the component."
     },
     "Mythic Actions" : {
       "comment" : "The heading of the mythic actions in a creature's stat block."
@@ -518,6 +553,9 @@
     "Transport:" : {
       "comment" : "Title of the line that shows the speed and capacity of a mount or a vehicle."
     },
+    "Travel Pace:" : {
+      "comment" : "Title of the line that shows how far a ship travels."
+    },
     "Trigger:" : {
       "comment" : "Title of the line that shows what sets off a trap."
     },
@@ -535,6 +573,20 @@
     },
     "Vulnerabilities" : {
       "comment" : "Title of the damage vulnerabilities stat in a creature's stat block."
+    },
+    "Weapon: %@" : {
+      "comment" : "Title of the section of a ship that describes a weapon. The argument is the name of the weapon."
+    },
+    "Weapons: %@ (%lld)" : {
+      "comment" : "Title of the section of a ship that describes several weapons that are alike. The arguments are the name of the weapon, and how many there are.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Weapons: %1$@ (%2$lld)"
+          }
+        }
+      }
     },
     "Weight:" : {
       "comment" : "Title of the line that shows the weight of an item."
