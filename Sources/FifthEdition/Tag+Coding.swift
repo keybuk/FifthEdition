@@ -56,6 +56,17 @@ extension FeatCategory: TagCoding {
     ]
 }
 
+extension Item.Trait: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(Item.Trait, String)] = [
+        (.consumable, "CNS"),
+        (.drink, "DRK"),
+        (.food, "FOD"),
+        (.makesFoodOrWater, "CF/W"),
+        (.trinket, "TT"),
+    ]
+}
+
 extension LanguageTag: TagCoding {
     /// Maps each value to its tag.
     public static let tags: [(LanguageTag, String)] = [

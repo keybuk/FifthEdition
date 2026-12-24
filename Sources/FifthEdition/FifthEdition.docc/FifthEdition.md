@@ -17,6 +17,7 @@ Swift support for 5etools schema.
 - ``ConditionsAndDiseases``
 - ``CreatureTemplates``
 - ``Index``
+- ``Items``
 - ``Languages``
 - ``Rules``
 - ``Senses``

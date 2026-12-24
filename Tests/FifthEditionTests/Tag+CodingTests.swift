@@ -110,6 +110,19 @@ struct FeatCategoryCodableTests {
     }
 }
 
+struct ItemTraitCodableTests {
+    @Test(arguments: Item.Trait.tags)
+    func `Tagged values`(value: Item.Trait, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: value,
+            configuration: .tag,
+        )
+    }
+}
+
 struct LanguageTagCodableTests {
     @Test(arguments: LanguageTag.allCases)
     func `Language tag`(languageTag: LanguageTag) throws {
