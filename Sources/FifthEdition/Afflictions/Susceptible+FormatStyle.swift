@@ -92,6 +92,19 @@ public extension Susceptible.FormatStyle {
         public func format(_ value: Susceptible) -> AttributedString {
             var attributed: AttributedString
             switch value {
+            case let .choice(choices, count):
+                let choices = choices
+                    .sorted()
+                    .formatted(.list(memberStyle: style.attributed, type: .or).locale(style.locale))
+                attributed = if count == 1 {
+                    choices
+                } else {
+                    AttributedString(
+                        localized: "\(count.formatted(.number.locale(style.locale))) of \(choices)",
+                        bundle: .module,
+                        locale: style.locale,
+                    )
+                }
             case let .condition(condition):
                 attributed = condition.formatted(style.condition.locale(style.locale).attributed)
             case let .damage(damage):

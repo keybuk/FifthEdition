@@ -195,6 +195,17 @@
     "%@ level" : {
       "comment" : "Spell level in the heading of spells cast with slots. The argument is the ordinal level, such as “1st”."
     },
+    "%@ of %@" : {
+      "comment" : "A number of susceptibilities that a player chooses. The first argument is the formatted number to choose. The second argument is a list of susceptibilities, such as acid, cold, or fire.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
     "%@ Or, %@" : {
       "comment" : "Two alternative prerequisites, when either ends in a note. The first argument is the first formatted prerequisite, which may end with a period. The second argument is the second formatted prerequisite.",
       "localizations" : {
