@@ -10,9 +10,19 @@ import Foundation
 extension LegendaryGroup: CopyableContent {
     /// Property that a copy of a legendary group takes from its parent only when ``Copy/preserve`` holds it.
     public typealias PreservableProperty = PrintingProperty
+
+    /// Template that a copy or version of a legendary group may apply.
+    public typealias Template = LegendaryGroupTemplate
 }
 
 extension LegendaryGroup: CopyDecodable {
+    /// Makes the changes of a template.
+    /// - Parameter template: Template to apply.
+    /// - Throws: ``CopyError`` when a change can't be made.
+    mutating func apply(_ template: LegendaryGroupTemplate) throws(CopyError) {
+        try apply(template.changes)
+    }
+
     /// Makes the changes to one property.
     /// - Parameters:
     ///   - key: Key of the property.
@@ -53,6 +63,24 @@ extension LegendaryGroup: CopyDecodable {
         case .lairActions: lairActions = parent.lairActions
         case .regionalEffects: regionalEffects = parent.regionalEffects
         case .mythicEncounter: mythicEncounter = parent.mythicEncounter
+        case .versions: versions = parent.versions
         }
+    }
+}
+
+extension LegendaryGroup: VersionDecodable {
+    /// Makes a change to all of the text of the content.
+    /// - Parameter change: Change to make.
+    /// - Throws: ``CopyError`` when the change can't be made.
+    mutating func change(_ change: TextChange) throws(CopyError) {
+        lairActions = try lairActions.applying(each: change)
+        regionalEffects = try regionalEffects.applying(each: change)
+        mythicEncounter = try mythicEncounter.applying(each: change)
+    }
+
+    /// Removes a source from the others that the content comes from, and those that add to or reference it.
+    /// - Parameter source: Source to remove.
+    mutating func removeSource(_ source: String) {
+        additionalSources = additionalSources.filter { $0.source != source }
     }
 }

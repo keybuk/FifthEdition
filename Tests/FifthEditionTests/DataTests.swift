@@ -309,12 +309,22 @@ struct DataTests {
     func `Decode legendary groups`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: LegendaryGroups.jsonPath)
+        let templates = try Self.decode(
+            CreatureTemplates.self,
+            at: directory.appending(path: CreatureTemplates.jsonPath),
+        )
         let legendaryGroups = try JSONDecoder().decode(
             LegendaryGroups.self,
             from: Data(contentsOf: url),
-            configuration: CopyDecodingConfiguration(),
-        )
-        #expect(!legendaryGroups.legendaryGroup.isEmpty)
+            configuration: CopyDecodingConfiguration(
+                templates: templates.legendaryGroupTemplate.reduce(into: [:]) { $0[$1.uid] = $1 },
+            ),
+        ).legendaryGroup
+        #expect(!legendaryGroups.isEmpty)
+        // Every version that a legendary group writes follows it.
+        #expect(legendaryGroups.compactMap(\.versionOf).count
+            == legendaryGroups.map(\.versions.count).reduce(0, +))
+        #expect(legendaryGroups.contains { $0.versionOf != nil })
     }
 
     @Test
@@ -325,8 +335,7 @@ struct DataTests {
             at: directory.appending(path: LegendaryGroups.jsonPath),
             for: LegendaryGroup.CodingKeys.self,
         )
-        // Versions aren't decoded yet.
-        #expect(unknownKeys == ["_versions"])
+        #expect(unknownKeys == [])
     }
 
     @Test
