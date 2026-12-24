@@ -100,6 +100,21 @@ public struct Item: Equatable, Hashable, Sendable {
     /// How the item protects its wearer, or `nil` when it doesn't.
     public var armor: Armor?
 
+    /// Damage that the item does, or `nil` when it does none.
+    public var damage: WeaponDamage?
+
+    /// Properties of the item, with the amounts that they need, or `nil` when it has none.
+    public var properties: Properties?
+
+    /// Mastery properties of the item.
+    public var masteries: Set<Sourced<ItemMastery>> = []
+
+    /// Reach in feet of the item, or `nil` when it has the usual one.
+    public var reach: Int?
+
+    /// Lowest roll that is a critical hit with the item, or `nil` for the usual 20.
+    public var criticalThreshold: Int?
+
     // MARK: Entry
 
     /// Description of the item.
