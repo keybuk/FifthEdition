@@ -36,6 +36,9 @@ public protocol PublishedContent {
 
     /// Where the content is reprinted.
     var reprintedAs: Set<Reprint> { get set }
+
+    /// Edition of the rules this content is inferred to belong to.
+    var inferredEdition: Edition { get }
 }
 
 public extension PublishedContent {
