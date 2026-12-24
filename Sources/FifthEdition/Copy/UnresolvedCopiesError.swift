@@ -7,12 +7,16 @@
 
 import MemberwiseInit
 
-/// Error decoding copies of content that neither the file nor the configuration holds.
+/// Error decoding copies of content, or that apply templates, that neither the file nor the configuration holds.
 ///
-/// The error lists every missing parent at once, so that one more decode with them added resolves every copy.
+/// The error lists every missing parent and template at once, so that one more decode with them added resolves every
+/// copy.
 @MemberwiseInit(.public)
 public struct UnresolvedCopiesError: Error, Equatable, Hashable, Sendable {
     /// Identities of the missing parents.
     @Init(label: "_")
-    public var uids: Set<UID>
+    public var uids: Set<UID> = []
+
+    /// Identities of the missing templates.
+    public var templates: Set<UID> = []
 }

@@ -10,11 +10,12 @@ extension KeyedDecodingContainer {
     /// - Parameters:
     ///   - type: Type of the content.
     ///   - key: Key of the array.
-    ///   - configuration: Configuration that holds the parents from other files, or `nil` to leave out the copies whose
-    ///     parents aren't in the array.
+    ///   - configuration: Configuration that holds templates, and the parents from other files, or `nil` to leave out
+    ///     the copies whose parents aren't in the array, and those that apply templates.
     /// - Returns: The content in order, or an empty array when the key is absent.
-    /// - Throws: ``UnresolvedCopiesError`` when there is a configuration and a parent is in neither it nor the array,
-    ///   and `DecodingError` when the data is not valid, a copy leads back to itself, or can't make a change.
+    /// - Throws: ``UnresolvedCopiesError`` when there is a configuration, and a parent is in neither it nor the array,
+    ///   or a template isn't in it; and `DecodingError` when the data is not valid, a copy leads back to itself, or
+    ///   can't make a change.
     func decodeCopies<Content: CopyDecodable>(
         _: Content.Type,
         forKey key: Key,
@@ -29,10 +30,10 @@ extension KeyedDecodingContainer {
             try elements.append(CopyElement(decoder: container.superDecoder()))
         }
 
-        var resolver = CopyResolver(elements: elements, parents: configuration?.parents ?? [:])
+        var resolver = CopyResolver(elements: elements, configuration: configuration ?? CopyDecodingConfiguration())
         let contents = try elements.indices.compactMap { try resolver.content(at: $0) }
-        if configuration != nil, !resolver.missing.isEmpty {
-            throw UnresolvedCopiesError(resolver.missing)
+        if configuration != nil, resolver.unresolved != UnresolvedCopiesError() {
+            throw resolver.unresolved
         }
         return contents
     }
@@ -68,11 +69,11 @@ private struct CopyElement<Content: CopyDecodable> {
         copy = try container.decodeIfPresent(Copy<Content>.self, forKey: .copy)
         self.decoder = decoder
 
-        if let copy, !copy.templates.isEmpty {
+        if let copy, !copy.templates.isEmpty, Content.Template.self == Never.self {
             throw DecodingError.dataCorruptedError(
                 forKey: .copy,
                 in: container,
-                debugDescription: "Only creatures can apply templates",
+                debugDescription: "Content has no templates to apply",
             )
         }
     }
@@ -81,70 +82,35 @@ private struct CopyElement<Content: CopyDecodable> {
     /// - Parameters:
     ///   - copy: Instructions for copying the parent.
     ///   - parent: Content that the copy starts from.
+    ///   - templates: Templates that the copy applies, in order.
     /// - Returns: The content.
     /// - Throws: `DecodingError` when the data is not valid, or a change can't be made.
-    func content(copying copy: Copy<Content>, of parent: Content) throws -> Content {
-        // {"name": "Dagger of Doom", "source": "HB", "_copy": {"name": "Dagger", "source": "PHB", "_mod": {
-        //     "weight": "remove", "entries": {"mode": "appendArr", "items": [...]}
-        // }}}
+    func content(
+        copying copy: Copy<Content>,
+        of parent: Content,
+        applying templates: [Content.Template],
+    ) throws -> Content {
+        // {"name": "Dagger of Doom", "source": "HB", "_copy": {"name": "Dagger", "source": "PHB", "_mod": {...}}}
         let copyContainer = try decoder.container(keyedBy: CodingKeys.self)
             .nestedContainer(keyedBy: Copy<Content>.CodingKeys.self, forKey: .copy)
-        let changesContainer: KeyedDecodingContainer<Content.CodingKeys>? = if copyContainer.contains(.change) {
-            try copyContainer.nestedContainer(keyedBy: Content.CodingKeys.self, forKey: .change)
-        } else {
-            nil
-        }
-
-        // Changes to properties that the content doesn't have would otherwise be lost.
-        if copyContainer.contains(.change) {
-            let namesContainer = try copyContainer.nestedContainer(keyedBy: DynamicCodingKey.self, forKey: .change)
-            for name in namesContainer.allKeys where Content.CodingKeys(stringValue: name.stringValue) == nil {
-                throw DecodingError.dataCorruptedError(
-                    forKey: name,
-                    in: namesContainer,
-                    debugDescription: "Change to unknown property: \(name.stringValue)",
-                )
-            }
-        }
-
-        let removed = changesContainer?.allKeys.filter { key in
-            (try? changesContainer?.decode(String.self, forKey: key)) == "remove"
-        } ?? []
-
-        // Take what the copy leaves out, unless it describes the parent's printing or the copy removes it.
-        var content = try Content(from: decoder)
+        var content = try Content(
+            from: decoder,
+            copying: parent,
+            preserving: copy.preserve,
+            changes: copyContainer,
+            applying: templates,
+        )
         content.copyOf = parent.uid
-        let container = try decoder.container(keyedBy: Content.CodingKeys.self)
-        for key in Content.CodingKeys.allCases where !container.contains(key) && !removed.contains(key) {
-            if let property = Content.PreservableProperty(rawValue: key.stringValue),
-               !copy.preserve.contains(property)
-            {
-                continue
-            }
-            content.inherit(key, from: parent)
-        }
-
-        // Then make the changes.
-        if let changesContainer {
-            do {
-                for key in Content.CodingKeys.allCases where changesContainer.contains(key) && !removed.contains(key) {
-                    try content.change(key, from: changesContainer)
-                }
-            } catch let error as CopyError {
-                throw DecodingError.dataCorruptedError(
-                    forKey: .change,
-                    in: copyContainer,
-                    debugDescription: "Cannot make change: \(error)",
-                )
-            }
-        }
         return content
     }
 }
 
 /// Decodes the content of an array, each after its parent.
 private struct CopyResolver<Content: CopyDecodable> {
-    /// Content decoded so far, by index, with `nil` for the copies whose parent is missing.
+    /// Parents from other files, and templates.
+    let configuration: CopyDecodingConfiguration<Content>
+
+    /// Content decoded so far, by index, with `nil` for the copies whose parent or template is missing.
     private var decoded: [Int: Content?] = [:]
 
     /// Indexes of the content being decoded, to find a copy that leads back to itself.
@@ -156,25 +122,22 @@ private struct CopyResolver<Content: CopyDecodable> {
     /// Index of the first content of the array with each identity.
     let indexes: [UID: Int]
 
-    /// Parents that are in neither the array nor ``parents``.
-    private(set) var missing: Set<UID> = []
-
-    /// Content from other files.
-    let parents: [UID: Content]
+    /// Parents that are in neither the array nor ``configuration``, and templates that aren't in the latter.
+    private(set) var unresolved = UnresolvedCopiesError()
 
     /// Creates a resolver for the content of an array.
     /// - Parameters:
     ///   - elements: Content of the array.
-    ///   - parents: Content from other files, by identity.
-    init(elements: [CopyElement<Content>], parents: [UID: Content]) {
+    ///   - configuration: Parents from other files, and templates.
+    init(elements: [CopyElement<Content>], configuration: CopyDecodingConfiguration<Content>) {
+        self.configuration = configuration
         self.elements = elements
-        self.parents = parents
         indexes = elements.indices.reversed().reduce(into: [:]) { $0[elements[$1].uid] = $1 }
     }
 
     /// Returns the content at an index, decoding its parent first when it is a copy.
     /// - Parameter index: Index of the content in the array.
-    /// - Returns: The content, or `nil` when it copies content that is missing.
+    /// - Returns: The content, or `nil` when it copies content, or applies a template, that is missing.
     /// - Throws: `DecodingError` when the data is not valid, or a copy leads back to itself.
     mutating func content(at index: Int) throws -> Content? {
         if let content = decoded[index] {
@@ -201,11 +164,21 @@ private struct CopyResolver<Content: CopyDecodable> {
         if let parentIndex = indexes[copy.uid] {
             parent = try content(at: parentIndex)
         } else {
-            parent = parents[copy.uid]
-            if parent == nil { missing.insert(copy.uid) }
+            parent = configuration.parents[copy.uid]
+            if parent == nil { unresolved.uids.insert(copy.uid) }
         }
+        let missingTemplates = copy.templates.filter { configuration.templates[$0] == nil }
+        unresolved.templates.formUnion(missingTemplates)
 
-        let content = try parent.map { try element.content(copying: copy, of: $0) }
+        let content: Content? = if let parent, missingTemplates.isEmpty {
+            try element.content(
+                copying: copy,
+                of: parent,
+                applying: copy.templates.compactMap { configuration.templates[$0] },
+            )
+        } else {
+            nil
+        }
         decoded[index] = .some(content)
         return content
     }

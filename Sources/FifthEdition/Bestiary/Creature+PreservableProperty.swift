@@ -5,7 +5,10 @@
 //  Created by Scott James Remnant on 12/21/26.
 //
 
-extension Creature: CopyableContent {}
+extension Creature: CopyableContent {
+    /// Template that a copy of a creature may apply.
+    public typealias Template = CreatureTemplate
+}
 
 public extension Creature {
     /// Property that a copy of a creature takes from its parent only when ``Copy/preserve`` holds it.
