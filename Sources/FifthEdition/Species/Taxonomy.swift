@@ -7,9 +7,10 @@
 
 import MemberwiseInit
 
-/// Species of characters.
+/// Species of characters, and their subspecies.
 ///
-/// Each species is parsed as a ``Species`` and available through the ``species`` property.
+/// Each species is parsed as a ``Species`` and available through the ``species`` property, and each subspecies as a
+/// ``Subspecies`` through the ``subspecies`` property.
 ///
 /// ## Parsing
 /// The collection of species in the 5etools data can be obtained by parsing ``jsonPath``.
@@ -27,16 +28,11 @@ public struct Taxonomy: Codable, Equatable, Hashable, Sendable {
     public static let jsonPath: String = "data/races.json"
 
     /// Collection of species.
-    @Init(label: "_")
-    public var species: [Species]
+    public var species: [Species] = []
+
+    /// Collection of subspecies.
+    public var subspecies: [Subspecies] = []
 
     /// Metadata.
     public var meta: Meta?
-}
-
-extension Taxonomy: ExpressibleByArrayLiteral {
-    /// Initialize ``species`` from an array literal.
-    public init(arrayLiteral elements: Species...) {
-        self.init(elements)
-    }
 }
