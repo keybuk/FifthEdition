@@ -124,6 +124,11 @@ public extension AttributeScopes {
             public static let name = "AbilityScore"
         }
 
+        public enum AbilityScoreIncreaseAttribute: AttributedStringKey {
+            public typealias Value = AbilityScoreIncrease
+            public static let name = "AbilityScoreIncrease"
+        }
+
         public enum ActivationTimeAttribute: AttributedStringKey {
             public typealias Value = ActivationTime
             public static let name = "ActivationTime"
@@ -417,6 +422,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``AbilityScore`` that the text was formatted from.
         public let abilityScore: AbilityScoreAttribute
+
+        /// Attribute holding the ``AbilityScoreIncrease`` that the text was formatted from.
+        public let abilityScoreIncrease: AbilityScoreIncreaseAttribute
 
         /// Attribute holding the ``ActivationTime`` that the text was formatted from.
         public let activationTime: ActivationTimeAttribute
