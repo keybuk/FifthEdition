@@ -732,6 +732,9 @@
     "HP %@" : {
       "comment" : "Hit Points of a vehicle. The argument is the number."
     },
+    "If the wearer has a Strength score lower than %@, their speed is reduced by 10 feet." : {
+      "comment" : "Rule for heavy armor. The argument is the Strength score that the armor needs."
+    },
     "Increase one ability score of your choice by %@, to a maximum of %@." : {
       "comment" : "An increase to any one ability score. The first argument is the formatted amount. The second argument is the formatted maximum score.",
       "localizations" : {
@@ -781,6 +784,9 @@
     "Magical" : {
       "comment" : "Kind of attack that is magical, as in “Magical Attack:”, from {@atk} markup."
     },
+    "Mastery: %@" : {
+      "comment" : "Heading of the rules for the mastery property of a weapon. The argument is the name of the property."
+    },
     "Melee" : {
       "comment" : "Kind of attack made in melee, as in “Melee Weapon Attack:”, from {@atk} markup."
     },
@@ -792,6 +798,9 @@
     },
     "Miss:" : {
       "comment" : "Label for the effect of an attack that misses, from {@m} markup."
+    },
+    "Multiple variations of this item exist, as listed below:" : {
+      "comment" : "Introduces the list of the items that a group of items stands for."
     },
     "No Other Properties" : {
       "comment" : "A prerequisite of an item having no properties."
@@ -974,6 +983,12 @@
     },
     "the spell's level" : {
       "comment" : "Shown in a dice notation of a summoned creature in place of the level of the spell that summoned it."
+    },
+    "The wearer has {@variantrule Disadvantage|XPHB} on Dexterity ({@skill Stealth|XPHB}) checks." : {
+      "comment" : "Rule for armor that is hard to hide in, worded as in 2024 books. The text in braces is markup that links to the rule and the skill, whose names aren't localized."
+    },
+    "The wearer has disadvantage on Dexterity ({@skill Stealth}) checks." : {
+      "comment" : "Rule for armor that is hard to hide in, worded as in 2014 books. The text in braces is markup that links to the skill, whose name isn't localized."
     },
     "Third Failure:" : {
       "comment" : "Label for the effect of failing a saving throw for the third time, from {@actSaveFail 3} markup."

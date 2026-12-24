@@ -1,0 +1,121 @@
+//
+//  Item+PrintedEntries.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/24/26.
+//
+
+import Foundation
+
+public extension Item {
+    /// Returns the text of the item as it is read, with the rules that apply to it.
+    ///
+    /// The books give the rules for each type of item and each property once, in the chapter on equipment. This follows
+    /// the description of the item with those that apply to it, so that they are at hand wherever the item is shown.
+    ///
+    /// ```swift
+    /// let mace = Item(name: "Mace", source: "XPHB", masteries: [Sourced(.sap, source: "XPHB")], ...)
+    /// mace.printedEntries(using: baseItems)
+    /// // "Mastery: Sap. If you hit a creature with this weapon, ..."
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - baseItems: Rules for the types and properties of items, and text that items share, or `nil` to return only
+    ///     what the item itself says.
+    ///   - edition: Edition of the rules to describe armor with, or `nil` for the edition inferred from the item.
+    ///   - locale: Locale to use for the text that the item doesn't have itself.
+    /// - Returns: Entries to display.
+    func printedEntries(
+        using baseItems: BaseItems? = nil,
+        edition: Edition? = nil,
+        locale: Locale = .autoupdatingCurrent,
+    ) -> [Entry] {
+        let described = resolvingEntries(using: baseItems?.entry ?? [])
+        let description = described.entries + armorEntries(edition: edition ?? inferredEdition, locale: locale)
+        return description + rulesEntries(using: baseItems, locale: locale) + additionalEntries +
+            itemEntries(locale: locale)
+    }
+}
+
+private extension Item {
+    /// Returns what it takes to wear the item, when it is armor that has a drawback.
+    /// - Parameters:
+    ///   - edition: Edition of the rules to describe it with.
+    ///   - locale: Locale of the text.
+    /// - Returns: Entries to display.
+    func armorEntries(edition: Edition, locale: Locale) -> [Entry] {
+        guard let armor else { return [] }
+
+        var entries: [Entry] = []
+        if armor.hasStealthDisadvantage {
+            let disadvantage = switch edition {
+            case .legacy:
+                String(
+                    localized: "The wearer has disadvantage on Dexterity ({@skill Stealth}) checks.",
+                    bundle: .module,
+                    locale: locale,
+                )
+            case .modern:
+                String(
+                    localized: "The wearer has {@variantrule Disadvantage|XPHB} on Dexterity ({@skill Stealth|XPHB}) checks.",
+                    bundle: .module,
+                    locale: locale,
+                )
+            }
+            entries.append(.string(disadvantage))
+        }
+        if let strength = armor.strength?.formatted(.number.locale(locale)) {
+            entries.append(.string(String(
+                localized: "If the wearer has a Strength score lower than \(strength), their speed is reduced by 10 feet.",
+                bundle: .module,
+                locale: locale,
+            )))
+        }
+        return entries
+    }
+
+    /// Returns the items that this one stands for, unless its text already names them.
+    /// - Parameter locale: Locale of the text.
+    /// - Returns: Entries to display.
+    func itemEntries(locale: Locale) -> [Entry] {
+        guard !items.isEmpty, !hidesItems else { return [] }
+
+        let introduction = String(
+            localized: "Multiple variations of this item exist, as listed below:",
+            bundle: .module,
+            locale: locale,
+        )
+        return [.string(introduction), .list(.init(items: items.map { .string("{@item \($0.string)}") }))]
+    }
+
+    /// Returns the rules for the type and the properties of the item.
+    /// - Parameters:
+    ///   - baseItems: Rules for the types and properties of items, or `nil` when they aren't known.
+    ///   - locale: Locale of the headings.
+    /// - Returns: Entries to display.
+    func rulesEntries(using baseItems: BaseItems?, locale: Locale) -> [Entry] {
+        guard let baseItems else { return [] }
+
+        let type = classification?.type
+        let typeEntries = baseItems.type
+            .filter { $0.type == type?.value && $0.source == type?.source }
+            .flatMap(\.entries)
+        let propertyEntries = (properties?.values.sorted() ?? []).flatMap { property in
+            baseItems.property
+                .filter { $0.property == property.value && $0.source == property.source }
+                .flatMap(\.entries)
+        }
+        let masteryEntries: [Entry] = masteries.sorted().flatMap { mastery in
+            baseItems.mastery
+                .filter { $0.name == mastery.value.rawValue && $0.source == mastery.source }
+                .map { rules in
+                    let name = String(localized: "Mastery: \(rules.name)", bundle: .module, locale: locale)
+                    return .entries(.init(name: name, entries: rules.entries))
+                }
+        }
+        let additions = baseItems.typeAddition
+            .filter { $0.appliesTo.uid == type?.uid }
+            .flatMap(\.entries)
+        return typeEntries + propertyEntries + masteryEntries + additions
+    }
+}
