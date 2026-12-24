@@ -540,6 +540,9 @@
     "Action" : {
       "comment" : "An action as the time taken to activate something, capitalized."
     },
+    "Active Elements" : {
+      "comment" : "Heading of a section of the description of a trap, for what it does on its turns."
+    },
     "an ability score to increase by %@" : {
       "comment" : "First of several ability scores that the player chooses, in a list of them. The argument is the formatted amount."
     },
@@ -661,8 +664,14 @@
     "Constant" : {
       "comment" : "Heading for spells that are always in effect."
     },
+    "Constant Elements" : {
+      "comment" : "Heading of a section of the description of a trap, for what it does at all times."
+    },
     "Core Rule" : {
       "comment" : "The type of a rule that is a core rule of the game, displayed beneath the name of the rule."
+    },
+    "Countermeasures" : {
+      "comment" : "Heading of a section of the description of a trap, for how to stop it."
     },
     "d%@" : {
       "comment" : "A string that describes a die roll. The argument is the value of the die, formatted as a number."
@@ -681,6 +690,12 @@
     },
     "dl%@" : {
       "comment" : "Dice notation suffix for dropping the lowest dice rolled, short for \"drop lowest\". The argument is the number of dice dropped, formatted as a number."
+    },
+    "Dynamic Elements" : {
+      "comment" : "Heading of a section of the description of a trap, for how it changes over time."
+    },
+    "Effect" : {
+      "comment" : "Heading of a section of the description of a trap, for what it does."
     },
     "equal to your walking speed" : {
       "comment" : "A speed that is the same as the walking speed of the character the creature accompanies."
@@ -756,6 +771,18 @@
           }
         }
       }
+    },
+    "Initiative" : {
+      "comment" : "Heading of a section of the description of a trap, for when it acts."
+    },
+    "initiative count 10" : {
+      "comment" : "When a trap acts in each round of combat."
+    },
+    "initiative count 20" : {
+      "comment" : "When a trap acts in each round of combat."
+    },
+    "initiative count 20 and initiative count 10" : {
+      "comment" : "When a trap that has two turns acts in each round of combat."
     },
     "Instantaneous" : {
       "comment" : "Duration of an effect that is instantaneous."
@@ -976,11 +1003,28 @@
     "the spell's level" : {
       "comment" : "Shown in a dice notation of a summoned creature in place of the level of the spell that summoned it."
     },
+    "The trap acts on %@ (%@)." : {
+      "comment" : "When a trap acts in combat. The first argument is the initiative counts of its turns, and the second is a note about them.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The trap acts on %1$@ (%2$@)."
+          }
+        }
+      }
+    },
+    "The trap acts on %@." : {
+      "comment" : "When a trap acts in combat. The argument is the initiative counts of its turns."
+    },
     "Third Failure:" : {
       "comment" : "Label for the effect of failing a saving throw for the third time, from {@actSaveFail 3} markup."
     },
     "Touch" : {
       "comment" : "Range of an effect that requires touch."
+    },
+    "Trigger" : {
+      "comment" : "Heading of a section of the description of a trap, for what sets it off."
     },
     "Trigger:" : {
       "comment" : "Label for what triggers a creature's reaction, from {@actTrigger} markup."
