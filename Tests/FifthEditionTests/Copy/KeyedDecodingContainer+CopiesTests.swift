@@ -11,13 +11,16 @@ import Testing
 
 struct KeyedDecodingContainerCopiesTests {
     /// Content with little more than its text, to copy.
-    struct Note: CopyDecodable, Equatable {
+    struct Note: VersionDecodable, Equatable {
         enum CodingKeys: String, CaseIterable, CodingKey {
             case name
             case source
             case page
             case author
+            case otherSources
             case entries
+            case hasFluff
+            case versions = "_versions"
         }
 
         typealias PreservableProperty = PrintedProperty
@@ -36,8 +39,12 @@ struct KeyedDecodingContainerCopiesTests {
         var basicRules2024: Reference?
         var reprintedAs: Set<Reprint> = []
         var author: String?
+        var otherSources: Set<Source> = []
         var entries: [Entry] = []
+        var hasFluff: Bool = false
         var copyOf: UID?
+        var versions: [UID] = []
+        var versionOf: UID?
 
         init(
             name: String,
@@ -61,11 +68,18 @@ struct KeyedDecodingContainerCopiesTests {
             source = try container.decode(String.self, forKey: .source)
             page = try container.decodeIfPresent(Page.self, forKey: .page)
             author = try container.decodeIfPresent(String.self, forKey: .author)
+            otherSources = try container.decodeIfPresent(Set<Source>.self, forKey: .otherSources) ?? []
             entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
+            hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
+            versions = try VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
         }
 
         mutating func apply(_ template: Template) throws(CopyError) {
             try entries.apply(ListChange.append([template.entry]))
+        }
+
+        mutating func change(_ change: TextChange) throws(CopyError) {
+            entries = try entries.applying(each: change)
         }
 
         mutating func change(_ key: CodingKeys, from container: KeyedDecodingContainer<CodingKeys>) throws {
@@ -81,8 +95,15 @@ struct KeyedDecodingContainerCopiesTests {
             case .name, .source: break
             case .page: page = parent.page
             case .author: author = parent.author
+            case .otherSources: otherSources = parent.otherSources
             case .entries: entries = parent.entries
+            case .hasFluff: hasFluff = parent.hasFluff
+            case .versions: versions = parent.versions
             }
+        }
+
+        mutating func removeSource(_ source: String) {
+            otherSources = otherSources.filter { $0.source != source }
         }
     }
 

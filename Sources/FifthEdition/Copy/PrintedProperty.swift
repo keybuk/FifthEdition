@@ -41,4 +41,7 @@ public enum PrintedProperty: String, CaseIterable, Equatable, Hashable, Sendable
 
     /// Whether there are images of the content.
     case hasFluffImages
+
+    /// Versions of the content.
+    case versions = "_versions"
 }
