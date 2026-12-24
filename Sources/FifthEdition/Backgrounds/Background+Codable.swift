@@ -6,7 +6,7 @@
 //
 
 extension Background: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case source
         case page
@@ -36,7 +36,7 @@ extension Background: Codable {
         case srd52
         case basicRules
         case basicRules2024
-        // TODO: _copy.
+        case copy = "_copy"
     }
 
     public init(from decoder: any Decoder) throws {
