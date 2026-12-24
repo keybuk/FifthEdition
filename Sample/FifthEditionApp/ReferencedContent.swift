@@ -30,6 +30,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Feat.
     case feat(Feat)
 
+    /// Item.
+    case item(Item)
+
     /// Rules for a language.
     case language(Language.Rules)
 

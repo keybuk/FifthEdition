@@ -40,6 +40,9 @@
     "Hide All" : {
       "comment" : "Button that hides the content of every source."
     },
+    "Items" : {
+      "comment" : "Title of the list of items, shown in the sidebar."
+    },
     "Languages" : {
       "comment" : "Title of the list of languages, shown in the sidebar."
     },
