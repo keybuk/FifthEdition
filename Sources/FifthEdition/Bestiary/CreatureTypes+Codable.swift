@@ -1,11 +1,11 @@
 //
-//  Creature+Types+Codable.swift
+//  CreatureTypes+Codable.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 12/22/26.
 //
 
-extension Creature.Types: Codable {
+extension CreatureTypes: Codable {
     public init(from decoder: any Decoder) throws {
         // Value is a CreatureType string, or an object whose type is a CreatureType string or a choice of them.
         if let value = try? decoder.singleValueContainer().decode(CreatureType.self) {
@@ -38,7 +38,7 @@ extension Creature.Types: Codable {
     }
 }
 
-extension Creature.Types {
+extension CreatureTypes {
     /// Whether the value is coded as its ``CreatureType`` alone, because it has only one and no other properties.
     var isCodedAsCreatureType: Bool {
         types.count == 1 && !isHidden && swarmSize == nil && tags.isEmpty && note == nil
