@@ -41,6 +41,7 @@ struct ContentKindLabel: View {
         case .spells: Label("Spells", systemImage: "wand.and.stars")
         case .statuses: Label("Statuses", systemImage: "heart.text.square")
         case .tables: Label("Tables", systemImage: "tablecells")
+        case .vehicles: Label("Vehicles", systemImage: "sailboat")
         }
     }
 }

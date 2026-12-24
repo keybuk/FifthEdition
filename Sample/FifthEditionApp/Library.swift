@@ -82,6 +82,9 @@ final class Library {
     /// Tables, grouped by source.
     private(set) var tables: [SourceGroup<Table>] = []
 
+    /// Vehicles, grouped by source.
+    private(set) var vehicles: [SourceGroup<Vehicle>] = []
+
     /// Whether nothing has been read.
     var isEmpty: Bool {
         actions.isEmpty
@@ -105,6 +108,7 @@ final class Library {
             && spells.isEmpty
             && statuses.isEmpty
             && tables.isEmpty
+            && vehicles.isEmpty
     }
 
     /// Sources of the content, sorted by date of publication.
@@ -131,6 +135,7 @@ final class Library {
             spells.map(\.source),
             statuses.map(\.source),
             tables.map(\.source),
+            vehicles.map(\.source),
         ]
         return Set(sources.joined()).sorted()
     }
@@ -281,6 +286,12 @@ final class Library {
             else { return nil }
             return .rule(rule)
 
+        // {@vehicle galley|GoS}
+        case .vehicle:
+            guard let vehicle = vehicles.lazy.flatMap(\.contents).first(named: name, source: source ?? "GoS")
+            else { return nil }
+            return .vehicle(vehicle)
+
         default:
             return nil
         }
@@ -312,6 +323,7 @@ final class Library {
             spells.searchResults(for: searchText, kind: .spells),
             statuses.searchResults(for: searchText, kind: .statuses),
             tables.searchResults(for: searchText, kind: .tables),
+            vehicles.searchResults(for: searchText, kind: .vehicles),
         ]
         return results.joined().mergedBySource()
     }
@@ -356,6 +368,7 @@ final class Library {
         async let spells = loader.spells()
         async let statuses = loader.statuses()
         async let tables = loader.tables()
+        async let vehicles = loader.vehicles()
 
         // Nothing is replaced until everything has been read.
         let content = try await (
@@ -381,6 +394,7 @@ final class Library {
             spells,
             statuses,
             tables,
+            vehicles,
         )
         (
             self.actions,
@@ -405,6 +419,7 @@ final class Library {
             self.spells,
             self.statuses,
             self.tables,
+            self.vehicles,
         ) = content
     }
 }
