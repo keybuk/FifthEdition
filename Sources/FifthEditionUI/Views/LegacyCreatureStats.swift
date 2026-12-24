@@ -79,7 +79,7 @@ public struct LegacyCreatureStats: View {
             }
 
             Text(
-                "\(sidekick)\(creature.size, style: markupStyle, locale: locale) \(creature.type, format: .types(case: .lowercased), style: markupStyle, locale: locale)\(alignment)",
+                "\(sidekick)\(creature.size, style: markupStyle, locale: locale) \(creature.type, format: .creatureTypes(case: .lowercased), style: markupStyle, locale: locale)\(alignment)",
                 bundle: .module,
             )
             .foregroundStyle(Color.primary)

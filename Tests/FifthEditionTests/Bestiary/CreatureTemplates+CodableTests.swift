@@ -70,7 +70,7 @@ struct CreatureTemplatesCodableTests {
         #expect(hillDwarf.origin == .content(.race, name: "Dwarf (Mountain)", source: "PHB"))
         #expect(hillDwarf.replacements == CreatureTemplate.Replacements(
             size: [.medium],
-            type: Creature.Types(.humanoid, tags: [FifthEdition.Tag("dwarf", prefix: "Hill")]),
+            type: CreatureTypes(.humanoid, tags: [FifthEdition.Tag("dwarf", prefix: "Hill")]),
         ))
         #expect(hillDwarf.changes == templates.template[1].changes)
     }

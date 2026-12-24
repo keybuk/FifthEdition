@@ -142,7 +142,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     ///
     /// Each creature has a type. Certain spells, magic items, class features, and other effects in the game interact in
     /// special ways with creatures of a particular type. Where a creature has multiple possible types, each are given
-    /// here, with the method of choice provided in human-readable text in the ``Types/note`` property.
+    /// here, with the method of choice provided in human-readable text in the ``CreatureTypes/note`` property.
     ///
     /// For convenience, ``type`` may be specified as an array of ``CreatureType``:
     /// ```swift
@@ -150,17 +150,17 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// ```
     ///
     /// ## Formatting
-    /// ``Types/FormatStyle`` formats ``type`` in the representation used in stat blocks:
+    /// ``CreatureTypes/FormatStyle`` formats ``type`` in the representation used in stat blocks:
     /// ```swift
-    /// Creature.Types(.dragon, tags: ["chromatic"])
+    /// CreatureTypes(.dragon, tags: ["chromatic"])
     ///     .formatted()
     /// // "Dragon (Chromatic)"
     ///
-    /// Creature.Types(.beast, swarmSize: .tiny)
+    /// CreatureTypes(.beast, swarmSize: .tiny)
     ///     .formatted()
     /// // "swarm of Tiny Beasts"
     /// ```
-    public var type: Types = []
+    public var type: CreatureTypes = []
 
     /// Alignment.
     ///

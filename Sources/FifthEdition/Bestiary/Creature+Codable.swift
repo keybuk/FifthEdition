@@ -166,7 +166,7 @@ extension Creature: Codable {
         size.note = try container.decodeIfPresent(String.self, forKey: .sizeNote)
 
         // type is an object or a CreatureType string, and its object also holds the sidekick properties.
-        type = try container.decodeIfPresent(Types.self, forKey: .type) ?? []
+        type = try container.decodeIfPresent(CreatureTypes.self, forKey: .type) ?? []
         if let nestedContainer = try? container.nestedContainer(keyedBy: TypeCodingKeys.self, forKey: .type),
            nestedContainer.contains(.sidekickType) || nestedContainer.contains(.sidekickTags)
            || nestedContainer.contains(.sidekickHidden)
