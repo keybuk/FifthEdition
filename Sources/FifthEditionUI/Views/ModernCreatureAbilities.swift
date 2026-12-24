@@ -65,6 +65,22 @@ public struct ModernCreatureAbilities: View {
         savingThrows = object.abilities.compactMapValues(AbilityModifier.init)
     }
 
+    /// Creates a view of a ship's abilities.
+    ///
+    /// - Parameter ship: Ship to display.
+    public init(ship: Ship) {
+        abilities = ship.abilities
+        savingThrows = ship.abilities.compactMapValues(AbilityModifier.init)
+    }
+
+    /// Creates a view of a war machine's abilities.
+    ///
+    /// - Parameter infernalWarMachine: War machine to display.
+    public init(infernalWarMachine: InfernalWarMachine) {
+        abilities = infernalWarMachine.abilities
+        savingThrows = infernalWarMachine.abilities.compactMapValues(AbilityModifier.init)
+    }
+
     public var body: some View {
         ViewThatFits(in: .horizontal) {
             // Book style: 3x2 with physical scores on top.
