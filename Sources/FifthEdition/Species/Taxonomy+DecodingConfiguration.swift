@@ -11,7 +11,7 @@ public extension Taxonomy {
     /// Configuration for decoding species and subspecies that may be copies of those in another file.
     @MemberwiseInit(.public)
     struct DecodingConfiguration: Equatable, Hashable, Sendable {
-        /// Species from other files that copies may start from.
+        /// Species from other files that copies may start from, and that subspecies may belong to.
         public var species: CopyDecodingConfiguration<Species> = .init()
 
         /// Subspecies from other files that copies may start from.

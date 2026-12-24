@@ -76,6 +76,7 @@ extension Subspecies: CopyDecodable {
         case .age: age = parent.age
         case .hasFluff: hasFluff = parent.hasFluff
         case .hasFluffImages: hasFluffImages = parent.hasFluffImages
+        case .versions: versions = parent.versions
         case .srd: srd = parent.srd
         case .srd52: srd52 = parent.srd52
         case .basicRules: basicRules = parent.basicRules

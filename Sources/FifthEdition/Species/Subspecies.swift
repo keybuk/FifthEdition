@@ -76,6 +76,13 @@ public struct Subspecies: Equatable, Hashable, Sendable {
     /// was taken from the parent is.
     public var copyOf: UID?
 
+    /// Versions of the subspecies: one for each ancestry or trait that the player chooses from.
+    ///
+    /// These are the identities of species, not subspecies, because a version changes traits of the species too.
+    /// ``Taxonomy`` decodes each into ``Taxonomy/species``, with ``Species/versionOf`` set to the ``uid``
+    /// of this subspecies.
+    public var versions: [UID] = []
+
     // MARK: Stats
 
     /// Creature type of the subspecies, or `nil` for that of the species.

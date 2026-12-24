@@ -79,8 +79,8 @@ public struct Species: Equatable, Hashable, Sendable {
 
     /// Species that this is a version of.
     ///
-    /// Set on each of the ``versions`` that ``Taxonomy`` decodes. It isn't encoded: a version encodes complete,
-    /// as a species of its own.
+    /// Set on each of the ``versions`` that ``Taxonomy`` decodes, and on those of a ``Subspecies``. It isn't
+    /// encoded: a version encodes complete, as a species of its own.
     public var versionOf: UID?
 
     // MARK: Stats
