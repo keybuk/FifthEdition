@@ -125,6 +125,20 @@
         }
       }
     },
+    "%@ + Dex modifier" : {
+      "comment" : "Armor Class of light armor. The argument is the Armor Class before the wearer’s Dexterity modifier is added."
+    },
+    "%@ + Dex modifier (max %@)" : {
+      "comment" : "Armor Class of medium armor. The first argument is the Armor Class before the wearer’s Dexterity modifier is added, and the second is the most that the modifier can add.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ + Dex modifier (max %2$@)"
+          }
+        }
+      }
+    },
     "%@ ÷ %@" : {
       "comment" : "A dice notation dividing one notation by another. The first argument is the formatted notation divided. The second argument is the formatted notation to divide by.",
       "localizations" : {
