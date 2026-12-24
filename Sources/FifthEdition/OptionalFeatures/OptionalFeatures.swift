@@ -1,0 +1,43 @@
+//
+//  OptionalFeatures.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/24/26.
+//
+
+import MemberwiseInit
+
+/// Optional features of classes and subclasses.
+///
+/// Each optional feature is parsed as an ``OptionalFeature`` and available through the ``optionalFeature``
+/// property.
+///
+/// ## Parsing
+/// The collection of optional features in the 5etools data can be obtained by parsing ``jsonPath``.
+///
+/// ```swift
+/// let decoder = JSONDecoder()
+///
+/// let optionalFeaturesURL = sourceURL.appending(path: OptionalFeatures.jsonPath)
+/// let optionalFeaturesData = try Data(contentsOf: optionalFeaturesURL)
+/// let optionalFeatures = try decoder.decode(OptionalFeatures.self, from: optionalFeaturesData)
+/// ```
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct OptionalFeatures: Codable, Equatable, Hashable, Sendable {
+    /// Relative path of the data file within the 5etools source archive.
+    public static let jsonPath: String = "data/optionalfeatures.json"
+
+    /// Collection of optional features.
+    @Init(label: "_")
+    public var optionalFeature: [OptionalFeature]
+
+    /// Metadata.
+    public var meta: Meta?
+}
+
+extension OptionalFeatures: ExpressibleByArrayLiteral {
+    /// Initialize ``optionalFeature`` from an array literal.
+    public init(arrayLiteral elements: OptionalFeature...) {
+        self.init(elements)
+    }
+}
