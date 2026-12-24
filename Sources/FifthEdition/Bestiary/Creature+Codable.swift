@@ -247,7 +247,7 @@ extension Creature: Codable {
         reactionNote = try container.decodeIfPresent(String.self, forKey: .reactionNote)
         reactionHeader = try container.decodeIfPresent([Entry].self, forKey: .reactionHeader) ?? []
         reaction = try container.decodeIfPresent([Action].self, forKey: .reaction) ?? []
-        legendaryGroup = try container.decodeIfPresent(LegendaryGroup.self, forKey: .legendaryGroup)
+        legendaryGroup = try container.decodeIfPresent(UID.self, forKey: .legendaryGroup)
         legendaryActions = try container.decodeIfPresent(Int.self, forKey: .legendaryActions)
         legendaryActionsLair = try container.decodeIfPresent(Int.self, forKey: .legendaryActionsLair)
         legendaryActionsLairCondition = try container.decodeIfPresent(String.self,
