@@ -1,5 +1,5 @@
 //
-//  Creature+SizesTests.swift
+//  SizesTests.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 7/14/26.
@@ -9,20 +9,20 @@ import Foundation
 import Testing
 @testable import FifthEdition
 
-struct CreatureSizesFormatStyleTests {
+struct SizesFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
     @Test
     func `sizes() returns list of capitalized names`() throws {
-        let sizes = Creature.Sizes([.medium, .small])
+        let sizes = Sizes([.medium, .small])
 
-        let formatter = Creature.Sizes.FormatStyle().locale(Self.locale)
+        let formatter = Sizes.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(sizes)
         #expect(formatted == "Small or Medium")
 
         let attributed = formatter.attributed.format(sizes)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.sizes == sizes)
+        #expect(attributed.sizes == sizes)
 
         var range = try #require(attributed.range(of: "Small"))
         #expect(attributed[range].size == .small)
@@ -33,15 +33,15 @@ struct CreatureSizesFormatStyleTests {
 
     @Test
     func `sizes(case:) returns list of lowercased names`() throws {
-        let sizes = Creature.Sizes([.medium, .small])
+        let sizes = Sizes([.medium, .small])
 
-        let formatter = Creature.Sizes.FormatStyle(case: .lowercased).locale(Self.locale)
+        let formatter = Sizes.FormatStyle(case: .lowercased).locale(Self.locale)
         let formatted = formatter.format(sizes)
         #expect(formatted == "small or medium")
 
         let attributed = formatter.attributed.format(sizes)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.sizes == sizes)
+        #expect(attributed.sizes == sizes)
 
         var range = try #require(attributed.range(of: "small"))
         #expect(attributed[range].size == .small)
@@ -52,51 +52,51 @@ struct CreatureSizesFormatStyleTests {
 
     @Test
     func `sizes() returns with note appended`() throws {
-        let sizes = Creature.Sizes(.medium, note: "or smaller")
+        let sizes = Sizes(.medium, note: "or smaller")
 
-        let formatter = Creature.Sizes.FormatStyle().locale(Self.locale)
+        let formatter = Sizes.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(sizes)
         #expect(formatted == "Medium or smaller")
 
         let attributed = formatter.attributed.format(sizes)
         #expect(String(attributed.characters) == formatted)
-        #expect(attributed.creature.sizes == sizes)
+        #expect(attributed.sizes == sizes)
 
         let range = try #require(attributed.range(of: "Medium"))
         #expect(attributed[range].size == .medium)
     }
 }
 
-struct CreatureSizesInitTests {
+struct SizesInitTests {
     @Test
     func `init(_:) sets single size`() {
-        let sizes = Creature.Sizes(.large)
+        let sizes = Sizes(.large)
         #expect(sizes.sizes == [.large])
     }
 
     @Test
     func `init(_:) sets multiple sizes`() {
-        let sizes = Creature.Sizes([.small, .medium])
+        let sizes = Sizes([.small, .medium])
         #expect(sizes.sizes == [.small, .medium])
     }
 
     @Test
     func `init(_:note:) sets size and note`() {
-        let sizes = Creature.Sizes(.medium, note: "or smaller")
+        let sizes = Sizes(.medium, note: "or smaller")
         #expect(sizes.sizes == [.medium])
         #expect(sizes.note == "or smaller")
     }
 
     @Test
     func `init(_:note:) sets sizes and note`() {
-        let sizes = Creature.Sizes([.small, .medium], note: "depending on age")
+        let sizes = Sizes([.small, .medium], note: "depending on age")
         #expect(sizes.sizes == [.small, .medium])
         #expect(sizes.note == "depending on age")
     }
 
     @Test
     func `init(arrayLiteral:) sets sizes`() {
-        let sizes: Creature.Sizes = [.small, .medium]
+        let sizes: Sizes = [.small, .medium]
         #expect(sizes.sizes == [.small, .medium])
     }
 }
