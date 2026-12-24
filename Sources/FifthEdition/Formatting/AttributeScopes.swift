@@ -396,6 +396,11 @@ public extension AttributeScopes {
             public static let name = "Tooltip"
         }
 
+        public enum TrapTypeAttribute: AttributedStringKey {
+            public typealias Value = TrapType
+            public static let name = "TrapType"
+        }
+
         public enum TreasureAttribute: AttributedStringKey {
             public typealias Value = Treasure
             public static let name = "Treasure"
@@ -587,6 +592,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the tooltip given by inline markup.
         public let tooltip: TooltipAttribute
+
+        /// Attribute holding the ``TrapType`` that the text was formatted from.
+        public let trapType: TrapTypeAttribute
 
         /// Attribute holding the ``Treasure`` that the text was formatted from.
         public let treasure: TreasureAttribute
