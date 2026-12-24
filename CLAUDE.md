@@ -364,7 +364,7 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   lists, table columns). To decide, check both the data and the 5etools renderer: if `render.js` sorts the list before
   printing, it is a `Set`.
 - "Formatting first": hold whatever prints as one line in a type that formats directly, usually a `Set` of a Comparable
-  enum in print order (`Spell.components`, `Creature.Speeds`). Fold keys that encode one value into one property.
+  enum in print order (`Spell.components`, `Speeds`). Fold keys that encode one value into one property.
 - `Comparable` orders must make sense to a reader, not just be total (dice compare each term by maximum value, then
   modifiers). Never order by `description`. Every Comparable type gets the law tests (copy
   `SusceptibleComparableTests`).

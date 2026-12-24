@@ -29,7 +29,7 @@ public extension CreatureTemplate {
         public var type: Creature.Types?
 
         /// Speeds of the creature.
-        public var speeds: Creature.Speeds?
+        public var speeds: Speeds?
 
         /// Intelligence score of the creature.
         public var intelligence: AbilityScore?

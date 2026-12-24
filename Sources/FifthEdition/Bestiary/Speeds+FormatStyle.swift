@@ -1,5 +1,5 @@
 //
-//  Creature+Speeds+FormatStyle.swift
+//  Speeds+FormatStyle.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 7/14/26.
@@ -7,8 +7,8 @@
 
 import Foundation
 
-public extension Creature.Speeds {
-    /// Converts between ``Creature/Speeds`` values and their textual representations.
+public extension Speeds {
+    /// Converts between ``Speeds`` values and their textual representations.
     struct FormatStyle: Foundation.FormatStyle, Sendable {
         /// How to format the movement.
         public var movement: Movement.FormatStyle
@@ -57,21 +57,21 @@ public extension Creature.Speeds {
     }
 }
 
-public extension Creature.Speeds.FormatStyle {
-    /// Converts between ``Creature/Speeds`` values and their attributed textual representations.
+public extension Speeds.FormatStyle {
+    /// Converts between ``Speeds`` values and their attributed textual representations.
     struct Attributed: Foundation.FormatStyle, Sendable {
         /// Format style to use.
-        public private(set) var style: Creature.Speeds.FormatStyle
+        public private(set) var style: Speeds.FormatStyle
 
         /// Formats a value, using this style.
-        public func format(_ value: Creature.Speeds) -> AttributedString {
+        public func format(_ value: Speeds) -> AttributedString {
             if value.varies {
                 var attributed = switch style.movement.case {
                 case .capitalized: AttributedString(localized: "Varies", bundle: .module, locale: style.locale)
                 case .lowercased: AttributedString(localized: "varies", bundle: .module, locale: style.locale)
                 }
 
-                attributed.creature.speeds = value
+                attributed.speeds = value
                 return attributed
             }
 
@@ -109,7 +109,7 @@ public extension Creature.Speeds.FormatStyle {
             }
 
             var attributed = attributedSpeeds.formatted(.list(type: .and, width: .narrow).locale(style.locale))
-            attributed.creature.speeds = value
+            attributed.speeds = value
             return attributed
         }
 
@@ -127,12 +127,12 @@ public extension Creature.Speeds.FormatStyle {
     }
 
     /// Formats a value, using this style.
-    func format(_ value: Creature.Speeds) -> String {
+    func format(_ value: Speeds) -> String {
         String(attributed.format(value).characters)
     }
 }
 
-public extension FormatStyle where Self == Creature.Speeds.FormatStyle {
+public extension FormatStyle where Self == Speeds.FormatStyle {
     /// Returns a format style to format speeds.
     ///
     /// - Parameters:
