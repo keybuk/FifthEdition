@@ -21,6 +21,7 @@ Swift support for 5etools schema.
 - ``Index``
 - ``Languages``
 - ``Objects``
+- ``OptionalFeatures``
 - ``Rules``
 - ``Senses``
 - ``Skills``
