@@ -70,6 +70,18 @@ public struct Species: Equatable, Hashable, Sendable {
     /// taken from the parent is.
     public var copyOf: UID?
 
+    /// Versions of the species: one for each lineage, legacy, or ancestry that the player chooses from.
+    ///
+    /// Each is a complete species that ``Taxonomy`` decodes right after this one, with ``versionOf`` set to its
+    /// ``uid``. A species decoded on its own holds the identities of the versions it writes, without them.
+    public var versions: [UID] = []
+
+    /// Species that this is a version of.
+    ///
+    /// Set on each of the ``versions`` that ``Taxonomy`` decodes. It isn't encoded: a version encodes complete,
+    /// as a species of its own.
+    public var versionOf: UID?
+
     // MARK: Stats
 
     /// Creature type of the species, or `nil` for the usual ``CreatureType/humanoid``.

@@ -435,6 +435,10 @@ struct DataTests {
             configuration: Taxonomy.DecodingConfiguration(),
         )
         #expect(!taxonomy.species.isEmpty)
+        // Every version that a species writes follows it.
+        #expect(taxonomy.species.compactMap(\.versionOf).count
+            == taxonomy.species.map(\.versions.count).reduce(0, +))
+        #expect(taxonomy.species.contains { $0.versionOf != nil })
         #expect(!taxonomy.subspecies.isEmpty)
     }
 
@@ -446,8 +450,8 @@ struct DataTests {
             at: directory.appending(path: Taxonomy.jsonPath),
             for: Species.CodingKeys.self,
         )
-        // Versions aren't resolved yet, and sounds aren't decoded.
-        #expect(unknownKeys == ["_versions", "soundClip"])
+        // Sounds aren't decoded.
+        #expect(unknownKeys == ["soundClip"])
     }
 
     @Test

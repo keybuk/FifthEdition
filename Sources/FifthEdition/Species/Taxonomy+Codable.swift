@@ -16,20 +16,22 @@ extension Taxonomy {
 }
 
 extension Taxonomy: Decodable {
-    /// Decodes species, resolving the copies whose parents are among them and leaving out the rest.
+    /// Decodes species, each followed by its versions, resolving the copies whose parents are among them and leaving
+    /// out the rest.
     ///
     /// - Parameter decoder: Decoder to read data from.
     /// - Throws: `DecodingError` when the data is not valid, or a copy leads back to itself.
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        species = try container.decodeCopies(Species.self, forKey: .species, configuration: nil)
+        species = try container.decodeCopiesAndVersions(Species.self, forKey: .species, configuration: nil)
         subspecies = try container.decodeCopies(Subspecies.self, forKey: .subspecies, configuration: nil)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
     }
 }
 
 extension Taxonomy: DecodableWithConfiguration {
-    /// Decodes species, resolving every copy with parents from among them or the configuration.
+    /// Decodes species, each followed by its versions, resolving every copy with parents from among them or the
+    /// configuration.
     ///
     /// - Parameters:
     ///   - decoder: Decoder to read data from.
@@ -38,7 +40,11 @@ extension Taxonomy: DecodableWithConfiguration {
     ///   or a copy leads back to itself.
     public init(from decoder: any Decoder, configuration: DecodingConfiguration) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        species = try container.decodeCopies(Species.self, forKey: .species, configuration: configuration.species)
+        species = try container.decodeCopiesAndVersions(
+            Species.self,
+            forKey: .species,
+            configuration: configuration.species,
+        )
         subspecies = try container.decodeCopies(
             Subspecies.self,
             forKey: .subspecies,
