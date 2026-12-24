@@ -24,6 +24,9 @@ public struct Homebrew: Equatable, Hashable, Sendable {
 
     /// List of books.
     public var book: [Book] = []
+
+    /// List of spells.
+    public var spell: [Spell] = []
 }
 
 public extension Homebrew {
