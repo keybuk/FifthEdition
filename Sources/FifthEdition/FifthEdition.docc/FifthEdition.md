@@ -15,6 +15,7 @@ Swift support for 5etools schema.
 - ``Backgrounds``
 - ``Bestiary``
 - ``Books``
+- ``CharacterOptions``
 - ``ConditionsAndDiseases``
 - ``CreatureTemplates``
 - ``Feats``
