@@ -14,44 +14,8 @@ extension Bestiary {
     }
 }
 
-extension Bestiary: Decodable {
-    /// Decodes a bestiary, resolving the copies whose parents it holds and leaving out the rest, along with those that
-    /// apply templates.
-    ///
-    /// - Parameter decoder: Decoder to read data from.
-    /// - Throws: `DecodingError` when the data is not valid, or a copy leads back to itself.
-    public init(from decoder: any Decoder) throws {
-        try self.init(from: decoder, configuration: nil)
-    }
-}
-
-extension Bestiary: DecodableWithConfiguration {
-    /// Decodes a bestiary, resolving every copy with parents from the bestiary or the configuration, and templates
-    /// from the configuration.
-    ///
-    /// - Parameters:
-    ///   - decoder: Decoder to read data from.
-    ///   - configuration: Creatures from other bestiaries that the bestiary's creatures may copy, and templates they
-    ///     may apply.
-    /// - Throws: ``UnresolvedCopiesError`` when a parent is in neither, or a template is not in the configuration,
-    ///   and `DecodingError` when the data is not valid, or a copy leads back to itself.
-    public init(from decoder: any Decoder, configuration: DecodingConfiguration) throws {
-        // Calls the initializer that takes an optional configuration, not this one.
-        try self.init(from: decoder, configuration: .some(configuration))
-    }
-}
-
-private extension Bestiary {
-    /// Decodes a bestiary, resolving copies with parents from the bestiary and the configuration, and templates from
-    /// the configuration.
-    ///
-    /// - Parameters:
-    ///   - decoder: Decoder to read data from.
-    ///   - configuration: Creatures from other bestiaries and templates, or `nil` to leave out copies whose parent is
-    ///     not in the bestiary, and those that apply templates.
-    /// - Throws: ``UnresolvedCopiesError`` when `configuration` is not `nil` and lacks a parent or template, and
-    ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
-    init(from decoder: any Decoder, configuration: DecodingConfiguration?) throws {
+extension Bestiary: CopyDecodableContainer {
+    init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
 
