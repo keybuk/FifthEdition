@@ -1,0 +1,38 @@
+//
+//  TrapsAndHazards.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/24/26.
+//
+
+import MemberwiseInit
+
+/// Traps and hazards.
+///
+/// Each trap is parsed as a ``Trap`` and available through the ``trap`` property, and each hazard as a ``Hazard``
+/// through the ``hazard`` property.
+///
+/// ## Parsing
+/// The collection of traps and hazards in the 5etools data can be obtained by parsing ``jsonPath``.
+///
+/// ```swift
+/// let decoder = JSONDecoder()
+///
+/// let trapsAndHazardsURL = sourceURL.appending(path: TrapsAndHazards.jsonPath)
+/// let trapsAndHazardsData = try Data(contentsOf: trapsAndHazardsURL)
+/// let trapsAndHazards = try decoder.decode(TrapsAndHazards.self, from: trapsAndHazardsData)
+/// ```
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct TrapsAndHazards: Codable, Equatable, Hashable, Sendable {
+    /// Relative path of the data file within the 5etools source archive.
+    public static let jsonPath: String = "data/trapshazards.json"
+
+    /// Collection of traps.
+    public var trap: [Trap] = []
+
+    /// Collection of hazards.
+    public var hazard: [Hazard] = []
+
+    /// Metadata.
+    public var meta: Meta?
+}
