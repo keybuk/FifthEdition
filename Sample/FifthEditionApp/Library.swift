@@ -19,6 +19,9 @@ final class Library {
     /// Backgrounds, grouped by source.
     private(set) var backgrounds: [SourceGroup<Background>] = []
 
+    /// Mundane items and the rules that items refer to, or `nil` when they haven't been read.
+    private(set) var baseItems: BaseItems?
+
     /// Character options, grouped by source.
     private(set) var characterOptions: [SourceGroup<CharacterOption>] = []
 
@@ -36,6 +39,9 @@ final class Library {
 
     /// Whether a directory is being read.
     private(set) var isLoading = false
+
+    /// Items, grouped by source.
+    private(set) var items: [SourceGroup<Item>] = []
 
     /// Rules for languages, grouped by source.
     private(set) var languages: [SourceGroup<Language.Rules>] = []
@@ -73,6 +79,7 @@ final class Library {
             && creatures.isEmpty
             && diseases.isEmpty
             && feats.isEmpty
+            && items.isEmpty
             && languages.isEmpty
             && optionalFeatures.isEmpty
             && rules.isEmpty
@@ -94,6 +101,7 @@ final class Library {
             creatures.map(\.source),
             diseases.map(\.source),
             feats.map(\.source),
+            items.map(\.source),
             languages.map(\.source),
             optionalFeatures.map(\.source),
             rules.map(\.source),
@@ -152,6 +160,12 @@ final class Library {
             guard let feat = feats.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
             else { return nil }
             return .feat(feat)
+
+        // {@item bag of holding|XDMG}
+        case .item:
+            guard let item = items.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
+            else { return nil }
+            return .item(item)
 
         // {@language draconic|XPHB}
         case .language:
@@ -231,6 +245,7 @@ final class Library {
             creatures.searchResults(for: searchText, kind: .creatures),
             diseases.searchResults(for: searchText, kind: .diseases),
             feats.searchResults(for: searchText, kind: .feats),
+            items.searchResults(for: searchText, kind: .items),
             languages.searchResults(for: searchText, kind: .languages),
             optionalFeatures.searchResults(for: searchText, kind: .optionalFeatures),
             rules.searchResults(for: searchText, kind: .rules),
@@ -264,11 +279,13 @@ final class Library {
         let loader = DataLoader(directory: directory)
         async let actions = loader.actions()
         async let backgrounds = loader.backgrounds()
+        async let baseItems = loader.baseItems()
         async let characterOptions = loader.characterOptions()
         async let conditions = loader.conditions()
         async let creatures = loader.creatures()
         async let diseases = loader.diseases()
         async let feats = loader.feats()
+        async let items = loader.items()
         async let languages = loader.languages()
         async let optionalFeatures = loader.optionalFeatures()
         async let rules = loader.rules()
@@ -283,11 +300,13 @@ final class Library {
         let content = try await (
             actions,
             backgrounds,
+            baseItems,
             characterOptions,
             conditions,
             creatures,
             diseases,
             feats,
+            items,
             languages,
             optionalFeatures,
             rules,
@@ -301,11 +320,13 @@ final class Library {
         (
             self.actions,
             self.backgrounds,
+            self.baseItems,
             self.characterOptions,
             self.conditions,
             self.creatures,
             self.diseases,
             self.feats,
+            self.items,
             self.languages,
             self.optionalFeatures,
             self.rules,

@@ -27,6 +27,13 @@ struct DataLoader {
         try decode(Backgrounds.self, at: Backgrounds.jsonPath).background.groupedBySource(sources())
     }
 
+    /// Reads the mundane items and the rules that items refer to.
+    /// - Returns: Items and rules.
+    /// - Throws: ``LoadError`` if the file can't be read.
+    func baseItems() async throws -> BaseItems {
+        try decode(BaseItems.self, at: BaseItems.jsonPath)
+    }
+
     /// Reads every character option.
     /// - Returns: Character options grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
@@ -93,6 +100,28 @@ struct DataLoader {
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func feats() async throws -> [SourceGroup<Feat>] {
         try decode(Feats.self, at: Feats.jsonPath).feat.groupedBySource(sources())
+    }
+
+    /// Reads every item, including those that magic variants make.
+    /// - Returns: Items grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func items() async throws -> [SourceGroup<Item>] {
+        let baseItems = try await baseItems().item
+        let items = try decode(Items.self, at: Items.jsonPath)
+        let variants = try decode(MagicVariants.self, at: MagicVariants.jsonPath).variant
+
+        // The magic is listed on each item that can have it, and by itself, as the books print it.
+        let magicItems = variants.flatMap { variant in
+            baseItems.compactMap { variant.item(from: $0) }
+        } + variants.map(\.item)
+
+        // An item in the data is listed rather than the same one made from a variant, and an item that has the same
+        // name as its magic is listed rather than the magic.
+        let uniqueItems = Dictionary(
+            (baseItems + items.item + items.group + magicItems).map { ($0.uid, $0) },
+            uniquingKeysWith: { first, _ in first },
+        )
+        return try uniqueItems.values.groupedBySource(sources())
     }
 
     /// Reads the rules for every language.

@@ -26,6 +26,7 @@ struct ContentBrowser: View {
         .feats,
         .optionalFeatures,
         .characterOptions,
+        .items,
         .actions,
         .rules,
         .languages,
@@ -112,6 +113,8 @@ struct ContentBrowser: View {
             ContentList(groups: library.diseases, selection: $navigation.selection[.diseases]) { ContentRow($0) }
         case .content(.feats):
             ContentList(groups: library.feats, selection: $navigation.selection[.feats]) { ContentRow($0) }
+        case .content(.items):
+            ContentList(groups: library.items, selection: $navigation.selection[.items]) { ContentRow($0) }
         case .content(.languages):
             ContentList(groups: library.languages, selection: $navigation.selection[.languages]) { ContentRow($0) }
         case .content(.optionalFeatures):
@@ -201,6 +204,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.diseases, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .feats:
             ContentDetail(groups: library.feats, selection: location?.uid) { FeatDetail(feat: $0) }
+        case .items:
+            ContentDetail(groups: library.items, selection: location?.uid) { ItemDetail(item: $0) }
         case .languages:
             ContentDetail(groups: library.languages, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .optionalFeatures:
