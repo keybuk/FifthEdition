@@ -401,3 +401,29 @@ struct TraitTagCodableTests {
         )
     }
 }
+
+struct HazardTypeCodableTests {
+    @Test(arguments: HazardType.tags)
+    func `Tagged values`(value: HazardType, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: value,
+            configuration: .tag,
+        )
+    }
+}
+
+struct TrapTypeCodableTests {
+    @Test(arguments: TrapType.tags)
+    func `Tagged values`(value: TrapType, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: value,
+            configuration: .tag,
+        )
+    }
+}

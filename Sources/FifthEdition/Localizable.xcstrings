@@ -56,6 +56,28 @@
         }
       }
     },
+    "%@ (%@ threat)" : {
+      "comment" : "How dangerous a trap or hazard is, as in 2014 books. The first argument is the kind of danger, such as Simple trap, and the second is how serious the threat is.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@ threat)"
+          }
+        }
+      }
+    },
+    "%@ (%@ Threat)" : {
+      "comment" : "How dangerous a trap or hazard is, with each word capitalized. The first argument is the kind of danger, such as Simple Trap, and the second is how serious the threat is.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@ Threat)"
+          }
+        }
+      }
+    },
     "%@ (%@)" : {
       "comment" : "A value followed by a detail in parentheses, such as hit points and their dice. The first argument is the formatted value. The second argument is the formatted detail.",
       "localizations" : {
@@ -67,11 +89,33 @@
         }
       }
     },
-    "%@ (see below)" : {
-      "comment" : "The durations of an effect that has more than one. The argument is the formatted list of durations."
+    "%@ (%@, %@ threat)" : {
+      "comment" : "How dangerous a trap or hazard is, as in 2014 books. The first argument is the kind of danger, such as Simple trap, the second is the levels of the characters that it is a threat to, and the third is how serious the threat is.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@, %3$@ threat)"
+          }
+        }
+      }
+    },
+    "%@ (%@, %@ Threat)" : {
+      "comment" : "How dangerous a trap or hazard is, with each word capitalized. The first argument is the kind of danger, such as Simple Trap, the second is the levels of the characters that it is a threat to, and the third is how serious the threat is.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@, %3$@ Threat)"
+          }
+        }
+      }
     },
     "%@ (at will)" : {
       "comment" : "Heading for spells of a level that a creature can cast at will rather than with slots. The argument is the level, such as “1st level” or “Cantrips”."
+    },
+    "%@ (see below)" : {
+      "comment" : "The durations of an effect that has more than one. The argument is the formatted list of durations."
     },
     "%@ %@" : {
       "comment" : "A name followed by its value, such as a skill and its modifier, or the size of an area followed by its shape. The first argument is the formatted name or size. The second argument is the formatted value or shape.",
@@ -80,6 +124,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ %@ (%@)" : {
+      "comment" : "How dangerous a trap or hazard is, as in 2024 books. The first argument is how serious the threat is, the second is the kind of danger, such as Trap, and the third is the levels of the characters that it is a threat to.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ (%3$@)"
           }
         }
       }
@@ -288,6 +343,12 @@
     "%@ spell or a warlock feature that curses" : {
       "comment" : "A prerequisite of knowing a spell, or having a feature that does the same. The argument is the name of the spell, which is hex."
     },
+    "%@ threat" : {
+      "comment" : "How serious a threat is, as in 2014 books. The argument is a word such as deadly."
+    },
+    "%@ Threat" : {
+      "comment" : "How serious a threat is, with each word capitalized. The argument is a word such as Deadly."
+    },
     "%@ ton of cargo" : {
       "comment" : "Weight of cargo a vehicle can carry, when it is one ton. The argument is the number."
     },
@@ -310,6 +371,28 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@ threat" : {
+      "comment" : "How dangerous a trap or hazard is, as in 2014 books. The first argument is the levels of the characters that it is a threat to, and the second is how serious the threat is.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@ threat"
+          }
+        }
+      }
+    },
+    "%@, %@ Threat" : {
+      "comment" : "How dangerous a trap or hazard is, with each word capitalized. The first argument is the levels of the characters that it is a threat to, and the second is how serious the threat is.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@ Threat"
           }
         }
       }
@@ -519,6 +602,9 @@
     "Action" : {
       "comment" : "An action as the time taken to activate something, capitalized."
     },
+    "Active Elements" : {
+      "comment" : "Heading of a section of the description of a trap, for what it does on its turns."
+    },
     "alt. %@" : {
       "comment" : "Second roll for damage of a weapon that isn’t versatile. The argument is the dice."
     },
@@ -655,8 +741,14 @@
     "Constant" : {
       "comment" : "Heading for spells that are always in effect."
     },
+    "Constant Elements" : {
+      "comment" : "Heading of a section of the description of a trap, for what it does at all times."
+    },
     "Core Rule" : {
       "comment" : "The type of a rule that is a core rule of the game, displayed beneath the name of the rule."
+    },
+    "Countermeasures" : {
+      "comment" : "Heading of a section of the description of a trap, for how to stop it."
     },
     "Crew %@" : {
       "comment" : "Number of people needed to run a vehicle. The argument is the number, or a range such as “1–3”."
@@ -681,6 +773,12 @@
     },
     "dl%@" : {
       "comment" : "Dice notation suffix for dropping the lowest dice rolled, short for \"drop lowest\". The argument is the number of dice dropped, formatted as a number."
+    },
+    "Dynamic Elements" : {
+      "comment" : "Heading of a section of the description of a trap, for how it changes over time."
+    },
+    "Effect" : {
+      "comment" : "Heading of a section of the description of a trap, for what it does."
     },
     "equal to your walking speed" : {
       "comment" : "A speed that is the same as the walking speed of the character the creature accompanies."
@@ -763,6 +861,18 @@
         }
       }
     },
+    "Initiative" : {
+      "comment" : "Heading of a section of the description of a trap, for when it acts."
+    },
+    "initiative count 10" : {
+      "comment" : "When a trap acts in each round of combat."
+    },
+    "initiative count 20" : {
+      "comment" : "When a trap acts in each round of combat."
+    },
+    "initiative count 20 and initiative count 10" : {
+      "comment" : "When a trap that has two turns acts in each round of combat."
+    },
     "Instantaneous" : {
       "comment" : "Duration of an effect that is instantaneous."
     },
@@ -781,8 +891,30 @@
     "Level %@" : {
       "comment" : "The level of a spell, capitalized. The argument is the formatted number of the level."
     },
+    "level %@–%@" : {
+      "comment" : "Range of levels of the characters that a trap or hazard is a threat to, as in 2014 books. The arguments are the lowest and the highest.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "level %1$@–%2$@"
+          }
+        }
+      }
+    },
     "Level %@+" : {
       "comment" : "The lowest level that a prerequisite needs. The argument is the formatted number of the level."
+    },
+    "Levels %@–%@" : {
+      "comment" : "Range of levels of the characters that a trap or hazard is a threat to, as in 2024 books. The arguments are the lowest and the highest.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Levels %1$@–%2$@"
+          }
+        }
+      }
     },
     "M" : {
       "comment" : "Abbreviation of the material component of a spell."
@@ -993,6 +1125,20 @@
     "the spell's level" : {
       "comment" : "Shown in a dice notation of a summoned creature in place of the level of the spell that summoned it."
     },
+    "The trap acts on %@ (%@)." : {
+      "comment" : "When a trap acts in combat. The first argument is the initiative counts of its turns, and the second is a note about them.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The trap acts on %1$@ (%2$@)."
+          }
+        }
+      }
+    },
+    "The trap acts on %@." : {
+      "comment" : "When a trap acts in combat. The argument is the initiative counts of its turns."
+    },
     "The wearer has {@variantrule Disadvantage|XPHB} on Dexterity ({@skill Stealth|XPHB}) checks." : {
       "comment" : "Rule for armor that is hard to hide in, worded as in 2024 books. The text in braces is markup that links to the rule and the skill, whose names aren't localized."
     },
@@ -1004,6 +1150,9 @@
     },
     "Touch" : {
       "comment" : "Range of an effect that requires touch."
+    },
+    "Trigger" : {
+      "comment" : "Heading of a section of the description of a trap, for what sets it off."
     },
     "Trigger:" : {
       "comment" : "Label for what triggers a creature's reaction, from {@actTrigger} markup."

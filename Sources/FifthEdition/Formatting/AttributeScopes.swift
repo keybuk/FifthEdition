@@ -236,6 +236,11 @@ public extension AttributeScopes {
             public static let name = "Habitat"
         }
 
+        public enum HazardTypeAttribute: AttributedStringKey {
+            public typealias Value = HazardType
+            public static let name = "HazardType"
+        }
+
         public enum HighlightColorAttribute: AttributedStringKey {
             public typealias Value = String
             public static let name = "HighlightColor"
@@ -451,6 +456,11 @@ public extension AttributeScopes {
             public static let name = "MarkupTextStyle"
         }
 
+        public enum ThreatRatingAttribute: AttributedStringKey {
+            public typealias Value = ThreatRating
+            public static let name = "ThreatRating"
+        }
+
         public enum ToolAttribute: AttributedStringKey {
             public typealias Value = Tool
             public static let name = "Tool"
@@ -459,6 +469,11 @@ public extension AttributeScopes {
         public enum TooltipAttribute: AttributedStringKey {
             public typealias Value = String
             public static let name = "Tooltip"
+        }
+
+        public enum TrapTypeAttribute: AttributedStringKey {
+            public typealias Value = TrapType
+            public static let name = "TrapType"
         }
 
         public enum TreasureAttribute: AttributedStringKey {
@@ -561,6 +576,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Habitat`` that the text was formatted from.
         public let habitat: HabitatAttribute
+
+        /// Attribute holding the ``HazardType`` that the text was formatted from.
+        public let hazardType: HazardTypeAttribute
 
         /// Attribute holding the highlight color given by inline markup.
         public let highlightColor: HighlightColorAttribute
@@ -691,11 +709,17 @@ public extension AttributeScopes {
         /// Attribute holding the ``MarkupTextStyle`` given by inline markup.
         public let textStyle: TextStyleAttribute
 
+        /// Attribute holding the ``ThreatRating`` that the text was formatted from.
+        public let threatRating: ThreatRatingAttribute
+
         /// Attribute holding the ``Tool`` that the text was formatted from.
         public let tool: ToolAttribute
 
         /// Attribute holding the tooltip given by inline markup.
         public let tooltip: TooltipAttribute
+
+        /// Attribute holding the ``TrapType`` that the text was formatted from.
+        public let trapType: TrapTypeAttribute
 
         /// Attribute holding the ``Treasure`` that the text was formatted from.
         public let treasure: TreasureAttribute

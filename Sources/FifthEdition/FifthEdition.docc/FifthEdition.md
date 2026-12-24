@@ -34,6 +34,7 @@ Swift support for 5etools schema.
 - ``SpellSources``
 - ``Tables``
 - ``Taxonomy``
+- ``TrapsAndHazards``
 
 ### Formatting
 

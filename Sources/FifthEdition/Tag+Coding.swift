@@ -254,3 +254,27 @@ extension SpellSchool: TagCoding {
         (.psionic, "P"),
     ]
 }
+
+extension HazardType: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(HazardType, String)] = [
+        (.eldritchStorm, "EST"),
+        (.environmental, "ENV"),
+        (.general, "HAZ"),
+        (.generic, "GEN"),
+        (.weather, "WTH"),
+        (.wilderness, "WLD"),
+    ]
+}
+
+extension TrapType: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(TrapType, String)] = [
+        (.complex, "CMPX"),
+        (.general, "TRP"),
+        (.haunted, "HAUNT"),
+        (.magical, "MAG"),
+        (.mechanical, "MECH"),
+        (.simple, "SMPL"),
+    ]
+}
