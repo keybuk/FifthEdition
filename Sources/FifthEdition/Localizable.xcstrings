@@ -629,6 +629,9 @@
     "Attunement Optional" : {
       "comment" : "Shown for an item that has more magic for a character who attunes to it."
     },
+    "base value ×%@" : {
+      "comment" : "Cost of an item that is several times that of the item it is made from. The argument is how many times."
+    },
     "bonus action" : {
       "comment" : "A bonus action as the time taken to activate something, in lowercase."
     },
