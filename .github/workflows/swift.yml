@@ -6,8 +6,14 @@ name: Swift
 on:
   push:
     branches: ["main"]
+    paths: &paths
+      - ".github/workflows/swift.yml"
+      - "Package.*"
+      - "Sources/**"
+      - "Tests/**"
   pull_request:
     branches: ["main"]
+    paths: *paths
 
 # A new commit on a pull request cancels the runs of the commit it replaces. A push to main is in a group of its own,
 # named for its commit, so every push to main is checked
