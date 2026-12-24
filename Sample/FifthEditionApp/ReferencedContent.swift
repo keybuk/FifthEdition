@@ -27,6 +27,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Rules for a language.
     case language(Language.Rules)
 
+    /// Optional feature.
+    case optionalFeature(OptionalFeature)
+
     /// Rule.
     case rule(Rule)
 

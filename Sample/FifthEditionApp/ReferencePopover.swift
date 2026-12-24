@@ -70,6 +70,7 @@ private struct ReferencePopoverModifier: ViewModifier {
         case let .disease(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
         case let .feat(feat): button(opening: content, label: FeatDetail(feat: feat))
         case let .language(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
+        case let .optionalFeature(feature): button(opening: content, label: OptionalFeatureDetail(feature: feature))
         case let .rule(rule): button(opening: content, label: RulesDetail(RulesEntry(rule)))
         case let .sense(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
         case let .skill(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))

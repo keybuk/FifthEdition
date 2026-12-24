@@ -58,6 +58,9 @@
     "Open…" : {
       "comment" : "Button and menu command that show the dialog for choosing a directory of 5etools data."
     },
+    "Optional Features" : {
+      "comment" : "Title of the list of optional features, shown in the sidebar."
+    },
     "Page %@" : {
       "comment" : "Page of a book that content is printed on. The argument is a page number or Roman numeral."
     },

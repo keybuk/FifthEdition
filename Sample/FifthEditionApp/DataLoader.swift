@@ -88,6 +88,13 @@ struct DataLoader {
         try decode(Languages.self, at: Languages.jsonPath).language.groupedBySource(sources())
     }
 
+    /// Reads every optional feature.
+    /// - Returns: Optional features grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func optionalFeatures() async throws -> [SourceGroup<OptionalFeature>] {
+        try decode(OptionalFeatures.self, at: OptionalFeatures.jsonPath).optionalFeature.groupedBySource(sources())
+    }
+
     /// Reads every rule.
     /// - Returns: Rules grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
