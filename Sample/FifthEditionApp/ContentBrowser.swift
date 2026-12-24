@@ -129,4 +129,5 @@ struct ContentBrowser: View {
     ContentBrowser()
         .environment(Library())
         .environment(Navigation())
+        .environment(PopoverQueue())
 }

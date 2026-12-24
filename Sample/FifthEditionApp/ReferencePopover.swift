@@ -17,6 +17,9 @@ private struct ReferencePopoverModifier: ViewModifier {
     /// What the window is displaying.
     @Environment(Navigation.self) private var navigation
 
+    /// Opens this popover once any other has closed.
+    @Environment(PopoverQueue.self) private var popovers
+
     /// Where the popover is attached, which is where the reference was tapped.
     @State private var anchor: PopoverAttachmentAnchor = .rect(.bounds)
 
@@ -29,12 +32,14 @@ private struct ReferencePopoverModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onOpenReference { reference, location in
-                anchor = if let location {
-                    .rect(.rect(CGRect(origin: location, size: .zero)))
-                } else {
-                    .rect(.bounds)
+                popovers.open {
+                    anchor = if let location {
+                        .rect(.rect(CGRect(origin: location, size: .zero)))
+                    } else {
+                        .rect(.bounds)
+                    }
+                    opened = library.content(for: reference)
                 }
-                opened = library.content(for: reference)
             }
             .popover(item: $opened, attachmentAnchor: anchor) { content in
                 ScrollView {
@@ -48,6 +53,8 @@ private struct ReferencePopoverModifier: ViewModifier {
                 .fixedSize()
                 #endif
                 .presentationCompactAdaptation(.popover)
+                .onAppear { popovers.didOpen() }
+                .onDisappear { popovers.didClose() }
             }
     }
 
@@ -119,4 +126,5 @@ extension View {
         .padding()
         .environment(Library())
         .environment(Navigation())
+        .environment(PopoverQueue())
 }

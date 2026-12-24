@@ -46,4 +46,5 @@ struct SpellDetail: View {
         ))
         .padding()
     }
+    .environment(PopoverQueue())
 }

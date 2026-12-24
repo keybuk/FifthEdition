@@ -21,6 +21,9 @@ struct ContentView: View {
     /// What the window is displaying.
     @State private var navigation = Navigation()
 
+    /// Opens the popovers of the window one at a time.
+    @State private var popovers = PopoverQueue()
+
     /// Creates a view with no content.
     init() {}
 
@@ -28,6 +31,7 @@ struct ContentView: View {
         content
             .environment(library)
             .environment(navigation)
+            .environment(popovers)
             .focusedSceneValue(\.isOpening, library.isLoading ? nil : $isOpening)
             .fileImporter(isPresented: $isOpening, allowedContentTypes: [.folder]) { result in
                 // Failing to choose a directory needs no more explanation than the dialog gave.

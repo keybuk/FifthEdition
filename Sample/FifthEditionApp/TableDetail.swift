@@ -36,4 +36,5 @@ struct TableDetail: View {
         ))
         .padding()
     }
+    .environment(PopoverQueue())
 }

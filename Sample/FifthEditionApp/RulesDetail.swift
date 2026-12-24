@@ -37,4 +37,5 @@ struct RulesDetail: View {
         )))
         .padding()
     }
+    .environment(PopoverQueue())
 }
