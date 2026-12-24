@@ -137,6 +137,12 @@
     "%@ Failure:" : {
       "comment" : "Label for the effect of failing a saving throw a number of times, from {@actSaveFail} markup, used beyond the third failure. The argument is the ordinal number of the failure."
     },
+    "%@ Feat" : {
+      "comment" : "The category of one feat. The argument is the category, such as Origin."
+    },
+    "%@ Feats" : {
+      "comment" : "The category of several feats. The argument is the category, such as Origin."
+    },
     "%@ ft." : {
       "comment" : "A speed in feet. The argument is the formatted number of feet."
     },
