@@ -32,6 +32,7 @@ struct ContentKindLabel: View {
         case .items: Label("Items", systemImage: "bag")
         case .languages: Label("Languages", systemImage: "character.book.closed")
         case .legendaryGroups: Label("Legendary Groups", systemImage: "crown")
+        case .objects: Label("Objects", systemImage: "cube")
         case .optionalFeatures: Label("Optional Features", systemImage: "sparkles")
         case .rules: Label("Rules", systemImage: "book.closed")
         case .senses: Label("Senses", systemImage: "eye")
