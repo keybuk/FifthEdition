@@ -153,7 +153,17 @@ extension Item: Codable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        name = try container.decode(String.self, forKey: .name)
+        try self.init(from: decoder, name: container.decode(String.self, forKey: .name))
+    }
+
+    /// Decodes an item whose name is held elsewhere.
+    /// - Parameters:
+    ///   - decoder: Decoder to read data from.
+    ///   - name: Name of the item.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, name: String) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.name = name
         alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
         groups = try container.decodeIfPresent(Set<String>.self, forKey: .groups) ?? []
         edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
@@ -270,6 +280,14 @@ extension Item: Codable {
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
+        try encodeProperties(to: encoder)
+    }
+
+    /// Encodes everything but the name of the item.
+    /// - Parameter encoder: Encoder to write data to.
+    /// - Throws: `EncodingError` when a value can't be encoded.
+    func encodeProperties(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(!alias.isEmpty ? alias : nil, forKey: .alias)
         try container.encodeIfPresent(!groups.isEmpty ? groups : nil, forKey: .groups)
         try container.encodeIfPresent(edition, forKey: .edition)
