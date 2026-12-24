@@ -208,6 +208,19 @@ struct MiscTagCodableTests {
     }
 }
 
+struct OptionalFeatureTypeCodableTests {
+    @Test(arguments: OptionalFeatureType.tags)
+    func `Tagged optional feature types`(optionalFeatureType: OptionalFeatureType, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: optionalFeatureType,
+            configuration: .tag,
+        )
+    }
+}
+
 struct SpellAttackCodableTests {
     @Test(arguments: SpellAttack.tags)
     func `Tagged spell attacks`(spellAttack: SpellAttack, tag: String) throws {
