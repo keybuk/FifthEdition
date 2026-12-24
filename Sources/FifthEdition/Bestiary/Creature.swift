@@ -491,27 +491,27 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Senses.
     ///
     /// Some creatures have special senses that help them perceive things in certain situations, given in the associated
-    /// values of ``Sense/sense(_:range:note:)`` where `range` provides the range of the sense in feet and `note`
+    /// values of ``SenseRange/sense(_:range:note:)`` where `range` provides the range of the sense in feet and `note`
     /// provides additional optional human-readable text.
     ///
-    /// Special rules are given as human-readable text in the associated value of ``Sense/special(_:)``.
+    /// Special rules are given as human-readable text in the associated value of ``SenseRange/special(_:)``.
     ///
     /// ## Formatting
-    /// ``Sense/FormatStyle`` formats ``Sense`` in the representation used in stat blocks, and
-    /// ``Sense/ListFormatStyle`` formats the ``senses`` set:
+    /// ``SenseRange/FormatStyle`` formats ``SenseRange`` in the representation used in stat blocks, and
+    /// ``SenseRange/ListFormatStyle`` formats the ``senses`` set:
     /// ```swift
-    /// Creature.Sense(.darkvision, range: 60)
+    /// SenseRange.sense(.darkvision, range: 60)
     ///     .formatted()
     /// // "Darkvision 60 ft."
     ///
     /// [
-    ///     Creature.Sense(.darkvision, range: 60),
-    ///     Creature,Sense(.tremorsense, range: 15),
+    ///     SenseRange.sense(.darkvision, range: 60),
+    ///     SenseRange.sense(.tremorsense, range: 15),
     /// ]
-    /// .formatted(.senses())
+    /// .formatted(.senseRanges())
     /// // "Darkvision 60 ft., Tremorsense 15 ft."
     /// ```
-    public var senses: Set<Sense> = []
+    public var senses: Set<SenseRange> = []
 
     /// Passive perception.
     ///
@@ -747,7 +747,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var actionTags: Set<ActionTag> = []
 
     /// Senses the creature has, as tags for searching and indexing.
-    public var senseTags: Set<FifthEdition.Sense> = []
+    public var senseTags: Set<Sense> = []
 
     /// Languages the creature speaks or understands, as tags for searching and indexing.
     public var languageTags: Set<LanguageTag> = []

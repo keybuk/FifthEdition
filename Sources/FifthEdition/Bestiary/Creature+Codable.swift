@@ -210,7 +210,7 @@ extension Creature: Codable {
         skills = try container.decodeIfPresent(Skills.self, forKey: .skills) ?? [:]
         tools = try container.decodeIfPresent(Tools.self, forKey: .tools) ?? [:]
         gear = try container.decodeIfPresent(Set<Gear>.self, forKey: .gear) ?? []
-        senses = try container.decodeIfPresent(Set<Sense>.self, forKey: .senses) ?? []
+        senses = try container.decodeIfPresent(Set<SenseRange>.self, forKey: .senses) ?? []
         passivePerception = try container.decodeIfPresent(Passive.self, forKey: .passivePerception)
         languages = try container.decodeIfPresent(Languages.self, forKey: .languages) ?? []
         challenge = try container.decodeIfPresent(Challenge.self, forKey: .challenge)
@@ -287,7 +287,7 @@ extension Creature: Codable {
         senseTags = if try container.decodeNilIfPresent(forKey: .senseTags) {
             []
         } else {
-            try container.decodeIfPresent(Set<FifthEdition.Sense>.self, forKey: .senseTags, configuration: .tag) ?? []
+            try container.decodeIfPresent(Set<Sense>.self, forKey: .senseTags, configuration: .tag) ?? []
         }
         spellcastingTags = if try container.decodeNilIfPresent(forKey: .spellcastingTags) {
             []

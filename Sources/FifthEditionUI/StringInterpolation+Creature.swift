@@ -243,9 +243,9 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(savingThrows)))
     }
 
-    // MARK: Senses
+    // MARK: SenseRange
 
-    /// Appends a formatted ``FifthEdition/Creature/Sense``.
+    /// Appends a formatted ``FifthEdition/SenseRange``.
     ///
     /// - Parameters:
     ///   - sense: Value to format.
@@ -253,14 +253,14 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ sense: Creature.Sense,
+        _ sense: SenseRange,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
-        appendInterpolation(sense, format: .sense(), style: style, locale: locale)
+        appendInterpolation(sense, format: .senseRange(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Sense``, formatted using the specified style.
+    /// Appends a ``FifthEdition/SenseRange``, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - sense: Value to format.
@@ -269,15 +269,15 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ sense: Creature.Sense,
-        format: Creature.Sense.FormatStyle,
+        _ sense: SenseRange,
+        format: SenseRange.FormatStyle,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(sense)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/Creature/Sense`` values.
+    /// Appends a formatted collection of ``FifthEdition/SenseRange`` values.
     ///
     /// - Parameters:
     ///   - senses: Value to format.
@@ -289,12 +289,12 @@ public extension LocalizedStringKey.StringInterpolation {
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     )
-        where C.Element == Creature.Sense
+        where C.Element == SenseRange
     {
-        appendInterpolation(senses, format: .senses(), style: style, locale: locale)
+        appendInterpolation(senses, format: .senseRanges(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/Creature/Sense`` values, formatted using the specified style.
+    /// Appends a collection of ``FifthEdition/SenseRange`` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - senses: Value to format.
@@ -303,10 +303,10 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(_ senses: C,
-                                                                 format: Creature.Sense.ListFormatStyle<C>,
+                                                                 format: SenseRange.ListFormatStyle<C>,
                                                                  style: any MarkupStyle,
                                                                  locale: Locale = .autoupdatingCurrent)
-        where C.Element == Creature.Sense
+        where C.Element == SenseRange
     {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(senses)))
     }
@@ -612,19 +612,19 @@ public extension LocalizedStringKey.StringInterpolation {
             Text("\(savingThrows, format: .savingThrows(case: .lowercased), style: .default)")
             Text("\(savingThrows, format: .savingThrows(width: .standard), style: .default)")
 
-            Text(verbatim: "Sense")
+            Text(verbatim: "SenseRange")
                 .font(.headline)
                 .padding(.top, 8)
-            let sense = Creature.Sense.sense(.darkvision, range: 120)
+            let sense = SenseRange.sense(.darkvision, range: 120)
             Text("\(sense, style: .default)")
-            Text("\(sense, format: .sense(case: .lowercased), style: .default)")
+            Text("\(sense, format: .senseRange(case: .lowercased), style: .default)")
 
-            let senses: Set<Creature.Sense> = [
+            let senses: Set<SenseRange> = [
                 .sense(.blindsight, range: 60),
                 .sense(.tremorsense, range: 300, note: "while raging"),
             ]
             Text("\(senses, style: .default)")
-            Text("\(senses, format: .senses(case: .lowercased), style: .default)")
+            Text("\(senses, format: .senseRanges(case: .lowercased), style: .default)")
 
             Text(verbatim: "Sidekick")
                 .font(.headline)
