@@ -33,6 +33,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Item.
     case item(Item)
 
+    /// Rules for a mastery property.
+    case itemMastery(ItemMastery.Rules)
+
     /// Rules for a property of an item.
     case itemProperty(ItemProperty.Rules)
 
