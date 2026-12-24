@@ -649,4 +649,27 @@ struct DataTests {
         )
         #expect(unknownKeys == [])
     }
+
+    @Test
+    func `Decode backgrounds`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Backgrounds.jsonPath)
+        let backgrounds = try JSONDecoder().decode(
+            Backgrounds.self,
+            from: Data(contentsOf: url),
+            configuration: CopyDecodingConfiguration(),
+        )
+        #expect(!backgrounds.background.isEmpty)
+    }
+
+    @Test
+    func `Background keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "background",
+            at: directory.appending(path: Backgrounds.jsonPath),
+            for: Background.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
 }
