@@ -35,6 +35,6 @@ public extension CreatureTemplate {
         public var intelligence: AbilityScore?
 
         /// Legendary group of the creature.
-        public var legendaryGroup: Creature.LegendaryGroup?
+        public var legendaryGroup: UID?
     }
 }

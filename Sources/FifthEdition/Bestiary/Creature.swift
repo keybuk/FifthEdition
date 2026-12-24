@@ -645,7 +645,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var reaction: [Action] = []
 
     /// Legendary group providing the creature's lair actions and regional effects.
-    public var legendaryGroup: LegendaryGroup?
+    public var legendaryGroup: UID?
 
     /// Number of legendary actions the creature can take, where this differs from the usual three.
     public var legendaryActions: Int?
@@ -845,18 +845,6 @@ public extension Creature {
 }
 
 extension Creature.Action: Named {}
-
-public extension Creature {
-    /// Legendary group that holds the lair actions and regional effects of a creature.
-    @MemberwiseInit(.public)
-    struct LegendaryGroup: Codable, Equatable, Hashable, Sendable {
-        /// Name of the legendary group.
-        public var name: String
-
-        /// Source book of the legendary group.
-        public var source: String
-    }
-}
 
 public extension Creature {
     /// Special trait of a creature.

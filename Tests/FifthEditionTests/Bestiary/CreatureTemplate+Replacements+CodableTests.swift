@@ -33,7 +33,7 @@ struct CreatureTemplateReplacementsCodableTests {
             type: CreatureTypes(.humanoid, tags: ["aarakocra"]),
             speeds: [.walk: [30], .fly: [50]],
             intelligence: 10,
-            legendaryGroup: Creature.LegendaryGroup(name: "Shadow Dragon", source: "FTD"),
+            legendaryGroup: "Shadow Dragon|FTD",
         ))
     }
 
