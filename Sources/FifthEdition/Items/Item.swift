@@ -1,0 +1,140 @@
+//
+//  Item.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/24/26.
+//
+
+import MemberwiseInit
+
+/// Item, such as a weapon, a potion or a wagon.
+///
+/// ## Parsing
+/// The collection of items in the 5etools data is obtained by parsing ``Items`` and iterating the ``Items/item``
+/// collection. Groups of items, such as the kinds of ioun stone, are in ``Items/group``.
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct Item: Equatable, Hashable, Sendable {
+    // MARK: Name
+
+    /// Name of the item.
+    public var name: String
+
+    /// Other names the item is known by.
+    ///
+    /// Used for searching.
+    public var alias: Set<String> = []
+
+    /// Names of the groups that the item belongs to, such as `Arcane Focus`.
+    public var groups: Set<String> = []
+
+    // MARK: Source
+
+    /// Source identifier.
+    public var source: String
+
+    /// Page number in ``source``.
+    public var page: Page?
+
+    /// Whether this item is present in SRD 5.1.
+    public var srd: Reference?
+
+    /// Whether this item is present in SRD 5.2.
+    public var srd52: Reference?
+
+    /// Whether this item is present in 5e/2014 Basic Rules.
+    public var basicRules: Reference?
+
+    /// Whether this item is present in 5.5e/2024 Basic Rules.
+    public var basicRules2024: Reference?
+
+    /// Whether this item is from a legacy source.
+    public var isLegacy: Bool = false
+
+    /// Other sources that the item comes from.
+    public var otherSources: Set<Citation> = []
+
+    /// Sources that add to the item.
+    public var additionalSources: Set<Citation> = []
+
+    /// Sources that reference the item.
+    public var referenceSources: Set<String> = []
+
+    /// Where the item is reprinted.
+    public var reprintedAs: Set<Reprint> = []
+
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    ///
+    /// An item without one can have the magic of either edition.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
+    // MARK: Stats
+
+    /// How rare the item is, or `nil` when it isn't given.
+    public var rarity: Rarity?
+
+    /// Tier that sorts items by how much they matter to a character, or `nil` when it has none.
+    public var tier: Tier?
+
+    /// Whether the item is cursed.
+    public var isCursed: Bool = false
+
+    /// Whether the item has a mind of its own.
+    public var isSentient: Bool = false
+
+    // MARK: Entry
+
+    /// Description of the item.
+    public var entries: [Entry] = []
+
+    /// Text about the item from other books, as given by ``additionalSources``.
+    public var additionalEntries: [Entry] = []
+
+    /// Whether ``entries`` refer to text that several items share.
+    public var hasReferences: Bool = false
+
+    /// Detail that completes the text that several items share, such as the color of a tattoo.
+    public var primaryDetail: String?
+
+    /// Second detail that completes the text that several items share.
+    public var secondaryDetail: String?
+
+    // MARK: Tags
+
+    /// Class features that can make the item.
+    public var classFeatures: Set<String> = []
+
+    /// Whether the item lets a character speak or understand a language.
+    public var givesLanguage: Bool = false
+
+    /// Whether the item gives a character a proficiency.
+    public var givesProficiency: Bool = false
+
+    /// Tables of treasure that the item is in.
+    public var lootTables: Set<UID> = []
+
+    /// Optional features that can make the item.
+    public var optionalFeatures: Set<UID> = []
+
+    /// What the item is for, in broad terms.
+    public var traits: Set<Trait> = []
+
+    // MARK: Media
+
+    /// Whether there is lore about the item.
+    public var hasFluff: Bool = false
+
+    /// Whether there are images of the item.
+    public var hasFluffImages: Bool = false
+}
+
+extension Item: PublishedContent {
+    /// Edition of the rules the item belongs to.
+    ///
+    /// Unless it is set, the edition is inferred. An item that has been reprinted belongs to the ``Edition/legacy``
+    /// rules, and one that has not to the ``Edition/modern`` rules.
+    public var edition: Edition {
+        get { _edition ?? (reprintedAs.isEmpty ? .modern : .legacy) }
+        set { _edition = newValue }
+    }
+}

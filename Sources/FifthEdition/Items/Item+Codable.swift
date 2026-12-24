@@ -1,0 +1,118 @@
+//
+//  Item+Codable.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/24/26.
+//
+
+import Foundation
+
+extension Item: Codable {
+    enum CodingKeys: String, CodingKey {
+        case name
+        case alias
+        case groups = "group"
+        case edition
+        case rarity
+        case source
+        case otherSources
+        case referenceSources
+        case additionalSources
+        case isLegacy = "legacy"
+        case page
+        case reprintedAs
+        case isCursed = "curse"
+        case primaryDetail = "detail1"
+        case secondaryDetail = "detail2"
+        case tier
+        case isSentient = "sentient"
+        case optionalFeatures = "optionalfeatures"
+        case classFeatures
+        case givesProficiency = "grantsProficiency"
+        case givesLanguage = "grantsLanguage"
+        case traits = "miscTags"
+        case lootTables
+        case entries
+        case additionalEntries
+        case hasReferences = "hasRefs"
+        case hasFluff
+        case hasFluffImages
+        case srd
+        case srd52
+        case basicRules
+        case basicRules2024
+        // TODO: _copy.
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        name = try container.decode(String.self, forKey: .name)
+        alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
+        groups = try container.decodeIfPresent(Set<String>.self, forKey: .groups) ?? []
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
+        rarity = try container.decodeIfPresent(Rarity.self, forKey: .rarity)
+        source = try container.decode(String.self, forKey: .source)
+        otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
+        referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
+        additionalSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .additionalSources) ?? []
+        isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
+        page = try container.decodeIfPresent(Page.self, forKey: .page)
+        reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
+        isCursed = try container.decodeIfPresent(Bool.self, forKey: .isCursed) ?? false
+        primaryDetail = try container.decodeIfPresent(String.self, forKey: .primaryDetail)
+        secondaryDetail = try container.decodeIfPresent(String.self, forKey: .secondaryDetail)
+        tier = try container.decodeIfPresent(Tier.self, forKey: .tier)
+        isSentient = try container.decodeIfPresent(Bool.self, forKey: .isSentient) ?? false
+        optionalFeatures = try Set(container.decodeUIDsIfPresent(forKey: .optionalFeatures, defaultSource: "PHB"))
+        classFeatures = try container.decodeIfPresent(Set<String>.self, forKey: .classFeatures) ?? []
+        givesProficiency = try container.decodeIfPresent(Bool.self, forKey: .givesProficiency) ?? false
+        givesLanguage = try container.decodeIfPresent(Bool.self, forKey: .givesLanguage) ?? false
+        traits = try container.decodeIfPresent(Set<Trait>.self, forKey: .traits, configuration: .tag) ?? []
+        lootTables = try Set(container.decodeUIDsIfPresent(forKey: .lootTables, defaultSource: "DMG"))
+        entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
+        additionalEntries = try container.decodeIfPresent([Entry].self, forKey: .additionalEntries) ?? []
+        hasReferences = try container.decodeIfPresent(Bool.self, forKey: .hasReferences) ?? false
+        hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
+        hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
+        srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
+        srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
+        basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
+        basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(!alias.isEmpty ? alias : nil, forKey: .alias)
+        try container.encodeIfPresent(!groups.isEmpty ? groups : nil, forKey: .groups)
+        try container.encodeIfPresent(_edition, forKey: .edition)
+        try container.encodeIfPresent(rarity, forKey: .rarity)
+        try container.encode(source, forKey: .source)
+        try container.encodeIfPresent(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)
+        try container.encodeIfPresent(!referenceSources.isEmpty ? referenceSources : nil, forKey: .referenceSources)
+        try container.encodeIfPresent(!additionalSources.isEmpty ? additionalSources : nil, forKey: .additionalSources)
+        try container.encodeIfPresent(isLegacy ? true : nil, forKey: .isLegacy)
+        try container.encodeIfPresent(page, forKey: .page)
+        try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
+        try container.encodeIfPresent(isCursed ? true : nil, forKey: .isCursed)
+        try container.encodeIfPresent(primaryDetail, forKey: .primaryDetail)
+        try container.encodeIfPresent(secondaryDetail, forKey: .secondaryDetail)
+        try container.encodeIfPresent(tier, forKey: .tier)
+        try container.encodeIfPresent(isSentient ? true : nil, forKey: .isSentient)
+        try container.encodeUIDsIfPresent(optionalFeatures, forKey: .optionalFeatures)
+        try container.encodeIfPresent(!classFeatures.isEmpty ? classFeatures : nil, forKey: .classFeatures)
+        try container.encodeIfPresent(givesProficiency ? true : nil, forKey: .givesProficiency)
+        try container.encodeIfPresent(givesLanguage ? true : nil, forKey: .givesLanguage)
+        try container.encodeIfPresent(!traits.isEmpty ? traits : nil, forKey: .traits, configuration: .tag)
+        try container.encodeUIDsIfPresent(lootTables, forKey: .lootTables)
+        try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
+        try container.encodeIfPresent(!additionalEntries.isEmpty ? additionalEntries : nil, forKey: .additionalEntries)
+        try container.encodeIfPresent(hasReferences ? true : nil, forKey: .hasReferences)
+        try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
+        try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
+        try container.encodeIfPresent(srd, forKey: .srd)
+        try container.encodeIfPresent(srd52, forKey: .srd52)
+        try container.encodeIfPresent(basicRules, forKey: .basicRules)
+        try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
+    }
+}

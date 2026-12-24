@@ -245,6 +245,7 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 - Delete helpers nothing uses any more. Reuse an existing type (`Entity` for kinds of content) rather than adding a
   parallel enum.
 - Don't add a second property that holds the same fact as another.
+- The storage behind a computed property has its name with an underscore (`_edition` behind `edition`).
 - Prefer member functions to `static` helpers, only use local closures if captured state is mutated, otherwise pass
   arguments to member functions.
 
@@ -332,6 +333,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   live on the type as `X.CodingKeys`, grouped by struct with a comment each.
 - Helpers use configuration coding (`CodableWithConfiguration`), never wrapper types: `TagCoding` with
   `configuration: .tag`; `Ability` with `configuration: .abbreviated` wherever data writes `"str"`/`"dex"`.
+- A type that the data writes as an abbreviation (`ItemType` as `"M"`) codes it with `TagCoding`, and its raw value is
+  the name (`"Melee Weapon"`).
 - No Codable for an identifier type unless something actually decodes it.
 - Collections are non-optional with empty defaults (`Set<Damage>` decoded with `?? []`), not optionals.
 - Coding gotchas: Foundation provides configuration coding only for `Optional` and `Array` (`Set` is in
