@@ -25,16 +25,7 @@ struct CreatureDetail: View {
             CreatureStats(creature: creature)
             CreatureEntries(creature: creature)
         }
-        .rollPopover(dice: creature.dice(for:))
-        .tint(tint)
-    }
-
-    /// Color used for stat blocks by the books of the creature's edition.
-    private var tint: Color {
-        switch creature.edition {
-        case .legacy: .legacyStatBlock
-        case .modern: .statBlock
-        }
+        .statBlockStyle(edition: creature.edition, dice: creature.dice(for:))
     }
 }
 
