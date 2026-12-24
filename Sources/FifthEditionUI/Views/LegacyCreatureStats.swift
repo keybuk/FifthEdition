@@ -113,7 +113,7 @@ public struct LegacyCreatureStats: View {
             Divider()
                 .background(.tint)
 
-            LegacyCreatureAbilities(creature: creature)
+            LegacyAbilities(creature: creature)
 
             Divider()
                 .background(.tint)

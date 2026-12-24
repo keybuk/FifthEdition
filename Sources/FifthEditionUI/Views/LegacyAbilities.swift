@@ -1,5 +1,5 @@
 //
-//  LegacyCreatureAbilities.swift
+//  LegacyAbilities.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 6/9/26.
@@ -8,17 +8,17 @@
 import FifthEdition
 import SwiftUI
 
-/// View displaying a legacy Creature's ability scores.
+/// View displaying ability scores in the legacy style.
 ///
-/// A ``LegacyCreatureAbilities`` view displays a legacy creature's ability scores in the format used within stat blocks
-/// in the 2014 5e edition books.
+/// A ``LegacyAbilities`` view displays the ability scores of a creature or an object in the format used within stat
+/// blocks in the 2014 5e edition books.
 ///
 /// ## Styling
 /// The names of the six abilities use the active ``tint(_:)`` color, and so do the modifiers, since they are
 /// links. The `statBlock` color can be used to apply the standard coloring to these elements while still using the
 /// primary UI color for the scores for higher contrast on a display:
 /// ```swift
-/// LegacyCreatureAbilities(creature: creature)
+/// LegacyAbilities(creature: creature)
 ///     .tint(.statBlock)
 /// ```
 ///
@@ -26,7 +26,7 @@ import SwiftUI
 /// ``foregroundStyle(_:)`` at the
 /// same time:
 /// ```swift
-/// LegacyCreatureAbilities(creature: creature)
+/// LegacyAbilities(creature: creature)
 ///     .foregroundStyle(.tint)
 ///     .tint(.statBlock)
 /// ```
@@ -34,21 +34,28 @@ import SwiftUI
 /// ## Rolls
 /// Each modifier has the roll made with it, which the default markup style makes a link. A tap on it performs the
 /// action set with ``SwiftUICore/View/onRoll(perform:)``.
-public struct LegacyCreatureAbilities: View {
+public struct LegacyAbilities: View {
     /// Locale to format text in.
     @Environment(\.locale) private var locale
 
     /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
-    /// Creature to display.
-    private let creature: Creature
+    /// Ability scores to display.
+    private let abilities: [Ability: AbilityScore]
 
     /// Creates a view of a creature's abilities.
     ///
     /// - Parameter creature: Creature to display.
     public init(creature: Creature) {
-        self.creature = creature
+        abilities = creature.abilities
+    }
+
+    /// Creates a view of an object's abilities.
+    ///
+    /// - Parameter object: Object to display.
+    public init(object: Object) {
+        abilities = object.abilities
     }
 
     public var body: some View {
@@ -67,8 +74,8 @@ public struct LegacyCreatureAbilities: View {
 
             GridRow {
                 ForEach(Ability.allCases, id: \.self) { ability in
-                    let abilityScore = creature.abilities[ability]
-                    if let abilityScore, let abilityModifier = creature[ability] {
+                    let abilityScore = abilities[ability]
+                    if let abilityScore, let abilityModifier = AbilityModifier(abilityScore) {
                         let roll = MarkupRoll.abilityCheck(ability: ability, score: abilityScore, name: nil)
                         Text(
                             "\(abilityScore, style: markupStyle, locale: locale) (\(abilityModifier, format: .abilityModifier(roll: roll), style: markupStyle, locale: locale))",
@@ -108,7 +115,22 @@ public struct LegacyCreatureAbilities: View {
     )
 
     ScrollView {
-        LegacyCreatureAbilities(creature: creature)
+        LegacyAbilities(creature: creature)
+            .tint(.legacyStatBlock)
+            .padding()
+    }
+}
+
+#Preview("Object") {
+    let object = Object(
+        name: "Captain",
+        source: "HB",
+        type: .unknown,
+        abilities: [.strength: 10, .dexterity: 1, .intelligence: 14, .wisdom: 10, .charisma: 16],
+    )
+
+    ScrollView {
+        LegacyAbilities(object: object)
             .tint(.legacyStatBlock)
             .padding()
     }
