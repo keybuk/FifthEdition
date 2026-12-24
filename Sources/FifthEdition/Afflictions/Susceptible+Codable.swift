@@ -33,6 +33,13 @@ extension Susceptible: CodableWithConfiguration {
         case note
         case isConditional = "cond"
         case special
+
+        case choose
+    }
+
+    enum ChooseCodingKeys: String, CodingKey {
+        case from
+        case count
     }
 
     /// Returns the coding key that holds the susceptibilities coded with a configuration.
@@ -61,6 +68,12 @@ extension Susceptible: CodableWithConfiguration {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             if let special = try container.decodeIfPresent(String.self, forKey: .special) {
                 self = .special(special)
+            } else if container.contains(.choose) {
+                let chooseContainer = try container.nestedContainer(keyedBy: ChooseCodingKeys.self, forKey: .choose)
+                self = try .choice(
+                    chooseContainer.decode(Set<Susceptible>.self, forKey: .from, configuration: configuration),
+                    count: chooseContainer.decodeIfPresent(Int.self, forKey: .count) ?? 1,
+                )
             } else {
                 self = try .susceptible(
                     container.decode(Set<Susceptible>.self,
@@ -76,6 +89,11 @@ extension Susceptible: CodableWithConfiguration {
 
     public func encode(to encoder: any Encoder, configuration: CodingConfiguration) throws {
         switch self {
+        case let .choice(choices, count):
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            var chooseContainer = container.nestedContainer(keyedBy: ChooseCodingKeys.self, forKey: .choose)
+            try chooseContainer.encode(choices, forKey: .from, configuration: configuration)
+            try chooseContainer.encodeIfPresent(count != 1 ? count : nil, forKey: .count)
         case let .condition(condition):
             var container = encoder.singleValueContainer()
             try container.encode(condition)

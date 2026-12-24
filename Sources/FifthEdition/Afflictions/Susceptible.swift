@@ -26,11 +26,18 @@
 /// // "Bludgeoning, Piercing, and Slashing from nonmagical weapons that aren't silvered"
 /// ```
 ///
+/// The susceptibilities that a player chooses from, as some species and feats give them, are in the associated values
+/// of
+/// ``choice(_:count:)``.
+///
 /// Special rules are given as human-readable text in the associated value of ``special(_:)``.
 ///
 /// The `preNote` and `note` associated values, and the text of ``special(_:)``, may contain inline markup, see
 /// <doc:Markup>.
 public enum Susceptible: Equatable, Hashable, Sendable {
+    /// Number of susceptibilities of the player's choice from a set.
+    case choice(Set<Susceptible>, count: Int = 1)
+
     /// Immunity to a condition.
     case condition(Condition)
 
@@ -48,6 +55,12 @@ public enum Susceptible: Equatable, Hashable, Sendable {
 extension Susceptible: Comparable {
     public static func < (lhs: Self, rhs: Self) -> Bool {
         switch (lhs, rhs) {
+        case let (.choice(lhsChoices, lhsCount), .choice(rhsChoices, rhsCount)):
+            if lhsChoices != rhsChoices {
+                lhsChoices.sorted().lexicographicallyPrecedes(rhsChoices.sorted())
+            } else {
+                lhsCount < rhsCount
+            }
         case let (.condition(lhsCondition), .condition(rhsCondition)):
             lhsCondition.rawValue < rhsCondition.rawValue
         case let (.damage(lhsDamage), .damage(rhsDamage)):
@@ -75,6 +88,8 @@ extension Susceptible: Comparable {
             lhsSpecial < rhsSpecial
         case (_, .special): true
         case (.special, _): false
+        case (_, .choice): true
+        case (.choice, _): false
         case (_, .susceptible): true
         case (.susceptible, _): false
         case (_, .condition): true
