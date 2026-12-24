@@ -24,7 +24,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/spells/sources.json`: 1.0.2
  * `schema-template/spells/spells.json`: 1.9.29
  * `schema-template/tables.json`: 1.2.0
- * `schema-template/util.json`: 1.18.2
+ * `schema-template/util.json`: 1.19.11
  * `schema-template/util-copy.json`: 1.1.5
  * `schema-template/util-edition.json`: 1.0.1
  * `schema-template/util-time.json`: 1.0.5
