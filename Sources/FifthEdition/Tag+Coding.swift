@@ -80,6 +80,17 @@ extension HazardType: TagCoding {
     ]
 }
 
+extension Item.Trait: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(Item.Trait, String)] = [
+        (.consumable, "CNS"),
+        (.drink, "DRK"),
+        (.food, "FOD"),
+        (.makesFoodOrWater, "CF/W"),
+        (.trinket, "TT"),
+    ]
+}
+
 extension ItemMastery: TagCoding {
     /// Maps each value to its tag, which is its name.
     public static let tags: [(ItemMastery, String)] = allCases.map { ($0, $0.rawValue) }

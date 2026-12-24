@@ -20,6 +20,7 @@ Swift support for 5etools schema.
 - ``CreatureTemplates``
 - ``Feats``
 - ``Index``
+- ``Items``
 - ``Languages``
 - ``LegendaryGroups``
 - ``Objects``

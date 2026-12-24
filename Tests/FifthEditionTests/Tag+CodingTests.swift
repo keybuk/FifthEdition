@@ -136,6 +136,19 @@ struct HazardTypeCodableTests {
     }
 }
 
+struct ItemTraitCodableTests {
+    @Test(arguments: Item.Trait.tags)
+    func `Tagged values`(value: Item.Trait, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: value,
+            configuration: .tag,
+        )
+    }
+}
+
 struct ItemPropertyCodableTests {
     @Test(arguments: ItemProperty.tags)
     func `Tagged item properties`(itemProperty: ItemProperty, tag: String) throws {
