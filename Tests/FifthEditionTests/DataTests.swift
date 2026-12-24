@@ -459,4 +459,83 @@ struct DataTests {
         )
         #expect(unknownKeys == [])
     }
+
+    @Test
+    func `Decode base items`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: BaseItems.jsonPath)
+        let baseItems = try Self.decode(BaseItems.self, at: url)
+        #expect(!baseItems.item.isEmpty)
+        #expect(!baseItems.property.isEmpty)
+        #expect(!baseItems.type.isEmpty)
+        #expect(!baseItems.typeAddition.isEmpty)
+        #expect(!baseItems.entry.isEmpty)
+        #expect(!baseItems.mastery.isEmpty)
+    }
+
+    @Test
+    func `Base item keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "baseitem",
+            at: directory.appending(path: BaseItems.jsonPath),
+            for: Item.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Item property keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "itemProperty",
+            at: directory.appending(path: BaseItems.jsonPath),
+            for: ItemProperty.Rules.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Item type keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "itemType",
+            at: directory.appending(path: BaseItems.jsonPath),
+            for: ItemType.Rules.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Item type addition keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "itemTypeAdditionalEntries",
+            at: directory.appending(path: BaseItems.jsonPath),
+            for: ItemType.AdditionalRules.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Shared item text keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "itemEntry",
+            at: directory.appending(path: BaseItems.jsonPath),
+            for: ItemEntry.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Item mastery keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "itemMastery",
+            at: directory.appending(path: BaseItems.jsonPath),
+            for: ItemMastery.Rules.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
 }

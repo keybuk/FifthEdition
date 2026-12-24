@@ -12,6 +12,7 @@ Swift support for 5etools schema.
 
 - ``Actions``
 - ``Adventures``
+- ``BaseItems``
 - ``Bestiary``
 - ``Books``
 - ``ConditionsAndDiseases``
