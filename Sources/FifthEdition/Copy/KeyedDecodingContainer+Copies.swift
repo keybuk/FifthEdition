@@ -106,7 +106,7 @@ private struct CopyElement<Content: CopyDecodable> {
 
     /// Reads the identity and parent of content.
     /// - Parameter decoder: Decoder for the content.
-    /// - Throws: `DecodingError` when the content has no name or source, or its ``Copy`` is not valid.
+    /// - Throws: `DecodingError` when the content has no source, or its ``Copy`` is not valid.
     init(decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         uid = try Content.decodeUID(from: decoder)

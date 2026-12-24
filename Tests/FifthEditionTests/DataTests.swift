@@ -672,4 +672,45 @@ struct DataTests {
         )
         #expect(unknownKeys == [])
     }
+
+    @Test
+    func `Decode species`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Taxonomy.jsonPath)
+        let taxonomy = try JSONDecoder().decode(
+            Taxonomy.self,
+            from: Data(contentsOf: url),
+            configuration: Taxonomy.DecodingConfiguration(),
+        )
+        #expect(!taxonomy.species.isEmpty)
+        // Every version that a species or subspecies writes is there.
+        let versions = taxonomy.species.flatMap(\.versions) + taxonomy.subspecies.flatMap(\.versions)
+        #expect(taxonomy.species.compactMap(\.versionOf).count == versions.count)
+        #expect(taxonomy.species.contains { $0.versionOf != nil })
+        #expect(!taxonomy.subspecies.isEmpty)
+    }
+
+    @Test
+    func `Species keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "race",
+            at: directory.appending(path: Taxonomy.jsonPath),
+            for: Species.CodingKeys.self,
+        )
+        // Sounds aren't decoded.
+        #expect(unknownKeys == ["soundClip"])
+    }
+
+    @Test
+    func `Subspecies keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "subrace",
+            at: directory.appending(path: Taxonomy.jsonPath),
+            for: Subspecies.CodingKeys.self,
+        )
+        // Sounds aren't decoded.
+        #expect(unknownKeys == ["soundClip"])
+    }
 }
