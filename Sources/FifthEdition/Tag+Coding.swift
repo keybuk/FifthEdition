@@ -42,6 +42,20 @@ extension Damage: TagCoding {
     ]
 }
 
+extension FeatCategory: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(FeatCategory, String)] = [
+        (.darkGift, "DG"),
+        (.dragonmark, "D"),
+        (.epicBoon, "EB"),
+        (.fightingStyle, "FS"),
+        (.paladinFightingStyle, "FS:P"),
+        (.rangerFightingStyle, "FS:R"),
+        (.general, "G"),
+        (.origin, "O"),
+    ]
+}
+
 extension LanguageTag: TagCoding {
     /// Maps each value to its tag.
     public static let tags: [(LanguageTag, String)] = [
