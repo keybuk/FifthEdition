@@ -13,6 +13,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/bestiary/index.json`: 1.0.0
  * `schema-template/bestiary/template.json`: 2.0.2
  * `schema-template/books.json`: 1.2.21
+ * `schema-template/charcreationoptions.json`: 1.3.1
  * `schema-template/conditionsdiseases.json`: 1.2.13
  * `schema-template/corpus-shared.json`: 1.0.2
  * `schema-template/entry.json`: 1.12.3
@@ -22,18 +23,19 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/items.json`: 1.14.30
  * `schema-template/languages.json`: 1.2.0
  * `schema-template/magicvariants.json`: 1.9.21
+ * `schema-template/optionalfeatures.json`: 1.12.12
  * `schema-template/senses.json`: 1.1.0
  * `schema-template/skills.json`: 1.1.0
  * `schema-template/spells/index.json`: 1.0.0
  * `schema-template/spells/sources.json`: 1.0.2
  * `schema-template/spells/spells.json`: 1.9.29
  * `schema-template/tables.json`: 1.2.0
- * `schema-template/util.json`: 1.19.11
  * `schema-template/util-additionalspells.json`: 1.0.6
  * `schema-template/util-copy.json`: 1.1.5
  * `schema-template/util-edition.json`: 1.0.1
  * `schema-template/util-time.json`: 1.0.5
  * `schema-template/util-token.json`: 1.0.3
+ * `schema-template/util.json`: 1.19.11
  * `schema-template/variantrules.json`: 1.2.0
 
 ## Data tests

@@ -301,6 +301,9 @@
     "Cost:" : {
       "comment" : "Title of the line that shows the cost of an item."
     },
+    "Cost: %@" : {
+      "comment" : "What a character spends to use an optional feature. The argument is the cost, such as 2 Sorcery Points."
+    },
     "CR" : {
       "comment" : "Title of the challenge rating stat in a creature's stat block."
     },
@@ -481,6 +484,9 @@
     },
     "Yes" : {
       "comment" : "Says that a character can choose a feat more than once, after the title Repeatable."
+    },
+    "You may replace the standard feature of your background with this feature." : {
+      "comment" : "Displayed before the text of a feature that a player may choose in place of the one that their character's background gives."
     }
   },
   "version" : "1.3"

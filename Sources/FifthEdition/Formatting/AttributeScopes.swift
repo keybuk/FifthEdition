@@ -141,6 +141,11 @@ public extension AttributeScopes {
             public static let name = "ChallengeRating"
         }
 
+        public enum CharacterOptionTypeAttribute: AttributedStringKey {
+            public typealias Value = CharacterOption.OptionType
+            public static let name = "CharacterOption.OptionType"
+        }
+
         public enum ColorAttribute: AttributedStringKey {
             public typealias Value = String
             public static let name = "Color"
@@ -311,6 +316,11 @@ public extension AttributeScopes {
             public static let name = "Movement"
         }
 
+        public enum OptionalFeatureTypeAttribute: AttributedStringKey {
+            public typealias Value = OptionalFeatureType
+            public static let name = "OptionalFeatureType"
+        }
+
         public enum PassiveAttribute: AttributedStringKey {
             public typealias Value = Passive
             public static let name = "Passive"
@@ -339,6 +349,11 @@ public extension AttributeScopes {
         public enum ResourceAttribute: AttributedStringKey {
             public typealias Value = Resource
             public static let name = "Resource"
+        }
+
+        public enum ResourceCostAttribute: AttributedStringKey {
+            public typealias Value = ResourceCost
+            public static let name = "ResourceCost"
         }
 
         public enum RollAttribute: AttributedStringKey {
@@ -490,6 +505,9 @@ public extension AttributeScopes {
         /// Attribute holding the ``ChallengeRating`` that the text was formatted from.
         public let challengeRating: ChallengeRatingAttribute
 
+        /// Attribute holding the ``CharacterOption/OptionType`` that the text was formatted from.
+        public let characterOptionType: CharacterOptionTypeAttribute
+
         /// Attribute holding the text color given by inline markup.
         public let color: ColorAttribute
 
@@ -592,6 +610,9 @@ public extension AttributeScopes {
         /// Attribute holding the ``Movement`` that the text was formatted from.
         public let movement: MovementAttribute
 
+        /// Attribute holding the ``OptionalFeatureType`` that the text was formatted from.
+        public let optionalFeatureType: OptionalFeatureTypeAttribute
+
         /// Attribute holding the ``Passive`` that the text was formatted from.
         public let passive: PassiveAttribute
 
@@ -609,6 +630,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Resource`` that the text was formatted from.
         public let resource: ResourceAttribute
+
+        /// Attribute holding the ``ResourceCost`` that the text was formatted from.
+        public let resourceCost: ResourceCostAttribute
 
         /// Attribute holding the ``MarkupRoll`` that tapping the text rolls.
         public let roll: RollAttribute

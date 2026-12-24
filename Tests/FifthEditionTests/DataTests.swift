@@ -611,4 +611,42 @@ struct DataTests {
         )
         #expect(unknownKeys == [])
     }
+
+    @Test
+    func `Decode optional features`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: OptionalFeatures.jsonPath)
+        let optionalFeatures = try Self.decode(OptionalFeatures.self, at: url)
+        #expect(!optionalFeatures.optionalFeature.isEmpty)
+    }
+
+    @Test
+    func `Optional feature keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "optionalfeature",
+            at: directory.appending(path: OptionalFeatures.jsonPath),
+            for: OptionalFeature.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode character options`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: CharacterOptions.jsonPath)
+        let characterOptions = try Self.decode(CharacterOptions.self, at: url)
+        #expect(!characterOptions.characterOption.isEmpty)
+    }
+
+    @Test
+    func `Character option keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "charoption",
+            at: directory.appending(path: CharacterOptions.jsonPath),
+            for: CharacterOption.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
 }
