@@ -58,6 +58,12 @@ public struct Feat: Equatable, Hashable, Sendable {
     /// Where the feat is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Feat that this is a copy of.
+    ///
+    /// Set when the feat is decoded as a ``Copy`` of its parent. It isn't encoded, because every property that was
+    /// taken from the parent is.
+    public var copyOf: UID?
+
     // MARK: Stats
 
     /// Category of the feat, or `nil` for the feats of the 2014 books, which had none.
