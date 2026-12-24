@@ -49,6 +49,9 @@
     "Languages" : {
       "comment" : "Title of the list of languages, shown in the sidebar."
     },
+    "Legendary Groups" : {
+      "comment" : "Title of the list of legendary groups, shown in the sidebar."
+    },
     "Loading…" : {
       "comment" : "Shown while the 5etools data is being read."
     },

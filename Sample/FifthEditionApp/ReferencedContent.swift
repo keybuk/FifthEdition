@@ -42,6 +42,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Rules for a language.
     case language(Language.Rules)
 
+    /// Legendary group.
+    case legendaryGroup(LegendaryGroup)
+
     /// Optional feature.
     case optionalFeature(OptionalFeature)
 

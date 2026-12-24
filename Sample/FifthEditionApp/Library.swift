@@ -52,6 +52,9 @@ final class Library {
     /// Rules for languages, grouped by source.
     private(set) var languages: [SourceGroup<Language.Rules>] = []
 
+    /// Legendary groups, grouped by source.
+    private(set) var legendaryGroups: [SourceGroup<LegendaryGroup>] = []
+
     /// Optional features, grouped by source.
     private(set) var optionalFeatures: [SourceGroup<OptionalFeature>] = []
 
@@ -89,6 +92,7 @@ final class Library {
             && itemProperties.isEmpty
             && items.isEmpty
             && languages.isEmpty
+            && legendaryGroups.isEmpty
             && optionalFeatures.isEmpty
             && rules.isEmpty
             && senses.isEmpty
@@ -113,6 +117,7 @@ final class Library {
             itemProperties.map(\.source),
             items.map(\.source),
             languages.map(\.source),
+            legendaryGroups.map(\.source),
             optionalFeatures.map(\.source),
             rules.map(\.source),
             senses.map(\.source),
@@ -123,6 +128,14 @@ final class Library {
             tables.map(\.source),
         ]
         return Set(sources.joined()).sorted()
+    }
+
+    /// Returns the legendary group of a creature.
+    /// - Parameter creature: Creature that may have one.
+    /// - Returns: `nil` if the creature has none, or it isn't in the library.
+    func legendaryGroup(of creature: Creature) -> LegendaryGroup? {
+        guard let uid = creature.legendaryGroup else { return nil }
+        return legendaryGroups.lazy.flatMap(\.contents).first { $0.uid == uid }
     }
 
     /// Returns the content that a reference in markup refers to.
@@ -194,6 +207,13 @@ final class Library {
             guard let rules = languages.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
             else { return nil }
             return .language(rules)
+
+        // {@legroup unicorn}
+        case .legendaryGroup:
+            guard let legendaryGroup = legendaryGroups.lazy.flatMap(\.contents)
+                .first(named: name, source: source ?? "MM")
+            else { return nil }
+            return .legendaryGroup(legendaryGroup)
 
         // {@creature aboleth|XMM}
         case .monster:
@@ -271,6 +291,7 @@ final class Library {
             itemProperties.searchResults(for: searchText, kind: .itemProperties),
             items.searchResults(for: searchText, kind: .items),
             languages.searchResults(for: searchText, kind: .languages),
+            legendaryGroups.searchResults(for: searchText, kind: .legendaryGroups),
             optionalFeatures.searchResults(for: searchText, kind: .optionalFeatures),
             rules.searchResults(for: searchText, kind: .rules),
             senses.searchResults(for: searchText, kind: .senses),
@@ -313,6 +334,7 @@ final class Library {
         async let itemProperties = loader.itemProperties()
         async let items = loader.items()
         async let languages = loader.languages()
+        async let legendaryGroups = loader.legendaryGroups()
         async let optionalFeatures = loader.optionalFeatures()
         async let rules = loader.rules()
         async let senses = loader.senses()
@@ -336,6 +358,7 @@ final class Library {
             itemProperties,
             items,
             languages,
+            legendaryGroups,
             optionalFeatures,
             rules,
             senses,
@@ -358,6 +381,7 @@ final class Library {
             self.itemProperties,
             self.items,
             self.languages,
+            self.legendaryGroups,
             self.optionalFeatures,
             self.rules,
             self.senses,

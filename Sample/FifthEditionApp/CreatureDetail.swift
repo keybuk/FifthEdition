@@ -11,6 +11,9 @@ import SwiftUI
 
 /// View displaying the stat block of a creature, with rolls that can be made.
 struct CreatureDetail: View {
+    /// Content that the legendary group of the creature is looked up in.
+    @Environment(Library.self) private var library
+
     /// Creature to display.
     private let creature: Creature
 
@@ -23,7 +26,7 @@ struct CreatureDetail: View {
     var body: some View {
         VStack(alignment: .leading) {
             CreatureStats(creature: creature)
-            CreatureEntries(creature: creature)
+            CreatureEntries(creature: creature, legendaryGroup: library.legendaryGroup(of: creature))
         }
         .statBlockStyle(edition: creature.edition, dice: creature.dice(for:))
     }
@@ -35,4 +38,5 @@ struct CreatureDetail: View {
             .padding()
     }
     .environment(PopoverQueue())
+    .environment(Library())
 }

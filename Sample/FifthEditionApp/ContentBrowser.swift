@@ -21,6 +21,7 @@ struct ContentBrowser: View {
     /// Kinds of content, in the order they are shown in the sidebar.
     private static let kinds: [ContentKind] = [
         .creatures,
+        .legendaryGroups,
         .species,
         .backgrounds,
         .feats,
@@ -127,6 +128,10 @@ struct ContentBrowser: View {
             ContentList(groups: library.items, selection: $navigation.selection[.items]) { ContentRow($0) }
         case .content(.languages):
             ContentList(groups: library.languages, selection: $navigation.selection[.languages]) { ContentRow($0) }
+        case .content(.legendaryGroups):
+            ContentList(groups: library.legendaryGroups, selection: $navigation.selection[.legendaryGroups]) {
+                ContentRow($0)
+            }
         case .content(.optionalFeatures):
             ContentList(groups: library.optionalFeatures, selection: $navigation.selection[.optionalFeatures]) {
                 ContentRow($0)
@@ -222,6 +227,10 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.items, selection: location?.uid) { ItemDetail(item: $0) }
         case .languages:
             ContentDetail(groups: library.languages, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+        case .legendaryGroups:
+            ContentDetail(groups: library.legendaryGroups, selection: location?.uid) {
+                LegendaryGroupDetail(legendaryGroup: $0)
+            }
         case .optionalFeatures:
             ContentDetail(groups: library.optionalFeatures, selection: location?.uid) {
                 OptionalFeatureDetail(feature: $0)
