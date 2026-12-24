@@ -10,10 +10,11 @@ import SwiftUI
 
 /// View displaying a legacy Creature's traits and actions.
 ///
-/// A ``LegacyCreatureEntries`` view displays the part of a stat block beneath the creature's statistics, in the format
-/// used in the 2014 5e edition books: its traits without a heading, then its actions, bonus actions, reactions,
-/// legendary actions, and mythic actions, each under a heading, and then its variants and its footer. Spellcasting is
-/// displayed in the section that it names. Each variant is displayed in a box.
+/// A ``LegacyCreatureEntries`` view displays the part of a stat block beneath the creature's statistics, in the
+/// format used in the 2014 5e edition books: its traits without a heading, then its actions, bonus actions,
+/// reactions, legendary actions, and mythic actions, each under a heading, then the lair actions and regional
+/// effects of its legendary group, and then its variants and its footer. Spellcasting is displayed in the section
+/// that it names. Each variant is displayed in a box.
 ///
 /// Together with ``LegacyCreatureStats`` it makes a complete stat block:
 /// ```swift
@@ -35,11 +36,18 @@ public struct LegacyCreatureEntries: View {
     /// Creature to display.
     private let creature: Creature
 
+    /// Legendary group that the creature refers to, or `nil` when it has none.
+    private let legendaryGroup: LegendaryGroup?
+
     /// Creates a view of a legacy creature's traits and actions.
     ///
-    /// - Parameter creature: Creature to display.
-    public init(creature: Creature) {
+    /// - Parameters:
+    ///   - creature: Creature to display.
+    ///   - legendaryGroup: Legendary group that the creature refers to with ``FifthEdition/Creature/legendaryGroup``,
+    ///     or `nil` to display none.
+    public init(creature: Creature, legendaryGroup: LegendaryGroup? = nil) {
         self.creature = creature
+        self.legendaryGroup = legendaryGroup
     }
 
     public var body: some View {
@@ -69,6 +77,10 @@ public struct LegacyCreatureEntries: View {
                             header: creature.mythicHeader,
                             entries: creature.sortedMythicActions,
                             isHangingList: true)
+
+            if let legendaryGroup {
+                LegendaryGroupEntries(legendaryGroup: legendaryGroup)
+            }
 
             if !creature.variants.isEmpty {
                 EntryView(creature.variants.map(\.entry))
