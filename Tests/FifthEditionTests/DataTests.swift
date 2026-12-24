@@ -424,4 +424,24 @@ struct DataTests {
         let sources = try Self.decode(SpellSources.self, at: url)
         #expect(!sources.spells.isEmpty)
     }
+
+    @Test
+    func `Decode legendary groups`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: LegendaryGroups.jsonPath)
+        let legendaryGroups = try Self.decode(LegendaryGroups.self, at: url)
+        #expect(!legendaryGroups.legendaryGroup.isEmpty)
+    }
+
+    @Test
+    func `Legendary group keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "legendaryGroup",
+            at: directory.appending(path: LegendaryGroups.jsonPath),
+            for: LegendaryGroup.CodingKeys.self,
+        )
+        // Copies aren't resolved yet, and nor are versions.
+        #expect(unknownKeys == ["_copy", "_versions"])
+    }
 }
