@@ -96,6 +96,9 @@ public struct Item: Equatable, Hashable, Sendable {
     /// What the item weighs, or `nil` when it isn't given.
     public var weight: Weight?
 
+    /// How the item protects its wearer, or `nil` when it doesn't.
+    public var armor: Armor?
+
     // MARK: Entry
 
     /// Description of the item.

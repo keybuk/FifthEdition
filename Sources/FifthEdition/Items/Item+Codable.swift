@@ -57,6 +57,10 @@ extension Item: Codable {
         case weapon
         case whip
         case wondrous
+        case armorClass = "ac"
+        case dexterityMaximum = "dexterityMax"
+        case strength
+        case stealth
         case cost = "value"
         case costMultiplier = "valueMult"
         case costRarity = "valueRarity"
@@ -105,6 +109,7 @@ extension Item: Codable {
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         classification = try decoder.decodeValue(Classification.self, unless: Classification())
+        armor = try container.contains(.armorClass) ? Armor(from: decoder) : nil
         cost = if let copper = try container.decodeIfPresent(Double.self, forKey: .cost) {
             .copper(copper)
         } else if let multiplier = try container.decodeIfPresent(Double.self, forKey: .costMultiplier) {
@@ -163,6 +168,7 @@ extension Item: Codable {
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try classification?.encode(to: encoder)
+        try armor?.encode(to: encoder)
         switch cost {
         case let .copper(copper): try container.encode(copper, forKey: .cost)
         case let .multiple(multiplier): try container.encode(multiplier, forKey: .costMultiplier)
