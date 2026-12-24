@@ -24,6 +24,7 @@ Swift support for 5etools schema.
 - ``Items``
 - ``Languages``
 - ``LegendaryGroups``
+- ``MagicVariants``
 - ``Objects``
 - ``OptionalFeatures``
 - ``Rules``

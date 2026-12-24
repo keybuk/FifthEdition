@@ -24,6 +24,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/items-base.json`: 1.7.0
  * `schema-template/items.json`: 1.14.30
  * `schema-template/languages.json`: 1.2.0
+ * `schema-template/magicvariants.json`: 1.9.21
  * `schema-template/objects.json`: 1.4.0
  * `schema-template/optionalfeatures.json`: 1.12.12
  * `schema-template/senses.json`: 1.1.0
