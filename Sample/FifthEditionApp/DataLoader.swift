@@ -130,6 +130,19 @@ struct DataLoader {
         try decode(Skills.self, at: Skills.jsonPath).skill.groupedBySource(sources())
     }
 
+    /// Reads every species, and the species that each subspecies makes.
+    /// - Returns: Species grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func species() async throws -> [SourceGroup<Species>] {
+        let taxonomy = try decode(Taxonomy.self, at: Taxonomy.jsonPath)
+        var species = Dictionary(taxonomy.species.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first })
+        let mergedSpecies = taxonomy.subspecies.compactMap { species[$0.species]?.merging($0) }
+
+        // A subspecies without a name of its own, such as that of the human, takes the place of its species.
+        species.merge(mergedSpecies.map { ($0.uid, $0) }, uniquingKeysWith: { _, merged in merged })
+        return try species.values.groupedBySource(sources())
+    }
+
     /// Reads every spell.
     /// - Returns: Spells grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
