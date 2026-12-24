@@ -14,6 +14,7 @@ extension LegendaryGroup: Codable {
         case lairActions
         case regionalEffects
         case mythicEncounter
+        case versions = "_versions"
         case copy = "_copy"
     }
 
@@ -26,6 +27,7 @@ extension LegendaryGroup: Codable {
         lairActions = try container.decodeIfPresent([Entry].self, forKey: .lairActions) ?? []
         regionalEffects = try container.decodeIfPresent([Entry].self, forKey: .regionalEffects) ?? []
         mythicEncounter = try container.decodeIfPresent([Entry].self, forKey: .mythicEncounter) ?? []
+        versions = try VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
     }
 
     public func encode(to encoder: any Encoder) throws {

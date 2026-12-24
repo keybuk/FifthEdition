@@ -27,6 +27,23 @@ import MemberwiseInit
 /// same file, and leaves out any whose parent is not. To resolve those too, decode with a
 /// ``CopyDecodingConfiguration`` that holds the parents; decoding then throws ``UnresolvedCopiesError`` when one is
 /// missing.
+///
+/// ## Versions
+/// A legendary group may have versions, such as the lair of each kind of dragon once it is a shadow dragon. Each is a
+/// complete legendary group, and follows the one that it is a version of.
+///
+/// The versions in the 5etools data apply templates, so decoding leaves them out unless the configuration holds those:
+///
+/// ```swift
+/// let templatesURL = sourceURL.appending(path: CreatureTemplates.jsonPath)
+/// let templates = try decoder.decode(CreatureTemplates.self, from: Data(contentsOf: templatesURL))
+///
+/// let configuration = CopyDecodingConfiguration<LegendaryGroup>(
+///     templates: templates.legendaryGroupTemplate.reduce(into: [:]) { $0[$1.uid] = $1 },
+/// )
+/// let legendaryGroups = try decoder.decode(LegendaryGroups.self, from: legendaryGroupsData,
+///                                          configuration: configuration)
+/// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct LegendaryGroups: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
