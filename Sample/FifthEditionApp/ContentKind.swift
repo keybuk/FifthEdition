@@ -70,6 +70,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Tables.
     case tables
 
+    /// Traps.
+    case traps
+
     /// Vehicles.
     case vehicles
 

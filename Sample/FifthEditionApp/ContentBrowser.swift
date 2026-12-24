@@ -33,6 +33,7 @@ struct ContentBrowser: View {
         .objects,
         .vehicles,
         .vehicleUpgrades,
+        .traps,
         .actions,
         .rules,
         .languages,
@@ -155,6 +156,8 @@ struct ContentBrowser: View {
             ContentList(groups: library.statuses, selection: $navigation.selection[.statuses]) { ContentRow($0) }
         case .content(.tables):
             ContentList(groups: library.tables, selection: $navigation.selection[.tables]) { ContentRow($0) }
+        case .content(.traps):
+            ContentList(groups: library.traps, selection: $navigation.selection[.traps]) { ContentRow($0) }
         case .content(.vehicles):
             ContentList(groups: library.vehicles, selection: $navigation.selection[.vehicles]) { ContentRow($0) }
         case .content(.vehicleUpgrades):
@@ -262,6 +265,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.statuses, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
         case .tables:
             ContentDetail(groups: library.tables, selection: location?.uid) { TableDetail(table: $0) }
+        case .traps:
+            ContentDetail(groups: library.traps, selection: location?.uid) { TrapDetail(trap: $0) }
         case .vehicles:
             ContentDetail(groups: library.vehicles, selection: location?.uid) { VehicleDetail(vehicle: $0) }
         case .vehicleUpgrades:

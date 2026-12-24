@@ -235,6 +235,13 @@ struct DataLoader {
         try decode(Tables.self, at: Tables.jsonPath).table.groupedBySource(sources())
     }
 
+    /// Reads every trap.
+    /// - Returns: Traps grouped by source.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    func traps() async throws -> [SourceGroup<Trap>] {
+        try decode(TrapsAndHazards.self, at: TrapsAndHazards.jsonPath).trap.groupedBySource(sources())
+    }
+
     /// Reads every vehicle.
     /// - Returns: Vehicles grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.

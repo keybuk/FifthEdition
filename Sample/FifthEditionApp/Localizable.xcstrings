@@ -109,6 +109,9 @@
     "Tables" : {
       "comment" : "Title of the list of tables, shown in the sidebar."
     },
+    "Traps" : {
+      "comment" : "Title of the list of traps, shown in the sidebar."
+    },
     "Vehicle Upgrades" : {
       "comment" : "Title of the list of vehicle upgrades, shown in the sidebar."
     },
