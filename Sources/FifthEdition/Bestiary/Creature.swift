@@ -645,7 +645,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     public var reaction: [Action] = []
 
     /// Legendary group providing the creature's lair actions and regional effects.
-    public var legendaryGroup: LegendaryGroup?
+    public var legendaryGroup: UID?
 
     /// Number of legendary actions the creature can take, where this differs from the usual three.
     public var legendaryActions: Int?
@@ -830,60 +830,3 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Whether images are available for the creature.
     public var hasFluffImages: Bool = false
 }
-
-public extension Creature {
-    /// Action, reaction or other ability of a creature.
-    @MemberwiseInit(.public)
-    struct Action: Codable, Equatable, Hashable, Sendable {
-        /// Name of the action, which may contain inline markup, see <doc:Markup>.
-        @Init(label: "_")
-        public var name: String
-
-        /// Description of the action.
-        public var entries: [Entry]
-    }
-}
-
-extension Creature.Action: Named {}
-
-public extension Creature {
-    /// Legendary group that holds the lair actions and regional effects of a creature.
-    @MemberwiseInit(.public)
-    struct LegendaryGroup: Codable, Equatable, Hashable, Sendable {
-        /// Name of the legendary group.
-        public var name: String
-
-        /// Source book of the legendary group.
-        public var source: String
-    }
-}
-
-public extension Creature {
-    /// Special trait of a creature.
-    @MemberwiseInit(.public, optionalsDefaultNil: true)
-    struct Trait: Codable, Equatable, Hashable, Sendable {
-        /// How a trait is displayed.
-        public enum TraitType: String, Codable, Sendable {
-            /// Displayed as an ordinary trait.
-            case entries
-
-            /// Displayed as an inset box.
-            case inset
-        }
-
-        /// Name of the trait, which may contain inline markup, see <doc:Markup>.
-        @Init(label: "_")
-        public var name: String
-
-        /// Description of the trait.
-        public var entries: [Entry]
-
-        /// How the trait is displayed.
-        public var type: TraitType?
-
-        /// Position of the trait, which places it before any trait without one.
-        public var sort: Int?
-    }
-}
-
-extension Creature.Trait: Named {}

@@ -259,6 +259,7 @@ struct DataTests {
         let url = directory.appending(path: CreatureTemplates.jsonPath)
         let templates = try Self.decode(CreatureTemplates.self, at: url)
         #expect(!templates.template.isEmpty)
+        #expect(!templates.legendaryGroupTemplate.isEmpty)
     }
 
     @Test
@@ -712,5 +713,38 @@ struct DataTests {
         )
         // Sounds aren't decoded.
         #expect(unknownKeys == ["soundClip"])
+    }
+
+    @Test
+    func `Decode legendary groups`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: LegendaryGroups.jsonPath)
+        let templates = try Self.decode(
+            CreatureTemplates.self,
+            at: directory.appending(path: CreatureTemplates.jsonPath),
+        )
+        let legendaryGroups = try JSONDecoder().decode(
+            LegendaryGroups.self,
+            from: Data(contentsOf: url),
+            configuration: CopyDecodingConfiguration(
+                templates: templates.legendaryGroupTemplate.reduce(into: [:]) { $0[$1.uid] = $1 },
+            ),
+        ).legendaryGroup
+        #expect(!legendaryGroups.isEmpty)
+        // Every version that a legendary group writes follows it.
+        #expect(legendaryGroups.compactMap(\.versionOf).count
+            == legendaryGroups.map(\.versions.count).reduce(0, +))
+        #expect(legendaryGroups.contains { $0.versionOf != nil })
+    }
+
+    @Test
+    func `Legendary group keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "legendaryGroup",
+            at: directory.appending(path: LegendaryGroups.jsonPath),
+            for: LegendaryGroup.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
     }
 }

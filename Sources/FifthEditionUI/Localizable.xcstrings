@@ -286,6 +286,9 @@
     "Armor Class:" : {
       "comment" : "Title of the line that shows the Armor Class that armor gives."
     },
+    "As a Mythic Encounter" : {
+      "comment" : "The heading of how to run a creature as a mythic encounter, in its stat block."
+    },
     "Bonus Actions" : {
       "comment" : "The heading of the bonus actions in a creature's stat block."
     },
@@ -348,6 +351,9 @@
     },
     "Initiative" : {
       "comment" : "Title of the initiative stat in a creature's stat block."
+    },
+    "Lair Actions" : {
+      "comment" : "The heading of the lair actions in a creature's stat block."
     },
     "Languages" : {
       "comment" : "Title of the languages stat in a creature's stat block."
@@ -421,6 +427,9 @@
     },
     "Reactions" : {
       "comment" : "The heading of the reactions in a creature's stat block."
+    },
+    "Regional Effects" : {
+      "comment" : "The heading of the regional effects in a creature's stat block."
     },
     "Repeatable:" : {
       "comment" : "Title of the stat that says whether a character can choose a feat more than once."
