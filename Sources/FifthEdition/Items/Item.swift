@@ -141,6 +141,18 @@ public struct Item: Equatable, Hashable, Sendable {
     /// Conditions that the item gives immunity to.
     public var conditionImmunities: Set<Susceptible> = []
 
+    /// Spells that the item casts, or `nil` when it casts none.
+    public var attachedSpells: AttachedSpells?
+
+    /// Level of the spell on the scroll, which is `0` for a cantrip, or `nil` when the item isn't a spell scroll.
+    public var spellScrollLevel: Int?
+
+    /// Characters that can cast their spells through the item, or `nil` when none can.
+    public var focus: Focus?
+
+    /// Type of spellcasting focus that the item is, or `nil` when it isn't one of these.
+    public var focusType: FocusType?
+
     // MARK: Entry
 
     /// Description of the item.
