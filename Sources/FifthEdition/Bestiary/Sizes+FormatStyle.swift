@@ -1,5 +1,5 @@
 //
-//  Creature+Sizes+FormatStyle.swift
+//  Sizes+FormatStyle.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 7/14/26.
@@ -7,8 +7,8 @@
 
 import Foundation
 
-public extension Creature.Sizes {
-    /// Converts between ``Creature/Sizes`` values and their textual representations.
+public extension Sizes {
+    /// Converts between ``Sizes`` values and their textual representations.
     struct FormatStyle: Foundation.FormatStyle, Sendable {
         /// How to format the size.
         public var size: Size.FormatStyle
@@ -55,14 +55,14 @@ public extension Creature.Sizes {
     }
 }
 
-public extension Creature.Sizes.FormatStyle {
-    /// Converts between ``Creature/Sizes`` values and their attributed textual representations.
+public extension Sizes.FormatStyle {
+    /// Converts between ``Sizes`` values and their attributed textual representations.
     struct Attributed: Foundation.FormatStyle, Sendable {
         /// Format style to use.
-        public private(set) var style: Creature.Sizes.FormatStyle
+        public private(set) var style: Sizes.FormatStyle
 
         /// Formats a value, using this style.
-        public func format(_ value: Creature.Sizes) -> AttributedString {
+        public func format(_ value: Sizes) -> AttributedString {
             var attributed = value.sizes
                 .sorted()
                 .map { size in
@@ -75,7 +75,7 @@ public extension Creature.Sizes.FormatStyle {
                 attributed += MarkupFormatStyle(locale: style.locale).attributed.format(note)
             }
 
-            attributed.creature.sizes = value
+            attributed.sizes = value
             return attributed
         }
 
@@ -93,12 +93,12 @@ public extension Creature.Sizes.FormatStyle {
     }
 
     /// Formats a value, using this style.
-    func format(_ value: Creature.Sizes) -> String {
+    func format(_ value: Sizes) -> String {
         String(attributed.format(value).characters)
     }
 }
 
-public extension FormatStyle where Self == Creature.Sizes.FormatStyle {
+public extension FormatStyle where Self == Sizes.FormatStyle {
     /// Returns a format style to format a creature's size.
     ///
     /// - Parameters:

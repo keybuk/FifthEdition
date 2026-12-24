@@ -308,7 +308,7 @@ struct CreatureCodableTests {
                             sidekick: Creature.Sidekick(type: .spellcaster,
                                                         tags: [Tag("attacker")],
                                                         isHidden: true),
-                            size: Creature.Sizes(.small),
+                            size: Sizes(.small),
                             type: Creature.Types(.monstrosity)),
         )
     }
@@ -412,7 +412,7 @@ struct CreatureCodableTests {
             """,
             value: Creature(name: "Gremlin",
                             source: "XMM",
-                            size: Creature.Sizes([.small, .medium]),
+                            size: Sizes([.small, .medium]),
                             type: Creature.Types(.monstrosity)),
         )
     }
@@ -450,8 +450,8 @@ struct CreatureCodableTests {
             """,
             value: Creature(name: "Gremlin",
                             source: "XMM",
-                            size: Creature.Sizes(.small,
-                                                 note: "or larger"),
+                            size: Sizes(.small,
+                                        note: "or larger"),
                             type: Creature.Types(.monstrosity)),
         )
     }
@@ -478,7 +478,7 @@ struct CreatureCodableTests {
             """,
             value: Creature(name: "Gremlin",
                             source: "XMM",
-                            size: Creature.Sizes(.small),
+                            size: Sizes(.small),
                             type: Creature.Types([.fiend, .monstrosity])),
         )
     }
@@ -503,7 +503,7 @@ struct CreatureCodableTests {
             """,
             value: Creature(name: "Gremlin",
                             source: "XMM",
-                            size: Creature.Sizes(.small),
+                            size: Sizes(.small),
                             type: Creature.Types(.monstrosity,
                                                  tags: [Tag("mogwai")])),
         )
@@ -527,7 +527,7 @@ struct CreatureCodableTests {
             """,
             value: Creature(name: "Gremlin",
                             source: "XMM",
-                            size: Creature.Sizes(.small),
+                            size: Sizes(.small),
                             type: Creature.Types(.fiend,
                                                  note: "only when hungry")),
         )
@@ -552,7 +552,7 @@ struct CreatureCodableTests {
             """,
             value: Creature(name: "Bear Form",
                             source: "XPHB",
-                            size: Creature.Sizes(.large),
+                            size: Sizes(.large),
                             type: Creature.Types(.special,
                                                  isHidden: true,
                                                  typeNote: "(Your Creature Type Doesn't Change)")),
@@ -597,7 +597,7 @@ struct CreatureCodableTests {
                             source: "XMM",
                             sidekick: Creature.Sidekick(level: 2,
                                                         type: .expert),
-                            size: Creature.Sizes(.small),
+                            size: Sizes(.small),
                             type: Creature.Types(.monstrosity)),
         )
     }
@@ -619,7 +619,7 @@ struct CreatureCodableTests {
             value: Creature(name: "Gremlin",
                             source: "XMM",
                             sidekick: Creature.Sidekick(level: 2),
-                            size: Creature.Sizes(.small),
+                            size: Sizes(.small),
                             type: Creature.Types(.monstrosity)),
         )
     }
@@ -644,7 +644,7 @@ struct CreatureCodableTests {
             """,
             value: Creature(name: "Gremlin",
                             source: "XMM",
-                            size: Creature.Sizes(.small),
+                            size: Sizes(.small),
                             type: Creature.Types(.monstrosity),
                             alignment: Creature.Alignments([.chaoticEvil], prefix: "Typically ")),
         )
@@ -667,7 +667,7 @@ struct CreatureCodableTests {
             """,
             value: Creature(name: "Gremlin",
                             source: "XMM",
-                            size: Creature.Sizes(.small),
+                            size: Sizes(.small),
                             type: Creature.Types(.monstrosity),
                             challenge: Creature.Challenge(.cr(5),
                                                           proficiencyBonus: .bonus(2))),
@@ -690,7 +690,7 @@ struct CreatureCodableTests {
             """,
             value: Creature(name: "Gremlin",
                             source: "XMM",
-                            size: Creature.Sizes(.small),
+                            size: Sizes(.small),
                             type: Creature.Types(.monstrosity),
                             challenge: Creature.Challenge(proficiencyBonus: .bonus(2))),
         )
