@@ -1,0 +1,38 @@
+//
+//  Vehicles.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/24/26.
+//
+
+import MemberwiseInit
+
+/// Vehicles, and the upgrades that can be made to them.
+///
+/// Each vehicle is parsed as a ``Vehicle`` and available through the ``vehicle`` property, and each upgrade as a
+/// ``VehicleUpgrade`` through the ``upgrade`` property.
+///
+/// ## Parsing
+/// The collection of vehicles in the 5etools data can be obtained by parsing ``jsonPath``.
+///
+/// ```swift
+/// let decoder = JSONDecoder()
+///
+/// let vehiclesURL = sourceURL.appending(path: Vehicles.jsonPath)
+/// let vehiclesData = try Data(contentsOf: vehiclesURL)
+/// let vehicles = try decoder.decode(Vehicles.self, from: vehiclesData)
+/// ```
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct Vehicles: Codable, Equatable, Hashable, Sendable {
+    /// Relative path of the data file within the 5etools source archive.
+    public static let jsonPath: String = "data/vehicles.json"
+
+    /// Collection of vehicles.
+    public var vehicle: [Vehicle] = []
+
+    /// Collection of upgrades.
+    public var upgrade: [VehicleUpgrade] = []
+
+    /// Metadata.
+    public var meta: Meta?
+}
