@@ -10,7 +10,7 @@ import Testing
 
 struct TaxonomyCodableTests {
     @Test
-    func `Taxonomy with species`() throws {
+    func `Taxonomy with species and subspecies`() throws {
         try testCodable(
             json: """
             {
@@ -22,10 +22,24 @@ struct TaxonomyCodableTests {
                             "You are strong."
                         ]
                     }
+                ],
+                "subrace": [
+                    {
+                        "name": "Hill",
+                        "source": "PHB",
+                        "raceName": "Dwarf",
+                        "raceSource": "PHB",
+                        "entries": [
+                            "You are wise."
+                        ]
+                    }
                 ]
             }
             """,
-            value: [Species(name: "Orc", source: "VGM", entries: ["You are strong."])] as Taxonomy,
+            value: Taxonomy(
+                species: [Species(name: "Orc", source: "VGM", entries: ["You are strong."])],
+                subspecies: [Subspecies(name: "Hill", species: "Dwarf|PHB", source: "PHB", entries: ["You are wise."])],
+            ),
         )
     }
 }

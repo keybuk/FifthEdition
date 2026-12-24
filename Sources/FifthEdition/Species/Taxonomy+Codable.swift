@@ -8,6 +8,7 @@
 extension Taxonomy {
     enum CodingKeys: String, CodingKey {
         case species = "race"
+        case subspecies = "subrace"
         case meta = "_meta"
     }
 }
