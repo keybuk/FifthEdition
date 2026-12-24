@@ -302,6 +302,9 @@
     "Condition Immunities:" : {
       "comment" : "Title of the line that shows the conditions that an object is immune to."
     },
+    "Cost: %@" : {
+      "comment" : "What a character spends to use an optional feature. The argument is the cost, such as 2 Sorcery Points."
+    },
     "CR" : {
       "comment" : "Title of the challenge rating stat in a creature's stat block."
     },
