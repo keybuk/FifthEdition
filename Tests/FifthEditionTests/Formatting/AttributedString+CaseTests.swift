@@ -68,4 +68,29 @@ struct AttributedStringCaseTests {
         let lowercasedRange = try #require(lowercased.range(of: "lawful good"))
         #expect(lowercased[lowercasedRange].alignment == .lawfulGood)
     }
+
+    @Test
+    func `titleCased leaves short words in lowercase`() {
+        let attributed = AttributedString("initiate of high sorcery")
+        #expect(attributed.titleCased == AttributedString("Initiate of High Sorcery"))
+    }
+
+    @Test
+    func `titleCased capitalizes a short word at the start`() {
+        let attributed = AttributedString("the raven queen")
+        #expect(attributed.titleCased == AttributedString("The Raven Queen"))
+    }
+
+    @Test
+    func `titleCased keeps attributes of runs`() throws {
+        var attributed = AttributedString("circle of the moon")
+        let range = try #require(attributed.range(of: "moon"))
+        attributed[range].inlinePresentationIntent = .stronglyEmphasized
+
+        let titleCased = attributed.titleCased
+        #expect(String(titleCased.characters) == "Circle of the Moon")
+
+        let titleCasedRange = try #require(titleCased.range(of: "Moon"))
+        #expect(titleCased[titleCasedRange].inlinePresentationIntent == .stronglyEmphasized)
+    }
 }
