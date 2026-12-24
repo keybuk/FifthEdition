@@ -69,6 +69,19 @@ extension Item: Codable {
         case reload
         case ammunitionType = "ammoType"
         case masteries = "mastery"
+        case speed
+        case carryingCapacity
+        case crew
+        case crewMinimum = "crewMin"
+        case crewMaximum = "crewMax"
+        case vehicleArmorClass = "vehAc"
+        case vehicleHitPoints = "vehHp"
+        case damageThreshold = "vehDmgThresh"
+        case milesPerHour = "vehSpeed"
+        case passengers = "capPassenger"
+        case cargo = "capCargo"
+        case travelCost
+        case shippingCost
         case cost = "value"
         case costMultiplier = "valueMult"
         case costRarity = "valueRarity"
@@ -123,6 +136,7 @@ extension Item: Codable {
         damage = try decoder.decodeValue(WeaponDamage.self, unless: WeaponDamage())
         properties = try decoder.decodeValue(Properties.self, unless: Properties())
         masteries = try container.decodeIfPresent(Set<Sourced<ItemMastery>>.self, forKey: .masteries) ?? []
+        transport = try decoder.decodeValue(Transport.self, unless: Transport())
         cost = if let copper = try container.decodeIfPresent(Double.self, forKey: .cost) {
             .copper(copper)
         } else if let multiplier = try container.decodeIfPresent(Double.self, forKey: .costMultiplier) {
@@ -187,6 +201,7 @@ extension Item: Codable {
         try damage?.encode(to: encoder)
         try properties?.encode(to: encoder)
         try container.encodeIfPresent(!masteries.isEmpty ? masteries : nil, forKey: .masteries)
+        try transport?.encode(to: encoder)
         switch cost {
         case let .copper(copper): try container.encode(copper, forKey: .cost)
         case let .multiple(multiplier): try container.encode(multiplier, forKey: .costMultiplier)
