@@ -64,6 +64,18 @@ public struct Feat: Equatable, Hashable, Sendable {
     /// taken from the parent is.
     public var copyOf: UID?
 
+    /// Versions of the feat: one for each way of choosing what it gives.
+    ///
+    /// Each is a complete feat that ``Feats`` decodes right after this one, with ``versionOf`` set to its ``uid``. A
+    /// feat decoded on its own holds the identities of the versions it writes, without them.
+    public var versions: [UID] = []
+
+    /// Feat that this is a version of.
+    ///
+    /// Set on each of the ``versions`` that ``Feats`` decodes. It isn't encoded: a version encodes complete, as a feat
+    /// of its own.
+    public var versionOf: UID?
+
     // MARK: Stats
 
     /// Category of the feat, or `nil` for the feats of the 2014 books, which had none.

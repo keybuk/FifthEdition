@@ -69,10 +69,28 @@ extension Feat: CopyDecodable {
         case .traits: traits = parent.traits
         case .hasFluff: hasFluff = parent.hasFluff
         case .hasFluffImages: hasFluffImages = parent.hasFluffImages
+        case .versions: versions = parent.versions
         case .srd: srd = parent.srd
         case .srd52: srd52 = parent.srd52
         case .basicRules: basicRules = parent.basicRules
         case .basicRules2024: basicRules2024 = parent.basicRules2024
         }
+    }
+}
+
+extension Feat: VersionDecodable {
+    /// Makes a change to all of the text of the content.
+    /// - Parameter change: Change to make.
+    /// - Throws: ``CopyError`` when the change can't be made.
+    mutating func change(_ change: TextChange) throws(CopyError) {
+        entries = try entries.applying(each: change)
+    }
+
+    /// Removes a source from the others that the content comes from, and those that add to or reference it.
+    /// - Parameter source: Source to remove.
+    mutating func removeSource(_ source: String) {
+        otherSources = otherSources.filter { $0.source != source }
+        additionalSources = additionalSources.filter { $0.source != source }
+        referenceSources = referenceSources.filter { $0 != source }
     }
 }

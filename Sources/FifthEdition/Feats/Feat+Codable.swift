@@ -46,7 +46,7 @@ extension Feat: Codable {
         case traits = "traitTags"
         case hasFluff
         case hasFluffImages
-        // TODO: _versions.
+        case versions = "_versions"
         case srd
         case srd52
         case basicRules
@@ -135,6 +135,7 @@ extension Feat: Codable {
         traits = try container.decodeIfPresent(Set<CharacterTrait>.self, forKey: .traits) ?? []
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
+        versions = try VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)

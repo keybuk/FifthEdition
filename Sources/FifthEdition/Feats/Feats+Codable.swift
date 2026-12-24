@@ -24,7 +24,7 @@ extension Feats: CopyDecodableContainer {
     ///   when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: CopyDecodingConfiguration<Feat>?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        feat = try container.decodeCopies(Feat.self, forKey: .feat, configuration: configuration)
+        feat = try container.decodeCopiesAndVersions(Feat.self, forKey: .feat, configuration: configuration)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
     }
 }

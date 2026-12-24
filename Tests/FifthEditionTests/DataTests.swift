@@ -431,6 +431,9 @@ struct DataTests {
         let url = directory.appending(path: Feats.jsonPath)
         let feats = try Self.decode(Feats.self, at: url)
         #expect(!feats.feat.isEmpty)
+        // Every version that a feat writes follows it.
+        #expect(feats.feat.compactMap(\.versionOf).count == feats.feat.map(\.versions.count).reduce(0, +))
+        #expect(feats.feat.contains { $0.versionOf != nil })
     }
 
     @Test
@@ -441,7 +444,6 @@ struct DataTests {
             at: directory.appending(path: Feats.jsonPath),
             for: Feat.CodingKeys.self,
         )
-        // Versions aren't decoded yet.
-        #expect(unknownKeys == ["_versions"])
+        #expect(unknownKeys == [])
     }
 }
