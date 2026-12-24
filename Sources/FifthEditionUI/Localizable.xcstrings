@@ -432,6 +432,9 @@
     },
     "Vulnerabilities" : {
       "comment" : "Title of the damage vulnerabilities stat in a creature's stat block."
+    },
+    "You may replace the standard feature of your background with this feature." : {
+      "comment" : "Displayed before the text of a feature that a player may choose in place of the one that their character's background gives."
     }
   },
   "version" : "1.3"
