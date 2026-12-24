@@ -99,6 +99,9 @@ extension Item: Codable {
         case tier
         case isSentient = "sentient"
         case reach
+        case chargesMaximum = "charges"
+        case recharge
+        case rechargeAmount
         case optionalFeatures = "optionalfeatures"
         case classFeatures
         case givesProficiency = "grantsProficiency"
@@ -165,6 +168,7 @@ extension Item: Codable {
         tier = try container.decodeIfPresent(Tier.self, forKey: .tier)
         isSentient = try container.decodeIfPresent(Bool.self, forKey: .isSentient) ?? false
         reach = try container.decodeIfPresent(Int.self, forKey: .reach)
+        charges = try decoder.decodeValue(Charges.self, unless: Charges())
         optionalFeatures = try Set(container.decodeUIDsIfPresent(forKey: .optionalFeatures, defaultSource: "PHB"))
         classFeatures = try container.decodeIfPresent(Set<String>.self, forKey: .classFeatures) ?? []
         givesProficiency = try container.decodeIfPresent(Bool.self, forKey: .givesProficiency) ?? false
@@ -223,6 +227,7 @@ extension Item: Codable {
         try container.encodeIfPresent(tier, forKey: .tier)
         try container.encodeIfPresent(isSentient ? true : nil, forKey: .isSentient)
         try container.encodeIfPresent(reach, forKey: .reach)
+        try charges?.encode(to: encoder)
         try container.encodeUIDsIfPresent(optionalFeatures, forKey: .optionalFeatures)
         try container.encodeIfPresent(!classFeatures.isEmpty ? classFeatures : nil, forKey: .classFeatures)
         try container.encodeIfPresent(givesProficiency ? true : nil, forKey: .givesProficiency)
