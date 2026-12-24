@@ -5,6 +5,18 @@
 //  Created by Scott James Remnant on 12/21/26.
 //
 
+extension Creature: CopyResolvable {
+    /// Decodes a copy of other content.
+    /// - Parameters:
+    ///   - decoder: Decoder for the content.
+    ///   - parent: Content that the copy starts from.
+    ///   - templates: Templates by identity, which include every one that the copy applies.
+    /// - Throws: `DecodingError` when the data is not valid, or a change can't be made.
+    init(from decoder: any Decoder, copying parent: Creature, templates: [UID: CreatureTemplate]) throws {
+        try self.init(from: decoder, configuration: DecodingConfiguration(parent: parent, templates: templates))
+    }
+}
+
 public extension Creature {
     /// Returns a copy of the creature, as new content of its own, with templates applied.
     ///

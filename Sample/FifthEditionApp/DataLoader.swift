@@ -33,7 +33,7 @@ struct DataLoader {
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func creatures() async throws -> [SourceGroup<Creature>] {
         let templates = try decode(CreatureTemplates.self, at: CreatureTemplates.jsonPath)
-        var configuration = Bestiary.DecodingConfiguration(
+        var configuration = CopyDecodingConfiguration<Creature>(
             templates: Dictionary(templates.template.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
         )
 
@@ -45,14 +45,14 @@ struct DataLoader {
             let results = try await concurrentMap(pending) { [configuration] path in
                 do {
                     return try decode(Bestiary.self, at: path, configuration: configuration).creature
-                } catch let error as LoadError where error.underlyingError is Bestiary.UnresolvedCopiesError {
+                } catch let error as LoadError where error.underlyingError is UnresolvedCopiesError {
                     return nil
                 }
             }
 
             for creature in results.values.joined() {
                 creatures.append(creature)
-                configuration.creatures[creature.uid] = creature
+                configuration.parents[creature.uid] = creature
             }
 
             let unresolved = pending.filter { results[$0] == nil }

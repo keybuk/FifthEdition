@@ -23,7 +23,7 @@ import MemberwiseInit
 /// let templatesData = try Data(contentsOf: templatesURL)
 /// let templates = try decoder.decode(CreatureTemplates.self, from: templatesData)
 ///
-/// let configuration = Bestiary.DecodingConfiguration(
+/// let configuration = CopyDecodingConfiguration<Creature>(
 ///     templates: Dictionary(templates.template.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
 /// )
 /// ```

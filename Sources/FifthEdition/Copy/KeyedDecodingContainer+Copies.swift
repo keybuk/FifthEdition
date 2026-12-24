@@ -16,7 +16,7 @@ extension KeyedDecodingContainer {
     /// - Throws: ``UnresolvedCopiesError`` when there is a configuration, and a parent is in neither it nor the array,
     ///   or a template isn't in it; and `DecodingError` when the data is not valid, a copy leads back to itself, or
     ///   can't make a change.
-    func decodeCopies<Content: CopyDecodable>(
+    func decodeCopies<Content: CopyResolvable>(
         _: Content.Type,
         forKey key: Key,
         configuration: CopyDecodingConfiguration<Content>?,
@@ -65,7 +65,7 @@ extension KeyedDecodingContainer {
     ///   - configuration: Configuration that holds templates, and the parents from other files.
     /// - Returns: The content in order, with the decoder of each, and an error that lists what is missing.
     /// - Throws: `DecodingError` when the data is not valid, a copy leads back to itself, or can't make a change.
-    func decodeCopyElements<Content: CopyDecodable>(
+    func decodeCopyElements<Content: CopyResolvable>(
         _: Content.Type,
         forKey key: Key,
         configuration: CopyDecodingConfiguration<Content>?,
@@ -89,7 +89,7 @@ extension KeyedDecodingContainer {
 }
 
 /// Content in an array, read only as far as its identity and the parent it copies.
-private struct CopyElement<Content: CopyDecodable> {
+private struct CopyElement<Content: CopyResolvable> {
     /// Coding keys that content of every type shares.
     enum CodingKeys: String, CodingKey {
         case name
@@ -126,36 +126,10 @@ private struct CopyElement<Content: CopyDecodable> {
             )
         }
     }
-
-    /// Decodes the content as a copy of its parent.
-    /// - Parameters:
-    ///   - copy: Instructions for copying the parent.
-    ///   - parent: Content that the copy starts from.
-    ///   - templates: Templates that the copy applies, in order.
-    /// - Returns: The content.
-    /// - Throws: `DecodingError` when the data is not valid, or a change can't be made.
-    func content(
-        copying copy: Copy<Content>,
-        of parent: Content,
-        applying templates: [Content.Template],
-    ) throws -> Content {
-        // {"name": "Dagger of Doom", "source": "HB", "_copy": {"name": "Dagger", "source": "PHB", "_mod": {...}}}
-        let copyContainer = try decoder.container(keyedBy: CodingKeys.self)
-            .nestedContainer(keyedBy: Copy<Content>.CodingKeys.self, forKey: .copy)
-        var content = try Content(
-            from: decoder,
-            copying: parent,
-            preserving: copy.preserve,
-            changes: copyContainer,
-            applying: templates,
-        )
-        content.copyOf = parent.uid
-        return content
-    }
 }
 
 /// Decodes the content of an array, each after its parent.
-private struct CopyResolver<Content: CopyDecodable> {
+private struct CopyResolver<Content: CopyResolvable> {
     /// Parents from other files, and templates.
     let configuration: CopyDecodingConfiguration<Content>
 
@@ -220,11 +194,7 @@ private struct CopyResolver<Content: CopyDecodable> {
         unresolved.templates.formUnion(missingTemplates)
 
         let content: Content? = if let parent, missingTemplates.isEmpty {
-            try element.content(
-                copying: copy,
-                of: parent,
-                applying: copy.templates.compactMap { configuration.templates[$0] },
-            )
+            try Content(from: element.decoder, copying: parent, templates: configuration.templates)
         } else {
             nil
         }

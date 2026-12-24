@@ -209,7 +209,7 @@ struct DataTests {
             CreatureTemplates.self,
             at: directory.appending(path: CreatureTemplates.jsonPath),
         )
-        var configuration = Bestiary.DecodingConfiguration(
+        var configuration = CopyDecodingConfiguration<Creature>(
             templates: Dictionary(templates.template.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
         )
         var pending = Self.bestiaryPaths
@@ -221,7 +221,7 @@ struct DataTests {
                 do {
                     let bestiary = try JSONDecoder().decode(Bestiary.self, from: data, configuration: configuration)
                     for creature in bestiary.creature {
-                        configuration.creatures[creature.uid] = creature
+                        configuration.parents[creature.uid] = creature
                     }
 
                     // Every creature is resolved, none left out, and followed by its versions, each with an identity of
@@ -236,7 +236,7 @@ struct DataTests {
                     }
                     #expect(bestiary.creature.count == objects.count + versionCount, "\(path)")
                     #expect(Set(bestiary.creature.map(\.uid)).count == bestiary.creature.count, "\(path)")
-                } catch is Bestiary.UnresolvedCopiesError {
+                } catch is UnresolvedCopiesError {
                     unresolved.append(path)
                 }
             }
