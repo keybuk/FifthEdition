@@ -47,11 +47,6 @@ public extension AttributeScopes {
                 public static let name = "Creature.SavingThrows"
             }
 
-            public enum SenseAttribute: AttributedStringKey {
-                public typealias Value = Creature.Sense
-                public static let name = "Creature.Sense"
-            }
-
             public enum SidekickAttribute: AttributedStringKey {
                 public typealias Value = Creature.Sidekick
                 public static let name = "Creature.Sidekick"
@@ -92,9 +87,6 @@ public extension AttributeScopes {
 
             /// Attribute holding the ``Creature/SavingThrows`` that the text was formatted from.
             public let savingThrows: SavingThrowsAttribute
-
-            /// Attribute holding the ``Creature/Sense`` that the text was formatted from.
-            public let sense: SenseAttribute
 
             /// Attribute holding the ``Creature/Sidekick`` that the text was formatted from.
             public let sidekick: SidekickAttribute
@@ -297,6 +289,11 @@ public extension AttributeScopes {
         public enum SenseAttribute: AttributedStringKey {
             public typealias Value = Sense
             public static let name = "Sense"
+        }
+
+        public enum SenseRangeAttribute: AttributedStringKey {
+            public typealias Value = SenseRange
+            public static let name = "SenseRange"
         }
 
         public enum SidekickTypeAttribute: AttributedStringKey {
@@ -512,6 +509,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Sense`` that the text was formatted from.
         public let sense: SenseAttribute
+
+        /// Attribute holding the ``SenseRange`` that the text was formatted from.
+        public let senseRange: SenseRangeAttribute
 
         /// Attribute holding the ``SidekickType`` that the text was formatted from.
         public let sidekickType: SidekickTypeAttribute
