@@ -113,6 +113,28 @@
         }
       }
     },
+    "%@ (%lld)" : {
+      "comment" : "Title of the section that describes a station of an airship. The arguments are its name, and how many there are.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$lld)"
+          }
+        }
+      }
+    },
+    "%@ (Crew: %lld)" : {
+      "comment" : "Title of the section that describes a weapon. The arguments are its name, and how many creatures it takes to operate.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (Crew: %2$lld)"
+          }
+        }
+      }
+    },
     "%@ (Prerequisite: %@)" : {
       "comment" : "The category of a feat, followed by what a character needs in order to choose it. The first argument is the category, such as General Feat. The second argument is the prerequisites.",
       "localizations" : {
@@ -288,6 +310,39 @@
     "%lld" : {
       "comment" : "A number on its own, such as the Armor Class or hit points of a vehicle. The argument is the number."
     },
+    "%lld (%@)" : {
+      "comment" : "Armor Class of a vehicle. The arguments are the Armor Class, and what the hull is made of.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld (%2$@)"
+          }
+        }
+      }
+    },
+    "%lld %@" : {
+      "comment" : "Number of creatures that it takes to operate a vehicle and a note about them, or number of a weapon and its name. The first argument is the number, and the second is the note or name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@"
+          }
+        }
+      }
+    },
+    "%lld %@ (Crew: %lld each)" : {
+      "comment" : "Title of the section that describes several weapons that are alike. The arguments are how many there are, the name of the weapon, and how many creatures it takes to operate each.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@ (Crew: %3$lld each)"
+          }
+        }
+      }
+    },
     "%lld legendary action" : {
       "comment" : "Number of legendary actions a creature can take, in a 2014 stat block, when there is one."
     },
@@ -320,6 +375,9 @@
     },
     "Cargo Capacity:" : {
       "comment" : "Title of the line that shows how much cargo a vehicle carries."
+    },
+    "Cargo:" : {
+      "comment" : "Title of the stat that shows how much cargo a vehicle carries."
     },
     "Casting Time:" : {
       "comment" : "Title of the casting time stat of a spell."
@@ -357,6 +415,9 @@
     "Creature Type:" : {
       "comment" : "Title of the line that shows the creature type of a species."
     },
+    "Crew:" : {
+      "comment" : "Title of the stat that shows how many creatures it takes to operate a vehicle."
+    },
     "Damage Immunities" : {
       "comment" : "Title of the damage immunities stat in a creature's legacy stat block."
     },
@@ -368,6 +429,9 @@
     },
     "Damage Resistances:" : {
       "comment" : "Title of the line that shows the types of damage that an object resists."
+    },
+    "Damage Threshold:" : {
+      "comment" : "Title of the stat that shows the least amount of damage that harms a vehicle."
     },
     "Damage Vulnerabilities" : {
       "comment" : "Title of the damage vulnerabilities stat in a creature's legacy stat block."
@@ -410,6 +474,9 @@
     },
     "Initiative" : {
       "comment" : "Title of the initiative stat in a creature's stat block."
+    },
+    "Keel/Beam:" : {
+      "comment" : "Title of the stat that shows the length and width of a spelljammer."
     },
     "Lair Actions" : {
       "comment" : "The heading of the lair actions in a creature's stat block."
@@ -468,6 +535,9 @@
     },
     "Origin:" : {
       "comment" : "Title of the stat of a language giving where it originates."
+    },
+    "Passengers:" : {
+      "comment" : "Title of the stat that shows how many passengers a vehicle has room for."
     },
     "passive Perception %@" : {
       "comment" : "Value of the senses stat in a creature's legacy stat block, for a creature that has no other senses. The argument is the formatted passive Perception score."
