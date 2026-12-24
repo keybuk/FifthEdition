@@ -56,6 +56,18 @@ extension FeatCategory: TagCoding {
     ]
 }
 
+extension HazardType: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(HazardType, String)] = [
+        (.eldritchStorm, "EST"),
+        (.environmental, "ENV"),
+        (.general, "HAZ"),
+        (.generic, "GEN"),
+        (.weather, "WTH"),
+        (.wilderness, "WLD"),
+    ]
+}
+
 extension LanguageTag: TagCoding {
     /// Maps each value to its tag.
     public static let tags: [(LanguageTag, String)] = [
@@ -220,5 +232,17 @@ extension SpellSchool: TagCoding {
         (.necromancy, "N"),
         (.transmutation, "T"),
         (.psionic, "P"),
+    ]
+}
+
+extension TrapType: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(TrapType, String)] = [
+        (.complex, "CMPX"),
+        (.general, "TRP"),
+        (.haunted, "HAUNT"),
+        (.magical, "MAG"),
+        (.mechanical, "MECH"),
+        (.simple, "SMPL"),
     ]
 }

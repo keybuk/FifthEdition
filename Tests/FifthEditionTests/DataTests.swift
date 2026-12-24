@@ -398,6 +398,37 @@ struct DataTests {
     }
 
     @Test
+    func `Decode traps and hazards`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: TrapsAndHazards.jsonPath)
+        let trapsAndHazards = try Self.decode(TrapsAndHazards.self, at: url)
+        #expect(!trapsAndHazards.trap.isEmpty)
+        #expect(!trapsAndHazards.hazard.isEmpty)
+    }
+
+    @Test
+    func `Trap keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "trap",
+            at: directory.appending(path: TrapsAndHazards.jsonPath),
+            for: Trap.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Hazard keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "hazard",
+            at: directory.appending(path: TrapsAndHazards.jsonPath),
+            for: Hazard.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
     func `Decode tables`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Tables.jsonPath)
