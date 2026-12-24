@@ -99,6 +99,8 @@ extension Item: Codable {
         case conditionImmunities = "conditionImmune"
         case primaryDetail = "detail1"
         case secondaryDetail = "detail2"
+        case focusType = "scfType"
+        case focus
         case criticalThreshold = "critThreshold"
         case tier
         case isSentient = "sentient"
@@ -108,6 +110,8 @@ extension Item: Codable {
         case rechargeAmount
         case optionalFeatures = "optionalfeatures"
         case classFeatures
+        case attachedSpells
+        case spellScrollLevel
         case abilityScores = "ability"
         case bonusAbilityChecks = "bonusAbilityCheck"
         case bonusArmorClass = "bonusAc"
@@ -202,6 +206,8 @@ extension Item: Codable {
         ) ?? []
         primaryDetail = try container.decodeIfPresent(String.self, forKey: .primaryDetail)
         secondaryDetail = try container.decodeIfPresent(String.self, forKey: .secondaryDetail)
+        focusType = try container.decodeIfPresent(FocusType.self, forKey: .focusType)
+        focus = try container.decodeIfPresent(Focus.self, forKey: .focus)
         criticalThreshold = try container.decodeIfPresent(Int.self, forKey: .criticalThreshold)
         tier = try container.decodeIfPresent(Tier.self, forKey: .tier)
         isSentient = try container.decodeIfPresent(Bool.self, forKey: .isSentient) ?? false
@@ -209,6 +215,8 @@ extension Item: Codable {
         charges = try decoder.decodeValue(Charges.self, unless: Charges())
         optionalFeatures = try Set(container.decodeUIDsIfPresent(forKey: .optionalFeatures, defaultSource: "PHB"))
         classFeatures = try container.decodeIfPresent(Set<String>.self, forKey: .classFeatures) ?? []
+        attachedSpells = try container.decodeIfPresent(AttachedSpells.self, forKey: .attachedSpells)
+        spellScrollLevel = try container.decodeIfPresent(Int.self, forKey: .spellScrollLevel)
         abilityScores = try container.decodeIfPresent(AbilityScores.self, forKey: .abilityScores)
 
         let bonusContainer = try decoder.container(keyedBy: DynamicCodingKey.self)
@@ -298,6 +306,8 @@ extension Item: Codable {
         )
         try container.encodeIfPresent(primaryDetail, forKey: .primaryDetail)
         try container.encodeIfPresent(secondaryDetail, forKey: .secondaryDetail)
+        try container.encodeIfPresent(focusType, forKey: .focusType)
+        try container.encodeIfPresent(focus, forKey: .focus)
         try container.encodeIfPresent(criticalThreshold, forKey: .criticalThreshold)
         try container.encodeIfPresent(tier, forKey: .tier)
         try container.encodeIfPresent(isSentient ? true : nil, forKey: .isSentient)
@@ -305,6 +315,8 @@ extension Item: Codable {
         try charges?.encode(to: encoder)
         try container.encodeUIDsIfPresent(optionalFeatures, forKey: .optionalFeatures)
         try container.encodeIfPresent(!classFeatures.isEmpty ? classFeatures : nil, forKey: .classFeatures)
+        try container.encodeIfPresent(attachedSpells, forKey: .attachedSpells)
+        try container.encodeIfPresent(spellScrollLevel, forKey: .spellScrollLevel)
         try container.encodeIfPresent(abilityScores, forKey: .abilityScores)
 
         var bonusContainer = encoder.container(keyedBy: DynamicCodingKey.self)
