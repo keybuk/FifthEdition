@@ -12,79 +12,43 @@ import Observation
 @MainActor
 @Observable
 final class Navigation {
-    /// Identity of the action selected.
-    var action: UID?
+    /// Identifiers of the sources whose content isn't listed.
+    var hiddenSources: Set<String> = []
 
-    /// Identity of the condition selected.
-    var condition: UID?
+    /// Text that the names of the search results contain, or an empty string when there is no search.
+    ///
+    /// Changing this shows the search results, and clearing it returns to the content of a kind.
+    var searchText = "" {
+        didSet {
+            guard searchText != oldValue else { return }
+            if searchText.isEmpty { selection.stopSearching() } else { selection.startSearching() }
+        }
+    }
 
-    /// Identity of the creature selected.
-    var creature: UID?
+    /// What is selected.
+    var selection = ContentSelection()
 
-    /// Identity of the disease selected.
-    var disease: UID?
-
-    /// Kind of content selected, or `nil` when none is.
-    var kind: ContentKind? = .creatures
-
-    /// Identity of the language selected.
-    var language: UID?
-
-    /// Identity of the rule selected.
-    var rule: UID?
-
-    /// Identity of the sense selected.
-    var sense: UID?
-
-    /// Identity of the skill selected.
-    var skill: UID?
-
-    /// Identity of the spell selected.
-    var spell: UID?
-
-    /// Identity of the status selected.
-    var status: UID?
-
-    /// Identity of the table selected.
-    var table: UID?
-
-    /// Displays content in the list for its kind.
+    /// Displays content in the search results while they are shown, or otherwise in the list for its kind.
     /// - Parameter content: Content to display.
     func open(_ content: ReferencedContent) {
-        switch content {
-        case let .action(rules):
-            action = rules.uid
-            kind = .actions
-        case let .condition(rules):
-            condition = rules.uid
-            kind = .conditions
-        case let .creature(creature):
-            self.creature = creature.uid
-            kind = .creatures
-        case let .disease(rules):
-            disease = rules.uid
-            kind = .diseases
-        case let .language(rules):
-            language = rules.uid
-            kind = .languages
-        case let .rule(rule):
-            self.rule = rule.uid
-            kind = .rules
-        case let .sense(rules):
-            sense = rules.uid
-            kind = .senses
-        case let .skill(rules):
-            skill = rules.uid
-            kind = .skills
-        case let .spell(spell):
-            self.spell = spell.uid
-            kind = .spells
-        case let .status(rules):
-            status = rules.uid
-            kind = .statuses
-        case let .table(table):
-            self.table = table.uid
-            kind = .tables
+        let location = switch content {
+        case let .action(rules): ContentLocation(kind: .actions, uid: rules.uid)
+        case let .condition(rules): ContentLocation(kind: .conditions, uid: rules.uid)
+        case let .creature(creature): ContentLocation(kind: .creatures, uid: creature.uid)
+        case let .disease(rules): ContentLocation(kind: .diseases, uid: rules.uid)
+        case let .language(rules): ContentLocation(kind: .languages, uid: rules.uid)
+        case let .rule(rule): ContentLocation(kind: .rules, uid: rule.uid)
+        case let .sense(rules): ContentLocation(kind: .senses, uid: rules.uid)
+        case let .skill(rules): ContentLocation(kind: .skills, uid: rules.uid)
+        case let .spell(spell): ContentLocation(kind: .spells, uid: spell.uid)
+        case let .status(rules): ContentLocation(kind: .statuses, uid: rules.uid)
+        case let .table(table): ContentLocation(kind: .tables, uid: table.uid)
+        }
+
+        if selection.isShowingSearchResults {
+            selection.searchResult = location
+        } else {
+            selection.open(location)
         }
     }
 }

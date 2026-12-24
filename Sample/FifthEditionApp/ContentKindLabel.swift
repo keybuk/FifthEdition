@@ -1,0 +1,43 @@
+//
+//  ContentKindLabel.swift
+//  FifthEditionApp
+//
+//  Created by Scott James Remnant on 12/23/26.
+//
+
+import SwiftUI
+
+/// Label with the title and symbol of a kind of content.
+struct ContentKindLabel: View {
+    /// Kind of content to name.
+    private let kind: ContentKind
+
+    /// Creates a label for a kind of content.
+    /// - Parameter kind: Kind of content to name.
+    init(_ kind: ContentKind) {
+        self.kind = kind
+    }
+
+    var body: some View {
+        switch kind {
+        case .actions: Label("Actions", systemImage: "figure.run")
+        case .conditions: Label("Conditions", systemImage: "bandage")
+        case .creatures: Label("Creatures", systemImage: "pawprint")
+        case .diseases: Label("Diseases", systemImage: "cross.vial")
+        case .languages: Label("Languages", systemImage: "character.book.closed")
+        case .rules: Label("Rules", systemImage: "book.closed")
+        case .senses: Label("Senses", systemImage: "eye")
+        case .skills: Label("Skills", systemImage: "dice")
+        case .spells: Label("Spells", systemImage: "wand.and.stars")
+        case .statuses: Label("Statuses", systemImage: "heart.text.square")
+        case .tables: Label("Tables", systemImage: "tablecells")
+        }
+    }
+}
+
+#Preview {
+    List {
+        ContentKindLabel(.creatures)
+        ContentKindLabel(.spells)
+    }
+}

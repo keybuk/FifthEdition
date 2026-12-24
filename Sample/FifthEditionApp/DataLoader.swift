@@ -17,7 +17,7 @@ struct DataLoader {
     /// - Returns: Rules grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func actions() async throws -> [SourceGroup<Action.Rules>] {
-        try decode(Actions.self, at: Actions.jsonPath).action.groupedBySource(names: sourceNames())
+        try decode(Actions.self, at: Actions.jsonPath).action.groupedBySource(sources())
     }
 
     /// Reads the rules for every condition.
@@ -25,7 +25,7 @@ struct DataLoader {
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func conditions() async throws -> [SourceGroup<Condition.Rules>] {
         try decode(ConditionsAndDiseases.self, at: ConditionsAndDiseases.jsonPath).condition
-            .groupedBySource(names: sourceNames())
+            .groupedBySource(sources())
     }
 
     /// Reads every creature, resolving those that are copies.
@@ -63,7 +63,7 @@ struct DataLoader {
             pending = unresolved
         }
 
-        return try creatures.groupedBySource(names: sourceNames())
+        return try creatures.groupedBySource(sources())
     }
 
     /// Reads the rules for every disease.
@@ -71,35 +71,35 @@ struct DataLoader {
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func diseases() async throws -> [SourceGroup<Disease.Rules>] {
         try decode(ConditionsAndDiseases.self, at: ConditionsAndDiseases.jsonPath).disease
-            .groupedBySource(names: sourceNames())
+            .groupedBySource(sources())
     }
 
     /// Reads the rules for every language.
     /// - Returns: Rules grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func languages() async throws -> [SourceGroup<Language.Rules>] {
-        try decode(Languages.self, at: Languages.jsonPath).language.groupedBySource(names: sourceNames())
+        try decode(Languages.self, at: Languages.jsonPath).language.groupedBySource(sources())
     }
 
     /// Reads every rule.
     /// - Returns: Rules grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func rules() async throws -> [SourceGroup<Rule>] {
-        try decode(Rules.self, at: Rules.jsonPath).rule.groupedBySource(names: sourceNames())
+        try decode(Rules.self, at: Rules.jsonPath).rule.groupedBySource(sources())
     }
 
     /// Reads the rules for every sense.
     /// - Returns: Rules grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func senses() async throws -> [SourceGroup<Sense.Rules>] {
-        try decode(Senses.self, at: Senses.jsonPath).sense.groupedBySource(names: sourceNames())
+        try decode(Senses.self, at: Senses.jsonPath).sense.groupedBySource(sources())
     }
 
     /// Reads the rules for every skill.
     /// - Returns: Rules grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func skills() async throws -> [SourceGroup<Skill.Rules>] {
-        try decode(Skills.self, at: Skills.jsonPath).skill.groupedBySource(names: sourceNames())
+        try decode(Skills.self, at: Skills.jsonPath).skill.groupedBySource(sources())
     }
 
     /// Reads every spell.
@@ -111,7 +111,7 @@ struct DataLoader {
             try decode(Spells.self, at: path).spell
         }
 
-        return try spells.values.joined().groupedBySource(names: sourceNames())
+        return try spells.values.joined().groupedBySource(sources())
     }
 
     /// Reads the rules for every status.
@@ -119,14 +119,14 @@ struct DataLoader {
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func statuses() async throws -> [SourceGroup<Status.Rules>] {
         try decode(ConditionsAndDiseases.self, at: ConditionsAndDiseases.jsonPath).status
-            .groupedBySource(names: sourceNames())
+            .groupedBySource(sources())
     }
 
     /// Reads every published table.
     /// - Returns: Tables grouped by source.
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func tables() async throws -> [SourceGroup<Table>] {
-        try decode(Tables.self, at: Tables.jsonPath).table.groupedBySource(names: sourceNames())
+        try decode(Tables.self, at: Tables.jsonPath).table.groupedBySource(sources())
     }
 
     /// Transforms the content of files concurrently.
@@ -194,12 +194,14 @@ struct DataLoader {
         try decode(Index.self, at: indexPath).entries.values.sorted().map { "\(basePath)/\($0)" }
     }
 
-    /// Reads the names of the books and adventures.
-    /// - Returns: Names by source identifier.
+    /// Reads the books and adventures.
+    /// - Returns: Sources by identifier.
     /// - Throws: ``LoadError`` if either file can't be read.
-    private func sourceNames() throws -> [String: String] {
-        let books = try decode(Books.self, at: Books.jsonPath).book.map { ($0.source, $0.name) }
-        let adventures = try decode(Adventures.self, at: Adventures.jsonPath).adventure.map { ($0.source, $0.name) }
-        return Dictionary(books + adventures, uniquingKeysWith: { first, _ in first })
+    private func sources() throws -> [String: Source] {
+        let books = try decode(Books.self, at: Books.jsonPath).book
+            .map { Source(id: $0.source, name: $0.name, published: $0.published) }
+        let adventures = try decode(Adventures.self, at: Adventures.jsonPath).adventure
+            .map { Source(id: $0.source, name: $0.name, published: $0.published) }
+        return Dictionary((books + adventures).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
 }
