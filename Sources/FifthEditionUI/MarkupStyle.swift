@@ -166,7 +166,7 @@ public extension Text {
     ///   - style: Markup style to display the markup in, usually that of the environment.
     ///   - locale: Locale to use for the display text of tags.
     init(markup: String, style: any MarkupStyle, locale: Locale = .autoupdatingCurrent) {
-        let attributed = MarkupFormatStyle(locale: locale).attributed.format(markup)
+        let attributed = markup.formatted(.markup.attributed.locale(locale))
         self.init(style.resolve(attributed))
     }
 }

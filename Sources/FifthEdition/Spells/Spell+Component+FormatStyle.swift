@@ -68,7 +68,7 @@ public extension Spell.Component.FormatStyle {
                 if material.text.isEmpty {
                     attributed = AttributedString(localized: "M", bundle: .module, locale: style.locale)
                 } else {
-                    let text = MarkupFormatStyle(locale: style.locale).attributed.format(material.text)
+                    let text = material.text.formatted(.markup.attributed.locale(style.locale))
                     attributed = AttributedString(localized: "M (\(text))", bundle: .module, locale: style.locale)
                 }
             case .royalty:

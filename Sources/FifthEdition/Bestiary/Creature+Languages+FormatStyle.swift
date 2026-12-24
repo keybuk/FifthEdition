@@ -92,7 +92,7 @@ public extension Creature.Languages.FormatStyle {
 
             if let note {
                 attributed += " "
-                attributed += MarkupFormatStyle(locale: style.locale).attributed.format(note)
+                attributed += note.formatted(.markup.attributed.locale(style.locale))
                     .formatted(.group().locale(style.locale))
             }
 

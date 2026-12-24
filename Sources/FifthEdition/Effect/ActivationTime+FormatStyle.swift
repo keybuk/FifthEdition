@@ -184,7 +184,7 @@ public extension ActivationTime.FormatStyle {
             }
 
             if let condition = value.condition {
-                let attributedCondition = MarkupFormatStyle(locale: style.locale).attributed.format(condition)
+                let attributedCondition = condition.formatted(.markup.attributed.locale(style.locale))
                 attributed = AttributedString(
                     localized: "\(attributed), \(attributedCondition)",
                     bundle: .module,
@@ -193,7 +193,7 @@ public extension ActivationTime.FormatStyle {
             }
 
             if let note = value.note {
-                let attributedNote = MarkupFormatStyle(locale: style.locale).attributed.format(note)
+                let attributedNote = note.formatted(.markup.attributed.locale(style.locale))
                 attributed = AttributedString(
                     localized: "\(attributed) (\(attributedNote))",
                     bundle: .module,

@@ -72,7 +72,7 @@ public extension Sizes.FormatStyle {
 
             if let note = value.note {
                 attributed += " "
-                attributed += MarkupFormatStyle(locale: style.locale).attributed.format(note)
+                attributed += note.formatted(.markup.attributed.locale(style.locale))
             }
 
             attributed.sizes = value

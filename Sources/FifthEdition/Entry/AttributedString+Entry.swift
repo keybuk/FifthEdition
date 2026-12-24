@@ -21,7 +21,7 @@ public extension AttributedString {
     init?(entry: Entry, locale: Locale = .autoupdatingCurrent) {
         switch entry {
         case let .string(string):
-            self = MarkupFormatStyle(locale: locale).attributed.format(string)
+            self = string.formatted(.markup.attributed.locale(locale))
         case let .integer(integer):
             self.init(integer.formatted(.number.grouping(.never).locale(locale)))
         case let .inline(block), let .inlineBlock(block):

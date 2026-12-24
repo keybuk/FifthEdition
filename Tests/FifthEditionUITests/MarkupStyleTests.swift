@@ -15,7 +15,7 @@ struct DefaultMarkupStyleTests {
     /// - Parameter markup: String containing markup.
     /// - Returns: Attributed string to display.
     private func resolve(_ markup: String) -> AttributedString {
-        let attributed = MarkupFormatStyle(locale: Locale(identifier: "en_US")).attributed.format(markup)
+        let attributed = markup.formatted(.markup.attributed.locale(Locale(identifier: "en_US")))
         return DefaultMarkupStyle().resolve(attributed)
     }
 

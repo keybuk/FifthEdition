@@ -12,7 +12,7 @@ import Foundation
 /// Parses the markup described in <doc:Markup> as ``Foundation/AttributedString/init(markup:locale:)`` does, for use
 /// where a format style is expected. Each tag is replaced by its display text:
 /// ```swift
-/// MarkupFormatStyle().format("with {@spell mage armor}")
+/// "with {@spell mage armor}".formatted(.markup)
 /// // "with mage armor"
 /// ```
 ///

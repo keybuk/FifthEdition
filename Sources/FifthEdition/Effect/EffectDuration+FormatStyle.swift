@@ -146,7 +146,7 @@ public extension EffectDuration.FormatStyle {
             }
 
             if let condition = value.condition {
-                let attributedCondition = MarkupFormatStyle(locale: style.locale).attributed.format(condition)
+                let attributedCondition = condition.formatted(.markup.attributed.locale(style.locale))
                 attributed = AttributedString(
                     localized: "\(attributed) (\(attributedCondition))",
                     bundle: .module,

@@ -185,7 +185,7 @@ lists and castings sort into the order a stat block shows them:
 for list in spellcasting.spells.keys.sorted() where !spellcasting.hidden.contains(list) {
     for (casting, spells) in (spellcasting[list] ?? [:]).sorted(by: { $0.key < $1.key }) {
         let heading = casting.formatted(.casting(in: list))
-        let names = spells.filter { !$0.isHidden }.map { MarkupFormatStyle().format($0.entry) }
+        let names = spells.filter { !$0.isHidden }.map { $0.entry.formatted(.markup) }
         print("\(heading): \(names.formatted(.list(type: .and, width: .narrow)))")
     }
 }
