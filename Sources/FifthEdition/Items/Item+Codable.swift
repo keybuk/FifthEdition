@@ -8,7 +8,7 @@
 import Foundation
 
 extension Item: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case alias
         case groups = "group"
@@ -148,7 +148,7 @@ extension Item: Codable {
         case srd52
         case basicRules
         case basicRules2024
-        // TODO: _copy.
+        case copy = "_copy"
     }
 
     public init(from decoder: any Decoder) throws {
