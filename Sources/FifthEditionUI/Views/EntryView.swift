@@ -154,7 +154,11 @@ public struct EntryView: View {
         EntryView([
             "Before it can be fired, it must be loaded and aimed.",
             .actions(.init(name: "Bolt", entries: [
-                "The ballista fires a heavy bolt.",
+                .attack(.init(
+                    attackType: .ranged,
+                    attackEntries: ["{@hit 6} to hit, range 120/480 ft., one target."],
+                    hitEntries: ["16 ({@damage 3d10}) piercing damage."],
+                )),
                 "It must then be loaded again.",
             ])),
         ])
