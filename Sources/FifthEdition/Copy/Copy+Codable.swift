@@ -28,7 +28,8 @@ extension Copy: Decodable {
                 preserve.formUnion(Content.PreservableProperty.allCases)
             } else if let property = Content.PreservableProperty(rawValue: key) {
                 preserve.insert(property)
-            } else {
+            } else if !["fluff", "foundryTokenSubjectHref", "tokenHref"].contains(key) {
+                // A copy takes the artwork and fluff of its parent whether it preserves them or not.
                 throw DecodingError.dataCorruptedError(forKey: .preserve,
                                                        in: container,
                                                        debugDescription: "Unknown preserved property: \(key)")
