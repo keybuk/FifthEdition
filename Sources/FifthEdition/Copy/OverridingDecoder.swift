@@ -16,13 +16,18 @@ struct OverridingDecoder {
     /// Decoder for the keys that ``decoder`` leaves out.
     private let overridden: any Decoder
 
+    /// Keys that come from ``overridden``, or `nil` when every key can.
+    private let keys: Set<String>?
+
     /// Creates a decoder that overrides the keys of another.
     /// - Parameters:
     ///   - decoder: Decoder whose keys take the place of those of the other.
     ///   - overridden: Decoder for the keys that `decoder` leaves out.
-    init(_ decoder: any Decoder, overriding overridden: any Decoder) {
+    ///   - keys: Keys that come from `overridden`, or `nil` when every key can.
+    init(_ decoder: any Decoder, overriding overridden: any Decoder, keys: Set<String>? = nil) {
         self.decoder = decoder
         self.overridden = overridden
+        self.keys = keys
     }
 }
 
@@ -39,6 +44,7 @@ extension OverridingDecoder: Decoder {
         try KeyedDecodingContainer(OverridingContainer(
             container: decoder.container(keyedBy: type),
             overridden: overridden.container(keyedBy: type),
+            keys: keys,
         ))
     }
 
@@ -59,17 +65,27 @@ private struct OverridingContainer<Key: CodingKey> {
     /// Container for the keys that ``container`` leaves out.
     let overridden: KeyedDecodingContainer<Key>
 
+    /// Keys that come from ``overridden``, or `nil` when every key can.
+    let keys: Set<String>?
+
     /// Returns the container that has the value of a key.
     /// - Parameter key: Key to find.
     /// - Returns: The container.
     private func container(for key: Key) -> KeyedDecodingContainer<Key> {
-        if container.contains(key) { container } else { overridden }
+        if container.contains(key) || !isOverridable(key) { container } else { overridden }
+    }
+
+    /// Returns whether a key that ``container`` leaves out can come from ``overridden``.
+    /// - Parameter key: Key to find.
+    /// - Returns: `true` when it can.
+    private func isOverridable(_ key: Key) -> Bool {
+        keys?.contains(key.stringValue) ?? true
     }
 }
 
 extension OverridingContainer: KeyedDecodingContainerProtocol {
     var allKeys: [Key] {
-        container.allKeys + overridden.allKeys.filter { !container.contains($0) }
+        container.allKeys + overridden.allKeys.filter { !container.contains($0) && isOverridable($0) }
     }
 
     var codingPath: [any CodingKey] {
@@ -77,7 +93,7 @@ extension OverridingContainer: KeyedDecodingContainerProtocol {
     }
 
     func contains(_ key: Key) -> Bool {
-        container.contains(key) || overridden.contains(key)
+        container(for: key).contains(key)
     }
 
     func decode<T: Decodable>(_ type: T.Type, forKey key: Key) throws -> T {

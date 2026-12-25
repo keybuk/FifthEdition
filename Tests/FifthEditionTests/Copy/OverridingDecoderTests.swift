@@ -32,6 +32,20 @@ struct OverridingDecoderTests {
         }
     }
 
+    /// Values of the second item of an array, with only the number of the first when it leaves that out.
+    struct NumberedPair: Decodable {
+        var keys: Set<String>
+        var values: Values
+
+        init(from decoder: any Decoder) throws {
+            var container = try decoder.unkeyedContainer()
+            let overridden = try container.superDecoder()
+            let decoder = try OverridingDecoder(container.superDecoder(), overriding: overridden, keys: ["number"])
+            keys = try Set(decoder.container(keyedBy: DynamicCodingKey.self).allKeys.map(\.stringValue))
+            values = try Values(from: decoder)
+        }
+    }
+
     /// Decodes a pair of values.
     /// - Parameter json: JSON of an array of the overridden values, then those that override them.
     /// - Returns: The decoded pair.
@@ -51,6 +65,14 @@ struct OverridingDecoderTests {
     func `Overriding key takes the place of the other`() throws {
         let pair = try Self.decode(#"[{"text": "a", "nested": {"x": 1, "y": 2}}, {"text": "b", "nested": {"x": 3}}]"#)
         #expect(pair.values == Values(text: "b", nested: ["x": 3]))
+    }
+
+    @Test
+    func `Only the keys given come from the other`() throws {
+        let json = #"[{"text": "a", "number": 1}, {"list": [2, 3]}]"#
+        let pair = try JSONDecoder().decode(NumberedPair.self, from: Data(json.utf8))
+        #expect(pair.keys == ["number", "list"])
+        #expect(pair.values == Values(number: 1, list: [2, 3]))
     }
 
     @Test

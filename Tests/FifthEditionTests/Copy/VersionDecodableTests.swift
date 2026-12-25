@@ -80,6 +80,16 @@ struct VersionDecodableTests {
     }
 
     @Test
+    func `Version has the source of its content unless it states one`() throws {
+        let notes = try Self.decode(Self.json(versions: #"""
+        {"name": "First; Signed"},
+        {"_abstract": {"name": "First ({{mood}})"}, "_implementations": [{"_variables": {"mood": "Haste"}}]}
+        """#))
+        #expect(notes.map(\.source) == ["HB", "HB", "HB"])
+        #expect(notes[0].versions == [UID("First; Signed", source: "HB"), UID("First (Haste)", source: "HB")])
+    }
+
+    @Test
     func `Version isn't also from its own source`() throws {
         let notes = try Self.decode(Self.json(versions: #"{"name": "First; Signed", "source": "XGE"}"#))
         #expect(notes[1].otherSources == ["MM"])
