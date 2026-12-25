@@ -47,6 +47,23 @@ struct EntryTableColumnStyleTextAlignmentTests {
     func `No alignment of text`(style: Entry.Table.ColumnStyle) {
         #expect(style.textAlignment == nil)
     }
+
+    @Test(arguments: [
+        ("", .center, "text-center"),
+        ("col-2", .leading, "col-2 text-left"),
+        ("text-center col-2 no-wrap", .trailing, "text-right col-2 no-wrap"),
+        ("text-center col-2 text-left", .center, "text-center col-2"),
+        ("text-center col-2", nil, "col-2"),
+    ] as [(Entry.Table.ColumnStyle, Entry.Table.ColumnStyle.TextAlignment?, String)])
+    func `Setting alignment keeps other words`(
+        style: Entry.Table.ColumnStyle,
+        textAlignment: Entry.Table.ColumnStyle.TextAlignment?,
+        rawValue: String,
+    ) {
+        var style = style
+        style.textAlignment = textAlignment
+        #expect(style.rawValue == rawValue)
+    }
 }
 
 struct EntryTableColumnStyleWidthTests {
@@ -67,5 +84,23 @@ struct EntryTableColumnStyleWidthTests {
     @Test(arguments: ["", "text-center", "col-0", "col-13", "col-", "col-SpideySense"] as [Entry.Table.ColumnStyle])
     func `No width`(style: Entry.Table.ColumnStyle) {
         #expect(style.width == nil)
+    }
+
+    @Test(arguments: [
+        ("", 1, "col-12"),
+        ("text-center", 0.5, "text-center col-6"),
+        ("col-3 text-center no-wrap", 0.125, "col-1-5 text-center no-wrap"),
+        ("text-center col-3", 0.05, "text-center col-0-6"),
+        ("text-center col-3", 2, "text-center col-12"),
+        ("text-center col-3", nil, "text-center"),
+    ] as [(Entry.Table.ColumnStyle, Double?, String)])
+    func `Setting width keeps other words`(
+        style: Entry.Table.ColumnStyle,
+        width: Double?,
+        rawValue: String,
+    ) {
+        var style = style
+        style.width = width
+        #expect(style.rawValue == rawValue)
     }
 }
