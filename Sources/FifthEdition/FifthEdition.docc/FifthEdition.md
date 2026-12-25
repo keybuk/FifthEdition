@@ -20,7 +20,6 @@ Swift support for 5etools schema.
 - ``ConditionsAndDiseases``
 - ``CreatureTemplates``
 - ``Feats``
-- ``Index``
 - ``Items``
 - ``Languages``
 - ``LegendaryGroups``
@@ -37,6 +36,15 @@ Swift support for 5etools schema.
 - ``TrapsAndHazards``
 - ``UnlistedSources``
 - ``Vehicles``
+
+### Parsing Support
+
+- ``ContentLocation``
+- ``Entity``
+- ``Index``
+- ``Meta``
+- ``PublishedContent``
+- ``UID``
 
 ### Formatting
 

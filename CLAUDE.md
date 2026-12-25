@@ -310,8 +310,9 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 - Format style option docs say where each is used: "Capitalize each word, as in 2024 stat blocks." / "Use lowercase, as
   in 2014 stat blocks."; "as in headers", "as in ability scores", "as in a swarm". Options used only by homebrew say
   "used by homebrew".
-- In `FifthEdition.docc/FifthEdition.md`, containers go under "Parsing 5etools Data". Don't add the parsed types
-  themselves; the container's doc comment links them. (Nested
+- In `FifthEdition.docc/FifthEdition.md`, containers go under "Parsing 5etools Data", and types that all of them
+  share, such as `PublishedContent`, under "Parsing Support". Don't add the parsed types themselves; the container's doc
+  comment links them. (Nested
   `X/Rules` render as "struct Rules" in DocC topic lists, a known unsolved issue; don't reopen card-grid or parent-list
   workarounds.)
 - Comments, including `// TODO:`, are sentences and end with a period. `// MARK:` lines are not.
