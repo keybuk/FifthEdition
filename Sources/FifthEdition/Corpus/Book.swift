@@ -74,6 +74,11 @@ public struct Book: Equatable, Hashable, Sendable {
     public var contents: [Contents] = []
 }
 
+extension Book: DecodableContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .book
+}
+
 public extension Book {
     /// Kinds of source book publications, used for grouping.
     enum Group: String, CaseIterable, Codable, Sendable {

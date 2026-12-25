@@ -21,7 +21,7 @@ let sourceURL = URL(filePath: "5etools-src", directoryHint: .isDirectory)
 ```
 
 ``Homebrew`` holds content of many kinds that is published together, and isn't found at a fixed place in the data, so
-doesn't conform. Nor do ``Adventures``, ``Books`` and ``SpellSources``, which hold no ``PublishedContent``.
+doesn't conform. Nor does ``SpellSources``, which holds no content of its own.
 
 ## Finding Files
 
@@ -65,7 +65,7 @@ Each ``ContentCollection`` pairs a property of the container with the kind of co
 without knowing which properties a container has, such as to index it by kind and identity:
 
 ```swift
-var library: [Entity: [UID: any PublishedContent]] = [:]
+var library: [Entity: [UID: any DecodableContent]] = [:]
 
 func add<Container: ContentContainer>(_ container: Container) {
     for collection in Container.collections {
@@ -79,6 +79,16 @@ func add<Container: ContentContainer>(_ container: Container) {
 Use the ``ContentCollection/entity`` of the collection, rather than that of the content, because it may be more
 specific. The groups of items in ``Items/group`` are each an ``Item``, but their collection says that they are
 `.itemGroup`.
+
+Everything in a container is ``DecodableContent``, with a name and a source. All of it is ``PublishedContent`` too, with
+a page and an edition, except for each ``Book`` and ``Adventure``, which are ``PublishedCorpus``. Cast it to use those
+properties:
+
+```swift
+if let published = content as? any PublishedContent {
+    // Use published.page, published.reprintedAs, and so on.
+}
+```
 
 When the type of the container is known, its properties are simpler, and keep the type of the content:
 

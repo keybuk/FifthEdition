@@ -12,17 +12,8 @@
 ///
 /// Not every kind of content has every property in the 5etools schema; they are provided regardless, so that all
 /// content can be handled in the same way.
-public protocol PublishedContent: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    static var entity: Entity { get }
-
-    /// Name of the content.
-    var name: String { get set }
-
-    /// Source identifier this content comes from.
-    var source: String { get set }
-
-    /// Page number in ``source``.
+public protocol PublishedContent: DecodableContent {
+    /// Page number in ``DecodableContent/source``.
     var page: Page? { get set }
 
     /// Whether this content is present in SRD 5.1
@@ -56,10 +47,3 @@ public extension PublishedContent {
 }
 
 extension Creature: PublishedContent {}
-
-public extension PublishedContent {
-    /// Identifier used to refer to this content.
-    var uid: UID {
-        UID(name, source: source)
-    }
-}
