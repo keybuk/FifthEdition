@@ -39,6 +39,7 @@ Swift support for 5etools schema.
 
 ### Parsing Support
 
+- ``ContentCollection``
 - ``ContentLocation``
 - ``Entity``
 - ``Index``
