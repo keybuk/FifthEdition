@@ -940,8 +940,7 @@ extension Entity {
         case "creature": self = .monster
         case "creatureFluff": self = .monsterFluff
         case "crochet": self = .crochetPattern
-        // Has no entity in the schema, so use the name the 5etools renderer gives it.
-        case "crochetFluff": self = Entity(rawValue: "crochetPatternFluff")
+        case "crochetFluff": self = .crochetPatternFluff
         case "legroup": self = .legendaryGroup
         case "optfeature": self = .optionalfeature
         case "vehupgrade": self = .vehicleUpgrade
@@ -956,7 +955,7 @@ extension Entity {
         case .monster: "creature"
         case .monsterFluff: "creatureFluff"
         case .crochetPattern: "crochet"
-        case Entity(rawValue: "crochetPatternFluff"): "crochetFluff"
+        case .crochetPatternFluff: "crochetFluff"
         case .legendaryGroup: "legroup"
         case .optionalfeature: "optfeature"
         case .vehicleUpgrade: "vehupgrade"
