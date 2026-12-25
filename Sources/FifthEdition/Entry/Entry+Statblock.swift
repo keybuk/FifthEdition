@@ -12,6 +12,14 @@ public extension Entry {
     ///
     /// Either ``tag`` or ``prop`` gives the kind of content that the statblock is for, and ``reference`` identifies
     /// the content itself.
+    ///
+    /// ## Formatting
+    /// Format the name of the statblock as a string with ``FormatStyle``, or as an attributed string that refers to its
+    /// content with ``FormatStyle/Attributed``.
+    /// ```swift
+    /// Entry.Statblock(name: "Goblin", source: "MM", tag: "creature").formatted(.statblock)
+    /// // "Goblin"
+    /// ```
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Statblock: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
