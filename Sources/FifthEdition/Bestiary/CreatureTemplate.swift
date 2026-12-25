@@ -15,9 +15,6 @@ import MemberwiseInit
 /// ``CreatureTemplates``.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct CreatureTemplate: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .creatureTemplate
-
     // MARK: Name
 
     /// Name of the template.
@@ -66,4 +63,7 @@ public struct CreatureTemplate: Equatable, Hashable, Sendable {
     public var changes: Creature.Change = .init()
 }
 
-extension CreatureTemplate: PublishedContent {}
+extension CreatureTemplate: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .creatureTemplate
+}

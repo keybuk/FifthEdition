@@ -14,9 +14,6 @@ import MemberwiseInit
 /// ``Spells/spell`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Spell: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .spell
-
     // MARK: Name
 
     /// Name of the spell.
@@ -157,7 +154,10 @@ public struct Spell: Equatable, Hashable, Sendable {
     public var hasFluffImages: Bool = false
 }
 
-extension Spell: PublishedContent {}
+extension Spell: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .spell
+}
 
 public extension Spell {
     /// Dice that scale with character level, e.g. for cantrips.

@@ -363,7 +363,7 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   (source, page, srd, srd52, basicRules, basicRules2024, isLegacy, otherSources, additionalSources, referenceSources,
   reprintedAs), **Stats** (type-specific), **Entry** (entries), **Tags**, **Media** (hasFluff, hasFluffImages last).
   Memberwise init arguments follow property order; coding still follows schema order. The type's `static let entity`
-  goes before them all, except that `Book` and `Adventure` have it in their `DecodableContent` conformance.
+  isn't among them: it goes first in the extension that conforms to `PublishedContent` or `DecodableContent`.
 - Every content type conforms to `PublishedContent` (entity, name, source, page, srd, srd52, basicRules, basicRules2024,
   reprintedAs), even where the schema omits some of them. Lookup data with no page (magicvariant, itemEntry, …) doesn't.
   It refines `DecodableContent` (entity, name, source), which `Book` and `Adventure` conform to by itself.

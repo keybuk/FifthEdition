@@ -17,9 +17,6 @@ import MemberwiseInit
 /// ``Taxonomy/subspecies`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Subspecies: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .subspecies
-
     // MARK: Name
 
     /// Name of the subspecies, such as `Hill`.
@@ -188,7 +185,10 @@ public struct Subspecies: Equatable, Hashable, Sendable {
     public var hasFluffImages: Bool = false
 }
 
-extension Subspecies: PublishedContent {}
+extension Subspecies: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .subspecies
+}
 
 public extension Subspecies {
     /// Property of a subspecies that may take the place of that of its species.

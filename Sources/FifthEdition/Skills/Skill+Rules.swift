@@ -15,9 +15,6 @@ public extension Skill {
     /// ``Skills/skill`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
-        /// Kind of content that this is.
-        public static let entity: Entity = .skill
-
         // MARK: Name
 
         /// Name of the skill.
@@ -58,4 +55,7 @@ public extension Skill {
     }
 }
 
-extension Skill.Rules: PublishedContent {}
+extension Skill.Rules: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .skill
+}

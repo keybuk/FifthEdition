@@ -45,5 +45,3 @@ public extension PublishedContent {
         if reprintedAs.isEmpty { .modern } else { .legacy }
     }
 }
-
-extension Creature: PublishedContent {}

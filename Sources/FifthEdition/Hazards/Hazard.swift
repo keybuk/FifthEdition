@@ -14,9 +14,6 @@ import MemberwiseInit
 /// ``TrapsAndHazards/hazard`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Hazard: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .hazard
-
     // MARK: Name
 
     /// Name of the hazard.
@@ -78,4 +75,7 @@ public struct Hazard: Equatable, Hashable, Sendable {
     public var hasFluffImages: Bool = false
 }
 
-extension Hazard: PublishedContent {}
+extension Hazard: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .hazard
+}

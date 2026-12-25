@@ -16,9 +16,6 @@ import MemberwiseInit
 /// ``Backgrounds/background`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Background: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .background
-
     // MARK: Name
 
     /// Name of the background.
@@ -121,7 +118,10 @@ public struct Background: Equatable, Hashable, Sendable {
     public var hasFluffImages: Bool = false
 }
 
-extension Background: PublishedContent {}
+extension Background: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .background
+}
 
 public extension Background {
     /// Property of a background that may come from its feature.

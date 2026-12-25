@@ -17,9 +17,6 @@ import MemberwiseInit
 /// collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Table: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .table
-
     // MARK: Name
 
     /// Name of the table.
@@ -66,7 +63,10 @@ public struct Table: Equatable, Hashable, Sendable {
     public var content: Content
 }
 
-extension Table: PublishedContent {}
+extension Table: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .table
+}
 
 public extension Table {
     /// Content of a table.

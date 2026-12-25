@@ -17,9 +17,6 @@ public extension Status {
     /// iterating the ``ConditionsAndDiseases/status`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
-        /// Kind of content that this is.
-        public static let entity: Entity = .status
-
         // MARK: Name
 
         /// Name of the status.
@@ -74,4 +71,7 @@ public extension Status {
     }
 }
 
-extension Status.Rules: PublishedContent {}
+extension Status.Rules: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .status
+}

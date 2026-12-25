@@ -17,9 +17,6 @@ import MemberwiseInit
 /// Templates are collected in ``CreatureTemplates``.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct LegendaryGroupTemplate: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .legendaryGroupTemplate
-
     // MARK: Name
 
     /// Name of the template.
@@ -58,4 +55,7 @@ public struct LegendaryGroupTemplate: Equatable, Hashable, Sendable {
     public var changes: LegendaryGroup.Change = .init()
 }
 
-extension LegendaryGroupTemplate: PublishedContent {}
+extension LegendaryGroupTemplate: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .legendaryGroupTemplate
+}
