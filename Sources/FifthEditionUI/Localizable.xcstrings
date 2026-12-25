@@ -405,6 +405,9 @@
     "Challenge" : {
       "comment" : "Title of the challenge rating stat in a creature's legacy stat block."
     },
+    "Collapsed" : {
+      "comment" : "Accessibility value of a button that displays the content of a statblock, when the content is hidden."
+    },
     "Components:" : {
       "comment" : "Title of the components stat of a spell."
     },
@@ -467,6 +470,9 @@
     },
     "Duration:" : {
       "comment" : "Title of the duration stat of a spell."
+    },
+    "Expanded" : {
+      "comment" : "Accessibility value of a button that displays the content of a statblock, when the content is displayed."
     },
     "Gear" : {
       "comment" : "Title of the gear stat in a creature's stat block."

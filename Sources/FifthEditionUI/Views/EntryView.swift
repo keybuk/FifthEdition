@@ -27,7 +27,8 @@ import SwiftUI
 /// ``SwiftUICore/View/entryDepth(_:)``.
 ///
 /// The pictures of images are displayed by the view set by ``SwiftUICore/View/entryImage(content:)``, without which
-/// only their titles and credits are.
+/// only their titles and credits are. The content of statblocks is displayed by the view set by
+/// ``SwiftUICore/View/entryStatblock(content:)``, without which their names are.
 public struct EntryView: View {
     /// Locale to format text in.
     @Environment(\.locale) private var locale
@@ -101,6 +102,8 @@ public struct EntryView: View {
                 }
             case let .image(image):
                 EntryImage(image)
+            case let .statblock(statblock):
+                EntryStatblock(statblock)
             case let .inset(block):
                 EntryInset(block)
             case let .insetReadaloud(block):
