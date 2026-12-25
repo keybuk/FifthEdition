@@ -5,16 +5,21 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import RawRepresentableOptions
+
 public extension Item {
     /// Type of spellcasting focus.
-    enum FocusType: String, CaseIterable, Codable, Sendable {
+    ///
+    /// Homebrew may have types of its own.
+    @RawRepresentableOptions
+    struct FocusType: CaseIterable, Codable, Equatable, Hashable, Sendable {
         /// Arcane focus, such as a crystal or a staff.
-        case arcane
+        public static var arcane: Self
 
         /// Druidic focus, such as a sprig of mistletoe.
-        case druidic = "druid"
+        @Option("druid") public static var druidic: Self
 
         /// Holy symbol, such as an amulet.
-        case holySymbol = "holy"
+        @Option("holy") public static var holySymbol: Self
     }
 }
