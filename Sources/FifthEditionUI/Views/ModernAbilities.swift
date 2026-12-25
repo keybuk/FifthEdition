@@ -69,42 +69,32 @@ public struct ModernAbilities: View {
         ViewThatFits(in: .horizontal) {
             // Book style: 3x2 with physical scores on top.
             HStack(alignment: .firstTextBaseline) {
-                Grid(horizontalSpacing: 0, verticalSpacing: 1) {
-                    header
-                    scores(for: .strength)
-                    scores(for: .intelligence)
-                }
-
-                Grid(horizontalSpacing: 0, verticalSpacing: 1) {
-                    header
-                    scores(for: .dexterity)
-                    scores(for: .wisdom)
-                }
-
-                Grid(horizontalSpacing: 0, verticalSpacing: 1) {
-                    header
-                    scores(for: .constitution)
-                    scores(for: .charisma)
-                }
+                grid(for: .strength, .intelligence)
+                grid(for: .dexterity, .wisdom)
+                grid(for: .constitution, .charisma)
             }
 
             // D&D Beyond style: 2x3 with physical scores on left.
             HStack(alignment: .firstTextBaseline) {
-                Grid(horizontalSpacing: 0, verticalSpacing: 1) {
-                    header
-                    scores(for: .strength)
-                    scores(for: .dexterity)
-                    scores(for: .constitution)
-                }
-
-                Grid(horizontalSpacing: 0, verticalSpacing: 1) {
-                    header
-                    scores(for: .intelligence)
-                    scores(for: .wisdom)
-                    scores(for: .charisma)
-                }
+                grid(for: .strength, .dexterity, .constitution)
+                grid(for: .intelligence, .wisdom, .charisma)
             }
         }
+    }
+
+    /// Returns a grid of ability scores.
+    ///
+    /// - Parameter abilities: Abilities to display, from top to bottom.
+    /// - Returns: Grid with the headings, and a row for each ability.
+    private func grid(for abilities: Ability...) -> some View {
+        Grid(horizontalSpacing: 0, verticalSpacing: 1) {
+            header
+            ForEach(abilities, id: \.self) { ability in
+                scores(for: ability)
+            }
+        }
+        // The cells fill the height of their row, so the grid would otherwise take height from the text around it.
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     /// Row of the grid holding the headings of the modifier and saving throw columns.

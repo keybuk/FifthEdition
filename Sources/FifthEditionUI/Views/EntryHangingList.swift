@@ -29,6 +29,9 @@ struct EntryHangingList: View {
                     .hangingIndent(EntryList.indent)
             }
         }
+        // A stack within another can be offered less than its height when there is room for both, and truncates its
+        // text.
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     /// Returns the view for an entry displayed as an item of the list.

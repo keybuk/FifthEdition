@@ -55,6 +55,9 @@ public struct EntryView: View {
                 view(for: entries[index])
             }
         }
+        // A stack within another can be offered less than its height when there is room for both, and truncates its
+        // text.
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     /// Returns the view that displays an entry.
