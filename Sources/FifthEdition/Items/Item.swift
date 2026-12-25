@@ -181,6 +181,9 @@ public struct Item: Equatable, Hashable, Sendable {
     /// Size of the item, or `nil` when it isn't given.
     public var dimensions: Dimensions?
 
+    /// Properties that homebrew gives the item under names of its own.
+    public var customProperties: [String: CustomProperty] = [:]
+
     // MARK: Entry
 
     /// Description of the item.

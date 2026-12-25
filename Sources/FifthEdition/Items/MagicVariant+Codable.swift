@@ -19,6 +19,7 @@ extension MagicVariant: Codable {
         case inherited = "inherits"
         case hasFluff
         case hasFluffImages
+        case customProperties
         case copy = "_copy"
 
         // Copies change what an item gets by the path of its key.
@@ -57,6 +58,10 @@ extension MagicVariant: Codable {
         exclusions = try container.decodeIfPresent(Requirement.self, forKey: .exclusions)?.parts ?? []
         isAmmunition = try container.decodeIfPresent(Bool.self, forKey: .isAmmunition) ?? false
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
+        customProperties = try container.decodeIfPresent(
+            [String: CustomProperty].self,
+            forKey: .customProperties,
+        ) ?? [:]
 
         // A copy has only a source, and takes the rest from its parent.
         guard container.contains(.inherited) else {
@@ -111,6 +116,7 @@ extension MagicVariant: Codable {
         try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
         try container.encodeIfPresent(inherited.hasFluff ? true : nil, forKey: .hasFluff)
         try container.encodeIfPresent(inherited.hasFluffImages ? true : nil, forKey: .hasFluffImages)
+        try container.encodeIfPresent(!customProperties.isEmpty ? customProperties : nil, forKey: .customProperties)
 
         // Leave out what was encoded above.
         var item = inherited
@@ -170,6 +176,8 @@ private extension MagicVariant.Requirement {
             properties.isEmpty ? nil : Self(properties: properties),
             damageType.map { Self(damageType: $0) },
             focusType.map { Self(focusType: $0) },
-        ].compactMap(\.self) + Item.Kind.allCases.filter(kinds.contains).map { Self(kinds: [$0]) }
+        ].compactMap(\.self)
+            + Item.Kind.allCases.filter(kinds.contains).map { Self(kinds: [$0]) }
+            + customProperties.sorted { $0.key < $1.key }.map { Self(customProperties: [$0.key: $0.value]) }
     }
 }

@@ -14,6 +14,7 @@ extension MagicVariant.Requirement: Codable {
         case properties = "property"
         case damageType = "dmgType"
         case focusType = "scfType"
+        case customProperties
     }
 
     public init(from decoder: any Decoder) throws {
@@ -26,6 +27,10 @@ extension MagicVariant.Requirement: Codable {
         properties = try container.decodeOneOrMany(forKey: .properties)
         damageType = try container.decodeIfPresent(Damage.self, forKey: .damageType, configuration: .tag)
         focusType = try container.decodeIfPresent(Item.FocusType.self, forKey: .focusType)
+        customProperties = try container.decodeIfPresent(
+            [String: CustomProperty].self,
+            forKey: .customProperties,
+        ) ?? [:]
 
         // {"sword": true}
         //
@@ -54,6 +59,13 @@ extension MagicVariant.Requirement: Codable {
         try container.encodeOneOrMany(properties, forKey: .properties)
         try container.encodeIfPresent(damageType, forKey: .damageType, configuration: .tag)
         try container.encodeIfPresent(focusType, forKey: .focusType)
+        if !customProperties.isEmpty {
+            // Exclusions are encoded together, so add to those of the ones before.
+            var customContainer = container.nestedContainer(keyedBy: DynamicCodingKey.self, forKey: .customProperties)
+            for (name, value) in customProperties {
+                try customContainer.encode(value, forKey: DynamicCodingKey(name))
+            }
+        }
 
         var kindsContainer = encoder.container(keyedBy: DynamicCodingKey.self)
         for kind in kinds {

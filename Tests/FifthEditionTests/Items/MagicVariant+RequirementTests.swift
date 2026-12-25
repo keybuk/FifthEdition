@@ -15,6 +15,7 @@ struct MagicVariantRequirementTests {
         classification: .init(type: Sourced(.meleeWeapon), weaponCategory: .martial, kinds: [.sword, .weapon]),
         damage: .init(roll: .dice(.d8), type: .slashing),
         properties: .init(values: [Sourced(.versatile)]),
+        customProperties: ["Forged": true, "Rank": 3],
     )
 
     @Test(arguments: [
@@ -24,6 +25,7 @@ struct MagicVariantRequirementTests {
         .init(weaponCategory: .martial, kinds: [.sword]),
         .init(properties: [Sourced(.finesse), Sourced(.versatile, note: "sometimes")]),
         .init(damageType: .slashing),
+        .init(customProperties: ["Forged": true]),
     ])
     func `Item that meets the requirement`(requirement: MagicVariant.Requirement) {
         #expect(requirement.isMet(by: Self.longsword))
@@ -38,6 +40,8 @@ struct MagicVariantRequirementTests {
         .init(damageType: .piercing),
         .init(focusType: .arcane),
         .init(kinds: [.axe, .weapon]),
+        .init(customProperties: ["Forged": true, "Rank": 2]),
+        .init(customProperties: ["Owner": "Nobody"]),
     ])
     func `Item that doesn't meet the requirement`(requirement: MagicVariant.Requirement) {
         #expect(!requirement.isMet(by: Self.longsword))

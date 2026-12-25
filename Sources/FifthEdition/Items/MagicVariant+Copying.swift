@@ -105,6 +105,7 @@ extension MagicVariant: CopyDecodable {
             inherited.entries = own.entries
             inherited.classFeatures = own.classFeatures
             inherited.lootTables = own.lootTables
+        case .customProperties: customProperties = parent.customProperties
         case .hasFluff: inherited.hasFluff = parent.inherited.hasFluff
         case .hasFluffImages: inherited.hasFluffImages = parent.inherited.hasFluffImages
         case .inheritedEntries: inherited.entries = parent.inherited.entries

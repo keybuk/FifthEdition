@@ -36,6 +36,9 @@ public extension MagicVariant {
 
         /// Kinds of thing that the item is.
         public var kinds: Set<Item.Kind> = []
+
+        /// Properties that homebrew gives the item under names of its own, with the value that each has to have.
+        public var customProperties: [String: CustomProperty] = [:]
     }
 }
 
@@ -53,5 +56,6 @@ public extension MagicVariant.Requirement {
             && (damageType == nil || damageType == item.damage?.type)
             && (focusType == nil || focusType == item.focusType)
             && kinds.isSubset(of: item.classification?.kinds ?? [])
+            && customProperties.allSatisfy { item.customProperties[$0.key] == $0.value }
     }
 }

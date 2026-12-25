@@ -106,6 +106,20 @@ struct MagicVariantItemTests {
     }
 
     @Test
+    func `Custom properties of the item and the magic`() {
+        var item = Self.longsword
+        item.customProperties = ["Maker": "Nobody"]
+        var variant = MagicVariant(
+            requirements: [.init()],
+            inherited: Item(name: "Magic", source: "HB", edition: .legacy),
+        )
+        #expect(variant.item(from: item)?.customProperties == ["Maker": "Nobody"])
+
+        variant.inherited.customProperties = ["Forged": true]
+        #expect(variant.item(from: item)?.customProperties == ["Forged": true])
+    }
+
+    @Test
     func `Item that can't have the magic`() {
         let magic = Item(name: "Magic", source: "HB")
         var bundle = Self.longsword
