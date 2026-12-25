@@ -53,12 +53,55 @@ struct DataTests {
         return index.entries.values.sorted()
     }()
 
+    /// Container of content that can be decoded from its data files.
+    ///
+    /// The `@Test` macro can't expand a parameter with the type `any (ContentContainer & Decodable).Type`.
+    typealias DecodableContainer = ContentContainer & Decodable
+
+    /// Containers that are found at a location in the data.
+    static let containers: [any DecodableContainer.Type] = [
+        Actions.self,
+        Backgrounds.self,
+        BaseItems.self,
+        Bestiary.self,
+        CharacterOptions.self,
+        ConditionsAndDiseases.self,
+        CreatureTemplates.self,
+        Feats.self,
+        Items.self,
+        Languages.self,
+        LegendaryGroups.self,
+        MagicVariants.self,
+        Objects.self,
+        OptionalFeatures.self,
+        Rules.self,
+        Senses.self,
+        Skills.self,
+        Spells.self,
+        Tables.self,
+        Taxonomy.self,
+        TrapsAndHazards.self,
+        Vehicles.self,
+    ]
+
     /// Creature keys present in the data that ``Creature`` is known not to handle yet.
     ///
     /// Remove a key from here when implementing it.
     static func decode<T: Decodable>(_ type: T.Type, at url: URL) throws -> T {
         let data = try Data(contentsOf: url)
         return try JSONDecoder().decode(type, from: data)
+    }
+
+    /// Returns the URLs of the data files at the location.
+    static func urls(at location: ContentLocation) throws -> [URL] {
+        let directory = try #require(Self.directory)
+        switch location {
+        case let .indexed(indexPath, basePath):
+            let index = try decode(Index.self, at: directory.appending(path: indexPath))
+            return index.entries.values.map { directory.appending(path: basePath).appending(path: $0) }
+        case let .shared(path):
+            return [directory.appending(path: path)]
+        }
     }
 
     /// Returns the keys used by objects in the array at `arrayKey` of the file, that have no case in the coding keys.
@@ -143,6 +186,28 @@ struct DataTests {
                 try AttributedString(markup: string)
             }
         }
+    }
+
+    @Test(arguments: DataTests.containers)
+    func `Every collection is found at the location of its container`(
+        container: any DecodableContainer.Type,
+    ) throws {
+        func check<Container: DecodableContainer>(_: Container.Type) throws {
+            let urls = try Self.urls(at: Container.location)
+            let containers = try urls.map { try Self.decode(Container.self, at: $0) }
+            let keys = try urls.reduce(into: Set<String>()) { keys, url in
+                let json = try JSONSerialization.jsonObject(with: Data(contentsOf: url))
+                try keys.formUnion(#require(json as? [String: Any]).keys)
+            }
+
+            // The kind of each collection is the key that the data has it under.
+            #expect(Set(Container.collections.map(\.entity.rawValue)).subtracting(keys) == [])
+            for collection in Container.collections {
+                #expect(containers.contains { !collection.content(of: $0).isEmpty }, "\(collection.entity)")
+            }
+        }
+
+        try check(container)
     }
 
     @Test

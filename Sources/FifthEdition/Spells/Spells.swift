@@ -65,3 +65,11 @@ extension Spells: ExpressibleByArrayLiteral {
         self.init(elements)
     }
 }
+
+extension Spells: ContentContainer {
+    /// Collections of content in the container.
+    public static let collections: [ContentCollection<Self>] = [.init(\.spell)]
+
+    /// Where the data files of the container are found.
+    public static let location: ContentLocation = .indexed(indexPath: jsonIndexPath, basePath: jsonBasePath)
+}

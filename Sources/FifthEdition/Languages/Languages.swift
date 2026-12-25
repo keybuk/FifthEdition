@@ -44,3 +44,11 @@ extension Languages: ExpressibleByArrayLiteral {
         self.init(elements)
     }
 }
+
+extension Languages: ContentContainer {
+    /// Collections of content in the container.
+    public static let collections: [ContentCollection<Self>] = [.init(\.language)]
+
+    /// Where the data files of the container are found.
+    public static let location: ContentLocation = .shared(path: jsonPath)
+}

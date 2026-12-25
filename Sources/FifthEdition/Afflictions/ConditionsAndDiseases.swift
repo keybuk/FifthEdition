@@ -38,3 +38,15 @@ public struct ConditionsAndDiseases: Codable, Equatable, Hashable, Sendable {
     /// Collection of rules for statuses.
     public var status: [Status.Rules]
 }
+
+extension ConditionsAndDiseases: ContentContainer {
+    /// Collections of content in the container.
+    public static let collections: [ContentCollection<Self>] = [
+        .init(\.condition),
+        .init(\.disease),
+        .init(\.status),
+    ]
+
+    /// Where the data files of the container are found.
+    public static let location: ContentLocation = .shared(path: jsonPath)
+}

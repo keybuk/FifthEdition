@@ -79,3 +79,11 @@ extension Bestiary: ExpressibleByArrayLiteral {
         self.init(elements)
     }
 }
+
+extension Bestiary: ContentContainer {
+    /// Collections of content in the container.
+    public static let collections: [ContentCollection<Self>] = [.init(\.creature)]
+
+    /// Where the data files of the container are found.
+    public static let location: ContentLocation = .indexed(indexPath: jsonIndexPath, basePath: jsonBasePath)
+}

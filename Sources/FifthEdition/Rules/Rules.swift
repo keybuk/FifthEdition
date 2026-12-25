@@ -40,3 +40,11 @@ extension Rules: ExpressibleByArrayLiteral {
         self.init(elements)
     }
 }
+
+extension Rules: ContentContainer {
+    /// Collections of content in the container.
+    public static let collections: [ContentCollection<Self>] = [.init(\.rule)]
+
+    /// Where the data files of the container are found.
+    public static let location: ContentLocation = .shared(path: jsonPath)
+}

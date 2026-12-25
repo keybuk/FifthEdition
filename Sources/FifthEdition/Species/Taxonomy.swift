@@ -46,3 +46,14 @@ public struct Taxonomy: Encodable, Equatable, Hashable, Sendable {
     /// Metadata.
     public var meta: Meta?
 }
+
+extension Taxonomy: ContentContainer {
+    /// Collections of content in the container.
+    public static let collections: [ContentCollection<Self>] = [
+        .init(\.species),
+        .init(\.subspecies),
+    ]
+
+    /// Where the data files of the container are found.
+    public static let location: ContentLocation = .shared(path: jsonPath)
+}

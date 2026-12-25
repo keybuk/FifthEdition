@@ -49,3 +49,11 @@ extension Feats: ExpressibleByArrayLiteral {
         self.init(elements)
     }
 }
+
+extension Feats: ContentContainer {
+    /// Collections of content in the container.
+    public static let collections: [ContentCollection<Self>] = [.init(\.feat)]
+
+    /// Where the data files of the container are found.
+    public static let location: ContentLocation = .shared(path: jsonPath)
+}
