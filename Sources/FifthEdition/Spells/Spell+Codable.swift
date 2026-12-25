@@ -6,7 +6,7 @@
 //
 
 extension Spell: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case alias
         case level
@@ -45,7 +45,7 @@ extension Spell: Codable {
         case srd52
         case basicRules
         case basicRules2024
-        // TODO: _copy.
+        case copy = "_copy"
     }
 
     enum ComponentCodingKeys: String, CodingKey {
@@ -61,12 +61,26 @@ extension Spell: Codable {
     }
 
     public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, startingFrom: nil)
+    }
+
+    /// Decodes what a spell writes for itself.
+    /// - Parameters:
+    ///   - decoder: Decoder for the spell.
+    ///   - parent: Spell that a copy starts from, or `nil` when the spell is not a copy. The copy takes the properties
+    ///     that every spell must have from it.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom parent: Self?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
         name = try container.decode(String.self, forKey: .name)
         alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
-        level = try container.decode(Int.self, forKey: .level)
-        school = try container.decode(SpellSchool.self, forKey: .school, configuration: .tag)
+        level = try container.decodeIfPresent(Int.self, forKey: .level)
+            ?? parent?.level
+            ?? container.decode(Int.self, forKey: .level)
+        school = try container.decodeIfPresent(SpellSchool.self, forKey: .school, configuration: .tag)
+            ?? parent?.school
+            ?? container.decode(SpellSchool.self, forKey: .school, configuration: .tag)
         subschools = try container.decodeIfPresent(Set<SpellSchool.Subschool>.self, forKey: .subschools) ?? []
 
         // Flags are held in a nested object.
@@ -79,8 +93,12 @@ extension Spell: Codable {
             isTechnomagic = false
         }
 
-        castingTime = try container.decode(Set<ActivationTime>.self, forKey: .castingTime)
-        range = try container.decode(EffectRange.self, forKey: .range)
+        castingTime = try container.decodeIfPresent(Set<ActivationTime>.self, forKey: .castingTime)
+            ?? parent?.castingTime
+            ?? container.decode(Set<ActivationTime>.self, forKey: .castingTime)
+        range = try container.decodeIfPresent(EffectRange.self, forKey: .range)
+            ?? parent?.range
+            ?? container.decode(EffectRange.self, forKey: .range)
 
         // Each component is a property of a nested object.
         components = []
@@ -103,8 +121,12 @@ extension Spell: Codable {
             }
         }
 
-        duration = try container.decode(Set<EffectDuration>.self, forKey: .duration)
-        entries = try container.decode([Entry].self, forKey: .entries)
+        duration = try container.decodeIfPresent(Set<EffectDuration>.self, forKey: .duration)
+            ?? parent?.duration
+            ?? container.decode(Set<EffectDuration>.self, forKey: .duration)
+        entries = try container.decodeIfPresent([Entry].self, forKey: .entries)
+            ?? parent?.entries
+            ?? container.decode([Entry].self, forKey: .entries)
         entriesHigherLevel = try container.decodeIfPresent([Entry].self, forKey: .entriesHigherLevel) ?? []
         source = try container.decode(String.self, forKey: .source)
         page = try container.decodeIfPresent(Page.self, forKey: .page)

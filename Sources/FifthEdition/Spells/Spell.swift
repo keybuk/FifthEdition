@@ -59,6 +59,12 @@ public struct Spell: Equatable, Hashable, Sendable {
     /// Where the spell is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Spell that this is a copy of.
+    ///
+    /// Set when the spell is decoded as a ``Copy`` of its parent. It isn't encoded, because every property that was
+    /// taken from the parent is.
+    public var copyOf: UID?
+
     // MARK: Stats
 
     /// Spell level, with `0` for cantrips.

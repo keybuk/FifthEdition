@@ -16,6 +16,17 @@ protocol CopyDecodable: CopyResolvable {
     /// Content this was copied from, or `nil` when it is not a copy.
     var copyOf: UID? { get set }
 
+    /// Decodes what content writes for itself.
+    ///
+    /// Content that can't be made without some of its properties takes those that a copy leaves out from the parent
+    /// here. It takes the rest with ``inherit(_:from:)``.
+    ///
+    /// - Parameters:
+    ///   - decoder: Decoder for the content.
+    ///   - parent: Content that a copy starts from, or `nil` when the content is not a copy.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom parent: Self?) throws
+
     /// Makes the changes of a template.
     /// - Parameter template: Template to apply.
     /// - Throws: ``CopyError`` when a change can't be made.
@@ -42,6 +53,15 @@ extension CopyDecodable where Template == Never {
 }
 
 extension CopyDecodable {
+    /// Decodes what content writes for itself.
+    /// - Parameters:
+    ///   - decoder: Decoder for the content.
+    ///   - parent: Content that a copy starts from, which isn't needed when nothing the content must have is missing.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom _: Self?) throws {
+        try self.init(from: decoder)
+    }
+
     /// Decodes a copy of other content.
     /// - Parameters:
     ///   - decoder: Decoder for the content.
@@ -102,7 +122,7 @@ extension CopyDecodable {
         }
 
         // Take what the content leaves out, unless it describes the parent's printing or the content removes it.
-        try self.init(from: decoder)
+        try self.init(from: decoder, startingFrom: parent)
         let container = try decoder.container(keyedBy: CodingKeys.self)
         for key in CodingKeys.allCases where !container.contains(key) && !removed.contains(key) {
             if let property = PreservableProperty(rawValue: key.stringValue), !preserve.contains(property) {
