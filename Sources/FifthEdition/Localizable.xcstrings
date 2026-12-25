@@ -114,6 +114,9 @@
     "%@ (at will)" : {
       "comment" : "Heading for spells of a level that a creature can cast at will rather than with slots. The argument is the level, such as “1st level” or “Cantrips”."
     },
+    "%@ (Info)" : {
+      "comment" : "Name of a statblock that is for the descriptive text of content, such as a creature, rather than its statistics. The argument is the name of the content."
+    },
     "%@ %@" : {
       "comment" : "A name followed by its value, such as a skill and its modifier, or the size of an area followed by its shape. The first argument is the formatted name or size. The second argument is the formatted value or shape.",
       "localizations" : {
