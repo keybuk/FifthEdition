@@ -58,12 +58,16 @@ extension Creature.Change: Codable {
     }
 
     public init(from decoder: any Decoder) throws {
-        // Changes the creature can't make yet would otherwise be lost.
+        // Changes the creature can't make yet would otherwise be lost. A key of any name can hold changes that name
+        // what they change by their mode, such as {"Spellcasting": {"mode": "addSpells", ...}}.
         let keysContainer = try decoder.container(keyedBy: DynamicCodingKey.self)
-        for codingKey in keysContainer.allKeys where CodingKeys(stringValue: codingKey.stringValue) == nil {
-            throw DecodingError.dataCorruptedError(forKey: codingKey,
-                                                   in: keysContainer,
-                                                   debugDescription: "Unknown change: \(codingKey.stringValue)")
+        let keys = keysContainer.allKeys.sorted { $0.stringValue < $1.stringValue }
+        for key in keys where CodingKeys(stringValue: key.stringValue) == nil {
+            guard try keysContainer.changeDecoders(forKey: key).allSatisfy(\.isOtherChange) else {
+                throw DecodingError.dataCorruptedError(forKey: key,
+                                                       in: keysContainer,
+                                                       debugDescription: "Unknown change: \(key.stringValue)")
+            }
         }
 
         // {"resist": {"mode": "appendArr", ...}, "trait": [...], "*": {"mode": "replaceTxt", ...}}: each key holds one
@@ -110,14 +114,16 @@ extension Creature.Change: Codable {
         savingThrowForcedSpell = try container.decodeChanges(forKey: .savingThrowForcedSpell)
         entries = try container.decodeChanges(forKey: .entries)
 
-        // Changes under "_" go at the end of the property each changes.
+        // Changes that name what they change by their mode go at the end of the property each changes, whatever key
+        // holds them, and those under "_" after the rest.
+        for key in keys where key.stringValue != CodingKeys.other.stringValue {
+            for decoder in try keysContainer.changeDecoders(forKey: key) where decoder.isOtherChange {
+                try appendOther(from: decoder)
+            }
+        }
         if container.contains(.other) {
-            if var arrayContainer = try? container.nestedUnkeyedContainer(forKey: .other) {
-                while !arrayContainer.isAtEnd {
-                    try appendOther(from: arrayContainer.superDecoder())
-                }
-            } else {
-                try appendOther(from: container.superDecoder(forKey: .other))
+            for decoder in try container.changeDecoders(forKey: .other) {
+                try appendOther(from: decoder)
             }
         }
     }
@@ -195,6 +201,43 @@ extension Creature.Change: Codable {
 }
 
 private extension Creature.Change {
+    /// Mode of a change that names what it changes, rather than taking it from its key.
+    enum OtherMode: String {
+        // 5etools makes these changes in the same way whatever key holds them.
+
+        /// Adds proficiency in every saving throw.
+        case addAllSaves
+
+        /// Adds proficiency in every skill.
+        case addAllSkills
+
+        /// Adds proficiency in saving throws.
+        case addSaves
+
+        /// Adds senses.
+        case addSenses
+
+        /// Adds proficiency in skills.
+        case addSkills
+
+        /// Adds spells to a spellcasting entry.
+        case addSpells
+
+        /// Limits the size.
+        case maxSize
+
+        /// Removes spells from a spellcasting entry.
+        case removeSpells
+
+        /// Replaces spells of a spellcasting entry.
+        case replaceSpells
+
+        /// Multiplies the experience points.
+        case scalarMultXp
+    }
+}
+
+private extension Creature.Change {
     /// Change to one spellcasting entry, together with the way it finds the entry.
     struct SpellcastingEntryChange: Encodable {
         /// Way in which the change finds the spellcasting entry.
@@ -222,27 +265,26 @@ private extension Creature.Change {
 }
 
 private extension Creature.Change {
-    /// Decodes a change to a property that has no changes of its own kind, and appends it to the changes of the
-    /// property it changes.
+    /// Decodes a change that names what it changes, and appends it to the changes of the property it changes.
     /// - Parameter decoder: Decoder of the change.
     /// - Throws: `DecodingError` when the change is not valid.
     mutating func appendOther(from decoder: any Decoder) throws {
-        // The "_" key holds changes to properties that have no key of their own, or that their key's changes can't
-        // describe. Each goes at the end of the list of the property it changes, since 5etools makes them after the
+        // These are changes to properties that have no key of their own, or that their key's changes can't describe.
+        // Each goes at the end of the list of the property it changes, since 5etools makes those under "_" after the
         // others.
         let container = try decoder.container(keyedBy: OtherCodingKeys.self)
         let mode = try container.decode(String.self, forKey: .mode)
-        switch mode {
-        case "addSaves", "addAllSaves":
+        switch OtherMode(rawValue: mode) {
+        case .addSaves, .addAllSaves:
             // {"mode": "addSaves", "saves": {"con": 1}}
             try savingThrows.append(BonusChange(from: decoder))
-        case "addSenses":
+        case .addSenses:
             // {"mode": "addSenses", "senses": {"type": "darkvision", "range": 60}}
             try senses.append(SenseChange(from: decoder))
-        case "addSkills", "addAllSkills":
+        case .addSkills, .addAllSkills:
             // {"mode": "addSkills", "skills": {"perception": 1}}
             try skills.append(BonusChange(from: decoder))
-        case "addSpells", "removeSpells", "replaceSpells":
+        case .addSpells, .removeSpells, .replaceSpells:
             // {"mode": "addSpells", "name": "Innate Spellcasting", "will": ["{@spell darkness}"]}
             let target: ListChange<Spellcasting>.Target = if let name = try container.decodeIfPresent(String.self,
                                                                                                       forKey: .name)
@@ -252,16 +294,16 @@ private extension Creature.Change {
                 .index(0)
             }
             try spellcasting.append(.change(target, SpellcastingChange(from: decoder)))
-        case "maxSize":
+        case .maxSize:
             // {"mode": "maxSize", "max": "L"}
             try size.append(SizeChange(from: decoder))
-        case "scalarMultXp":
+        case .scalarMultXp:
             // {"mode": "scalarMultXp", "scalar": 0.5, "floor": true}
             try challenge.append(ChallengeChange(from: decoder))
-        case "setProp":
+        case nil where mode == "setProp":
             // {"mode": "setProp", "prop": "languages", "value": null}
             try appendRemoveAll(from: container)
-        default:
+        case nil:
             throw DecodingError.dataCorruptedError(forKey: .mode,
                                                    in: container,
                                                    debugDescription: "Unknown change: \(mode)")
@@ -322,6 +364,63 @@ private extension Creature.Change {
             throw DecodingError.dataCorruptedError(forKey: .prop,
                                                    in: container,
                                                    debugDescription: "Unknown property: \(prop)")
+        }
+    }
+}
+
+private extension Decoder {
+    /// Whether the change to decode names what it changes by its mode, whatever key holds it.
+    var isOtherChange: Bool {
+        guard let container = try? container(keyedBy: Creature.Change.OtherCodingKeys.self),
+              let mode = try? container.decode(String.self, forKey: .mode)
+        else {
+            return false
+        }
+        return Creature.Change.OtherMode(rawValue: mode) != nil
+    }
+}
+
+private extension KeyedDecodingContainer {
+    /// Returns a decoder for each change under a key, which may hold a single change.
+    /// - Parameter key: Key that holds the changes.
+    /// - Returns: Decoders of the changes, or an empty array when the key is absent.
+    /// - Throws: `DecodingError` when the changes can't be read.
+    func changeDecoders(forKey key: Key) throws -> [any Decoder] {
+        guard contains(key) else { return [] }
+        guard var arrayContainer = try? nestedUnkeyedContainer(forKey: key) else {
+            return try [superDecoder(forKey: key)]
+        }
+
+        var decoders: [any Decoder] = []
+        while !arrayContainer.isAtEnd {
+            try decoders.append(arrayContainer.superDecoder())
+        }
+        return decoders
+    }
+}
+
+private extension KeyedDecodingContainer<Creature.Change.CodingKeys> {
+    /// Decodes the changes to one property, leaving out those that name what they change by their mode.
+    /// - Parameter key: Key of the property.
+    /// - Returns: The changes, or an empty array when the key is absent.
+    /// - Throws: `DecodingError` when a change is not valid.
+    func decodeChanges<Change: Decodable>(forKey key: Key) throws -> [Change] {
+        try changeDecoders(forKey: key).filter { !$0.isOtherChange }.map(Change.init(from:))
+    }
+
+    /// Decodes the changes to one set property, whose items decode with a configuration, leaving out those that name
+    /// what they change by their mode.
+    /// - Parameters:
+    ///   - key: Key of the property.
+    ///   - configuration: Configuration to decode the items with.
+    /// - Returns: The changes, or an empty array when the key is absent.
+    /// - Throws: `DecodingError` when a change is not valid.
+    func decodeChanges<Element: DecodableWithConfiguration>(
+        forKey key: Key,
+        configuration: Element.DecodingConfiguration,
+    ) throws -> [SetChange<Element>] {
+        try changeDecoders(forKey: key).filter { !$0.isOtherChange }.map { decoder in
+            try SetChange(from: decoder, configuration: configuration)
         }
     }
 }
