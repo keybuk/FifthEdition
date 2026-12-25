@@ -6,6 +6,7 @@
 //
 
 import MemberwiseInit
+import RawRepresentableOptions
 
 public extension Entry {
     /// Ability-based formula, used by ``Entry/abilityDc(_:)`` and ``Entry/abilityAttackMod(_:)``.
@@ -35,12 +36,38 @@ public extension Entry {
         /// Identifier of the entry.
         public var id: String?
 
-        /// Abilities the formula may use.
-        ///
-        /// Each is the abbreviation of an ability, such as "str" or "dex", or "spellcasting" for the spellcasting
-        /// ability.
-        public var attributes: [String]
+        /// Abilities the formula may use, in the order to print them.
+        public var attributes: [Attribute]
     }
 }
 
 extension Entry.AbilityFormula: Entry.Common {}
+
+public extension Entry.AbilityFormula {
+    /// Ability that a formula may use.
+    ///
+    /// Homebrew may describe the ability in its own words, such as "Leadership".
+    @RawRepresentableOptions
+    struct Attribute: CaseIterable, Codable, Equatable, Hashable, Sendable {
+        /// Strength.
+        @Option("str") public static var strength: Self
+
+        /// Dexterity.
+        @Option("dex") public static var dexterity: Self
+
+        /// Constitution.
+        @Option("con") public static var constitution: Self
+
+        /// Intelligence.
+        @Option("int") public static var intelligence: Self
+
+        /// Wisdom.
+        @Option("wis") public static var wisdom: Self
+
+        /// Charisma.
+        @Option("cha") public static var charisma: Self
+
+        /// Spellcasting ability of whoever uses the formula.
+        public static var spellcasting: Self
+    }
+}
