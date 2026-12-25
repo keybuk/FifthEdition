@@ -79,6 +79,7 @@ struct EntityRawRepresentableTests {
         (.classFluff, "classFluff"),
         (.condition, "condition"),
         (.crochetPattern, "crochetPattern"),
+        (.crochetPatternFluff, "crochetPatternFluff"),
         (.cult, "cult"),
         (.deck, "deck"),
         (.deity, "deity"),

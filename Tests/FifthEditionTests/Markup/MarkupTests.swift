@@ -690,7 +690,7 @@ struct MarkupTextTests {
         ("creature", .monster),
         ("creatureFluff", .monsterFluff),
         ("crochet", .crochetPattern),
-        ("crochetFluff", Entity(rawValue: "crochetPatternFluff")),
+        ("crochetFluff", .crochetPatternFluff),
         ("cult", .cult),
         ("deck", .deck),
         ("disease", .disease),

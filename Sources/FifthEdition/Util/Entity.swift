@@ -61,6 +61,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Crochet pattern.
     public static var crochetPattern: Self
 
+    /// Descriptive text and images for a crochet pattern.
+    public static var crochetPatternFluff: Self
+
     /// Cult.
     public static var cult: Self
 
