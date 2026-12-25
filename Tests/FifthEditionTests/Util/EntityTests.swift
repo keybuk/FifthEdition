@@ -60,6 +60,18 @@ struct EntityCodingKeyTests {
     }
 }
 
+struct EntityFluffTests {
+    @Test(arguments: [Entity.monsterFluff, .crochetPatternFluff, .subclassFluff])
+    func `Descriptive text is fluff`(entity: Entity) {
+        #expect(entity.isFluff)
+    }
+
+    @Test(arguments: [Entity.monster, .crochetPattern, .subclass])
+    func `Content is not fluff`(entity: Entity) {
+        #expect(!entity.isFluff)
+    }
+}
+
 struct EntityRawRepresentableTests {
     static let expectedValues: [(Entity, String)] = [
         (.action, "action"),

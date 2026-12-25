@@ -229,3 +229,10 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Upgrade for a vehicle.
     public static var vehicleUpgrade: Self
 }
+
+public extension Entity {
+    /// Whether this is the descriptive text and images for another entity.
+    var isFluff: Bool {
+        rawValue.hasSuffix("Fluff")
+    }
+}
