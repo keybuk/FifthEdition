@@ -14,6 +14,9 @@ public extension Vehicle {
     /// stations.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct InfernalWarMachine: Equatable, Hashable, Sendable {
+        /// Kind of content that this is.
+        public static let entity: Entity = .vehicle
+
         // MARK: Name
 
         /// Name of the war machine.

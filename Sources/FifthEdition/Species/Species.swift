@@ -17,6 +17,9 @@ import MemberwiseInit
 /// ``Taxonomy/species`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Species: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .species
+
     // MARK: Name
 
     /// Name of the species.

@@ -17,6 +17,9 @@ import MemberwiseInit
 /// ``MagicVariants/variant`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct MagicVariant: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .magicVariant
+
     // MARK: Source
 
     /// Variant that this is a copy of.

@@ -15,6 +15,9 @@ public extension Action {
     /// ``Actions/action`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
+        /// Kind of content that this is.
+        public static let entity: Entity = .action
+
         // MARK: Name
 
         /// Name of the action.

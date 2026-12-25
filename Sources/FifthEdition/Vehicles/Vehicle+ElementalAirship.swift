@@ -11,6 +11,9 @@ public extension Vehicle {
     /// Airship that is kept aloft by a bound elemental, as those of Eberron are.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct ElementalAirship: Equatable, Hashable, Sendable {
+        /// Kind of content that this is.
+        public static let entity: Entity = .vehicle
+
         // MARK: Name
 
         /// Name of the airship.

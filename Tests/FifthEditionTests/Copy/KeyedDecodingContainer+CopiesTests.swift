@@ -30,6 +30,8 @@ struct KeyedDecodingContainerCopiesTests {
             var entry: Entry
         }
 
+        static let entity = Entity(rawValue: "note")
+
         var name: String
         var source: String
         var page: Page?

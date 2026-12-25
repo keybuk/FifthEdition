@@ -15,6 +15,9 @@ public extension ItemProperty {
     /// iterating the ``BaseItems/property`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
+        /// Kind of content that this is.
+        public static let entity: Entity = .itemProperty
+
         // MARK: Name
 
         /// Name of the property of an item.

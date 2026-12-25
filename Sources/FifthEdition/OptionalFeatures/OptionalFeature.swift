@@ -17,6 +17,9 @@ import MemberwiseInit
 /// the ``OptionalFeatures/optionalFeature`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct OptionalFeature: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .optionalFeature
+
     // MARK: Name
 
     /// Name of the optional feature.

@@ -17,6 +17,9 @@ import MemberwiseInit
 /// collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Table: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .table
+
     // MARK: Name
 
     /// Name of the table.

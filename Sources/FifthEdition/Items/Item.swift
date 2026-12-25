@@ -14,6 +14,9 @@ import MemberwiseInit
 /// collection. Groups of items, such as the kinds of ioun stone, are in ``Items/group``.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Item: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .item
+
     // MARK: Name
 
     /// Name of the item.

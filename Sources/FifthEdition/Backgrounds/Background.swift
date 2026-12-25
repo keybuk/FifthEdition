@@ -16,6 +16,9 @@ import MemberwiseInit
 /// ``Backgrounds/background`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Background: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .background
+
     // MARK: Name
 
     /// Name of the background.

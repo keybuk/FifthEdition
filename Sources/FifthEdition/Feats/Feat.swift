@@ -16,6 +16,9 @@ import MemberwiseInit
 /// collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Feat: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .feat
+
     // MARK: Name
 
     /// Name of the feat.
