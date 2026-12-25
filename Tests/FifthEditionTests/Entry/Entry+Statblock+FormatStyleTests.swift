@@ -14,7 +14,7 @@ struct EntryStatblockFormatStyleTests {
 
     @Test
     func `statblock formats name that refers to the content`() {
-        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: "creature")
+        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: .monster)
         let formatter: Entry.Statblock.FormatStyle = .statblock.locale(Self.locale)
         let formatted = formatter.format(statblock)
         #expect(formatted == "Goblin")
@@ -26,7 +26,7 @@ struct EntryStatblockFormatStyleTests {
 
     @Test
     func `statblock formats name of descriptive text with a note`() {
-        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: "creature", prop: "monsterFluff")
+        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: .monster, prop: .monsterFluff)
         let formatter: Entry.Statblock.FormatStyle = .statblock.locale(Self.locale)
         let formatted = formatter.format(statblock)
         #expect(formatted == "Goblin (Info)")
@@ -36,12 +36,12 @@ struct EntryStatblockFormatStyleTests {
         #expect(attributed.reference == .content(.monsterFluff, name: "Goblin", source: "MM"))
     }
 
-    @Test(arguments: [nil, "itemFluff"])
-    func `statblock formats display name in place of name`(prop: String?) {
+    @Test(arguments: [nil, .itemFluff] as [Entity?])
+    func `statblock formats display name in place of name`(prop: Entity?) {
         let statblock = Entry.Statblock(
             name: "Potions of Mana",
             source: "XYZ",
-            tag: "item",
+            tag: .item,
             prop: prop,
             displayName: "Potion of Mana",
         )
@@ -50,13 +50,13 @@ struct EntryStatblockFormatStyleTests {
 
     @Test
     func `statblock formats abbreviation without a name`() {
-        let statblock = Entry.Statblock(tag: "itemProperty", abbreviation: "F")
+        let statblock = Entry.Statblock(tag: .itemProperty, abbreviation: "F")
         #expect(statblock.formatted(.statblock.locale(Self.locale)) == "F")
     }
 
     @Test
     func `statblock formats nothing without a name or abbreviation`() {
-        let statblock = Entry.Statblock(tag: "creature")
+        let statblock = Entry.Statblock(tag: .monster)
         #expect(statblock.formatted(.statblock.locale(Self.locale)) == "")
     }
 }

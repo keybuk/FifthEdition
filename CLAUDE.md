@@ -381,6 +381,10 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   parsers match known names case-insensitively with `X(option:) ?? X(rawValue:)`. An options struct nested in a
   `public extension` needs explicit `public` on each option. RawRepresentableOptions is Scotty's own package
   (`keybuk/RawRepresentableOptions`), tracked on its `main` branch.
+- Never switch on, compare or parse a `String` property. Reuse the `enum` or options type that exists for the value;
+  otherwise a closed set of values is an `enum`, and a set that the data may extend is `@RawRepresentableOptions`. Text
+  that is parsed is a `RawRepresentable` struct over `String`, whose computed properties get and set what it holds while
+  the rest stays as written (`Entry.Table.ColumnStyle`).
 - Name enum cases to read as a phrase after the property (`.until([.dispelled])`, `.permanent`). Nest an enum under the
   type it describes (`SpellSchool.Subschool`).
 - An enum decoded from a JSON `type` key is `XType` with property `type` (`Language.LanguageType`); if the schema's

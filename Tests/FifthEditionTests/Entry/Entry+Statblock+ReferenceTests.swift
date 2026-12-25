@@ -12,46 +12,46 @@ import Testing
 struct EntryStatblockReferenceTests {
     @Test
     func `Content by tag`() {
-        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: "creature")
+        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: .monster)
         #expect(statblock.entity == .monster)
         #expect(statblock.reference == .content(.monster, name: "Goblin", source: "MM"))
     }
 
     @Test
     func `Content by prop`() {
-        let statblock = Entry.Statblock(name: "Owlbear", source: "XMM", prop: "crochetPatternFluff")
+        let statblock = Entry.Statblock(name: "Owlbear", source: "XMM", prop: .crochetPatternFluff)
         #expect(statblock.entity == .crochetPatternFluff)
         #expect(statblock.reference == .content(.crochetPatternFluff, name: "Owlbear", source: "XMM"))
     }
 
     @Test
     func `Prop is used over tag`() {
-        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: "creature", prop: "monsterFluff")
+        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: .monster, prop: .monsterFluff)
         #expect(statblock.entity == .monsterFluff)
         #expect(statblock.reference == .content(.monsterFluff, name: "Goblin", source: "MM"))
     }
 
     @Test
     func `Content without source`() {
-        let statblock = Entry.Statblock(name: "Fireball", tag: "spell")
+        let statblock = Entry.Statblock(name: "Fireball", tag: .spell)
         #expect(statblock.reference == .content(.spell, name: "Fireball", source: nil))
     }
 
     @Test
     func `Content by abbreviation`() {
-        let statblock = Entry.Statblock(name: "Finesse", source: "PHB", tag: "itemProperty", abbreviation: "F")
+        let statblock = Entry.Statblock(name: "Finesse", source: "PHB", tag: .itemProperty, abbreviation: "F")
         #expect(statblock.reference == .content(.itemProperty, name: "F", source: "PHB"))
     }
 
     @Test
     func `Card has set`() {
-        let statblock = Entry.Statblock(name: "Vizier", source: "DMG", tag: "card", set: "Deck of Many Things")
+        let statblock = Entry.Statblock(name: "Vizier", source: "DMG", tag: .card, set: "Deck of Many Things")
         #expect(statblock.reference == .card(name: "Vizier", set: "Deck of Many Things", source: "DMG"))
     }
 
     @Test
     func `Class`() {
-        let statblock = Entry.Statblock(name: "Fighter", source: "XPHB", tag: "class")
+        let statblock = Entry.Statblock(name: "Fighter", source: "XPHB", tag: .class)
         #expect(statblock.reference == .characterClass(
             name: "Fighter",
             source: "XPHB",
@@ -63,7 +63,7 @@ struct EntryStatblockReferenceTests {
 
     @Test
     func `Class feature`() {
-        let statblock = Entry.Statblock(name: "Rage", source: "XPHB", tag: "classFeature")
+        let statblock = Entry.Statblock(name: "Rage", source: "XPHB", tag: .classFeature)
         #expect(statblock.reference == .classFeature(
             name: "Rage",
             className: nil,
@@ -75,12 +75,12 @@ struct EntryStatblockReferenceTests {
 
     @Test
     func `Deity has pantheon`() {
-        let statblock = Entry.Statblock(name: "Bane", source: "SCAG", tag: "deity", pantheon: "Faerûnian")
+        let statblock = Entry.Statblock(name: "Bane", source: "SCAG", tag: .deity, pantheon: "Faerûnian")
         #expect(statblock.reference == .deity(name: "Bane", pantheon: "Faerûnian", source: "SCAG"))
     }
 
-    @Test(arguments: [("subclass", nil), (nil, "subclass")] as [(String?, String?)])
-    func `Subclass has short name and class`(tag: String?, prop: String?) {
+    @Test(arguments: [(.subclass, nil), (nil, .subclass)] as [(Entity?, Entity?)])
+    func `Subclass has short name and class`(tag: Entity?, prop: Entity?) {
         let statblock = Entry.Statblock(
             name: "Arcana Domain (Cleric)",
             source: "SCAG",
@@ -103,7 +103,7 @@ struct EntryStatblockReferenceTests {
         let statblock = Entry.Statblock(
             name: "Path of the Ancestral Guardian",
             source: "XGE",
-            prop: "subclassFluff",
+            prop: .subclassFluff,
             shortName: "Ancestral Guardian",
             className: "Barbarian",
             classSource: "PHB",
@@ -118,7 +118,7 @@ struct EntryStatblockReferenceTests {
 
     @Test
     func `Subclass feature`() {
-        let statblock = Entry.Statblock(name: "Combat Superiority", source: "XPHB", tag: "subclassFeature")
+        let statblock = Entry.Statblock(name: "Combat Superiority", source: "XPHB", tag: .subclassFeature)
         #expect(statblock.reference == .subclassFeature(
             name: "Combat Superiority",
             className: nil,
@@ -132,7 +132,7 @@ struct EntryStatblockReferenceTests {
 
     @Test
     func `Reference is that of tag in markup`() throws {
-        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: "creature")
+        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: .monster)
         let markup = try AttributedString(markup: "{@creature Goblin|MM}")
         #expect(statblock.reference == markup.runs
             .first?[AttributeScopes.FifthEditionAttributes.ReferenceAttribute.self])
@@ -140,17 +140,12 @@ struct EntryStatblockReferenceTests {
 
     @Test
     func `No reference without name`() {
-        #expect(Entry.Statblock(source: "MM", tag: "creature").reference == nil)
+        #expect(Entry.Statblock(source: "MM", tag: .monster).reference == nil)
     }
 
-    @Test(arguments: [
-        (nil, nil),
-        ("userManual", nil),
-        (nil, "userManual"),
-        ("creature", "userManual"),
-    ] as [(String?, String?)])
-    func `No reference without known kind of content`(tag: String?, prop: String?) {
-        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: tag, prop: prop)
+    @Test
+    func `No reference without kind of content`() {
+        let statblock = Entry.Statblock(name: "Goblin", source: "MM")
         #expect(statblock.entity == nil)
         #expect(statblock.reference == nil)
     }

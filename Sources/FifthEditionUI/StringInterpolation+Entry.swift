@@ -108,7 +108,7 @@ public extension LocalizedStringKey.StringInterpolation {
     VStack(alignment: .leading) {
         Text("\(entry: "The target has the {@condition poisoned} condition.", style: .default)")
         Text("\(entry: .string("{@hit 5} to hit, {@damage 1d8 + 3} slashing damage."), style: .default)")
-        Text("\(Entry.Statblock(name: "Goblin", source: "MM", tag: "creature"), style: .default)")
+        Text("\(Entry.Statblock(name: "Goblin", source: "MM", tag: .monster), style: .default)")
         Text("\(Entry.Table.Cell.Roll.range(min: 97, max: 0, pad: true), style: .default)")
     }
     .padding()
