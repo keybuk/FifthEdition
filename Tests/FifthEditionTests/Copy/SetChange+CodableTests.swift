@@ -42,6 +42,30 @@ struct SetChangeCodableTests {
     }
 
     @Test
+    func `replaceArr codes replace(_:with:)`() throws {
+        try testCodable(
+            json: #"{"mode": "replaceArr", "replace": "fire", "items": ["cold"]}"#,
+            value: SetChange<Damage>.replace(.fire, with: [.cold]),
+        )
+        try testCodable(json: #"{"mode": "replaceArr", "replace": "F", "items": ["N"]}"#,
+                        value: SetChange<Damage>.replace(.fire, with: [.necrotic]),
+                        configuration: .tag)
+    }
+
+    @Test
+    func `replaceArr at the first index codes replaceOnly(with:)`() throws {
+        try testCodable(
+            json: #"{"mode": "replaceArr", "replace": {"index": 0}, "items": ["cold"]}"#,
+            value: SetChange<Damage>.replaceOnly(with: [.cold]),
+        )
+    }
+
+    @Test
+    func `prependArr decodes as append(_:ifMissing:)`() throws {
+        #expect(try Self.decode(#"{"mode": "prependArr", "items": ["fire"]}"#) == .append([.fire]))
+    }
+
+    @Test
     func `coding with a configuration codes the items with it`() throws {
         try testCodable(json: #"{"mode": "appendArr", "items": ["fire"]}"#,
                         value: SetChange<Susceptible>.append([.damage(.fire)]),
@@ -52,6 +76,8 @@ struct SetChangeCodableTests {
         #""clear""#,
         #"{"mode": "renameArr", "renames": []}"#,
         #"{"mode": "appendArr"}"#,
+        #"{"mode": "replaceArr", "items": ["cold"]}"#,
+        #"{"mode": "replaceArr", "replace": {"index": 1}, "items": ["cold"]}"#,
     ])
     func `decoding throws on an unknown change or missing items`(json: String) {
         #expect(throws: DecodingError.self) {

@@ -22,12 +22,16 @@ extension SetChange: Codable where Element: Codable {
             nil
         }
 
-        try self.init(from: decoder, items: items)
+        try self.init(from: decoder, items: items) { container in
+            try container.decode(Element.self, forKey: .replace)
+        }
     }
 
     public func encode(to encoder: any Encoder) throws {
         try encode(to: encoder) { container, items in
             try container.encode(items, forKey: .items)
+        } encodeReplaced: { container, item in
+            try container.encode(item, forKey: .replace)
         }
     }
 }
@@ -47,7 +51,9 @@ extension SetChange: DecodableWithConfiguration where Element: DecodableWithConf
             nil
         }
 
-        try self.init(from: decoder, items: items)
+        try self.init(from: decoder, items: items) { container in
+            try container.decode(Element.self, forKey: .replace, configuration: configuration)
+        }
     }
 }
 
@@ -55,6 +61,8 @@ extension SetChange: EncodableWithConfiguration where Element: EncodableWithConf
     public func encode(to encoder: any Encoder, configuration: Element.EncodingConfiguration) throws {
         try encode(to: encoder) { container, items in
             try container.encode(items, forKey: .items, configuration: configuration)
+        } encodeReplaced: { container, item in
+            try container.encode(item, forKey: .replace, configuration: configuration)
         }
     }
 }
@@ -62,8 +70,13 @@ extension SetChange: EncodableWithConfiguration where Element: EncodableWithConf
 extension SetChange {
     enum CodingKeys: String, CodingKey {
         case mode
+        case replace
         case items
         case force
+    }
+
+    enum TargetCodingKeys: String, CodingKey {
+        case index
     }
 
     /// Decodes a change, given its items.
@@ -71,8 +84,14 @@ extension SetChange {
     ///   - decoder: Decoder to read data from.
     ///   - items: Items of the change, which each kind of element decodes in its own way, or `nil` when there are
     ///     none.
+    ///   - decodeReplaced: Function that decodes the item that the change replaces, which each kind of element decodes
+    ///     in its own way.
     /// - Throws: `DecodingError` when the change is not valid for a set.
-    private init(from decoder: any Decoder, items: Set<Element>?) throws {
+    private init(
+        from decoder: any Decoder,
+        items: Set<Element>?,
+        decodeReplaced: (KeyedDecodingContainer<CodingKeys>) throws -> Element,
+    ) throws {
         // The only change written as a string removes every item.
         if let value = try? decoder.singleValueContainer().decode(String.self) {
             guard value == "remove" else {
@@ -92,12 +111,28 @@ extension SetChange {
         }
 
         switch mode {
-        case "appendArr", "appendIfNotExistsArr":
-            // {"mode": "appendIfNotExistsArr", "items": ["fire"]}
+        case "appendArr", "appendIfNotExistsArr", "prependArr":
+            // {"mode": "appendIfNotExistsArr", "items": ["fire"]}; the start of a set is no different from its end.
             self = .append(items, ifMissing: mode == "appendIfNotExistsArr")
         case "removeArr":
             // {"mode": "removeArr", "items": ["fire"], "force": true}
             self = try .remove(items, force: container.decodeIfPresent(Bool.self, forKey: .force) ?? false)
+        case "replaceArr":
+            // {"mode": "replaceArr", "replace": "fire", "items": ["cold"]}
+            // {"mode": "replaceArr", "replace": {"index": 0}, "items": ["cold"]}
+            if let targetContainer = try? container.nestedContainer(keyedBy: TargetCodingKeys.self, forKey: .replace),
+               targetContainer.contains(.index)
+            {
+                // A set has no order, so the first item can be found only when there is no other.
+                guard try targetContainer.decode(Int.self, forKey: .index) == 0 else {
+                    throw DecodingError.dataCorruptedError(forKey: .index,
+                                                           in: targetContainer,
+                                                           debugDescription: "Only a first item can be found")
+                }
+                self = .replaceOnly(with: items)
+            } else {
+                self = try .replace(decodeReplaced(container), with: items)
+            }
         default:
             throw DecodingError.dataCorruptedError(forKey: .mode,
                                                    in: container,
@@ -110,10 +145,13 @@ extension SetChange {
     ///   - encoder: Encoder to write data to.
     ///   - encodeItems: Function that encodes the items of the change, which each kind of element encodes in its own
     ///     way.
+    ///   - encodeReplaced: Function that encodes the item that the change replaces, which each kind of element encodes
+    ///     in its own way.
     /// - Throws: `EncodingError` when an item is not valid.
     private func encode(
         to encoder: any Encoder,
         encodeItems: (inout KeyedEncodingContainer<CodingKeys>, Set<Element>) throws -> Void,
+        encodeReplaced: (inout KeyedEncodingContainer<CodingKeys>, Element) throws -> Void,
     ) throws {
         switch self {
         case let .append(items, ifMissing):
@@ -130,6 +168,17 @@ extension SetChange {
         case .removeAll:
             var container = encoder.singleValueContainer()
             try container.encode("remove")
+        case let .replace(item, items):
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode("replaceArr", forKey: .mode)
+            try encodeReplaced(&container, item)
+            try encodeItems(&container, items)
+        case let .replaceOnly(items):
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode("replaceArr", forKey: .mode)
+            var targetContainer = container.nestedContainer(keyedBy: TargetCodingKeys.self, forKey: .replace)
+            try targetContainer.encode(0, forKey: .index)
+            try encodeItems(&container, items)
         }
     }
 }
