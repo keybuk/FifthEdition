@@ -5,6 +5,7 @@
 //  Created by Scott James Remnant on 12/28/25.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
@@ -70,5 +71,17 @@ struct EntryStatblockCodableTests {
                 )),
             ],
         )
+    }
+
+    @Test(arguments: [
+        #""tag": "userManual", "name": "Fireball""#,
+        #""prop": "userManual", "name": "Fireball""#,
+        #""name": "Fireball""#,
+        #""tag": "spell""#,
+    ])
+    func `Statblock without reference throws`(properties: String) {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Entry.self, from: Data("{\"type\": \"statblock\", \(properties)}".utf8))
+        }
     }
 }

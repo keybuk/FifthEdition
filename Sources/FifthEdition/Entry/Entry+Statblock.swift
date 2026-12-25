@@ -10,7 +10,8 @@ import MemberwiseInit
 public extension Entry {
     /// Statblock, by reference.
     ///
-    /// Either ``tag`` or ``prop`` gives the kind of content that the statblock is for.
+    /// Either ``tag`` or ``prop`` gives the kind of content that the statblock is for, and ``reference`` identifies
+    /// the content itself.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Statblock: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
