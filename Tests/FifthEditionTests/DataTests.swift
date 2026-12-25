@@ -61,9 +61,11 @@ struct DataTests {
     /// Containers that are found at a location in the data.
     static let containers: [any DecodableContainer.Type] = [
         Actions.self,
+        Adventures.self,
         Backgrounds.self,
         BaseItems.self,
         Bestiary.self,
+        Books.self,
         CharacterOptions.self,
         ConditionsAndDiseases.self,
         CreatureTemplates.self,

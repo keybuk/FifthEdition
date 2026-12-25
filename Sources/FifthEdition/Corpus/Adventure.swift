@@ -15,6 +15,9 @@ import MemberwiseInit
 /// iterating the ``Adventures/adventure`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Adventure: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .adventure
+
     // MARK: Name
 
     /// Name of the adventure.
@@ -99,6 +102,8 @@ public struct Adventure: Equatable, Hashable, Sendable {
     /// Table of contents.
     public var contents: [Contents] = []
 }
+
+extension Adventure: LoadableContent {}
 
 public extension Adventure {
     /// Kinds of adventure publications, used for grouping.

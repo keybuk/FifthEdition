@@ -15,6 +15,9 @@ import MemberwiseInit
 /// iterating the ``Books/book`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Book: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .book
+
     // MARK: Name
 
     /// Name of the book.
@@ -73,6 +76,8 @@ public struct Book: Equatable, Hashable, Sendable {
     /// Table of contents.
     public var contents: [Contents] = []
 }
+
+extension Book: LoadableContent {}
 
 public extension Book {
     /// Kinds of source book publications, used for grouping.

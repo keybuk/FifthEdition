@@ -47,6 +47,7 @@ Swift support for 5etools schema.
 - ``CopyDecodingConfiguration``
 - ``Entity``
 - ``Index``
+- ``LoadableContent``
 - ``Meta``
 - ``PublishedContent``
 - ``PublishedCorpus``
