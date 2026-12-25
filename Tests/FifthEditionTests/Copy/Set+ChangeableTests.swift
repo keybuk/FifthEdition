@@ -37,4 +37,28 @@ struct SetChangeableTests {
     func `removeAll removes every item`() throws {
         #expect(try Self.set.applying(.removeAll) == [])
     }
+
+    @Test
+    func `replace(_:with:) replaces an item`() throws {
+        #expect(try Self.set.applying(.replace(.fire, with: [.acid, .poison])) == [.cold, .acid, .poison])
+    }
+
+    @Test
+    func `replace(_:with:) throws on a missing item`() {
+        #expect(throws: CopyError.missingItem) {
+            try Self.set.applying(.replace(.poison, with: [.acid]))
+        }
+    }
+
+    @Test
+    func `replaceOnly(with:) replaces the only item`() throws {
+        #expect(try Set<Damage>([.fire]).applying(.replaceOnly(with: [.acid])) == [.acid])
+    }
+
+    @Test(arguments: [set, []])
+    func `replaceOnly(with:) throws without exactly one item`(set: Set<Damage>) {
+        #expect(throws: CopyError.missingItem) {
+            try set.applying(.replaceOnly(with: [.acid]))
+        }
+    }
 }

@@ -27,6 +27,12 @@ public enum SetChange<Element: Hashable>: Equatable, Hashable {
 
     /// Removes every item.
     case removeAll
+
+    /// Replaces an item with others, failing when the set doesn't hold it.
+    case replace(_ item: Element, with: Set<Element>)
+
+    /// Replaces the only item with others, failing when the set doesn't hold exactly one.
+    case replaceOnly(with: Set<Element>)
 }
 
 extension SetChange: Sendable where Element: Sendable {}
