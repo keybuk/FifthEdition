@@ -147,4 +147,28 @@ struct SubspeciesVersionsTests {
         )
         #expect(taxonomy.species == [Self.version])
     }
+
+    @Test
+    func `Missing parents of species and subspecies are listed together`() {
+        let json = """
+        {
+            "race": [{"name": "Wyrmborn", "source": "HB", "_copy": {"name": "Kobold", "source": "VGM"}}],
+            "subrace": [
+                \(Self.subspeciesJson),
+                {
+                    "name": "Lofty",
+                    "source": "HB",
+                    "_copy": {"name": "High", "source": "PHB", "raceName": "Elf", "raceSource": "PHB"}
+                }
+            ]
+        }
+        """
+        #expect(throws: UnresolvedCopiesError(["Kobold|VGM", Self.species.uid, "High|PHB"])) {
+            try JSONDecoder().decode(
+                Taxonomy.self,
+                from: Data(json.utf8),
+                configuration: Taxonomy.DecodingConfiguration(),
+            )
+        }
+    }
 }

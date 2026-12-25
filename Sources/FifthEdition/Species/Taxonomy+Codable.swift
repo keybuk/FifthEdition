@@ -27,21 +27,23 @@ extension Taxonomy: CopyDecodableContainer {
     ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        var unresolved = UnresolvedCopiesError()
         species = try container.decodeCopiesAndVersions(
             Species.self,
             forKey: .species,
             configuration: configuration?.species,
+            unresolved: &unresolved,
         )
         let copies = try container.decodeCopyElements(
             Subspecies.self,
             forKey: .subspecies,
             configuration: configuration?.subspecies,
         )
+        unresolved.formUnion(copies.unresolved)
         subspecies = copies.elements.map(\.content)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
 
         // A version of a subspecies changes the traits of its species as well as its own, so it starts from both.
-        var unresolved = copies.unresolved
         let speciesByUID = species.reduce(into: configuration?.species.parents ?? [:]) { $0[$1.uid] = $1 }
         for (subspecies, decoder) in copies.elements where !subspecies.versions.isEmpty {
             guard let species = speciesByUID[subspecies.species] else {
