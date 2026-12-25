@@ -65,8 +65,8 @@ public extension Entry {
         /// Style of the statblock.
         public var style: Style?
 
-        /// Size of the slot the statblock is rendered in.
-        public var slotSize: String?
+        /// Height to keep free for the statblock until its content is loaded.
+        public var slotSize: SlotSize?
 
         /// Whether the statblock is collapsed by default.
         public var collapsed: Bool?
@@ -89,6 +89,31 @@ public extension Entry {
 }
 
 extension Entry.Statblock: Entry.Common {}
+
+public extension Entry.Statblock {
+    /// Height kept free for a statblock until its content is loaded.
+    enum SlotSize: String, Codable, Equatable, Hashable, Sendable {
+        // In order of height.
+
+        /// 120 pixels, as for a skill.
+        case pixels120 = "120"
+
+        /// 200 pixels, as for a feat.
+        case pixels200 = "200"
+
+        /// 360 pixels, as for a spell.
+        case pixels360 = "360"
+
+        /// 600 pixels, as for a creature.
+        case pixels600 = "600"
+
+        /// 800 pixels, as for a 2014 background.
+        case pixels800 = "800"
+
+        /// 1,000 pixels, as for a class.
+        case pixels1000 = "1000"
+    }
+}
 
 public extension Entry.Statblock {
     /// Style of a statblock.

@@ -34,7 +34,7 @@ extension Entry.Statblock: Codable {
         displayName = try container.decodeIfPresent(String.self, forKey: .displayName)
         hash = try container.decodeIfPresent(String.self, forKey: .hash)
         style = try container.decodeIfPresent(Style.self, forKey: .style)
-        slotSize = try container.decodeIfPresent(String.self, forKey: .slotSize)
+        slotSize = try container.decodeIfPresent(SlotSize.self, forKey: .slotSize)
         collapsed = try container.decodeIfPresent(Bool.self, forKey: .collapsed)
         pantheon = try container.decodeIfPresent(String.self, forKey: .pantheon)
         set = try container.decodeIfPresent(String.self, forKey: .set)
