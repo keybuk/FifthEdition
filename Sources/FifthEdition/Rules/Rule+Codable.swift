@@ -28,7 +28,14 @@ extension Rule: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
-        entryType = try container.decodeIfPresent(String.self, forKey: .entryType)
+        entryType = try container.decodeIfPresent(Entry.EntryType.self, forKey: .entryType)
+        if let entryType, Entry.EntryType(option: entryType.rawValue) == nil {
+            throw DecodingError.dataCorruptedError(
+                forKey: .entryType,
+                in: container,
+                debugDescription: "Unknown entry type: \(entryType.rawValue)",
+            )
+        }
         entries = try container.decode([Entry].self, forKey: .entries)
         source = try container.decode(String.self, forKey: .source)
         page = try container.decodeIfPresent(Page.self, forKey: .page)

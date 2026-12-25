@@ -57,10 +57,24 @@ struct RuleCodableTests {
                 referenceSources: ["XGE"],
                 reprintedAs: ["Flanking|XDMG"],
                 type: .optional,
-                entryType: "section",
+                entryType: .section,
                 entries: ["Flanking on hexes works similarly to how it does on squares."],
             ),
         )
+    }
+
+    @Test
+    func `Unknown entry type throws`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Rule.self, from: Data("""
+            {
+                "name": "Flanking",
+                "source": "DMG",
+                "type": "SpideySense",
+                "entries": []
+            }
+            """.utf8))
+        }
     }
 
     @Test
