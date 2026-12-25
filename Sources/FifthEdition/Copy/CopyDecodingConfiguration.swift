@@ -24,3 +24,11 @@ public struct CopyDecodingConfiguration<Content: CopyableContent & Sendable>: Se
 extension CopyDecodingConfiguration: Equatable where Content: Equatable {}
 
 extension CopyDecodingConfiguration: Hashable where Content: Hashable {}
+
+extension CopyDecodingConfiguration where Content: PublishedContent {
+    /// Adds content to the parents, keeping any already held with the same identity.
+    /// - Parameter contents: Content that copies may start from.
+    mutating func addParents(_ contents: [Content]) {
+        parents.merge(contents.map { ($0.uid, $0) }) { held, _ in held }
+    }
+}

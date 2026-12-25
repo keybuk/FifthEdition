@@ -121,77 +121,95 @@ These containers have copies:
 | ``Spells`` | ``CopyDecodingConfiguration`` of ``Spell`` |
 | ``Taxonomy`` | ``Taxonomy/DecodingConfiguration``, for species and subspecies |
 
-### Copies in One File
+Every one but ``Homebrew`` conforms to ``CopyableContentContainer``, so that the same code can resolve the copies in any
+of them.
 
-A container with a single file usually has every parent it needs. Decode it with an empty configuration, which throws an
-error rather than leaving anything out:
+### Loading Every File
+
+Start from the ``CopyableContentContainer/emptyConfiguration`` of the container. Add the content of each file to it as
+it decodes, and try the files that needed more again once the rest are done:
 
 ```swift
-let featsData = try Data(contentsOf: fileURLs(at: Feats.location)[0])
-let feats = try decoder.decode(Feats.self, from: featsData, configuration: CopyDecodingConfiguration())
+func loadResolvingCopies<Container: CopyableContentContainer>(
+    _: Container.Type,
+    configuration: Container.DecodingConfiguration = Container.emptyConfiguration,
+) throws -> [Container] {
+    var configuration = configuration
+    var containers: [Container] = []
+    var pending = try fileURLs(at: Container.location)
+    while !pending.isEmpty {
+        var unresolved: [URL] = []
+        var unresolvedError: UnresolvedCopiesError?
+        for url in pending {
+            do {
+                let container = try decoder.decode(
+                    Container.self,
+                    from: Data(contentsOf: url),
+                    configuration: configuration,
+                )
+                container.addParents(to: &configuration)
+                containers.append(container)
+            } catch let error as UnresolvedCopiesError {
+                unresolved.append(url)
+                unresolvedError = error
+            }
+        }
+
+        // Trying again only helps when something new was decoded.
+        if unresolved.count == pending.count, let unresolvedError {
+            throw unresolvedError
+        }
+        pending = unresolved
+    }
+    return containers
+}
+
+let feats = try loadResolvingCopies(Feats.self)
 ```
 
-### Copies Across Files
+> Warning: Don't give this function the same name as `load(_:)` above. Swift would choose that one for a container that
+> both accept, and leave out copies without an error.
 
-A creature may be a copy of one from another book. It may also apply templates from ``CreatureTemplates``, such as the
-one that makes a creature a skeleton, which the configuration holds as well:
+### Supplying Templates
+
+A creature may also apply templates from ``CreatureTemplates``, such as the one that makes a creature a skeleton. Load
+``Bestiary`` with a configuration that holds them:
 
 ```swift
-let templatesData = try Data(contentsOf: fileURLs(at: CreatureTemplates.location)[0])
-let templates = try decoder.decode(CreatureTemplates.self, from: templatesData)
-
-var configuration = CopyDecodingConfiguration<Creature>(
+let templates = try load(CreatureTemplates.self)[0]
+let configuration = CopyDecodingConfiguration<Creature>(
     templates: templates.template.reduce(into: [:]) { $0[$1.uid] = $1 },
 )
+let bestiaries = try loadResolvingCopies(Bestiary.self, configuration: configuration)
 ```
 
-To load every bestiary, add the creatures of each to the configuration as it decodes, and try those that needed more
-again once the rest are done:
+### Loading One File
 
-```swift
-var bestiaries: [Bestiary] = []
-var pending = try fileURLs(at: Bestiary.location)
-while !pending.isEmpty {
-    var unresolved: [URL] = []
-    var unresolvedError: UnresolvedCopiesError?
-    for url in pending {
-        do {
-            let bestiary = try decoder.decode(
-                Bestiary.self,
-                from: Data(contentsOf: url),
-                configuration: configuration,
-            )
-            for creature in bestiary.creature {
-                configuration.parents[creature.uid] = creature
-            }
-            bestiaries.append(bestiary)
-        } catch let error as UnresolvedCopiesError {
-            unresolved.append(url)
-            unresolvedError = error
-        }
-    }
-
-    // Trying again only helps when something new was decoded.
-    if unresolved.count == pending.count, let unresolvedError {
-        throw unresolvedError
-    }
-    pending = unresolved
-}
-```
-
-To load a single bestiary, use the error to find the others that it needs. ``UnresolvedCopiesError/sources`` holds
-the source of every missing parent by kind, and each is a key of the index:
+To load a single bestiary, use the error to find the others that it needs. ``UnresolvedCopiesError/sources`` holds the
+source of every missing parent by kind, and each is a key of the index:
 
 ```swift
 do {
     bestiary = try decoder.decode(Bestiary.self, from: bestiaryData, configuration: configuration)
 } catch let error as UnresolvedCopiesError {
     let sources = error.sources[.creature, default: []]
-    // Decode the bestiaries of the sources, add their creatures to the parents, and try again.
+    // Decode the bestiaries of the sources, and add their creatures to the configuration.
+    for otherBestiary in otherBestiaries {
+        otherBestiary.addParents(to: &configuration)
+    }
+    bestiary = try decoder.decode(Bestiary.self, from: bestiaryData, configuration: configuration)
 }
 ```
 
 Those bestiaries may hold copies too, so decode them in the same way.
+
+``Homebrew`` may copy creatures and spells from the books. Use the sources of `.creature` and `.spell` to find the
+bestiaries and spell files, and add the content of each to the part of the configuration for its kind:
+
+```swift
+bestiary.addParents(to: &configuration.creature)
+spells.addParents(to: &configuration.spell)
+```
 
 ## Finding Versions
 
@@ -202,8 +220,9 @@ loaded, stored and copied like anything else.
 The `versions` property of the content holds the identity of each, and the `versionOf` property of a version leads back:
 
 ```swift
-for feat in feats.feat where feat.versionOf == nil {
-    let versions = feats.feat.filter { $0.versionOf == feat.uid }
+let allFeats = feats.flatMap(\.feat)
+for feat in allFeats where feat.versionOf == nil {
+    let versions = allFeats.filter { $0.versionOf == feat.uid }
     // List the feat, with its versions beneath it.
 }
 ```
@@ -220,12 +239,7 @@ A ``Creature``, ``Feat``, ``LegendaryGroup`` and ``Species`` can all have versio
 let configuration = CopyDecodingConfiguration<LegendaryGroup>(
     templates: templates.legendaryGroupTemplate.reduce(into: [:]) { $0[$1.uid] = $1 },
 )
-let legendaryGroupsData = try Data(contentsOf: fileURLs(at: LegendaryGroups.location)[0])
-let legendaryGroups = try decoder.decode(
-    LegendaryGroups.self,
-    from: legendaryGroupsData,
-    configuration: configuration,
-)
+let legendaryGroups = try loadResolvingCopies(LegendaryGroups.self, configuration: configuration)
 ```
 
 ## Handling Variants
