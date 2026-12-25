@@ -14,15 +14,18 @@ import MemberwiseInit
 /// through the ``status`` property.
 ///
 /// ## Parsing
-/// The collection of rules for conditions, diseases, and statuses in the 5etools data can be obtained by parsing
-/// ``jsonPath``.
+/// The collection of rules for conditions, diseases, and statuses in the 5etools data can be obtained by parsing the
+/// file at ``location``. See <doc:Parsing> for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let conditionsURL = sourceURL.appending(path: ConditionsAndDiseases.jsonPath)
-/// let conditionsData = try Data(contentsOf: conditionsURL)
-/// let conditions = try decoder.decode(ConditionsAndDiseases.self, from: conditionsData)
+/// if case let .shared(path) = ConditionsAndDiseases.location {
+///     let conditionsData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let conditions = try decoder.decode(ConditionsAndDiseases.self, from: conditionsData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct ConditionsAndDiseases: Codable, Equatable, Hashable, Sendable {

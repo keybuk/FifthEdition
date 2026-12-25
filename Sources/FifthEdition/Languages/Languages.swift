@@ -13,14 +13,18 @@ import MemberwiseInit
 /// for scripts as ``Script/Rules`` through the ``script`` property.
 ///
 /// ## Parsing
-/// The collection of rules for languages in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of rules for languages in the 5etools data can be obtained by parsing the file at ``location``. See
+/// <doc:Parsing> for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let languagesURL = sourceURL.appending(path: Languages.jsonPath)
-/// let languagesData = try Data(contentsOf: languagesURL)
-/// let languages = try decoder.decode(Languages.self, from: languagesData)
+/// if case let .shared(path) = Languages.location {
+///     let languagesData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let languages = try decoder.decode(Languages.self, from: languagesData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Languages: Equatable, Hashable, Sendable {

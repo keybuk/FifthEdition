@@ -12,14 +12,18 @@ import MemberwiseInit
 /// Each table is parsed as a ``Table`` and available through the ``table`` property.
 ///
 /// ## Parsing
-/// The collection of tables in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of tables in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
+/// for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let tablesURL = sourceURL.appending(path: Tables.jsonPath)
-/// let tablesData = try Data(contentsOf: tablesURL)
-/// let tables = try decoder.decode(Tables.self, from: tablesData)
+/// if case let .shared(path) = Tables.location {
+///     let tablesData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let tables = try decoder.decode(Tables.self, from: tablesData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Tables: Codable, Equatable, Hashable, Sendable {

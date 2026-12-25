@@ -13,14 +13,18 @@ import MemberwiseInit
 /// property.
 ///
 /// ## Parsing
-/// The collection of optional features in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of optional features in the 5etools data can be obtained by parsing the file at ``location``. See
+/// <doc:Parsing> for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let optionalFeaturesURL = sourceURL.appending(path: OptionalFeatures.jsonPath)
-/// let optionalFeaturesData = try Data(contentsOf: optionalFeaturesURL)
-/// let optionalFeatures = try decoder.decode(OptionalFeatures.self, from: optionalFeaturesData)
+/// if case let .shared(path) = OptionalFeatures.location {
+///     let optionalFeaturesData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let optionalFeatures = try decoder.decode(OptionalFeatures.self, from: optionalFeaturesData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct OptionalFeatures: Codable, Equatable, Hashable, Sendable {

@@ -12,14 +12,18 @@ import MemberwiseInit
 /// Each object is parsed as an ``Object`` and available through the ``object`` property.
 ///
 /// ## Parsing
-/// The collection of objects in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of objects in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
+/// for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let objectsURL = sourceURL.appending(path: Objects.jsonPath)
-/// let objectsData = try Data(contentsOf: objectsURL)
-/// let objects = try decoder.decode(Objects.self, from: objectsData)
+/// if case let .shared(path) = Objects.location {
+///     let objectsData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let objects = try decoder.decode(Objects.self, from: objectsData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Objects: Codable, Equatable, Hashable, Sendable {

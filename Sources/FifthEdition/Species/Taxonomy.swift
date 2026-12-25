@@ -13,21 +13,30 @@ import MemberwiseInit
 /// ``Subspecies`` through the ``subspecies`` property.
 ///
 /// ## Parsing
-/// The collection of species in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of species in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
+/// for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let taxonomyURL = sourceURL.appending(path: Taxonomy.jsonPath)
-/// let taxonomyData = try Data(contentsOf: taxonomyURL)
-/// let taxonomy = try decoder.decode(Taxonomy.self, from: taxonomyData)
+/// if case let .shared(path) = Taxonomy.location {
+///     let taxonomyData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let taxonomy = try decoder.decode(
+///         Taxonomy.self,
+///         from: taxonomyData,
+///         configuration: Taxonomy.DecodingConfiguration(),
+///     )
+///
+///     // ...
+/// }
 /// ```
 ///
 /// ## Copies
-/// A species or subspecies may be a ``Copy`` of another, its parent. Decoding resolves each copy whose parent is in
-/// the same file, and leaves out any whose parent is not. To resolve those too, decode with a
-/// ``DecodingConfiguration`` that holds the parents; decoding then throws ``UnresolvedCopiesError`` when one is
-/// missing.
+/// A species or subspecies may be a ``Copy`` of another, its parent. Decoding with a ``DecodingConfiguration`` resolves
+/// every copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. No
+/// copy in the 5etools data has a parent in another file, so an empty configuration is enough. Decoding without one
+/// leaves out any copy whose parent is not in the file, and the versions of any subspecies whose species is not. See
+/// <doc:Parsing#Resolving-Copies> for more.
 ///
 /// ## Versions
 /// A species may have versions, such as a dragonborn of each color. Each is a complete species, and follows the species

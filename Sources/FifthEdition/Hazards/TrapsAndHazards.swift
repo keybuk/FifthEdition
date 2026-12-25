@@ -13,14 +13,18 @@ import MemberwiseInit
 /// through the ``hazard`` property.
 ///
 /// ## Parsing
-/// The collection of traps and hazards in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of traps and hazards in the 5etools data can be obtained by parsing the file at ``location``. See
+/// <doc:Parsing> for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let trapsAndHazardsURL = sourceURL.appending(path: TrapsAndHazards.jsonPath)
-/// let trapsAndHazardsData = try Data(contentsOf: trapsAndHazardsURL)
-/// let trapsAndHazards = try decoder.decode(TrapsAndHazards.self, from: trapsAndHazardsData)
+/// if case let .shared(path) = TrapsAndHazards.location {
+///     let trapsAndHazardsData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let trapsAndHazards = try decoder.decode(TrapsAndHazards.self, from: trapsAndHazardsData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct TrapsAndHazards: Codable, Equatable, Hashable, Sendable {

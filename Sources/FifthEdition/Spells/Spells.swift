@@ -12,37 +12,40 @@ import MemberwiseInit
 /// Each spell is parsed as a ``Spell`` and available through the ``spell`` property.
 ///
 /// ## Parsing
-/// The collection of spell files in the 5etools data can be iterated by parsing ``jsonIndexPath`` using
-/// ``Index``. Each entry in the index maps a source identifier to the filename under ``jsonBasePath`` for the
-/// individual spell file.
+/// The collection of spell files in the 5etools data can be iterated by parsing the index at ``location`` using
+/// ``Index``. Each entry in the index maps a source identifier to the filename of the individual spell file. See
+/// <doc:Parsing> for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let spellIndexURL = sourceURL.appending(path: Spells.jsonIndexPath)
-/// let spellIndexData = try Data(contentsOf: spellIndexURL)
-/// let spellIndex = try decoder.decode(Index.self, from: spellIndexData)
+/// if case let .indexed(indexPath, basePath) = Spells.location {
+///     let indexData = try Data(contentsOf: sourceURL.appending(path: indexPath))
+///     let index = try decoder.decode(Index.self, from: indexData)
 ///
-/// for (_, path) in spellIndex.entries {
-///     // Parse spells.
-///     let spellsURL = spellIndexURL
-///         .deletingLastPathComponent()
-///         .appending(path)
-///     let spellsData = try Data(contentsOf: spellsURL)
-///     let spells = try decoder.decode(Spells.self, from: spellsData)
+///     for path in index.entries.values {
+///         let spellsURL = sourceURL.appending(path: basePath).appending(path: path)
+///         let spellsData = try Data(contentsOf: spellsURL)
+///         let spells = try decoder.decode(
+///             Spells.self,
+///             from: spellsData,
+///             configuration: CopyDecodingConfiguration(),
+///         )
 ///
-///     // ...
+///         // ...
+///     }
 /// }
 /// ```
 ///
 /// ## Copies
-/// A spell may be a ``Copy`` of another, its parent. Decoding resolves each copy whose parent is in the same file, and
-/// leaves out any whose parent is not. To resolve those too, decode with a ``CopyDecodingConfiguration`` that holds the
-/// parents; decoding then throws ``UnresolvedCopiesError`` when one is missing.
+/// A spell may be a ``Copy`` of another, its parent. Decoding with a ``CopyDecodingConfiguration`` resolves every copy,
+/// or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. No copy in the
+/// 5etools data has a parent in another file, so an empty configuration is enough. Decoding without one leaves out any
+/// copy whose parent is not in the file. See <doc:Parsing#Resolving-Copies> for more.
 ///
 /// ## Classes
-/// The classes that can learn each spell are not part of the spell itself, and are instead parsed from
-/// ``SpellSources/jsonPath`` using ``SpellSources``.
+/// The classes that can learn each spell are not part of the spell itself, and are instead parsed using
+/// ``SpellSources``.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Spells: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the directory within the 5etools source archive containing the per-source data files.

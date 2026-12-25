@@ -31,6 +31,8 @@ import MemberwiseInit
 ///     homebrew = try decoder.decode(Homebrew.self, from: homebrewData, configuration: configuration)
 /// }
 /// ```
+///
+/// See <doc:Parsing#Resolving-Copies> for how to find and load the parents of creatures and spells from the books.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Homebrew: Equatable, Hashable, Sendable {
     /// Metadata.

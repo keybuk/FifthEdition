@@ -12,37 +12,48 @@ import MemberwiseInit
 /// Each legendary group is parsed as a ``LegendaryGroup`` and available through the ``legendaryGroup`` property.
 ///
 /// ## Parsing
-/// The collection of legendary groups in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of legendary groups in the 5etools data can be obtained by parsing the file at ``location``. See
+/// <doc:Parsing> for how to load every container in the same way.
+///
+/// The configuration holds the templates that the versions need, and is described below.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let legendaryGroupsURL = sourceURL.appending(path: LegendaryGroups.jsonPath)
-/// let legendaryGroupsData = try Data(contentsOf: legendaryGroupsURL)
-/// let legendaryGroups = try decoder.decode(LegendaryGroups.self, from: legendaryGroupsData)
+/// if case let .shared(path) = LegendaryGroups.location {
+///     let legendaryGroupsData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let legendaryGroups = try decoder.decode(
+///         LegendaryGroups.self,
+///         from: legendaryGroupsData,
+///         configuration: configuration,
+///     )
+///
+///     // ...
+/// }
 /// ```
 ///
 /// ## Copies
-/// A legendary group may be a ``Copy`` of another, its parent. Decoding resolves each copy whose parent is in the
-/// same file, and leaves out any whose parent is not. To resolve those too, decode with a
-/// ``CopyDecodingConfiguration`` that holds the parents; decoding then throws ``UnresolvedCopiesError`` when one is
-/// missing.
+/// A legendary group may be a ``Copy`` of another, its parent. Decoding with a ``CopyDecodingConfiguration`` resolves
+/// every copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent.
+/// Decoding without a configuration leaves out any copy whose parent is not in the file. See
+/// <doc:Parsing#Resolving-Copies> for more.
 ///
 /// ## Versions
 /// A legendary group may have versions, such as the lair of each kind of dragon once it is a shadow dragon. Each is a
 /// complete legendary group, and follows the one that it is a version of.
 ///
-/// The versions in the 5etools data apply templates, so decoding leaves them out unless the configuration holds those:
+/// The versions in the 5etools data apply templates from ``CreatureTemplates``, which the configuration has to hold.
+/// Decoding without a configuration leaves the versions out:
 ///
 /// ```swift
-/// let templatesURL = sourceURL.appending(path: CreatureTemplates.jsonPath)
-/// let templates = try decoder.decode(CreatureTemplates.self, from: Data(contentsOf: templatesURL))
+/// if case let .shared(path) = CreatureTemplates.location {
+///     let templatesData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let templates = try decoder.decode(CreatureTemplates.self, from: templatesData)
 ///
-/// let configuration = CopyDecodingConfiguration<LegendaryGroup>(
-///     templates: templates.legendaryGroupTemplate.reduce(into: [:]) { $0[$1.uid] = $1 },
-/// )
-/// let legendaryGroups = try decoder.decode(LegendaryGroups.self, from: legendaryGroupsData,
-///                                          configuration: configuration)
+///     configuration = CopyDecodingConfiguration<LegendaryGroup>(
+///         templates: templates.legendaryGroupTemplate.reduce(into: [:]) { $0[$1.uid] = $1 },
+///     )
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct LegendaryGroups: Encodable, Equatable, Hashable, Sendable {

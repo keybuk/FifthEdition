@@ -13,50 +13,69 @@ import MemberwiseInit
 /// by each of its ``Creature/versions``: those it writes, then the stat blocks of its ``Creature/variants``.
 ///
 /// ## Parsing
-/// The collection of bestiaries in the 5etools data can be iterated by parsing ``jsonIndexPath`` using ``Index``. Each
-/// entry in the index maps a source identifier to the filename under ``jsonBasePath`` for the individual bestiary.
+/// The collection of bestiaries in the 5etools data can be iterated by parsing the index at ``location`` using
+/// ``Index``. Each entry in the index maps a source identifier to the filename of the individual bestiary. See
+/// <doc:Parsing> for how to load every container in the same way.
+///
+/// The configuration holds what the copies in each bestiary need from other files, as described below. Decoding throws
+/// an error when it is missing any of them.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let bestiaryIndexURL = sourceURL.appending(path: Bestiary.jsonIndexPath)
-/// let bestiaryIndexData = try Data(contentsOf: bestiaryIndexURL)
-/// let bestiaryIndex = try decoder.decode(Index.self, from: bestiaryIndexData)
+/// if case let .indexed(indexPath, basePath) = Bestiary.location {
+///     let indexData = try Data(contentsOf: sourceURL.appending(path: indexPath))
+///     let index = try decoder.decode(Index.self, from: indexData)
 ///
-/// for (_, path) in bestiaryIndex.entries {
-///     // Parse bestiary.
-///     let bestiaryURL = bestiaryIndexURL
-///         .deletingLastPathComponent()
-///         .appending(path)
-///     let bestiaryData = try Data(contentsOf: bestiaryURL)
-///     let bestiary = try decoder.decode(Bestiary.self, from: bestiaryData)
+///     for path in index.entries.values {
+///         let bestiaryURL = sourceURL.appending(path: basePath).appending(path: path)
+///         let bestiaryData = try Data(contentsOf: bestiaryURL)
+///         let bestiary = try decoder.decode(
+///             Bestiary.self,
+///             from: bestiaryData,
+///             configuration: configuration,
+///         )
 ///
-///     // ...
+///         // ...
+///     }
 /// }
 /// ```
 ///
 /// ## Copies
-/// A creature may be a ``Copy`` of another, its parent, which may be in the same bestiary or another.
-/// A copy may also apply templates from ``CreatureTemplates``. Decoding a bestiary resolves each copy whose parent is
-/// in the same bestiary, decoding the parent first, and leaves out any creature whose parent is not, or that applies a
-/// template, along with anything that copies it.
-///
-/// To resolve copies of creatures in other bestiaries, and those that apply templates, decode with a
-/// ``CopyDecodingConfiguration`` holding them. When some are missing, decoding throws ``UnresolvedCopiesError``, which
-/// lists every creature and template the bestiary needs, and whose sources say which bestiaries hold them. Decode
-/// those, then decode again:
+/// A creature may be a ``Copy`` of another, its parent, which may be in the same bestiary or another. A copy may also
+/// apply templates from ``CreatureTemplates``. The ``CopyDecodingConfiguration`` holds those templates, and the
+/// creatures of the bestiaries decoded so far:
 ///
 /// ```swift
-/// var configuration = CopyDecodingConfiguration<Creature>()
+/// if case let .shared(path) = CreatureTemplates.location {
+///     let templatesData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let templates = try decoder.decode(CreatureTemplates.self, from: templatesData)
+///
+///     configuration = CopyDecodingConfiguration<Creature>(
+///         templates: templates.template.reduce(into: [:]) { $0[$1.uid] = $1 },
+///     )
+/// }
+/// ```
+///
+/// When some are missing, decoding throws ``UnresolvedCopiesError``, which lists every creature and template the
+/// bestiary needs, and whose sources say which bestiaries hold them. Decode those, add their creatures to the
+/// configuration, then decode again:
+///
+/// ```swift
 /// do {
 ///     bestiary = try decoder.decode(Bestiary.self, from: bestiaryData, configuration: configuration)
 /// } catch let error as UnresolvedCopiesError {
-///     // Use the sources of error.uids to find the bestiaries holding them.
-///     configuration.parents = ...
-///     configuration.templates = ...
+///     let sources = Set(error.uids.map(\.source))
+///     // Decode the bestiaries of the sources.
+///     for creature in otherBestiaries.flatMap(\.creature) {
+///         configuration.parents[creature.uid] = creature
+///     }
 ///     bestiary = try decoder.decode(Bestiary.self, from: bestiaryData, configuration: configuration)
 /// }
 /// ```
+///
+/// Decoding without a configuration leaves out any creature whose parent is not in the same bestiary, or that applies a
+/// template, along with anything that copies it. See <doc:Parsing#Resolving-Copies> for how to load every bestiary.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Bestiary: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the directory within the 5etools source archive containing the per-source data files.

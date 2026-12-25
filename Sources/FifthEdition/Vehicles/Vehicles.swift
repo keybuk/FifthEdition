@@ -13,14 +13,18 @@ import MemberwiseInit
 /// ``VehicleUpgrade`` through the ``upgrade`` property.
 ///
 /// ## Parsing
-/// The collection of vehicles in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of vehicles in the 5etools data can be obtained by parsing the file at ``location``. See
+/// <doc:Parsing> for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let vehiclesURL = sourceURL.appending(path: Vehicles.jsonPath)
-/// let vehiclesData = try Data(contentsOf: vehiclesURL)
-/// let vehicles = try decoder.decode(Vehicles.self, from: vehiclesData)
+/// if case let .shared(path) = Vehicles.location {
+///     let vehiclesData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let vehicles = try decoder.decode(Vehicles.self, from: vehiclesData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Vehicles: Codable, Equatable, Hashable, Sendable {
