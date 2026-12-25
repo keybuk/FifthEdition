@@ -48,14 +48,10 @@ public extension ChallengeRating.FormatStyle {
         /// Formats a value, using this style.
         public func format(_ value: ChallengeRating) -> AttributedString {
             var attributed = switch value {
-            case .cr(1 / 8):
-                AttributedString(localized: "1/8", bundle: .module, locale: style.locale)
-            case .cr(1 / 4):
-                AttributedString(localized: "1/4", bundle: .module, locale: style.locale)
-            case .cr(1 / 2):
-                AttributedString(localized: "1/2", bundle: .module, locale: style.locale)
             case let .cr(cr):
-                Int(cr).formatted(.number.locale(style.locale).attributed)
+                AttributedString(
+                    cr.formattedWithFraction(locale: style.locale) ?? cr.formatted(.number.locale(style.locale)),
+                )
             case let .special(special):
                 AttributedString(special)
             }

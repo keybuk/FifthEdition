@@ -560,15 +560,6 @@
     "^[%lld year](inflect: true)" : {
       "comment" : "A number of years. The argument is the number. The unit is inflected to agree with the number."
     },
-    "1/2" : {
-      "comment" : "Challenge rating of one half."
-    },
-    "1/4" : {
-      "comment" : "Challenge rating of one quarter."
-    },
-    "1/8" : {
-      "comment" : "Challenge rating of one eighth."
-    },
     "a Druidic Focus" : {
       "comment" : "One of the spellcasting focuses that a prerequisite needs, in the middle of a sentence."
     },
