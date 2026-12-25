@@ -20,7 +20,7 @@ struct VehicleStationSection: View {
     private let edition: Edition
 
     /// Station to display.
-    private let station: VehicleStation
+    private let station: Vehicle.Station
 
     /// Title of the section.
     private let title: LocalizedStringKey
@@ -30,7 +30,7 @@ struct VehicleStationSection: View {
     ///   - title: Title of the section.
     ///   - station: Station to display.
     ///   - edition: Edition whose format to display the station in.
-    init(_ title: LocalizedStringKey, station: VehicleStation, edition: Edition) {
+    init(_ title: LocalizedStringKey, station: Vehicle.Station, edition: Edition) {
         self.title = title
         self.station = station
         self.edition = edition
@@ -80,7 +80,7 @@ struct VehicleStationSection: View {
 }
 
 #Preview {
-    let station = VehicleStation(
+    let station = Vehicle.Station(
         name: "Ballista",
         armorClass: 15,
         hitPoints: 50,

@@ -11,8 +11,8 @@ import Testing
 struct VehicleTests {
     @Test(arguments: [
         Vehicle.creature(Creature(name: "Test", source: "HB"), terrains: [.land]),
-        .elementalAirship(ElementalAirship(name: "Test", source: "HB")),
-        .infernalWarMachine(InfernalWarMachine(name: "Test", source: "HB")),
+        .elementalAirship(.init(name: "Test", source: "HB")),
+        .infernalWarMachine(.init(name: "Test", source: "HB")),
         .object(
             Object(name: "Test", source: "HB", type: .unknown),
             terrains: [.sea],
@@ -20,8 +20,8 @@ struct VehicleTests {
             cargo: .tons(1),
             dimensions: .init(length: 10, width: 5),
         ),
-        .ship(Ship(name: "Test", source: "HB")),
-        .spelljammer(Spelljammer(name: "Test", source: "HB")),
+        .ship(.init(name: "Test", source: "HB")),
+        .spelljammer(.init(name: "Test", source: "HB")),
     ])
     func `Properties are those of the content`(vehicle: Vehicle) {
         var vehicle = vehicle

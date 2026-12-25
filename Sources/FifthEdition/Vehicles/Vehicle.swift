@@ -19,7 +19,7 @@ public enum Vehicle: Equatable, Hashable, Sendable {
     /// - Parameters:
     ///   - creature: Stat block of the vehicle.
     ///   - terrains: Where the vehicle travels.
-    case creature(_ creature: Creature, terrains: Set<VehicleTerrain> = [])
+    case creature(_ creature: Creature, terrains: Set<Terrain> = [])
 
     /// Airship that is kept aloft by a bound elemental.
     case elementalAirship(ElementalAirship)
@@ -37,10 +37,10 @@ public enum Vehicle: Equatable, Hashable, Sendable {
     ///   - dimensions: How long and wide the vehicle is.
     case object(
         _ object: Object,
-        terrains: Set<VehicleTerrain> = [],
-        capacity: VehicleCapacity = VehicleCapacity(),
-        cargo: VehicleCargo? = nil,
-        dimensions: VehicleDimensions? = nil,
+        terrains: Set<Terrain> = [],
+        capacity: Capacity = Capacity(),
+        cargo: Cargo? = nil,
+        dimensions: Dimensions? = nil,
     )
 
     /// Ship that sails on water, or through the air.

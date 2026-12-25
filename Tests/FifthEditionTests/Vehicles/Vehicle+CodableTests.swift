@@ -37,7 +37,7 @@ struct VehicleCodableTests {
                 "source": "HB"
             }
             """,
-            value: Vehicle.elementalAirship(ElementalAirship(name: "Skyskiff", source: "HB")),
+            value: Vehicle.elementalAirship(.init(name: "Skyskiff", source: "HB")),
         )
     }
 
@@ -51,7 +51,7 @@ struct VehicleCodableTests {
                 "source": "HB"
             }
             """,
-            value: Vehicle.infernalWarMachine(InfernalWarMachine(name: "Tormentor", source: "HB")),
+            value: Vehicle.infernalWarMachine(.init(name: "Tormentor", source: "HB")),
         )
     }
 
@@ -97,7 +97,7 @@ struct VehicleCodableTests {
                 "pace": 4
             }
             """,
-            value: Vehicle.ship(Ship(name: "Galley", source: "HB", pace: 4)),
+            value: Vehicle.ship(.init(name: "Galley", source: "HB", pace: 4)),
         )
     }
 
@@ -110,7 +110,7 @@ struct VehicleCodableTests {
                 "source": "HB"
             }
             """,
-            value: Vehicle.ship(Ship(name: "Galley", source: "HB")),
+            value: Vehicle.ship(.init(name: "Galley", source: "HB")),
             encodedJson: """
             {
                 "vehicleType": "SHIP",
@@ -131,7 +131,7 @@ struct VehicleCodableTests {
                 "source": "HB"
             }
             """,
-            value: Vehicle.spelljammer(Spelljammer(name: "Nautiloid", source: "HB")),
+            value: Vehicle.spelljammer(.init(name: "Nautiloid", source: "HB")),
         )
     }
 

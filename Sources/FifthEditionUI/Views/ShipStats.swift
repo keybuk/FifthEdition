@@ -24,7 +24,7 @@ public struct ShipStats: View {
     @Environment(\.markupStyle) private var markupStyle
 
     /// Ship to display.
-    private let ship: Ship
+    private let ship: Vehicle.Ship
 
     /// Edition whose format to display the ship in.
     private let edition: Edition
@@ -34,7 +34,7 @@ public struct ShipStats: View {
     /// - Parameters:
     ///   - ship: Ship to display.
     ///   - edition: Edition whose format to display the ship in, or `nil` for the edition inferred from the ship.
-    public init(ship: Ship, edition: Edition? = nil) {
+    public init(ship: Vehicle.Ship, edition: Edition? = nil) {
         self.ship = ship
         self.edition = edition ?? ship.edition
     }
@@ -49,7 +49,7 @@ public struct ShipStats: View {
                     .italic()
             }
 
-            if ship.capacity != VehicleCapacity() {
+            if ship.capacity != Vehicle.Capacity() {
                 Stat("Creature Capacity:", "\(ship.capacity, style: markupStyle, locale: locale)")
             }
 
@@ -116,7 +116,7 @@ public struct ShipStats: View {
         case .legacy: Text("\(sizeText) vehicle", bundle: .module)
         case .modern: Text("\(sizeText) Vehicle", bundle: .module)
         }
-        let format: VehicleTerrain.ListFormatStyle<Set<VehicleTerrain>> = .vehicleTerrains(
+        let format: Vehicle.Terrain.ListFormatStyle<Set<Vehicle.Terrain>> = .vehicleTerrains(
             memberStyle: .vehicleTerrain(case: edition == .legacy ? .lowercased : .capitalized),
         )
         return switch (ship.terrains.isEmpty, ship.dimensions) {
@@ -138,7 +138,7 @@ public struct ShipStats: View {
 }
 
 #Preview("Modern (Forced)") {
-    let ship = Ship(
+    let ship = Vehicle.Ship(
         name: "Sailing Ship",
         source: "GoS",
         size: .gargantuan,
@@ -189,7 +189,7 @@ public struct ShipStats: View {
 }
 
 #Preview("Legacy (Forced)") {
-    let ship = Ship(
+    let ship = Vehicle.Ship(
         name: "Sailing Ship",
         source: "GoS",
         size: .gargantuan,

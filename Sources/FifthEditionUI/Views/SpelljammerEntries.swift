@@ -17,7 +17,7 @@ import SwiftUI
 /// ``SwiftUICore/View/markupStyle(_:)``.
 public struct SpelljammerEntries: View {
     /// Spelljammer to display.
-    private let spelljammer: Spelljammer
+    private let spelljammer: Vehicle.Spelljammer
 
     /// Edition whose format to display the spelljammer in.
     private let edition: Edition
@@ -28,7 +28,7 @@ public struct SpelljammerEntries: View {
     ///   - spelljammer: Spelljammer to display.
     ///   - edition: Edition whose format to display the spelljammer in, or `nil` for the edition inferred from the
     ///     spelljammer.
-    public init(spelljammer: Spelljammer, edition: Edition? = nil) {
+    public init(spelljammer: Vehicle.Spelljammer, edition: Edition? = nil) {
         self.spelljammer = spelljammer
         self.edition = edition ?? spelljammer.edition
     }
@@ -45,7 +45,7 @@ public struct SpelljammerEntries: View {
     /// Returns the title of a weapon.
     /// - Parameter station: Weapon to return the title of.
     /// - Returns: Name of the weapon, with how many there are and the crew that each needs.
-    private func title(of station: VehicleStation) -> LocalizedStringKey {
+    private func title(of station: Vehicle.Station) -> LocalizedStringKey {
         switch (station.count, station.crew) {
         case let (count?, crew?) where count > 1: "\(count) \(station.name) (Crew: \(crew) each)"
         case let (count?, nil) where count > 1: "\(count) \(station.name)"
@@ -56,7 +56,7 @@ public struct SpelljammerEntries: View {
 }
 
 #Preview {
-    let spelljammer = Spelljammer(
+    let spelljammer = Vehicle.Spelljammer(
         name: "Bombard",
         source: "AAG",
         dimensions: .init(length: 140, width: 30),

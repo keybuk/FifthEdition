@@ -25,7 +25,7 @@ public struct InfernalWarMachineStats: View {
     @Environment(\.markupStyle) private var markupStyle
 
     /// War machine to display.
-    private let infernalWarMachine: InfernalWarMachine
+    private let infernalWarMachine: Vehicle.InfernalWarMachine
 
     /// Edition whose format to display the war machine in.
     private let edition: Edition
@@ -36,7 +36,7 @@ public struct InfernalWarMachineStats: View {
     ///   - infernalWarMachine: War machine to display.
     ///   - edition: Edition whose format to display the war machine in, or `nil` for the edition inferred from the
     ///     war machine.
-    public init(infernalWarMachine: InfernalWarMachine, edition: Edition? = nil) {
+    public init(infernalWarMachine: Vehicle.InfernalWarMachine, edition: Edition? = nil) {
         self.infernalWarMachine = infernalWarMachine
         self.edition = edition ?? infernalWarMachine.edition
     }
@@ -139,7 +139,7 @@ public struct InfernalWarMachineStats: View {
 }
 
 #Preview("Modern (Forced)") {
-    let infernalWarMachine = InfernalWarMachine(
+    let infernalWarMachine = Vehicle.InfernalWarMachine(
         name: "Devil's Ride",
         source: "BGDIA",
         size: .large,
@@ -173,7 +173,7 @@ public struct InfernalWarMachineStats: View {
 }
 
 #Preview("Legacy (Forced)") {
-    let infernalWarMachine = InfernalWarMachine(
+    let infernalWarMachine = Vehicle.InfernalWarMachine(
         name: "Devil's Ride",
         source: "BGDIA",
         size: .large,
