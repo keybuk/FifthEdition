@@ -125,21 +125,21 @@ struct ChallengeRatingDescriptionTests {
     }
 
     @Test
-    func `description returns cr of 1/8`() {
+    func `description returns cr of ⅛`() {
         let challengeRating = ChallengeRating.cr(1 / 8)
-        #expect(String(describing: challengeRating) == "1/8")
+        #expect(String(describing: challengeRating) == "⅛")
     }
 
     @Test
-    func `description returns cr of 1/4`() {
+    func `description returns cr of ¼`() {
         let challengeRating = ChallengeRating.cr(1 / 4)
-        #expect(String(describing: challengeRating) == "1/4")
+        #expect(String(describing: challengeRating) == "¼")
     }
 
     @Test
-    func `description returns cr of 1/2`() {
+    func `description returns cr of ½`() {
         let challengeRating = ChallengeRating.cr(1 / 2)
-        #expect(String(describing: challengeRating) == "1/2")
+        #expect(String(describing: challengeRating) == "½")
     }
 
     @Test
@@ -166,12 +166,12 @@ struct ChallengeRatingFormatStyleTests {
     }
 
     @Test
-    func `challengeRating() returns cr of 1/8`() {
+    func `challengeRating() returns cr of ⅛`() {
         let challengeRating = ChallengeRating.cr(1 / 8)
 
         let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(challengeRating)
-        #expect(formatted == "1/8")
+        #expect(formatted == "⅛")
 
         let attributed = formatter.attributed.format(challengeRating)
         #expect(String(attributed.characters) == formatted)
@@ -179,12 +179,12 @@ struct ChallengeRatingFormatStyleTests {
     }
 
     @Test
-    func `challengeRating() returns cr of 1/4`() {
+    func `challengeRating() returns cr of ¼`() {
         let challengeRating = ChallengeRating.cr(1 / 4)
 
         let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(challengeRating)
-        #expect(formatted == "1/4")
+        #expect(formatted == "¼")
 
         let attributed = formatter.attributed.format(challengeRating)
         #expect(String(attributed.characters) == formatted)
@@ -192,12 +192,12 @@ struct ChallengeRatingFormatStyleTests {
     }
 
     @Test
-    func `challengeRating() returns cr of 1/2`() {
+    func `challengeRating() returns cr of ½`() {
         let challengeRating = ChallengeRating.cr(1 / 2)
 
         let formatter = ChallengeRating.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(challengeRating)
-        #expect(formatted == "1/2")
+        #expect(formatted == "½")
 
         let attributed = formatter.attributed.format(challengeRating)
         #expect(String(attributed.characters) == formatted)

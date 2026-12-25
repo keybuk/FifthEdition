@@ -50,10 +50,7 @@ extension ChallengeRating: Comparable {
 extension ChallengeRating: CustomStringConvertible {
     public var description: String {
         switch self {
-        case .cr(1 / 8): "1/8"
-        case .cr(1 / 4): "1/4"
-        case .cr(1 / 2): "1/2"
-        case let .cr(cr): Int(cr).formatted(.number)
+        case let .cr(cr): cr.formattedWithFraction(locale: .autoupdatingCurrent) ?? cr.formatted(.number)
         case let .special(special): special
         }
     }
