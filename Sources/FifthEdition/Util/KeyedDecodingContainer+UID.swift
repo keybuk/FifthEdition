@@ -18,6 +18,18 @@ extension KeyedDecodingContainer {
         return UID(string: string) ?? UID(string, source: defaultSource)
     }
 
+    /// Decodes an identifier of content, if there is one.
+    /// - Parameters:
+    ///   - key: Key of the identifier.
+    ///   - defaultSource: Source of the content when the identifier names none.
+    /// - Returns: The identifier, or `nil` when there is none.
+    /// - Throws: `DecodingError` when the value isn't a string.
+    func decodeUIDIfPresent(forKey key: Key, defaultSource: String) throws -> UID? {
+        // "longsword|xphb", or "longsword"
+        guard let string = try decodeIfPresent(String.self, forKey: key) else { return nil }
+        return UID(string: string) ?? UID(string, source: defaultSource)
+    }
+
     /// Decodes the identifiers of a list of content.
     /// - Parameters:
     ///   - key: Key of the identifiers.
