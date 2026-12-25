@@ -1,0 +1,20 @@
+//
+//  Homebrew+DecodingConfiguration.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/25/26.
+//
+
+import MemberwiseInit
+
+public extension Homebrew {
+    /// Content from other files that may be copied, for decoding ``Homebrew``.
+    @MemberwiseInit(.public)
+    struct DecodingConfiguration: Equatable, Hashable, Sendable {
+        /// Creatures that may be copied, and templates that copies may apply, by their identifiers.
+        public var creature: CopyDecodingConfiguration<Creature> = .init()
+
+        /// Spells that may be copied, by their identifiers.
+        public var spell: CopyDecodingConfiguration<Spell> = .init()
+    }
+}

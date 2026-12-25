@@ -24,29 +24,12 @@ extension Bestiary: CopyDecodableContainer {
     ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: CopyDecodingConfiguration<Creature>?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        let copies = try container.decodeCopyElements(Creature.self, forKey: .creature, configuration: configuration)
+        let creatures = try container.decodeCreatures(forKey: .creature, configuration: configuration)
+        creature = creatures.creatures
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
 
-        // Each creature is followed by its versions, then the stat blocks of its variants, built from it once it is
-        // complete.
-        creature = try copies.elements.flatMap { content, decoder in
-            var creature = content
-            let versions = try creature.decodeVersions(from: decoder)
-            let variantVersions: [Creature]
-            do {
-                variantVersions = try creature.variantVersions()
-            } catch {
-                throw DecodingError.dataCorrupted(DecodingError.Context(
-                    codingPath: decoder.codingPath,
-                    debugDescription: "Cannot make the stat block of a variant: \(error)",
-                ))
-            }
-            creature.versions += variantVersions.map(\.uid)
-            return [creature] + versions + variantVersions
-        }
-
-        if configuration != nil, copies.unresolved != UnresolvedCopiesError() {
-            throw copies.unresolved
+        if configuration != nil, creatures.unresolved != UnresolvedCopiesError() {
+            throw creatures.unresolved
         }
     }
 }

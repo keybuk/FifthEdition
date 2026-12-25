@@ -11,6 +11,26 @@ import Foundation
 import MemberwiseInit
 
 /// Homebrew.
+///
+/// ## Copies
+/// A creature or spell may be a ``Copy`` of another, its parent, which may come from a book or from other homebrew.
+/// Creatures are followed by their versions, as they are in a ``Bestiary``. Decoding resolves each copy whose parent is
+/// in the same file, and leaves out any whose parent is not, or that applies a template.
+///
+/// To resolve those too, decode with a ``DecodingConfiguration`` that holds the parents and templates. Decoding then
+/// throws ``UnresolvedCopiesError`` when some are missing, which lists every one that the file needs:
+///
+/// ```swift
+/// var configuration = Homebrew.DecodingConfiguration()
+/// do {
+///     homebrew = try decoder.decode(Homebrew.self, from: homebrewData, configuration: configuration)
+/// } catch let error as UnresolvedCopiesError {
+///     // Use the sources of error.uids to find the files holding them.
+///     configuration.creature.parents = ...
+///     configuration.spell.parents = ...
+///     homebrew = try decoder.decode(Homebrew.self, from: homebrewData, configuration: configuration)
+/// }
+/// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Homebrew: Equatable, Hashable, Sendable {
     /// Metadata.
