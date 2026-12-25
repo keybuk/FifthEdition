@@ -163,6 +163,30 @@ struct CreatureVersionsTests {
     }
 
     @Test
+    func `Variables stand for values as well as text`() throws {
+        let bestiary = try Self.decode("""
+        {
+            "monster": [{
+                "name": "Graveknight",
+                "source": "PKB",
+                "_versions": [{
+                    "_abstract": {
+                        "name": "Graveknight ({{damageType}})",
+                        "source": "PKB",
+                        "damageTags": ["{{tag}}", "S"],
+                        "immune": ["{{damageType}}", "necrotic"]
+                    },
+                    "_implementations": [{"_variables": {"damageType": "cold", "tag": "C"}}]
+                }]
+            }]
+        }
+        """)
+        #expect(bestiary.creature[1].name == "Graveknight (cold)")
+        #expect(bestiary.creature[1].damageDealt == [.cold, .slashing])
+        #expect(bestiary.creature[1].damageImmunities == [.damage(.cold), .damage(.necrotic)])
+    }
+
+    @Test
     func `Implementation overrides keys of its abstract version`() throws {
         let bestiary = try Self.decode("""
         {

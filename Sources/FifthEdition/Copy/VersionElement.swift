@@ -11,14 +11,11 @@ import Foundation
 ///
 /// A version states what differs from the content it is a version of, with the changes and preserved properties of a
 /// ``Copy``. An abstract version makes one version for each of its implementations, with each `{{variable}}` in its
-/// name and in the items its changes add filled from the implementation's values, and anything else that the
-/// implementation states in place of what the abstract version does.
+/// strings filled from the implementation's values, and anything else that the implementation states in place of what
+/// the abstract version does.
 struct VersionElement {
     /// Decoder for the version.
     var decoder: any Decoder
-
-    /// Values of the `{{variable}}` placeholders of an abstract version.
-    var variables: [String: String] = [:]
 }
 
 extension VersionElement {
@@ -60,30 +57,13 @@ extension VersionElement {
                 let decoder = try implementationsContainer.superDecoder()
                 let implementationContainer = try decoder.container(keyedBy: CodingKeys.self)
                 let variables = try implementationContainer.decodeIfPresent([String: Variable].self, forKey: .variables)
-                elements.append(Self(
-                    decoder: OverridingDecoder(decoder, overriding: abstractDecoder),
+                elements.append(Self(decoder: FillingDecoder(
+                    OverridingDecoder(decoder, overriding: abstractDecoder),
                     variables: variables?.compactMapValues(\.text) ?? [:],
-                ))
+                )))
             }
         }
         return elements
-    }
-
-    /// Returns the text with each `{{variable}}` placeholder filled.
-    /// - Parameter text: Text that may hold placeholders.
-    /// - Returns: The filled text.
-    func filling(_ text: String) -> String {
-        variables.reduce(text) { $0.replacing("{{\($1.key)}}", with: $1.value) }
-    }
-
-    /// Returns the changes that fill each `{{variable}}` placeholder in the text of a version.
-    /// - Returns: The changes.
-    /// - Throws: ``CopyError`` when a placeholder can't be matched.
-    func textChanges() throws(CopyError) -> [TextChange] {
-        try variables.map { variable, value throws(CopyError) in
-            let pattern = try Pattern("\\{\\{" + NSRegularExpression.escapedPattern(for: variable) + "\\}\\}")
-            return .replace(Replacement(pattern, replacement: value), in: Set(TextProperty.allCases))
-        }
     }
 
     /// Returns the identity of the version.
@@ -94,7 +74,7 @@ extension VersionElement {
         // {"name": "Dragonborn ({{color}})", "source": "XPHB", ...}
         let container = try decoder.container(keyedBy: CodingKeys.self)
         return try UID(
-            filling(container.decode(String.self, forKey: .name)),
+            container.decode(String.self, forKey: .name),
             source: container.decodeIfPresent(String.self, forKey: .source) ?? source,
         )
     }

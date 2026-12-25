@@ -78,10 +78,6 @@ struct KeyedDecodingContainerCopiesTests {
             try entries.apply(ListChange.append([template.entry]))
         }
 
-        mutating func change(_ change: TextChange) throws(CopyError) {
-            entries = try entries.applying(each: change)
-        }
-
         mutating func change(_ key: CodingKeys, from container: KeyedDecodingContainer<CodingKeys>) throws {
             guard case .entries = key else { throw container.unsupportedChange(forKey: key) }
             let changes: [ListChange<Entry>] = try container.decodeChanges(forKey: key)
