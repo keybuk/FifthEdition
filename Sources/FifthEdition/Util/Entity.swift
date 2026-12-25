@@ -26,7 +26,7 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     public static var backgroundFluff: Self
 
     /// Base item, such as a weapon or armor, that magic variants apply to.
-    public static var baseitem: Self
+    @Option("baseitem") public static var baseItem: Self
 
     /// Book.
     public static var book: Self
@@ -41,7 +41,7 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     public static var card: Self
 
     /// Other character creation option.
-    public static var charoption: Self
+    @Option("charoption") public static var characterOption: Self
 
     /// Citation of a source.
     public static var citation: Self
@@ -57,6 +57,15 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
 
     /// Condition.
     public static var condition: Self
+
+    /// Creature.
+    @Option("monster") public static var creature: Self
+
+    /// Descriptive text and images for a creature.
+    @Option("monsterFluff") public static var creatureFluff: Self
+
+    /// Template applied to a creature.
+    @Option("monsterTemplate") public static var creatureTemplate: Self
 
     /// Crochet pattern.
     public static var crochetPattern: Self
@@ -131,19 +140,10 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     public static var legendaryGroup: Self
 
     /// Magic variant that applies to a base item.
-    public static var magicvariant: Self
+    @Option("magicvariant") public static var magicVariant: Self
 
     /// Creature trait for use when creating homebrew.
     public static var makebrewCreatureTrait: Self
-
-    /// Creature.
-    public static var monster: Self
-
-    /// Descriptive text and images for a creature.
-    public static var monsterFluff: Self
-
-    /// Template applied to a creature.
-    public static var monsterTemplate: Self
 
     /// Table of names.
     public static var name: Self
@@ -155,19 +155,10 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     public static var objectFluff: Self
 
     /// Optional feature, such as an eldritch invocation or fighting style.
-    public static var optionalfeature: Self
+    @Option("optionalfeature") public static var optionalFeature: Self
 
     /// Psionic talent or discipline.
     public static var psionic: Self
-
-    /// Species, known as a race in the 2014 rules.
-    public static var race: Self
-
-    /// Feature of a species.
-    public static var raceFeature: Self
-
-    /// Descriptive text and images for a species.
-    public static var raceFluff: Self
 
     /// Recipe.
     public static var recipe: Self
@@ -181,11 +172,23 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Descriptive text and images for a reward.
     public static var rewardFluff: Self
 
+    /// Rule, including optional and variant rules.
+    @Option("variantrule") public static var rule: Self
+
     /// Sense.
     public static var sense: Self
 
     /// Skill.
     public static var skill: Self
+
+    /// Species, known as a race in the 2014 rules.
+    @Option("race") public static var species: Self
+
+    /// Feature of a species.
+    @Option("raceFeature") public static var speciesFeature: Self
+
+    /// Descriptive text and images for a species.
+    @Option("raceFluff") public static var speciesFluff: Self
 
     /// Spell.
     public static var spell: Self
@@ -205,8 +208,8 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Descriptive text and images for a subclass.
     public static var subclassFluff: Self
 
-    /// Subrace of a species.
-    public static var subrace: Self
+    /// Subspecies, known as a subrace in the 2014 rules.
+    @Option("subrace") public static var subspecies: Self
 
     /// Table.
     public static var table: Self
@@ -216,9 +219,6 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
 
     /// Descriptive text and images for a trap.
     public static var trapFluff: Self
-
-    /// Rule, including optional and variant rules.
-    public static var variantrule: Self
 
     /// Vehicle.
     public static var vehicle: Self

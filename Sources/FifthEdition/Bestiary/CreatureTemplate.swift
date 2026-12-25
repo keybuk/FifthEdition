@@ -48,7 +48,7 @@ public struct CreatureTemplate: Equatable, Hashable, Sendable {
     public var reprintedAs: Set<Reprint> = []
 
     /// Species or spell that the template comes from, such as ``MarkupReference/content(_:name:source:)`` of
-    /// ``Entity/race``.
+    /// ``Entity/species``.
     public var origin: MarkupReference?
 
     // MARK: Changes

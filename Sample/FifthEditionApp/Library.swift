@@ -185,7 +185,7 @@ final class Library {
             return .background(background)
 
         // {@charoption anvilwrought|MOT}
-        case .charoption:
+        case .characterOption:
             guard let characterOption = characterOptions.lazy.flatMap(\.contents)
                 .first(named: name, source: source ?? "MOT")
             else { return nil }
@@ -247,7 +247,7 @@ final class Library {
             return .legendaryGroup(legendaryGroup)
 
         // {@creature aboleth|XMM}
-        case .monster:
+        case .creature:
             guard let creature = creatures.lazy.flatMap(\.contents).first(named: name, source: source ?? "MM")
             else { return nil }
             return .creature(creature)
@@ -259,14 +259,14 @@ final class Library {
             return .object(object)
 
         // {@optfeature agonizing blast|XPHB}
-        case .optionalfeature:
+        case .optionalFeature:
             guard let optionalFeature = optionalFeatures.lazy.flatMap(\.contents)
                 .first(named: name, source: source ?? "PHB")
             else { return nil }
             return .optionalFeature(optionalFeature)
 
         // {@race human|PHB}
-        case .race:
+        case .species:
             guard let species = species.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
             else { return nil }
             return .species(species)
@@ -308,7 +308,7 @@ final class Library {
             return .trap(trap)
 
         // {@variantrule flanking|DMG}
-        case .variantrule:
+        case .rule:
             guard let rule = rules.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
             else { return nil }
             return .rule(rule)

@@ -92,9 +92,9 @@ public extension Entry {
                 switch self {
                 case .action: .action
                 case .background: .background
-                case .characterOption: .charoption
+                case .characterOption: .characterOption
                 case .condition: .condition
-                case .creature: .monster
+                case .creature: .creature
                 case .disease: .disease
                 case .feat: .feat
                 case .hazard: .hazard
@@ -102,11 +102,11 @@ public extension Entry {
                 case .language: .language
                 case .legendaryGroup: .legendaryGroup
                 case .object: .object
-                case .optionalFeature: .optionalfeature
-                case .rule: .variantrule
+                case .optionalFeature: .optionalFeature
+                case .rule: .rule
                 case .sense: .sense
                 case .skill: .skill
-                case .species: .race
+                case .species: .species
                 case .spell: .spell
                 case .status: .status
                 case .table: .table

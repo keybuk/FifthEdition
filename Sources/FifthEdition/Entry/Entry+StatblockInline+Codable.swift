@@ -16,13 +16,13 @@ extension Entry.StatblockInline: Codable {
         case .background:
             // {"type": "statblockInline", "statblockType": "background", "statblockData": {...}}
             statblock = try .background(container.decode(Background.self, forKey: .statblockData))
-        case .charoption:
+        case .characterOption:
             // {"type": "statblockInline", "statblockType": "charoption", "statblockData": {...}}
             statblock = try .characterOption(container.decode(CharacterOption.self, forKey: .statblockData))
         case .condition:
             // {"type": "statblockInline", "statblockType": "condition", "statblockData": {...}}
             statblock = try .condition(container.decode(Condition.Rules.self, forKey: .statblockData))
-        case .monster:
+        case .creature:
             // {"type": "statblockInline", "statblockType": "monster", "statblockData": {...}}
             statblock = try .creature(container.decode(Creature.self, forKey: .statblockData))
         case .disease:
@@ -46,10 +46,10 @@ extension Entry.StatblockInline: Codable {
         case .object:
             // {"type": "statblockInline", "statblockType": "object", "statblockData": {...}}
             statblock = try .object(container.decode(Object.self, forKey: .statblockData))
-        case .optionalfeature:
+        case .optionalFeature:
             // {"type": "statblockInline", "statblockType": "optionalfeature", "statblockData": {...}}
             statblock = try .optionalFeature(container.decode(OptionalFeature.self, forKey: .statblockData))
-        case .variantrule:
+        case .rule:
             // {"type": "statblockInline", "statblockType": "variantrule", "statblockData": {...}}
             statblock = try .rule(container.decode(Rule.self, forKey: .statblockData))
         case .sense:
@@ -58,7 +58,7 @@ extension Entry.StatblockInline: Codable {
         case .skill:
             // {"type": "statblockInline", "statblockType": "skill", "statblockData": {...}}
             statblock = try .skill(container.decode(Skill.Rules.self, forKey: .statblockData))
-        case .race:
+        case .species:
             // {"type": "statblockInline", "statblockType": "race", "statblockData": {...}}
             statblock = try .species(container.decode(Species.self, forKey: .statblockData))
         case .spell:

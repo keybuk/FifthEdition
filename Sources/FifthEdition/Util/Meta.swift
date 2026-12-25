@@ -12,8 +12,8 @@ import MemberwiseInit
 public struct Meta: Equatable, Hashable, Sendable {
     /// Dependencies.
     ///
-    /// Values are a set of sources that this depends on. For example if `dependencies[.monster] = ["MM"]` then this
-    /// source depends on monsters from the "MM" bestiary.
+    /// Values are a set of sources that this depends on. For example if `dependencies[.creature] = ["MM"]` then this
+    /// source depends on creatures from the "MM" bestiary.
     public var dependencies: [Entity: Set<String>] = [:]
 
     /// Internal copies.
@@ -24,7 +24,7 @@ public struct Meta: Equatable, Hashable, Sendable {
     /// Other sources to be loaded.
     ///
     /// Values are map from sources to be loaded to other sources from that source to search for. For example,
-    /// if `otherSources[.monster] = ["MM": "CoS"]` then creatures in the "MM" bestiary with a "CoS" entry in
+    /// if `otherSources[.creature] = ["MM": "CoS"]` then creatures in the "MM" bestiary with a "CoS" entry in
     /// ``Creature/otherSources`` should be included.
     public var otherSources: [Entity: [String: String]] = [:]
 }

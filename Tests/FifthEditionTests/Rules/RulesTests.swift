@@ -71,7 +71,7 @@ struct RulesCodableTests {
                     ),
                 ],
                 meta: Meta(
-                    dependencies: [.variantrule: ["DMG"]],
+                    dependencies: [.rule: ["DMG"]],
                 ),
             ),
         )

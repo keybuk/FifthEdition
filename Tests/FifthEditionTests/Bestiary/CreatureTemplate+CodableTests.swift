@@ -62,7 +62,7 @@ struct CreatureTemplateCodableTests {
         {"name": "Aarakocra", "source": "DMG", "ref": "{@race Aarakocra|DMG}", "apply": {}}
         """, value: CreatureTemplate("Aarakocra",
                                      source: "DMG",
-                                     origin: .content(.race, name: "Aarakocra", source: "DMG")))
+                                     origin: .content(.species, name: "Aarakocra", source: "DMG")))
     }
 
     @Test

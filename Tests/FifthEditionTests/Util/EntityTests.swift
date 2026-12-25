@@ -61,12 +61,12 @@ struct EntityCodingKeyTests {
 }
 
 struct EntityFluffTests {
-    @Test(arguments: [Entity.monsterFluff, .crochetPatternFluff, .subclassFluff])
+    @Test(arguments: [Entity.creatureFluff, .crochetPatternFluff, .subclassFluff])
     func `Descriptive text is fluff`(entity: Entity) {
         #expect(entity.isFluff)
     }
 
-    @Test(arguments: [Entity.monster, .crochetPattern, .subclass])
+    @Test(arguments: [Entity.creature, .crochetPattern, .subclass])
     func `Content is not fluff`(entity: Entity) {
         #expect(!entity.isFluff)
     }
@@ -79,17 +79,20 @@ struct EntityRawRepresentableTests {
         (.adventureData, "adventureData"),
         (.background, "background"),
         (.backgroundFluff, "backgroundFluff"),
-        (.baseitem, "baseitem"),
+        (.baseItem, "baseitem"),
         (.book, "book"),
         (.bookData, "bookData"),
         (.boon, "boon"),
         (.card, "card"),
-        (.charoption, "charoption"),
+        (.characterOption, "charoption"),
         (.citation, "citation"),
         (.class, "class"),
         (.classFeature, "classFeature"),
         (.classFluff, "classFluff"),
         (.condition, "condition"),
+        (.creature, "monster"),
+        (.creatureFluff, "monsterFluff"),
+        (.creatureTemplate, "monsterTemplate"),
         (.crochetPattern, "crochetPattern"),
         (.crochetPatternFluff, "crochetPatternFluff"),
         (.cult, "cult"),
@@ -114,36 +117,33 @@ struct EntityRawRepresentableTests {
         (.language, "language"),
         (.languageFluff, "languageFluff"),
         (.legendaryGroup, "legendaryGroup"),
-        (.magicvariant, "magicvariant"),
+        (.magicVariant, "magicvariant"),
         (.makebrewCreatureTrait, "makebrewCreatureTrait"),
-        (.monster, "monster"),
-        (.monsterFluff, "monsterFluff"),
-        (.monsterTemplate, "monsterTemplate"),
         (.name, "name"),
         (.object, "object"),
         (.objectFluff, "objectFluff"),
-        (.optionalfeature, "optionalfeature"),
+        (.optionalFeature, "optionalfeature"),
         (.psionic, "psionic"),
-        (.race, "race"),
-        (.raceFeature, "raceFeature"),
-        (.raceFluff, "raceFluff"),
         (.recipe, "recipe"),
         (.recipeFluff, "recipeFluff"),
         (.reward, "reward"),
         (.rewardFluff, "rewardFluff"),
+        (.rule, "variantrule"),
         (.sense, "sense"),
         (.skill, "skill"),
+        (.species, "race"),
+        (.speciesFeature, "raceFeature"),
+        (.speciesFluff, "raceFluff"),
         (.spell, "spell"),
         (.spellFluff, "spellFluff"),
         (.status, "status"),
         (.subclass, "subclass"),
         (.subclassFeature, "subclassFeature"),
         (.subclassFluff, "subclassFluff"),
-        (.subrace, "subrace"),
+        (.subspecies, "subrace"),
         (.table, "table"),
         (.trap, "trap"),
         (.trapFluff, "trapFluff"),
-        (.variantrule, "variantrule"),
         (.vehicle, "vehicle"),
         (.vehicleFluff, "vehicleFluff"),
         (.vehicleUpgrade, "vehicleUpgrade"),

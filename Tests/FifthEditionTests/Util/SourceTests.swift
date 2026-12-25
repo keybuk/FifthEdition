@@ -250,11 +250,11 @@ struct ReprintUidTests {
     @Test
     func `init(uid:entity:edition:) sets additional properties`() {
         let reprint = Reprint(uid: "Priest Acolyte|XMM",
-                              entity: .monster,
+                              entity: .creature,
                               edition: .modern)
         #expect(reprint.name == "Priest Acolyte")
         #expect(reprint.source == "XMM")
-        #expect(reprint.entity == .monster)
+        #expect(reprint.entity == .creature)
         #expect(reprint.edition == .modern)
     }
 

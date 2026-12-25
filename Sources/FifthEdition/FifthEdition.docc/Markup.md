@@ -188,22 +188,23 @@ Most tags refer to content by its name and source, with optional display text to
 {@spell fireball|XPHB|a ball of fire}
 ```
 
-These set the `reference` attribute to ``MarkupReference/content(_:name:source:)``, with the ``Entity`` that the
-tag refers to. The name of the tag is usually the name of the entity: `action`, `background`, `backgroundFluff`,
-`boon`, `charoption`, `classFluff`, `condition`, `cult`, `deck`, `disease`, `facility`, `feat`, `hazard`, `item`,
-`itemFluff`, `itemMastery`, `itemProperty`, `language`, `object`, `psionic`, `race`, `raceFluff`, `recipe`,
-`recipeFluff`, `reward`, `sense`, `skill`, `spell`, `spellFluff`, `status`, `table`, `trap`, `variantrule`, and
-`vehicle`. For a few tags it differs:
+These set the `reference` attribute to ``MarkupReference/content(_:name:source:)``, with the ``Entity`` that the tag
+refers to. The name of the tag is usually the name of the entity: `action`, `background`, `backgroundFluff`, `boon`,
+`classFluff`, `condition`, `creature`, `creatureFluff`, `cult`, `deck`, `disease`, `facility`, `feat`, `hazard`, `item`,
+`itemFluff`, `itemMastery`, `itemProperty`, `language`, `object`, `psionic`, `recipe`, `recipeFluff`, `reward`, `sense`,
+`skill`, `spell`, `spellFluff`, `status`, `table`, `trap`, and `vehicle`. For a few tags it differs:
 
 | Tag | Entity |
 | --- | --- |
+| `{@charoption}` | `characterOption` |
 | `{@cite}` | `citation` |
-| `{@creature}` | `monster` |
-| `{@creatureFluff}` | `monsterFluff` |
 | `{@crochet}` | `crochetPattern` |
 | `{@crochetFluff}` | `crochetPatternFluff` |
 | `{@legroup}` | `legendaryGroup` |
-| `{@optfeature}` | `optionalfeature` |
+| `{@optfeature}` | `optionalFeature` |
+| `{@race}` | `species` |
+| `{@raceFluff}` | `speciesFluff` |
+| `{@variantrule}` | `rule` |
 | `{@vehupgrade}` | `vehicleUpgrade` |
 
 Content that takes more than a name and source to identify has a reference of its own:

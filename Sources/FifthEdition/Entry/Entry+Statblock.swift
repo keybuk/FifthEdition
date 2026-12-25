@@ -17,7 +17,7 @@ public extension Entry {
     /// Format the name of the statblock as a string with ``FormatStyle``, or as an attributed string that refers to its
     /// content with ``FormatStyle/Attributed``.
     /// ```swift
-    /// Entry.Statblock(name: "Goblin", source: "MM", tag: .monster).formatted(.statblock)
+    /// Entry.Statblock(name: "Goblin", source: "MM", tag: .creature).formatted(.statblock)
     /// // "Goblin"
     /// ```
     @MemberwiseInit(.public, optionalsDefaultNil: true)
@@ -50,7 +50,7 @@ public extension Entry {
         public var tag: Entity?
 
         /// Kind of content that the statblock is for when it isn't that of ``tag``, such as
-        /// ``FifthEdition/Entity/monsterFluff``.
+        /// ``FifthEdition/Entity/creatureFluff``.
         public var prop: Entity?
 
         /// Abbreviation of the referenced statblock, for content referenced by abbreviation.
