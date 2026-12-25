@@ -30,7 +30,22 @@ extension Creature.Change: Codable {
         case mythicHeader
         case mythic
         case variants = "variant"
+        case traitTags
+        case actionTags
+        case languageTags
+        case senseTags
+        case spellcastingTags
+        case damageDealt = "damageTags"
+        case damageDealtSpell = "damageTagsSpell"
+        case damageDealtLegendary = "damageTagsLegendary"
         case miscTags
+        case equipment = "attachedItems"
+        case conditionInflict
+        case conditionInflictLegendary
+        case conditionInflictSpell
+        case savingThrowForced
+        case savingThrowForcedLegendary
+        case savingThrowForcedSpell
         case entries = "*"
         case other = "_"
     }
@@ -77,7 +92,22 @@ extension Creature.Change: Codable {
         mythicHeader = try container.decodeChanges(forKey: .mythicHeader)
         mythic = try container.decodeChanges(forKey: .mythic)
         variants = try container.decodeChanges(forKey: .variants)
+        traitTags = try container.decodeChanges(forKey: .traitTags)
+        actionTags = try container.decodeChanges(forKey: .actionTags)
+        languageTags = try container.decodeChanges(forKey: .languageTags, configuration: .tag)
+        senseTags = try container.decodeChanges(forKey: .senseTags, configuration: .tag)
+        spellcastingTags = try container.decodeChanges(forKey: .spellcastingTags, configuration: .tag)
+        damageDealt = try container.decodeChanges(forKey: .damageDealt, configuration: .tag)
+        damageDealtSpell = try container.decodeChanges(forKey: .damageDealtSpell, configuration: .tag)
+        damageDealtLegendary = try container.decodeChanges(forKey: .damageDealtLegendary, configuration: .tag)
         miscTags = try container.decodeChanges(forKey: .miscTags, configuration: .tag)
+        equipment = try container.decodeChanges(forKey: .equipment)
+        conditionInflict = try container.decodeChanges(forKey: .conditionInflict)
+        conditionInflictLegendary = try container.decodeChanges(forKey: .conditionInflictLegendary)
+        conditionInflictSpell = try container.decodeChanges(forKey: .conditionInflictSpell)
+        savingThrowForced = try container.decodeChanges(forKey: .savingThrowForced)
+        savingThrowForcedLegendary = try container.decodeChanges(forKey: .savingThrowForcedLegendary)
+        savingThrowForcedSpell = try container.decodeChanges(forKey: .savingThrowForcedSpell)
         entries = try container.decodeChanges(forKey: .entries)
 
         // Changes under "_" go at the end of the property each changes.
@@ -131,7 +161,22 @@ extension Creature.Change: Codable {
         try container.encodeChanges(mythicHeader, forKey: .mythicHeader)
         try container.encodeChanges(mythic, forKey: .mythic)
         try container.encodeChanges(variants, forKey: .variants)
+        try container.encodeChanges(traitTags, forKey: .traitTags)
+        try container.encodeChanges(actionTags, forKey: .actionTags)
+        try container.encodeChanges(languageTags, forKey: .languageTags, configuration: .tag)
+        try container.encodeChanges(senseTags, forKey: .senseTags, configuration: .tag)
+        try container.encodeChanges(spellcastingTags, forKey: .spellcastingTags, configuration: .tag)
+        try container.encodeChanges(damageDealt, forKey: .damageDealt, configuration: .tag)
+        try container.encodeChanges(damageDealtSpell, forKey: .damageDealtSpell, configuration: .tag)
+        try container.encodeChanges(damageDealtLegendary, forKey: .damageDealtLegendary, configuration: .tag)
         try container.encodeChanges(miscTags, forKey: .miscTags, configuration: .tag)
+        try container.encodeChanges(equipment, forKey: .equipment)
+        try container.encodeChanges(conditionInflict, forKey: .conditionInflict)
+        try container.encodeChanges(conditionInflictLegendary, forKey: .conditionInflictLegendary)
+        try container.encodeChanges(conditionInflictSpell, forKey: .conditionInflictSpell)
+        try container.encodeChanges(savingThrowForced, forKey: .savingThrowForced)
+        try container.encodeChanges(savingThrowForcedLegendary, forKey: .savingThrowForcedLegendary)
+        try container.encodeChanges(savingThrowForcedSpell, forKey: .savingThrowForcedSpell)
         try container.encodeChanges(entries, forKey: .entries)
 
         // Removing every item is under each property's own key, so "_" never sets a property.
@@ -257,7 +302,22 @@ private extension Creature.Change {
         case .mythicHeader: mythicHeader.append(.removeAll)
         case .mythic: mythic.append(.removeAll)
         case .variants: variants.append(.removeAll)
+        case .traitTags: traitTags.append(.removeAll)
+        case .actionTags: actionTags.append(.removeAll)
+        case .languageTags: languageTags.append(.removeAll)
+        case .senseTags: senseTags.append(.removeAll)
+        case .spellcastingTags: spellcastingTags.append(.removeAll)
+        case .damageDealt: damageDealt.append(.removeAll)
+        case .damageDealtSpell: damageDealtSpell.append(.removeAll)
+        case .damageDealtLegendary: damageDealtLegendary.append(.removeAll)
         case .miscTags: miscTags.append(.removeAll)
+        case .equipment: equipment.append(.removeAll)
+        case .conditionInflict: conditionInflict.append(.removeAll)
+        case .conditionInflictLegendary: conditionInflictLegendary.append(.removeAll)
+        case .conditionInflictSpell: conditionInflictSpell.append(.removeAll)
+        case .savingThrowForced: savingThrowForced.append(.removeAll)
+        case .savingThrowForcedLegendary: savingThrowForcedLegendary.append(.removeAll)
+        case .savingThrowForcedSpell: savingThrowForcedSpell.append(.removeAll)
         case .entries, .other, nil:
             throw DecodingError.dataCorruptedError(forKey: .prop,
                                                    in: container,

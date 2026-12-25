@@ -143,6 +143,45 @@ struct CreatureChangeCodableTests {
     }
 
     @Test
+    func `Codes changes to tags`() throws {
+        try testCodable(json: """
+        {
+            "traitTags": [{"mode": "appendArr", "items": ["Fey Ancestry"]}],
+            "actionTags": [{"mode": "removeArr", "items": ["Parry"]}],
+            "languageTags": [{"mode": "appendIfNotExistsArr", "items": ["LF"]}],
+            "senseTags": [{"mode": "appendArr", "items": ["D"]}],
+            "spellcastingTags": [{"mode": "appendArr", "items": ["CD"]}],
+            "damageTags": [{"mode": "appendIfNotExistsArr", "items": ["A"]}],
+            "damageTagsSpell": [{"mode": "appendArr", "items": ["F"]}],
+            "damageTagsLegendary": ["remove"],
+            "attachedItems": [{"mode": "removeArr", "items": ["longbow|phb"]}],
+            "conditionInflict": [{"mode": "appendArr", "items": ["charmed"]}],
+            "conditionInflictLegendary": ["remove"],
+            "conditionInflictSpell": [{"mode": "removeArr", "items": ["prone"]}],
+            "savingThrowForced": [{"mode": "appendArr", "items": ["dexterity"]}],
+            "savingThrowForcedLegendary": ["remove"],
+            "savingThrowForcedSpell": [{"mode": "removeArr", "items": ["wisdom"]}]
+        }
+        """, value: Creature.Change(
+            spellcastingTags: [.append([.druid])],
+            traitTags: [.append([.feyAncestry])],
+            actionTags: [.remove([.parry])],
+            senseTags: [.append([.darkvision])],
+            languageTags: [.append([.languagesKnownInLife], ifMissing: true)],
+            damageDealt: [.append([.acid], ifMissing: true)],
+            damageDealtSpell: [.append([.fire])],
+            damageDealtLegendary: [.removeAll],
+            conditionInflict: [.append([.charmed])],
+            conditionInflictLegendary: [.removeAll],
+            conditionInflictSpell: [.remove([.prone])],
+            savingThrowForced: [.append([.dexterity])],
+            savingThrowForcedLegendary: [.removeAll],
+            savingThrowForcedSpell: [.remove([.wisdom])],
+            equipment: [.remove(["longbow|phb"])],
+        ))
+    }
+
+    @Test
     func `Changes to variants`() throws {
         try testCodable(json: #"{"variant": ["remove"]}"#, value: Creature.Change(variants: [.removeAll]))
     }

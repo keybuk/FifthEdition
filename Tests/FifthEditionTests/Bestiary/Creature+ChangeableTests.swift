@@ -34,6 +34,23 @@ struct CreatureChangeableTests {
     }
 
     @Test
+    func `applying(_:) changes the tags`() throws {
+        var goblin = Self.goblin
+        goblin.damageDealt = [.slashing]
+        goblin.equipment = ["longbow|phb", "shortsword|phb"]
+        let creature = try goblin.applying(Creature.Change(
+            traitTags: [.append([.feyAncestry])],
+            damageDealt: [.append([.acid], ifMissing: true)],
+            savingThrowForced: [.append([.dexterity])],
+            equipment: [.remove(["longbow|phb"])],
+        ))
+        #expect(creature.traitTags == [.feyAncestry])
+        #expect(creature.damageDealt == [.slashing, .acid])
+        #expect(creature.savingThrowForced == [.dexterity])
+        #expect(creature.equipment == ["shortsword|phb"])
+    }
+
+    @Test
     func `applying(_:) makes each property's changes in order`() throws {
         let creature = try Self.goblin.applying(Creature.Change(
             action: [.removeAll, .append([Creature.Action("Shortbow", entries: ["The goblin shoots."])])],
