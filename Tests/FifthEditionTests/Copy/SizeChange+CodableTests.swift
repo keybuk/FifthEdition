@@ -18,11 +18,14 @@ struct SizeChangeCodableTests {
     }
 
     @Test
-    func `Unknown mode throws`() {
+    func `Codes removing the note`() throws {
+        try testCodable(json: #""remove""#, value: SizeChange.removeNote)
+    }
+
+    @Test(arguments: [#"{"mode": "minSize", "min": "L"}"#, #""clear""#])
+    func `Unknown change throws`(json: String) {
         #expect(throws: DecodingError.self) {
-            try JSONDecoder().decode(SizeChange.self, from: Data("""
-            {"mode": "minSize", "min": "L"}
-            """.utf8))
+            try JSONDecoder().decode(SizeChange.self, from: Data(json.utf8))
         }
     }
 }
