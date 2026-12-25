@@ -168,6 +168,7 @@ public struct ModernCreatureStats: View {
             // TODO: spell level.
             // TODO: class level.
         }
+        .idealHeight()
     }
 }
 

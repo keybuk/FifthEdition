@@ -90,6 +90,7 @@ public struct LegacyCreatureEntries: View {
                 EntryView(creature.footer)
             }
         }
+        .idealHeight()
         .entryDepth(.inline)
     }
 

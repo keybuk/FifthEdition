@@ -81,9 +81,7 @@ public struct LegacyAbilities: View {
                 grid(for: remaining)
             }
         }
-        // A stack within another can be offered less than its height when there is room for both, and truncates its
-        // text.
-        .fixedSize(horizontal: false, vertical: true)
+        .idealHeight()
     }
 
     /// Returns a grid of ability scores.

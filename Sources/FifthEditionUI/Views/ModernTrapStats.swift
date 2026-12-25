@@ -81,6 +81,7 @@ public struct ModernTrapStats: View {
                 Stat("Haunt Bonus:", "\(hauntBonus, style: markupStyle, locale: locale)")
             }
         }
+        .idealHeight()
     }
 }
 

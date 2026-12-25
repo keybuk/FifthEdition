@@ -73,6 +73,7 @@ public struct LegacySpeciesStats: View {
                 )
             }
         }
+        .idealHeight()
     }
 }
 

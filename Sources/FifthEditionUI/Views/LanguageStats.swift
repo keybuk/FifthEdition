@@ -43,6 +43,7 @@ struct LanguageStats: View {
                 Stat("Script:", "\(script.rawValue)")
             }
         }
+        .idealHeight()
     }
 }
 

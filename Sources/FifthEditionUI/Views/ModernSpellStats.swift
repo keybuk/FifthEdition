@@ -96,6 +96,7 @@ public struct ModernSpellStats: View {
 
             Stat("Duration:", "\(spell.duration, style: markupStyle, locale: locale)")
         }
+        .idealHeight()
     }
 }
 

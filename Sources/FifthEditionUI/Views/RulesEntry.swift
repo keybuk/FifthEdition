@@ -253,6 +253,7 @@ public struct RulesEntry: View {
             }
             .padding(.top, 8)
         }
+        .idealHeight()
     }
 }
 

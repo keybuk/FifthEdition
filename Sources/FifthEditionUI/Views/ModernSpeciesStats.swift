@@ -66,6 +66,7 @@ public struct ModernSpeciesStats: View {
                 Stat("Speed:", "\(speeds, format: .speeds(unit: .full), style: markupStyle, locale: locale)")
             }
         }
+        .idealHeight()
     }
 }
 

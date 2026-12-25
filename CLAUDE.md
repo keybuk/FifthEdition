@@ -504,6 +504,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
 - A `ViewModifier` is named for its method: `onRoll` → `OnRollModifier` in `OnRoll.swift`. Logic about a helper enum is
   a function on that enum.
 - Three or more views repeating the same modifier chain get a wrapper function.
+- A view whose `body` is a `VStack` that can be placed in another stack, such as a stat block, ends it with
+  `.idealHeight()`. Otherwise the outer stack can offer it too little height, and its text is truncated.
 - Don't indent a large block of a view to put it in another container or an `if`: move the block to its own private
   property or function, so that the diff shows only what changed.
 - Previews exercise the standard initializer; never add API for a preview. One preview per thing shown; combinations

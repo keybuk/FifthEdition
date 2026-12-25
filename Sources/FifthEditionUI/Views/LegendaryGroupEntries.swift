@@ -43,6 +43,7 @@ public struct LegendaryGroupEntries: View {
             CreatureSection("Regional Effects", entries: legendaryGroup.regionalEffects)
             CreatureSection("As a Mythic Encounter", entries: legendaryGroup.mythicEncounter)
         }
+        .idealHeight()
         .entryDepth(.inline)
     }
 }

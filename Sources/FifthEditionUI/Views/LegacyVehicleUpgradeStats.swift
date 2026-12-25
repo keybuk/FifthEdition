@@ -61,6 +61,7 @@ public struct LegacyVehicleUpgradeStats: View {
                 Stat("Cost:", "\(cost, format: .itemCost(case: .lowercased), style: markupStyle, locale: locale)")
             }
         }
+        .idealHeight()
     }
 }
 

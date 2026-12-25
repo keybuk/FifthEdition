@@ -81,6 +81,7 @@ public struct LegacyFeatStats: View {
                 }
             }
         }
+        .idealHeight()
     }
 }
 

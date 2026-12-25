@@ -67,6 +67,7 @@ public struct ModernOptionalFeatureStats: View {
                     .italic()
             }
         }
+        .idealHeight()
     }
 }
 

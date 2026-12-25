@@ -69,6 +69,7 @@ public struct ShipEntries: View {
                 ShipComponentSection("\(component.name)", component: component)
             }
         }
+        .idealHeight()
         .entryDepth(.inline)
     }
 }

@@ -80,6 +80,7 @@ public struct ModernFeatStats: View {
                 }
             }
         }
+        .idealHeight()
     }
 }
 

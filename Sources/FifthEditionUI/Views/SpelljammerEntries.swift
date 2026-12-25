@@ -39,6 +39,7 @@ public struct SpelljammerEntries: View {
                 VehicleStationSection(title(of: station), station: station, edition: edition)
             }
         }
+        .idealHeight()
     }
 
     /// Returns the title of a weapon.
