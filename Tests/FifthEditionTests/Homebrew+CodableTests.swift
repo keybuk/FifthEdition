@@ -630,7 +630,7 @@ struct HomebrewMetaCodableTests {
             ],
             added: Date(timeIntervalSince1970: 1_763_070_112),
             lastModified: Date(timeIntervalSince1970: 1_773_323_977),
-            dependencies: [.monster: ["MM", "VRGR"]],
+            dependencies: [.creature: ["MM", "VRGR"]],
             edition: .one),
         )
     }
@@ -665,7 +665,7 @@ struct HomebrewMetaCodableTests {
             ],
             added: Date(timeIntervalSince1970: 1_763_070_112),
             lastModified: Date(timeIntervalSince1970: 1_773_323_977),
-            internalCopies: [.monster, .monsterFluff],
+            internalCopies: [.creature, .creatureFluff],
             edition: .one),
         )
     }

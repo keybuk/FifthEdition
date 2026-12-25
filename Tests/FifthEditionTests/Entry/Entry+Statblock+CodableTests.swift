@@ -87,9 +87,9 @@ struct EntryStatblockCodableTests {
     }
 
     @Test(arguments: [
-        ("creature", .monster),
+        ("creature", .creature),
         ("legroup", .legendaryGroup),
-        ("optfeature", .optionalfeature),
+        ("optfeature", .optionalFeature),
         ("subclassFluff", .subclassFluff),
         ("vehupgrade", .vehicleUpgrade),
     ] as [(String, Entity)])
@@ -119,14 +119,14 @@ struct EntryStatblockCodableTests {
                 "source": "MM"
             }
             """,
-            value: Entry.statblock(.init(name: "Goblin", source: "MM", tag: .monster, prop: .monsterFluff)),
+            value: Entry.statblock(.init(name: "Goblin", source: "MM", tag: .creature, prop: .creatureFluff)),
         )
     }
 
     @Test
     func `Encoding content without a tag throws`() {
         #expect(throws: EncodingError.self) {
-            try JSONEncoder().encode(Entry.statblock(.init(name: "Goblin", source: "MM", tag: .monsterTemplate)))
+            try JSONEncoder().encode(Entry.statblock(.init(name: "Goblin", source: "MM", tag: .creatureTemplate)))
         }
     }
 

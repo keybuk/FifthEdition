@@ -22,7 +22,7 @@ struct MetaCodableTests {
                 }
             }
             """,
-            value: Meta(dependencies: [.monster: ["MM", "VRGR"]]),
+            value: Meta(dependencies: [.creature: ["MM", "VRGR"]]),
         )
     }
 
@@ -37,7 +37,7 @@ struct MetaCodableTests {
                 ]
             }
             """,
-            value: Meta(internalCopies: [.monster, .monsterFluff]),
+            value: Meta(internalCopies: [.creature, .creatureFluff]),
         )
     }
 
@@ -54,7 +54,7 @@ struct MetaCodableTests {
                 }
             }
             """,
-            value: Meta(otherSources: [.monster: ["MM": "CoS", "VRGR": "CoS"]]),
+            value: Meta(otherSources: [.creature: ["MM": "CoS", "VRGR": "CoS"]]),
         )
     }
 }

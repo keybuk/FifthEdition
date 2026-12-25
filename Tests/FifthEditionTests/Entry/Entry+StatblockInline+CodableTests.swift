@@ -54,7 +54,7 @@ struct EntryStatblockInlineCodableTests {
         ),
         (
             .characterOption(CharacterOption(name: "Test", source: "HB")),
-            .charoption,
+            .characterOption,
             #"{"name": "Test", "source": "HB"}"#,
         ),
         (
@@ -99,12 +99,12 @@ struct EntryStatblockInlineCodableTests {
         ),
         (
             .optionalFeature(OptionalFeature(name: "Test", source: "HB")),
-            .optionalfeature,
+            .optionalFeature,
             #"{"name": "Test", "source": "HB"}"#,
         ),
         (
             .rule(Rule(name: "Test", source: "HB", entries: ["Text."])),
-            .variantrule,
+            .rule,
             #"{"name": "Test", "source": "HB", "entries": ["Text."]}"#,
         ),
         (
@@ -119,7 +119,7 @@ struct EntryStatblockInlineCodableTests {
         ),
         (
             .species(Species(name: "Test", source: "HB")),
-            .race,
+            .species,
             #"{"name": "Test", "source": "HB"}"#,
         ),
         (

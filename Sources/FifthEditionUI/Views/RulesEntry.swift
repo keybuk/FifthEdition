@@ -223,7 +223,7 @@ public struct RulesEntry: View {
                     Group {
                         if let optionalRule {
                             Text(
-                                "This action is an optional addition to the game, from the rule \(optionalRule, format: .uid(.variantrule), style: markupStyle, locale: locale).",
+                                "This action is an optional addition to the game, from the rule \(optionalRule, format: .uid(.rule), style: markupStyle, locale: locale).",
                                 bundle: .module,
                             )
                         }

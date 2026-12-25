@@ -937,12 +937,12 @@ extension Entity {
              "skill", "spell", "spellFluff", "status", "table", "trap", "variantrule", "vehicle":
             self = Entity(rawValue: tag)
         case "cite": self = .citation
-        case "creature": self = .monster
-        case "creatureFluff": self = .monsterFluff
+        case "creature": self = .creature
+        case "creatureFluff": self = .creatureFluff
         case "crochet": self = .crochetPattern
         case "crochetFluff": self = .crochetPatternFluff
         case "legroup": self = .legendaryGroup
-        case "optfeature": self = .optionalfeature
+        case "optfeature": self = .optionalFeature
         case "vehupgrade": self = .vehicleUpgrade
         default: return nil
         }
@@ -952,12 +952,12 @@ extension Entity {
     var markupTag: String? {
         switch self {
         case .citation: "cite"
-        case .monster: "creature"
-        case .monsterFluff: "creatureFluff"
+        case .creature: "creature"
+        case .creatureFluff: "creatureFluff"
         case .crochetPattern: "crochet"
         case .crochetPatternFluff: "crochetFluff"
         case .legendaryGroup: "legroup"
-        case .optionalfeature: "optfeature"
+        case .optionalFeature: "optfeature"
         case .vehicleUpgrade: "vehupgrade"
         default: Entity(markupTag: rawValue) == self ? rawValue : nil
         }

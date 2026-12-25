@@ -92,8 +92,8 @@ struct BestiaryCodableTests {
                     ),
                 ],
                 meta: Meta(
-                    dependencies: [.monster: ["MM", "VRGR"]],
-                    otherSources: [.monster: ["MM": "CoS", "VRGR": "CoS"]],
+                    dependencies: [.creature: ["MM", "VRGR"]],
+                    otherSources: [.creature: ["MM": "CoS", "VRGR": "CoS"]],
                 ),
             ),
         )

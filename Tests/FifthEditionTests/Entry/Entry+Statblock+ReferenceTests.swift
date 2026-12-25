@@ -12,9 +12,9 @@ import Testing
 struct EntryStatblockReferenceTests {
     @Test
     func `Content by tag`() {
-        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: .monster)
-        #expect(statblock.entity == .monster)
-        #expect(statblock.reference == .content(.monster, name: "Goblin", source: "MM"))
+        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: .creature)
+        #expect(statblock.entity == .creature)
+        #expect(statblock.reference == .content(.creature, name: "Goblin", source: "MM"))
     }
 
     @Test
@@ -26,9 +26,9 @@ struct EntryStatblockReferenceTests {
 
     @Test
     func `Prop is used over tag`() {
-        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: .monster, prop: .monsterFluff)
-        #expect(statblock.entity == .monsterFluff)
-        #expect(statblock.reference == .content(.monsterFluff, name: "Goblin", source: "MM"))
+        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: .creature, prop: .creatureFluff)
+        #expect(statblock.entity == .creatureFluff)
+        #expect(statblock.reference == .content(.creatureFluff, name: "Goblin", source: "MM"))
     }
 
     @Test
@@ -132,7 +132,7 @@ struct EntryStatblockReferenceTests {
 
     @Test
     func `Reference is that of tag in markup`() throws {
-        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: .monster)
+        let statblock = Entry.Statblock(name: "Goblin", source: "MM", tag: .creature)
         let markup = try AttributedString(markup: "{@creature Goblin|MM}")
         #expect(statblock.reference == markup.runs
             .first?[AttributeScopes.FifthEditionAttributes.ReferenceAttribute.self])
@@ -140,7 +140,7 @@ struct EntryStatblockReferenceTests {
 
     @Test
     func `No reference without name`() {
-        #expect(Entry.Statblock(source: "MM", tag: .monster).reference == nil)
+        #expect(Entry.Statblock(source: "MM", tag: .creature).reference == nil)
     }
 
     @Test

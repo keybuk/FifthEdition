@@ -91,7 +91,7 @@ extension Prerequisite.FormatStyle {
                 return AttributedString(localized: "Any \(count) \(category)", bundle: .module, locale: locale)
             }
         }))
-        parts.append(choice(value.optionalFeatures.map { format(content: $0, entity: .optionalfeature) }))
+        parts.append(choice(value.optionalFeatures.map { format(content: $0, entity: .optionalFeature) }))
         parts.append(choice(value.backgrounds.map { format(name: $0.name, text: $0.text) }))
 
         // Items, and their types and properties.

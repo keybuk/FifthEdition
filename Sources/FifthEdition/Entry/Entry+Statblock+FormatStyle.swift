@@ -16,11 +16,11 @@ public extension Entry.Statblock {
     ///
     /// For example:
     /// ```swift
-    /// Entry.Statblock(name: "Goblin", source: "MM", tag: .monster)
+    /// Entry.Statblock(name: "Goblin", source: "MM", tag: .creature)
     ///     .formatted(.statblock)
     /// // "Goblin"
     ///
-    /// Entry.Statblock(name: "Goblin", source: "MM", prop: .monsterFluff)
+    /// Entry.Statblock(name: "Goblin", source: "MM", prop: .creatureFluff)
     ///     .formatted(.statblock)
     /// // "Goblin (Info)"
     /// ```
