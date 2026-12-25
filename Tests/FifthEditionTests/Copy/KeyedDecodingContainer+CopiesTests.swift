@@ -223,7 +223,7 @@ struct KeyedDecodingContainerCopiesTests {
     func `Copy without its parent is left out`() throws {
         let json = #"{"name": "Second", "source": "HB", "_copy": {"name": "First", "source": "HB"}}"#
         #expect(try Self.decode(json).isEmpty)
-        #expect(throws: UnresolvedCopiesError([Self.parent.uid])) {
+        #expect(throws: UnresolvedCopiesError([Note.entity: [Self.parent.uid]])) {
             try Self.decode(json, parents: [])
         }
     }

@@ -86,12 +86,14 @@ extension KeyedDecodingContainer {
     /// - Parameters:
     ///   - type: Type of the content.
     ///   - key: Key of the array.
+    ///   - entity: Kind of the content, when it differs from the kind of its type.
     ///   - configuration: Configuration that holds templates, and the parents from other files.
     /// - Returns: The content in order, with the decoder of each, and an error that lists what is missing.
     /// - Throws: `DecodingError` when the data is not valid, a copy leads back to itself, or can't make a change.
     func decodeCopyElements<Content: CopyResolvable>(
         _: Content.Type,
         forKey key: Key,
+        entity: Entity = Content.entity,
         configuration: CopyDecodingConfiguration<Content>?,
     ) throws -> (elements: [(content: Content, decoder: any Decoder)], unresolved: UnresolvedCopiesError) {
         guard contains(key) else { return ([], UnresolvedCopiesError()) }
@@ -103,7 +105,11 @@ extension KeyedDecodingContainer {
             try elements.append(CopyElement(decoder: container.superDecoder()))
         }
 
-        var resolver = CopyResolver(elements: elements, configuration: configuration ?? CopyDecodingConfiguration())
+        var resolver = CopyResolver(
+            elements: elements,
+            entity: entity,
+            configuration: configuration ?? CopyDecodingConfiguration(),
+        )
         let copies: [(content: Content, decoder: any Decoder)] = try elements.indices.compactMap { index in
             guard let content = try resolver.content(at: index) else { return nil }
             return (content, elements[index].decoder)
@@ -161,6 +167,9 @@ private struct CopyResolver<Content: CopyResolvable> {
     /// Content of the array, read as far as its identity and parent.
     let elements: [CopyElement<Content>]
 
+    /// Kind of the content.
+    let entity: Entity
+
     /// Index of the first content of the array with each identity.
     let indexes: [UID: Int]
 
@@ -170,10 +179,12 @@ private struct CopyResolver<Content: CopyResolvable> {
     /// Creates a resolver for the content of an array.
     /// - Parameters:
     ///   - elements: Content of the array.
+    ///   - entity: Kind of the content.
     ///   - configuration: Parents from other files, and templates.
-    init(elements: [CopyElement<Content>], configuration: CopyDecodingConfiguration<Content>) {
+    init(elements: [CopyElement<Content>], entity: Entity, configuration: CopyDecodingConfiguration<Content>) {
         self.configuration = configuration
         self.elements = elements
+        self.entity = entity
         indexes = elements.indices.reversed().reduce(into: [:]) { $0[elements[$1].uid] = $1 }
     }
 
@@ -207,7 +218,7 @@ private struct CopyResolver<Content: CopyResolvable> {
             parent = try content(at: parentIndex)
         } else {
             parent = configuration.parents[copy.uid]
-            if parent == nil { unresolved.uids.insert(copy.uid) }
+            if parent == nil { unresolved.parents[entity, default: []].insert(copy.uid) }
         }
         let missingTemplates = copy.templates.filter { configuration.templates[$0] == nil }
         unresolved.templates.formUnion(missingTemplates)

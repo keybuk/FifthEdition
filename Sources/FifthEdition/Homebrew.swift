@@ -25,7 +25,7 @@ import MemberwiseInit
 /// do {
 ///     homebrew = try decoder.decode(Homebrew.self, from: homebrewData, configuration: configuration)
 /// } catch let error as UnresolvedCopiesError {
-///     // Use the sources of error.uids to find the files holding them.
+///     // Use the sources of error.parents[.creature] and error.parents[.spell] to find the files holding them.
 ///     configuration.creature.parents = ...
 ///     configuration.spell.parents = ...
 ///     homebrew = try decoder.decode(Homebrew.self, from: homebrewData, configuration: configuration)

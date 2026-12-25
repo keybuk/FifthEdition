@@ -96,10 +96,8 @@ extension Homebrew: CopyDecodableContainer {
         sense = try container.decodeIfPresent([Sense.Rules].self, forKey: .sense) ?? []
 
         // List everything that is missing at once, whatever kind it is.
-        let unresolved = UnresolvedCopiesError(
-            creatures.unresolved.uids.union(spells.unresolved.uids),
-            templates: creatures.unresolved.templates,
-        )
+        var unresolved = creatures.unresolved
+        unresolved.formUnion(spells.unresolved)
         if configuration != nil, unresolved != UnresolvedCopiesError() {
             throw unresolved
         }

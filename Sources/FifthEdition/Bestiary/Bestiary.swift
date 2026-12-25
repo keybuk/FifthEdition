@@ -65,7 +65,7 @@ import MemberwiseInit
 /// do {
 ///     bestiary = try decoder.decode(Bestiary.self, from: bestiaryData, configuration: configuration)
 /// } catch let error as UnresolvedCopiesError {
-///     let sources = Set(error.uids.map(\.source))
+///     let sources = Set(error.parents[.creature, default: []].map(\.source))
 ///     // Decode the bestiaries of the sources.
 ///     for creature in otherBestiaries.flatMap(\.creature) {
 ///         configuration.parents[creature.uid] = creature

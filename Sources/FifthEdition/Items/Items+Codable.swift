@@ -27,7 +27,12 @@ extension Items: CopyDecodableContainer {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let items = try container.decodeCopyElements(Item.self, forKey: .item, configuration: configuration?.item)
         item = items.elements.map(\.content)
-        let groups = try container.decodeCopyElements(Item.self, forKey: .group, configuration: configuration?.group)
+        let groups = try container.decodeCopyElements(
+            Item.self,
+            forKey: .group,
+            entity: .itemGroup,
+            configuration: configuration?.group,
+        )
         group = groups.elements.map(\.content)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
 

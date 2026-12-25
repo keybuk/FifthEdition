@@ -74,7 +74,7 @@ struct BestiaryCopyTests {
             }
             """, configuration: CopyDecodingConfiguration())
         }
-        #expect(error.uids == [UID("Goblin", source: "MM"), UID("Hobgoblin", source: "MM")])
+        #expect(error.parents == [.creature: [UID("Goblin", source: "MM"), UID("Hobgoblin", source: "MM")]])
     }
 
     @Test
@@ -125,7 +125,7 @@ struct BestiaryCopyTests {
             }
             """, configuration: CopyDecodingConfiguration())
         }
-        #expect(error.uids == [])
+        #expect(error.parents == [:])
         #expect(error.templates == [UID("Zombie", source: "HB")])
     }
 

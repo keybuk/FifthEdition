@@ -52,8 +52,8 @@ struct HomebrewDecodingConfigurationTests {
     }
 
     @Test
-    func `Missing parents of every kind are listed together`() {
-        #expect(throws: UnresolvedCopiesError(["Goblin|MM", "Fireball|PHB"])) {
+    func `Missing parents are listed by kind`() {
+        #expect(throws: UnresolvedCopiesError([.creature: ["Goblin|MM"], .spell: ["Fireball|PHB"]])) {
             try JSONDecoder().decode(
                 Homebrew.self,
                 from: Self.data,
