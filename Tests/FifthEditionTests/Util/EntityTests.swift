@@ -117,6 +117,7 @@ struct EntityRawRepresentableTests {
         (.language, "language"),
         (.languageFluff, "languageFluff"),
         (.legendaryGroup, "legendaryGroup"),
+        (.legendaryGroupTemplate, "legendaryGroupTemplate"),
         (.magicVariant, "magicvariant"),
         (.makebrewCreatureTrait, "makebrewCreatureTrait"),
         (.name, "name"),

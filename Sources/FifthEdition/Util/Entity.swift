@@ -139,6 +139,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Lair actions and regional effects shared by a group of legendary creatures.
     public static var legendaryGroup: Self
 
+    /// Template applied to a legendary group.
+    public static var legendaryGroupTemplate: Self
+
     /// Magic variant that applies to a base item.
     @Option("magicvariant") public static var magicVariant: Self
 
