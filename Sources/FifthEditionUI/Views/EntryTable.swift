@@ -50,6 +50,8 @@ struct EntryTable: View {
 
                 ScrollView(.horizontal) {
                     grid
+                        // The scroll view is as tall as the table, so it can't also limit the height of a picture.
+                        .environment(\.limitsImageHeight, false)
                 }
                 // Nothing else says that there are more columns, when the last to fit ends at the edge.
                 .scrollIndicatorsFlash(onAppear: true)
