@@ -492,38 +492,38 @@ public extension AttributeScopes {
         }
 
         public enum VehicleCapacityAttribute: AttributedStringKey {
-            public typealias Value = VehicleCapacity
-            public static let name = "VehicleCapacity"
+            public typealias Value = Vehicle.Capacity
+            public static let name = "Vehicle.Capacity"
         }
 
         public enum VehicleCargoAttribute: AttributedStringKey {
-            public typealias Value = VehicleCargo
-            public static let name = "VehicleCargo"
+            public typealias Value = Vehicle.Cargo
+            public static let name = "Vehicle.Cargo"
         }
 
         public enum VehicleDimensionsAttribute: AttributedStringKey {
-            public typealias Value = VehicleDimensions
-            public static let name = "VehicleDimensions"
+            public typealias Value = Vehicle.Dimensions
+            public static let name = "Vehicle.Dimensions"
         }
 
         public enum VehicleHitPointsAttribute: AttributedStringKey {
-            public typealias Value = VehicleHitPoints
-            public static let name = "VehicleHitPoints"
+            public typealias Value = Vehicle.HitPoints
+            public static let name = "Vehicle.HitPoints"
         }
 
         public enum VehiclePaceAttribute: AttributedStringKey {
-            public typealias Value = VehiclePace
-            public static let name = "VehiclePace"
+            public typealias Value = Vehicle.Pace
+            public static let name = "Vehicle.Pace"
         }
 
         public enum VehicleStationCostAttribute: AttributedStringKey {
-            public typealias Value = VehicleStation.Cost
-            public static let name = "VehicleStation.Cost"
+            public typealias Value = Vehicle.Station.Cost
+            public static let name = "Vehicle.Station.Cost"
         }
 
         public enum VehicleTerrainAttribute: AttributedStringKey {
-            public typealias Value = VehicleTerrain
-            public static let name = "VehicleTerrain"
+            public typealias Value = Vehicle.Terrain
+            public static let name = "Vehicle.Terrain"
         }
 
         public enum VehicleUpgradeTypeAttribute: AttributedStringKey {
@@ -770,25 +770,25 @@ public extension AttributeScopes {
         /// Attribute holding the name of a variable in inline markup.
         public let variable: VariableAttribute
 
-        /// Attribute holding the ``VehicleCapacity`` that the text was formatted from.
+        /// Attribute holding the ``Vehicle/Capacity`` that the text was formatted from.
         public let vehicleCapacity: VehicleCapacityAttribute
 
-        /// Attribute holding the ``VehicleCargo`` that the text was formatted from.
+        /// Attribute holding the ``Vehicle/Cargo`` that the text was formatted from.
         public let vehicleCargo: VehicleCargoAttribute
 
-        /// Attribute holding the ``VehicleDimensions`` that the text was formatted from.
+        /// Attribute holding the ``Vehicle/Dimensions`` that the text was formatted from.
         public let vehicleDimensions: VehicleDimensionsAttribute
 
-        /// Attribute holding the ``VehicleHitPoints`` that the text was formatted from.
+        /// Attribute holding the ``Vehicle/HitPoints`` that the text was formatted from.
         public let vehicleHitPoints: VehicleHitPointsAttribute
 
-        /// Attribute holding the ``VehiclePace`` that the text was formatted from.
+        /// Attribute holding the ``Vehicle/Pace`` that the text was formatted from.
         public let vehiclePace: VehiclePaceAttribute
 
-        /// Attribute holding the ``VehicleStation/Cost`` that the text was formatted from.
+        /// Attribute holding the ``Vehicle/Station/Cost`` that the text was formatted from.
         public let vehicleStationCost: VehicleStationCostAttribute
 
-        /// Attribute holding the ``VehicleTerrain`` that the text was formatted from.
+        /// Attribute holding the ``Vehicle/Terrain`` that the text was formatted from.
         public let vehicleTerrain: VehicleTerrainAttribute
 
         /// Attribute holding the ``VehicleUpgradeType`` that the text was formatted from.

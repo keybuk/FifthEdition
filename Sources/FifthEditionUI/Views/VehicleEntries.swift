@@ -59,7 +59,7 @@ public struct VehicleEntries: View {
 }
 
 #Preview {
-    let vehicle = Vehicle.ship(Ship(
+    let vehicle = Vehicle.ship(.init(
         name: "Sailing Ship",
         source: "GoS",
         size: .gargantuan,

@@ -26,7 +26,7 @@ public struct SpelljammerStats: View {
     @Environment(\.markupStyle) private var markupStyle
 
     /// Spelljammer to display.
-    private let spelljammer: Spelljammer
+    private let spelljammer: Vehicle.Spelljammer
 
     /// Edition whose format to display the spelljammer in.
     private let edition: Edition
@@ -37,7 +37,7 @@ public struct SpelljammerStats: View {
     ///   - spelljammer: Spelljammer to display.
     ///   - edition: Edition whose format to display the spelljammer in, or `nil` for the edition inferred from the
     ///     spelljammer.
-    public init(spelljammer: Spelljammer, edition: Edition? = nil) {
+    public init(spelljammer: Vehicle.Spelljammer, edition: Edition? = nil) {
         self.spelljammer = spelljammer
         self.edition = edition ?? spelljammer.edition
     }
@@ -134,7 +134,7 @@ public struct SpelljammerStats: View {
 }
 
 #Preview("Modern (Forced)") {
-    let spelljammer = Spelljammer(
+    let spelljammer = Vehicle.Spelljammer(
         name: "Bombard",
         source: "AAG",
         dimensions: .init(length: 140, width: 30),
@@ -171,7 +171,7 @@ public struct SpelljammerStats: View {
 }
 
 #Preview("Legacy (Forced)") {
-    let spelljammer = Spelljammer(
+    let spelljammer = Vehicle.Spelljammer(
         name: "Bombard",
         source: "AAG",
         dimensions: .init(length: 140, width: 30),

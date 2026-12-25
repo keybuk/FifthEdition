@@ -17,7 +17,7 @@ struct ShipComponentSection: View {
     @Environment(\.markupStyle) private var markupStyle
 
     /// Component to display.
-    private let component: ShipComponent
+    private let component: Vehicle.Ship.Component
 
     /// Title of the section.
     private let title: LocalizedStringKey
@@ -26,7 +26,7 @@ struct ShipComponentSection: View {
     /// - Parameters:
     ///   - title: Title of the section.
     ///   - component: Component to display.
-    init(_ title: LocalizedStringKey, component: ShipComponent) {
+    init(_ title: LocalizedStringKey, component: Vehicle.Ship.Component) {
         self.title = title
         self.component = component
     }
@@ -38,7 +38,7 @@ struct ShipComponentSection: View {
             }
 
             if let hitPoints = component.hitPoints {
-                let format: VehicleHitPoints.FormatStyle = .vehicleHitPoints(
+                let format: Vehicle.HitPoints.FormatStyle = .vehicleHitPoints(
                     quantity: component.count == nil ? .one : .each,
                 )
                 Stat("Hit Points:", "\(hitPoints, format: format, style: markupStyle, locale: locale)")
@@ -51,7 +51,7 @@ struct ShipComponentSection: View {
 }
 
 #Preview {
-    let component = ShipComponent(
+    let component = Vehicle.Ship.Component(
         name: "Ballistas",
         count: 2,
         armorClass: 15,

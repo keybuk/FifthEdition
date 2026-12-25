@@ -17,7 +17,7 @@ import SwiftUI
 /// ``SwiftUICore/View/markupStyle(_:)``.
 public struct InfernalWarMachineEntries: View {
     /// War machine to display.
-    private let infernalWarMachine: InfernalWarMachine
+    private let infernalWarMachine: Vehicle.InfernalWarMachine
 
     /// Creates a view of a war machine's traits and action stations.
     ///
@@ -25,7 +25,7 @@ public struct InfernalWarMachineEntries: View {
     ///   - infernalWarMachine: War machine to display.
     ///   - edition: Edition whose format to display the war machine in; ignored, since both editions use the same
     ///     format.
-    public init(infernalWarMachine: InfernalWarMachine, edition _: Edition? = nil) {
+    public init(infernalWarMachine: Vehicle.InfernalWarMachine, edition _: Edition? = nil) {
         self.infernalWarMachine = infernalWarMachine
     }
 
@@ -50,7 +50,7 @@ public struct InfernalWarMachineEntries: View {
 }
 
 #Preview {
-    let infernalWarMachine = InfernalWarMachine(
+    let infernalWarMachine = Vehicle.InfernalWarMachine(
         name: "Devil's Ride",
         source: "BGDIA",
         size: .large,

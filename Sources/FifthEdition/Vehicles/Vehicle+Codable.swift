@@ -34,7 +34,7 @@ extension Vehicle: Codable {
         case .creature:
             self = try .creature(
                 Creature(from: decoder),
-                terrains: container.decodeIfPresent(Set<VehicleTerrain>.self, forKey: .terrains) ?? [],
+                terrains: container.decodeIfPresent(Set<Terrain>.self, forKey: .terrains) ?? [],
             )
 
         // {"vehicleType": "ELEMENTAL_AIRSHIP", "name": "Lyrandar Skyskiff", "station": []}
@@ -47,10 +47,10 @@ extension Vehicle: Codable {
         case .object:
             self = try .object(
                 Object(from: decoder),
-                terrains: container.decodeIfPresent(Set<VehicleTerrain>.self, forKey: .terrains) ?? [],
-                capacity: VehicleCapacity(from: decoder),
-                cargo: container.decodeIfPresent(VehicleCargo.self, forKey: .cargo),
-                dimensions: container.decodeIfPresent(VehicleDimensions.self, forKey: .dimensions),
+                terrains: container.decodeIfPresent(Set<Terrain>.self, forKey: .terrains) ?? [],
+                capacity: Capacity(from: decoder),
+                cargo: container.decodeIfPresent(Cargo.self, forKey: .cargo),
+                dimensions: container.decodeIfPresent(Dimensions.self, forKey: .dimensions),
             )
 
         // {"vehicleType": "SHIP", "name": "Galley", "hull": {}}

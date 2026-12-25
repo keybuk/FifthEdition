@@ -31,7 +31,7 @@ struct VehicleDetail: View {
 
 #Preview {
     ScrollView {
-        VehicleDetail(vehicle: .ship(Ship(name: "Galley", source: "GoS")))
+        VehicleDetail(vehicle: .ship(.init(name: "Galley", source: "GoS")))
             .padding()
     }
     .environment(PopoverQueue())

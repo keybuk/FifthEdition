@@ -68,7 +68,7 @@ public struct ModernAbilities: View {
     /// Creates a view of a ship's abilities.
     ///
     /// - Parameter ship: Ship to display.
-    public init(ship: Ship) {
+    public init(ship: Vehicle.Ship) {
         abilities = ship.abilities
         savingThrows = ship.abilities.compactMapValues(AbilityModifier.init)
     }
@@ -76,7 +76,7 @@ public struct ModernAbilities: View {
     /// Creates a view of a war machine's abilities.
     ///
     /// - Parameter infernalWarMachine: War machine to display.
-    public init(infernalWarMachine: InfernalWarMachine) {
+    public init(infernalWarMachine: Vehicle.InfernalWarMachine) {
         abilities = infernalWarMachine.abilities
         savingThrows = infernalWarMachine.abilities.compactMapValues(AbilityModifier.init)
     }

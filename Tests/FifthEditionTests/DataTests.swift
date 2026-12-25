@@ -867,11 +867,11 @@ struct DataTests {
                 .filter { Vehicle.CodingKeys(stringValue: $0) == nil }
         }
         #expect(try unknownKeys(of: "CREATURE", for: Creature.CodingKeys.self) == [])
-        #expect(try unknownKeys(of: "ELEMENTAL_AIRSHIP", for: ElementalAirship.CodingKeys.self) == [])
-        #expect(try unknownKeys(of: "INFWAR", for: InfernalWarMachine.CodingKeys.self) == [])
+        #expect(try unknownKeys(of: "ELEMENTAL_AIRSHIP", for: Vehicle.ElementalAirship.CodingKeys.self) == [])
+        #expect(try unknownKeys(of: "INFWAR", for: Vehicle.InfernalWarMachine.CodingKeys.self) == [])
         #expect(try unknownKeys(of: "OBJECT", for: Object.CodingKeys.self) == [])
-        #expect(try unknownKeys(of: "SHIP", for: Ship.CodingKeys.self) == [])
-        #expect(try unknownKeys(of: "SPELLJAMMER", for: Spelljammer.CodingKeys.self) == [])
+        #expect(try unknownKeys(of: "SHIP", for: Vehicle.Ship.CodingKeys.self) == [])
+        #expect(try unknownKeys(of: "SPELLJAMMER", for: Vehicle.Spelljammer.CodingKeys.self) == [])
     }
 
     @Test

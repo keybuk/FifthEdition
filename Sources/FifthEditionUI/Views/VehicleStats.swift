@@ -63,7 +63,7 @@ public struct VehicleStats: View {
 }
 
 #Preview("Inferred (Modern)") {
-    let vehicle = Vehicle.ship(Ship(
+    let vehicle = Vehicle.ship(.init(
         name: "Sailing Ship",
         source: "GoS",
         size: .gargantuan,
@@ -92,7 +92,7 @@ public struct VehicleStats: View {
 }
 
 #Preview("Inferred (Legacy)") {
-    let vehicle = Vehicle.ship(Ship(
+    let vehicle = Vehicle.ship(.init(
         name: "Sailing Ship",
         source: "GoS",
         reprintedAs: ["Sailing Ship|HB"],
@@ -122,7 +122,7 @@ public struct VehicleStats: View {
 }
 
 #Preview("Modern (Forced)") {
-    let vehicle = Vehicle.ship(Ship(
+    let vehicle = Vehicle.ship(.init(
         name: "Sailing Ship",
         source: "GoS",
         reprintedAs: ["Sailing Ship|HB"],
@@ -152,7 +152,7 @@ public struct VehicleStats: View {
 }
 
 #Preview("Legacy (Forced)") {
-    let vehicle = Vehicle.ship(Ship(
+    let vehicle = Vehicle.ship(.init(
         name: "Sailing Ship",
         source: "GoS",
         size: .gargantuan,

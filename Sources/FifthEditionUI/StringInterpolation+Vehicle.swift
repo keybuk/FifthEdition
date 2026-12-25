@@ -12,9 +12,9 @@ public extension LocalizedStringKey.StringInterpolation {
     // Each interpolation has the semantics of those in SwiftUI, so that the compiler extracts a `%@` argument for
     // it into the string catalog. An interpolation must append exactly one argument.
 
-    // MARK: VehicleCapacity
+    // MARK: Vehicle.Capacity
 
-    /// Appends a formatted ``FifthEdition/VehicleCapacity``.
+    /// Appends a formatted ``FifthEdition/Vehicle/Capacity``.
     ///
     /// - Parameters:
     ///   - vehicleCapacity: Value to format.
@@ -22,14 +22,14 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehicleCapacity: VehicleCapacity,
+        _ vehicleCapacity: Vehicle.Capacity,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(vehicleCapacity, format: .vehicleCapacity, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/VehicleCapacity``, formatted using the specified style.
+    /// Appends a ``FifthEdition/Vehicle/Capacity``, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleCapacity: Value to format.
@@ -38,17 +38,17 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehicleCapacity: VehicleCapacity,
-        format: VehicleCapacity.FormatStyle,
+        _ vehicleCapacity: Vehicle.Capacity,
+        format: Vehicle.Capacity.FormatStyle,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(vehicleCapacity)))
     }
 
-    // MARK: VehicleCargo
+    // MARK: Vehicle.Cargo
 
-    /// Appends a formatted ``FifthEdition/VehicleCargo``.
+    /// Appends a formatted ``FifthEdition/Vehicle/Cargo``.
     ///
     /// - Parameters:
     ///   - vehicleCargo: Value to format.
@@ -56,14 +56,14 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehicleCargo: VehicleCargo,
+        _ vehicleCargo: Vehicle.Cargo,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(vehicleCargo, format: .vehicleCargo, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/VehicleCargo``, formatted using the specified style.
+    /// Appends a ``FifthEdition/Vehicle/Cargo``, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleCargo: Value to format.
@@ -72,17 +72,17 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehicleCargo: VehicleCargo,
-        format: VehicleCargo.FormatStyle,
+        _ vehicleCargo: Vehicle.Cargo,
+        format: Vehicle.Cargo.FormatStyle,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(vehicleCargo)))
     }
 
-    // MARK: VehicleDimensions
+    // MARK: Vehicle.Dimensions
 
-    /// Appends a formatted ``FifthEdition/VehicleDimensions``.
+    /// Appends a formatted ``FifthEdition/Vehicle/Dimensions``.
     ///
     /// - Parameters:
     ///   - vehicleDimensions: Value to format.
@@ -90,14 +90,14 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehicleDimensions: VehicleDimensions,
+        _ vehicleDimensions: Vehicle.Dimensions,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(vehicleDimensions, format: .vehicleDimensions(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/VehicleDimensions``, formatted using the specified style.
+    /// Appends a ``FifthEdition/Vehicle/Dimensions``, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleDimensions: Value to format.
@@ -106,17 +106,17 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehicleDimensions: VehicleDimensions,
-        format: VehicleDimensions.FormatStyle,
+        _ vehicleDimensions: Vehicle.Dimensions,
+        format: Vehicle.Dimensions.FormatStyle,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(vehicleDimensions)))
     }
 
-    // MARK: VehicleHitPoints
+    // MARK: Vehicle.HitPoints
 
-    /// Appends a formatted ``FifthEdition/VehicleHitPoints``.
+    /// Appends a formatted ``FifthEdition/Vehicle/HitPoints``.
     ///
     /// - Parameters:
     ///   - vehicleHitPoints: Value to format.
@@ -124,14 +124,14 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehicleHitPoints: VehicleHitPoints,
+        _ vehicleHitPoints: Vehicle.HitPoints,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(vehicleHitPoints, format: .vehicleHitPoints(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/VehicleHitPoints``, formatted using the specified style.
+    /// Appends a ``FifthEdition/Vehicle/HitPoints``, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleHitPoints: Value to format.
@@ -140,17 +140,17 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehicleHitPoints: VehicleHitPoints,
-        format: VehicleHitPoints.FormatStyle,
+        _ vehicleHitPoints: Vehicle.HitPoints,
+        format: Vehicle.HitPoints.FormatStyle,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(vehicleHitPoints)))
     }
 
-    // MARK: VehiclePace
+    // MARK: Vehicle.Pace
 
-    /// Appends a formatted ``FifthEdition/VehiclePace``.
+    /// Appends a formatted ``FifthEdition/Vehicle/Pace``.
     ///
     /// - Parameters:
     ///   - vehiclePace: Value to format.
@@ -158,14 +158,14 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehiclePace: VehiclePace,
+        _ vehiclePace: Vehicle.Pace,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(vehiclePace, format: .vehiclePace(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/VehiclePace``, formatted using the specified style.
+    /// Appends a ``FifthEdition/Vehicle/Pace``, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehiclePace: Value to format.
@@ -174,8 +174,8 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehiclePace: VehiclePace,
-        format: VehiclePace.FormatStyle,
+        _ vehiclePace: Vehicle.Pace,
+        format: Vehicle.Pace.FormatStyle,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
@@ -190,7 +190,7 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the values in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehiclePaces: [Movement: VehiclePace],
+        _ vehiclePaces: [Movement: Vehicle.Pace],
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
@@ -206,17 +206,17 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the values in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehiclePaces: [Movement: VehiclePace],
-        format: VehiclePace.ListFormatStyle,
+        _ vehiclePaces: [Movement: Vehicle.Pace],
+        format: Vehicle.Pace.ListFormatStyle,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(vehiclePaces)))
     }
 
-    // MARK: VehicleStation.Cost
+    // MARK: Vehicle.Station.Cost
 
-    /// Appends a formatted ``FifthEdition/VehicleStation/Cost``.
+    /// Appends a formatted ``FifthEdition/Vehicle/Station/Cost``.
     ///
     /// - Parameters:
     ///   - cost: Value to format.
@@ -224,14 +224,14 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ cost: VehicleStation.Cost,
+        _ cost: Vehicle.Station.Cost,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(cost, format: .vehicleStationCost(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/VehicleStation/Cost``, formatted using the specified style.
+    /// Appends a ``FifthEdition/Vehicle/Station/Cost``, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - cost: Value to format.
@@ -240,15 +240,15 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ cost: VehicleStation.Cost,
-        format: VehicleStation.Cost.FormatStyle,
+        _ cost: Vehicle.Station.Cost,
+        format: Vehicle.Station.Cost.FormatStyle,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(cost)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/VehicleStation/Cost`` values.
+    /// Appends a formatted collection of ``FifthEdition/Vehicle/Station/Cost`` values.
     ///
     /// - Parameters:
     ///   - vehicleStationCosts: Values to format.
@@ -260,12 +260,12 @@ public extension LocalizedStringKey.StringInterpolation {
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     )
-        where C.Element == VehicleStation.Cost
+        where C.Element == Vehicle.Station.Cost
     {
         appendInterpolation(vehicleStationCosts, format: .vehicleStationCosts(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/VehicleStation/Cost`` values, formatted using the specified style.
+    /// Appends a collection of ``FifthEdition/Vehicle/Station/Cost`` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleStationCosts: Values to format.
@@ -275,18 +275,18 @@ public extension LocalizedStringKey.StringInterpolation {
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(
         _ vehicleStationCosts: C,
-        format: VehicleStation.Cost.ListFormatStyle<C>,
+        format: Vehicle.Station.Cost.ListFormatStyle<C>,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     )
-        where C.Element == VehicleStation.Cost
+        where C.Element == Vehicle.Station.Cost
     {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(vehicleStationCosts)))
     }
 
-    // MARK: VehicleTerrain
+    // MARK: Vehicle.Terrain
 
-    /// Appends a formatted ``FifthEdition/VehicleTerrain``.
+    /// Appends a formatted ``FifthEdition/Vehicle/Terrain``.
     ///
     /// - Parameters:
     ///   - vehicleTerrain: Value to format.
@@ -294,14 +294,14 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehicleTerrain: VehicleTerrain,
+        _ vehicleTerrain: Vehicle.Terrain,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(vehicleTerrain, format: .vehicleTerrain(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/VehicleTerrain``, formatted using the specified style.
+    /// Appends a ``FifthEdition/Vehicle/Terrain``, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleTerrain: Value to format.
@@ -310,15 +310,15 @@ public extension LocalizedStringKey.StringInterpolation {
     ///   - locale: Locale to format the value in.
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation(
-        _ vehicleTerrain: VehicleTerrain,
-        format: VehicleTerrain.FormatStyle,
+        _ vehicleTerrain: Vehicle.Terrain,
+        format: Vehicle.Terrain.FormatStyle,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     ) {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(vehicleTerrain)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/VehicleTerrain`` values.
+    /// Appends a formatted collection of ``FifthEdition/Vehicle/Terrain`` values.
     ///
     /// - Parameters:
     ///   - vehicleTerrains: Values to format.
@@ -330,12 +330,12 @@ public extension LocalizedStringKey.StringInterpolation {
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     )
-        where C.Element == VehicleTerrain
+        where C.Element == Vehicle.Terrain
     {
         appendInterpolation(vehicleTerrains, format: .vehicleTerrains(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/VehicleTerrain`` values, formatted using the specified style.
+    /// Appends a collection of ``FifthEdition/Vehicle/Terrain`` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleTerrains: Values to format.
@@ -345,11 +345,11 @@ public extension LocalizedStringKey.StringInterpolation {
     @_semantics("swiftui.localized.appendInterpolation_@_specifier")
     mutating func appendInterpolation<C: Collection & Equatable>(
         _ vehicleTerrains: C,
-        format: VehicleTerrain.ListFormatStyle<C>,
+        format: Vehicle.Terrain.ListFormatStyle<C>,
         style: any MarkupStyle,
         locale: Locale = .autoupdatingCurrent,
     )
-        where C.Element == VehicleTerrain
+        where C.Element == Vehicle.Terrain
     {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(vehicleTerrains)))
     }

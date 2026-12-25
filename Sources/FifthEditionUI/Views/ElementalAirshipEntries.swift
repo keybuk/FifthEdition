@@ -18,7 +18,7 @@ import SwiftUI
 /// ``SwiftUICore/View/markupStyle(_:)``.
 public struct ElementalAirshipEntries: View {
     /// Airship to display.
-    private let elementalAirship: ElementalAirship
+    private let elementalAirship: Vehicle.ElementalAirship
 
     /// Edition whose format to display the airship in.
     private let edition: Edition
@@ -29,7 +29,7 @@ public struct ElementalAirshipEntries: View {
     ///   - elementalAirship: Airship to display.
     ///   - edition: Edition whose format to display the airship in, or `nil` for the edition inferred from the
     ///     airship.
-    public init(elementalAirship: ElementalAirship, edition: Edition? = nil) {
+    public init(elementalAirship: Vehicle.ElementalAirship, edition: Edition? = nil) {
         self.elementalAirship = elementalAirship
         self.edition = edition ?? elementalAirship.edition
     }
@@ -47,13 +47,13 @@ public struct ElementalAirshipEntries: View {
     /// Returns the title of a station.
     /// - Parameter station: Station to return the title of.
     /// - Returns: Name of the station, with how many there are.
-    private func title(of station: VehicleStation) -> LocalizedStringKey {
+    private func title(of station: Vehicle.Station) -> LocalizedStringKey {
         if let count = station.count, count > 1 { "\(station.name) (\(count))" } else { "\(station.name)" }
     }
 }
 
 #Preview {
-    let elementalAirship = ElementalAirship(
+    let elementalAirship = Vehicle.ElementalAirship(
         name: "Lyrandar Skyskiff",
         source: "EFA",
         terrains: [.air],

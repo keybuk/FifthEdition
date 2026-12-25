@@ -36,7 +36,7 @@ struct VehiclesCodableTests {
             }
             """,
             value: Vehicles(
-                vehicle: [.ship(Ship(name: "Galley", source: "HB"))],
+                vehicle: [.ship(.init(name: "Galley", source: "HB"))],
                 upgrade: [
                     VehicleUpgrade(name: "Smooth Sails", source: "HB", types: [.shipMovement], entries: ["Faster."]),
                 ],

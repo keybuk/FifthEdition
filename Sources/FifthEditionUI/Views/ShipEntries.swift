@@ -24,14 +24,14 @@ public struct ShipEntries: View {
     @Environment(\.markupStyle) private var markupStyle
 
     /// Ship to display.
-    private let ship: Ship
+    private let ship: Vehicle.Ship
 
     /// Creates a view of a ship's actions and components.
     ///
     /// - Parameters:
     ///   - ship: Ship to display.
     ///   - edition: Edition whose format to display the ship in; ignored, since both editions use the same format.
-    public init(ship: Ship, edition _: Edition? = nil) {
+    public init(ship: Vehicle.Ship, edition _: Edition? = nil) {
         self.ship = ship
     }
 
@@ -75,7 +75,7 @@ public struct ShipEntries: View {
 }
 
 #Preview {
-    let ship = Ship(
+    let ship = Vehicle.Ship(
         name: "Sailing Ship",
         source: "GoS",
         size: .gargantuan,
