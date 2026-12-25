@@ -14,19 +14,22 @@ import MemberwiseInit
 /// ``LegendaryGroupTemplate`` and available through the ``legendaryGroupTemplate`` property.
 ///
 /// ## Parsing
-/// The collection of templates in the 5etools data can be obtained by parsing ``jsonPath``, and supplied to a
-/// bestiary whose copies apply them.
+/// The collection of templates in the 5etools data can be obtained by parsing the file at ``location``, and supplied to
+/// a bestiary whose copies apply them. See <doc:Parsing> for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let templatesURL = sourceURL.appending(path: CreatureTemplates.jsonPath)
-/// let templatesData = try Data(contentsOf: templatesURL)
-/// let templates = try decoder.decode(CreatureTemplates.self, from: templatesData)
+/// if case let .shared(path) = CreatureTemplates.location {
+///     let templatesData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let templates = try decoder.decode(CreatureTemplates.self, from: templatesData)
 ///
-/// let configuration = CopyDecodingConfiguration<Creature>(
-///     templates: Dictionary(templates.template.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
-/// )
+///     let configuration = CopyDecodingConfiguration<Creature>(
+///         templates: templates.template.reduce(into: [:]) { $0[$1.uid] = $1 },
+///     )
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct CreatureTemplates: Equatable, Hashable, Sendable {

@@ -12,14 +12,18 @@ import MemberwiseInit
 /// Each rule is parsed as a ``Rule`` and available through the ``rule`` property.
 ///
 /// ## Parsing
-/// The collection of rules in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of rules in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
+/// for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let rulesURL = sourceURL.appending(path: Rules.jsonPath)
-/// let rulesData = try Data(contentsOf: rulesURL)
-/// let rules = try decoder.decode(Rules.self, from: rulesData)
+/// if case let .shared(path) = Rules.location {
+///     let rulesData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let rules = try decoder.decode(Rules.self, from: rulesData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Rules: Codable, Equatable, Hashable, Sendable {

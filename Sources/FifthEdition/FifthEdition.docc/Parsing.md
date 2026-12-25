@@ -114,6 +114,7 @@ These containers have copies:
 | ``Backgrounds`` | ``CopyDecodingConfiguration`` of ``Background`` |
 | ``Bestiary`` | ``CopyDecodingConfiguration`` of ``Creature`` |
 | ``Feats`` | ``CopyDecodingConfiguration`` of ``Feat`` |
+| ``Homebrew`` | ``Homebrew/DecodingConfiguration``, for creatures and spells |
 | ``Items`` | ``Items/DecodingConfiguration``, for items and groups of items |
 | ``LegendaryGroups`` | ``CopyDecodingConfiguration`` of ``LegendaryGroup`` |
 | ``MagicVariants`` | ``CopyDecodingConfiguration`` of ``MagicVariant`` |

@@ -12,14 +12,18 @@ import MemberwiseInit
 /// Each option is parsed as a ``CharacterOption`` and available through the ``characterOption`` property.
 ///
 /// ## Parsing
-/// The collection of character options in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of character options in the 5etools data can be obtained by parsing the file at ``location``. See
+/// <doc:Parsing> for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let characterOptionsURL = sourceURL.appending(path: CharacterOptions.jsonPath)
-/// let characterOptionsData = try Data(contentsOf: characterOptionsURL)
-/// let characterOptions = try decoder.decode(CharacterOptions.self, from: characterOptionsData)
+/// if case let .shared(path) = CharacterOptions.location {
+///     let characterOptionsData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let characterOptions = try decoder.decode(CharacterOptions.self, from: characterOptionsData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct CharacterOptions: Codable, Equatable, Hashable, Sendable {

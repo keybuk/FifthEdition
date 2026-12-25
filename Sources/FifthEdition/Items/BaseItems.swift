@@ -13,14 +13,18 @@ import MemberwiseInit
 /// rules that an item names by an identifier.
 ///
 /// ## Parsing
-/// The collection of mundane items in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of mundane items in the 5etools data can be obtained by parsing the file at ``location``. See
+/// <doc:Parsing> for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let baseItemsURL = sourceURL.appending(path: BaseItems.jsonPath)
-/// let baseItemsData = try Data(contentsOf: baseItemsURL)
-/// let baseItems = try decoder.decode(BaseItems.self, from: baseItemsData)
+/// if case let .shared(path) = BaseItems.location {
+///     let baseItemsData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let baseItems = try decoder.decode(BaseItems.self, from: baseItemsData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct BaseItems: Encodable, Equatable, Hashable, Sendable {

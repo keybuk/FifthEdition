@@ -13,20 +13,25 @@ import MemberwiseInit
 /// ``group`` property.
 ///
 /// ## Parsing
-/// The collection of items in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of items in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
+/// for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let itemsURL = sourceURL.appending(path: Items.jsonPath)
-/// let itemsData = try Data(contentsOf: itemsURL)
-/// let items = try decoder.decode(Items.self, from: itemsData)
+/// if case let .shared(path) = Items.location {
+///     let itemsData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let items = try decoder.decode(Items.self, from: itemsData, configuration: Items.DecodingConfiguration())
+///
+///     // ...
+/// }
 /// ```
 ///
 /// ## Copies
-/// An item may be a ``Copy`` of another, its parent. Decoding resolves each copy whose parent is in the same file,
-/// and leaves out any whose parent is not. To resolve those too, decode with a ``CopyDecodingConfiguration`` that
-/// holds the parents; decoding then throws ``UnresolvedCopiesError`` when one is missing.
+/// An item may be a ``Copy`` of another, its parent. Decoding with a ``DecodingConfiguration`` resolves every copy, or
+/// throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. No copy in the
+/// 5etools data has a parent in another file, so an empty configuration is enough. Decoding without one leaves out any
+/// copy whose parent is not in the file. See <doc:Parsing#Resolving-Copies> for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Items: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.

@@ -12,14 +12,18 @@ import MemberwiseInit
 /// Rules for skills are parsed as ``Skill/Rules`` and available through the ``skill`` property.
 ///
 /// ## Parsing
-/// The collection of rules for skills in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of rules for skills in the 5etools data can be obtained by parsing the file at ``location``. See
+/// <doc:Parsing> for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let skillsURL = sourceURL.appending(path: Skills.jsonPath)
-/// let skillsData = try Data(contentsOf: skillsURL)
-/// let skills = try decoder.decode(Skills.self, from: skillsData)
+/// if case let .shared(path) = Skills.location {
+///     let skillsData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let skills = try decoder.decode(Skills.self, from: skillsData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Skills: Codable, Equatable, Hashable, Sendable {

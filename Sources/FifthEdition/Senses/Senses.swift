@@ -12,14 +12,18 @@ import MemberwiseInit
 /// Rules for senses are parsed as ``Sense/Rules`` and available through the ``sense`` property.
 ///
 /// ## Parsing
-/// The collection of rules for senses in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of rules for senses in the 5etools data can be obtained by parsing the file at ``location``. See
+/// <doc:Parsing> for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let sensesURL = sourceURL.appending(path: Senses.jsonPath)
-/// let sensesData = try Data(contentsOf: sensesURL)
-/// let senses = try decoder.decode(Senses.self, from: sensesData)
+/// if case let .shared(path) = Senses.location {
+///     let sensesData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let senses = try decoder.decode(Senses.self, from: sensesData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Senses: Codable, Equatable, Hashable, Sendable {

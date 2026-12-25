@@ -12,20 +12,25 @@ import MemberwiseInit
 /// Each feat is parsed as a ``Feat`` and available through the ``feat`` property.
 ///
 /// ## Parsing
-/// The collection of feats in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of feats in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
+/// for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let featsURL = sourceURL.appending(path: Feats.jsonPath)
-/// let featsData = try Data(contentsOf: featsURL)
-/// let feats = try decoder.decode(Feats.self, from: featsData)
+/// if case let .shared(path) = Feats.location {
+///     let featsData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let feats = try decoder.decode(Feats.self, from: featsData, configuration: CopyDecodingConfiguration())
+///
+///     // ...
+/// }
 /// ```
 ///
 /// ## Copies
-/// A feat may be a ``Copy`` of another, its parent. Decoding resolves each copy whose parent is in the same file, and
-/// leaves out any whose parent is not. To resolve those too, decode with a ``CopyDecodingConfiguration`` that holds the
-/// parents; decoding then throws ``UnresolvedCopiesError`` when one is missing.
+/// A feat may be a ``Copy`` of another, its parent. Decoding with a ``CopyDecodingConfiguration`` resolves every copy,
+/// or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. No copy in the
+/// 5etools data has a parent in another file, so an empty configuration is enough. Decoding without one leaves out any
+/// copy whose parent is not in the file. See <doc:Parsing#Resolving-Copies> for more.
 ///
 /// ## Versions
 /// A feat may have versions, such as Magic Initiate for each spell list. Each is a complete feat, and follows the feat
