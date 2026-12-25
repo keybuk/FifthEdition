@@ -23,8 +23,11 @@ struct SpellcastingChangeCodableTests {
     @Test
     func `Codes removing spells`() throws {
         try testCodable(json: """
-        {"mode": "removeSpells", "spells": {"3": {"spells": ["{@spell fly}"]}}}
-        """, value: SpellcastingChange.remove([.spells: [.slots(level: 3...3, slots: 0): ["{@spell fly}"]]]))
+        {"mode": "removeSpells", "will": ["{@spell light}"], "spells": {"3": ["{@spell fly}"]}}
+        """, value: SpellcastingChange.remove([
+            .will: [.always: ["{@spell light}"]],
+            .spells: [.slots(level: 3...3, slots: 0): ["{@spell fly}"]],
+        ]))
     }
 
     @Test
