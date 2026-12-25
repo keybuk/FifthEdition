@@ -56,7 +56,7 @@ struct EntryStatblockCodableTests {
                     displayName: "Ball of Fire",
                     hash: "fireball_phb",
                     style: .inset,
-                    slotSize: "360",
+                    slotSize: .pixels360,
                     collapsed: true,
                 )),
                 Entry.statblock(.init(name: "Bane", tag: .deity, pantheon: "Faerûnian")),
