@@ -5,6 +5,7 @@
 //  Created by Scott James Remnant on 12/28/25.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
@@ -81,6 +82,58 @@ struct ArtItemCodableTests {
                 tokenTags: [.topDown],
             ),
         )
+    }
+
+    @Test
+    func `Art item from homebrew with an image`() throws {
+        try testCodable(
+            json: """
+            {
+                "tokenTags": [
+                    "topDown"
+                ],
+                "tokenHref": {
+                    "type": "external",
+                    "url": "https://example.com/goblin.webp"
+                },
+                "foundryTokenScale": 1.5
+            }
+            """,
+            value: ArtItem(
+                tokenTags: [.topDown],
+                tokenHref: .url(#require(URL(string: "https://example.com/goblin.webp"))),
+                foundryTokenScale: 1.5,
+            ),
+        )
+    }
+
+    @Test
+    func `Art item from homebrew with the token of a creature`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Goblin (Angry)",
+                "token": {
+                    "name": "Goblin",
+                    "source": "MM"
+                }
+            }
+            """,
+            value: ArtItem(
+                name: "Goblin (Angry)",
+                token: CreatureToken(name: "Goblin", source: "MM"),
+            ),
+        )
+    }
+
+    @Test(arguments: [
+        #"{"name": "Goblin"}"#,
+        #"{"tokenTags": ["topDown"]}"#,
+    ])
+    func `Art item without an image throws an error`(json: String) {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(ArtItem.self, from: Data(json.utf8))
+        }
     }
 }
 
