@@ -55,7 +55,7 @@ struct EntryStatblockCodableTests {
                     tag: "spell",
                     displayName: "Ball of Fire",
                     hash: "fireball_phb",
-                    style: "inset",
+                    style: .inset,
                     slotSize: "360",
                     collapsed: true,
                 )),
@@ -82,6 +82,20 @@ struct EntryStatblockCodableTests {
     func `Statblock without reference throws`(properties: String) {
         #expect(throws: DecodingError.self) {
             try JSONDecoder().decode(Entry.self, from: Data("{\"type\": \"statblock\", \(properties)}".utf8))
+        }
+    }
+
+    @Test
+    func `Unknown style throws`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Entry.self, from: Data("""
+            {
+                "type": "statblock",
+                "tag": "spell",
+                "name": "Fireball",
+                "style": "sideways"
+            }
+            """.utf8))
         }
     }
 }
