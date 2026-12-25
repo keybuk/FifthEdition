@@ -41,7 +41,7 @@ extension WeaponProficiencies: Codable {
             // "longsword|phb": true
             case nil:
                 let weapon: WeaponProficiency
-                if let category = WeaponCategory(rawValue: key.stringValue) {
+                if let category = WeaponCategory(option: key.stringValue) {
                     weapon = .category(category)
                 } else if let uid = UID(string: key.stringValue) {
                     weapon = .weapon(uid)

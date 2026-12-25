@@ -5,25 +5,29 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import RawRepresentableOptions
+
 public extension Item {
     /// Age of technology that an item belongs to.
     ///
-    /// Ages are ordered from the first to the last.
-    enum Age: String, CaseIterable, Codable, Sendable {
+    /// Homebrew may have ages of its own. The options are in order from the first age to the last.
+    @RawRepresentableOptions
+    struct Age: CaseIterable, Codable, Equatable, Hashable, Sendable {
         /// Age of the first firearms, such as muskets.
-        case renaissance
+        public static var renaissance: Self
 
         /// Age of the present day.
-        case modern
+        public static var modern: Self
 
         /// Age that is yet to come.
-        case futuristic
+        public static var futuristic: Self
     }
 }
 
 extension Item.Age: Comparable {
-    /// Compares by the order of the cases.
+    /// Ages are ordered from the first to the last, and before ages from homebrew, which are ordered by name.
     public static func < (lhs: Self, rhs: Self) -> Bool {
-        allCases.firstIndex(of: lhs)! < allCases.firstIndex(of: rhs)!
+        let end = allCases.count
+        return (allCases.firstIndex(of: lhs) ?? end, lhs.rawValue) < (allCases.firstIndex(of: rhs) ?? end, rhs.rawValue)
     }
 }
