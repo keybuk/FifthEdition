@@ -11,7 +11,7 @@ import SwiftUI
 /// View displaying ability scores in the modern style.
 ///
 /// A ``ModernAbilities`` view displays the ability scores of a creature or an object in the format used within stat
-/// blocks in the books.
+/// blocks in the books. Scores that are special rules are given in full beneath the others.
 ///
 /// ## Styling
 /// The names of the six abilities use the active ``tint(_:)`` color, and so do the modifiers, since they are
@@ -66,6 +66,20 @@ public struct ModernAbilities: View {
     }
 
     public var body: some View {
+        VStack(alignment: .leading) {
+            if Ability.allCases.contains(where: { !(abilities[$0]?.isSpecial ?? false) }) {
+                grids
+            }
+
+            SpecialAbilityScores(abilities: abilities, abilityStyle: .ability(width: .short))
+        }
+        // A stack within another can be offered less than its height when there is room for both, and truncates its
+        // text.
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// Grids of ability scores, in the arrangement that fits the width.
+    private var grids: some View {
         ViewThatFits(in: .horizontal) {
             // Book style: 3x2 with physical scores on top.
             HStack(alignment: .firstTextBaseline) {
@@ -124,19 +138,12 @@ public struct ModernAbilities: View {
     ///   - content: View to display in the cell, usually text.
     ///   - ability: Ability of the row, which gives the background its color.
     ///   - isModifier: Whether the cell holds a modifier or saving throw, which has the modifier background.
-    ///   - isSpecial: Whether the cell holds special rules in place of a score, which has the modifier background
-    ///     and also takes the place of the modifier.
-    /// - Returns: The view with the padding, size, background and columns of a cell.
-    private func cell(_ content: some View,
-                      for ability: Ability,
-                      isModifier: Bool = false,
-                      isSpecial: Bool = false) -> some View
-    {
+    /// - Returns: The view with the padding, size and background of a cell.
+    private func cell(_ content: some View, for ability: Ability, isModifier: Bool = false) -> some View {
         content
             .padding([.top, .bottom], 4)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(isModifier || isSpecial ? ability.group.modifierBackground : ability.group.scoreBackground)
-            .gridCellColumns(isSpecial ? 2 : 1)
+            .background(isModifier ? ability.group.modifierBackground : ability.group.scoreBackground)
     }
 
     /// Returns the row of the grid for an ability.
@@ -156,17 +163,9 @@ public struct ModernAbilities: View {
                 for: ability,
             )
 
-            let abilityScore = abilities[ability]
-            let abilityModifier = abilityScore.flatMap(AbilityModifier.init)
-            let isSpecial = (abilityScore != nil) != (abilityModifier != nil)
+            if let abilityScore = abilities[ability], let abilityModifier = AbilityModifier(abilityScore) {
+                cell(Text("\(abilityScore, style: markupStyle, locale: locale)", bundle: .module), for: ability)
 
-            cell(
-                Text("\(abilityScore ?? "—", style: markupStyle, locale: locale)", bundle: .module),
-                for: ability,
-                isSpecial: isSpecial,
-            )
-
-            if let abilityModifier, let abilityScore {
                 let roll = MarkupRoll.abilityCheck(ability: ability, score: abilityScore, name: nil)
                 cell(
                     Text(
@@ -176,7 +175,8 @@ public struct ModernAbilities: View {
                     for: ability,
                     isModifier: true,
                 )
-            } else if !isSpecial {
+            } else {
+                cell(Text("—", bundle: .module), for: ability)
                 cell(Text("—", bundle: .module), for: ability, isModifier: true)
             }
 
@@ -234,6 +234,29 @@ public struct ModernAbilities: View {
 
     ScrollView {
         ModernAbilities(object: object)
+            .tint(.statBlock)
+            .padding()
+    }
+}
+
+#Preview("Special") {
+    let creature = Creature(
+        name: "Large Beast Form",
+        source: "HB",
+        size: [.large],
+        type: [.beast],
+        abilities: [
+            .strength: "Your Strength and Dexterity scores are equal to your Wisdom score.",
+            .dexterity: "Your Strength and Dexterity scores are equal to your Wisdom score.",
+            .constitution: 14,
+            .intelligence: 10,
+            .wisdom: 18,
+            .charisma: 12,
+        ],
+    )
+
+    ScrollView {
+        ModernAbilities(creature: creature)
             .tint(.statBlock)
             .padding()
     }

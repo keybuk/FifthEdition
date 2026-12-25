@@ -172,6 +172,13 @@ extension AbilityScore: CustomStringConvertible {
     }
 }
 
+public extension AbilityScore {
+    /// Whether the score is special rules, rather than a number.
+    var isSpecial: Bool {
+        if case .special = self { true } else { false }
+    }
+}
+
 /// Whether a roll is made with advantage or disadvantage.
 ///
 /// ``advantage`` reflects the positive circumstances surrounding a d20 roll, while ``disadvantage`` reflects negative

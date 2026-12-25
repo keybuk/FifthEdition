@@ -11,7 +11,7 @@ import SwiftUI
 /// View displaying ability scores in the legacy style.
 ///
 /// A ``LegacyAbilities`` view displays the ability scores of a creature or an object in the format used within stat
-/// blocks in the 2014 5e edition books.
+/// blocks in the 2014 5e edition books. Scores that are special rules are given in full above the others.
 ///
 /// ## Styling
 /// The names of the six abilities use the active ``tint(_:)`` color, and so do the modifiers, since they are
@@ -59,9 +59,27 @@ public struct LegacyAbilities: View {
     }
 
     public var body: some View {
+        VStack(alignment: .leading) {
+            SpecialAbilityScores(abilities: abilities, abilityStyle: .ability(case: .uppercased, width: .short))
+
+            let remaining = Ability.allCases.filter { !(abilities[$0]?.isSpecial ?? false) }
+            if !remaining.isEmpty {
+                grid(for: remaining)
+            }
+        }
+        // A stack within another can be offered less than its height when there is room for both, and truncates its
+        // text.
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// Returns a grid of ability scores.
+    ///
+    /// - Parameter abilities: Abilities to display, from left to right.
+    /// - Returns: Grid with a column for each ability, holding its name above its score and modifier.
+    private func grid(for abilities: [Ability]) -> some View {
         Grid {
             GridRow {
-                ForEach(Ability.allCases, id: \.self) { ability in
+                ForEach(abilities, id: \.self) { ability in
                     Text(
                         "\(ability, format: .ability(case: .uppercased, width: .short), style: markupStyle, locale: locale)",
                         bundle: .module,
@@ -73,9 +91,10 @@ public struct LegacyAbilities: View {
             }
 
             GridRow {
-                ForEach(Ability.allCases, id: \.self) { ability in
-                    let abilityScore = abilities[ability]
-                    if let abilityScore, let abilityModifier = AbilityModifier(abilityScore) {
+                ForEach(abilities, id: \.self) { ability in
+                    if let abilityScore = self.abilities[ability],
+                       let abilityModifier = AbilityModifier(abilityScore)
+                    {
                         let roll = MarkupRoll.abilityCheck(ability: ability, score: abilityScore, name: nil)
                         Text(
                             "\(abilityScore, style: markupStyle, locale: locale) (\(abilityModifier, format: .abilityModifier(roll: roll), style: markupStyle, locale: locale))",
@@ -83,7 +102,7 @@ public struct LegacyAbilities: View {
                         )
                         .frame(maxWidth: .infinity)
                     } else {
-                        Text("\(abilityScore ?? "—", style: markupStyle, locale: locale)", bundle: .module)
+                        Text("—", bundle: .module)
                             .frame(maxWidth: .infinity)
                     }
                 }
@@ -131,6 +150,29 @@ public struct LegacyAbilities: View {
 
     ScrollView {
         LegacyAbilities(object: object)
+            .tint(.legacyStatBlock)
+            .padding()
+    }
+}
+
+#Preview("Special") {
+    let creature = Creature(
+        name: "Large Beast Form",
+        source: "HB",
+        size: [.large],
+        type: [.beast],
+        abilities: [
+            .strength: "Your Strength and Dexterity scores are equal to your Wisdom score.",
+            .dexterity: "Your Strength and Dexterity scores are equal to your Wisdom score.",
+            .constitution: 14,
+            .intelligence: 10,
+            .wisdom: 18,
+            .charisma: 12,
+        ],
+    )
+
+    ScrollView {
+        LegacyAbilities(creature: creature)
             .tint(.legacyStatBlock)
             .padding()
     }
