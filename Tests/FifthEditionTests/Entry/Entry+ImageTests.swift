@@ -26,3 +26,27 @@ struct EntryImageStyleTests {
         #expect(Entry.Image.Style(rawValue: "comic-SpideySense") == nil)
     }
 }
+
+struct EntryImageUnitTests {
+    static let expectedValues: [(Entry.Image.Unit, String)] = [
+        (.percent, "%"),
+        (.pixels, "px"),
+        (.viewportHeight, "dvh"),
+    ]
+
+    @Test(arguments: expectedValues)
+    func `Raw value`(unit: Entry.Image.Unit, rawValue: String) {
+        #expect(unit.rawValue == rawValue)
+        #expect(Entry.Image.Unit(rawValue: rawValue) == unit)
+    }
+
+    @Test
+    func `All cases have expected values`() {
+        #expect(Entry.Image.Unit.allCases.count == Self.expectedValues.count)
+    }
+
+    @Test
+    func `Unknown unit keeps its name`() throws {
+        try testCodable(json: #""SpideySense""#, value: Entry.Image.Unit(rawValue: "SpideySense"))
+    }
+}

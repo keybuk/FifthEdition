@@ -6,6 +6,7 @@
 //
 
 import MemberwiseInit
+import RawRepresentableOptions
 
 public extension Entry {
     /// Image.
@@ -169,11 +170,11 @@ public extension Entry {
         /// Maximum display height.
         public var maxHeight: Int?
 
-        /// Units of the maximum display width.
-        public var maxWidthUnits: String?
+        /// Units of the maximum display width, which are pixels when `nil`.
+        public var maxWidthUnits: Unit?
 
-        /// Units of the maximum display height.
-        public var maxHeightUnits: String?
+        /// Units of the maximum display height, which are pixels when `nil`.
+        public var maxHeightUnits: Unit?
 
         /// Style of the image.
         public var style: Style?
@@ -199,5 +200,20 @@ public extension Entry.Image {
 
         /// Symbol of a deity, in a small size.
         case deitySymbol = "deity-symbol"
+    }
+}
+
+public extension Entry.Image {
+    /// Unit that the maximum display size of an image is given in.
+    @RawRepresentableOptions
+    struct Unit: CaseIterable, Codable, Equatable, Hashable, Sendable {
+        /// Percentage of the space available.
+        @Option("%") public static var percent: Self
+
+        /// Pixels.
+        @Option("px") public static var pixels: Self
+
+        /// Percentage of the height of the visible part of the page.
+        @Option("dvh") public static var viewportHeight: Self
     }
 }
