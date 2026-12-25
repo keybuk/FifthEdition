@@ -84,7 +84,7 @@ extension Entry.StatblockInline: Codable {
             statblock = .other(entity)
         }
         dependencies = try container.decodeIfPresent([String].self, forKey: .dependencies) ?? []
-        style = try container.decodeIfPresent(String.self, forKey: .style)
+        style = try container.decodeIfPresent(Entry.Statblock.Style.self, forKey: .style)
         collapsed = try container.decodeIfPresent(Bool.self, forKey: .collapsed)
     }
 

@@ -35,7 +35,7 @@ struct EntryStatblockInlineCodableTests {
                     type: [.monstrosity],
                 )),
                 dependencies: ["XDMG"],
-                style: "inset",
+                style: .inset,
                 collapsed: true,
             )),
         )
@@ -216,7 +216,7 @@ struct EntryStatblockInlineCodableTests {
                 "style": "inset"
             }
             """,
-            value: Entry.statblockInline(.init(.other(.recipe), style: "inset")),
+            value: Entry.statblockInline(.init(.other(.recipe), style: .inset)),
             encodedJson: """
             {
                 "type": "statblockInline",

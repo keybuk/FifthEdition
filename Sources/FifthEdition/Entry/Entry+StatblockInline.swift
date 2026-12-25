@@ -125,8 +125,8 @@ public extension Entry {
         /// Sources the statblock depends on.
         public var dependencies: [String] = []
 
-        /// Rendering style.
-        public var style: String?
+        /// Style of the statblock.
+        public var style: Statblock.Style?
 
         /// Whether the statblock is collapsed by default.
         public var collapsed: Bool?
