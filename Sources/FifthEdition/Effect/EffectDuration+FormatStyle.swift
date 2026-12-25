@@ -112,6 +112,18 @@ public extension EffectDuration.FormatStyle {
                         bundle: .module,
                         locale: style.locale,
                     )
+                case _ where number > 1:
+                    AttributedString(
+                        localized: "^[\(number) \(unit.rawValue)](inflect: true)",
+                        bundle: .module,
+                        locale: style.locale,
+                    )
+                default:
+                    AttributedString(
+                        localized: "\(number.formatted(.number.locale(style.locale))) \(unit.rawValue)",
+                        bundle: .module,
+                        locale: style.locale,
+                    )
                 }
 
                 attributed = if value.isConcentration {
@@ -132,6 +144,7 @@ public extension EffectDuration.FormatStyle {
                                 bundle: .module,
                                 locale: style.locale,
                             )
+                        default: AttributedString(end.rawValue)
                         }
                     }
                     .formatted(.list(type: .or).locale(style.locale))

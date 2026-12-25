@@ -6,6 +6,7 @@
 //
 
 import MemberwiseInit
+import RawRepresentableOptions
 
 /// Time taken to activate something, such as casting a spell.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
@@ -43,39 +44,43 @@ extension ActivationTime: Comparable {
 public extension ActivationTime {
     /// Unit of activation time.
     ///
-    /// The units are in order of the time that they take, followed by those that don't say.
-    enum Unit: String, CaseIterable, Codable, Sendable {
+    /// Homebrew may have units of its own. The options are in order of the time that they take, followed by those that
+    /// don't say.
+    @RawRepresentableOptions
+    struct Unit: CaseIterable, Codable, Equatable, Hashable, Sendable {
         /// Takes no time.
-        case free = "Free"
+        @Option("Free") public static var free: Self
 
         /// Takes an action.
-        case action
+        public static var action: Self
 
         /// Takes a Bonus Action.
-        case bonusAction = "bonus"
+        @Option("bonus") public static var bonusAction: Self
 
         /// Takes a Reaction.
-        case reaction
+        public static var reaction: Self
 
         /// Takes a number of rounds.
-        case round
+        public static var round: Self
 
         /// Takes a number of minutes.
-        case minute
+        public static var minute: Self
 
         /// Takes a number of hours.
-        case hour
+        public static var hour: Self
 
         /// Takes a time that varies, as described by the rules text.
-        case varies = "Varies"
+        @Option("Varies") public static var varies: Self
 
         /// Takes a time described by the rules text.
-        case special
+        public static var special: Self
     }
 }
 
 extension ActivationTime.Unit: Comparable {
+    /// Units from homebrew are ordered after the others, by name.
     public static func < (lhs: Self, rhs: Self) -> Bool {
-        allCases.firstIndex(of: lhs)! < allCases.firstIndex(of: rhs)!
+        let end = allCases.count
+        return (allCases.firstIndex(of: lhs) ?? end, lhs.rawValue) < (allCases.firstIndex(of: rhs) ?? end, rhs.rawValue)
     }
 }

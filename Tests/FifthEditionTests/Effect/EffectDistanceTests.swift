@@ -14,6 +14,7 @@ struct EffectDistanceCodableTests {
         ("feet", EffectDistance.feet(10)),
         ("yards", .yards(10)),
         ("miles", .miles(10)),
+        ("SpideySense", .custom(10, unit: "SpideySense")),
     ])
     func `Measured distance`(type: String, distance: EffectDistance) throws {
         try testCodable(
@@ -33,6 +34,7 @@ struct EffectDistanceCodableTests {
         ("sight", .sight),
         ("plane", .plane),
         ("unlimited", .unlimited),
+        ("SpideySense", .custom(nil, unit: "SpideySense")),
     ])
     func `Distance without an amount`(type: String, distance: EffectDistance) throws {
         try testCodable(
@@ -72,6 +74,9 @@ struct EffectDistanceFormatStyleTests {
         (EffectDistance.sight, "Sight"),
         (EffectDistance.plane, "Unlimited on the same plane"),
         (EffectDistance.unlimited, "Unlimited"),
+        (EffectDistance.custom(10, unit: "squares"), "10 squares"),
+        (EffectDistance.custom(1000, unit: "squares"), "1,000 squares"),
+        (EffectDistance.custom(nil, unit: "SpideySense"), "SpideySense"),
     ])
     func `effectDistance() formats distance`(distance: EffectDistance, expected: String) {
         let formatter = EffectDistance.FormatStyle().locale(Self.locale)
@@ -89,6 +94,8 @@ struct EffectDistanceFormatStyleTests {
         (EffectDistance.miles(1), "1-mile"),
         (EffectDistance.miles(5), "5-mile"),
         (EffectDistance.touch, "Touch"),
+        (EffectDistance.custom(10, unit: "km"), "10-km"),
+        (EffectDistance.custom(nil, unit: "SpideySense"), "SpideySense"),
     ])
     func `effectDistance(plural:) formats distance without a plural`(distance: EffectDistance, expected: String) {
         let formatter = EffectDistance.FormatStyle(plural: .unmarked).locale(Self.locale)

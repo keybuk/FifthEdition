@@ -11,7 +11,7 @@ extension EffectDistance: Codable {
         case amount
     }
 
-    /// Distance of an effect.
+    /// Known distance of an effect.
     enum DistanceType: String, Codable {
         /// Distance in feet.
         case feet
@@ -42,7 +42,8 @@ extension EffectDistance: Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
         // Only the measured distances have an amount.
-        self = switch try container.decode(DistanceType.self, forKey: .type) {
+        let type = try container.decode(String.self, forKey: .type)
+        self = switch DistanceType(rawValue: type) {
         case .feet: try .feet(container.decode(Int.self, forKey: .amount))
         case .yards: try .yards(container.decode(Int.self, forKey: .amount))
         case .miles: try .miles(container.decode(Int.self, forKey: .amount))
@@ -51,6 +52,9 @@ extension EffectDistance: Codable {
         case .sight: .sight
         case .plane: .plane
         case .unlimited: .unlimited
+        case nil:
+            // {"type": "squares", "amount": 10}
+            try .custom(container.decodeIfPresent(Int.self, forKey: .amount), unit: type)
         }
     }
 
@@ -66,6 +70,9 @@ extension EffectDistance: Codable {
         case let .miles(amount):
             try container.encode(DistanceType.miles, forKey: .type)
             try container.encode(amount, forKey: .amount)
+        case let .custom(amount, unit):
+            try container.encode(unit, forKey: .type)
+            try container.encodeIfPresent(amount, forKey: .amount)
         case .caster: try container.encode(DistanceType.caster, forKey: .type)
         case .touch: try container.encode(DistanceType.touch, forKey: .type)
         case .sight: try container.encode(DistanceType.sight, forKey: .type)

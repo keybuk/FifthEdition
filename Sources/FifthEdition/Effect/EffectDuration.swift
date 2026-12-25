@@ -6,6 +6,7 @@
 //
 
 import MemberwiseInit
+import RawRepresentableOptions
 
 /// Duration of an effect, such as a spell.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
@@ -88,55 +89,65 @@ extension EffectDuration.Length: Comparable {
 
 public extension EffectDuration {
     /// Way in which an effect that would otherwise be permanent ends.
-    enum Until: String, CaseIterable, Codable, Sendable {
+    ///
+    /// Homebrew may have ways of its own, whose names read as text after "until", such as "cured".
+    @RawRepresentableOptions
+    struct Until: CaseIterable, Codable, Equatable, Hashable, Sendable {
         /// Effect ends when dispelled.
-        case dispelled = "dispel"
+        @Option("dispel") public static var dispelled: Self
 
         /// Effect ends when triggered.
-        case triggered = "trigger"
+        @Option("trigger") public static var triggered: Self
 
         /// Effect ends when discharged.
-        case discharged = "discharge"
+        @Option("discharge") public static var discharged: Self
     }
 }
 
 extension EffectDuration.Until: Comparable {
+    /// Ways from homebrew are ordered after the others, by name.
     public static func < (lhs: Self, rhs: Self) -> Bool {
-        allCases.firstIndex(of: lhs)! < allCases.firstIndex(of: rhs)!
+        let end = allCases.count
+        return (allCases.firstIndex(of: lhs) ?? end, lhs.rawValue) < (allCases.firstIndex(of: rhs) ?? end, rhs.rawValue)
     }
 }
 
 public extension EffectDuration {
     /// Unit of time for a timed effect.
-    enum Unit: String, CaseIterable, Codable, Sendable {
+    ///
+    /// Homebrew may have units of its own. The options are in order of their length.
+    @RawRepresentableOptions
+    struct Unit: CaseIterable, Codable, Equatable, Hashable, Sendable {
         /// Number of turns.
-        case turn
+        public static var turn: Self
 
         /// Number of rounds.
-        case round
+        public static var round: Self
 
         /// Number of minutes.
-        case minute
+        public static var minute: Self
 
         /// Number of hours.
-        case hour
+        public static var hour: Self
 
         /// Number of days.
-        case day
+        public static var day: Self
 
         /// Number of weeks.
-        case week
+        public static var week: Self
 
         /// Number of months.
-        case month
+        public static var month: Self
 
         /// Number of years.
-        case year
+        public static var year: Self
     }
 }
 
 extension EffectDuration.Unit: Comparable {
+    /// Units from homebrew are ordered after the others, by name.
     public static func < (lhs: Self, rhs: Self) -> Bool {
-        allCases.firstIndex(of: lhs)! < allCases.firstIndex(of: rhs)!
+        let end = allCases.count
+        return (allCases.firstIndex(of: lhs) ?? end, lhs.rawValue) < (allCases.firstIndex(of: rhs) ?? end, rhs.rawValue)
     }
 }

@@ -43,7 +43,24 @@ struct ActivationTimeCodableTests {
         )
     }
 
-    @Test(arguments: [(ActivationTime.Unit.free, "Free"), (.varies, "Varies")])
+    @Test
+    func `Time in a unit from homebrew`() throws {
+        try testCodable(
+            json: """
+            {
+                "number": 1,
+                "unit": "SpideySense"
+            }
+            """,
+            value: ActivationTime(.init(rawValue: "SpideySense"), number: 1),
+        )
+    }
+
+    @Test(arguments: [
+        (ActivationTime.Unit.free, "Free"),
+        (.varies, "Varies"),
+        (.init(rawValue: "SpideySense"), "SpideySense"),
+    ])
     func `Time without an amount as string`(unit: ActivationTime.Unit, string: String) throws {
         try testCodable(
             json: """
@@ -67,8 +84,8 @@ struct ActivationTimeCodableTests {
         )
     }
 
-    @Test(arguments: ["Occasionally", "action", "free"])
-    func `Other strings throw an error`(string: String) {
+    @Test(arguments: ["action", "minute"])
+    func `Unit that needs an amount as string throws an error`(string: String) {
         #expect(throws: DecodingError.self) {
             try JSONDecoder().decode(ActivationTime.self, from: Data("\"\(string)\"".utf8))
         }
@@ -92,6 +109,9 @@ struct ActivationTimeComparableTests {
         ActivationTime(.hour, number: 8),
         ActivationTime(.varies),
         ActivationTime(.special),
+        ActivationTime(.init(rawValue: "attack"), number: 1),
+        ActivationTime(.init(rawValue: "attack"), number: 2),
+        ActivationTime(.init(rawValue: "week"), number: 1),
     ]
 
     @Test(arguments: ordered)
@@ -198,6 +218,25 @@ struct ActivationTimeFormatStyleTests {
         let formatter = ActivationTime.FormatStyle(singular: .counted).locale(Self.locale)
         let formatted = formatter.format(time)
         #expect(formatted == expected)
+    }
+
+    @Test(arguments: ActivationTime.FormatStyle.Case.allCases, [
+        (ActivationTime(.init(rawValue: "attack"), number: 1), "1 attack"),
+        (ActivationTime(.init(rawValue: "attack"), number: 2), "2 attacks"),
+        (ActivationTime(.init(rawValue: "free action"), number: 1), "1 free action"),
+        (ActivationTime(.init(rawValue: "SpideySense")), "SpideySense"),
+    ])
+    func `activationTime(case:) formats time in a unit from homebrew as written`(
+        case: ActivationTime.FormatStyle.Case,
+        example: (time: ActivationTime, expected: String),
+    ) {
+        let formatter = ActivationTime.FormatStyle(case: `case`).locale(Self.locale)
+        let formatted = formatter.format(example.time)
+        #expect(formatted == example.expected)
+
+        let attributed = formatter.attributed.format(example.time)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.activationTime == example.time)
     }
 
     @Test
