@@ -14,6 +14,9 @@ public extension Vehicle {
     /// turn it takes actions with them, as many as its crew allows.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Ship: Equatable, Hashable, Sendable {
+        /// Kind of content that this is.
+        public static let entity: Entity = .vehicle
+
         // MARK: Name
 
         /// Name of the ship.

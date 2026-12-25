@@ -15,6 +15,9 @@ public extension Language {
     /// the ``Languages/language`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
+        /// Kind of content that this is.
+        public static let entity: Entity = .language
+
         // MARK: Name
 
         /// Name of the language.

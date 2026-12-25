@@ -17,6 +17,9 @@ import MemberwiseInit
 /// ``Rules/rule`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Rule: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .rule
+
     // MARK: Name
 
     /// Name of the rule.

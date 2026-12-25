@@ -15,6 +15,9 @@ public extension Sense {
     /// ``Senses/sense`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
+        /// Kind of content that this is.
+        public static let entity: Entity = .sense
+
         // MARK: Name
 
         /// Name of the sense.

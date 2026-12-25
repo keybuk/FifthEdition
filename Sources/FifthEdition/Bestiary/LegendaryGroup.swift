@@ -17,6 +17,9 @@ import MemberwiseInit
 /// ``LegendaryGroups/legendaryGroup`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct LegendaryGroup: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .legendaryGroup
+
     // MARK: Name
 
     /// Name of the legendary group, usually that of the kind of creature that has it.

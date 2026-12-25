@@ -14,6 +14,9 @@ import MemberwiseInit
 /// ``Spells/spell`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Spell: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .spell
+
     // MARK: Name
 
     /// Name of the spell.

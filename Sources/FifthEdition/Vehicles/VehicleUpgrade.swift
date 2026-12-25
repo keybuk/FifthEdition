@@ -10,6 +10,9 @@ import MemberwiseInit
 /// Upgrade that can be made to a ship or an infernal war machine.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct VehicleUpgrade: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .vehicleUpgrade
+
     // MARK: Name
 
     /// Name of the upgrade.

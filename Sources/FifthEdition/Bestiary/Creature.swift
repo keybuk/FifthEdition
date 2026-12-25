@@ -15,6 +15,9 @@ import MemberwiseInit
 /// iterating the ``Bestiary/creature`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Creature: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .creature
+
     // MARK: Name
 
     /// Name of the creature.

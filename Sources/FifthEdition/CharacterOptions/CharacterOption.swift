@@ -16,6 +16,9 @@ import MemberwiseInit
 /// the ``CharacterOptions/characterOption`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct CharacterOption: Equatable, Hashable, Sendable {
+    /// Kind of content that this is.
+    public static let entity: Entity = .characterOption
+
     // MARK: Name
 
     /// Name of the option.

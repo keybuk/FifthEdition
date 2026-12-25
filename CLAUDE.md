@@ -358,8 +358,9 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
 - Property order in content types follows `Creature`, with a `// MARK:` per group: **Name** (name, alias), **Source**
   (source, page, srd, srd52, basicRules, basicRules2024, isLegacy, otherSources, additionalSources, referenceSources,
   reprintedAs), **Stats** (type-specific), **Entry** (entries), **Tags**, **Media** (hasFluff, hasFluffImages last).
-  Memberwise init arguments follow property order; coding still follows schema order.
-- Every content type conforms to `PublishedContent` (name, source, page, srd, srd52, basicRules, basicRules2024,
+  Memberwise init arguments follow property order; coding still follows schema order. The type's `static let entity`
+  goes before them all.
+- Every content type conforms to `PublishedContent` (entity, name, source, page, srd, srd52, basicRules, basicRules2024,
   reprintedAs), even where the schema omits some of them. Lookup data with no page (magicvariant, itemEntry, …) doesn't.
 - References to other content by `name|source` decode to the shared `UID` struct, not a string.
 - `Set` over `Array` when the order can be recomputed: make the element `Comparable` in print order and sort when

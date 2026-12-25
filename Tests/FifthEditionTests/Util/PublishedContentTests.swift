@@ -26,10 +26,18 @@ struct PublishedContentTests {
         let content: any PublishedContent = DatedContent(name: "Sage", source: "SCAG", edition: .legacy)
         #expect(content.edition == .legacy)
     }
+
+    @Test
+    func `entity of the type is used through the protocol`() {
+        let content: any PublishedContent = Condition.Rules(name: "Blinded", source: "XPHB", entries: [])
+        #expect(type(of: content).entity == .condition)
+    }
 }
 
 /// Content that knows which edition it belongs to.
 private struct DatedContent: PublishedContent {
+    static let entity: Entity = .background
+
     var name: String
     var source: String
     var page: Page?
