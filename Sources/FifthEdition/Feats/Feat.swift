@@ -16,9 +16,6 @@ import MemberwiseInit
 /// collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Feat: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .feat
-
     // MARK: Name
 
     /// Name of the feat.
@@ -167,7 +164,10 @@ public struct Feat: Equatable, Hashable, Sendable {
     public var hasFluffImages: Bool = false
 }
 
-extension Feat: PublishedContent {}
+extension Feat: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .feat
+}
 
 public extension Feat {
     /// Whether a character can choose a feat more than once.

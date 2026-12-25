@@ -15,9 +15,6 @@ public extension ItemType {
     /// iterating the ``BaseItems/type`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
-        /// Kind of content that this is.
-        public static let entity: Entity = .itemType
-
         // MARK: Name
 
         /// Name of the type of item.
@@ -61,4 +58,7 @@ public extension ItemType {
     }
 }
 
-extension ItemType.Rules: PublishedContent {}
+extension ItemType.Rules: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .itemType
+}

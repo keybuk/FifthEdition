@@ -13,9 +13,6 @@ public extension Vehicle {
     /// A spelljammer has a magical chair, called a spelljamming helm, that moves it. Its crew operate its weapons.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Spelljammer: Equatable, Hashable, Sendable {
-        /// Kind of content that this is.
-        public static let entity: Entity = .vehicle
-
         // MARK: Name
 
         /// Name of the spelljammer.
@@ -106,4 +103,7 @@ public extension Vehicle {
     }
 }
 
-extension Vehicle.Spelljammer: PublishedContent {}
+extension Vehicle.Spelljammer: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .vehicle
+}

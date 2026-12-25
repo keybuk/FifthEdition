@@ -14,9 +14,6 @@
 /// The collection of vehicles in the 5etools data is obtained by parsing ``Vehicles`` and iterating the
 /// ``Vehicles/vehicle`` collection.
 public enum Vehicle: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .vehicle
-
     /// Vehicle that is described as a creature.
     ///
     /// - Parameters:
@@ -54,6 +51,9 @@ public enum Vehicle: Equatable, Hashable, Sendable {
 }
 
 extension Vehicle: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .vehicle
+
     /// Content of the case, whose properties are those of the vehicle.
     private var content: any PublishedContent {
         get {

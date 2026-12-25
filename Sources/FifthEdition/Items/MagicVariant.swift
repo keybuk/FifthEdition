@@ -17,9 +17,6 @@ import MemberwiseInit
 /// ``MagicVariants/variant`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct MagicVariant: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .magicVariant
-
     // MARK: Source
 
     /// Variant that this is a copy of.
@@ -90,6 +87,9 @@ public struct MagicVariant: Equatable, Hashable, Sendable {
 }
 
 extension MagicVariant: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .magicVariant
+
     /// Edition of the rules the variant belongs to.
     public var edition: Edition {
         get { inherited.edition }

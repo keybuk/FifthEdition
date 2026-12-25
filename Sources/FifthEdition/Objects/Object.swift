@@ -16,9 +16,6 @@ import MemberwiseInit
 /// ``Objects/object`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Object: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .object
-
     // MARK: Name
 
     /// Name of the object.
@@ -123,4 +120,7 @@ public struct Object: Equatable, Hashable, Sendable {
     public var hasFluffImages: Bool = false
 }
 
-extension Object: PublishedContent {}
+extension Object: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .object
+}

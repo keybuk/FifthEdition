@@ -15,9 +15,6 @@ public extension Condition {
     /// iterating the ``ConditionsAndDiseases/condition`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
-        /// Kind of content that this is.
-        public static let entity: Entity = .condition
-
         // MARK: Name
 
         /// Name of the condition.
@@ -72,4 +69,7 @@ public extension Condition {
     }
 }
 
-extension Condition.Rules: PublishedContent {}
+extension Condition.Rules: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .condition
+}

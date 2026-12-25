@@ -15,9 +15,6 @@ public extension Language {
     /// the ``Languages/language`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
-        /// Kind of content that this is.
-        public static let entity: Entity = .language
-
         // MARK: Name
 
         /// Name of the language.
@@ -99,7 +96,10 @@ public extension Language {
     }
 }
 
-extension Language.Rules: PublishedContent {}
+extension Language.Rules: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .language
+}
 
 public extension Language.Rules {
     /// Names of the dialects of the language, in the order that they are displayed.

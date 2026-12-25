@@ -15,9 +15,6 @@ public extension ItemMastery {
     /// iterating the ``BaseItems/mastery`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
-        /// Kind of content that this is.
-        public static let entity: Entity = .itemMastery
-
         // MARK: Name
 
         /// Name of the mastery property.
@@ -53,4 +50,7 @@ public extension ItemMastery {
     }
 }
 
-extension ItemMastery.Rules: PublishedContent {}
+extension ItemMastery.Rules: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .itemMastery
+}

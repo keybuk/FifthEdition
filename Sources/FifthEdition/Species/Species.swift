@@ -17,9 +17,6 @@ import MemberwiseInit
 /// ``Taxonomy/species`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Species: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .species
-
     // MARK: Name
 
     /// Name of the species.
@@ -177,7 +174,10 @@ public struct Species: Equatable, Hashable, Sendable {
     public var hasFluffImages: Bool = false
 }
 
-extension Species: PublishedContent {}
+extension Species: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .species
+}
 
 public extension Species {
     /// How long members of a species live, in years.

@@ -15,9 +15,6 @@ import MemberwiseInit
 /// iterating the ``Bestiary/creature`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Creature: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .creature
-
     // MARK: Name
 
     /// Name of the creature.
@@ -832,4 +829,9 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     /// Whether images are available for the creature.
     public var hasFluffImages: Bool = false
+}
+
+extension Creature: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .creature
 }

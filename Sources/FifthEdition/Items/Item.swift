@@ -14,9 +14,6 @@ import MemberwiseInit
 /// collection. Groups of items, such as the kinds of ioun stone, are in ``Items/group``.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Item: Equatable, Hashable, Sendable {
-    /// Kind of content that this is.
-    public static let entity: Entity = .item
-
     // MARK: Name
 
     /// Name of the item.
@@ -240,6 +237,9 @@ public struct Item: Equatable, Hashable, Sendable {
 }
 
 extension Item: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .item
+
     /// Edition of the rules the item belongs to.
     ///
     /// Unless it is set, the edition is inferred. An item that has been reprinted belongs to the ``Edition/legacy``
