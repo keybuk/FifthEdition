@@ -7,7 +7,10 @@
 
 import MemberwiseInit
 
-/// Alternative artwork for a token, taken from the token of other content.
+/// Alternative artwork for a token.
+///
+/// The artwork is the token of the content with the same ``name`` and ``source``. Homebrew may give it as the
+/// ``token`` of a creature or as an image in ``tokenHref`` instead, and then need not name it.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct ArtItem: Codable, Equatable, Hashable, Sendable {
     /// Tag describing the artwork of a token.
@@ -16,11 +19,11 @@ public struct ArtItem: Codable, Equatable, Hashable, Sendable {
         case topDown
     }
 
-    /// Name of the content whose token is used.
-    public var name: String
+    /// Name of the artwork, which is also that of the content whose token is used when nothing else gives the image.
+    public var name: String?
 
-    /// Source book of the content whose token is used.
-    public var source: String
+    /// Source book of the artwork, or of the content whose token is used.
+    public var source: String?
 
     /// Page in the source book.
     public var page: Page?
@@ -33,6 +36,23 @@ public struct ArtItem: Codable, Equatable, Hashable, Sendable {
 
     /// Tags describing the artwork of the token.
     public var tokenTags: Set<TokenTag>?
+
+    // TODO: brew tokenUrl.
+
+    /// Creature whose token image is used.
+    ///
+    /// For homebrew use only.
+    public var token: CreatureToken?
+
+    /// Token image, as a path or URL.
+    ///
+    /// For homebrew use only.
+    public var tokenHref: MediaHref?
+
+    /// Scale applied to token in Foundry.
+    ///
+    /// For homebrew use only.
+    public var foundryTokenScale: Float?
 }
 
 /// Creature whose token image is used by another creature.
