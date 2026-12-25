@@ -62,29 +62,13 @@ struct VersionElementTests {
     }
 
     @Test
-    func `Element fills its placeholders`() throws {
-        let versions = try Self.decode(#"""
-        {"_versions": [{
-            "_abstract": {"name": "Dragonborn ({{color}})"},
-            "_implementations": [{"_variables": {"color": "Black", "damageType": "Acid"}}]
-        }]}
-        """#)
-        let element = try #require(versions.elements.first)
-        #expect(element.filling("{{color}} breathes {{damageType}}, not {{other}}.")
-            == "Black breathes Acid, not {{other}}.")
-
-        let text = try element.textChanges().reduce("{{color}} breathes {{damageType}}.") { try $0.applying($1) }
-        #expect(text == "Black breathes Acid.")
-    }
-
-    @Test
     func `Variable that is a list fills nothing`() throws {
         let versions = try Self.decode(#"""
         {"_versions": [{
-            "_abstract": {"name": "Dragonborn (Chromatic; {{color}})"},
+            "_abstract": {"name": "Dragonborn (Chromatic; {{color}} {{resist}})"},
             "_implementations": [{"_variables": {"color": "Black", "resist": ["acid"]}}]
         }]}
         """#)
-        #expect(versions.elements.map(\.variables) == [["color": "Black"]])
+        #expect(versions.uids == [UID("Dragonborn (Chromatic; Black {{resist}})", source: "HB")])
     }
 }

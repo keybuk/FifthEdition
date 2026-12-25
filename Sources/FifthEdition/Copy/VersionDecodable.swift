@@ -19,11 +19,6 @@ protocol VersionDecodable: CopyDecodable where PreservableProperty == PrintingPr
     /// Content that this is a version of, or `nil` when it is not a version.
     var versionOf: UID? { get set }
 
-    /// Makes a change to all of the text of the content.
-    /// - Parameter change: Change to make.
-    /// - Throws: ``CopyError`` when the change can't be made.
-    mutating func change(_ change: TextChange) throws(CopyError)
-
     /// Removes a source from the others that the content comes from, and those that add to or reference it.
     /// - Parameter source: Source to remove.
     mutating func removeSource(_ source: String)
@@ -59,20 +54,7 @@ extension VersionDecodable {
             changes: copyContainer,
             applying: templates,
         )
-        name = element.filling(name)
         versionOf = parent.uid
-
-        // The changes add text with placeholders, which the content of the parent has none of.
-        do {
-            for change in try element.textChanges() {
-                try self.change(change)
-            }
-        } catch {
-            throw DecodingError.dataCorrupted(DecodingError.Context(
-                codingPath: copyContainer.codingPath,
-                debugDescription: "Cannot fill variables: \(error)",
-            ))
-        }
     }
 
     /// Decodes the versions of the content, once it is complete.

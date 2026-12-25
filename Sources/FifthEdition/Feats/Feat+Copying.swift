@@ -79,13 +79,6 @@ extension Feat: CopyDecodable {
 }
 
 extension Feat: VersionDecodable {
-    /// Makes a change to all of the text of the content.
-    /// - Parameter change: Change to make.
-    /// - Throws: ``CopyError`` when the change can't be made.
-    mutating func change(_ change: TextChange) throws(CopyError) {
-        entries = try entries.applying(each: change)
-    }
-
     /// Removes a source from the others that the content comes from, and those that add to or reference it.
     /// - Parameter source: Source to remove.
     mutating func removeSource(_ source: String) {

@@ -29,7 +29,6 @@ extension Creature {
     /// - Throws: `DecodingError` when the data is not valid, the version applies templates, or it can't make a change.
     init(from element: VersionElement, versionOf parent: Creature) throws {
         try self.init(from: element.decoder)
-        name = element.filling(name)
 
         // A version's _mod, _preserve and _templates are those of a copy, written beside its other keys.
         let container = try element.decoder.container(keyedBy: CodingKeys.self)
@@ -55,12 +54,9 @@ extension Creature {
         }
         versionOf = parent.uid
 
-        // Then makes its changes, with the placeholders in the items they add filled.
-        var change = try copyContainer.decodeIfPresent(Change.self, forKey: .change) ?? Change()
+        // Then makes its changes.
+        let change = try copyContainer.decodeIfPresent(Change.self, forKey: .change) ?? Change()
         do {
-            for textChange in try element.textChanges() {
-                change = try change.applying(textChange)
-            }
             try apply(change)
         } catch {
             throw DecodingError.dataCorruptedError(forKey: .change,
