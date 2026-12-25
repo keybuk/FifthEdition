@@ -14,7 +14,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Alignments
 
-    /// Appends a formatted ``FifthEdition/Creature/Alignment``.
+    /// Appends a formatted `Creature.Alignment`.
     ///
     /// - Parameters:
     ///   - alignment: Value to format.
@@ -29,7 +29,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(alignment, format: .alignment(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Alignment``, formatted using the specified style.
+    /// Appends a `Creature.Alignment`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - alignment: Value to format.
@@ -46,7 +46,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(alignment)))
     }
 
-    /// Appends a formatted ``FifthEdition/Creature/Alignments``.
+    /// Appends a formatted `Creature.Alignments`.
     ///
     /// - Parameters:
     ///   - alignments: Value to format.
@@ -61,7 +61,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(alignments, format: .alignments(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Alignments``, formatted using the specified style.
+    /// Appends a `Creature.Alignments`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - alignments: Value to format.
@@ -79,7 +79,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Challenge
 
-    /// Appends a formatted ``FifthEdition/Creature/Challenge``.
+    /// Appends a formatted `Creature.Challenge`.
     ///
     /// - Parameters:
     ///   - challenge: Value to format.
@@ -94,7 +94,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(challenge, format: .challenge(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Challenge``, formatted using the specified style.
+    /// Appends a `Creature.Challenge`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - challenge: Value to format.
@@ -111,7 +111,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(challenge)))
     }
 
-    /// Appends a formatted ``FifthEdition/Creature/Challenge/Encounter``.
+    /// Appends a formatted `Creature.Challenge.Encounter`.
     ///
     /// - Parameters:
     ///   - encounter: Value to format.
@@ -126,7 +126,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(encounter, format: .challengeEncounter(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Challenge/Encounter``, formatted using the specified style.
+    /// Appends a `Creature.Challenge.Encounter`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - encounter: Value to format.
@@ -144,7 +144,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Languages
 
-    /// Appends a formatted ``FifthEdition/Creature/Languages``.
+    /// Appends a formatted `Creature.Languages`.
     ///
     /// - Parameters:
     ///   - languages: Value to format.
@@ -159,7 +159,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(languages, format: .languages(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Languages``, formatted using the specified style.
+    /// Appends a `Creature.Languages`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - languages: Value to format.
@@ -178,7 +178,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Resources
 
-    /// Appends a formatted ``FifthEdition/Creature/Resources``.
+    /// Appends a formatted `Creature.Resources`.
     ///
     /// - Parameters:
     ///   - resources: Value to format.
@@ -193,7 +193,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(resources, format: .resources, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Resources``, formatted using the specified style.
+    /// Appends a `Creature.Resources`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - resources: Value to format.
@@ -212,7 +212,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: SavingThrows
 
-    /// Appends a formatted ``FifthEdition/Creature/SavingThrows``.
+    /// Appends a formatted `Creature.SavingThrows`.
     ///
     /// - Parameters:
     ///   - savingThrows: Value to format.
@@ -227,7 +227,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(savingThrows, format: .savingThrows(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/SavingThrows``, formatted using the specified style.
+    /// Appends a `Creature.SavingThrows`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - savingThrows: Value to format.
@@ -245,7 +245,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: SenseRange
 
-    /// Appends a formatted ``FifthEdition/SenseRange``.
+    /// Appends a formatted `SenseRange`.
     ///
     /// - Parameters:
     ///   - sense: Value to format.
@@ -260,7 +260,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(sense, format: .senseRange(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/SenseRange``, formatted using the specified style.
+    /// Appends a `SenseRange`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - sense: Value to format.
@@ -277,7 +277,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(sense)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/SenseRange`` values.
+    /// Appends a formatted collection of `SenseRange` values.
     ///
     /// - Parameters:
     ///   - senses: Value to format.
@@ -294,7 +294,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(senses, format: .senseRanges(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/SenseRange`` values, formatted using the specified style.
+    /// Appends a collection of `SenseRange` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - senses: Value to format.
@@ -313,7 +313,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Sizes
 
-    /// Appends a formatted ``FifthEdition/Sizes``.
+    /// Appends a formatted `Sizes`.
     ///
     /// - Parameters:
     ///   - sizes: Value to format.
@@ -328,7 +328,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(sizes, format: .sizes(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Sizes``, formatted using the specified style.
+    /// Appends a `Sizes`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - sizes: Value to format.
@@ -347,7 +347,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Skills
 
-    /// Appends a formatted ``FifthEdition/Creature/Skills``.
+    /// Appends a formatted `Creature.Skills`.
     ///
     /// - Parameters:
     ///   - skills: Value to format.
@@ -362,7 +362,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(skills, format: .skills(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Skills``, formatted using the specified style.
+    /// Appends a `Creature.Skills`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - skills: Value to format.
@@ -381,7 +381,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Speeds
 
-    /// Appends a formatted ``FifthEdition/Speeds``.
+    /// Appends a formatted `Speeds`.
     ///
     /// - Parameters:
     ///   - speeds: Value to format.
@@ -396,7 +396,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(speeds, format: .speeds(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Speeds``, formatted using the specified style.
+    /// Appends a `Speeds`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - speeds: Value to format.
@@ -415,7 +415,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Types
 
-    /// Appends a formatted ``FifthEdition/CreatureTypes``.
+    /// Appends a formatted `CreatureTypes`.
     ///
     /// - Parameters:
     ///   - types: Value to format.
@@ -430,7 +430,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(types, format: .creatureTypes(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/CreatureTypes``, formatted using the specified style.
+    /// Appends a `CreatureTypes`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - types: Value to format.
@@ -447,7 +447,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(types)))
     }
 
-    /// Appends a formatted ``FifthEdition/Creature/Sidekick``.
+    /// Appends a formatted `Creature.Sidekick`.
     ///
     /// - Parameters:
     ///   - sidekick: Value to format.
@@ -462,7 +462,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(sidekick, format: .sidekick(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Sidekick``, formatted using the specified style.
+    /// Appends a `Creature.Sidekick`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - sidekick: Value to format.
@@ -481,7 +481,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Tools
 
-    /// Appends a formatted ``FifthEdition/Creature/Tools``.
+    /// Appends a formatted `Creature.Tools`.
     ///
     /// - Parameters:
     ///   - tools: Value to format.
@@ -496,7 +496,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(tools, format: .tools(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Creature/Tools``, formatted using the specified style.
+    /// Appends a `Creature.Tools`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - tools: Value to format.

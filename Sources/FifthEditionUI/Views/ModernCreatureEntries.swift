@@ -43,7 +43,7 @@ public struct ModernCreatureEntries: View {
     ///
     /// - Parameters:
     ///   - creature: Creature to display.
-    ///   - legendaryGroup: Legendary group that the creature refers to with ``FifthEdition/Creature/legendaryGroup``,
+    ///   - legendaryGroup: Legendary group that the creature refers to with `Creature.legendaryGroup`,
     ///     or `nil` to display none.
     public init(creature: Creature, legendaryGroup: LegendaryGroup? = nil) {
         self.creature = creature

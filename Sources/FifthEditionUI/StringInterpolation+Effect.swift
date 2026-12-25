@@ -14,7 +14,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: ActivationTime
 
-    /// Appends a formatted ``FifthEdition/ActivationTime``.
+    /// Appends a formatted `ActivationTime`.
     ///
     /// - Parameters:
     ///   - activationTime: Value to format.
@@ -29,7 +29,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(activationTime, format: .activationTime(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/ActivationTime``, formatted using the specified style.
+    /// Appends a `ActivationTime`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - activationTime: Value to format.
@@ -46,7 +46,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(activationTime)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/ActivationTime`` values.
+    /// Appends a formatted collection of `ActivationTime` values.
     ///
     /// - Parameters:
     ///   - activationTimes: Value to format.
@@ -63,7 +63,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(activationTimes, format: .activationTimes(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/ActivationTime`` values, formatted using the specified style.
+    /// Appends a collection of `ActivationTime` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - activationTimes: Value to format.
@@ -84,7 +84,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: EffectDistance
 
-    /// Appends a formatted ``FifthEdition/EffectDistance``.
+    /// Appends a formatted `EffectDistance`.
     ///
     /// - Parameters:
     ///   - effectDistance: Value to format.
@@ -99,7 +99,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(effectDistance, format: .effectDistance(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/EffectDistance``, formatted using the specified style.
+    /// Appends a `EffectDistance`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - effectDistance: Value to format.
@@ -118,7 +118,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: EffectDuration
 
-    /// Appends a formatted ``FifthEdition/EffectDuration``.
+    /// Appends a formatted `EffectDuration`.
     ///
     /// - Parameters:
     ///   - effectDuration: Value to format.
@@ -133,7 +133,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(effectDuration, format: .effectDuration, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/EffectDuration``, formatted using the specified style.
+    /// Appends a `EffectDuration`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - effectDuration: Value to format.
@@ -150,7 +150,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(effectDuration)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/EffectDuration`` values.
+    /// Appends a formatted collection of `EffectDuration` values.
     ///
     /// - Parameters:
     ///   - effectDurations: Value to format.
@@ -167,7 +167,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(effectDurations, format: .effectDurations(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/EffectDuration`` values, formatted using the specified style.
+    /// Appends a collection of `EffectDuration` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - effectDurations: Value to format.
@@ -188,7 +188,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: EffectRange
 
-    /// Appends a formatted ``FifthEdition/EffectRange``.
+    /// Appends a formatted `EffectRange`.
     ///
     /// - Parameters:
     ///   - effectRange: Value to format.
@@ -203,7 +203,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(effectRange, format: .effectRange(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/EffectRange``, formatted using the specified style.
+    /// Appends a `EffectRange`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - effectRange: Value to format.

@@ -17,12 +17,12 @@ public struct CreatureTypes: Equatable, Hashable, Sendable {
     @Init(label: "_")
     public var types: Set<CreatureType>
 
-    /// Tags accompanying ``type``.
+    /// Tags accompanying ``types``.
     public var tags: Set<Tag> = []
 
-    /// Human-readable text to append to ``type``.
+    /// Human-readable text to append to ``types``.
     ///
-    /// Typically used to provide human-readable text for choosing between multiple types in ``type``.
+    /// Typically used to provide human-readable text for choosing between multiple types in ``types``.
     public var note: String?
 
     /// Size of the individual creatures that make up a swarm.
@@ -40,8 +40,8 @@ public struct CreatureTypes: Equatable, Hashable, Sendable {
     /// Initialize a creature's type.
     /// - Parameters:
     ///   - type: The creature's type.
-    ///   - tags: Tags accompanying ``type``.
-    ///   - note: Human-readable text to append to ``type``.
+    ///   - tags: Tags accompanying ``types``.
+    ///   - note: Human-readable text to append to ``types``.
     ///   - swarmSize: Size of the individual creatures that make up a swarm.
     ///   - isHidden: Whether ``types`` should be hidden.
     ///   - typeNote: Note about the type.

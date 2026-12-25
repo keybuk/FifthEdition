@@ -21,7 +21,7 @@ import SwiftUI
 /// .tint(.statBlock)
 /// ```
 ///
-/// The rules are given by ``FifthEdition/BaseItems``, without which only what the item itself says is displayed:
+/// The rules are given by `BaseItems`, without which only what the item itself says is displayed:
 /// ```swift
 /// ItemEntries(item: item, baseItems: baseItems)
 /// ```

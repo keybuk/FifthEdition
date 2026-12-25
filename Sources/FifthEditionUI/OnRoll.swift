@@ -45,7 +45,7 @@ public extension View {
     ///
     /// ``DefaultMarkupStyle`` gives the text of each roll a link, such as the bonus of an attack or the dice of its
     /// damage, which this modifier responds to. Links to anything else open as they would without the modifier,
-    /// so it can be used along with ``SwiftUICore/View/onOpenReference(perform:)``.
+    /// so it can be used along with ``SwiftUICore/View/onOpenReference(perform:)-(_)->_``.
     /// ```swift
     /// CreatureEntries(creature: creature)
     ///     .onRoll { roll in

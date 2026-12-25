@@ -220,13 +220,13 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Hit Points.
     ///
     /// Hit Points represent durability and the will to live, usually provided as a ``Dice`` formula given in
-    /// the associated value of ``HitPoints/hp(_:given:)``. The `given` associated value is `nil` if the creature's hit
-    /// points matches the ``Dice/average``, otherwise provides the actual hit points value.
+    /// the associated value of ``HitPoints/hp(_:given:isTemporary:)``. The `given` associated value is `nil` if the
+    /// creature's hit points matches the ``Dice/average``, otherwise provides the actual hit points value.
     ///
     /// In the event the formula is not parseable, the average and formula are given in the associated values of
-    /// ``HitPoints/other(_:formula:)``.
+    /// ``HitPoints/other(_:formula:isTemporary:)``.
     ///
-    /// Special rules are given as human-readable text in the associated value of ``HitPoints/special(_:)``.
+    /// Special rules are given as human-readable text in the associated value of ``HitPoints/special(_:isTemporary:)``.
     ///
     /// For convenience, ``HitPoints`` values may be specified as string literals:
     /// ```swift

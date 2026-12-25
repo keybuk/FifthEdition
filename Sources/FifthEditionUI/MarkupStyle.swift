@@ -57,7 +57,7 @@ public protocol MarkupStyle: Sendable {
 /// | `roll` | Link that holds the roll, unless the run has a link or a reference already. |
 /// | `textStyle` | See the table that follows. |
 ///
-/// For each ``FifthEdition/MarkupTextStyle`` in the `textStyle` attribute:
+/// For each `MarkupTextStyle` in the `textStyle` attribute:
 ///
 /// | Text style | Formatting applied |
 /// | --- | --- |
@@ -76,8 +76,8 @@ public protocol MarkupStyle: Sendable {
 /// Every other attribute is left as it is and has no formatting, including the `font` attribute, the remaining
 /// text styles such as capitalize, comic, and the Dungeons & Dragons fonts.
 ///
-/// A tap on the link of a reference performs the action set with ``SwiftUICore/View/onOpenReference(perform:)``,
-/// and a tap on the link of a roll performs the action set with ``SwiftUICore/View/onRoll(perform:)``.
+/// A tap on the link of a reference performs the action set with ``SwiftUICore/View/onOpenReference(perform:)-(_)->_``,
+/// and a tap on the link of a roll performs the action set with ``SwiftUICore/View/onRoll(perform:)-(_)->_``.
 public struct DefaultMarkupStyle {
     /// Creates the default markup style.
     public init() {}

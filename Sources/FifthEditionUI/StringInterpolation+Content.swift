@@ -14,7 +14,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: AbilityScoreIncrease
 
-    /// Appends a formatted ``FifthEdition/AbilityScoreIncrease``.
+    /// Appends a formatted `AbilityScoreIncrease`.
     ///
     /// - Parameters:
     ///   - abilityScoreIncrease: Value to format.
@@ -29,7 +29,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(abilityScoreIncrease, format: .abilityScoreIncrease(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/AbilityScoreIncrease``, formatted using the specified style.
+    /// Appends a `AbilityScoreIncrease`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - abilityScoreIncrease: Value to format.
@@ -46,7 +46,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(abilityScoreIncrease)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/AbilityScoreIncrease`` values.
+    /// Appends a formatted collection of `AbilityScoreIncrease` values.
     ///
     /// - Parameters:
     ///   - abilityScoreIncreases: Values to format.
@@ -63,7 +63,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(abilityScoreIncreases, format: .abilityScoreIncreases(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/AbilityScoreIncrease`` values, formatted using the specified style.
+    /// Appends a collection of `AbilityScoreIncrease` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - abilityScoreIncreases: Values to format.
@@ -84,7 +84,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: FeatCategory
 
-    /// Appends a formatted ``FifthEdition/FeatCategory``.
+    /// Appends a formatted `FeatCategory`.
     ///
     /// - Parameters:
     ///   - featCategory: Value to format.
@@ -99,7 +99,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(featCategory, format: .featCategory(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/FeatCategory``, formatted using the specified style.
+    /// Appends a `FeatCategory`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - featCategory: Value to format.
@@ -118,7 +118,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Prerequisite
 
-    /// Appends a formatted ``FifthEdition/Prerequisite``.
+    /// Appends a formatted `Prerequisite`.
     ///
     /// - Parameters:
     ///   - prerequisite: Value to format.
@@ -133,7 +133,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(prerequisite, format: .prerequisite(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Prerequisite``, formatted using the specified style.
+    /// Appends a `Prerequisite`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - prerequisite: Value to format.
@@ -150,7 +150,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(prerequisite)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/Prerequisite`` values.
+    /// Appends a formatted collection of `Prerequisite` values.
     ///
     /// - Parameters:
     ///   - prerequisites: Values to format.
@@ -167,7 +167,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(prerequisites, format: .prerequisites(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/Prerequisite`` values, formatted using the specified style.
+    /// Appends a collection of `Prerequisite` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - prerequisites: Values to format.
