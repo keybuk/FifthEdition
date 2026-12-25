@@ -21,8 +21,9 @@
 /// }
 /// ```
 ///
-/// This leaves out some copies from containers of content that may be a ``Copy``, such as ``Bestiary``. See
-/// <doc:Parsing> for how to resolve them, and for the versions and variants of content.
+/// This leaves out some copies from containers of content that may be a ``Copy``, such as ``Bestiary``. Those conform
+/// to ``CopyableContentContainer``, which can resolve them. See <doc:Parsing> for more, including the versions and
+/// variants of content.
 public protocol ContentContainer: Sendable {
     /// Collections of content in the container.
     static var collections: [ContentCollection<Self>] { get }

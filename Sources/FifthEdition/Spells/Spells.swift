@@ -29,7 +29,7 @@ import MemberwiseInit
 ///         let spells = try decoder.decode(
 ///             Spells.self,
 ///             from: spellsData,
-///             configuration: CopyDecodingConfiguration(),
+///             configuration: Spells.emptyConfiguration,
 ///         )
 ///
 ///         // ...
@@ -75,4 +75,18 @@ extension Spells: ContentContainer {
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .indexed(indexPath: jsonIndexPath, basePath: jsonBasePath)
+}
+
+extension Spells: CopyableContentContainer {
+    /// Configuration that holds no parents or templates.
+    public static let emptyConfiguration = CopyDecodingConfiguration<Spell>()
+
+    /// Adds the content of the container, including versions, to the parents that a configuration holds.
+    ///
+    /// The configuration keeps any parent that it already holds with the same identity.
+    ///
+    /// - Parameter configuration: Configuration to add to.
+    public func addParents(to configuration: inout CopyDecodingConfiguration<Spell>) {
+        configuration.addParents(spell)
+    }
 }

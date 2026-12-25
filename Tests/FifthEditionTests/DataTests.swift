@@ -84,6 +84,16 @@ struct DataTests {
         Vehicles.self,
     ]
 
+    /// Containers that hold copies, and need no templates to resolve them.
+    static let copyableContainers: [any CopyableContentContainer.Type] = [
+        Backgrounds.self,
+        Feats.self,
+        Items.self,
+        MagicVariants.self,
+        Spells.self,
+        Taxonomy.self,
+    ]
+
     /// Creature keys present in the data that ``Creature`` is known not to handle yet.
     ///
     /// Remove a key from here when implementing it.
@@ -102,6 +112,38 @@ struct DataTests {
         case let .shared(path):
             return [directory.appending(path: path)]
         }
+    }
+
+    /// Decodes a container from each of its data files, resolving copies with the content of the others.
+    ///
+    /// Each file is decoded with the content of those decoded so far, and tried again after the rest when it needs
+    /// more.
+    static func decodeResolvingCopies<Container: CopyableContentContainer>(
+        _: Container.Type,
+        configuration: Container.DecodingConfiguration = Container.emptyConfiguration,
+    ) throws -> [URL: Container] {
+        var configuration = configuration
+        var containers: [URL: Container] = [:]
+        var pending = try urls(at: Container.location)
+        while !pending.isEmpty {
+            var unresolved: [URL] = []
+            for url in pending {
+                do {
+                    let container = try JSONDecoder().decode(
+                        Container.self,
+                        from: Data(contentsOf: url),
+                        configuration: configuration,
+                    )
+                    container.addParents(to: &configuration)
+                    containers[url] = container
+                } catch is UnresolvedCopiesError {
+                    unresolved.append(url)
+                }
+            }
+            try #require(unresolved.count < pending.count, "Copies in \(unresolved) are never resolved")
+            pending = unresolved
+        }
+        return containers
     }
 
     /// Returns the keys used by objects in the array at `arrayKey` of the file, that have no case in the coding keys.
@@ -205,6 +247,16 @@ struct DataTests {
             for collection in Container.collections {
                 #expect(containers.contains { !collection.content(of: $0).isEmpty }, "\(collection.entity)")
             }
+        }
+
+        try check(container)
+    }
+
+    @Test(arguments: DataTests.copyableContainers)
+    func `Every copy is resolved`(container: any CopyableContentContainer.Type) throws {
+        func check<Container: CopyableContentContainer>(_: Container.Type) throws {
+            let containers = try Self.decodeResolvingCopies(Container.self)
+            #expect(try containers.count == Self.urls(at: Container.location).count)
         }
 
         try check(container)
@@ -317,48 +369,28 @@ struct DataTests {
 
     @Test
     func `Resolve copies in every bestiary`() throws {
-        let bestiaryIndexURL = try #require(Self.bestiaryIndexURL)
-
-        // Decode each bestiary with every template, and the creatures of those decoded so far, retrying those that
-        // need more.
         let directory = try #require(Self.directory)
         let templates = try Self.decode(
             CreatureTemplates.self,
             at: directory.appending(path: CreatureTemplates.jsonPath),
         )
-        var configuration = CopyDecodingConfiguration<Creature>(
+        let bestiaries = try Self.decodeResolvingCopies(Bestiary.self, configuration: CopyDecodingConfiguration(
             templates: Dictionary(templates.template.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
-        )
-        var pending = Self.bestiaryPaths
-        while !pending.isEmpty {
-            var unresolved: [String] = []
-            for path in pending {
-                let url = bestiaryIndexURL.deletingLastPathComponent().appending(path: path)
-                let data = try Data(contentsOf: url)
-                do {
-                    let bestiary = try JSONDecoder().decode(Bestiary.self, from: data, configuration: configuration)
-                    for creature in bestiary.creature {
-                        configuration.parents[creature.uid] = creature
-                    }
+        ))
+        #expect(bestiaries.count == Self.bestiaryPaths.count)
 
-                    // Every creature is resolved, none left out, and followed by its versions, each with an identity of
-                    // its own.
-                    let json = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
-                    let objects = json["monster"] as? [[String: Any]] ?? []
-                    let versionCount = objects.reduce(0) { count, object in
-                        let versions = object["_versions"] as? [[String: Any]] ?? []
-                        let variants = object["variant"] as? [[String: Any]] ?? []
-                        return versions.reduce(count) { $0 + (($1["_implementations"] as? [Any])?.count ?? 1) }
-                            + variants.count { $0["_version"] != nil }
-                    }
-                    #expect(bestiary.creature.count == objects.count + versionCount, "\(path)")
-                    #expect(Set(bestiary.creature.map(\.uid)).count == bestiary.creature.count, "\(path)")
-                } catch is UnresolvedCopiesError {
-                    unresolved.append(path)
-                }
+        // Every creature is resolved, none left out, and followed by its versions, each with an identity of its own.
+        for (url, bestiary) in bestiaries {
+            let json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+            let objects = json["monster"] as? [[String: Any]] ?? []
+            let versionCount = objects.reduce(0) { count, object in
+                let versions = object["_versions"] as? [[String: Any]] ?? []
+                let variants = object["variant"] as? [[String: Any]] ?? []
+                return versions.reduce(count) { $0 + (($1["_implementations"] as? [Any])?.count ?? 1) }
+                    + variants.count { $0["_version"] != nil }
             }
-            try #require(unresolved.count < pending.count, "Copies in \(unresolved) are never resolved")
-            pending = unresolved
+            #expect(bestiary.creature.count == objects.count + versionCount, "\(url.lastPathComponent)")
+            #expect(Set(bestiary.creature.map(\.uid)).count == bestiary.creature.count, "\(url.lastPathComponent)")
         }
     }
 

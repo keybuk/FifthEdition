@@ -21,7 +21,7 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = Items.location {
 ///     let itemsData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let items = try decoder.decode(Items.self, from: itemsData, configuration: Items.DecodingConfiguration())
+///     let items = try decoder.decode(Items.self, from: itemsData, configuration: Items.emptyConfiguration)
 ///
 ///     // ...
 /// }
@@ -56,4 +56,19 @@ extension Items: ContentContainer {
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)
+}
+
+extension Items: CopyableContentContainer {
+    /// Configuration that holds no parents or templates.
+    public static let emptyConfiguration = DecodingConfiguration()
+
+    /// Adds the content of the container, including versions, to the parents that a configuration holds.
+    ///
+    /// The configuration keeps any parent that it already holds with the same identity.
+    ///
+    /// - Parameter configuration: Configuration to add to.
+    public func addParents(to configuration: inout DecodingConfiguration) {
+        configuration.item.addParents(item)
+        configuration.group.addParents(group)
+    }
 }

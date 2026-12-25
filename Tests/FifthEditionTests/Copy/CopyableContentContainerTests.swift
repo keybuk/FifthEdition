@@ -1,0 +1,85 @@
+//
+//  CopyableContentContainerTests.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/25/26.
+//
+
+import Foundation
+import Testing
+@testable import FifthEdition
+
+struct CopyableContentContainerTests {
+    /// Decodes a container, adding the content of others as its copies need them.
+    /// - Parameters:
+    ///   - type: Type of the container.
+    ///   - json: JSON of the container.
+    ///   - others: Containers of other files, by the source of their content.
+    /// - Returns: The decoded container.
+    /// - Throws: Any error from decoding, including ``UnresolvedCopiesError`` when no other container helps.
+    static func decode<Container: CopyableContentContainer>(
+        _: Container.Type,
+        from json: String,
+        others: [String: Container],
+    ) throws -> Container {
+        var configuration = Container.emptyConfiguration
+        var previousError: UnresolvedCopiesError?
+        while true {
+            do {
+                return try JSONDecoder().decode(Container.self, from: Data(json.utf8), configuration: configuration)
+            } catch let error as UnresolvedCopiesError where error != previousError {
+                previousError = error
+                for source in Set(error.sources.values.joined()) {
+                    others[source]?.addParents(to: &configuration)
+                }
+            }
+        }
+    }
+
+    static let itemsJson = #"""
+    {
+        "item": [{"name": "Shiv", "source": "HB", "_copy": {"name": "Dagger", "source": "PHB"}}],
+        "itemGroup": [{"name": "Shivs", "source": "HB", "_copy": {"name": "Daggers", "source": "DMG"}}]
+    }
+    """#
+
+    @Test
+    func `Copies of every kind are resolved from other containers`() throws {
+        let items = try Self.decode(Items.self, from: Self.itemsJson, others: [
+            "PHB": Items(item: [Item(name: "Dagger", source: "PHB", weight: .pounds(1))]),
+            "DMG": Items(group: [Item(name: "Daggers", source: "DMG", weight: .pounds(2))]),
+        ])
+        #expect(items.item.map(\.weight) == [.pounds(1)])
+        #expect(items.group.map(\.weight) == [.pounds(2)])
+    }
+
+    @Test
+    func `Parents that no container holds are listed`() {
+        #expect(throws: UnresolvedCopiesError([.itemGroup: ["Daggers|DMG"]])) {
+            try Self.decode(Items.self, from: Self.itemsJson, others: [
+                "PHB": Items(item: [Item(name: "Dagger", source: "PHB")]),
+            ])
+        }
+    }
+
+    @Test
+    func `Adding parents of a bestiary adds its creatures`() {
+        let goblin = Creature(name: "Goblin", source: "MM", passivePerception: .passive(9))
+        let orc = Creature(name: "Orc", source: "MM", passivePerception: .passive(10))
+
+        var configuration = Bestiary.emptyConfiguration
+        Bestiary([goblin, orc]).addParents(to: &configuration)
+        #expect(configuration.parents == [goblin.uid: goblin, orc.uid: orc])
+    }
+
+    @Test
+    func `Adding parents of a taxonomy keeps species and subspecies apart`() {
+        let species = Species(name: "Elf", source: "PHB")
+        let subspecies = Subspecies(name: "High", species: "Elf|PHB", source: "PHB")
+
+        var configuration = Taxonomy.emptyConfiguration
+        Taxonomy(species: [species], subspecies: [subspecies]).addParents(to: &configuration)
+        #expect(configuration.species.parents == [species.uid: species])
+        #expect(configuration.subspecies.parents == [subspecies.uid: subspecies])
+    }
+}

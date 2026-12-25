@@ -23,7 +23,7 @@ import MemberwiseInit
 ///     let magicVariants = try decoder.decode(
 ///         MagicVariants.self,
 ///         from: magicVariantsData,
-///         configuration: CopyDecodingConfiguration(),
+///         configuration: MagicVariants.emptyConfiguration,
 ///     )
 ///
 ///     // ...
@@ -64,4 +64,18 @@ extension MagicVariants: ContentContainer {
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)
+}
+
+extension MagicVariants: CopyableContentContainer {
+    /// Configuration that holds no parents or templates.
+    public static let emptyConfiguration = CopyDecodingConfiguration<MagicVariant>()
+
+    /// Adds the content of the container, including versions, to the parents that a configuration holds.
+    ///
+    /// The configuration keeps any parent that it already holds with the same identity.
+    ///
+    /// - Parameter configuration: Configuration to add to.
+    public func addParents(to configuration: inout CopyDecodingConfiguration<MagicVariant>) {
+        configuration.addParents(variant)
+    }
 }

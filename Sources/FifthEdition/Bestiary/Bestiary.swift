@@ -67,8 +67,8 @@ import MemberwiseInit
 /// } catch let error as UnresolvedCopiesError {
 ///     let sources = error.sources[.creature, default: []]
 ///     // Decode the bestiaries of the sources.
-///     for creature in otherBestiaries.flatMap(\.creature) {
-///         configuration.parents[creature.uid] = creature
+///     for otherBestiary in otherBestiaries {
+///         otherBestiary.addParents(to: &configuration)
 ///     }
 ///     bestiary = try decoder.decode(Bestiary.self, from: bestiaryData, configuration: configuration)
 /// }
@@ -105,4 +105,18 @@ extension Bestiary: ContentContainer {
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .indexed(indexPath: jsonIndexPath, basePath: jsonBasePath)
+}
+
+extension Bestiary: CopyableContentContainer {
+    /// Configuration that holds no parents or templates.
+    public static let emptyConfiguration = CopyDecodingConfiguration<Creature>()
+
+    /// Adds the content of the container, including versions, to the parents that a configuration holds.
+    ///
+    /// The configuration keeps any parent that it already holds with the same identity.
+    ///
+    /// - Parameter configuration: Configuration to add to.
+    public func addParents(to configuration: inout CopyDecodingConfiguration<Creature>) {
+        configuration.addParents(creature)
+    }
 }

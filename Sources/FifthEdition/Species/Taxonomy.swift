@@ -24,7 +24,7 @@ import MemberwiseInit
 ///     let taxonomy = try decoder.decode(
 ///         Taxonomy.self,
 ///         from: taxonomyData,
-///         configuration: Taxonomy.DecodingConfiguration(),
+///         configuration: Taxonomy.emptyConfiguration,
 ///     )
 ///
 ///     // ...
@@ -65,4 +65,19 @@ extension Taxonomy: ContentContainer {
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)
+}
+
+extension Taxonomy: CopyableContentContainer {
+    /// Configuration that holds no parents or templates.
+    public static let emptyConfiguration = DecodingConfiguration()
+
+    /// Adds the content of the container, including versions, to the parents that a configuration holds.
+    ///
+    /// The configuration keeps any parent that it already holds with the same identity.
+    ///
+    /// - Parameter configuration: Configuration to add to.
+    public func addParents(to configuration: inout DecodingConfiguration) {
+        configuration.species.addParents(species)
+        configuration.subspecies.addParents(subspecies)
+    }
 }
