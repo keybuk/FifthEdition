@@ -7,7 +7,7 @@
 
 import Foundation
 
-extension Homebrew: Codable {
+extension Homebrew: Encodable {
     enum CodingKeys: String, CodingKey {
         case meta = "_meta"
         // TODO: _test.
@@ -45,24 +45,6 @@ extension Homebrew: Codable {
         // TODO: spellList, deck, card, citation, facility, facilityFluff, encounterShape.
     }
 
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        meta = try container.decode(Meta.self, forKey: .meta)
-        adventure = try container.decodeIfPresent([Adventure].self, forKey: .adventure) ?? []
-        creature = try container.decodeIfPresent([Creature].self, forKey: .creature) ?? []
-        book = try container.decodeIfPresent([Book].self, forKey: .book) ?? []
-        spell = try container.decodeIfPresent([Spell].self, forKey: .spell) ?? []
-        action = try container.decodeIfPresent([Action.Rules].self, forKey: .action) ?? []
-        condition = try container.decodeIfPresent([Condition.Rules].self, forKey: .condition) ?? []
-        disease = try container.decodeIfPresent([Disease.Rules].self, forKey: .disease) ?? []
-        status = try container.decodeIfPresent([Status.Rules].self, forKey: .status) ?? []
-        language = try container.decodeIfPresent([Language.Rules].self, forKey: .language) ?? []
-        table = try container.decodeIfPresent([Table].self, forKey: .table) ?? []
-        rule = try container.decodeIfPresent([Rule].self, forKey: .rule) ?? []
-        skill = try container.decodeIfPresent([Skill.Rules].self, forKey: .skill) ?? []
-        sense = try container.decodeIfPresent([Sense.Rules].self, forKey: .sense) ?? []
-    }
-
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(meta, forKey: .meta)
@@ -79,6 +61,48 @@ extension Homebrew: Codable {
         try container.encodeIfPresent(!rule.isEmpty ? rule : nil, forKey: .rule)
         try container.encodeIfPresent(!skill.isEmpty ? skill : nil, forKey: .skill)
         try container.encodeIfPresent(!sense.isEmpty ? sense : nil, forKey: .sense)
+    }
+}
+
+extension Homebrew: CopyDecodableContainer {
+    /// Decodes a container, resolving copies with parents from the container and the configuration.
+    /// - Parameters:
+    ///   - decoder: Decoder to read data from.
+    ///   - configuration: Content from other files that may be copied, or `nil` to leave out the copies whose parents
+    ///     aren't in the container.
+    /// - Throws: ``UnresolvedCopiesError`` when `configuration` is not `nil` and lacks a parent or template, and
+    ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
+    init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        meta = try container.decode(Meta.self, forKey: .meta)
+        adventure = try container.decodeIfPresent([Adventure].self, forKey: .adventure) ?? []
+        let creatures = try container.decodeCreatures(forKey: .creature, configuration: configuration?.creature)
+        creature = creatures.creatures
+        book = try container.decodeIfPresent([Book].self, forKey: .book) ?? []
+        let spells = try container.decodeCopyElements(
+            Spell.self,
+            forKey: .spell,
+            configuration: configuration?.spell,
+        )
+        spell = spells.elements.map(\.content)
+        action = try container.decodeIfPresent([Action.Rules].self, forKey: .action) ?? []
+        condition = try container.decodeIfPresent([Condition.Rules].self, forKey: .condition) ?? []
+        disease = try container.decodeIfPresent([Disease.Rules].self, forKey: .disease) ?? []
+        status = try container.decodeIfPresent([Status.Rules].self, forKey: .status) ?? []
+        language = try container.decodeIfPresent([Language.Rules].self, forKey: .language) ?? []
+        table = try container.decodeIfPresent([Table].self, forKey: .table) ?? []
+        rule = try container.decodeIfPresent([Rule].self, forKey: .rule) ?? []
+        skill = try container.decodeIfPresent([Skill.Rules].self, forKey: .skill) ?? []
+        sense = try container.decodeIfPresent([Sense.Rules].self, forKey: .sense) ?? []
+
+        // List everything that is missing at once, whatever kind it is.
+        let unresolved = UnresolvedCopiesError(
+            creatures.unresolved.uids.union(spells.unresolved.uids),
+            templates: creatures.unresolved.templates,
+        )
+        if configuration != nil, unresolved != UnresolvedCopiesError() {
+            throw unresolved
+        }
     }
 }
 
