@@ -49,7 +49,7 @@ struct EntryImageSizeTests {
             width: 1200,
             height: 600,
             maxHeight: 100,
-            maxHeightUnits: "px",
+            maxHeightUnits: .pixels,
         ))
         #expect(size.size(within: CGSize(width: 400, height: 400)) == CGSize(width: 200, height: 100))
     }
@@ -62,8 +62,8 @@ struct EntryImageSizeTests {
             height: 600,
             maxWidth: 50,
             maxHeight: 50,
-            maxWidthUnits: "vw",
-            maxHeightUnits: "vh",
+            maxWidthUnits: .percent,
+            maxHeightUnits: .viewportHeight,
         ))
         #expect(size.size(within: CGSize(width: 400, height: 400)) == CGSize(width: 400, height: 200))
     }

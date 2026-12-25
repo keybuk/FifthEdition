@@ -71,8 +71,8 @@ struct EntryImageSize: Equatable, Sendable {
     ///   - pixels: Number of pixels.
     ///   - units: Units the number is in, which are pixels when `nil`.
     /// - Returns: `nil` if there is no such length, or it isn't in pixels.
-    private static func length(_ pixels: Int?, units: String? = nil) -> CGFloat? {
-        guard let pixels, pixels > 0, units == nil || units == "px" else { return nil }
+    private static func length(_ pixels: Int?, units: Entry.Image.Unit? = nil) -> CGFloat? {
+        guard let pixels, pixels > 0, units == nil || units == .pixels else { return nil }
 
         return CGFloat(pixels)
     }
