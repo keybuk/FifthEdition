@@ -211,6 +211,7 @@ public struct LegacyCreatureStats: View {
             Divider()
                 .background(.tint)
         }
+        .idealHeight()
     }
 }
 

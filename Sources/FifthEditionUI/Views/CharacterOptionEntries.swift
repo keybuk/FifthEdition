@@ -57,6 +57,7 @@ public struct CharacterOptionEntries: View {
             EntryView(option.entries)
                 .entryDepth(.inline)
         }
+        .idealHeight()
         .padding(.top, 8)
     }
 }

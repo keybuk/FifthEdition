@@ -68,6 +68,7 @@ public struct LegacyHazardStats: View {
                 .italic()
             }
         }
+        .idealHeight()
     }
 }
 

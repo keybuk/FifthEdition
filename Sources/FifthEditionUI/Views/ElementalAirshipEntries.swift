@@ -41,6 +41,7 @@ public struct ElementalAirshipEntries: View {
                 VehicleStationSection(title(of: station), station: station, edition: edition)
             }
         }
+        .idealHeight()
     }
 
     /// Returns the title of a station.

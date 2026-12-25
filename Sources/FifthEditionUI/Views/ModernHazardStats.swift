@@ -64,6 +64,7 @@ public struct ModernHazardStats: View {
                 .italic()
             }
         }
+        .idealHeight()
     }
 }
 

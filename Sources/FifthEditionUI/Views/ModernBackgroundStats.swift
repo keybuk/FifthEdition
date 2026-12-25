@@ -57,6 +57,7 @@ public struct ModernBackgroundStats: View {
                     .italic()
             }
         }
+        .idealHeight()
     }
 }
 

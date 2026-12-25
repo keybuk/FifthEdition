@@ -103,6 +103,7 @@ public struct LegacySpellStats: View {
 
             Stat("Duration:", "\(spell.duration, style: markupStyle, locale: locale)")
         }
+        .idealHeight()
     }
 }
 

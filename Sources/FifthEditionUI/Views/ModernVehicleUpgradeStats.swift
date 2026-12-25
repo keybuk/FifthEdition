@@ -57,6 +57,7 @@ public struct ModernVehicleUpgradeStats: View {
                 Stat("Cost:", "\(cost, style: markupStyle, locale: locale)")
             }
         }
+        .idealHeight()
     }
 }
 

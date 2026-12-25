@@ -100,6 +100,7 @@ public struct LegacyObjectStats: View {
                 Stat("Senses:", "\(object.senses, style: markupStyle, locale: locale)")
             }
         }
+        .idealHeight()
     }
 
     /// Size of the object, and its type when it is a creature as well.

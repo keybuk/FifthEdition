@@ -86,6 +86,7 @@ public struct ModernCreatureEntries: View {
                 EntryView(creature.footer)
             }
         }
+        .idealHeight()
         .entryDepth(.inline)
     }
 

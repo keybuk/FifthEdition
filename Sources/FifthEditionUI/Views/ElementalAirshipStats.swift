@@ -118,6 +118,7 @@ public struct ElementalAirshipStats: View {
                 }
             }
         }
+        .idealHeight()
     }
 
     /// How to capitalize the movement of the vehicle.

@@ -68,6 +68,7 @@ public struct LegacyOptionalFeatureStats: View {
                     .italic()
             }
         }
+        .idealHeight()
     }
 }
 

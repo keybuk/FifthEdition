@@ -110,6 +110,7 @@ public struct InfernalWarMachineStats: View {
                 )
             }
         }
+        .idealHeight()
     }
 
     /// How to capitalize the types of damage and conditions.

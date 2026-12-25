@@ -61,6 +61,7 @@ public struct ModernCharacterOptionStats: View {
                     .italic()
             }
         }
+        .idealHeight()
     }
 }
 

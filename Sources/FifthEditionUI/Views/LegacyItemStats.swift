@@ -91,6 +91,7 @@ public struct LegacyItemStats: View {
                 Stat("Dimensions:", "\(dimensions, style: markupStyle, locale: locale)")
             }
         }
+        .idealHeight()
     }
 }
 

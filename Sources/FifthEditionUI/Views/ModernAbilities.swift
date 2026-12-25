@@ -89,9 +89,7 @@ public struct ModernAbilities: View {
 
             SpecialAbilityScores(abilities: abilities, abilityStyle: .ability(width: .short))
         }
-        // A stack within another can be offered less than its height when there is room for both, and truncates its
-        // text.
-        .fixedSize(horizontal: false, vertical: true)
+        .idealHeight()
     }
 
     /// Grids of ability scores, in the arrangement that fits the width.
@@ -123,8 +121,7 @@ public struct ModernAbilities: View {
                 scores(for: ability)
             }
         }
-        // The cells fill the height of their row, so the grid would otherwise take height from the text around it.
-        .fixedSize(horizontal: false, vertical: true)
+        .idealHeight()
     }
 
     /// Row of the grid holding the headings of the modifier and saving throw columns.

@@ -45,6 +45,7 @@ public struct TableView: View {
                 EntryTable(contentTables[index])
             }
         }
+        .idealHeight()
     }
 
     /// Tables of the content, without captions that repeat the name.

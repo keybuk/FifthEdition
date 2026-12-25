@@ -44,6 +44,7 @@ public struct InfernalWarMachineEntries: View {
                 entries: infernalWarMachine.reactions.map { .entries(.init(name: $0.name, entries: $0.entries)) },
             )
         }
+        .idealHeight()
         .entryDepth(.inline)
     }
 }
