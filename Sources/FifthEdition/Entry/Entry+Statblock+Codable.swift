@@ -24,6 +24,21 @@ extension Entry.Statblock: Codable {
         className = try container.decodeIfPresent(String.self, forKey: .className)
         classSource = try container.decodeIfPresent(String.self, forKey: .classSource)
         try decodeCommonProperties(from: container)
+
+        guard entity != nil else {
+            throw DecodingError.dataCorruptedError(
+                forKey: prop != nil ? .prop : .tag,
+                in: container,
+                debugDescription: "Unknown content: \(prop ?? tag ?? "none")",
+            )
+        }
+        guard reference != nil else {
+            throw DecodingError.dataCorruptedError(
+                forKey: .name,
+                in: container,
+                debugDescription: "Missing name of content",
+            )
+        }
     }
 
     public func encode(to encoder: any Encoder) throws {
