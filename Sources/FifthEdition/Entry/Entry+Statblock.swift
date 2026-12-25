@@ -53,8 +53,8 @@ public extension Entry {
         /// Hash of the referenced statblock.
         public var hash: String?
 
-        /// Rendering style.
-        public var style: String?
+        /// Style of the statblock.
+        public var style: Style?
 
         /// Size of the slot the statblock is rendered in.
         public var slotSize: String?
@@ -80,3 +80,14 @@ public extension Entry {
 }
 
 extension Entry.Statblock: Entry.Common {}
+
+public extension Entry.Statblock {
+    /// Style of a statblock.
+    enum Style: String, Codable, Equatable, Hashable, Sendable {
+        /// Part of the content around it, such as that of a card, rather than set apart from it.
+        case inset
+
+        /// Narrower than the text around it.
+        case narrow
+    }
+}

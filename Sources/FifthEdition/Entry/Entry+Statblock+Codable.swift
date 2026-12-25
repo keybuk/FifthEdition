@@ -15,7 +15,7 @@ extension Entry.Statblock: Codable {
         abbreviation = try container.decodeIfPresent(String.self, forKey: .abbreviation)
         displayName = try container.decodeIfPresent(String.self, forKey: .displayName)
         hash = try container.decodeIfPresent(String.self, forKey: .hash)
-        style = try container.decodeIfPresent(String.self, forKey: .style)
+        style = try container.decodeIfPresent(Style.self, forKey: .style)
         slotSize = try container.decodeIfPresent(String.self, forKey: .slotSize)
         collapsed = try container.decodeIfPresent(Bool.self, forKey: .collapsed)
         pantheon = try container.decodeIfPresent(String.self, forKey: .pantheon)
