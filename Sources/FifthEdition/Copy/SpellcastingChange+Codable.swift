@@ -21,20 +21,11 @@ extension SpellcastingChange: Codable {
             // {"mode": "addSpells", "will": ["{@spell darkness}"], "spells": {"5": {"spells": [...]}}}
             self = try .append(Spellcasting.decodeSpells(from: spellsContainer))
         case "removeSpells":
-            // {"mode": "removeSpells", "daily": {"1e": ["{@spell fear}"]}}
-            self = try .remove(Spellcasting.decodeSpells(from: spellsContainer))
+            // {"mode": "removeSpells", "spells": {"3": ["{@spell fly}"]}, "daily": {"1e": ["{@spell fear}"]}}
+            self = try .remove(Self.decodeCastings(from: spellsContainer))
         case "replaceSpells":
             // {"mode": "replaceSpells", "spells": {"3": [{"replace": "{@spell fly}", "with": "{@spell sending}"}]}}
-            self = try .replace(Spellcasting.List.allCases.reduce(into: [:]) { replacements, list in
-                guard spellsContainer.contains(list.codingKey) else { return }
-                replacements[list] = switch list {
-                case .constant, .ritual, .will:
-                    try [.always: spellsContainer.decode([SpellReplacement].self, forKey: list.codingKey)]
-                case .charges, .daily, .legendary, .longRest, .monthly, .recharge, .rest, .spells, .weekly, .yearly:
-                    // Slot spells are replaced at a level, without its slots.
-                    try Spellcasting.decodeCastings(from: spellsContainer, in: list)
-                }
-            })
+            self = try .replace(Self.decodeCastings(from: spellsContainer))
         case "replaceName", "replaceTxt", "scalarAddDc", "scalarAddHit":
             // {"mode": "scalarAddHit", "scalar": 2}
             self = try .text(TextChange(from: decoder))
@@ -55,7 +46,9 @@ extension SpellcastingChange: Codable {
             try Spellcasting.encodeSpells(spells, to: &spellsContainer)
         case let .remove(spells):
             try container.encode("removeSpells", forKey: .mode)
-            try Spellcasting.encodeSpells(spells, to: &spellsContainer)
+            for (list, castings) in spells where !castings.isEmpty {
+                try Spellcasting.encodeCastings(castings, in: list, to: &spellsContainer)
+            }
         case let .replace(replacements):
             try container.encode("replaceSpells", forKey: .mode)
             for (list, castings) in replacements where !castings.isEmpty {
@@ -63,6 +56,26 @@ extension SpellcastingChange: Codable {
             }
         case let .text(change):
             try change.encode(to: encoder)
+        }
+    }
+}
+
+private extension SpellcastingChange {
+    /// Decodes the items of each casting in every list, where slot spells are under their level, without its slots.
+    /// - Parameter container: Container of the change.
+    /// - Returns: The items of each casting in each list that the change has.
+    /// - Throws: `DecodingError` when a list is not valid.
+    static func decodeCastings<Item: Decodable>(
+        from container: KeyedDecodingContainer<Spellcasting.CodingKeys>,
+    ) throws -> [Spellcasting.List: [Spellcasting.Casting: [Item]]] {
+        try Spellcasting.List.allCases.reduce(into: [:]) { castings, list in
+            guard container.contains(list.codingKey) else { return }
+            castings[list] = switch list {
+            case .constant, .ritual, .will:
+                try [.always: container.decode([Item].self, forKey: list.codingKey)]
+            case .charges, .daily, .legendary, .longRest, .monthly, .recharge, .rest, .spells, .weekly, .yearly:
+                try Spellcasting.decodeCastings(from: container, in: list)
+            }
         }
     }
 }
