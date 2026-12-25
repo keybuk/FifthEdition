@@ -107,6 +107,20 @@ public extension EffectDistance.FormatStyle {
                     bundle: .module,
                     locale: style.locale,
                 )
+            case let (.custom(number?, unit), .internal):
+                AttributedString(
+                    localized: "\(number.formatted(.number.locale(style.locale))) \(unit)",
+                    bundle: .module,
+                    locale: style.locale,
+                )
+            case let (.custom(number?, unit), .unmarked):
+                AttributedString(
+                    localized: "\(number.formatted(.number.locale(style.locale)))-\(unit)",
+                    bundle: .module,
+                    locale: style.locale,
+                )
+            case let (.custom(nil, unit), _):
+                AttributedString(unit)
             case (.caster, _):
                 AttributedString(localized: "Self", bundle: .module, locale: style.locale)
             case (.touch, _):

@@ -121,7 +121,7 @@
       "comment" : "Name of a statblock that is for the descriptive text of content, such as a creature, rather than its statistics. The argument is the name of the content."
     },
     "%@ %@" : {
-      "comment" : "A name followed by its value, such as a skill and its modifier, or the size of an area followed by its shape. The first argument is the formatted name or size. The second argument is the formatted value or shape.",
+      "comment" : "A name followed by its value, such as a skill and its modifier, the size of an area followed by its shape, or a distance or time in a unit from homebrew. The first argument is the formatted name, size or number. The second argument is the formatted value, shape or unit.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -467,6 +467,17 @@
         }
       }
     },
+    "%@-%@" : {
+      "comment" : "A distance in a unit from homebrew placed before the shape it measures, such as a cone. The first argument is the formatted number. The second argument is the name of the unit.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@-%2$@"
+          }
+        }
+      }
+    },
     "%@-foot" : {
       "comment" : "A distance in feet placed before the shape it measures, such as a cone. The argument is the formatted number of feet."
     },
@@ -587,6 +598,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "^[%1$lld %2$@-level slot](inflect: true)"
+          }
+        }
+      }
+    },
+    "^[%lld %@](inflect: true)" : {
+      "comment" : "An amount of time, of more than one, in a unit from homebrew. The first argument is the number. The second argument is the name of the unit, which is inflected to agree with the number.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld %2$@](inflect: true)"
           }
         }
       }

@@ -70,6 +70,22 @@ struct EffectDurationCodableTests {
     }
 
     @Test
+    func `Timed duration in a unit from homebrew`() throws {
+        try testCodable(
+            json: """
+            {
+                "type": "timed",
+                "duration": {
+                    "type": "SpideySense",
+                    "amount": 1
+                }
+            }
+            """,
+            value: EffectDuration(.timed(1...1, .init(rawValue: "SpideySense"))),
+        )
+    }
+
+    @Test
     func `Timed duration without a duration`() {
         #expect(throws: DecodingError.self) {
             try JSONDecoder().decode(EffectDuration.self, from: Data("""
@@ -106,6 +122,21 @@ struct EffectDurationCodableTests {
             }
             """,
             value: EffectDuration(.until([.dispelled, .triggered]), condition: "until dispelled"),
+        )
+    }
+
+    @Test
+    func `Permanent duration until ended in a way from homebrew`() throws {
+        try testCodable(
+            json: """
+            {
+                "type": "permanent",
+                "ends": [
+                    "SpideySense"
+                ]
+            }
+            """,
+            value: EffectDuration(.until([.init(rawValue: "SpideySense")])),
         )
     }
 
@@ -174,9 +205,12 @@ struct EffectDurationFormatStyleTests {
         (EffectDuration(.timed(1...1, .week)), "1 week"),
         (EffectDuration(.timed(2...2, .month)), "2 months"),
         (EffectDuration(.timed(1...1, .year)), "1 year"),
+        (EffectDuration(.timed(1...1, .init(rawValue: "reaction"))), "1 reaction"),
+        (EffectDuration(.timed(2...2, .init(rawValue: "reaction"))), "2 reactions"),
         (EffectDuration(.until([.dispelled])), "Until dispelled"),
         (EffectDuration(.until([.dispelled, .triggered])), "Until dispelled or triggered"),
         (EffectDuration(.until([.discharged])), "Until discharged"),
+        (EffectDuration(.until([.dispelled, .init(rawValue: "cured")])), "Until dispelled or cured"),
         (EffectDuration(.permanent), "Permanent"),
         (EffectDuration(.special), "Special"),
     ])
@@ -246,9 +280,13 @@ struct EffectDurationLengthComparableTests {
         .timed(1...1, .week),
         .timed(1...1, .month),
         .timed(1...1, .year),
+        .timed(1...1, .init(rawValue: "action")),
+        .timed(1...1, .init(rawValue: "reaction")),
         .until([.dispelled]),
         .until([.dispelled, .triggered]),
         .until([.triggered]),
+        .until([.init(rawValue: "cured")]),
+        .until([.init(rawValue: "expended")]),
         .permanent,
         .special,
     ]

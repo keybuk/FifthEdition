@@ -16,6 +16,9 @@ public enum EffectDistance: Equatable, Hashable, Sendable {
     /// Distance in miles.
     case miles(Int)
 
+    /// Distance in a unit from homebrew, such as "squares", with no amount when the unit is the whole of the distance.
+    case custom(Int?, unit: String)
+
     /// Range of "Self", originating from the caster.
     case caster
 

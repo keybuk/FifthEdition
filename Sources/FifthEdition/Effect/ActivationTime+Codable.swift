@@ -16,10 +16,11 @@ extension ActivationTime: Codable {
     public init(from decoder: any Decoder) throws {
         // "Free"
         if let container = try? decoder.singleValueContainer(), let string = try? container.decode(String.self) {
-            guard let unit = Unit(rawValue: string), !unit.hasAmount else {
+            let unit = Unit(rawValue: string)
+            guard !unit.hasAmount else {
                 throw DecodingError.dataCorruptedError(
                     in: container,
-                    debugDescription: "Unknown activation time: \(string)",
+                    debugDescription: "Activation time without an amount: \(string)",
                 )
             }
             self = ActivationTime(unit)
@@ -50,8 +51,9 @@ extension ActivationTime: Codable {
 }
 
 private extension ActivationTime.Unit {
-    /// Whether a time in this unit has an amount. One without may be written as the unit alone.
+    /// Whether a time in this unit must have an amount. One without may be written as the unit alone, as homebrew does
+    /// with units of its own.
     var hasAmount: Bool {
-        self != .free && self != .varies
+        Self(option: rawValue) != nil && self != .free && self != .varies
     }
 }

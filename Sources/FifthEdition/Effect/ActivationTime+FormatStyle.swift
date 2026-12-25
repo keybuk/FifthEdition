@@ -13,7 +13,7 @@ public extension ActivationTime {
         /// How to capitalize the formatted value.
         ///
         /// Only actions, bonus actions, reactions and special times are capitalized; rounds, minutes and hours are
-        /// always in lowercase.
+        /// always in lowercase, and units from homebrew are as written.
         ///
         /// For example:
         /// ```swift
@@ -181,6 +181,20 @@ public extension ActivationTime.FormatStyle {
                 AttributedString(localized: "Special", bundle: .module, locale: style.locale)
             case (.special, _, .lowercased):
                 AttributedString(localized: "special", bundle: .module, locale: style.locale)
+            case let (unit, number?, _) where number > 1:
+                AttributedString(
+                    localized: "^[\(number) \(unit.rawValue)](inflect: true)",
+                    bundle: .module,
+                    locale: style.locale,
+                )
+            case let (unit, number?, _):
+                AttributedString(
+                    localized: "\(number.formatted(.number.locale(style.locale))) \(unit.rawValue)",
+                    bundle: .module,
+                    locale: style.locale,
+                )
+            case let (unit, nil, _):
+                AttributedString(unit.rawValue)
             }
 
             if let condition = value.condition {
