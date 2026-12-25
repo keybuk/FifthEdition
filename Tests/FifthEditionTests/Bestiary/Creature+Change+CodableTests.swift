@@ -95,6 +95,31 @@ struct CreatureChangeCodableTests {
         ))
     }
 
+    @Test(arguments: ["_", "spellcasting", "Spellcasting"])
+    func `Decodes a change to spells under any key`(key: String) throws {
+        #expect(try JSONDecoder().decode(Creature.Change.self, from: Data("""
+        {"\(key)": {"mode": "addSpells", "spells": {"1": {"spells": ["{@spell mage armor}"]}}}}
+        """.utf8)) == Creature.Change(spellcasting: [
+            .change(.index(0), .append([.spells: [.slots(level: 1...1, slots: 0): ["{@spell mage armor}"]]])),
+        ]))
+    }
+
+    @Test
+    func `Decodes a change to skills beside text changes`() throws {
+        #expect(try JSONDecoder().decode(Creature.Change.self, from: Data("""
+        {
+            "*": [
+                {"mode": "replaceTxt", "replace": "goblin", "with": "hobgoblin"},
+                {"mode": "addSkills", "skills": {"religion": 1}}
+            ],
+            "skill": {"mode": "scalarAddProp", "prop": "*", "scalar": -2}
+        }
+        """.utf8)) == Creature.Change(
+            skills: [.add(-2), .addProficiency([.religion: .proficient])],
+            entries: [.replace(Replacement("goblin", replacement: "hobgoblin"))],
+        ))
+    }
+
     @Test
     func `Decodes setting a property to null as removing every item`() throws {
         #expect(try JSONDecoder().decode(Creature.Change.self, from: Data("""
