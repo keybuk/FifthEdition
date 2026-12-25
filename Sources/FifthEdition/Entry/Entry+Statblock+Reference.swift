@@ -6,23 +6,12 @@
 //
 
 public extension Entry.Statblock {
-    /// Kind of content that the statblock is for, or `nil` when neither ``tag`` nor ``prop`` gives one that is known.
+    /// Kind of content that the statblock is for, or `nil` when neither ``tag`` nor ``prop`` gives one.
     ///
     /// A statblock can have both, when ``prop`` is the kind of descriptive text for the content that ``tag`` refers
     /// to, and is for that text.
     var entity: Entity? {
-        if let prop {
-            return Entity(option: prop)
-        }
-
-        guard let tag else { return nil }
-
-        return switch tag {
-        // Content that takes more than a name and source to identify.
-        case "card", "class", "classFeature", "deity", "subclass", "subclassFeature", "subclassFluff":
-            Entity(option: tag)
-        default: Entity(markupTag: tag)
-        }
+        prop ?? tag
     }
 
     /// Reference to the content that the statblock is for.
@@ -31,7 +20,7 @@ public extension Entry.Statblock {
     /// both in the same way. The source is `nil` when the statblock doesn't give one.
     ///
     /// A statblock that has been decoded always has a reference. One created without a name, or without a kind of
-    /// content that is known, does not.
+    /// content, does not.
     var reference: MarkupReference? {
         guard let entity, let name = abbreviation ?? name else { return nil }
 

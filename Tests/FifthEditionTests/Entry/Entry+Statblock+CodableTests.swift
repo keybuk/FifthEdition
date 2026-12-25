@@ -52,19 +52,19 @@ struct EntryStatblockCodableTests {
                 Entry.statblock(.init(
                     name: "Fireball",
                     source: "PHB",
-                    tag: "spell",
+                    tag: .spell,
                     displayName: "Ball of Fire",
                     hash: "fireball_phb",
                     style: .inset,
                     slotSize: "360",
                     collapsed: true,
                 )),
-                Entry.statblock(.init(name: "Bane", tag: "deity", pantheon: "Faerûnian")),
-                Entry.statblock(.init(tag: "itemProperty", abbreviation: "F")),
+                Entry.statblock(.init(name: "Bane", tag: .deity, pantheon: "Faerûnian")),
+                Entry.statblock(.init(tag: .itemProperty, abbreviation: "F")),
                 Entry.statblock(.init(
                     name: "Champion",
                     source: "PHB",
-                    prop: "subclass",
+                    prop: .subclass,
                     shortName: "Champion",
                     className: "Fighter",
                     classSource: "PHB",
@@ -76,12 +76,57 @@ struct EntryStatblockCodableTests {
     @Test(arguments: [
         #""tag": "userManual", "name": "Fireball""#,
         #""prop": "userManual", "name": "Fireball""#,
+        #""tag": "creature", "prop": "userManual", "name": "Goblin""#,
         #""name": "Fireball""#,
         #""tag": "spell""#,
     ])
     func `Statblock without reference throws`(properties: String) {
         #expect(throws: DecodingError.self) {
             try JSONDecoder().decode(Entry.self, from: Data("{\"type\": \"statblock\", \(properties)}".utf8))
+        }
+    }
+
+    @Test(arguments: [
+        ("creature", .monster),
+        ("legroup", .legendaryGroup),
+        ("optfeature", .optionalfeature),
+        ("subclassFluff", .subclassFluff),
+        ("vehupgrade", .vehicleUpgrade),
+    ] as [(String, Entity)])
+    func `Tag is name of tag in markup`(tag: String, entity: Entity) throws {
+        try testCodable(
+            json: """
+            {
+                "type": "statblock",
+                "tag": "\(tag)",
+                "name": "Toaster",
+                "source": "RD"
+            }
+            """,
+            value: Entry.statblock(.init(name: "Toaster", source: "RD", tag: entity)),
+        )
+    }
+
+    @Test
+    func `Tag and prop together`() throws {
+        try testCodable(
+            json: """
+            {
+                "type": "statblock",
+                "tag": "creature",
+                "prop": "monsterFluff",
+                "name": "Goblin",
+                "source": "MM"
+            }
+            """,
+            value: Entry.statblock(.init(name: "Goblin", source: "MM", tag: .monster, prop: .monsterFluff)),
+        )
+    }
+
+    @Test
+    func `Encoding content without a tag throws`() {
+        #expect(throws: EncodingError.self) {
+            try JSONEncoder().encode(Entry.statblock(.init(name: "Goblin", source: "MM", tag: .monsterTemplate)))
         }
     }
 
