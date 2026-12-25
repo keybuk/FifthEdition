@@ -20,3 +20,12 @@ public struct UnresolvedCopiesError: Error, Equatable, Hashable, Sendable {
     /// Identities of the missing templates.
     public var templates: Set<UID> = []
 }
+
+extension UnresolvedCopiesError {
+    /// Adds the parents and templates that another error lists.
+    /// - Parameter other: Error to add from.
+    mutating func formUnion(_ other: Self) {
+        uids.formUnion(other.uids)
+        templates.formUnion(other.templates)
+    }
+}

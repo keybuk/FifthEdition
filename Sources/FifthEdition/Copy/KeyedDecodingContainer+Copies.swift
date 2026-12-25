@@ -43,19 +43,43 @@ extension KeyedDecodingContainer {
         forKey key: Key,
         configuration: CopyDecodingConfiguration<Content>?,
     ) throws -> [Content] {
+        var unresolved = UnresolvedCopiesError()
+        let contents = try decodeCopiesAndVersions(
+            Content.self,
+            forKey: key,
+            configuration: configuration,
+            unresolved: &unresolved,
+        )
+        if configuration != nil, unresolved != UnresolvedCopiesError() {
+            throw unresolved
+        }
+        return contents
+    }
+
+    /// Decodes an array of content, in which some may be copies of others, each followed by its versions, and leaves
+    /// out those that are missing a parent or template.
+    /// - Parameters:
+    ///   - type: Type of the content.
+    ///   - key: Key of the array.
+    ///   - configuration: Configuration that holds templates, and the parents from other files.
+    ///   - unresolved: Error to which the parents and templates that are missing are added.
+    /// - Returns: The content in order, or an empty array when the key is absent.
+    /// - Throws: `DecodingError` when the data is not valid, a copy leads back to itself, or can't make a change.
+    func decodeCopiesAndVersions<Content: VersionDecodable>(
+        _: Content.Type,
+        forKey key: Key,
+        configuration: CopyDecodingConfiguration<Content>?,
+        unresolved: inout UnresolvedCopiesError,
+    ) throws -> [Content] {
         let copies = try decodeCopyElements(Content.self, forKey: key, configuration: configuration)
-        var unresolved = copies.unresolved
-        let contents = try copies.elements.flatMap { content, decoder in
+        unresolved.formUnion(copies.unresolved)
+        return try copies.elements.flatMap { content, decoder in
             try [content] + content.decodeVersions(
                 from: decoder,
                 templates: configuration?.templates ?? [:],
                 unresolved: &unresolved,
             )
         }
-        if configuration != nil, unresolved != UnresolvedCopiesError() {
-            throw unresolved
-        }
-        return contents
     }
 
     /// Decodes an array of content, in which some may be copies of others, keeping the decoder of each.

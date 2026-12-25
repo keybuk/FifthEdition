@@ -120,4 +120,21 @@ struct ItemCopyingTests {
         #expect(items.item.first?.weight == parent.weight)
         #expect(items.item.first?.copyOf == parent.uid)
     }
+
+    @Test
+    func `Missing parents of items and groups are listed together`() {
+        let json = #"""
+        {
+            "item": [{"name": "Shiv", "source": "HB", "_copy": {"name": "Dagger", "source": "PHB"}}],
+            "itemGroup": [{"name": "Shivs", "source": "HB", "_copy": {"name": "Daggers", "source": "PHB"}}]
+        }
+        """#
+        #expect(throws: UnresolvedCopiesError(["Dagger|PHB", "Daggers|PHB"])) {
+            try JSONDecoder().decode(
+                Items.self,
+                from: Data(json.utf8),
+                configuration: Items.DecodingConfiguration(),
+            )
+        }
+    }
 }
