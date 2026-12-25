@@ -64,6 +64,13 @@ struct CreatureChangeCodableTests {
     }
 
     @Test
+    func `Codes removing the note about the size`() throws {
+        try testCodable(json: """
+        {"sizeNote": ["remove"], "_": [{"mode": "maxSize", "max": "L"}]}
+        """, value: Creature.Change(size: [.removeNote, .limit(to: .large)]))
+    }
+
+    @Test
     func `Codes changes under _ after their property's changes`() throws {
         try testCodable(json: """
         {

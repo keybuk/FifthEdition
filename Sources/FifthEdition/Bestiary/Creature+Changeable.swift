@@ -27,12 +27,15 @@ extension Creature: Changeable {
 
         // Each property's changes.
         for sizeChange in change.size {
-            // A size larger than the limit is left out, and the limit taken when none is left.
-            if case let .limit(to: limit) = sizeChange {
+            switch sizeChange {
+            case let .limit(to: limit):
+                // A size larger than the limit is left out, and the limit taken when none is left.
                 creature.size.sizes = creature.size.sizes.filter { $0 <= limit }
                 if creature.size.sizes.isEmpty {
                     creature.size.sizes = [limit]
                 }
+            case .removeNote:
+                creature.size.note = nil
             }
         }
 
