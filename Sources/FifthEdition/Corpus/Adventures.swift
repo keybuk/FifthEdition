@@ -12,14 +12,18 @@ import MemberwiseInit
 /// Each adventure is parsed as an ``Adventure`` and available through the ``adventure`` property.
 ///
 /// ## Parsing
-/// The collection of adventures in the 5etools data can be obtained by parsing ``jsonPath``.
+/// The collection of adventures in the 5etools data can be obtained by parsing the file at ``location``. See
+/// <doc:Parsing> for how to load every container in the same way.
 ///
 /// ```swift
 /// let decoder = JSONDecoder()
 ///
-/// let adventuresURL = sourceURL.appending(path: Adventures.jsonPath)
-/// let adventuresData = try Data(contentsOf: adventuresURL)
-/// let adventures = try decoder.decode(Adventures.self, from: adventuresData)
+/// if case let .shared(path) = Adventures.location {
+///     let adventuresData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let adventures = try decoder.decode(Adventures.self, from: adventuresData)
+///
+///     // ...
+/// }
 /// ```
 @MemberwiseInit(.public)
 public struct Adventures: Codable, Equatable, Hashable, Sendable {
@@ -36,4 +40,12 @@ extension Adventures: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: Adventure...) {
         self.init(elements)
     }
+}
+
+extension Adventures: ContentContainer {
+    /// Collections of content in the container.
+    public static let collections: [ContentCollection<Self>] = [.init(\.adventure)]
+
+    /// Where the data files of the container are found.
+    public static let location: ContentLocation = .shared(path: jsonPath)
 }

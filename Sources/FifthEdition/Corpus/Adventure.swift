@@ -100,6 +100,11 @@ public struct Adventure: Equatable, Hashable, Sendable {
     public var contents: [Contents] = []
 }
 
+extension Adventure: DecodableContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .adventure
+}
+
 public extension Adventure {
     /// Kinds of adventure publications, used for grouping.
     enum Group: String, CaseIterable, Codable, Sendable {
