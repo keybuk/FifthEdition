@@ -500,7 +500,7 @@ private extension Sequence {
     ///   - searchText: Text to search for.
     ///   - kind: Kind of the content.
     /// - Returns: Groups that have matching content.
-    func searchResults<Content: PublishedContent & Sendable>(
+    func searchResults<Content: PublishedContent>(
         for searchText: String,
         kind: ContentKind,
     ) -> [SourceGroup<SearchResult>] where Element == SourceGroup<Content> {

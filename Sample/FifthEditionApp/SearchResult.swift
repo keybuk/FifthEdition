@@ -10,7 +10,7 @@ import FifthEdition
 /// Content of any kind that matches a search.
 struct SearchResult: Sendable {
     /// Content that matches.
-    let content: any PublishedContent & Sendable
+    let content: any PublishedContent
 
     /// Kind of the content.
     let kind: ContentKind

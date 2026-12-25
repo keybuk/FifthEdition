@@ -11,7 +11,7 @@ import Testing
 
 struct KeyedDecodingContainerCopiesTests {
     /// Content with little more than its text, to copy.
-    struct Note: VersionDecodable, Equatable {
+    struct Note: VersionDecodable {
         enum CodingKeys: String, CaseIterable, CodingKey {
             case name
             case source
