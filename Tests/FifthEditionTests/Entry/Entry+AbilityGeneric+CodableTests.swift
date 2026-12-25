@@ -23,7 +23,7 @@ struct EntryAbilityGenericCodableTests {
             value: Entry.abilityGeneric(.init(
                 name: "Ki",
                 entry: "8 + your proficiency bonus + your Wisdom modifier",
-                attributes: ["wis"],
+                attributes: [.wisdom],
             )),
         )
     }

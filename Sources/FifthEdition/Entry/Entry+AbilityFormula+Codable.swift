@@ -8,7 +8,7 @@
 extension Entry.AbilityFormula: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
-        attributes = try container.decode([String].self, forKey: .attributes)
+        attributes = try container.decode([Attribute].self, forKey: .attributes)
         try decodeCommonProperties(from: container)
     }
 
