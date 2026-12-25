@@ -94,8 +94,53 @@ public extension Creature {
         /// Changes to the creature's variants.
         public var variants: [ListChange<Variant>] = []
 
+        /// Changes to the tags of the creature's kinds of spellcasting.
+        public var spellcastingTags: [SetChange<SpellcastingTag>] = []
+
+        /// Changes to the tags of the creature's common traits.
+        public var traitTags: [SetChange<TraitTag>] = []
+
+        /// Changes to the tags of the creature's common actions.
+        public var actionTags: [SetChange<ActionTag>] = []
+
+        /// Changes to the tags of the creature's senses.
+        public var senseTags: [SetChange<Sense>] = []
+
+        /// Changes to the tags of the creature's languages.
+        public var languageTags: [SetChange<LanguageTag>] = []
+
         /// Changes to the creature's miscellaneous tags.
         public var miscTags: [SetChange<MiscTag>] = []
+
+        /// Changes to the types of damage the creature deals with its traits and actions.
+        public var damageDealt: [SetChange<Damage>] = []
+
+        /// Changes to the types of damage the creature deals with its spells.
+        public var damageDealtSpell: [SetChange<Damage>] = []
+
+        /// Changes to the types of damage the creature deals with its legendary actions.
+        public var damageDealtLegendary: [SetChange<Damage>] = []
+
+        /// Changes to the conditions the creature inflicts with its traits and actions.
+        public var conditionInflict: [SetChange<Condition>] = []
+
+        /// Changes to the conditions the creature inflicts with its legendary actions.
+        public var conditionInflictLegendary: [SetChange<Condition>] = []
+
+        /// Changes to the conditions the creature inflicts with its spells.
+        public var conditionInflictSpell: [SetChange<Condition>] = []
+
+        /// Changes to the saving throws the creature forces with its traits and actions.
+        public var savingThrowForced: [SetChange<Ability>] = []
+
+        /// Changes to the saving throws the creature forces with its legendary actions.
+        public var savingThrowForcedLegendary: [SetChange<Ability>] = []
+
+        /// Changes to the saving throws the creature forces with its spells.
+        public var savingThrowForcedSpell: [SetChange<Ability>] = []
+
+        /// Changes to the items attached to the creature.
+        public var equipment: [SetChange<String>] = []
 
         /// Changes to the text of every list of entries, made after the other changes.
         public var entries: [TextChange] = []
@@ -151,7 +196,22 @@ public extension Creature.Change {
         lhs.mythicHeader += rhs.mythicHeader
         lhs.mythic += rhs.mythic
         lhs.variants += rhs.variants
+        lhs.spellcastingTags += rhs.spellcastingTags
+        lhs.traitTags += rhs.traitTags
+        lhs.actionTags += rhs.actionTags
+        lhs.senseTags += rhs.senseTags
+        lhs.languageTags += rhs.languageTags
         lhs.miscTags += rhs.miscTags
+        lhs.damageDealt += rhs.damageDealt
+        lhs.damageDealtSpell += rhs.damageDealtSpell
+        lhs.damageDealtLegendary += rhs.damageDealtLegendary
+        lhs.conditionInflict += rhs.conditionInflict
+        lhs.conditionInflictLegendary += rhs.conditionInflictLegendary
+        lhs.conditionInflictSpell += rhs.conditionInflictSpell
+        lhs.savingThrowForced += rhs.savingThrowForced
+        lhs.savingThrowForcedLegendary += rhs.savingThrowForcedLegendary
+        lhs.savingThrowForcedSpell += rhs.savingThrowForcedSpell
+        lhs.equipment += rhs.equipment
         lhs.entries += rhs.entries
     }
 }

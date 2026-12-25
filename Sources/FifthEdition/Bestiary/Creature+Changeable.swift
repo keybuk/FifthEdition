@@ -193,8 +193,53 @@ extension Creature: Changeable {
         for listChange in change.variants {
             try creature.variants.apply(listChange)
         }
+        for setChange in change.spellcastingTags {
+            try creature.spellcastingTags.apply(setChange)
+        }
+        for setChange in change.traitTags {
+            try creature.traitTags.apply(setChange)
+        }
+        for setChange in change.actionTags {
+            try creature.actionTags.apply(setChange)
+        }
+        for setChange in change.senseTags {
+            try creature.senseTags.apply(setChange)
+        }
+        for setChange in change.languageTags {
+            try creature.languageTags.apply(setChange)
+        }
         for setChange in change.miscTags {
             try creature.miscTags.apply(setChange)
+        }
+        for setChange in change.damageDealt {
+            try creature.damageDealt.apply(setChange)
+        }
+        for setChange in change.damageDealtSpell {
+            try creature.damageDealtSpell.apply(setChange)
+        }
+        for setChange in change.damageDealtLegendary {
+            try creature.damageDealtLegendary.apply(setChange)
+        }
+        for setChange in change.conditionInflict {
+            try creature.conditionInflict.apply(setChange)
+        }
+        for setChange in change.conditionInflictLegendary {
+            try creature.conditionInflictLegendary.apply(setChange)
+        }
+        for setChange in change.conditionInflictSpell {
+            try creature.conditionInflictSpell.apply(setChange)
+        }
+        for setChange in change.savingThrowForced {
+            try creature.savingThrowForced.apply(setChange)
+        }
+        for setChange in change.savingThrowForcedLegendary {
+            try creature.savingThrowForcedLegendary.apply(setChange)
+        }
+        for setChange in change.savingThrowForcedSpell {
+            try creature.savingThrowForcedSpell.apply(setChange)
+        }
+        for setChange in change.equipment {
+            try creature.equipment.apply(setChange)
         }
 
         // Then the text of every list of entries.
