@@ -41,6 +41,14 @@ struct CopyCodableTests {
     }
 
     @Test
+    func `Copy leaves out preserved properties that every copy takes`() throws {
+        let json = #"""
+        {"name": "Goblin", "source": "MM", "_preserve": {"fluff": true, "page": true, "tokenHref": true}}
+        """#
+        #expect(try Self.decode(json).preserve == [.page])
+    }
+
+    @Test
     func `Copy throws on an unknown preserved property`() {
         let json = #"{"name": "Goblin", "source": "MM", "_preserve": {"armorClass": true}}"#
         #expect(throws: DecodingError.self) {
