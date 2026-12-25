@@ -179,14 +179,14 @@ while !pending.isEmpty {
 }
 ```
 
-To load a single bestiary, use the error to find the others that it needs. ``UnresolvedCopiesError/parents`` holds
-the identity of every missing parent by kind, and the ``UID/source`` of each is a key of the index:
+To load a single bestiary, use the error to find the others that it needs. ``UnresolvedCopiesError/sources`` holds
+the source of every missing parent by kind, and each is a key of the index:
 
 ```swift
 do {
     bestiary = try decoder.decode(Bestiary.self, from: bestiaryData, configuration: configuration)
 } catch let error as UnresolvedCopiesError {
-    let sources = Set(error.parents[.creature, default: []].map(\.source))
+    let sources = error.sources[.creature, default: []]
     // Decode the bestiaries of the sources, add their creatures to the parents, and try again.
 }
 ```

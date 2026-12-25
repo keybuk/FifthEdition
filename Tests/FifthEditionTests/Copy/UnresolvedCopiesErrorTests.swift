@@ -10,6 +10,15 @@ import Testing
 
 struct UnresolvedCopiesErrorTests {
     @Test
+    func `Sources are those of the parents of each kind`() {
+        let error = UnresolvedCopiesError(
+            [.creature: ["Goblin|MM", "Orc|MM", "Drow Spy|OotA"], .spell: ["Fireball|PHB"]],
+            templates: ["Skeleton|DMG"],
+        )
+        #expect(error.sources == [.creature: ["MM", "OotA"], .spell: ["PHB"]])
+    }
+
+    @Test
     func `Union adds the parents and templates of another error`() {
         var error = UnresolvedCopiesError([.creature: ["Goblin|MM"], .item: ["Dagger|PHB"]], templates: ["Skeleton|MM"])
         error.formUnion(UnresolvedCopiesError(

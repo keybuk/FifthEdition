@@ -32,6 +32,13 @@ public struct UnresolvedCopiesError: Error, Equatable, Hashable, Sendable {
     @Init(label: "_")
     public var parents: [Entity: Set<UID>] = [:]
 
+    /// Sources of the missing parents, by kind.
+    ///
+    /// Use these to find the files that hold the parents. The sources of ``templates`` are not included.
+    public var sources: [Entity: Set<String>] {
+        parents.mapValues { Set($0.map(\.source)) }
+    }
+
     /// Identities of the missing templates.
     public var templates: Set<UID> = []
 }
