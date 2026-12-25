@@ -368,9 +368,9 @@ struct CreatureCodableTests {
                 "languages": [
                     "Common"
                 ],
-                "summonedBySpell": "Animate Toaster|RD",
+                "summonedBySpell": "animate toaster|rd",
                 "summonedBySpellLevel": 6,
-                "summonedByClass": "Artificer|EFA",
+                "summonedByClass": "artificer|efa",
                 "summonedScaleByPlayerLevel": true,
                 "isNamedCreature": true,
                 "isNpc": true

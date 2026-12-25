@@ -330,9 +330,9 @@ extension Creature: Codable {
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
-        summonedBySpell = try container.decodeIfPresent(String.self, forKey: .summonedBySpell)
+        summonedBySpell = try container.decodeUIDIfPresent(forKey: .summonedBySpell, defaultSource: "PHB")
         summonedBySpellLevel = try container.decodeIfPresent(Int.self, forKey: .summonedBySpellLevel)
-        summonedByClass = try container.decodeIfPresent(String.self, forKey: .summonedByClass)
+        summonedByClass = try container.decodeUIDIfPresent(forKey: .summonedByClass, defaultSource: "PHB")
         summonedScaleByPlayerLevel = try container.decodeIfPresent(Bool.self,
                                                                    forKey: .summonedScaleByPlayerLevel) ?? false
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
@@ -524,9 +524,9 @@ extension Creature: Codable {
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
         try container.encodeIfPresent(isLegacy ? true : nil, forKey: .isLegacy)
-        try container.encodeIfPresent(summonedBySpell, forKey: .summonedBySpell)
+        try container.encodeIfPresent(summonedBySpell?.string, forKey: .summonedBySpell)
         try container.encodeIfPresent(summonedBySpellLevel, forKey: .summonedBySpellLevel)
-        try container.encodeIfPresent(summonedByClass, forKey: .summonedByClass)
+        try container.encodeIfPresent(summonedByClass?.string, forKey: .summonedByClass)
         try container.encodeIfPresent(summonedScaleByPlayerLevel ? true : nil, forKey: .summonedScaleByPlayerLevel)
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
         try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)

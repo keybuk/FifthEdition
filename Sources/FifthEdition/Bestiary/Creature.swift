@@ -719,14 +719,14 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Creature can be summoned as a familiar.
     public var canBeFamiliar: Bool = false
 
-    /// Spell that summons the creature, as a `name|source` reference.
-    public var summonedBySpell: String?
+    /// Spell that summons the creature.
+    public var summonedBySpell: UID?
 
     /// Level of the spell that summons the creature.
     public var summonedBySpellLevel: Int?
 
-    /// Class whose features summon the creature, as a `name|source` reference.
-    public var summonedByClass: String?
+    /// Class whose features summon the creature.
+    public var summonedByClass: UID?
 
     /// Whether the creature scales with the level of the player who summons or owns it.
     public var summonedScaleByPlayerLevel: Bool = false
