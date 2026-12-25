@@ -504,6 +504,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
 - A `ViewModifier` is named for its method: `onRoll` → `OnRollModifier` in `OnRoll.swift`. Logic about a helper enum is
   a function on that enum.
 - Three or more views repeating the same modifier chain get a wrapper function.
+- Don't indent a large block of a view to put it in another container or an `if`: move the block to its own private
+  property or function, so that the diff shows only what changed.
 - Previews exercise the standard initializer; never add API for a preview. One preview per thing shown; combinations
   get their own named `#Preview("With References")`. Previews of tap actions show the result in a popover
   (`popover(item:)`; `MarkupReference`/`MarkupRoll` are `Identifiable` in the UI target).

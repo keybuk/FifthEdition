@@ -626,6 +626,20 @@ struct AbilityScoreInitTests {
     }
 }
 
+struct AbilityScoreSpecialTests {
+    @Test
+    func `isSpecial is true for special`() {
+        let score = AbilityScore.special("equal to your Wisdom score")
+        #expect(score.isSpecial)
+    }
+
+    @Test
+    func `isSpecial is false for score`() {
+        let score = AbilityScore.score(16)
+        #expect(!score.isSpecial)
+    }
+}
+
 struct AdvantageCodableTests {
     static let expectedCoding: [(Advantage, String)] = [
         (.advantage, "adv"),
