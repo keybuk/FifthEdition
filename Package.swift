@@ -37,7 +37,6 @@ let package = Package(
                 .product(name: "RawRepresentableOptions", package: "RawRepresentableOptions"),
             ],
             resources: [
-                .copy("FifthEdition.docc"),
                 .process("Localizable.xcstrings"),
             ],
         ),
@@ -51,7 +50,6 @@ let package = Package(
                 "FifthEdition",
             ],
             resources: [
-                .copy("FifthEditionUI.docc"),
                 .process("Localizable.xcstrings"),
             ],
         ),
