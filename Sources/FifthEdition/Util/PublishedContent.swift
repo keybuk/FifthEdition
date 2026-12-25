@@ -12,7 +12,7 @@
 ///
 /// Not every kind of content has every property in the 5etools schema; they are provided regardless, so that all
 /// content can be handled in the same way.
-public protocol PublishedContent {
+public protocol PublishedContent: Equatable, Hashable, Sendable {
     /// Name of the content.
     var name: String { get set }
 
