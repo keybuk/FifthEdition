@@ -25,6 +25,9 @@ import SwiftUI
 ///
 /// The headings of the first level of entries are displayed for the depth set by
 /// ``SwiftUICore/View/entryDepth(_:)``.
+///
+/// The pictures of images are displayed by the view set by ``SwiftUICore/View/entryImage(content:)``, without which
+/// only their titles and credits are.
 public struct EntryView: View {
     /// Locale to format text in.
     @Environment(\.locale) private var locale
@@ -95,6 +98,8 @@ public struct EntryView: View {
                 ForEach(group.tables.indices, id: \.self) { index in
                     EntryTable(group.tables[index])
                 }
+            case let .image(image):
+                EntryImage(image)
             case let .inset(block):
                 EntryInset(block)
             case let .insetReadaloud(block):
