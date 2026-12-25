@@ -148,6 +148,7 @@ public extension MagicVariant {
         item.givesProficiency = item.givesProficiency || inherited.givesProficiency
         item.lootTables = inherited.lootTables
         item.traits.formUnion(inherited.traits)
+        item.customProperties = inherited.customProperties.isEmpty ? item.customProperties : inherited.customProperties
         return item
     }
 }

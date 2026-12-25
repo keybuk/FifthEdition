@@ -39,6 +39,11 @@ public struct MagicVariant: Equatable, Hashable, Sendable {
     /// What keeps an item from having the magic, when it meets any one of them.
     public var exclusions: [Requirement] = []
 
+    /// Properties that homebrew gives the variant itself under names of its own.
+    ///
+    /// Those that each item gets are the ``Item/customProperties`` of ``inherited``.
+    public var customProperties: [String: CustomProperty] = [:]
+
     // MARK: Inherited
 
     /// Text that goes before the name of the item.

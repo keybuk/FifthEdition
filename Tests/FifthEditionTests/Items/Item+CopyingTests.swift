@@ -48,6 +48,7 @@ struct ItemCopyingTests {
                     "charges": 3,
                     "recharge": "dawn",
                     "tier": "major",
+                    "customProperties": {"Maker": "Nobody"},
                     "entries": ["It hums."]
                 }
             ]
@@ -64,6 +65,7 @@ struct ItemCopyingTests {
             properties: .init(values: [Sourced(.evolvingItem, source: "AU"), Sourced(.twoHanded, source: "XPHB")]),
             charges: .init(maximum: 5, recharge: .dawn),
             bonuses: [.armorClass: 1, .weapons: 3],
+            customProperties: ["Maker": "Nobody"],
             entries: ["It hums.", "It is hungry."],
         ))
     }

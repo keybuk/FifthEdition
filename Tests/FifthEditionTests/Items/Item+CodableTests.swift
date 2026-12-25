@@ -88,6 +88,9 @@ struct ItemCodableTests {
                 "hasRefs": true,
                 "hasFluff": true,
                 "hasFluffImages": true,
+                "customProperties": {
+                    "Maker": "Nobody"
+                },
                 "srd": true,
                 "srd52": true,
                 "basicRules": true,
@@ -114,6 +117,7 @@ struct ItemCodableTests {
                 tier: .major,
                 isCursed: true,
                 isSentient: true,
+                customProperties: ["Maker": "Nobody"],
                 entries: ["It stares."],
                 additionalEntries: ["It blinks."],
                 hasReferences: true,

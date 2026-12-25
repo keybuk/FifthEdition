@@ -22,7 +22,10 @@ struct MagicVariantRequirementCodableTests {
                 "property": "T|XPHB",
                 "dmgType": "P",
                 "scfType": "arcane",
-                "weapon": true
+                "weapon": true,
+                "customProperties": {
+                    "Forged": true
+                }
             }
             """,
             value: MagicVariant.Requirement(
@@ -34,6 +37,7 @@ struct MagicVariantRequirementCodableTests {
                 damageType: .piercing,
                 focusType: .arcane,
                 kinds: [.weapon],
+                customProperties: ["Forged": true],
             ),
         )
     }

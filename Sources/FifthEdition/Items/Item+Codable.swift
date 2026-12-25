@@ -144,6 +144,7 @@ extension Item: Codable {
         case hasReferences = "hasRefs"
         case hasFluff
         case hasFluffImages
+        case customProperties
         case srd
         case srd52
         case basicRules
@@ -271,6 +272,10 @@ extension Item: Codable {
         hasReferences = try container.decodeIfPresent(Bool.self, forKey: .hasReferences) ?? false
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
+        customProperties = try container.decodeIfPresent(
+            [String: CustomProperty].self,
+            forKey: .customProperties,
+        ) ?? [:]
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
@@ -378,6 +383,7 @@ extension Item: Codable {
         try container.encodeIfPresent(hasReferences ? true : nil, forKey: .hasReferences)
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
         try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
+        try container.encodeIfPresent(!customProperties.isEmpty ? customProperties : nil, forKey: .customProperties)
         try container.encodeIfPresent(srd, forKey: .srd)
         try container.encodeIfPresent(srd52, forKey: .srd52)
         try container.encodeIfPresent(basicRules, forKey: .basicRules)

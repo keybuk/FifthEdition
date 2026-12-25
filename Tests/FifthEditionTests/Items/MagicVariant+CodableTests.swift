@@ -32,7 +32,11 @@ struct MagicVariantCodableTests {
                         "Longsword",
                         "Rapier"
                     ],
-                    "net": true
+                    "net": true,
+                    "customProperties": {
+                        "Broken": true,
+                        "Rank": 3
+                    }
                 },
                 "ammo": true,
                 "entries": [
@@ -56,17 +60,29 @@ struct MagicVariantCodableTests {
                     "bonusWeapon": "+1",
                     "entries": [
                         "You have a {=bonusWeapon} bonus."
-                    ]
+                    ],
+                    "customProperties": {
+                        "Forged": true
+                    }
                 },
                 "hasFluff": true,
-                "hasFluffImages": true
+                "hasFluffImages": true,
+                "customProperties": {
+                    "Maker": "Nobody"
+                }
             }
             """,
             value: MagicVariant(
                 type: Sourced(.genericVariant, source: "DMG"),
                 isAmmunition: true,
                 requirements: [.init(type: Sourced(.meleeWeapon, source: "XPHB"), kinds: [.sword])],
-                exclusions: [.init(names: ["Longsword", "Rapier"]), .init(kinds: [.net])],
+                exclusions: [
+                    .init(names: ["Longsword", "Rapier"]),
+                    .init(kinds: [.net]),
+                    .init(customProperties: ["Broken": true]),
+                    .init(customProperties: ["Rank": 3]),
+                ],
+                customProperties: ["Maker": "Nobody"],
                 namePrefix: "+1 ",
                 nameSuffix: " of Doom",
                 nameRemoved: " Sword",
@@ -84,6 +100,7 @@ struct MagicVariantCodableTests {
                     edition: .legacy,
                     rarity: .uncommon,
                     bonuses: [.weapons: 1],
+                    customProperties: ["Forged": true],
                     entries: ["You have a {=bonusWeapon} bonus."],
                     hasFluff: true,
                     hasFluffImages: true,
