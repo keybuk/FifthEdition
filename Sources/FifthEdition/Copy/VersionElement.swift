@@ -41,17 +41,27 @@ extension VersionElement {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         guard container.contains(.versions) else { return [] }
 
+        // A version that states no source has that of the content.
+        let contentDecoder = decoder
+        let contentKeys: Set = [CodingKeys.source.stringValue]
+
         var versionsContainer = try container.nestedUnkeyedContainer(forKey: .versions)
         var elements: [Self] = []
         while !versionsContainer.isAtEnd {
             let decoder = try versionsContainer.superDecoder()
             let versionContainer = try decoder.container(keyedBy: CodingKeys.self)
             guard versionContainer.contains(.abstract) else {
-                elements.append(Self(decoder: decoder))
+                elements.append(Self(
+                    decoder: OverridingDecoder(decoder, overriding: contentDecoder, keys: contentKeys),
+                ))
                 continue
             }
 
-            let abstractDecoder = try versionContainer.superDecoder(forKey: .abstract)
+            let abstractDecoder = try OverridingDecoder(
+                versionContainer.superDecoder(forKey: .abstract),
+                overriding: contentDecoder,
+                keys: contentKeys,
+            )
             var implementationsContainer = try versionContainer.nestedUnkeyedContainer(forKey: .implementations)
             while !implementationsContainer.isAtEnd {
                 let decoder = try implementationsContainer.superDecoder()

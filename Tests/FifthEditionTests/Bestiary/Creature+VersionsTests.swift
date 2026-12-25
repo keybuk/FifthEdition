@@ -64,6 +64,21 @@ struct CreatureVersionsTests {
     }
 
     @Test
+    func `Version has the source of its creature unless it states one`() throws {
+        let bestiary = try Self.decode("""
+        {
+            "monster": [{
+                "name": "Colossus",
+                "source": "HB",
+                "_versions": [{"name": "Sentient Colossus", "int": 12}]
+            }]
+        }
+        """)
+        #expect(bestiary.creature[0].versions == [UID("Sentient Colossus", source: "HB")])
+        #expect(bestiary.creature[1].source == "HB")
+    }
+
+    @Test
     func `Version takes only the keys it preserves`() throws {
         let bestiary = try Self.decode("""
         {
