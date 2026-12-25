@@ -138,7 +138,7 @@ public struct RulesEntry: View {
     public init(_ rule: Rule) {
         // Rules are long enough for headings with lines of their own, which are larger in a rule that is a section of
         // a book.
-        depth = if rule.entryType == "section" { .title } else { .subtitle }
+        depth = if rule.entryType == .section { .title } else { .subtitle }
         entries = rule.entries
         extraStat = if let type = rule.type { .ruleType(type) } else { nil }
         followUp = nil

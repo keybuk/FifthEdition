@@ -65,7 +65,7 @@ public struct Rule: Equatable, Hashable, Sendable {
     // MARK: Entry
 
     /// Type of entry that ``entries`` should be rendered within.
-    public var entryType: String?
+    public var entryType: Entry.EntryType?
 
     /// Rules text.
     public var entries: [Entry]
