@@ -4,12 +4,9 @@ Swift support for 5etools schema.
 
 ## Topics
 
-### Parsing Homebrew
-
-- ``Homebrew``
-
 ### Parsing 5etools Data
 
+- <doc:Parsing>
 - ``Actions``
 - ``Adventures``
 - ``Backgrounds``
@@ -37,18 +34,23 @@ Swift support for 5etools schema.
 - ``UnlistedSources``
 - ``Vehicles``
 
+### Parsing Homebrew
+
+- ``Homebrew``
+
 ### Parsing Support
 
-- <doc:Parsing>
 - ``ContentCollection``
 - ``ContentContainer``
 - ``ContentLocation``
 - ``CopyableContentContainer``
+- ``CopyDecodingConfiguration``
 - ``Entity``
 - ``Index``
 - ``Meta``
 - ``PublishedContent``
-- ``UID``
+- ``PublishedCorpus``
+- ``UnresolvedCopiesError``
 
 ### Formatting
 
@@ -65,3 +67,9 @@ Swift support for 5etools schema.
 - ``MarkupRoll``
 - ``MarkupTextStyle``
 - ``MarkupUnit``
+
+### Common Types
+
+- ``Dice``
+- ``Die``
+- ``UID``
