@@ -175,8 +175,8 @@ public extension Entry {
         /// Units of the maximum display height.
         public var maxHeightUnits: String?
 
-        /// Rendering style.
-        public var style: String?
+        /// Style of the image.
+        public var style: Style?
 
         /// Whether the image is mostly transparent and expects a light background.
         public var expectsLightBackground: Bool?
@@ -187,3 +187,17 @@ public extension Entry {
 }
 
 extension Entry.Image: Entry.Common {}
+
+public extension Entry.Image {
+    /// Style of an image.
+    enum Style: String, Codable, Equatable, Hashable, Sendable {
+        /// Speaker in a comic, to the left of what they say.
+        case comicSpeakerLeft = "comic-speaker-left"
+
+        /// Speaker in a comic, to the right of what they say.
+        case comicSpeakerRight = "comic-speaker-right"
+
+        /// Symbol of a deity, in a small size.
+        case deitySymbol = "deity-symbol"
+    }
+}

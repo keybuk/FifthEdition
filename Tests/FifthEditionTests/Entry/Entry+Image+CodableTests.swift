@@ -5,6 +5,7 @@
 //  Created by Scott James Remnant on 12/28/25.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
@@ -91,10 +92,26 @@ struct EntryImageCodableTests {
                 maxHeight: 400,
                 maxWidthUnits: "px",
                 maxHeightUnits: "px",
-                style: "deity-symbol",
+                style: .deitySymbol,
                 expectsLightBackground: true,
                 expectsDarkBackground: true,
             )),
         )
+    }
+
+    @Test
+    func `Unknown style throws`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Entry.self, from: Data("""
+            {
+                "type": "image",
+                "href": {
+                    "type": "internal",
+                    "path": "adventure/LMoP/map.webp"
+                },
+                "style": "sideways"
+            }
+            """.utf8))
+        }
     }
 }

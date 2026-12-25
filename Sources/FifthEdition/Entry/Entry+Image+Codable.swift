@@ -25,7 +25,7 @@ extension Entry.Image: Codable {
         maxHeight = try container.decodeIfPresent(Int.self, forKey: .maxHeight)
         maxWidthUnits = try container.decodeIfPresent(String.self, forKey: .maxWidthUnits)
         maxHeightUnits = try container.decodeIfPresent(String.self, forKey: .maxHeightUnits)
-        style = try container.decodeIfPresent(String.self, forKey: .style)
+        style = try container.decodeIfPresent(Style.self, forKey: .style)
         expectsLightBackground = try container.decodeIfPresent(Bool.self, forKey: .expectsLightBackground)
         expectsDarkBackground = try container.decodeIfPresent(Bool.self, forKey: .expectsDarkBackground)
         try decodeCommonProperties(from: container)
