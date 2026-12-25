@@ -15,7 +15,7 @@ public extension LocalizedStringKey.StringInterpolation {
     /// Appends an entry that is displayed as text, in a markup style.
     ///
     /// Strings, integers, and inline entries made only of those are text, which is when
-    /// ``FifthEdition/Entry/isText`` is true. This is the text path of
+    /// `Entry.isText` is true. This is the text path of
     /// ``EntryView``, which a view uses directly to join the text of an entry with text of its own. Any other entry
     /// is displayed by ``EntryView``, and nothing is appended for it.
     ///
@@ -39,7 +39,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(AttributedString(entry: entry, locale: locale) ?? AttributedString()))
     }
 
-    /// Appends a formatted ``FifthEdition/Entry/Statblock``.
+    /// Appends a formatted `Entry.Statblock`.
     ///
     /// - Parameters:
     ///   - statblock: Value to format.
@@ -54,7 +54,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(statblock, format: .statblock, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Entry/Statblock``, formatted using the specified style.
+    /// Appends a `Entry.Statblock`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - statblock: Value to format.
@@ -71,7 +71,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(statblock)))
     }
 
-    /// Appends a formatted ``FifthEdition/Entry/Table/Cell/Roll``.
+    /// Appends a formatted `Entry.Table.Cell.Roll`.
     ///
     /// - Parameters:
     ///   - tableRoll: Value to format.
@@ -86,7 +86,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(tableRoll, format: .tableRoll, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Entry/Table/Cell/Roll``, formatted using the specified style.
+    /// Appends a `Entry.Table.Cell.Roll`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - tableRoll: Value to format.

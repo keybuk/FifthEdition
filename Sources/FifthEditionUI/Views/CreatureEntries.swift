@@ -51,7 +51,7 @@ public struct CreatureEntries: View {
     ///
     /// - Parameters:
     ///   - creature: Creature to display.
-    ///   - legendaryGroup: Legendary group that the creature refers to with ``FifthEdition/Creature/legendaryGroup``,
+    ///   - legendaryGroup: Legendary group that the creature refers to with `Creature.legendaryGroup`,
     ///     or `nil` to display none.
     ///   - edition: Edition whose format to display the creature in, or `nil` for the edition inferred from the
     ///     creature.

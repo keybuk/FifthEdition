@@ -14,7 +14,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: CharacterOption.OptionType
 
-    /// Appends a formatted ``FifthEdition/CharacterOption/OptionType``.
+    /// Appends a formatted `CharacterOption.OptionType`.
     ///
     /// - Parameters:
     ///   - characterOptionType: Value to format.
@@ -29,7 +29,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(characterOptionType, format: .characterOptionType, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/CharacterOption/OptionType``, formatted using the specified style.
+    /// Appends a `CharacterOption.OptionType`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - characterOptionType: Value to format.
@@ -46,7 +46,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(characterOptionType)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/CharacterOption/OptionType`` values.
+    /// Appends a formatted collection of `CharacterOption.OptionType` values.
     ///
     /// - Parameters:
     ///   - characterOptionTypes: Values to format.
@@ -63,7 +63,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(characterOptionTypes, format: .characterOptionTypes(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/CharacterOption/OptionType`` values, formatted using the specified style.
+    /// Appends a collection of `CharacterOption.OptionType` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - characterOptionTypes: Values to format.
@@ -84,7 +84,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: OptionalFeatureType
 
-    /// Appends a formatted ``FifthEdition/OptionalFeatureType``.
+    /// Appends a formatted `OptionalFeatureType`.
     ///
     /// - Parameters:
     ///   - optionalFeatureType: Value to format.
@@ -99,7 +99,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(optionalFeatureType, format: .optionalFeatureType, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/OptionalFeatureType``, formatted using the specified style.
+    /// Appends a `OptionalFeatureType`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - optionalFeatureType: Value to format.
@@ -116,7 +116,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(optionalFeatureType)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/OptionalFeatureType`` values.
+    /// Appends a formatted collection of `OptionalFeatureType` values.
     ///
     /// - Parameters:
     ///   - optionalFeatureTypes: Values to format.
@@ -133,7 +133,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(optionalFeatureTypes, format: .optionalFeatureTypes(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/OptionalFeatureType`` values, formatted using the specified style.
+    /// Appends a collection of `OptionalFeatureType` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - optionalFeatureTypes: Values to format.
@@ -154,7 +154,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: ResourceCost
 
-    /// Appends a formatted ``FifthEdition/ResourceCost``.
+    /// Appends a formatted `ResourceCost`.
     ///
     /// - Parameters:
     ///   - resourceCost: Value to format.
@@ -169,7 +169,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(resourceCost, format: .resourceCost, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/ResourceCost``, formatted using the specified style.
+    /// Appends a `ResourceCost`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - resourceCost: Value to format.

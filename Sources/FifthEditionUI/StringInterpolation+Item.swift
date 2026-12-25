@@ -14,7 +14,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Item.Armor
 
-    /// Appends a formatted ``FifthEdition/Item/Armor``.
+    /// Appends a formatted `Item.Armor`.
     ///
     /// - Parameters:
     ///   - armor: Value to format.
@@ -29,7 +29,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(armor, format: .itemArmor, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Item/Armor``, formatted using the specified style.
+    /// Appends a `Item.Armor`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - armor: Value to format.
@@ -48,7 +48,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Item.Attunement
 
-    /// Appends a formatted ``FifthEdition/Item/Attunement``.
+    /// Appends a formatted `Item.Attunement`.
     ///
     /// - Parameters:
     ///   - attunement: Value to format.
@@ -63,7 +63,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(attunement, format: .itemAttunement(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Item/Attunement``, formatted using the specified style.
+    /// Appends a `Item.Attunement`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - attunement: Value to format.
@@ -82,7 +82,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Item.Classification
 
-    /// Appends a formatted ``FifthEdition/Item/Classification``.
+    /// Appends a formatted `Item.Classification`.
     ///
     /// - Parameters:
     ///   - classification: Value to format.
@@ -97,7 +97,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(classification, format: .itemClassification(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Item/Classification``, formatted using the specified style.
+    /// Appends a `Item.Classification`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - classification: Value to format.
@@ -116,7 +116,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Item.Cost
 
-    /// Appends a formatted ``FifthEdition/Item/Cost``.
+    /// Appends a formatted `Item.Cost`.
     ///
     /// - Parameters:
     ///   - cost: Value to format.
@@ -131,7 +131,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(cost, format: .itemCost(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Item/Cost``, formatted using the specified style.
+    /// Appends a `Item.Cost`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - cost: Value to format.
@@ -150,7 +150,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Item.Dimensions
 
-    /// Appends a formatted ``FifthEdition/Item/Dimensions``.
+    /// Appends a formatted `Item.Dimensions`.
     ///
     /// - Parameters:
     ///   - dimensions: Value to format.
@@ -165,7 +165,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(dimensions, format: .itemDimensions, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Item/Dimensions``, formatted using the specified style.
+    /// Appends a `Item.Dimensions`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - dimensions: Value to format.
@@ -184,7 +184,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Item.Properties
 
-    /// Appends a formatted ``FifthEdition/Item/Properties``.
+    /// Appends a formatted `Item.Properties`.
     ///
     /// - Parameters:
     ///   - properties: Value to format.
@@ -199,7 +199,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(properties, format: .itemProperties(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Item/Properties``, formatted using the specified style.
+    /// Appends a `Item.Properties`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - properties: Value to format.
@@ -218,7 +218,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Item.Transport
 
-    /// Appends a formatted ``FifthEdition/Item/Transport``.
+    /// Appends a formatted `Item.Transport`.
     ///
     /// - Parameters:
     ///   - transport: Value to format.
@@ -233,7 +233,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(transport, format: .itemTransport(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Item/Transport``, formatted using the specified style.
+    /// Appends a `Item.Transport`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - transport: Value to format.
@@ -252,7 +252,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Item.WeaponDamage
 
-    /// Appends a formatted ``FifthEdition/Item/WeaponDamage``.
+    /// Appends a formatted `Item.WeaponDamage`.
     ///
     /// - Parameters:
     ///   - damage: Value to format.
@@ -267,7 +267,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(damage, format: .weaponDamage(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Item/WeaponDamage``, formatted using the specified style.
+    /// Appends a `Item.WeaponDamage`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - damage: Value to format.
@@ -286,7 +286,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Item.Weight
 
-    /// Appends a formatted ``FifthEdition/Item/Weight``.
+    /// Appends a formatted `Item.Weight`.
     ///
     /// - Parameters:
     ///   - weight: Value to format.
@@ -301,7 +301,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(weight, format: .itemWeight, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Item/Weight``, formatted using the specified style.
+    /// Appends a `Item.Weight`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - weight: Value to format.
@@ -320,7 +320,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: ItemMastery
 
-    /// Appends a formatted collection of ``FifthEdition/ItemMastery`` values with their sources.
+    /// Appends a formatted collection of `ItemMastery` values with their sources.
     ///
     /// - Parameters:
     ///   - itemMasteries: Values to format.
@@ -340,7 +340,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Rarity
 
-    /// Appends a formatted ``FifthEdition/Rarity``.
+    /// Appends a formatted `Rarity`.
     ///
     /// - Parameters:
     ///   - rarity: Value to format.
@@ -355,7 +355,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(rarity, format: .rarity(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Rarity``, formatted using the specified style.
+    /// Appends a `Rarity`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - rarity: Value to format.

@@ -286,8 +286,11 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 - A blank line before every doc comment.
 - When you do document a protocol requirement, copy the protocol's own wording ("Formats a value, using this style.").
 - Set wording: a format style's `init` is "Creates a format style." with parameters copied from the property comments;
-  an interpolation is "Appends a formatted ``FifthEdition/X``."; an attribute key's property is "Attribute holding the
-  ``X`` that the text was formatted from."
+  an interpolation is "Appends a formatted `X`."; an attribute key's property is "Attribute holding the ``X`` that the
+  text was formatted from."
+- Documentation builds in Xcode without warnings. FifthEditionUI can't link to types of FifthEdition, so it names them in
+  single backticks (`Creature.Skills`). A link to an overloaded method says which one it means
+  (``` ``SwiftUICore/View/onRoll(perform:)-(_)->_`` ```).
 - A type with a parser documents the whole format it parses in a `## Format` section of its doc comment.
 - Write "a ``Dice`` formula", not "a ``Dice``": name the thing, then link the type. Say "notation" or "result", not
   "sum" or "total", unless it is one.

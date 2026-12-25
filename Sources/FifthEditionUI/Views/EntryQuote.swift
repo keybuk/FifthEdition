@@ -13,7 +13,7 @@ import SwiftUI
 /// Quotation marks surround the whole of the quote rather than each of its paragraphs, and its text is in italics,
 /// unless the quote is to be displayed without either. The people quoted follow it, then the work it is taken from.
 ///
-/// A quote with the style ``FifthEdition/Entry/Quote/Style/pull`` is centered, and in larger type.
+/// A quote with the style `Entry.Quote.Style.pull` is centered, and in larger type.
 struct EntryQuote: View {
     /// Font of the text around the quote, or `nil` for the default.
     @Environment(\.font) private var font

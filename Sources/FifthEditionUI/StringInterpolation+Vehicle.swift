@@ -14,7 +14,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Vehicle.Capacity
 
-    /// Appends a formatted ``FifthEdition/Vehicle/Capacity``.
+    /// Appends a formatted `Vehicle.Capacity`.
     ///
     /// - Parameters:
     ///   - vehicleCapacity: Value to format.
@@ -29,7 +29,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(vehicleCapacity, format: .vehicleCapacity, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Vehicle/Capacity``, formatted using the specified style.
+    /// Appends a `Vehicle.Capacity`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleCapacity: Value to format.
@@ -48,7 +48,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Vehicle.Cargo
 
-    /// Appends a formatted ``FifthEdition/Vehicle/Cargo``.
+    /// Appends a formatted `Vehicle.Cargo`.
     ///
     /// - Parameters:
     ///   - vehicleCargo: Value to format.
@@ -63,7 +63,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(vehicleCargo, format: .vehicleCargo, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Vehicle/Cargo``, formatted using the specified style.
+    /// Appends a `Vehicle.Cargo`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleCargo: Value to format.
@@ -82,7 +82,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Vehicle.Dimensions
 
-    /// Appends a formatted ``FifthEdition/Vehicle/Dimensions``.
+    /// Appends a formatted `Vehicle.Dimensions`.
     ///
     /// - Parameters:
     ///   - vehicleDimensions: Value to format.
@@ -97,7 +97,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(vehicleDimensions, format: .vehicleDimensions(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Vehicle/Dimensions``, formatted using the specified style.
+    /// Appends a `Vehicle.Dimensions`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleDimensions: Value to format.
@@ -116,7 +116,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Vehicle.HitPoints
 
-    /// Appends a formatted ``FifthEdition/Vehicle/HitPoints``.
+    /// Appends a formatted `Vehicle.HitPoints`.
     ///
     /// - Parameters:
     ///   - vehicleHitPoints: Value to format.
@@ -131,7 +131,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(vehicleHitPoints, format: .vehicleHitPoints(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Vehicle/HitPoints``, formatted using the specified style.
+    /// Appends a `Vehicle.HitPoints`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleHitPoints: Value to format.
@@ -150,7 +150,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Vehicle.Pace
 
-    /// Appends a formatted ``FifthEdition/Vehicle/Pace``.
+    /// Appends a formatted `Vehicle.Pace`.
     ///
     /// - Parameters:
     ///   - vehiclePace: Value to format.
@@ -165,7 +165,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(vehiclePace, format: .vehiclePace(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Vehicle/Pace``, formatted using the specified style.
+    /// Appends a `Vehicle.Pace`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehiclePace: Value to format.
@@ -216,7 +216,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Vehicle.Station.Cost
 
-    /// Appends a formatted ``FifthEdition/Vehicle/Station/Cost``.
+    /// Appends a formatted `Vehicle.Station.Cost`.
     ///
     /// - Parameters:
     ///   - cost: Value to format.
@@ -231,7 +231,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(cost, format: .vehicleStationCost(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Vehicle/Station/Cost``, formatted using the specified style.
+    /// Appends a `Vehicle.Station.Cost`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - cost: Value to format.
@@ -248,7 +248,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(cost)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/Vehicle/Station/Cost`` values.
+    /// Appends a formatted collection of `Vehicle.Station.Cost` values.
     ///
     /// - Parameters:
     ///   - vehicleStationCosts: Values to format.
@@ -265,7 +265,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(vehicleStationCosts, format: .vehicleStationCosts(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/Vehicle/Station/Cost`` values, formatted using the specified style.
+    /// Appends a collection of `Vehicle.Station.Cost` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleStationCosts: Values to format.
@@ -286,7 +286,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Vehicle.Terrain
 
-    /// Appends a formatted ``FifthEdition/Vehicle/Terrain``.
+    /// Appends a formatted `Vehicle.Terrain`.
     ///
     /// - Parameters:
     ///   - vehicleTerrain: Value to format.
@@ -301,7 +301,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(vehicleTerrain, format: .vehicleTerrain(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Vehicle/Terrain``, formatted using the specified style.
+    /// Appends a `Vehicle.Terrain`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleTerrain: Value to format.
@@ -318,7 +318,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(vehicleTerrain)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/Vehicle/Terrain`` values.
+    /// Appends a formatted collection of `Vehicle.Terrain` values.
     ///
     /// - Parameters:
     ///   - vehicleTerrains: Values to format.
@@ -335,7 +335,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(vehicleTerrains, format: .vehicleTerrains(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/Vehicle/Terrain`` values, formatted using the specified style.
+    /// Appends a collection of `Vehicle.Terrain` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleTerrains: Values to format.
@@ -356,7 +356,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: VehicleUpgradeType
 
-    /// Appends a formatted ``FifthEdition/VehicleUpgradeType``.
+    /// Appends a formatted `VehicleUpgradeType`.
     ///
     /// - Parameters:
     ///   - vehicleUpgradeType: Value to format.
@@ -371,7 +371,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(vehicleUpgradeType, format: .vehicleUpgradeType(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/VehicleUpgradeType``, formatted using the specified style.
+    /// Appends a `VehicleUpgradeType`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleUpgradeType: Value to format.
@@ -388,7 +388,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(vehicleUpgradeType)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/VehicleUpgradeType`` values.
+    /// Appends a formatted collection of `VehicleUpgradeType` values.
     ///
     /// - Parameters:
     ///   - vehicleUpgradeTypes: Values to format.
@@ -405,7 +405,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(vehicleUpgradeTypes, format: .vehicleUpgradeTypes(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/VehicleUpgradeType`` values, formatted using the specified style.
+    /// Appends a collection of `VehicleUpgradeType` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - vehicleUpgradeTypes: Values to format.

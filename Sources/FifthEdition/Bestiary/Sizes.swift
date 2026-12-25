@@ -17,16 +17,16 @@ public struct Sizes: Equatable, Hashable, Sendable {
     @Init(label: "_")
     public var sizes: Set<Size>
 
-    /// Human-readable text appended to ``size``.
+    /// Human-readable text appended to ``sizes``.
     ///
-    /// Typically used to provide human-readable text for choosing between multiple sizes in ``size``. May contain
+    /// Typically used to provide human-readable text for choosing between multiple sizes in ``sizes``. May contain
     /// inline markup, see <doc:Markup>.
     public var note: String?
 
     /// Initialize a creature's size.
     /// - Parameters:
     ///   - size: The creature's size.
-    ///   - note: Human-readable text appended to ``size``.
+    ///   - note: Human-readable text appended to ``sizes``.
     public init(_ size: Size,
                 note: String? = nil)
     {
