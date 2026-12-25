@@ -103,12 +103,18 @@ public struct ModernAbilities: View {
             Color.clear
                 .gridCellColumns(2)
                 .gridCellUnsizedAxes([.horizontal, .vertical])
+
+            // The columns share the width equally, so a heading can be wider than its column even when the grid fits.
             Text("MOD", bundle: .module)
                 .font(.caption)
                 .foregroundStyle(Color.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
             Text("SAVE", bundle: .module)
                 .font(.caption)
                 .foregroundStyle(Color.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
         }
     }
 
