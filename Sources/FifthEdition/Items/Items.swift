@@ -41,3 +41,14 @@ public struct Items: Encodable, Equatable, Hashable, Sendable {
     /// Metadata.
     public var meta: Meta?
 }
+
+extension Items: ContentContainer {
+    /// Collections of content in the container.
+    public static let collections: [ContentCollection<Self>] = [
+        .init(\.item),
+        .init(\.group, entity: .itemGroup),
+    ]
+
+    /// Where the data files of the container are found.
+    public static let location: ContentLocation = .shared(path: jsonPath)
+}

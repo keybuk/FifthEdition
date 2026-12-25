@@ -1,0 +1,48 @@
+//
+//  ContentContainerTests.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/25/26.
+//
+
+import Testing
+@testable import FifthEdition
+
+struct ContentContainerTests {
+    /// Returns the names of the content in each collection of a container, by kind.
+    static func names<Container: ContentContainer>(in container: Container) -> [Entity: [String]] {
+        Container.collections.reduce(into: [:]) { names, collection in
+            names[collection.entity] = collection.content(of: container).map(\.name)
+        }
+    }
+
+    @Test
+    func `Collections of items tell groups from items`() {
+        let items = Items(
+            item: [Item(name: "Bag of Holding", source: "XDMG")],
+            group: [Item(name: "Spell Scroll", source: "XDMG")],
+        )
+        #expect(Self.names(in: items) == [.item: ["Bag of Holding"], .itemGroup: ["Spell Scroll"]])
+    }
+
+    @Test
+    func `Collection of mundane items has a kind of its own`() {
+        let baseItems = BaseItems(item: [Item(name: "Longsword", source: "XPHB")])
+        #expect(Self.names(in: baseItems) == [
+            .baseItem: ["Longsword"],
+            .itemMastery: [],
+            .itemProperty: [],
+            .itemType: [],
+        ])
+    }
+
+    @Test
+    func `Location of a container with a file for each source is its index`() {
+        #expect(Bestiary.location == .indexed(indexPath: "data/bestiary/index.json", basePath: "data/bestiary"))
+    }
+
+    @Test
+    func `Location of a container with one file is its path`() {
+        #expect(Items.location == .shared(path: "data/items.json"))
+    }
+}

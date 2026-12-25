@@ -36,3 +36,14 @@ public struct Vehicles: Codable, Equatable, Hashable, Sendable {
     /// Metadata.
     public var meta: Meta?
 }
+
+extension Vehicles: ContentContainer {
+    /// Collections of content in the container.
+    public static let collections: [ContentCollection<Self>] = [
+        .init(\.vehicle),
+        .init(\.upgrade),
+    ]
+
+    /// Where the data files of the container are found.
+    public static let location: ContentLocation = .shared(path: jsonPath)
+}
