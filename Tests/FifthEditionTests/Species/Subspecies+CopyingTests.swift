@@ -130,7 +130,7 @@ struct SubspeciesVersionsTests {
     func `Version of a subspecies needs the species`() throws {
         let data = Data(#"{"subrace": [\#(Self.subspeciesJson)]}"#.utf8)
         #expect(try JSONDecoder().decode(Taxonomy.self, from: data).species.isEmpty)
-        #expect(throws: UnresolvedCopiesError([Self.species.uid])) {
+        #expect(throws: UnresolvedCopiesError([.species: [Self.species.uid]])) {
             try JSONDecoder().decode(
                 Taxonomy.self,
                 from: data,
@@ -163,7 +163,10 @@ struct SubspeciesVersionsTests {
             ]
         }
         """
-        #expect(throws: UnresolvedCopiesError(["Kobold|VGM", Self.species.uid, "High|PHB"])) {
+        #expect(throws: UnresolvedCopiesError([
+            .species: ["Kobold|VGM", Self.species.uid],
+            .subspecies: ["High|PHB"],
+        ])) {
             try JSONDecoder().decode(
                 Taxonomy.self,
                 from: Data(json.utf8),

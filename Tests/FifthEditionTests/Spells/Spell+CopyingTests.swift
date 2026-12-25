@@ -81,7 +81,7 @@ struct SpellCopyingTests {
         let json = #"{"spell": [{"name": "Boom", "source": "HB", "_copy": {"name": "Fireball", "source": "PHB"}}]}"#
         let data = Data(json.utf8)
         #expect(try JSONDecoder().decode(Spells.self, from: data).spell == [])
-        #expect(throws: UnresolvedCopiesError(["Fireball|PHB"])) {
+        #expect(throws: UnresolvedCopiesError([.spell: ["Fireball|PHB"]])) {
             try JSONDecoder().decode(Spells.self, from: data, configuration: CopyDecodingConfiguration())
         }
 

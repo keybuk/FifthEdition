@@ -11,10 +11,13 @@ import Testing
 struct UnresolvedCopiesErrorTests {
     @Test
     func `Union adds the parents and templates of another error`() {
-        var error = UnresolvedCopiesError(["Goblin|MM", "Dagger|PHB"], templates: ["Skeleton|MM"])
-        error.formUnion(UnresolvedCopiesError(["Goblin|MM", "Fireball|PHB"], templates: ["Drow|MM"]))
+        var error = UnresolvedCopiesError([.creature: ["Goblin|MM"], .item: ["Dagger|PHB"]], templates: ["Skeleton|MM"])
+        error.formUnion(UnresolvedCopiesError(
+            [.creature: ["Orc|MM"], .spell: ["Fireball|PHB"]],
+            templates: ["Drow|MM"],
+        ))
         #expect(error == UnresolvedCopiesError(
-            ["Goblin|MM", "Dagger|PHB", "Fireball|PHB"],
+            [.creature: ["Goblin|MM", "Orc|MM"], .item: ["Dagger|PHB"], .spell: ["Fireball|PHB"]],
             templates: ["Skeleton|MM", "Drow|MM"],
         ))
     }

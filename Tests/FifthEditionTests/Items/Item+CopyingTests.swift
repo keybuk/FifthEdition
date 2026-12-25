@@ -107,7 +107,7 @@ struct ItemCopyingTests {
         let json = #"{"item": [{"name": "Shiv", "source": "HB", "_copy": {"name": "Dagger", "source": "PHB"}}]}"#
         let data = Data(json.utf8)
         #expect(try JSONDecoder().decode(Items.self, from: data).item == [])
-        #expect(throws: UnresolvedCopiesError.self) {
+        #expect(throws: UnresolvedCopiesError([.item: ["Dagger|PHB"]])) {
             try JSONDecoder().decode(Items.self, from: data, configuration: Items.DecodingConfiguration())
         }
 
@@ -129,7 +129,7 @@ struct ItemCopyingTests {
             "itemGroup": [{"name": "Shivs", "source": "HB", "_copy": {"name": "Daggers", "source": "PHB"}}]
         }
         """#
-        #expect(throws: UnresolvedCopiesError(["Dagger|PHB", "Daggers|PHB"])) {
+        #expect(throws: UnresolvedCopiesError([.item: ["Dagger|PHB"], .itemGroup: ["Daggers|PHB"]])) {
             try JSONDecoder().decode(
                 Items.self,
                 from: Data(json.utf8),

@@ -47,7 +47,7 @@ extension Taxonomy: CopyDecodableContainer {
         let speciesByUID = species.reduce(into: configuration?.species.parents ?? [:]) { $0[$1.uid] = $1 }
         for (subspecies, decoder) in copies.elements where !subspecies.versions.isEmpty {
             guard let species = speciesByUID[subspecies.species] else {
-                unresolved.uids.insert(subspecies.species)
+                unresolved.parents[.species, default: []].insert(subspecies.species)
                 continue
             }
 
