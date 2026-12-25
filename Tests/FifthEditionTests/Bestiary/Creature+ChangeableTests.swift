@@ -84,6 +84,16 @@ struct CreatureChangeableTests {
     }
 
     @Test
+    func `applying(_:) removes the note about the size`() throws {
+        var creature = Self.goblin
+        creature.size.sizes = [.small]
+        creature.size.note = "or Medium"
+        creature = try creature.applying(Creature.Change(size: [.removeNote]))
+        #expect(creature.size.sizes == [.small])
+        #expect(creature.size.note == nil)
+    }
+
+    @Test
     func `applying(_:) limits the size`() throws {
         var creature = Self.goblin
         creature.size.sizes = [.medium, .gargantuan]

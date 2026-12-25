@@ -9,6 +9,7 @@ import Foundation
 
 extension Creature.Change: Codable {
     enum CodingKeys: String, CodingKey {
+        case sizeNote
         case hitPoints = "hp"
         case savingThrows = "save"
         case skills = "skill"
@@ -73,6 +74,7 @@ extension Creature.Change: Codable {
         // {"resist": {"mode": "appendArr", ...}, "trait": [...], "*": {"mode": "replaceTxt", ...}}: each key holds one
         // change or an array of them, and "*" holds the text changes for every list of entries.
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        size = try container.decodeChanges(forKey: .sizeNote)
         hitPoints = try container.decodeChanges(forKey: .hitPoints)
         savingThrows = try container.decodeChanges(forKey: .savingThrows)
         skills = try container.decodeChanges(forKey: .skills)
@@ -129,8 +131,11 @@ extension Creature.Change: Codable {
     }
 
     public func encode(to encoder: any Encoder) throws {
-        // Proficiencies, and changes to one spellcasting entry, can only be under "_", which comes after the changes
-        // under each property's own key.
+        // Limits to the size, proficiencies, and changes to one spellcasting entry, can only be under "_", which comes
+        // after the changes under each property's own key.
+        let (sizeNote, otherSize) = try size.partitionedOther(codingPath: encoder.codingPath) {
+            if case .limit = $0 { true } else { false }
+        }
         let (savingThrows, otherSavingThrows) = try savingThrows.partitionedOther(codingPath: encoder.codingPath) {
             if case .addProficiency = $0 { true } else { false }
         }
@@ -142,6 +147,7 @@ extension Creature.Change: Codable {
         }
 
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeChanges(sizeNote, forKey: .sizeNote)
         try container.encodeChanges(hitPoints, forKey: .hitPoints)
         try container.encodeChanges(savingThrows, forKey: .savingThrows)
         try container.encodeChanges(skills, forKey: .skills)
@@ -190,7 +196,7 @@ extension Creature.Change: Codable {
             guard case let .change(target, change) = change else { return nil }
             return SpellcastingEntryChange(target: target, change: change)
         }
-        let others: [[any Encodable]] = [otherSavingThrows, senses, otherSkills, entryChanges, size, challenge]
+        let others: [[any Encodable]] = [otherSavingThrows, senses, otherSkills, entryChanges, otherSize, challenge]
         if others.contains(where: { !$0.isEmpty }) {
             var othersContainer = container.nestedUnkeyedContainer(forKey: .other)
             for other in others.joined() {
@@ -323,6 +329,7 @@ private extension Creature.Change {
 
         let prop = try container.decode(String.self, forKey: .prop)
         switch CodingKeys(stringValue: prop) {
+        case .sizeNote: size.append(.removeNote)
         case .hitPoints: hitPoints.append(.removeAll)
         case .savingThrows: savingThrows.append(.removeAll)
         case .skills: skills.append(.removeAll)
