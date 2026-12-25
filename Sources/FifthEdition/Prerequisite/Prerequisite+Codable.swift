@@ -63,13 +63,13 @@ extension Prerequisite: Codable {
         optionalFeatures = try container.decodeIfPresent([Content].self, forKey: .optionalFeatures) ?? []
         features = try container.decodeIfPresent([String].self, forKey: .features) ?? []
         items = try container.decodeIfPresent([String].self, forKey: .items) ?? []
-        itemTypes = try container.decodeIfPresent([String].self, forKey: .itemTypes) ?? []
+        itemTypes = try container.decodeIfPresent([Sourced<ItemType>].self, forKey: .itemTypes) ?? []
 
         // itemProperty is null when the item can't have any.
         itemProperties = if try container.decodeNilIfPresent(forKey: .itemProperties) {
             []
         } else {
-            try container.decodeIfPresent([String].self, forKey: .itemProperties)
+            try container.decodeIfPresent([Sourced<ItemProperty>].self, forKey: .itemProperties)
         }
 
         // other is the text on its own, and otherSummary is an object that has a summary as well.

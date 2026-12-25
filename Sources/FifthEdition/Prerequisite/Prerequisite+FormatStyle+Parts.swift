@@ -94,16 +94,17 @@ extension Prerequisite.FormatStyle {
         parts.append(choice(value.optionalFeatures.map { format(content: $0, entity: .optionalfeature) }))
         parts.append(choice(value.backgrounds.map { format(name: $0.name, text: $0.text) }))
 
-        // Items, whose types and properties are abbreviations that only the item data can expand.
+        // Items, and their types and properties.
         parts.append(choice(value.items.map { $0.formatted(.markup.attributed.locale(locale)) }))
         if !value.itemTypes.isEmpty {
-            parts.append(value.itemTypes.map { AttributedString($0) }.formatted(.list(type: .and).locale(locale)))
+            let names = value.itemTypes.map { AttributedString($0.value.rawValue) }
+            parts.append(names.formatted(.list(type: .and).locale(locale)))
         }
         if let itemProperties = value.itemProperties {
             if itemProperties.isEmpty {
                 parts.append(AttributedString(localized: "No Other Properties", bundle: .module, locale: locale))
             } else {
-                let names = itemProperties.formatted(.list(type: .and).locale(locale))
+                let names = itemProperties.map(format(itemProperty:)).formatted(.list(type: .and).locale(locale))
                 parts.append(AttributedString(localized: "\(names) Property", bundle: .module, locale: locale))
             }
         }
@@ -176,6 +177,16 @@ private extension Prerequisite.FormatStyle {
         }
         guard let choices = choice(choices) else { return nil }
         return if isSameScore, let score = scores.first { format(minimum: score, of: choices) } else { choices }
+    }
+
+    /// Formats a property of an item.
+    /// - Parameter itemProperty: Property to format.
+    /// - Returns: Name of the property, which refers to its rules.
+    func format(itemProperty: Sourced<ItemProperty>) -> AttributedString {
+        var attributed = AttributedString(itemProperty.value.rawValue)
+        attributed.reference = .content(.itemProperty, name: itemProperty.uid.name, source: itemProperty.source)
+        attributed.itemProperty = itemProperty.value
+        return attributed
     }
 
     /// Formats a feat or optional feature.

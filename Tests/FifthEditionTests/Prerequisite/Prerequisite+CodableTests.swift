@@ -126,7 +126,7 @@ struct PrerequisiteCodableTests {
             json: """
             {
                 "itemType": [
-                    "M"
+                    "M|XPHB"
                 ],
                 "itemProperty": [
                     "F",
@@ -134,7 +134,10 @@ struct PrerequisiteCodableTests {
                 ]
             }
             """,
-            value: Prerequisite(itemTypes: ["M"], itemProperties: ["F", "L"]),
+            value: Prerequisite(
+                itemTypes: [Sourced(.meleeWeapon, source: "XPHB")],
+                itemProperties: [Sourced(.finesse), Sourced(.light)],
+            ),
         )
     }
 

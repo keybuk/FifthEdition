@@ -172,9 +172,9 @@ struct PrerequisiteFormatStyleTests {
         ),
         (Prerequisite(items: ["A suit of armor"]), "A suit of armor", "A suit of armor"),
         (
-            Prerequisite(itemTypes: ["M"], itemProperties: ["F", "L"]),
-            "M, F and L Property",
-            "M, F and L Property",
+            Prerequisite(itemTypes: [Sourced(.meleeWeapon)], itemProperties: [Sourced(.finesse), Sourced(.light)]),
+            "Melee Weapon, Finesse and Light Property",
+            "Melee Weapon, Finesse and Light Property",
         ),
         (Prerequisite(itemProperties: []), "No Other Properties", "No Other Properties"),
         (
@@ -209,6 +209,15 @@ struct PrerequisiteFormatStyleTests {
         let attributed = Self.modern.attributed.format(prerequisite)
         #expect(String(attributed.characters) == modern)
         #expect(attributed.runs.allSatisfy { $0.prerequisite == prerequisite })
+    }
+
+    @Test
+    func `Names of item properties refer to them`() throws {
+        let attributed = Self.modern.attributed
+            .format(Prerequisite(itemProperties: [Sourced(.finesse, source: "XPHB"), Sourced(.light)]))
+        let range = try #require(attributed.range(of: "Finesse"))
+        #expect(attributed[range].reference == .content(.itemProperty, name: "F", source: "XPHB"))
+        #expect(attributed[range].itemProperty == .finesse)
     }
 
     @Test

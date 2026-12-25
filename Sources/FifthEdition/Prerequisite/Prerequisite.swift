@@ -79,12 +79,12 @@ public struct Prerequisite: Equatable, Hashable, Sendable {
     /// May contain inline markup, see <doc:Markup>.
     public var items: [String] = []
 
-    /// Abbreviations of the types that an item must have, all of which are needed.
-    public var itemTypes: [String] = []
+    /// Types that an item must have, all of which are needed.
+    public var itemTypes: [Sourced<ItemType>] = []
 
-    /// Abbreviations of the properties that an item must have, all of which are needed; or empty when it must have
-    /// none, and `nil` when its properties don't matter.
-    public var itemProperties: [String]?
+    /// Properties that an item must have, all of which are needed; or empty when it must have none, and `nil` when its
+    /// properties don't matter.
+    public var itemProperties: [Sourced<ItemProperty>]?
 
     /// Campaigns, one of which must be being played.
     public var campaigns: Set<Campaign> = []
