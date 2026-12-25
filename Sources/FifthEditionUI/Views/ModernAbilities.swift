@@ -33,7 +33,7 @@ import SwiftUI
 ///
 /// ## Rolls
 /// Each modifier and saving throw has the roll made with it, which the default markup style makes a link. A tap on it
-/// performs the action set with ``SwiftUICore/View/onRoll(perform:)``.
+/// performs the action set with ``SwiftUICore/View/onRoll(perform:)-(_)->_``.
 public struct ModernAbilities: View {
     /// Locale to format text in.
     @Environment(\.locale) private var locale

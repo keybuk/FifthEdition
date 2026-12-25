@@ -14,7 +14,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: HazardType
 
-    /// Appends a formatted ``FifthEdition/HazardType``.
+    /// Appends a formatted `HazardType`.
     ///
     /// - Parameters:
     ///   - hazardType: Value to format.
@@ -29,7 +29,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(hazardType, format: .hazardType(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/HazardType``, formatted using the specified style.
+    /// Appends a `HazardType`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - hazardType: Value to format.
@@ -48,7 +48,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: ThreatRating
 
-    /// Appends a formatted ``FifthEdition/ThreatRating``.
+    /// Appends a formatted `ThreatRating`.
     ///
     /// - Parameters:
     ///   - threatRating: Value to format.
@@ -63,7 +63,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(threatRating, format: .threatRating(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/ThreatRating``, formatted using the specified style.
+    /// Appends a `ThreatRating`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - threatRating: Value to format.
@@ -80,7 +80,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(threatRating)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/ThreatRating`` values.
+    /// Appends a formatted collection of `ThreatRating` values.
     ///
     /// - Parameters:
     ///   - threatRatings: Values to format.
@@ -97,7 +97,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(threatRatings, format: .threatRatings(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/ThreatRating`` values, formatted using the specified style.
+    /// Appends a collection of `ThreatRating` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - threatRatings: Values to format.
@@ -118,7 +118,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: TrapType
 
-    /// Appends a formatted ``FifthEdition/TrapType``.
+    /// Appends a formatted `TrapType`.
     ///
     /// - Parameters:
     ///   - trapType: Value to format.
@@ -133,7 +133,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(trapType, format: .trapType(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/TrapType``, formatted using the specified style.
+    /// Appends a `TrapType`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - trapType: Value to format.

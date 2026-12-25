@@ -14,7 +14,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Component
 
-    /// Appends a formatted ``FifthEdition/Spell/Component``.
+    /// Appends a formatted `Spell.Component`.
     ///
     /// - Parameters:
     ///   - component: Value to format.
@@ -29,7 +29,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(component, format: .spellComponent, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Spell/Component``, formatted using the specified style.
+    /// Appends a `Spell.Component`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - component: Value to format.
@@ -46,7 +46,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(component)))
     }
 
-    /// Appends a formatted collection of ``FifthEdition/Spell/Component`` values.
+    /// Appends a formatted collection of `Spell.Component` values.
     ///
     /// - Parameters:
     ///   - components: Value to format.
@@ -63,7 +63,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(components, format: .spellComponents(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/Spell/Component`` values, formatted using the specified style.
+    /// Appends a collection of `Spell.Component` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - components: Value to format.
@@ -103,7 +103,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: SpellSchool
 
-    /// Appends a formatted ``FifthEdition/SpellSchool``.
+    /// Appends a formatted `SpellSchool`.
     ///
     /// - Parameters:
     ///   - spellSchool: Value to format.
@@ -118,7 +118,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(spellSchool, format: .spellSchool(), style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/SpellSchool``, formatted using the specified style.
+    /// Appends a `SpellSchool`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - spellSchool: Value to format.
@@ -137,7 +137,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Subschool
 
-    /// Appends a formatted collection of ``FifthEdition/SpellSchool/Subschool`` values.
+    /// Appends a formatted collection of `SpellSchool.Subschool` values.
     ///
     /// - Parameters:
     ///   - subschools: Value to format.
@@ -154,7 +154,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(subschools, format: .spellSubschools(), style: style, locale: locale)
     }
 
-    /// Appends a collection of ``FifthEdition/SpellSchool/Subschool`` values, formatted using the specified style.
+    /// Appends a collection of `SpellSchool.Subschool` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - subschools: Value to format.

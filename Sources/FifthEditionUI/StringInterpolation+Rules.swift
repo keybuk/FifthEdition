@@ -14,7 +14,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Language.LanguageType
 
-    /// Appends a formatted ``FifthEdition/Language/LanguageType``.
+    /// Appends a formatted `Language.LanguageType`.
     ///
     /// - Parameters:
     ///   - languageType: Value to format.
@@ -29,7 +29,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(languageType, format: .languageType, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Language/LanguageType``, formatted using the specified style.
+    /// Appends a `Language.LanguageType`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - languageType: Value to format.
@@ -48,7 +48,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // MARK: Rule.RuleType
 
-    /// Appends a formatted ``FifthEdition/Rule/RuleType``.
+    /// Appends a formatted `Rule.RuleType`.
     ///
     /// - Parameters:
     ///   - ruleType: Value to format.
@@ -63,7 +63,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(ruleType, format: .ruleType, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Rule/RuleType``, formatted using the specified style.
+    /// Appends a `Rule.RuleType`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - ruleType: Value to format.
@@ -84,7 +84,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     // An identifier doesn't say what kind of content it is for, so there is no interpolation without a format style.
 
-    /// Appends a ``FifthEdition/UID``, formatted using the specified style.
+    /// Appends a `UID`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - uid: Value to format.
@@ -101,7 +101,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(uid)))
     }
 
-    /// Appends a collection of ``FifthEdition/UID`` values, formatted using the specified style.
+    /// Appends a collection of `UID` values, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - uids: Value to format.

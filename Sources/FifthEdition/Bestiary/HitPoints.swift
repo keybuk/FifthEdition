@@ -41,7 +41,8 @@ public enum HitPoints: Equatable, Hashable, Sendable {
 extension HitPoints: ExpressibleByStringLiteral {
     /// Initialize from a string literal.
     ///
-    /// Sets ``hp(_:given:)`` when `value` is parseable as a ``Dice`` formula, otherwise sets ``special(_:)``.
+    /// Sets ``hp(_:given:isTemporary:)`` when `value` is parseable as a ``Dice`` formula, otherwise sets
+    /// ``special(_:isTemporary:)``.
     public init(stringLiteral value: String) {
         if let dice = Dice(string: value) {
             self = .hp(dice)

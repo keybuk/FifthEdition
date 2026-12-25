@@ -12,7 +12,7 @@ public extension LocalizedStringKey.StringInterpolation {
     // Each interpolation has the semantics of those in SwiftUI, so that the compiler extracts a `%@` argument for
     // it into the string catalog. An interpolation must append exactly one argument.
 
-    /// Appends a formatted ``FifthEdition/Die``.
+    /// Appends a formatted `Die`.
     ///
     /// - Parameters:
     ///   - die: Value to format.
@@ -23,7 +23,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(die, format: .die, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Die``, formatted using the specified style.
+    /// Appends a `Die`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - die: Value to format.
@@ -40,7 +40,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(die)))
     }
 
-    /// Appends a formatted ``FifthEdition/Dice``.
+    /// Appends a formatted `Dice`.
     ///
     /// - Parameters:
     ///   - dice: Value to format.
@@ -51,7 +51,7 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(dice, format: .dice, style: style, locale: locale)
     }
 
-    /// Appends a ``FifthEdition/Dice``, formatted using the specified style.
+    /// Appends a `Dice`, formatted using the specified style.
     ///
     /// - Parameters:
     ///   - dice: Value to format.

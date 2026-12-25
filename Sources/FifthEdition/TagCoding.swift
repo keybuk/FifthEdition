@@ -17,8 +17,8 @@ public enum TagCodingConfiguration: Sendable {
 ///
 /// For example `Damage.acid` might be encoded as either "acid" or "A".
 ///
-/// Conforming types gain an implementation of ``CodableWithConfiguration`` that codes the tag, leaving any
-/// ``Codable`` conformance of the type itself untouched.
+/// Conforming types gain an implementation of `CodableWithConfiguration` that codes the tag, leaving any
+/// `Codable` conformance of the type itself untouched.
 ///
 /// ```swift
 /// extension Damage: TagCoding {
