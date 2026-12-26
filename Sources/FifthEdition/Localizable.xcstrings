@@ -1246,6 +1246,17 @@
     "Third Failure:" : {
       "comment" : "Label for the effect of failing a saving throw for the third time, from {@actSaveFail 3} markup."
     },
+    "This deity adds to %@ (%@), with more information from %@." : {
+      "comment" : "Note before the description of a deity that adds to one from another source. The first argument is the other deity, the second is the source that it comes from, and the third is the source of this one.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "This deity adds to %1$@ (%2$@), with more information from %3$@."
+          }
+        }
+      }
+    },
     "Touch" : {
       "comment" : "Range of an effect that requires touch."
     },
