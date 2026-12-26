@@ -14,7 +14,7 @@ protocol CopyDecodable: CopyResolvable {
     associatedtype CodingKeys: CaseIterable, CodingKey, Hashable
 
     /// Content this was copied from, or `nil` when it is not a copy.
-    var copyOf: UID? { get set }
+    var copyOf: Identifier? { get set }
 
     /// Decodes what content writes for itself.
     ///
@@ -80,7 +80,7 @@ extension CopyDecodable {
             changes: container.nestedContainer(keyedBy: Copy<Self>.CodingKeys.self, forKey: key),
             applying: copy.templates.compactMap { templates[$0] },
         )
-        copyOf = parent.uid
+        copyOf = parent.identifier
     }
 
     /// Decodes content that takes what it leaves out from other content, then makes changes to it.

@@ -7,8 +7,6 @@
 
 extension Copy: Decodable {
     enum CodingKeys: String, CodingKey {
-        case name
-        case source
         case templates = "_templates"
         case preserve = "_preserve"
         case change = "_mod"
@@ -17,8 +15,7 @@ extension Copy: Decodable {
     public init(from decoder: any Decoder) throws {
         // {"name": "Goblin", "source": "MM", "_templates": [{"name": "Zombie", "source": "MM"}], "_preserve": {...}}
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        uid = try UID(container.decode(String.self, forKey: .name),
-                      source: container.decode(String.self, forKey: .source))
+        identifier = try Content.Identifier(from: decoder)
         templates = try container.decodeIfPresent([UID].self, forKey: .templates) ?? []
 
         // {"page": true}, or {"*": true} for every property.

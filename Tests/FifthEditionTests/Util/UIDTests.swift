@@ -66,4 +66,10 @@ struct UIDTests {
     func `Hashes the same ignoring case`() {
         #expect(UID("Longsword", source: "PHB").hashValue == UID("longsword", source: "phb").hashValue)
     }
+
+    @Test
+    func `uid returns the identifier itself`() {
+        let uid = UID("Longsword", source: "PHB")
+        #expect(uid.uid == uid)
+    }
 }

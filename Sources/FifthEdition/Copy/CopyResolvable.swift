@@ -10,6 +10,9 @@
 /// A container decodes an array of these with ``decodeCopies(_:forKey:configuration:)``, which finds the parent and
 /// templates of each copy, and has the content decode itself from them.
 protocol CopyResolvable: CopyableContent, Decodable, PublishedContent {
+    /// Identifier of the content, which a copy of it names.
+    var identifier: Identifier { get }
+
     /// Decodes a copy of other content.
     /// - Parameters:
     ///   - decoder: Decoder for the content.
@@ -21,21 +24,24 @@ protocol CopyResolvable: CopyableContent, Decodable, PublishedContent {
     /// Decodes only the identifier of the content.
     /// - Parameter decoder: Decoder to read data from.
     /// - Returns: The identifier.
-    /// - Throws: `DecodingError` when the name or the source is missing.
-    static func decodeUID(from decoder: any Decoder) throws -> UID
+    /// - Throws: `DecodingError` when part of the identifier is missing.
+    static func decodeIdentifier(from decoder: any Decoder) throws -> Identifier
 }
 
 extension CopyResolvable {
     /// Decodes only the identifier of the content.
     /// - Parameter decoder: Decoder to read data from.
     /// - Returns: The identifier.
-    /// - Throws: `DecodingError` when the name or the source is missing.
-    static func decodeUID(from decoder: any Decoder) throws -> UID {
+    /// - Throws: `DecodingError` when part of the identifier is missing.
+    static func decodeIdentifier(from decoder: any Decoder) throws -> Identifier {
         // {"name": "Dagger of Doom", "source": "HB"}
-        let container = try decoder.container(keyedBy: DynamicCodingKey.self)
-        return try UID(
-            container.decode(String.self, forKey: DynamicCodingKey("name")),
-            source: container.decode(String.self, forKey: DynamicCodingKey("source")),
-        )
+        try Identifier(from: decoder)
+    }
+}
+
+extension CopyResolvable where Identifier == UID {
+    /// Identifier of the content, which a copy of it names.
+    var identifier: UID {
+        uid
     }
 }

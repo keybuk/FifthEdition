@@ -42,6 +42,7 @@ Swift support for 5etools schema.
 
 - ``ContentCollection``
 - ``ContentContainer``
+- ``ContentIdentifier``
 - ``ContentLocation``
 - ``CopyableContentContainer``
 - ``CopyDecodingConfiguration``

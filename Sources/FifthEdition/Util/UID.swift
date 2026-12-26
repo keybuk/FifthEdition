@@ -63,3 +63,10 @@ extension UID: Hashable {
         hasher.combine(string)
     }
 }
+
+extension UID: ContentIdentifier {
+    /// The identifier itself, which has nothing more to it.
+    public var uid: UID {
+        self
+    }
+}

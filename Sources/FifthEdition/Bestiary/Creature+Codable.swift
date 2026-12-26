@@ -341,10 +341,10 @@ extension Creature: Codable {
 
         // A copy takes each key it leaves out from its parent.
         if let parent, let copy = try container.decodeIfPresent(Copy<Creature>.self, forKey: .copy) {
-            guard parent.uid == copy.uid else {
+            guard parent.uid == copy.identifier else {
                 throw DecodingError.dataCorruptedError(forKey: .copy,
                                                        in: container,
-                                                       debugDescription: "Parent \(parent.uid.string) is not \(copy.uid.string)")
+                                                       debugDescription: "Parent \(parent.uid.string) is not \(copy.identifier.string)")
             }
 
             let copyTemplates = try copy.templates.map { uid in
