@@ -13,254 +13,74 @@ struct DataLoader {
     /// 5etools source directory.
     let directory: URL
 
-    /// Reads the rules for every action.
-    /// - Returns: Rules grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func actions() async throws -> [SourceGroup<Action.Rules>] {
-        try decode(Actions.self, at: Actions.jsonPath).actions.groupedBySource(sources())
-    }
+    /// Containers whose files can each be decoded by itself.
+    private static let containers: [any (ContentContainer & Decodable).Type] = [
+        Actions.self,
+        Adventures.self,
+        BaseItems.self,
+        Books.self,
+        CharacterOptions.self,
+        ConditionsAndDiseases.self,
+        Languages.self,
+        Objects.self,
+        OptionalFeatures.self,
+        Rules.self,
+        Senses.self,
+        Skills.self,
+        Tables.self,
+        TrapsAndHazards.self,
+        Vehicles.self,
+    ]
 
-    /// Reads every background.
-    /// - Returns: Backgrounds grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func backgrounds() async throws -> [SourceGroup<Background>] {
-        try decode(Backgrounds.self, at: Backgrounds.jsonPath).backgrounds.groupedBySource(sources())
-    }
+    /// Containers whose content may be copies of that in other files, and that need no templates.
+    private static let copyableContainers: [any CopyableContentContainer.Type] = [
+        Backgrounds.self,
+        Feats.self,
+        Items.self,
+        MagicVariants.self,
+        Spells.self,
+        Taxonomy.self,
+    ]
 
     /// Reads the mundane items and the rules that items refer to.
+    ///
+    /// Displaying an item needs the text in the container that isn't content by itself, so isn't in ``content()``.
     /// - Returns: Items and rules.
     /// - Throws: ``LoadError`` if the file can't be read.
     func baseItems() async throws -> BaseItems {
-        try decode(BaseItems.self, at: BaseItems.jsonPath)
+        try decode(BaseItems.self, at: paths(at: BaseItems.location)[0])
     }
 
-    /// Reads every character option.
-    /// - Returns: Character options grouped by source.
+    /// Reads the content of every container.
+    /// - Returns: Content of all of them.
     /// - Throws: ``LoadError`` for the first file that can't be read.
-    func characterOptions() async throws -> [SourceGroup<CharacterOption>] {
-        try decode(CharacterOptions.self, at: CharacterOptions.jsonPath).characterOptions.groupedBySource(sources())
-    }
+    func content() async throws -> LoadedContent {
+        let templates = try await load(CreatureTemplates.self)
 
-    /// Reads the rules for every condition.
-    /// - Returns: Rules grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func conditions() async throws -> [SourceGroup<Condition.Rules>] {
-        try decode(ConditionsAndDiseases.self, at: ConditionsAndDiseases.jsonPath).conditions
-            .groupedBySource(sources())
-    }
-
-    /// Reads every creature, resolving those that are copies.
-    /// - Returns: Creatures grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func creatures() async throws -> [SourceGroup<Creature>] {
-        let templates = try decode(CreatureTemplates.self, at: CreatureTemplates.jsonPath)
-        var configuration = CopyDecodingConfiguration<Creature>(
-            templates: Dictionary(templates.templates.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
-        )
-
-        // Creatures may be copies of those in another bestiary, so each bestiary that needs more creatures is retried
-        // once those that can be decoded have been.
-        var creatures: [Creature] = []
-        var pending = try paths(inIndex: Bestiary.jsonIndexPath, basePath: Bestiary.jsonBasePath)
-        while !pending.isEmpty {
-            let results = try await concurrentMap(pending) { [configuration] path in
-                do {
-                    return try decode(Bestiary.self, at: path, configuration: configuration).creatures
-                } catch let error as LoadError where error.underlyingError is UnresolvedCopiesError {
-                    return nil
-                }
+        return try await withThrowingTaskGroup(of: LoadedContent.self) { group in
+            for container in Self.containers {
+                group.addTask { try await load(container) }
+            }
+            for container in Self.copyableContainers {
+                group.addTask { try await loadResolvingCopies(container) }
             }
 
-            for creature in results.values.joined() {
-                creatures.append(creature)
-                configuration.parents[creature.uid] = creature
+            // Creatures and legendary groups may apply templates, which are in a file of their own.
+            group.addTask {
+                let templates = templates.contents(of: CreatureTemplate.self).map { ($0.uid, $0) }
+                return try await loadResolvingCopies(Bestiary.self, configuration: CopyDecodingConfiguration(
+                    templates: Dictionary(templates, uniquingKeysWith: { first, _ in first }),
+                ))
+            }
+            group.addTask {
+                let templates = templates.contents(of: LegendaryGroupTemplate.self).map { ($0.uid, $0) }
+                return try await loadResolvingCopies(LegendaryGroups.self, configuration: CopyDecodingConfiguration(
+                    templates: Dictionary(templates, uniquingKeysWith: { first, _ in first }),
+                ))
             }
 
-            let unresolved = pending.filter { results[$0] == nil }
-            if unresolved.count == pending.count {
-                // Nothing more can be resolved, so decode one again for its error.
-                _ = try decode(Bestiary.self, at: unresolved[0], configuration: configuration)
-            }
-            pending = unresolved
+            return try await group.reduce(into: LoadedContent()) { $0.add($1) }
         }
-
-        return try creatures.groupedBySource(sources())
-    }
-
-    /// Reads the rules for every disease.
-    /// - Returns: Rules grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func diseases() async throws -> [SourceGroup<Disease.Rules>] {
-        try decode(ConditionsAndDiseases.self, at: ConditionsAndDiseases.jsonPath).diseases
-            .groupedBySource(sources())
-    }
-
-    /// Reads every feat.
-    /// - Returns: Feats grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func feats() async throws -> [SourceGroup<Feat>] {
-        try decode(Feats.self, at: Feats.jsonPath).feats.groupedBySource(sources())
-    }
-
-    /// Reads every hazard.
-    /// - Returns: Hazards grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func hazards() async throws -> [SourceGroup<Hazard>] {
-        try decode(TrapsAndHazards.self, at: TrapsAndHazards.jsonPath).hazards.groupedBySource(sources())
-    }
-
-    /// Reads the rules for every mastery property.
-    /// - Returns: Rules grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func itemMasteries() async throws -> [SourceGroup<ItemMastery.Rules>] {
-        try decode(BaseItems.self, at: BaseItems.jsonPath).masteries.groupedBySource(sources())
-    }
-
-    /// Reads the rules for every property of an item.
-    /// - Returns: Rules grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func itemProperties() async throws -> [SourceGroup<ItemProperty.Rules>] {
-        try decode(BaseItems.self, at: BaseItems.jsonPath).properties.groupedBySource(sources())
-    }
-
-    /// Reads every item, including those that magic variants make.
-    /// - Returns: Items grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func items() async throws -> [SourceGroup<Item>] {
-        let baseItems = try await baseItems().items
-        let items = try decode(Items.self, at: Items.jsonPath)
-        let variants = try decode(MagicVariants.self, at: MagicVariants.jsonPath).variants
-
-        // The magic is listed on each item that can have it, and by itself, as the books print it.
-        let magicItems = variants.flatMap { variant in
-            baseItems.compactMap { variant.item(from: $0) }
-        } + variants.map(\.item)
-
-        // An item in the data is listed rather than the same one made from a variant, and an item that has the same
-        // name as its magic is listed rather than the magic.
-        let uniqueItems = Dictionary(
-            (baseItems + items.items + items.groups + magicItems).map { ($0.uid, $0) },
-            uniquingKeysWith: { first, _ in first },
-        )
-        return try uniqueItems.values.groupedBySource(sources())
-    }
-
-    /// Reads the rules for every language.
-    /// - Returns: Rules grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func languages() async throws -> [SourceGroup<Language.Rules>] {
-        try decode(Languages.self, at: Languages.jsonPath).languages.groupedBySource(sources())
-    }
-
-    /// Reads every legendary group.
-    /// - Returns: Legendary groups grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func legendaryGroups() async throws -> [SourceGroup<LegendaryGroup>] {
-        let templates = try decode(CreatureTemplates.self, at: CreatureTemplates.jsonPath).legendaryGroupTemplates
-        let groups = try decode(
-            LegendaryGroups.self,
-            at: LegendaryGroups.jsonPath,
-            configuration: CopyDecodingConfiguration(
-                templates: Dictionary(templates.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
-            ),
-        ).legendaryGroups
-        return try groups.groupedBySource(sources())
-    }
-
-    /// Reads every object.
-    /// - Returns: Objects grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func objects() async throws -> [SourceGroup<Object>] {
-        try decode(Objects.self, at: Objects.jsonPath).objects.groupedBySource(sources())
-    }
-
-    /// Reads every optional feature.
-    /// - Returns: Optional features grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func optionalFeatures() async throws -> [SourceGroup<OptionalFeature>] {
-        try decode(OptionalFeatures.self, at: OptionalFeatures.jsonPath).optionalFeatures.groupedBySource(sources())
-    }
-
-    /// Reads every rule.
-    /// - Returns: Rules grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func rules() async throws -> [SourceGroup<Rule>] {
-        try decode(Rules.self, at: Rules.jsonPath).rules.groupedBySource(sources())
-    }
-
-    /// Reads the rules for every sense.
-    /// - Returns: Rules grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func senses() async throws -> [SourceGroup<Sense.Rules>] {
-        try decode(Senses.self, at: Senses.jsonPath).senses.groupedBySource(sources())
-    }
-
-    /// Reads the rules for every skill.
-    /// - Returns: Rules grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func skills() async throws -> [SourceGroup<Skill.Rules>] {
-        try decode(Skills.self, at: Skills.jsonPath).skills.groupedBySource(sources())
-    }
-
-    /// Reads every species, and the species that each subspecies makes.
-    /// - Returns: Species grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func species() async throws -> [SourceGroup<Species>] {
-        let taxonomy = try decode(Taxonomy.self, at: Taxonomy.jsonPath)
-        var species = Dictionary(taxonomy.species.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first })
-        let mergedSpecies = taxonomy.subspecies.compactMap { species[$0.species]?.merging($0) }
-
-        // A subspecies without a name of its own, such as that of the human, takes the place of its species.
-        species.merge(mergedSpecies.map { ($0.uid, $0) }, uniquingKeysWith: { _, merged in merged })
-        return try species.values.groupedBySource(sources())
-    }
-
-    /// Reads every spell.
-    /// - Returns: Spells grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func spells() async throws -> [SourceGroup<Spell>] {
-        let paths = try paths(inIndex: Spells.jsonIndexPath, basePath: Spells.jsonBasePath)
-        let spells = try await concurrentMap(paths) { path in
-            try decode(Spells.self, at: path).spells
-        }
-
-        return try spells.values.joined().groupedBySource(sources())
-    }
-
-    /// Reads the rules for every status.
-    /// - Returns: Rules grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func statuses() async throws -> [SourceGroup<Status.Rules>] {
-        try decode(ConditionsAndDiseases.self, at: ConditionsAndDiseases.jsonPath).statuses
-            .groupedBySource(sources())
-    }
-
-    /// Reads every published table.
-    /// - Returns: Tables grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func tables() async throws -> [SourceGroup<Table>] {
-        try decode(Tables.self, at: Tables.jsonPath).tables.groupedBySource(sources())
-    }
-
-    /// Reads every trap.
-    /// - Returns: Traps grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func traps() async throws -> [SourceGroup<Trap>] {
-        try decode(TrapsAndHazards.self, at: TrapsAndHazards.jsonPath).traps.groupedBySource(sources())
-    }
-
-    /// Reads every vehicle.
-    /// - Returns: Vehicles grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func vehicles() async throws -> [SourceGroup<Vehicle>] {
-        try decode(Vehicles.self, at: Vehicles.jsonPath).vehicles.groupedBySource(sources())
-    }
-
-    /// Reads every upgrade for vehicles.
-    /// - Returns: Vehicle upgrades grouped by source.
-    /// - Throws: ``LoadError`` for the first file that can't be read.
-    func vehicleUpgrades() async throws -> [SourceGroup<VehicleUpgrade>] {
-        try decode(Vehicles.self, at: Vehicles.jsonPath).upgrades.groupedBySource(sources())
     }
 
     /// Transforms the content of files concurrently.
@@ -318,24 +138,78 @@ struct DataLoader {
         }
     }
 
-    /// Reads an index of files.
-    /// - Parameters:
-    ///   - indexPath: Path of the index within the 5etools source.
-    ///   - basePath: Path of the directory containing the files.
-    /// - Returns: Paths of the files within the 5etools source.
-    /// - Throws: ``LoadError`` if the index can't be read.
-    private func paths(inIndex indexPath: String, basePath: String) throws -> [String] {
-        try decode(Index.self, at: indexPath).entries.values.sorted().map { "\(basePath)/\($0)" }
+    /// Reads the content of a container from each of its files.
+    /// - Parameter type: Type of the container.
+    /// - Returns: Content of every file.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    private func load<Container: ContentContainer & Decodable>(_: Container.Type) async throws -> LoadedContent {
+        let containers = try await concurrentMap(paths(at: Container.location)) { path in
+            try decode(Container.self, at: path)
+        }
+        return containers.values.reduce(into: LoadedContent()) { $0.add($1) }
     }
 
-    /// Reads the books and adventures.
-    /// - Returns: Sources by identifier.
-    /// - Throws: ``LoadError`` if either file can't be read.
-    private func sources() throws -> [String: Source] {
-        let books = try decode(Books.self, at: Books.jsonPath).books
-            .map { Source(id: $0.source, name: $0.name, published: $0.published) }
-        let adventures = try decode(Adventures.self, at: Adventures.jsonPath).adventures
-            .map { Source(id: $0.source, name: $0.name, published: $0.published) }
-        return Dictionary((books + adventures).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+    /// Reads the content of a container from each of its files, resolving copies.
+    /// - Parameter type: Type of the container.
+    /// - Returns: Content of every file.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    private func loadResolvingCopies<Container: CopyableContentContainer>(
+        _ type: Container.Type,
+    ) async throws -> LoadedContent {
+        try await loadResolvingCopies(type, configuration: Container.emptyConfiguration)
+    }
+
+    /// Reads the content of a container from each of its files, resolving copies.
+    /// - Parameters:
+    ///   - type: Type of the container.
+    ///   - configuration: Configuration to start from, holding any templates that the copies apply.
+    /// - Returns: Content of every file.
+    /// - Throws: ``LoadError`` for the first file that can't be read.
+    private func loadResolvingCopies<Container: CopyableContentContainer>(
+        _: Container.Type,
+        configuration: Container.DecodingConfiguration,
+    ) async throws -> LoadedContent {
+        var configuration = configuration
+        var content = LoadedContent()
+
+        // Content may be a copy of that in another file, so each file that needs more is retried once those that can be
+        // decoded have been.
+        var pending = try paths(at: Container.location)
+        while !pending.isEmpty {
+            let containers = try await concurrentMap(pending) { [configuration] path in
+                do {
+                    return try decode(Container.self, at: path, configuration: configuration)
+                } catch let error as LoadError where error.underlyingError is UnresolvedCopiesError {
+                    return nil
+                }
+            }
+
+            for container in containers.values {
+                content.add(container)
+                container.addParents(to: &configuration)
+            }
+
+            let unresolved = pending.filter { containers[$0] == nil }
+            if unresolved.count == pending.count {
+                // Nothing more can be resolved, so decode one again for its error.
+                _ = try decode(Container.self, at: unresolved[0], configuration: configuration)
+            }
+            pending = unresolved
+        }
+
+        return content
+    }
+
+    /// Returns the files of a container.
+    /// - Parameter location: Where the files are found.
+    /// - Returns: Paths of the files within the 5etools source.
+    /// - Throws: ``LoadError`` if the index of the files can't be read.
+    private func paths(at location: ContentLocation) throws -> [String] {
+        switch location {
+        case let .indexed(indexPath, basePath):
+            try decode(Index.self, at: indexPath).entries.values.sorted().map { "\(basePath)/\($0)" }
+        case let .shared(path):
+            [path]
+        }
     }
 }
