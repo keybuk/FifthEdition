@@ -431,6 +431,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   struct with its own style. Collections get a `ListFormatStyle` that takes the collection and sorts its elements
   (`.activationTimes()`), declared in its own extension after the member style's static accessor. A style that formats
   a nested value takes that value's format style as a member with a sensible default (`distanceStyle`).
+- Don't add a type only so that it can carry a format style. Text or a number that nothing parses stays a plain `String`
+  or `Int`, with a top-level format style named for what it formats (`SpellLevelFormatStyle`, `DeityTitleFormatStyle`).
 - When a view has to sort a list or build text inside a property, the format style isn't doing enough. Where the books
   or 5etools join several logical properties on one line, the view may join their formatted values into a single
   `Text` (as the creature and spell stat views do), and may append a tag or parenthesized list from another property
