@@ -56,7 +56,7 @@ extension Deity: Codable {
         alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
         reprintAlias = try container.decodeIfPresent(String.self, forKey: .reprintAlias)
         alignment = try container.decodeIfPresent(Creature.Alignments.self, forKey: .alignment)
-        title = try container.decodeIfPresent(Title.self, forKey: .title)
+        title = try container.decodeIfPresent(String.self, forKey: .title)
         pantheon = try container.decodeIfPresent(Pantheon.self, forKey: .pantheon)
             ?? parent?.pantheon
             ?? container.decode(Pantheon.self, forKey: .pantheon)

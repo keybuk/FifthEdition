@@ -30,7 +30,7 @@ public struct Deity: Equatable, Hashable, Sendable {
     public var alias: Set<String> = []
 
     /// Title of the deity, which follows its name.
-    public var title: Title?
+    public var title: String?
 
     /// Names that worshipers use for the deity, as printed.
     ///
@@ -146,29 +146,4 @@ public struct Deity: Equatable, Hashable, Sendable {
 extension Deity: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .deity
-}
-
-public extension Deity {
-    /// Title of a deity, such as "God of justice".
-    struct Title: Codable, Equatable, Hashable, RawRepresentable, Sendable {
-        /// Text of the title.
-        public var rawValue: String
-
-        /// Creates a title with the given text.
-        public init(rawValue: String) {
-            self.rawValue = rawValue
-        }
-
-        /// Creates a title with the given text.
-        public init(_ rawValue: String) {
-            self.init(rawValue: rawValue)
-        }
-    }
-}
-
-extension Deity.Title: ExpressibleByStringLiteral {
-    /// Initialize from a string literal.
-    public init(stringLiteral value: String) {
-        self.init(rawValue: value)
-    }
 }
