@@ -9,6 +9,10 @@ import MemberwiseInit
 import RawRepresentableOptions
 
 /// Followers of a sinister power, such as a demon lord or an archdevil.
+///
+/// ## Parsing
+/// The collection of cults in the 5etools data is obtained by parsing ``CultsAndBoons`` and iterating the
+/// ``CultsAndBoons/cults`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Cult: Equatable, Hashable, Sendable {
     // MARK: Name
