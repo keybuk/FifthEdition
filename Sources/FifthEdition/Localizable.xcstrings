@@ -661,6 +661,9 @@
     "a tool" : {
       "comment" : "One of the spellcasting focuses that a prerequisite needs, in the middle of a sentence."
     },
+    "Ability Score Adjustment:" : {
+      "comment" : "Label of the changes that a boon makes to ability scores."
+    },
     "Ability Score Increase" : {
       "comment" : "Name of the first benefit of a feat, which increases ability scores."
     },
@@ -909,6 +912,9 @@
           }
         }
       }
+    },
+    "Goals:" : {
+      "comment" : "Label of what a cult wants."
     },
     "Hit or Miss:" : {
       "comment" : "Label for the effect of an attack whether it hits or misses, from {@hom} markup."
@@ -1172,6 +1178,9 @@
     "Sight" : {
       "comment" : "Range of an effect that reaches anywhere within sight."
     },
+    "Signature Spells:" : {
+      "comment" : "Label of the spells that the members of a cult, or the recipient of a boon, can cast."
+    },
     "special" : {
       "comment" : "A special time taken to activate something, in lowercase."
     },
@@ -1268,6 +1277,9 @@
     },
     "triggered" : {
       "comment" : "A way in which an effect ends, placed after the word until."
+    },
+    "Typical Cultists:" : {
+      "comment" : "Label of the creatures that are typical members of a cult."
     },
     "unaligned" : {
       "comment" : "Alignment of a creature that has no alignment."
