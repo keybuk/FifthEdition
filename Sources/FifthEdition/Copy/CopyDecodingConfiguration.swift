@@ -13,9 +13,9 @@ import MemberwiseInit
 /// ``UnresolvedCopiesError`` that decoding without them throws, and supplies them here, along with any templates.
 @MemberwiseInit(.public)
 public struct CopyDecodingConfiguration<Content: CopyableContent & Sendable>: Sendable {
-    /// Content from other files that copies may start from, by identity.
+    /// Content from other files that copies may start from, by the identifier that copies name.
     @Init(label: "_")
-    public var parents: [UID: Content] = [:]
+    public var parents: [Content.Identifier: Content] = [:]
 
     /// Templates that copies may apply, by identity.
     public var templates: [UID: Content.Template] = [:]
@@ -25,10 +25,10 @@ extension CopyDecodingConfiguration: Equatable where Content: Equatable {}
 
 extension CopyDecodingConfiguration: Hashable where Content: Hashable {}
 
-extension CopyDecodingConfiguration where Content: PublishedContent {
+extension CopyDecodingConfiguration where Content: CopyResolvable {
     /// Adds content to the parents, keeping any already held with the same identity.
     /// - Parameter contents: Content that copies may start from.
     mutating func addParents(_ contents: [Content]) {
-        parents.merge(contents.map { ($0.uid, $0) }) { held, _ in held }
+        parents.merge(contents.map { ($0.identifier, $0) }) { held, _ in held }
     }
 }

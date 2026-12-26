@@ -125,10 +125,10 @@ private struct TemplateResolver {
 
         var parent: CreatureTemplate?
         if let copy = element.copy {
-            guard let parentIndex = indexes[copy.uid] else {
+            guard let parentIndex = indexes[copy.identifier] else {
                 throw DecodingError.dataCorrupted(DecodingError.Context(
                     codingPath: element.decoder.codingPath,
-                    debugDescription: "Parent \(copy.uid.string) of \(element.uid.string) not found",
+                    debugDescription: "Parent \(copy.identifier.string) of \(element.uid.string) not found",
                 ))
             }
             parent = try template(at: parentIndex)

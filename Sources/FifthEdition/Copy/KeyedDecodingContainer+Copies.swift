@@ -132,14 +132,14 @@ private struct CopyElement<Content: CopyResolvable> {
     let decoder: any Decoder
 
     /// Identity of the content.
-    let uid: UID
+    let identifier: Content.Identifier
 
     /// Reads the identity and parent of content.
     /// - Parameter decoder: Decoder for the content.
     /// - Throws: `DecodingError` when the content has no source, or its ``Copy`` is not valid.
     init(decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        uid = try Content.decodeUID(from: decoder)
+        identifier = try Content.decodeIdentifier(from: decoder)
         copy = try container.decodeIfPresent(Copy<Content>.self, forKey: .copy)
         self.decoder = decoder
 
@@ -171,7 +171,7 @@ private struct CopyResolver<Content: CopyResolvable> {
     let entity: Entity
 
     /// Index of the first content of the array with each identity.
-    let indexes: [UID: Int]
+    let indexes: [Content.Identifier: Int]
 
     /// Parents that are in neither the array nor ``configuration``, and templates that aren't in the latter.
     private(set) var unresolved = UnresolvedCopiesError()
@@ -185,7 +185,7 @@ private struct CopyResolver<Content: CopyResolvable> {
         self.configuration = configuration
         self.elements = elements
         self.entity = entity
-        indexes = elements.indices.reversed().reduce(into: [:]) { $0[elements[$1].uid] = $1 }
+        indexes = elements.indices.reversed().reduce(into: [:]) { $0[elements[$1].identifier] = $1 }
     }
 
     /// Returns the content at an index, decoding its parent first when it is a copy.
@@ -207,18 +207,18 @@ private struct CopyResolver<Content: CopyResolvable> {
         guard !decoding.contains(index) else {
             throw DecodingError.dataCorrupted(DecodingError.Context(
                 codingPath: element.decoder.codingPath,
-                debugDescription: "Copy of \(element.uid.string) leads back to itself",
+                debugDescription: "Copy of \(element.identifier.uid.string) leads back to itself",
             ))
         }
         decoding.insert(index)
         defer { decoding.remove(index) }
 
         let parent: Content?
-        if let parentIndex = indexes[copy.uid] {
+        if let parentIndex = indexes[copy.identifier] {
             parent = try content(at: parentIndex)
         } else {
-            parent = configuration.parents[copy.uid]
-            if parent == nil { unresolved.parents[entity, default: []].insert(copy.uid) }
+            parent = configuration.parents[copy.identifier]
+            if parent == nil { unresolved.parents[entity, default: []].insert(copy.identifier.uid) }
         }
         let missingTemplates = copy.templates.filter { configuration.templates[$0] == nil }
         unresolved.templates.formUnion(missingTemplates)

@@ -17,7 +17,7 @@ extension Subspecies: CopyDecodable {
     /// - Parameter decoder: Decoder to read data from.
     /// - Returns: The identifier.
     /// - Throws: `DecodingError` when the source is missing.
-    static func decodeUID(from decoder: any Decoder) throws -> UID {
+    static func decodeIdentifier(from decoder: any Decoder) throws -> UID {
         // {"name": "High", "source": "PHB"}, or {"source": "PHB"}, which nothing copies.
         let container = try decoder.container(keyedBy: CodingKeys.self)
         return try UID(

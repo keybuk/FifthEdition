@@ -132,10 +132,10 @@ extension CreatureTemplate {
 
         // A copy takes each key it leaves out from its parent.
         if let parent, let copy = try container.decodeIfPresent(Copy<CreatureTemplate>.self, forKey: .copy) {
-            guard parent.uid == copy.uid else {
+            guard parent.uid == copy.identifier else {
                 throw DecodingError.dataCorruptedError(forKey: .copy,
                                                        in: container,
-                                                       debugDescription: "Parent \(parent.uid.string) is not \(copy.uid.string)")
+                                                       debugDescription: "Parent \(parent.uid.string) is not \(copy.identifier.string)")
             }
             guard copy.templates.isEmpty else {
                 throw DecodingError.dataCorruptedError(forKey: .copy,

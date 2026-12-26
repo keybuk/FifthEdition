@@ -17,7 +17,7 @@ extension MagicVariant: CopyDecodable {
     /// - Parameter decoder: Decoder to read data from.
     /// - Returns: The identifier.
     /// - Throws: `DecodingError` when the name or the source is missing.
-    static func decodeUID(from decoder: any Decoder) throws -> UID {
+    static func decodeIdentifier(from decoder: any Decoder) throws -> UID {
         // {"name": "Mithral Armor", "inherits": {"source": "DMG"}}, or {"name": "Mithral Armor", "source": "DMG"}
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let name = try container.decode(String.self, forKey: .name)

@@ -9,14 +9,14 @@ import MemberwiseInit
 
 /// Copy of other content.
 ///
-/// A copy names the content it starts from, its parent, by ``uid``. It takes each property it leaves out from the
-/// parent, except those of ``CopyableContent/PreservableProperty`` that ``preserve`` doesn't hold, then applies its
+/// A copy names the content it starts from, its parent, by ``identifier``. It takes each property it leaves out from
+/// the parent, except those of ``CopyableContent/PreservableProperty`` that ``preserve`` doesn't hold, then applies its
 /// ``templates`` and its changes. The changes have types that depend on the content, so the content decodes them.
 @MemberwiseInit(.public)
 public struct Copy<Content: CopyableContent>: Equatable, Hashable, Sendable {
     /// Identifier of the parent the copy starts from.
     @Init(label: "_")
-    public var uid: UID
+    public var identifier: Content.Identifier
 
     /// Templates the copy applies, in order.
     public var templates: [UID] = []
