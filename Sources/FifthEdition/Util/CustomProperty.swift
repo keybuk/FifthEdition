@@ -10,6 +10,9 @@
 /// ```swift
 /// let customProperties: [String: CustomProperty] = ["Attuned": true, "Favored Animal": "Spider", "Rank": 3]
 /// ```
+///
+/// ## Formatting
+/// Use the ``CustomProperty/FormatStyle`` structure to format the value, with any markup that it contains.
 public enum CustomProperty: Equatable, Hashable, Sendable {
     /// Something that is true or not.
     case boolean(Bool)

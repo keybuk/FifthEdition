@@ -1035,6 +1035,9 @@
     "Multiple variations of this item exist, as listed below:" : {
       "comment" : "Introduces the list of the items that a group of items stands for."
     },
+    "No" : {
+      "comment" : "The value of a property that homebrew content has under a name of its own, when it is not true."
+    },
     "No Other Properties" : {
       "comment" : "A prerequisite of an item having no properties."
     },
@@ -1302,6 +1305,9 @@
     },
     "XP %@" : {
       "comment" : "Experience points of a challenge. The argument is the formatted experience points."
+    },
+    "Yes" : {
+      "comment" : "The value of a property that homebrew content has under a name of its own, when it is true."
     },
     "You can speak, read, and write Common and one other language that you and your DM agree is appropriate for your character." : {
       "comment" : "Text of the Languages trait of a species that gives no languages of its own. DM is the Dungeon Master."

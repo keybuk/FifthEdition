@@ -166,9 +166,19 @@ public extension AttributeScopes {
             public static let name = "CreatureTypes"
         }
 
+        public enum CustomPropertyAttribute: AttributedStringKey {
+            public typealias Value = CustomProperty
+            public static let name = "CustomProperty"
+        }
+
         public enum DamageAttribute: AttributedStringKey {
             public typealias Value = Damage
             public static let name = "Damage"
+        }
+
+        public enum DeityTitleAttribute: AttributedStringKey {
+            public typealias Value = String
+            public static let name = "DeityTitle"
         }
 
         public enum DiceAttribute: AttributedStringKey {
@@ -184,6 +194,11 @@ public extension AttributeScopes {
         public enum DifficultyClassAttribute: AttributedStringKey {
             public typealias Value = MarkupDifficultyClass
             public static let name = "MarkupDifficultyClass"
+        }
+
+        public enum DomainAttribute: AttributedStringKey {
+            public typealias Value = Domain
+            public static let name = "Domain"
         }
 
         public enum EffectDistanceAttribute: AttributedStringKey {
@@ -575,8 +590,14 @@ public extension AttributeScopes {
         /// Attribute holding the ``CreatureTypes`` that the text was formatted from.
         public let creatureTypes: CreatureTypesAttribute
 
+        /// Attribute holding the ``CustomProperty`` that the text was formatted from.
+        public let customProperty: CustomPropertyAttribute
+
         /// Attribute holding the ``Damage`` that the text was formatted from.
         public let damage: DamageAttribute
+
+        /// Attribute holding the title of a deity that the text was formatted from.
+        public let deityTitle: DeityTitleAttribute
 
         /// Attribute holding the ``Dice`` formula that the text was formatted from.
         public let dice: DiceAttribute
@@ -586,6 +607,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``MarkupDifficultyClass`` given by inline markup.
         public let difficultyClass: DifficultyClassAttribute
+
+        /// Attribute holding the ``Domain`` that the text was formatted from.
+        public let domain: DomainAttribute
 
         /// Attribute holding the ``EffectDistance`` that the text was formatted from.
         public let effectDistance: EffectDistanceAttribute
