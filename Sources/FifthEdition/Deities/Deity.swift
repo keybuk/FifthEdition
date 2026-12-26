@@ -13,6 +13,10 @@ import MemberwiseInit
 ///
 /// Deities of different pantheons may share a name, even in one book, so a deity is identified by its ``identifier``
 /// rather than its ``uid``.
+///
+/// ## Parsing
+/// The collection of deities in the 5etools data is obtained by parsing ``Deities`` and iterating the
+/// ``Deities/deities`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Deity: Equatable, Hashable, Sendable {
     // MARK: Name
@@ -64,6 +68,12 @@ public struct Deity: Equatable, Hashable, Sendable {
 
     /// Name that other printings of the deity have, when it differs from ``name``.
     public var reprintAlias: String?
+
+    /// Deity that this is a copy of.
+    ///
+    /// Set when the deity is decoded as a ``Copy`` of its parent. It isn't encoded, because every property that was
+    /// taken from the parent is.
+    public var copyOf: Identifier?
 
     /// Deity that this one adds to, with more about it from another source.
     public var extensionOf: Identifier?

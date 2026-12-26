@@ -23,7 +23,7 @@ public extension Deity {
     /// Deity.Identifier(string: "Tyr")            // Tyr of the Forgotten Realms, from PHB
     /// ```
     @MemberwiseInit(.public)
-    struct Identifier: Sendable {
+    struct Identifier: Decodable, Sendable {
         /// Name of the deity.
         @Init(label: "_")
         public var name: String
@@ -84,5 +84,12 @@ extension Deity.Identifier: Hashable {
     public func hash(into hasher: inout Hasher) {
         // Deliberately hashes the lowercased format, to match equality.
         hasher.combine(string.lowercased())
+    }
+}
+
+extension Deity.Identifier: ContentIdentifier {
+    /// Name and source that are part of the identifier.
+    public var uid: UID {
+        UID(name, source: source)
     }
 }

@@ -5,10 +5,18 @@
 //  Created by Scott James Remnant on 12/25/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
 struct DeityIdentifierTests {
+    @Test
+    func `Identifier decodes from an object holding name, pantheon, and source`() throws {
+        let json = #"{"name": "Tyr", "pantheon": "Norse", "source": "PHB"}"#
+        let identifier = try JSONDecoder().decode(Deity.Identifier.self, from: Data(json.utf8))
+        #expect(identifier == Deity.Identifier("Tyr", pantheon: .norse, source: "PHB"))
+    }
+
     @Test(arguments: [
         ("Tyr|Norse|PHB", Deity.Identifier("Tyr", pantheon: .norse, source: "PHB")),
         ("Tyr|Norse", Deity.Identifier("Tyr", pantheon: .norse, source: "PHB")),
@@ -27,6 +35,11 @@ struct DeityIdentifierTests {
     @Test
     func `string returns identifier`() {
         #expect(Deity.Identifier("Tyr", pantheon: .norse, source: "PHB").string == "Tyr|Norse|PHB")
+    }
+
+    @Test
+    func `uid returns name and source`() {
+        #expect(Deity.Identifier("Tyr", pantheon: .norse, source: "PHB").uid == UID("Tyr", source: "PHB"))
     }
 
     @Test
