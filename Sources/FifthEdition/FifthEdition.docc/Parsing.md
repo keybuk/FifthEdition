@@ -230,7 +230,7 @@ loaded, stored and copied like anything else.
 The `versions` property of the content holds the identity of each, and the `versionOf` property of a version leads back:
 
 ```swift
-let allFeats = feats.flatMap(\.feat)
+let allFeats = feats.flatMap(\.feats)
 for feat in allFeats where feat.versionOf == nil {
     let versions = allFeats.filter { $0.versionOf == feat.uid }
     // List the feat, with its versions beneath it.
