@@ -49,10 +49,7 @@ public struct DeityStats: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: edition == .legacy ? 4 : nil) {
             heading
-                .font(.title.lowercaseSmallCaps())
-                .fontDesign(edition == .legacy ? .serif : nil)
-                .fontWeight(edition == .legacy ? .semibold : .bold)
-                .foregroundStyle(.tint)
+                .contentHeading(edition: edition)
 
             ForEach(deity.printedProperties, id: \.self) { property in
                 stat(for: property)
