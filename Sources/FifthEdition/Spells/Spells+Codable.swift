@@ -15,6 +15,9 @@ extension Spells {
 }
 
 extension Spells: CopyDecodableContainer {
+    /// Content from other files that may be copied.
+    public typealias DecodingConfiguration = CopyDecodingConfiguration<Spell>
+
     /// Decodes a container, resolving copies with parents from the container and the configuration.
     /// - Parameters:
     ///   - decoder: Decoder to read data from.

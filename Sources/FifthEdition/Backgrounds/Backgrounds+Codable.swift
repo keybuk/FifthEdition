@@ -15,6 +15,9 @@ extension Backgrounds {
 }
 
 extension Backgrounds: CopyDecodableContainer {
+    /// Content from other files that may be copied.
+    public typealias DecodingConfiguration = CopyDecodingConfiguration<Background>
+
     /// Decodes a container, resolving copies with parents from the container and the configuration.
     /// - Parameters:
     ///   - decoder: Decoder to read data from.
