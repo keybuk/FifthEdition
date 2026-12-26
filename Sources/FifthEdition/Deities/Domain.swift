@@ -11,6 +11,10 @@ import RawRepresentableOptions
 ///
 /// The part of the world that a deity watches over, which its clerics may draw their power from. A cleric chooses one
 /// of the domains of their deity.
+///
+/// ## Formatting
+/// Use the ``Domain/FormatStyle`` and ``Domain/ListFormatStyle`` structures to format one domain, or the domains of a
+/// deity.
 @RawRepresentableOptions
 public struct Domain: CaseIterable, Codable, Equatable, Hashable, Sendable {
     /// The end of everything, used by homebrew.
