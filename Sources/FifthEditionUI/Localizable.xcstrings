@@ -241,7 +241,7 @@
       "comment" : "Size of a vehicle, as in 2024 books. The argument is the size, such as Gargantuan."
     },
     "%@, %@" : {
-      "comment" : "Type and rarity of an item. The first argument is the type, and the second is the rarity.",
+      "comment" : "Type and rarity of an item, or the name and title of a deity. The first argument is the type or the name, and the second is the rarity or the title.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -277,7 +277,7 @@
       }
     },
     "%@:" : {
-      "comment" : "The heading of a line of spells in a spellcasting entry. The argument is how often the spells can be cast."
+      "comment" : "The heading of a line of spells in a spellcasting entry, or the title of a line in the stats of a deity for a property from homebrew. The argument is how often the spells can be cast, or the name of the property."
     },
     "%@: %@" : {
       "comment" : "The heading of a box of entries that has a title before its name, such as the box of a variant in a creature's stat block. The first argument is the title of the box. The second argument is the name of the entries.",
@@ -381,6 +381,12 @@
     "Actions" : {
       "comment" : "The heading of the actions in a creature's stat block."
     },
+    "Alignment:" : {
+      "comment" : "Title of a line in the stats of a deity, with its alignment."
+    },
+    "Alternate Names:" : {
+      "comment" : "Title of a line in the stats of a deity, with the other names that its worshipers use."
+    },
     "Armor Class" : {
       "comment" : "Title of the armor class stat in a creature's legacy stat block."
     },
@@ -401,6 +407,9 @@
     },
     "Casting Time:" : {
       "comment" : "Title of the casting time stat of a spell."
+    },
+    "Category:" : {
+      "comment" : "Title of a line in the stats of a deity, with its group within the pantheon."
     },
     "Challenge" : {
       "comment" : "Title of the challenge rating stat in a creature's legacy stat block."
@@ -468,11 +477,20 @@
     "Dimensions:" : {
       "comment" : "Title of the line that shows the size of an item."
     },
+    "Dogma:" : {
+      "comment" : "Title of a line in the stats of a deity, with its dogma, what it asks of its worshipers."
+    },
+    "Domains:" : {
+      "comment" : "Title of a line in the stats of a deity, with its domains."
+    },
     "Duration:" : {
       "comment" : "Title of the duration stat of a spell."
     },
     "Expanded" : {
       "comment" : "Accessibility value of a button that displays the content of a statblock, when the content is displayed."
+    },
+    "Favored Weapons:" : {
+      "comment" : "Title of a line in the stats of a deity, with the weapons that it prefers."
     },
     "Gear" : {
       "comment" : "Title of the gear stat in a creature's stat block."
@@ -485,6 +503,9 @@
     },
     "Hit Points:" : {
       "comment" : "Title of the line that shows the hit points of an object."
+    },
+    "Home Plane:" : {
+      "comment" : "Title of a line in the stats of a deity, with the plane that it lives on."
     },
     "HP" : {
       "comment" : "Title of the hit points stat in a creature's stat block."
@@ -562,6 +583,9 @@
     "Origin:" : {
       "comment" : "Title of the stat of a language giving where it originates."
     },
+    "Pantheon:" : {
+      "comment" : "Title of a line in the stats of a deity, with the pantheon that it belongs to."
+    },
     "Passengers:" : {
       "comment" : "Title of the stat that shows how many passengers a vehicle has room for."
     },
@@ -579,6 +603,9 @@
     },
     "Properties:" : {
       "comment" : "Title of the line that shows the properties of a weapon."
+    },
+    "Province:" : {
+      "comment" : "Title of a line in the stats of a deity, with its province, what it has power over."
     },
     "Reactions" : {
       "comment" : "The heading of the reactions in a creature's stat block."
@@ -631,6 +658,9 @@
     "Speed:" : {
       "comment" : "Title of the line that shows the speed of an object or a species."
     },
+    "Symbol:" : {
+      "comment" : "Title of a line in the stats of a deity, with its symbol, as a description."
+    },
     "Temp HP" : {
       "comment" : "Title of the hit points stat in a creature's stat block, when the creature gains them as Temporary Hit Points."
     },
@@ -660,6 +690,9 @@
     },
     "Typical Speakers:" : {
       "comment" : "Title of the stat of a language giving those who typically speak it."
+    },
+    "Typical Worshipers:" : {
+      "comment" : "Title of a line in the stats of a deity, with those who usually worship it."
     },
     "Variable size object" : {
       "comment" : "Size of an object that may be any size, as in 2014 books."
