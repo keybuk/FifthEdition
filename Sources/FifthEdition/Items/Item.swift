@@ -10,8 +10,8 @@ import MemberwiseInit
 /// Item, such as a weapon, a potion or a wagon.
 ///
 /// ## Parsing
-/// The collection of items in the 5etools data is obtained by parsing ``Items`` and iterating the ``Items/item``
-/// collection. Groups of items, such as the kinds of ioun stone, are in ``Items/group``.
+/// The collection of items in the 5etools data is obtained by parsing ``Items`` and iterating the ``Items/items``
+/// collection. Groups of items, such as the kinds of ioun stone, are in ``Items/groups``.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Item: Equatable, Hashable, Sendable {
     // MARK: Name

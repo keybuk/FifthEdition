@@ -9,7 +9,7 @@ import Foundation
 
 extension Bestiary {
     enum CodingKeys: String, CodingKey {
-        case creature = "monster"
+        case creatures = "monster"
         case meta = "_meta"
     }
 }
@@ -24,8 +24,8 @@ extension Bestiary: CopyDecodableContainer {
     ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: CopyDecodingConfiguration<Creature>?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        let creatures = try container.decodeCreatures(forKey: .creature, configuration: configuration)
-        creature = creatures.creatures
+        let creatures = try container.decodeCreatures(forKey: .creatures, configuration: configuration)
+        self.creatures = creatures.creatures
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
 
         if configuration != nil, creatures.unresolved != UnresolvedCopiesError() {

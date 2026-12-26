@@ -14,7 +14,7 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of legendary groups in the 5etools data is obtained by parsing ``LegendaryGroups`` and iterating the
-/// ``LegendaryGroups/legendaryGroup`` collection.
+/// ``LegendaryGroups/legendaryGroups`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct LegendaryGroup: Equatable, Hashable, Sendable {
     // MARK: Name

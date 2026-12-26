@@ -12,7 +12,7 @@ public extension ItemProperty {
     ///
     /// ## Parsing
     /// The collection of rules for properties of items in the 5etools data is obtained by parsing ``BaseItems`` and
-    /// iterating the ``BaseItems/property`` collection.
+    /// iterating the ``BaseItems/properties`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name

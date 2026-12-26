@@ -30,7 +30,7 @@ public extension Item {
         edition: Edition? = nil,
         locale: Locale = .autoupdatingCurrent,
     ) -> [Entry] {
-        let described = resolvingEntries(using: baseItems?.entry ?? [])
+        let described = resolvingEntries(using: baseItems?.entries ?? [])
         let description = described.entries + armorEntries(edition: edition ?? self.edition, locale: locale)
         return description + rulesEntries(using: baseItems, locale: locale) + additionalEntries +
             itemEntries(locale: locale)
@@ -97,23 +97,23 @@ private extension Item {
         guard let baseItems else { return [] }
 
         let type = classification?.type
-        let typeEntries = baseItems.type
+        let typeEntries = baseItems.types
             .filter { $0.type == type?.value && $0.source == type?.source }
             .flatMap(\.entries)
         let propertyEntries = (properties?.values.sorted() ?? []).flatMap { property in
-            baseItems.property
+            baseItems.properties
                 .filter { $0.property == property.value && $0.source == property.source }
                 .flatMap(\.entries)
         }
         let masteryEntries: [Entry] = masteries.sorted().flatMap { mastery in
-            baseItems.mastery
+            baseItems.masteries
                 .filter { $0.name == mastery.value.rawValue && $0.source == mastery.source }
                 .map { rules in
                     let name = String(localized: "Mastery: \(rules.name)", bundle: .module, locale: locale)
                     return .entries(.init(name: name, entries: rules.entries))
                 }
         }
-        let additions = baseItems.typeAddition
+        let additions = baseItems.typeAdditions
             .filter { $0.appliesTo.uid == type?.uid }
             .flatMap(\.entries)
         return typeEntries + propertyEntries + masteryEntries + additions

@@ -104,7 +104,7 @@ struct BestiaryCodableTests {
         let bestiary: Bestiary = [
             Creature(name: "Amber Golem", source: "CoS"),
         ]
-        #expect(bestiary.creature == [Creature(name: "Amber Golem", source: "CoS")])
+        #expect(bestiary.creatures == [Creature(name: "Amber Golem", source: "CoS")])
         #expect(bestiary.meta == nil)
     }
 }

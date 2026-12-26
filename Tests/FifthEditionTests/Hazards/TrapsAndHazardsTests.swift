@@ -32,8 +32,8 @@ struct TrapsAndHazardsCodableTests {
             }
             """,
             value: TrapsAndHazards(
-                trap: [Trap(name: "Net", source: "DMG", type: .mechanical)],
-                hazard: [Hazard(name: "Lava", source: "HB")],
+                traps: [Trap(name: "Net", source: "DMG", type: .mechanical)],
+                hazards: [Hazard(name: "Lava", source: "HB")],
             ),
         )
     }

@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Legendary groups of creatures.
 ///
-/// Each legendary group is parsed as a ``LegendaryGroup`` and available through the ``legendaryGroup`` property.
+/// Each legendary group is parsed as a ``LegendaryGroup`` and available through the ``legendaryGroups`` property.
 ///
 /// ## Parsing
 /// The collection of legendary groups in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -51,7 +51,7 @@ import MemberwiseInit
 ///     let templates = try decoder.decode(CreatureTemplates.self, from: templatesData)
 ///
 ///     configuration = CopyDecodingConfiguration<LegendaryGroup>(
-///         templates: templates.legendaryGroupTemplate.reduce(into: [:]) { $0[$1.uid] = $1 },
+///         templates: templates.legendaryGroupTemplates.reduce(into: [:]) { $0[$1.uid] = $1 },
 ///     )
 /// }
 /// ```
@@ -62,14 +62,14 @@ public struct LegendaryGroups: Encodable, Equatable, Hashable, Sendable {
 
     /// Collection of legendary groups.
     @Init(label: "_")
-    public var legendaryGroup: [LegendaryGroup]
+    public var legendaryGroups: [LegendaryGroup]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension LegendaryGroups: ExpressibleByArrayLiteral {
-    /// Initialize ``legendaryGroup`` from an array literal.
+    /// Initialize ``legendaryGroups`` from an array literal.
     public init(arrayLiteral elements: LegendaryGroup...) {
         self.init(elements)
     }
@@ -77,7 +77,7 @@ extension LegendaryGroups: ExpressibleByArrayLiteral {
 
 extension LegendaryGroups: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.legendaryGroup)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.legendaryGroups)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)
@@ -93,6 +93,6 @@ extension LegendaryGroups: CopyableContentContainer {
     ///
     /// - Parameter configuration: Configuration to add to.
     public func addParents(to configuration: inout CopyDecodingConfiguration<LegendaryGroup>) {
-        configuration.addParents(legendaryGroup)
+        configuration.addParents(legendaryGroups)
     }
 }

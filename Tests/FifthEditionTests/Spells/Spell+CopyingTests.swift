@@ -73,14 +73,14 @@ struct SpellCopyingTests {
         frostball.entries = ["Everything explodes.", "It is cold."]
         frostball.entriesHigherLevel = ["It gets colder.", "More of it explodes."]
         frostball.damageInflict = [.cold]
-        #expect(spells.spell == [frostball, Self.fireball])
+        #expect(spells.spells == [frostball, Self.fireball])
     }
 
     @Test
     func `Copy of a spell in another file needs its parent`() throws {
         let json = #"{"spell": [{"name": "Boom", "source": "HB", "_copy": {"name": "Fireball", "source": "PHB"}}]}"#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(Spells.self, from: data).spell == [])
+        #expect(try JSONDecoder().decode(Spells.self, from: data).spells == [])
         #expect(throws: UnresolvedCopiesError([.spell: ["Fireball|PHB"]])) {
             try JSONDecoder().decode(Spells.self, from: data, configuration: CopyDecodingConfiguration())
         }
@@ -90,9 +90,9 @@ struct SpellCopyingTests {
             from: data,
             configuration: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball]),
         )
-        #expect(spells.spell.first?.level == 3)
-        #expect(spells.spell.first?.entries == Self.fireball.entries)
-        #expect(spells.spell.first?.copyOf == Self.fireball.uid)
+        #expect(spells.spells.first?.level == 3)
+        #expect(spells.spells.first?.entries == Self.fireball.entries)
+        #expect(spells.spells.first?.copyOf == Self.fireball.uid)
     }
 
     @Test

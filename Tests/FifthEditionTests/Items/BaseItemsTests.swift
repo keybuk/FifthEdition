@@ -65,12 +65,12 @@ struct BaseItemsCodableTests {
             }
             """,
             value: BaseItems(
-                item: [Item(name: "Dagger", source: "PHB")],
-                property: [.init(name: "Finesse", source: "PHB", property: .finesse)],
-                type: [.init(name: "Tool", source: "PHB", type: .tool)],
-                typeAddition: [.init(name: "Tool", source: "XGE", appliesTo: Sourced(.tool), entries: ["Use it."])],
-                entry: [.init(name: "Ring", source: "DMG", entries: ["Wear it."])],
-                mastery: [.init(name: "Sap", source: "XPHB", entries: ["Hit it."])],
+                items: [Item(name: "Dagger", source: "PHB")],
+                properties: [.init(name: "Finesse", source: "PHB", property: .finesse)],
+                types: [.init(name: "Tool", source: "PHB", type: .tool)],
+                typeAdditions: [.init(name: "Tool", source: "XGE", appliesTo: Sourced(.tool), entries: ["Use it."])],
+                entries: [.init(name: "Ring", source: "DMG", entries: ["Wear it."])],
+                masteries: [.init(name: "Sap", source: "XPHB", entries: ["Hit it."])],
             ),
         )
     }
@@ -97,8 +97,8 @@ struct BaseItemsCodableTests {
         """#
         let baseItems = try JSONDecoder().decode(BaseItems.self, from: Data(json.utf8))
 
-        #expect(baseItems.type.first?.name == "Vehicle (Air)")
-        #expect(baseItems.type.first?.entries == ["It goes."])
+        #expect(baseItems.types.first?.name == "Vehicle (Air)")
+        #expect(baseItems.types.first?.entries == ["It goes."])
     }
 
     @Test

@@ -12,7 +12,7 @@ public extension Action {
     ///
     /// ## Parsing
     /// The collection of rules for actions in the 5etools data is obtained by parsing ``Actions`` and iterating the
-    /// ``Actions/action`` collection.
+    /// ``Actions/actions`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name

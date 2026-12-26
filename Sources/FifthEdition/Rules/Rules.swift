@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Rules of the game.
 ///
-/// Each rule is parsed as a ``Rule`` and available through the ``rule`` property.
+/// Each rule is parsed as a ``Rule`` and available through the ``rules`` property.
 ///
 /// ## Parsing
 /// The collection of rules in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
@@ -32,14 +32,14 @@ public struct Rules: Codable, Equatable, Hashable, Sendable {
 
     /// Collection of rules.
     @Init(label: "_")
-    public var rule: [Rule]
+    public var rules: [Rule]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension Rules: ExpressibleByArrayLiteral {
-    /// Initialize ``rule`` from an array literal.
+    /// Initialize ``rules`` from an array literal.
     public init(arrayLiteral elements: Rule...) {
         self.init(elements)
     }
@@ -47,7 +47,7 @@ extension Rules: ExpressibleByArrayLiteral {
 
 extension Rules: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.rule)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.rules)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)

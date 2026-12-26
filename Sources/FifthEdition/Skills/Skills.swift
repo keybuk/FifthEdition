@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Rules for skills.
 ///
-/// Rules for skills are parsed as ``Skill/Rules`` and available through the ``skill`` property.
+/// Rules for skills are parsed as ``Skill/Rules`` and available through the ``skills`` property.
 ///
 /// ## Parsing
 /// The collection of rules for skills in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -32,14 +32,14 @@ public struct Skills: Codable, Equatable, Hashable, Sendable {
 
     /// Collection of rules for skills.
     @Init(label: "_")
-    public var skill: [Skill.Rules]
+    public var skills: [Skill.Rules]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension Skills: ExpressibleByArrayLiteral {
-    /// Initialize ``skill`` from an array literal.
+    /// Initialize ``skills`` from an array literal.
     public init(arrayLiteral elements: Skill.Rules...) {
         self.init(elements)
     }
@@ -47,7 +47,7 @@ extension Skills: ExpressibleByArrayLiteral {
 
 extension Skills: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.skill)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.skills)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)

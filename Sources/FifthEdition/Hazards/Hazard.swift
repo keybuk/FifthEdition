@@ -11,7 +11,7 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of hazards in the 5etools data is obtained by parsing ``TrapsAndHazards`` and iterating the
-/// ``TrapsAndHazards/hazard`` collection.
+/// ``TrapsAndHazards/hazards`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Hazard: Equatable, Hashable, Sendable {
     // MARK: Name

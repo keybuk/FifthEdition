@@ -7,7 +7,7 @@
 
 extension Senses {
     enum CodingKeys: String, CodingKey {
-        case sense
+        case senses = "sense"
         case meta = "_meta"
     }
 }

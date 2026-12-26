@@ -14,7 +14,7 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of magic variants in the 5etools data is obtained by parsing ``MagicVariants`` and iterating the
-/// ``MagicVariants/variant`` collection.
+/// ``MagicVariants/variants`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct MagicVariant: Equatable, Hashable, Sendable {
     // MARK: Source

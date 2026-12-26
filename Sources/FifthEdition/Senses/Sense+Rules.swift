@@ -12,7 +12,7 @@ public extension Sense {
     ///
     /// ## Parsing
     /// The collection of rules for senses in the 5etools data is obtained by parsing ``Senses`` and iterating the
-    /// ``Senses/sense`` collection.
+    /// ``Senses/senses`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name

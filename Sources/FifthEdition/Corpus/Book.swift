@@ -12,7 +12,7 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of published source book information in the 5etools data is obtained by parsing ``Books`` and
-/// iterating the ``Books/book`` collection.
+/// iterating the ``Books/books`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Book: Equatable, Hashable, Sendable {
     // MARK: Name

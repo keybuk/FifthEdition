@@ -7,7 +7,7 @@
 
 extension Tables {
     enum CodingKeys: String, CodingKey {
-        case table
+        case tables = "table"
         case meta = "_meta"
     }
 }

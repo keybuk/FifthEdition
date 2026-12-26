@@ -11,18 +11,18 @@ import Testing
 
 struct ItemPrintedEntriesTests {
     private static let baseItems = BaseItems(
-        property: [
+        properties: [
             .init(name: "Finesse", source: "PHB", property: .finesse, entries: ["Old finesse."]),
             .init(name: "Finesse", source: "XPHB", property: .finesse, entries: ["New finesse."]),
         ],
-        type: [.init(name: "Range", source: "XPHB", type: .rangedWeapon, entries: ["It has a range."])],
-        typeAddition: [.init(
+        types: [.init(name: "Range", source: "XPHB", type: .rangedWeapon, entries: ["It has a range."])],
+        typeAdditions: [.init(
             name: "Range",
             source: "HB",
             appliesTo: Sourced(.rangedWeapon, source: "XPHB"),
             entries: ["Take care."],
         )],
-        mastery: [.init(name: "Vex", source: "XPHB", entries: ["It vexes."])],
+        masteries: [.init(name: "Vex", source: "XPHB", entries: ["It vexes."])],
     )
 
     private static let locale = Locale(identifier: "en_US")

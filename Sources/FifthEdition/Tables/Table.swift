@@ -13,7 +13,7 @@ import MemberwiseInit
 /// ``Entry/Table`` values that are found within the entries of other content.
 ///
 /// ## Parsing
-/// The collection of tables in the 5etools data is obtained by parsing ``Tables`` and iterating the ``Tables/table``
+/// The collection of tables in the 5etools data is obtained by parsing ``Tables`` and iterating the ``Tables/tables``
 /// collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Table: Equatable, Hashable, Sendable {

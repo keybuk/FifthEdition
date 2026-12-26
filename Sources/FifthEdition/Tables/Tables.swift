@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Tables.
 ///
-/// Each table is parsed as a ``Table`` and available through the ``table`` property.
+/// Each table is parsed as a ``Table`` and available through the ``tables`` property.
 ///
 /// ## Parsing
 /// The collection of tables in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
@@ -32,14 +32,14 @@ public struct Tables: Codable, Equatable, Hashable, Sendable {
 
     /// Collection of tables.
     @Init(label: "_")
-    public var table: [Table]
+    public var tables: [Table]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension Tables: ExpressibleByArrayLiteral {
-    /// Initialize ``table`` from an array literal.
+    /// Initialize ``tables`` from an array literal.
     public init(arrayLiteral elements: Table...) {
         self.init(elements)
     }
@@ -47,7 +47,7 @@ extension Tables: ExpressibleByArrayLiteral {
 
 extension Tables: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.table)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.tables)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)

@@ -12,7 +12,7 @@ public extension ItemMastery {
     ///
     /// ## Parsing
     /// The collection of rules for mastery properties in the 5etools data is obtained by parsing ``BaseItems`` and
-    /// iterating the ``BaseItems/mastery`` collection.
+    /// iterating the ``BaseItems/masteries`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name

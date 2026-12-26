@@ -9,8 +9,8 @@ import MemberwiseInit
 
 /// Items, such as weapons, potions and wagons.
 ///
-/// Each item is parsed as an ``Item`` and available through the ``item`` property. Groups of items are in the
-/// ``group`` property.
+/// Each item is parsed as an ``Item`` and available through the ``items`` property. Groups of items are in the
+/// ``groups`` property.
 ///
 /// ## Parsing
 /// The collection of items in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
@@ -38,10 +38,10 @@ public struct Items: Encodable, Equatable, Hashable, Sendable {
     public static let jsonPath: String = "data/items.json"
 
     /// Collection of items.
-    public var item: [Item] = []
+    public var items: [Item] = []
 
     /// Collection of groups of items, such as the kinds of ioun stone.
-    public var group: [Item] = []
+    public var groups: [Item] = []
 
     /// Metadata.
     public var meta: Meta?
@@ -50,8 +50,8 @@ public struct Items: Encodable, Equatable, Hashable, Sendable {
 extension Items: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.item),
-        .init(\.group, entity: .itemGroup),
+        .init(\.items),
+        .init(\.groups, entity: .itemGroup),
     ]
 
     /// Where the data files of the container are found.
@@ -68,7 +68,7 @@ extension Items: CopyableContentContainer {
     ///
     /// - Parameter configuration: Configuration to add to.
     public func addParents(to configuration: inout DecodingConfiguration) {
-        configuration.item.addParents(item)
-        configuration.group.addParents(group)
+        configuration.items.addParents(items)
+        configuration.groups.addParents(groups)
     }
 }

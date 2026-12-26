@@ -13,7 +13,7 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of character options in the 5etools data is obtained by parsing ``CharacterOptions`` and iterating
-/// the ``CharacterOptions/characterOption`` collection.
+/// the ``CharacterOptions/characterOptions`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct CharacterOption: Equatable, Hashable, Sendable {
     // MARK: Name

@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Magic variants of mundane items.
 ///
-/// Each variant is parsed as a ``MagicVariant`` and available through the ``variant`` property.
+/// Each variant is parsed as a ``MagicVariant`` and available through the ``variants`` property.
 ///
 /// ## Parsing
 /// The collection of magic variants in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -42,7 +42,7 @@ public struct MagicVariants: Equatable, Hashable, Sendable {
 
     /// Collection of magic variants.
     @Init(label: "_")
-    public var variant: [MagicVariant]
+    public var variants: [MagicVariant]
 
     /// Tables of treasure that items with magic are in, by the identifiers of the items.
     public var lootTables: [UID: Set<UID>] = [:]
@@ -52,7 +52,7 @@ public struct MagicVariants: Equatable, Hashable, Sendable {
 }
 
 extension MagicVariants: ExpressibleByArrayLiteral {
-    /// Initialize ``variant`` from an array literal.
+    /// Initialize ``variants`` from an array literal.
     public init(arrayLiteral elements: MagicVariant...) {
         self.init(elements)
     }
@@ -60,7 +60,7 @@ extension MagicVariants: ExpressibleByArrayLiteral {
 
 extension MagicVariants: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.variant)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.variants)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)
@@ -76,6 +76,6 @@ extension MagicVariants: CopyableContentContainer {
     ///
     /// - Parameter configuration: Configuration to add to.
     public func addParents(to configuration: inout CopyDecodingConfiguration<MagicVariant>) {
-        configuration.addParents(variant)
+        configuration.addParents(variants)
     }
 }

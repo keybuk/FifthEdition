@@ -12,7 +12,7 @@
 ///
 /// ## Parsing
 /// The collection of vehicles in the 5etools data is obtained by parsing ``Vehicles`` and iterating the
-/// ``Vehicles/vehicle`` collection.
+/// ``Vehicles/vehicles`` collection.
 public enum Vehicle: Equatable, Hashable, Sendable {
     /// Vehicle that is described as a creature.
     ///

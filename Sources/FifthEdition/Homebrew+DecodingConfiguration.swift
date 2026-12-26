@@ -12,9 +12,9 @@ public extension Homebrew {
     @MemberwiseInit(.public)
     struct DecodingConfiguration: Equatable, Hashable, Sendable {
         /// Creatures that may be copied, and templates that copies may apply, by their identifiers.
-        public var creature: CopyDecodingConfiguration<Creature> = .init()
+        public var creatures: CopyDecodingConfiguration<Creature> = .init()
 
         /// Spells that may be copied, by their identifiers.
-        public var spell: CopyDecodingConfiguration<Spell> = .init()
+        public var spells: CopyDecodingConfiguration<Spell> = .init()
     }
 }

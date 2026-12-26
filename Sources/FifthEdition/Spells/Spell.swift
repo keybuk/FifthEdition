@@ -11,7 +11,7 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of spells in the 5etools data is obtained by parsing each ``Spells`` file and iterating the
-/// ``Spells/spell`` collection.
+/// ``Spells/spells`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Spell: Equatable, Hashable, Sendable {
     // MARK: Name

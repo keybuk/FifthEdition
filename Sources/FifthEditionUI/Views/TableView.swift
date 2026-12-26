@@ -13,7 +13,7 @@ import SwiftUI
 /// A ``TableView`` displays the name of the table, followed by its content, which is either a single table or a group
 /// of them. A caption is left out when it only repeats the name.
 /// ```swift
-/// ForEach(tables.table, id: \.uid) { table in
+/// ForEach(tables.tables, id: \.uid) { table in
 ///     TableView(table: table)
 /// }
 /// ```

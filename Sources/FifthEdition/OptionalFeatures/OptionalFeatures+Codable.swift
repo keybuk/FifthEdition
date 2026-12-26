@@ -7,7 +7,7 @@
 
 extension OptionalFeatures {
     enum CodingKeys: String, CodingKey {
-        case optionalFeature = "optionalfeature"
+        case optionalFeatures = "optionalfeature"
         case meta = "_meta"
     }
 }

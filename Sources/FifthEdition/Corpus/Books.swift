@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Source books.
 ///
-/// Each book is parsed as a ``Book`` and available through the ``book`` property
+/// Each book is parsed as a ``Book`` and available through the ``books`` property
 ///
 /// ## Parsing
 /// The collection of books in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
@@ -32,11 +32,11 @@ public struct Books: Codable, Equatable, Hashable, Sendable {
 
     /// Collection of source books.
     @Init(label: "_")
-    public var book: [Book] = []
+    public var books: [Book] = []
 }
 
 extension Books: ExpressibleByArrayLiteral {
-    /// Initialize ``book`` from an array literal.
+    /// Initialize ``books`` from an array literal.
     public init(arrayLiteral elements: Book...) {
         self.init(elements)
     }
@@ -44,7 +44,7 @@ extension Books: ExpressibleByArrayLiteral {
 
 extension Books: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.book)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.books)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)

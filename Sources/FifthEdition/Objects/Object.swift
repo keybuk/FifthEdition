@@ -13,7 +13,7 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of objects in the 5etools data is obtained by parsing ``Objects`` and iterating the
-/// ``Objects/object`` collection.
+/// ``Objects/objects`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Object: Equatable, Hashable, Sendable {
     // MARK: Name

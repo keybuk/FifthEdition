@@ -78,7 +78,7 @@ struct SpellsCodableTests {
             entries: [],
         )
         let spells: Spells = [spell]
-        #expect(spells.spell == [spell])
+        #expect(spells.spells == [spell])
         #expect(spells.meta == nil)
     }
 }

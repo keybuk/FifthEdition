@@ -14,7 +14,7 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of optional features in the 5etools data is obtained by parsing ``OptionalFeatures`` and iterating
-/// the ``OptionalFeatures/optionalFeature`` collection.
+/// the ``OptionalFeatures/optionalFeatures`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct OptionalFeature: Equatable, Hashable, Sendable {
     // MARK: Name

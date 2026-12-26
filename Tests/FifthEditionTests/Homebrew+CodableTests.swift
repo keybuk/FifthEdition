@@ -86,7 +86,7 @@ struct HomebrewCodableTests {
                             added: Date(timeIntervalSince1970: 1_763_070_112),
                             lastModified: Date(timeIntervalSince1970: 1_773_323_977),
                             edition: .one),
-                            adventure: [
+                            adventures: [
                                 Adventure(name: "Sands of Doom",
                                           id: "SandsOfDoom",
                                           source: "SandsOfDoom",
@@ -143,7 +143,7 @@ struct HomebrewCodableTests {
                             added: Date(timeIntervalSince1970: 1_763_070_112),
                             lastModified: Date(timeIntervalSince1970: 1_773_323_977),
                             edition: .one),
-                            creature: [
+                            creatures: [
                                 Creature(name: "Anubian Footman",
                                          source: "SandsOfDoom",
                                          size: [.medium],
@@ -191,7 +191,7 @@ struct HomebrewCodableTests {
                             added: Date(timeIntervalSince1970: 1_692_310_105),
                             lastModified: Date(timeIntervalSince1970: 1_772_404_109),
                             edition: .legacy),
-                            book: [
+                            books: [
                                 Book(name: "Flee, Mortals!",
                                      id: "FleeMortals",
                                      source: "FleeMortals",
@@ -268,7 +268,7 @@ struct HomebrewCodableTests {
                     lastModified: Date(timeIntervalSince1970: 1_773_323_977),
                     edition: .one,
                 ),
-                spell: [
+                spells: [
                     Spell(
                         name: "Dust Devil",
                         source: "SandsOfDoom",
@@ -352,28 +352,28 @@ struct HomebrewCodableTests {
                     lastModified: Date(timeIntervalSince1970: 1_773_323_977),
                     edition: .one,
                 ),
-                action: [
+                actions: [
                     Action.Rules(
                         name: "Bury",
                         source: "SandsOfDoom",
                         entries: ["You cover a creature or an object with sand."],
                     ),
                 ],
-                condition: [
+                conditions: [
                     Condition.Rules(
                         name: "Parched",
                         source: "SandsOfDoom",
                         entries: ["A parched creature gains no benefit from a rest."],
                     ),
                 ],
-                disease: [
+                diseases: [
                     Disease.Rules(
                         name: "Sand Lung",
                         source: "SandsOfDoom",
                         entries: ["Grit fills the lungs of the infected creature."],
                     ),
                 ],
-                status: [
+                statuses: [
                     Status.Rules(
                         name: "Half-Buried",
                         source: "SandsOfDoom",
@@ -461,35 +461,35 @@ struct HomebrewCodableTests {
                     lastModified: Date(timeIntervalSince1970: 1_773_323_977),
                     edition: .one,
                 ),
-                language: [
+                languages: [
                     Language.Rules(
                         name: "Dunespeech",
                         source: "SandsOfDoom",
                         script: Script("Draconic"),
                     ),
                 ],
-                table: [
+                tables: [
                     Table(
                         name: "Desert Finds",
                         source: "SandsOfDoom",
                         content: .table(Entry.Table(rows: [.cells(["A buried coin"])])),
                     ),
                 ],
-                rule: [
+                rules: [
                     Rule(
                         name: "Heatstroke",
                         source: "SandsOfDoom",
                         entries: ["Travel by day costs a creature its strength."],
                     ),
                 ],
-                skill: [
+                skills: [
                     Skill.Rules(
                         name: "Sandcraft",
                         source: "SandsOfDoom",
                         entries: ["Your Wisdom (Sandcraft) check tells firm ground from quicksand."],
                     ),
                 ],
-                sense: [
+                senses: [
                     Sense.Rules(
                         name: "Sandsight",
                         source: "SandsOfDoom",

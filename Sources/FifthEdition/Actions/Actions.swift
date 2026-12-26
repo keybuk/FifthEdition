@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Rules for actions.
 ///
-/// Rules for actions are parsed as ``Action/Rules`` and available through the ``action`` property.
+/// Rules for actions are parsed as ``Action/Rules`` and available through the ``actions`` property.
 ///
 /// ## Parsing
 /// The collection of rules for actions in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -32,14 +32,14 @@ public struct Actions: Codable, Equatable, Hashable, Sendable {
 
     /// Collection of rules for actions.
     @Init(label: "_")
-    public var action: [Action.Rules]
+    public var actions: [Action.Rules]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension Actions: ExpressibleByArrayLiteral {
-    /// Initialize ``action`` from an array literal.
+    /// Initialize ``actions`` from an array literal.
     public init(arrayLiteral elements: Action.Rules...) {
         self.init(elements)
     }
@@ -47,7 +47,7 @@ extension Actions: ExpressibleByArrayLiteral {
 
 extension Actions: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.action)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.actions)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)

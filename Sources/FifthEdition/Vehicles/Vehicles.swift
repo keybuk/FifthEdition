@@ -9,8 +9,8 @@ import MemberwiseInit
 
 /// Vehicles, and the upgrades that can be made to them.
 ///
-/// Each vehicle is parsed as a ``Vehicle`` and available through the ``vehicle`` property, and each upgrade as a
-/// ``VehicleUpgrade`` through the ``upgrade`` property.
+/// Each vehicle is parsed as a ``Vehicle`` and available through the ``vehicles`` property, and each upgrade as a
+/// ``VehicleUpgrade`` through the ``upgrades`` property.
 ///
 /// ## Parsing
 /// The collection of vehicles in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -32,10 +32,10 @@ public struct Vehicles: Codable, Equatable, Hashable, Sendable {
     public static let jsonPath: String = "data/vehicles.json"
 
     /// Collection of vehicles.
-    public var vehicle: [Vehicle] = []
+    public var vehicles: [Vehicle] = []
 
     /// Collection of upgrades.
-    public var upgrade: [VehicleUpgrade] = []
+    public var upgrades: [VehicleUpgrade] = []
 
     /// Metadata.
     public var meta: Meta?
@@ -44,8 +44,8 @@ public struct Vehicles: Codable, Equatable, Hashable, Sendable {
 extension Vehicles: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.vehicle),
-        .init(\.upgrade),
+        .init(\.vehicles),
+        .init(\.upgrades),
     ]
 
     /// Where the data files of the container are found.

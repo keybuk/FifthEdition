@@ -9,7 +9,7 @@ import Foundation
 
 extension LegendaryGroups {
     enum CodingKeys: String, CodingKey {
-        case legendaryGroup
+        case legendaryGroups = "legendaryGroup"
         case meta = "_meta"
     }
 }
@@ -24,9 +24,9 @@ extension LegendaryGroups: CopyDecodableContainer {
     ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: CopyDecodingConfiguration<LegendaryGroup>?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        legendaryGroup = try container.decodeCopiesAndVersions(
+        legendaryGroups = try container.decodeCopiesAndVersions(
             LegendaryGroup.self,
-            forKey: .legendaryGroup,
+            forKey: .legendaryGroups,
             configuration: configuration,
         )
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)

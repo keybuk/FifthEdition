@@ -12,7 +12,7 @@ public extension Language {
     ///
     /// ## Parsing
     /// The collection of rules for languages in the 5etools data is obtained by parsing ``Languages`` and iterating
-    /// the ``Languages/language`` collection.
+    /// the ``Languages/languages`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name

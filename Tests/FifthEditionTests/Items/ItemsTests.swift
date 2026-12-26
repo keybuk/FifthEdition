@@ -28,7 +28,7 @@ struct ItemsCodableTests {
                 ]
             }
             """,
-            value: Items(item: [Item(name: "Rope", source: "PHB")], group: [Item(name: "Ropes", source: "PHB")]),
+            value: Items(items: [Item(name: "Rope", source: "PHB")], groups: [Item(name: "Ropes", source: "PHB")]),
         )
     }
 }

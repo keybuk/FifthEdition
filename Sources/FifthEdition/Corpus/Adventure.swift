@@ -12,7 +12,7 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of published adventure information in the 5etools data is obtained by parsing ``Adventures`` and
-/// iterating the ``Adventures/adventure`` collection.
+/// iterating the ``Adventures/adventures`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Adventure: Equatable, Hashable, Sendable {
     // MARK: Name

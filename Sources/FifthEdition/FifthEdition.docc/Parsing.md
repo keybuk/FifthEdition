@@ -77,7 +77,7 @@ func add<Container: ContentContainer>(_ container: Container) {
 ```
 
 Use the ``ContentCollection/entity`` of the collection, rather than that of the content, because it may be more
-specific. The groups of items in ``Items/group`` are each an ``Item``, but their collection says that they are
+specific. The groups of items in ``Items/groups`` are each an ``Item``, but their collection says that they are
 `.itemGroup`.
 
 Everything in a container is ``DecodableContent``, with a name and a source. All of it is ``PublishedContent`` too, with
@@ -94,7 +94,7 @@ When the type of the container is known, its properties are simpler, and keep th
 
 ```swift
 for vehicles in try load(Vehicles.self) {
-    for vehicle in vehicles.vehicle {
+    for vehicle in vehicles.vehicles {
         // ...
     }
 }
@@ -188,7 +188,7 @@ A creature may also apply templates from ``CreatureTemplates``, such as the one 
 ```swift
 let templates = try load(CreatureTemplates.self)[0]
 let configuration = CopyDecodingConfiguration<Creature>(
-    templates: templates.template.reduce(into: [:]) { $0[$1.uid] = $1 },
+    templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },
 )
 let bestiaries = try loadResolvingCopies(Bestiary.self, configuration: configuration)
 ```
@@ -217,8 +217,8 @@ Those bestiaries may hold copies too, so decode them in the same way.
 bestiaries and spell files, and add the content of each to the part of the configuration for its kind:
 
 ```swift
-bestiary.addParents(to: &configuration.creature)
-spells.addParents(to: &configuration.spell)
+bestiary.addParents(to: &configuration.creatures)
+spells.addParents(to: &configuration.spells)
 ```
 
 ## Finding Versions
@@ -240,14 +240,14 @@ for feat in allFeats where feat.versionOf == nil {
 A ``Creature``, ``Feat``, ``LegendaryGroup`` and ``Species`` can all have versions. Two containers need more care:
 
 - The versions in ``LegendaryGroups`` apply templates, so are left out unless the configuration holds those of
-  ``CreatureTemplates/legendaryGroupTemplate``.
+  ``CreatureTemplates/legendaryGroupTemplates``.
 - The versions of a ``Subspecies`` change the traits of its species too, so each is a ``Species``. They are at the end
   of ``Taxonomy/species``, with the identity of the subspecies in ``Species/versionOf``. A subspecies without a name of
   its own, such as that of the dragonborn, has the same identity as its species.
 
 ```swift
 let configuration = CopyDecodingConfiguration<LegendaryGroup>(
-    templates: templates.legendaryGroupTemplate.reduce(into: [:]) { $0[$1.uid] = $1 },
+    templates: templates.legendaryGroupTemplates.reduce(into: [:]) { $0[$1.uid] = $1 },
 )
 let legendaryGroups = try loadResolvingCopies(LegendaryGroups.self, configuration: configuration)
 ```
@@ -263,12 +263,12 @@ variants of a creature are part of it, in ``Creature/variants``. When a variant 
 second one, ``Bestiary`` decodes that as another of the ``Creature/versions``:
 
 ```swift
-for creature in bestiary.creature where !creature.variants.isEmpty {
+for creature in bestiary.creatures where !creature.variants.isEmpty {
     // Text to show beneath the stat block.
     let entries = creature.variants.map(\.entry)
 
     // Stat blocks made by the creature's versions and variants.
-    let versions = bestiary.creature.filter { $0.versionOf == creature.uid }
+    let versions = bestiary.creatures.filter { $0.versionOf == creature.uid }
 }
 ```
 
@@ -278,8 +278,8 @@ A ``MagicVariant`` is magic that many mundane items can have, such as that of a 
 item with the magic, so make them from the mundane ones in ``BaseItems``:
 
 ```swift
-let baseItems = try load(BaseItems.self).flatMap(\.item)
-let variants = try load(MagicVariants.self).flatMap(\.variant)
+let baseItems = try load(BaseItems.self).flatMap(\.items)
+let variants = try load(MagicVariants.self).flatMap(\.variants)
 
 let magicItems = variants.flatMap { variant in
     baseItems.compactMap { variant.item(from: $0) }

@@ -26,7 +26,7 @@ struct CreatureTemplatesCodableTests {
             "monsterTemplate": [{"name": "Awakened", "source": "PHB", "apply": {}}]
         }
         """)
-        #expect(templates.template == [CreatureTemplate("Awakened", source: "PHB")])
+        #expect(templates.templates == [CreatureTemplate("Awakened", source: "PHB")])
         #expect(templates.meta != nil)
     }
 
@@ -64,7 +64,7 @@ struct CreatureTemplatesCodableTests {
             ]
         }
         """)
-        let hillDwarf = templates.template[0]
+        let hillDwarf = templates.templates[0]
         #expect(hillDwarf.name == "Hill Dwarf")
         #expect(hillDwarf.page == 20)
         #expect(hillDwarf.origin == .content(.species, name: "Dwarf (Mountain)", source: "PHB"))
@@ -72,7 +72,7 @@ struct CreatureTemplatesCodableTests {
             size: [.medium],
             type: CreatureTypes(.humanoid, tags: [FifthEdition.Tag("dwarf", prefix: "Hill")]),
         ))
-        #expect(hillDwarf.changes == templates.template[1].changes)
+        #expect(hillDwarf.changes == templates.templates[1].changes)
     }
 
     @Test
@@ -85,7 +85,7 @@ struct CreatureTemplatesCodableTests {
             ]
         }
         """)
-        #expect(templates.template[1].page == nil)
+        #expect(templates.templates[1].page == nil)
     }
 
     @Test

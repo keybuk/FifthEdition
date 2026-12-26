@@ -9,9 +9,9 @@ import MemberwiseInit
 
 /// Templates that turn creatures into other kinds of creature.
 ///
-/// Templates are parsed as ``CreatureTemplate`` and available through the ``template`` property. Templates that copy
+/// Templates are parsed as ``CreatureTemplate`` and available through the ``templates`` property. Templates that copy
 /// other templates in the file are resolved while parsing. Those for the lairs of creatures are parsed as
-/// ``LegendaryGroupTemplate`` and available through the ``legendaryGroupTemplate`` property.
+/// ``LegendaryGroupTemplate`` and available through the ``legendaryGroupTemplates`` property.
 ///
 /// ## Parsing
 /// The collection of templates in the 5etools data can be obtained by parsing the file at ``location``, and supplied to
@@ -25,7 +25,7 @@ import MemberwiseInit
 ///     let templates = try decoder.decode(CreatureTemplates.self, from: templatesData)
 ///
 ///     let configuration = CopyDecodingConfiguration<Creature>(
-///         templates: templates.template.reduce(into: [:]) { $0[$1.uid] = $1 },
+///         templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },
 ///     )
 ///
 ///     // ...
@@ -38,17 +38,17 @@ public struct CreatureTemplates: Equatable, Hashable, Sendable {
 
     /// Collection of templates.
     @Init(label: "_")
-    public var template: [CreatureTemplate]
+    public var templates: [CreatureTemplate]
 
     /// Collection of templates for the legendary groups of creatures.
-    public var legendaryGroupTemplate: [LegendaryGroupTemplate] = []
+    public var legendaryGroupTemplates: [LegendaryGroupTemplate] = []
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension CreatureTemplates: ExpressibleByArrayLiteral {
-    /// Initialize ``template`` from an array literal.
+    /// Initialize ``templates`` from an array literal.
     public init(arrayLiteral elements: CreatureTemplate...) {
         self.init(elements)
     }
@@ -57,8 +57,8 @@ extension CreatureTemplates: ExpressibleByArrayLiteral {
 extension CreatureTemplates: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.template),
-        .init(\.legendaryGroupTemplate),
+        .init(\.templates),
+        .init(\.legendaryGroupTemplates),
     ]
 
     /// Where the data files of the container are found.

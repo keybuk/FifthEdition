@@ -78,7 +78,7 @@ struct ParseTool: ParsableCommand {
             let adventuresData = try Data(contentsOf: adventuresURL)
             let adventures = try decoder.decode(Adventures.self, from: adventuresData)
 
-            for adventure in adventures.adventure {
+            for adventure in adventures.adventures {
                 checkAdventure(adventure)
             }
         } catch {
@@ -91,7 +91,7 @@ struct ParseTool: ParsableCommand {
             let booksData = try Data(contentsOf: booksURL)
             let books = try decoder.decode(Books.self, from: booksData)
 
-            for book in books.book {
+            for book in books.books {
                 checkBook(book)
             }
         } catch {
@@ -113,7 +113,7 @@ struct ParseTool: ParsableCommand {
                     let bestiaryData = try Data(contentsOf: bestiaryURL)
                     let bestiary = try decoder.decode(Bestiary.self, from: bestiaryData)
 
-                    for creature in bestiary.creature {
+                    for creature in bestiary.creatures {
                         checkCreature(creature)
                     }
                 } catch {
@@ -186,15 +186,15 @@ struct ParseTool: ParsableCommand {
     /// Prints the adventures, books and creatures of a homebrew file.
     /// - Parameter homebrew: Decoded homebrew file.
     func checkHomebrew(_ homebrew: Homebrew) {
-        for adventure in homebrew.adventure {
+        for adventure in homebrew.adventures {
             checkAdventure(adventure)
         }
 
-        for book in homebrew.book {
+        for book in homebrew.books {
             checkBook(book)
         }
 
-        for creature in homebrew.creature {
+        for creature in homebrew.creatures {
             checkCreature(creature)
         }
     }

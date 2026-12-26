@@ -12,7 +12,7 @@ public extension ItemType {
     ///
     /// ## Parsing
     /// The collection of rules for types of item in the 5etools data is obtained by parsing ``BaseItems`` and
-    /// iterating the ``BaseItems/type`` collection.
+    /// iterating the ``BaseItems/types`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name

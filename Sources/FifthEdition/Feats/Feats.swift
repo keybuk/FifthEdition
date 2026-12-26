@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Feats.
 ///
-/// Each feat is parsed as a ``Feat`` and available through the ``feat`` property.
+/// Each feat is parsed as a ``Feat`` and available through the ``feats`` property.
 ///
 /// ## Parsing
 /// The collection of feats in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
@@ -42,14 +42,14 @@ public struct Feats: Encodable, Equatable, Hashable, Sendable {
 
     /// Collection of feats.
     @Init(label: "_")
-    public var feat: [Feat]
+    public var feats: [Feat]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension Feats: ExpressibleByArrayLiteral {
-    /// Initialize ``feat`` from an array literal.
+    /// Initialize ``feats`` from an array literal.
     public init(arrayLiteral elements: Feat...) {
         self.init(elements)
     }
@@ -57,7 +57,7 @@ extension Feats: ExpressibleByArrayLiteral {
 
 extension Feats: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.feat)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.feats)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)
@@ -73,6 +73,6 @@ extension Feats: CopyableContentContainer {
     ///
     /// - Parameter configuration: Configuration to add to.
     public func addParents(to configuration: inout CopyDecodingConfiguration<Feat>) {
-        configuration.addParents(feat)
+        configuration.addParents(feats)
     }
 }

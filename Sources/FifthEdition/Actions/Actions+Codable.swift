@@ -7,7 +7,7 @@
 
 extension Actions {
     enum CodingKeys: String, CodingKey {
-        case action
+        case actions = "action"
         case meta = "_meta"
     }
 }

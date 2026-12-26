@@ -184,7 +184,7 @@ struct DataTests {
     static func listedSources(in directory: URL) throws -> Set<String> {
         let books = try decode(Books.self, at: directory.appending(path: Books.jsonPath))
         let adventures = try decode(Adventures.self, at: directory.appending(path: Adventures.jsonPath))
-        return Set(books.book.map(\.source) + adventures.adventure.map(\.source))
+        return Set(books.books.map(\.source) + adventures.adventures.map(\.source))
     }
 
     /// Returns the source identifiers of the content in every data file.
@@ -269,7 +269,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Actions.jsonPath)
         let actions = try Self.decode(Actions.self, at: url)
-        #expect(!actions.action.isEmpty)
+        #expect(!actions.actions.isEmpty)
     }
 
     @Test
@@ -277,7 +277,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Actions.jsonPath)
         let actions = try Self.decode(Actions.self, at: url)
-        let names = Set(actions.action.filter { ["PHB", "XPHB"].contains($0.source) }.map(\.name))
+        let names = Set(actions.actions.filter { ["PHB", "XPHB"].contains($0.source) }.map(\.name))
         #expect(names.filter { Action(option: $0) == nil } == [])
     }
 
@@ -297,7 +297,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Adventures.jsonPath)
         let adventures = try Self.decode(Adventures.self, at: url)
-        #expect(!adventures.adventure.isEmpty)
+        #expect(!adventures.adventures.isEmpty)
     }
 
     @Test
@@ -320,7 +320,7 @@ struct DataTests {
             from: Data(contentsOf: url),
             configuration: CopyDecodingConfiguration(),
         )
-        #expect(!backgrounds.background.isEmpty)
+        #expect(!backgrounds.backgrounds.isEmpty)
     }
 
     @Test
@@ -339,7 +339,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Books.jsonPath)
         let books = try Self.decode(Books.self, at: url)
-        #expect(!books.book.isEmpty)
+        #expect(!books.books.isEmpty)
     }
 
     @Test
@@ -377,7 +377,7 @@ struct DataTests {
             at: directory.appending(path: CreatureTemplates.jsonPath),
         )
         let bestiaries = try Self.decodeResolvingCopies(Bestiary.self, configuration: CopyDecodingConfiguration(
-            templates: Dictionary(templates.template.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
+            templates: Dictionary(templates.templates.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
         ))
         #expect(bestiaries.count == Self.bestiaryPaths.count)
 
@@ -391,8 +391,8 @@ struct DataTests {
                 return versions.reduce(count) { $0 + (($1["_implementations"] as? [Any])?.count ?? 1) }
                     + variants.count { $0["_version"] != nil }
             }
-            #expect(bestiary.creature.count == objects.count + versionCount, "\(url.lastPathComponent)")
-            #expect(Set(bestiary.creature.map(\.uid)).count == bestiary.creature.count, "\(url.lastPathComponent)")
+            #expect(bestiary.creatures.count == objects.count + versionCount, "\(url.lastPathComponent)")
+            #expect(Set(bestiary.creatures.map(\.uid)).count == bestiary.creatures.count, "\(url.lastPathComponent)")
         }
     }
 
@@ -409,8 +409,8 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: CreatureTemplates.jsonPath)
         let templates = try Self.decode(CreatureTemplates.self, at: url)
-        #expect(!templates.template.isEmpty)
-        #expect(!templates.legendaryGroupTemplate.isEmpty)
+        #expect(!templates.templates.isEmpty)
+        #expect(!templates.legendaryGroupTemplates.isEmpty)
     }
 
     @Test
@@ -445,9 +445,9 @@ struct DataTests {
             LegendaryGroups.self,
             from: Data(contentsOf: url),
             configuration: CopyDecodingConfiguration(
-                templates: templates.legendaryGroupTemplate.reduce(into: [:]) { $0[$1.uid] = $1 },
+                templates: templates.legendaryGroupTemplates.reduce(into: [:]) { $0[$1.uid] = $1 },
             ),
-        ).legendaryGroup
+        ).legendaryGroups
         #expect(!legendaryGroups.isEmpty)
         // Every version that a legendary group writes follows it.
         #expect(legendaryGroups.compactMap(\.versionOf).count
@@ -471,7 +471,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Skills.jsonPath)
         let skills = try Self.decode(Skills.self, at: url)
-        #expect(!skills.skill.isEmpty)
+        #expect(!skills.skills.isEmpty)
     }
 
     @Test
@@ -490,9 +490,9 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: ConditionsAndDiseases.jsonPath)
         let conditionsAndDiseases = try Self.decode(ConditionsAndDiseases.self, at: url)
-        #expect(!conditionsAndDiseases.condition.isEmpty)
-        #expect(!conditionsAndDiseases.disease.isEmpty)
-        #expect(!conditionsAndDiseases.status.isEmpty)
+        #expect(!conditionsAndDiseases.conditions.isEmpty)
+        #expect(!conditionsAndDiseases.diseases.isEmpty)
+        #expect(!conditionsAndDiseases.statuses.isEmpty)
     }
 
     @Test
@@ -513,8 +513,8 @@ struct DataTests {
             from: Data(contentsOf: url),
             configuration: Items.DecodingConfiguration(),
         )
-        #expect(!items.item.isEmpty)
-        #expect(!items.group.isEmpty)
+        #expect(!items.items.isEmpty)
+        #expect(!items.groups.isEmpty)
     }
 
     @Test
@@ -522,8 +522,8 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.jsonPath))
         let items = try Self.decode(Items.self, at: directory.appending(path: Items.jsonPath))
-        for item in items.item + items.group {
-            #expect(!item.resolvingEntries(using: baseItems.entry).hasReferences, "\(item.uid.string)")
+        for item in items.items + items.groups {
+            #expect(!item.resolvingEntries(using: baseItems.entries).hasReferences, "\(item.uid.string)")
         }
     }
 
@@ -554,12 +554,12 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: BaseItems.jsonPath)
         let baseItems = try Self.decode(BaseItems.self, at: url)
-        #expect(!baseItems.item.isEmpty)
-        #expect(!baseItems.property.isEmpty)
-        #expect(!baseItems.type.isEmpty)
-        #expect(!baseItems.typeAddition.isEmpty)
-        #expect(!baseItems.entry.isEmpty)
-        #expect(!baseItems.mastery.isEmpty)
+        #expect(!baseItems.items.isEmpty)
+        #expect(!baseItems.properties.isEmpty)
+        #expect(!baseItems.types.isEmpty)
+        #expect(!baseItems.typeAdditions.isEmpty)
+        #expect(!baseItems.entries.isEmpty)
+        #expect(!baseItems.masteries.isEmpty)
     }
 
     @Test
@@ -637,7 +637,7 @@ struct DataTests {
             from: Data(contentsOf: url),
             configuration: CopyDecodingConfiguration(),
         )
-        #expect(!magicVariants.variant.isEmpty)
+        #expect(!magicVariants.variants.isEmpty)
     }
 
     @Test
@@ -645,8 +645,8 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.jsonPath))
         let magicVariants = try Self.decode(MagicVariants.self, at: directory.appending(path: MagicVariants.jsonPath))
-        let unusedVariants = magicVariants.variant.filter { variant in
-            !baseItems.item.contains { variant.applies(to: $0) }
+        let unusedVariants = magicVariants.variants.filter { variant in
+            !baseItems.items.contains { variant.applies(to: $0) }
         }
 
         // These need an item that is only in the legacy edition, but aren't marked as legacy magic themselves.
@@ -674,7 +674,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Senses.jsonPath)
         let senses = try Self.decode(Senses.self, at: url)
-        #expect(!senses.sense.isEmpty)
+        #expect(!senses.senses.isEmpty)
     }
 
     @Test
@@ -693,7 +693,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Objects.jsonPath)
         let objects = try Self.decode(Objects.self, at: url)
-        #expect(!objects.object.isEmpty)
+        #expect(!objects.objects.isEmpty)
     }
 
     @Test
@@ -712,7 +712,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Rules.jsonPath)
         let rules = try Self.decode(Rules.self, at: url)
-        #expect(!rules.rule.isEmpty)
+        #expect(!rules.rules.isEmpty)
     }
 
     @Test
@@ -772,8 +772,8 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Languages.jsonPath)
         let languages = try Self.decode(Languages.self, at: url)
-        #expect(!languages.language.isEmpty)
-        #expect(!languages.script.isEmpty)
+        #expect(!languages.languages.isEmpty)
+        #expect(!languages.scripts.isEmpty)
     }
 
     @Test
@@ -789,8 +789,8 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: TrapsAndHazards.jsonPath)
         let trapsAndHazards = try Self.decode(TrapsAndHazards.self, at: url)
-        #expect(!trapsAndHazards.trap.isEmpty)
-        #expect(!trapsAndHazards.hazard.isEmpty)
+        #expect(!trapsAndHazards.traps.isEmpty)
+        #expect(!trapsAndHazards.hazards.isEmpty)
     }
 
     @Test
@@ -820,7 +820,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Tables.jsonPath)
         let tables = try Self.decode(Tables.self, at: url)
-        #expect(!tables.table.isEmpty)
+        #expect(!tables.tables.isEmpty)
     }
 
     @Test
@@ -839,7 +839,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: OptionalFeatures.jsonPath)
         let optionalFeatures = try Self.decode(OptionalFeatures.self, at: url)
-        #expect(!optionalFeatures.optionalFeature.isEmpty)
+        #expect(!optionalFeatures.optionalFeatures.isEmpty)
     }
 
     @Test
@@ -858,7 +858,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: CharacterOptions.jsonPath)
         let characterOptions = try Self.decode(CharacterOptions.self, at: url)
-        #expect(!characterOptions.characterOption.isEmpty)
+        #expect(!characterOptions.characterOptions.isEmpty)
     }
 
     @Test
@@ -885,7 +885,7 @@ struct DataTests {
         let spellIndexURL = try #require(Self.spellIndexURL)
         let url = spellIndexURL.deletingLastPathComponent().appending(path: path)
         let spells = try Self.decode(Spells.self, at: url)
-        #expect(!spells.spell.isEmpty)
+        #expect(!spells.spells.isEmpty)
     }
 
     @Test(arguments: DataTests.spellPaths)
@@ -909,10 +909,10 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Feats.jsonPath)
         let feats = try Self.decode(Feats.self, at: url)
-        #expect(!feats.feat.isEmpty)
+        #expect(!feats.feats.isEmpty)
         // Every version that a feat writes follows it.
-        #expect(feats.feat.compactMap(\.versionOf).count == feats.feat.map(\.versions.count).reduce(0, +))
-        #expect(feats.feat.contains { $0.versionOf != nil })
+        #expect(feats.feats.compactMap(\.versionOf).count == feats.feats.map(\.versions.count).reduce(0, +))
+        #expect(feats.feats.contains { $0.versionOf != nil })
     }
 
     @Test
@@ -951,8 +951,8 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Vehicles.jsonPath)
         let vehicles = try Self.decode(Vehicles.self, at: url)
-        #expect(!vehicles.vehicle.isEmpty)
-        #expect(!vehicles.upgrade.isEmpty)
+        #expect(!vehicles.vehicles.isEmpty)
+        #expect(!vehicles.upgrades.isEmpty)
     }
 
     @Test

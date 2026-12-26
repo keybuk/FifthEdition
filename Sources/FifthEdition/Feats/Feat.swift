@@ -12,7 +12,7 @@ import MemberwiseInit
 /// A talent or area of expertise that gives a character special capabilities.
 ///
 /// ## Parsing
-/// The collection of feats in the 5etools data is obtained by parsing ``Feats`` and iterating the ``Feats/feat``
+/// The collection of feats in the 5etools data is obtained by parsing ``Feats`` and iterating the ``Feats/feats``
 /// collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Feat: Equatable, Hashable, Sendable {
