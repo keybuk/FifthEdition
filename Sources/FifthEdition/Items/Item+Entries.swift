@@ -18,13 +18,13 @@ public extension Item {
     ///     hasReferences: true,
     ///     ...
     /// )
-    /// let resolved = ring.resolvingEntries(using: baseItems.entry)
+    /// let resolved = ring.resolvingEntries(using: baseItems.entries)
     /// // resolved.entries is ["You have resistance to cold damage while wearing this ring..."]
     /// ```
     ///
     /// The text of an item that names text which isn't in `itemEntries` is left as it is.
     ///
-    /// - Parameter itemEntries: Text that items share, such as ``BaseItems/entry``.
+    /// - Parameter itemEntries: Text that items share, such as ``BaseItems/entries``.
     /// - Returns: The item with all of its text.
     func resolvingEntries(using itemEntries: [ItemEntry]) -> Self {
         guard hasReferences else { return self }

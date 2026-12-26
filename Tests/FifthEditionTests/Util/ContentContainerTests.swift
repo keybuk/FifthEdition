@@ -19,15 +19,15 @@ struct ContentContainerTests {
     @Test
     func `Collections of items tell groups from items`() {
         let items = Items(
-            item: [Item(name: "Bag of Holding", source: "XDMG")],
-            group: [Item(name: "Spell Scroll", source: "XDMG")],
+            items: [Item(name: "Bag of Holding", source: "XDMG")],
+            groups: [Item(name: "Spell Scroll", source: "XDMG")],
         )
         #expect(Self.names(in: items) == [.item: ["Bag of Holding"], .itemGroup: ["Spell Scroll"]])
     }
 
     @Test
     func `Collection of mundane items has a kind of its own`() {
-        let baseItems = BaseItems(item: [Item(name: "Longsword", source: "XPHB")])
+        let baseItems = BaseItems(items: [Item(name: "Longsword", source: "XPHB")])
         #expect(Self.names(in: baseItems) == [
             .baseItem: ["Longsword"],
             .itemMastery: [],

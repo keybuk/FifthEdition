@@ -11,7 +11,7 @@
 /// property with the kind of content in it, so that all of them can be handled in the same way.
 ///
 /// ```swift
-/// let collection = ContentCollection(\Items.group, entity: .itemGroup)
+/// let collection = ContentCollection(\Items.groups, entity: .itemGroup)
 /// for item in collection.content(of: items) {
 ///     // ...
 /// }
@@ -20,7 +20,7 @@ public struct ContentCollection<Container>: Sendable {
     /// Kind of the content.
     ///
     /// This differs from the ``DecodableContent/entity`` of ``type`` when the container holds a more specific kind,
-    /// such as the groups of items in ``Items/group``.
+    /// such as the groups of items in ``Items/groups``.
     public let entity: Entity
 
     /// Closure that returns the content of a container, with its type erased.

@@ -85,7 +85,7 @@ struct SensesCodableTests {
             entries: ["A creature with blindsight can perceive its surroundings without relying on sight."],
         )
         let senses: Senses = [rules]
-        #expect(senses.sense == [rules])
+        #expect(senses.senses == [rules])
         #expect(senses.meta == nil)
     }
 }

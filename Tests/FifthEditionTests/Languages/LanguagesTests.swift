@@ -68,7 +68,7 @@ struct LanguagesCodableTests {
                         script: Script("Draconic"),
                     ),
                 ],
-                script: [
+                scripts: [
                     Script.Rules(
                         name: "Draconic",
                         source: "PHB",
@@ -120,8 +120,8 @@ struct LanguagesCodableTests {
             source: "PHB",
         )
         let languages: Languages = [rules]
-        #expect(languages.language == [rules])
-        #expect(languages.script == [])
+        #expect(languages.languages == [rules])
+        #expect(languages.scripts == [])
         #expect(languages.meta == nil)
     }
 }

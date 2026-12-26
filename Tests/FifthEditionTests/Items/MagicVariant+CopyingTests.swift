@@ -59,7 +59,7 @@ struct MagicVariantCopyingTests {
         """#
         let variants = try JSONDecoder().decode(MagicVariants.self, from: Data(json.utf8))
 
-        #expect(variants.variant.first == MagicVariant(
+        #expect(variants.variants.first == MagicVariant(
             copyOf: "Weapon of Warning|DMG",
             type: Sourced(.genericVariant, source: "DMG"),
             requirements: [.init(names: ["Greatsword"])],

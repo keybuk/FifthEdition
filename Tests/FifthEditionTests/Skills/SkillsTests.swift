@@ -85,7 +85,7 @@ struct SkillsCodableTests {
             entries: ["Your Dexterity (Acrobatics) check covers staying on your feet."],
         )
         let skills: Skills = [rules]
-        #expect(skills.skill == [rules])
+        #expect(skills.skills == [rules])
         #expect(skills.meta == nil)
     }
 }

@@ -18,7 +18,7 @@ import SwiftUI
 /// The rules for a language have its type, speakers, origin, and script beneath the name, and its dialects after the
 /// text.
 /// ```swift
-/// ForEach(conditionsAndDiseases.condition, id: \.uid) { rules in
+/// ForEach(conditionsAndDiseases.conditions, id: \.uid) { rules in
 ///     RulesEntry(rules)
 /// }
 /// ```

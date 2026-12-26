@@ -15,7 +15,7 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of traps in the 5etools data is obtained by parsing ``TrapsAndHazards`` and iterating the
-/// ``TrapsAndHazards/trap`` collection.
+/// ``TrapsAndHazards/traps`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Trap: Equatable, Hashable, Sendable {
     // MARK: Name

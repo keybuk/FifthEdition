@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Mundane items that magic ones are made from, and the rules that items refer to.
 ///
-/// Each item is parsed as an ``Item`` and available through the ``item`` property, and each other property has the
+/// Each item is parsed as an ``Item`` and available through the ``items`` property, and each other property has the
 /// rules that an item names by an identifier.
 ///
 /// ## Parsing
@@ -32,22 +32,22 @@ public struct BaseItems: Encodable, Equatable, Hashable, Sendable {
     public static let jsonPath: String = "data/items-base.json"
 
     /// Collection of mundane items.
-    public var item: [Item] = []
+    public var items: [Item] = []
 
     /// Collection of rules for properties.
-    public var property: [ItemProperty.Rules] = []
+    public var properties: [ItemProperty.Rules] = []
 
     /// Collection of rules for types.
-    public var type: [ItemType.Rules] = []
+    public var types: [ItemType.Rules] = []
 
     /// Collection of text to add to the items of a type.
-    public var typeAddition: [ItemType.AdditionalRules] = []
+    public var typeAdditions: [ItemType.AdditionalRules] = []
 
     /// Collection of text that several items share.
-    public var entry: [ItemEntry] = []
+    public var entries: [ItemEntry] = []
 
     /// Collection of rules for mastery properties.
-    public var mastery: [ItemMastery.Rules] = []
+    public var masteries: [ItemMastery.Rules] = []
 
     /// Metadata.
     public var meta: Meta?
@@ -56,10 +56,10 @@ public struct BaseItems: Encodable, Equatable, Hashable, Sendable {
 extension BaseItems: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.item, entity: .baseItem),
-        .init(\.property),
-        .init(\.type),
-        .init(\.mastery),
+        .init(\.items, entity: .baseItem),
+        .init(\.properties),
+        .init(\.types),
+        .init(\.masteries),
     ]
 
     /// Where the data files of the container are found.

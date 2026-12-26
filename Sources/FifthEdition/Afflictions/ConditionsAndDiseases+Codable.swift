@@ -7,8 +7,8 @@
 
 extension ConditionsAndDiseases {
     enum CodingKeys: String, CodingKey {
-        case condition
-        case disease
-        case status
+        case conditions = "condition"
+        case diseases = "disease"
+        case statuses = "status"
     }
 }

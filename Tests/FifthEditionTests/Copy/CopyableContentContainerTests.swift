@@ -46,18 +46,18 @@ struct CopyableContentContainerTests {
     @Test
     func `Copies of every kind are resolved from other containers`() throws {
         let items = try Self.decode(Items.self, from: Self.itemsJson, others: [
-            "PHB": Items(item: [Item(name: "Dagger", source: "PHB", weight: .pounds(1))]),
-            "DMG": Items(group: [Item(name: "Daggers", source: "DMG", weight: .pounds(2))]),
+            "PHB": Items(items: [Item(name: "Dagger", source: "PHB", weight: .pounds(1))]),
+            "DMG": Items(groups: [Item(name: "Daggers", source: "DMG", weight: .pounds(2))]),
         ])
-        #expect(items.item.map(\.weight) == [.pounds(1)])
-        #expect(items.group.map(\.weight) == [.pounds(2)])
+        #expect(items.items.map(\.weight) == [.pounds(1)])
+        #expect(items.groups.map(\.weight) == [.pounds(2)])
     }
 
     @Test
     func `Parents that no container holds are listed`() {
         #expect(throws: UnresolvedCopiesError([.itemGroup: ["Daggers|DMG"]])) {
             try Self.decode(Items.self, from: Self.itemsJson, others: [
-                "PHB": Items(item: [Item(name: "Dagger", source: "PHB")]),
+                "PHB": Items(items: [Item(name: "Dagger", source: "PHB")]),
             ])
         }
     }

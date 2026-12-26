@@ -9,7 +9,7 @@ import Foundation
 
 extension Backgrounds {
     enum CodingKeys: String, CodingKey {
-        case background
+        case backgrounds = "background"
         case meta = "_meta"
     }
 }
@@ -24,7 +24,7 @@ extension Backgrounds: CopyDecodableContainer {
     ///   when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: CopyDecodingConfiguration<Background>?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        background = try container.decodeCopies(Background.self, forKey: .background, configuration: configuration)
+        backgrounds = try container.decodeCopies(Background.self, forKey: .backgrounds, configuration: configuration)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
     }
 }

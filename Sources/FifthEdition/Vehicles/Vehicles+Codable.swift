@@ -7,8 +7,8 @@
 
 extension Vehicles {
     enum CodingKeys: String, CodingKey {
-        case vehicle
-        case upgrade = "vehicleUpgrade"
+        case vehicles = "vehicle"
+        case upgrades = "vehicleUpgrade"
         case meta = "_meta"
     }
 }

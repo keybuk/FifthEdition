@@ -85,7 +85,7 @@ struct RulesCodableTests {
             entries: ["Flanking on hexes works similarly to how it does on squares."],
         )
         let rules: Rules = [rule]
-        #expect(rules.rule == [rule])
+        #expect(rules.rules == [rule])
         #expect(rules.meta == nil)
     }
 }

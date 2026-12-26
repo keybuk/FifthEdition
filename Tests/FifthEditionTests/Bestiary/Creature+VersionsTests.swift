@@ -50,8 +50,8 @@ struct CreatureVersionsTests {
             ]
         }
         """)
-        #expect(bestiary.creature.map(\.name) == ["Shadow Mastiff", "Shadow Mastiff Alpha", "Shadow Demon"])
-        let version = bestiary.creature[1]
+        #expect(bestiary.creatures.map(\.name) == ["Shadow Mastiff", "Shadow Mastiff Alpha", "Shadow Demon"])
+        let version = bestiary.creatures[1]
         #expect(version.versionOf == UID("Shadow Mastiff", source: "MPMM"))
         #expect(version.copyOf == nil)
         #expect(version.versions == [])
@@ -74,8 +74,8 @@ struct CreatureVersionsTests {
             }]
         }
         """)
-        #expect(bestiary.creature[0].versions == [UID("Sentient Colossus", source: "HB")])
-        #expect(bestiary.creature[1].source == "HB")
+        #expect(bestiary.creatures[0].versions == [UID("Sentient Colossus", source: "HB")])
+        #expect(bestiary.creatures[1].source == "HB")
     }
 
     @Test
@@ -91,8 +91,8 @@ struct CreatureVersionsTests {
             }]
         }
         """)
-        #expect(bestiary.creature[1].page == 220)
-        #expect(bestiary.creature[1].habitat == [])
+        #expect(bestiary.creatures[1].page == 220)
+        #expect(bestiary.creatures[1].habitat == [])
     }
 
     @Test
@@ -111,7 +111,7 @@ struct CreatureVersionsTests {
             }]
         }
         """)
-        #expect(bestiary.creature[1].trait.map(\.name) == ["Ethereal Awareness", "Terrifying Howl"])
+        #expect(bestiary.creatures[1].trait.map(\.name) == ["Ethereal Awareness", "Terrifying Howl"])
     }
 
     @Test
@@ -126,8 +126,8 @@ struct CreatureVersionsTests {
             }]
         }
         """)
-        #expect(bestiary.creature[0].miscTags == [.hasMeleeWeaponAttacks])
-        #expect(bestiary.creature[1].miscTags == [])
+        #expect(bestiary.creatures[0].miscTags == [.hasMeleeWeaponAttacks])
+        #expect(bestiary.creatures[1].miscTags == [])
     }
 
     @Test
@@ -142,7 +142,7 @@ struct CreatureVersionsTests {
             }]
         }
         """)
-        #expect(bestiary.creature[1].size.sizes == [.tiny])
+        #expect(bestiary.creatures[1].size.sizes == [.tiny])
     }
 
     @Test
@@ -168,13 +168,13 @@ struct CreatureVersionsTests {
             }]
         }
         """)
-        #expect(bestiary.creature[0].versions == [UID("Draconic Spirit (Acid)", source: "XPHB"),
-                                                  UID("Draconic Spirit (Cold)", source: "XPHB")])
-        #expect(bestiary.creature.map(\.name) == ["Draconic Spirit",
-                                                  "Draconic Spirit (Acid)",
-                                                  "Draconic Spirit (Cold)"])
-        #expect(bestiary.creature[1].trait.first?.entries == ["Resistance to Acid damage."])
-        #expect(bestiary.creature[2].trait.first?.entries == ["Resistance to Cold damage."])
+        #expect(bestiary.creatures[0].versions == [UID("Draconic Spirit (Acid)", source: "XPHB"),
+                                                   UID("Draconic Spirit (Cold)", source: "XPHB")])
+        #expect(bestiary.creatures.map(\.name) == ["Draconic Spirit",
+                                                   "Draconic Spirit (Acid)",
+                                                   "Draconic Spirit (Cold)"])
+        #expect(bestiary.creatures[1].trait.first?.entries == ["Resistance to Acid damage."])
+        #expect(bestiary.creatures[2].trait.first?.entries == ["Resistance to Cold damage."])
     }
 
     @Test
@@ -196,9 +196,9 @@ struct CreatureVersionsTests {
             }]
         }
         """)
-        #expect(bestiary.creature[1].name == "Graveknight (cold)")
-        #expect(bestiary.creature[1].damageDealt == [.cold, .slashing])
-        #expect(bestiary.creature[1].damageImmunities == [.damage(.cold), .damage(.necrotic)])
+        #expect(bestiary.creatures[1].name == "Graveknight (cold)")
+        #expect(bestiary.creatures[1].damageDealt == [.cold, .slashing])
+        #expect(bestiary.creatures[1].damageImmunities == [.damage(.cold), .damage(.necrotic)])
     }
 
     @Test
@@ -216,7 +216,7 @@ struct CreatureVersionsTests {
             }]
         }
         """)
-        #expect(bestiary.creature[1].abilities == [.intelligence: 12, .wisdom: 14])
+        #expect(bestiary.creatures[1].abilities == [.intelligence: 12, .wisdom: 14])
     }
 
     @Test
@@ -252,8 +252,8 @@ struct CreatureVersionsTests {
             ]
         }
         """)
-        #expect(bestiary.creature.map(\.name) == ["Shadow Mastiff", "Shadow Mastiff Alpha", "Gloom Hound"])
-        #expect(bestiary.creature[2].versions == [])
+        #expect(bestiary.creatures.map(\.name) == ["Shadow Mastiff", "Shadow Mastiff Alpha", "Gloom Hound"])
+        #expect(bestiary.creatures[2].versions == [])
     }
 
     @Test
@@ -280,13 +280,13 @@ struct CreatureVersionsTests {
             }]
         }
         """)
-        #expect(bestiary.creature.map(\.name) == ["Arcanaloth", "Arcanaloth (Elder)", "Arcanaloth (Summoner)"])
-        #expect(bestiary.creature[0].versions == [UID("Arcanaloth (Elder)", source: "MM"),
-                                                  UID("Arcanaloth (Summoner)", source: "MPMM")])
-        #expect(bestiary.creature[0].variants.count == 1)
-        #expect(bestiary.creature[1].variants == [])
+        #expect(bestiary.creatures.map(\.name) == ["Arcanaloth", "Arcanaloth (Elder)", "Arcanaloth (Summoner)"])
+        #expect(bestiary.creatures[0].versions == [UID("Arcanaloth (Elder)", source: "MM"),
+                                                   UID("Arcanaloth (Summoner)", source: "MPMM")])
+        #expect(bestiary.creatures[0].variants.count == 1)
+        #expect(bestiary.creatures[1].variants == [])
 
-        let summoner = bestiary.creature[2]
+        let summoner = bestiary.creatures[2]
         #expect(summoner.source == "MPMM")
         #expect(summoner.versionOf == UID("Arcanaloth", source: "MM"))
         #expect(summoner.variants == [])
@@ -309,9 +309,9 @@ struct CreatureVersionsTests {
             }]
         }
         """)
-        #expect(bestiary.creature.map(\.name) == ["Goblin", "Ambusher"])
-        #expect(bestiary.creature[1].source == "MM")
-        #expect(bestiary.creature[1].trait == [Creature.Trait("Ambusher", entries: ["Hides."])])
+        #expect(bestiary.creatures.map(\.name) == ["Goblin", "Ambusher"])
+        #expect(bestiary.creatures[1].source == "MM")
+        #expect(bestiary.creatures[1].trait == [Creature.Trait("Ambusher", entries: ["Hides."])])
     }
 
     @Test
@@ -342,7 +342,7 @@ struct CreatureVersionsTests {
             ]
         }
         """)
-        #expect(bestiary.creature.map(\.name) == ["Goblin", "Goblin Boss", "Goblin Boss (Commander)"])
-        #expect(bestiary.creature[2].bonus == [Creature.Action("Boss Bonus", entries: ["Commands."])])
+        #expect(bestiary.creatures.map(\.name) == ["Goblin", "Goblin Boss", "Goblin Boss (Commander)"])
+        #expect(bestiary.creatures[2].bonus == [Creature.Action("Boss Bonus", entries: ["Commands."])])
     }
 }

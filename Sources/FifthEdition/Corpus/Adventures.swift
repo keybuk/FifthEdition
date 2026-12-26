@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Adventures.
 ///
-/// Each adventure is parsed as an ``Adventure`` and available through the ``adventure`` property.
+/// Each adventure is parsed as an ``Adventure`` and available through the ``adventures`` property.
 ///
 /// ## Parsing
 /// The collection of adventures in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -32,11 +32,11 @@ public struct Adventures: Codable, Equatable, Hashable, Sendable {
 
     /// Collection of adventures.
     @Init(label: "_")
-    public var adventure: [Adventure] = []
+    public var adventures: [Adventure] = []
 }
 
 extension Adventures: ExpressibleByArrayLiteral {
-    /// Initialize ``adventure`` from an array literal.
+    /// Initialize ``adventures`` from an array literal.
     public init(arrayLiteral elements: Adventure...) {
         self.init(elements)
     }
@@ -44,7 +44,7 @@ extension Adventures: ExpressibleByArrayLiteral {
 
 extension Adventures: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.adventure)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.adventures)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)

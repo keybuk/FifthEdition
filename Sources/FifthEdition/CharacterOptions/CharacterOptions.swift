@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Options for creating characters.
 ///
-/// Each option is parsed as a ``CharacterOption`` and available through the ``characterOption`` property.
+/// Each option is parsed as a ``CharacterOption`` and available through the ``characterOptions`` property.
 ///
 /// ## Parsing
 /// The collection of character options in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -32,14 +32,14 @@ public struct CharacterOptions: Codable, Equatable, Hashable, Sendable {
 
     /// Collection of character options.
     @Init(label: "_")
-    public var characterOption: [CharacterOption]
+    public var characterOptions: [CharacterOption]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension CharacterOptions: ExpressibleByArrayLiteral {
-    /// Initialize ``characterOption`` from an array literal.
+    /// Initialize ``characterOptions`` from an array literal.
     public init(arrayLiteral elements: CharacterOption...) {
         self.init(elements)
     }
@@ -47,7 +47,7 @@ extension CharacterOptions: ExpressibleByArrayLiteral {
 
 extension CharacterOptions: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.characterOption)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.characterOptions)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)

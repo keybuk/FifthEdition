@@ -47,8 +47,8 @@ struct HomebrewDecodingConfigurationTests {
     @Test
     func `Copies of content in other files are left out`() throws {
         let homebrew = try JSONDecoder().decode(Homebrew.self, from: Self.data)
-        #expect(homebrew.creature == [])
-        #expect(homebrew.spell == [])
+        #expect(homebrew.creatures == [])
+        #expect(homebrew.spells == [])
     }
 
     @Test
@@ -68,13 +68,13 @@ struct HomebrewDecodingConfigurationTests {
             Homebrew.self,
             from: Self.data,
             configuration: Homebrew.DecodingConfiguration(
-                creature: CopyDecodingConfiguration([Self.goblin.uid: Self.goblin]),
-                spell: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball]),
+                creatures: CopyDecodingConfiguration([Self.goblin.uid: Self.goblin]),
+                spells: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball]),
             ),
         )
-        #expect(homebrew.creature.map(\.name) == ["Bigger Goblin", "Biggest Goblin"])
-        #expect(homebrew.creature.map(\.passivePerception) == [.passive(9), .passive(9)])
-        #expect(homebrew.spell.map(\.level) == [9])
-        #expect(homebrew.spell.map(\.entries) == [Self.fireball.entries])
+        #expect(homebrew.creatures.map(\.name) == ["Bigger Goblin", "Biggest Goblin"])
+        #expect(homebrew.creatures.map(\.passivePerception) == [.passive(9), .passive(9)])
+        #expect(homebrew.spells.map(\.level) == [9])
+        #expect(homebrew.spells.map(\.entries) == [Self.fireball.entries])
     }
 }

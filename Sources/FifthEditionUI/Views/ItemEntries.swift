@@ -90,10 +90,10 @@ public struct ItemEntries: View {
     )
 
     let baseItems = BaseItems(
-        property: [.init(name: "Heavy", source: "XPHB", property: .heavy, entries: [
+        properties: [.init(name: "Heavy", source: "XPHB", property: .heavy, entries: [
             .entries(.init(name: "Heavy", entries: ["You have Disadvantage on attack rolls if you aren't strong."])),
         ])],
-        mastery: [.init(name: "Slow", source: "XPHB", entries: ["If you hit a creature, it slows down."])],
+        masteries: [.init(name: "Slow", source: "XPHB", entries: ["If you hit a creature, it slows down."])],
     )
 
     ScrollView {

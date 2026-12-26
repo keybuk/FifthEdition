@@ -56,7 +56,7 @@ struct ItemCopyingTests {
         """#
         let items = try JSONDecoder().decode(Items.self, from: Data(json.utf8))
 
-        #expect(items.item.first == Item(
+        #expect(items.items.first == Item(
             name: "Doombringer (True State)",
             source: "HB",
             copyOf: "Doombringer|HB",
@@ -99,14 +99,14 @@ struct ItemCopyingTests {
         """#
         let items = try JSONDecoder().decode(Items.self, from: Data(json.utf8))
 
-        #expect(items.item.first?.charges == Item.Charges(maximum: 7))
+        #expect(items.items.first?.charges == Item.Charges(maximum: 7))
     }
 
     @Test
     func `Copy of an item in another file needs its parent`() throws {
         let json = #"{"item": [{"name": "Shiv", "source": "HB", "_copy": {"name": "Dagger", "source": "PHB"}}]}"#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(Items.self, from: data).item == [])
+        #expect(try JSONDecoder().decode(Items.self, from: data).items == [])
         #expect(throws: UnresolvedCopiesError([.item: ["Dagger|PHB"]])) {
             try JSONDecoder().decode(Items.self, from: data, configuration: Items.DecodingConfiguration())
         }
@@ -115,10 +115,10 @@ struct ItemCopyingTests {
         let items = try JSONDecoder().decode(
             Items.self,
             from: data,
-            configuration: Items.DecodingConfiguration(item: .init([parent.uid: parent])),
+            configuration: Items.DecodingConfiguration(items: .init([parent.uid: parent])),
         )
-        #expect(items.item.first?.weight == parent.weight)
-        #expect(items.item.first?.copyOf == parent.uid)
+        #expect(items.items.first?.weight == parent.weight)
+        #expect(items.items.first?.copyOf == parent.uid)
     }
 
     @Test

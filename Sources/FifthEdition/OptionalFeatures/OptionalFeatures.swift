@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Optional features of classes and subclasses.
 ///
-/// Each optional feature is parsed as an ``OptionalFeature`` and available through the ``optionalFeature``
+/// Each optional feature is parsed as an ``OptionalFeature`` and available through the ``optionalFeatures``
 /// property.
 ///
 /// ## Parsing
@@ -33,14 +33,14 @@ public struct OptionalFeatures: Codable, Equatable, Hashable, Sendable {
 
     /// Collection of optional features.
     @Init(label: "_")
-    public var optionalFeature: [OptionalFeature]
+    public var optionalFeatures: [OptionalFeature]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension OptionalFeatures: ExpressibleByArrayLiteral {
-    /// Initialize ``optionalFeature`` from an array literal.
+    /// Initialize ``optionalFeatures`` from an array literal.
     public init(arrayLiteral elements: OptionalFeature...) {
         self.init(elements)
     }
@@ -48,7 +48,7 @@ extension OptionalFeatures: ExpressibleByArrayLiteral {
 
 extension OptionalFeatures: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.optionalFeature)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.optionalFeatures)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)

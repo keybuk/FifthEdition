@@ -42,9 +42,9 @@ struct BestiaryCopyTests {
             ]
         }
         """)
-        #expect(bestiary.creature.map(\.name) == ["Goblin Boss", "Goblin"])
-        #expect(bestiary.creature[0].abilities[.strength] == 8)
-        #expect(bestiary.creature[0].copyOf == UID("Goblin", source: "MM"))
+        #expect(bestiary.creatures.map(\.name) == ["Goblin Boss", "Goblin"])
+        #expect(bestiary.creatures[0].abilities[.strength] == 8)
+        #expect(bestiary.creatures[0].copyOf == UID("Goblin", source: "MM"))
     }
 
     @Test
@@ -58,7 +58,7 @@ struct BestiaryCopyTests {
             ]
         }
         """)
-        #expect(bestiary.creature.map(\.name) == ["Bugbear"])
+        #expect(bestiary.creatures.map(\.name) == ["Bugbear"])
     }
 
     @Test
@@ -87,8 +87,8 @@ struct BestiaryCopyTests {
             ]
         }
         """, configuration: CopyDecodingConfiguration([Self.goblin.uid: Self.goblin]))
-        #expect(bestiary.creature.map(\.name) == ["Goblin Boss", "Goblin Chief"])
-        #expect(bestiary.creature.map { $0.abilities[.strength] } == [8, 8])
+        #expect(bestiary.creatures.map(\.name) == ["Goblin Boss", "Goblin Chief"])
+        #expect(bestiary.creatures.map { $0.abilities[.strength] } == [8, 8])
     }
 
     @Test
@@ -106,7 +106,7 @@ struct BestiaryCopyTests {
             ]
         }
         """)
-        #expect(bestiary.creature.map(\.name) == ["Goblin"])
+        #expect(bestiary.creatures.map(\.name) == ["Goblin"])
     }
 
     @Test
@@ -143,9 +143,9 @@ struct BestiaryCopyTests {
             ]
         }
         """, configuration: CopyDecodingConfiguration(templates: [Self.zombie.uid: Self.zombie]))
-        #expect(bestiary.creature.map(\.name) == ["Goblin", "Goblin Zombie"])
-        #expect(bestiary.creature[1].type == [.undead])
-        #expect(bestiary.creature[1].abilities[.strength] == 8)
+        #expect(bestiary.creatures.map(\.name) == ["Goblin", "Goblin Zombie"])
+        #expect(bestiary.creatures[1].type == [.undead])
+        #expect(bestiary.creatures[1].abilities[.strength] == 8)
     }
 
     @Test

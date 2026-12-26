@@ -103,7 +103,7 @@ struct TablesCodableTests {
             )),
         )
         let tables: Tables = [table]
-        #expect(tables.table == [table])
+        #expect(tables.tables == [table])
         #expect(tables.meta == nil)
     }
 }

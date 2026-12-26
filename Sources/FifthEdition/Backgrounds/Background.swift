@@ -13,7 +13,7 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of backgrounds in the 5etools data is obtained by parsing ``Backgrounds`` and iterating the
-/// ``Backgrounds/background`` collection.
+/// ``Backgrounds/backgrounds`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Background: Equatable, Hashable, Sendable {
     // MARK: Name

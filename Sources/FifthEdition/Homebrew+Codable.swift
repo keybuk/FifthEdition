@@ -13,54 +13,54 @@ extension Homebrew: Encodable {
         // TODO: _test.
         // TODO: $schema.
         // TODO: blocklist.
-        case adventure
+        case adventures = "adventure"
         // TODO: adventureData.
-        case creature = "monster"
+        case creatures = "monster"
         // TODO: monsterFluff.
         // TODO: legendaryGroup.
-        case book
+        case books = "book"
         // TODO: bookData.
         // TODO: class, classFluff, subclass, subclassFluff, classFeature, subclassFeature.
-        case spell
+        case spells = "spell"
         // TODO: spellFluff.
-        case action
+        case actions = "action"
         // TODO: item, itemGroup, baseitem, itemProperty, itemType, itemEntry, itemTypeAdditionalEntries, itemMastery,
         // magicvariant, linkedLootTables, itemFluff, background, backgroundFluff, charoption, charoptionFluff.
-        case condition
+        case conditions = "condition"
         // TODO: conditionFluff.
-        case disease
+        case diseases = "disease"
         // TODO: diseaseFluff.
-        case status
+        case statuses = "status"
         // TODO: statusFluff.
         // TODO: cult, boon, deity, encounter, feat, featFluff.
-        case language
+        case languages = "language"
         // TODO: languageFluff, monsterfeatures, name, object, objectFluff, optionalfeature, optionalfeatureFluff,
         // psionic, race, subrace, raceFluff, recipe, recipeFluff, reward, rewardFluff.
-        case table
+        case tables = "table"
         // TODO: trap, trapFluff, hazard, hazardFluff.
-        case rule = "variantrule"
+        case rules = "variantrule"
         // TODO: vehicle, vehicleUpgrade, vehicleFluff.
-        case skill
-        case sense
+        case skills = "skill"
+        case senses = "sense"
         // TODO: spellList, deck, card, citation, facility, facilityFluff, encounterShape.
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(meta, forKey: .meta)
-        try container.encodeIfPresent(!adventure.isEmpty ? adventure : nil, forKey: .adventure)
-        try container.encodeIfPresent(!creature.isEmpty ? creature : nil, forKey: .creature)
-        try container.encodeIfPresent(!book.isEmpty ? book : nil, forKey: .book)
-        try container.encodeIfPresent(!spell.isEmpty ? spell : nil, forKey: .spell)
-        try container.encodeIfPresent(!action.isEmpty ? action : nil, forKey: .action)
-        try container.encodeIfPresent(!condition.isEmpty ? condition : nil, forKey: .condition)
-        try container.encodeIfPresent(!disease.isEmpty ? disease : nil, forKey: .disease)
-        try container.encodeIfPresent(!status.isEmpty ? status : nil, forKey: .status)
-        try container.encodeIfPresent(!language.isEmpty ? language : nil, forKey: .language)
-        try container.encodeIfPresent(!table.isEmpty ? table : nil, forKey: .table)
-        try container.encodeIfPresent(!rule.isEmpty ? rule : nil, forKey: .rule)
-        try container.encodeIfPresent(!skill.isEmpty ? skill : nil, forKey: .skill)
-        try container.encodeIfPresent(!sense.isEmpty ? sense : nil, forKey: .sense)
+        try container.encodeIfPresent(!adventures.isEmpty ? adventures : nil, forKey: .adventures)
+        try container.encodeIfPresent(!creatures.isEmpty ? creatures : nil, forKey: .creatures)
+        try container.encodeIfPresent(!books.isEmpty ? books : nil, forKey: .books)
+        try container.encodeIfPresent(!spells.isEmpty ? spells : nil, forKey: .spells)
+        try container.encodeIfPresent(!actions.isEmpty ? actions : nil, forKey: .actions)
+        try container.encodeIfPresent(!conditions.isEmpty ? conditions : nil, forKey: .conditions)
+        try container.encodeIfPresent(!diseases.isEmpty ? diseases : nil, forKey: .diseases)
+        try container.encodeIfPresent(!statuses.isEmpty ? statuses : nil, forKey: .statuses)
+        try container.encodeIfPresent(!languages.isEmpty ? languages : nil, forKey: .languages)
+        try container.encodeIfPresent(!tables.isEmpty ? tables : nil, forKey: .tables)
+        try container.encodeIfPresent(!rules.isEmpty ? rules : nil, forKey: .rules)
+        try container.encodeIfPresent(!skills.isEmpty ? skills : nil, forKey: .skills)
+        try container.encodeIfPresent(!senses.isEmpty ? senses : nil, forKey: .senses)
     }
 }
 
@@ -75,25 +75,25 @@ extension Homebrew: CopyDecodableContainer {
     init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         meta = try container.decode(Meta.self, forKey: .meta)
-        adventure = try container.decodeIfPresent([Adventure].self, forKey: .adventure) ?? []
-        let creatures = try container.decodeCreatures(forKey: .creature, configuration: configuration?.creature)
-        creature = creatures.creatures
-        book = try container.decodeIfPresent([Book].self, forKey: .book) ?? []
+        adventures = try container.decodeIfPresent([Adventure].self, forKey: .adventures) ?? []
+        let creatures = try container.decodeCreatures(forKey: .creatures, configuration: configuration?.creatures)
+        self.creatures = creatures.creatures
+        books = try container.decodeIfPresent([Book].self, forKey: .books) ?? []
         let spells = try container.decodeCopyElements(
             Spell.self,
-            forKey: .spell,
-            configuration: configuration?.spell,
+            forKey: .spells,
+            configuration: configuration?.spells,
         )
-        spell = spells.elements.map(\.content)
-        action = try container.decodeIfPresent([Action.Rules].self, forKey: .action) ?? []
-        condition = try container.decodeIfPresent([Condition.Rules].self, forKey: .condition) ?? []
-        disease = try container.decodeIfPresent([Disease.Rules].self, forKey: .disease) ?? []
-        status = try container.decodeIfPresent([Status.Rules].self, forKey: .status) ?? []
-        language = try container.decodeIfPresent([Language.Rules].self, forKey: .language) ?? []
-        table = try container.decodeIfPresent([Table].self, forKey: .table) ?? []
-        rule = try container.decodeIfPresent([Rule].self, forKey: .rule) ?? []
-        skill = try container.decodeIfPresent([Skill.Rules].self, forKey: .skill) ?? []
-        sense = try container.decodeIfPresent([Sense.Rules].self, forKey: .sense) ?? []
+        self.spells = spells.elements.map(\.content)
+        actions = try container.decodeIfPresent([Action.Rules].self, forKey: .actions) ?? []
+        conditions = try container.decodeIfPresent([Condition.Rules].self, forKey: .conditions) ?? []
+        diseases = try container.decodeIfPresent([Disease.Rules].self, forKey: .diseases) ?? []
+        statuses = try container.decodeIfPresent([Status.Rules].self, forKey: .statuses) ?? []
+        languages = try container.decodeIfPresent([Language.Rules].self, forKey: .languages) ?? []
+        tables = try container.decodeIfPresent([Table].self, forKey: .tables) ?? []
+        rules = try container.decodeIfPresent([Rule].self, forKey: .rules) ?? []
+        skills = try container.decodeIfPresent([Skill.Rules].self, forKey: .skills) ?? []
+        senses = try container.decodeIfPresent([Sense.Rules].self, forKey: .senses) ?? []
 
         // List everything that is missing at once, whatever kind it is.
         var unresolved = creatures.unresolved

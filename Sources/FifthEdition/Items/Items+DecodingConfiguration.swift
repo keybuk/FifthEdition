@@ -12,9 +12,9 @@ public extension Items {
     @MemberwiseInit(.public)
     struct DecodingConfiguration: Equatable, Hashable, Sendable {
         /// Items that may be copied, by their identifiers.
-        public var item: CopyDecodingConfiguration<Item> = .init()
+        public var items: CopyDecodingConfiguration<Item> = .init()
 
         /// Groups of items that may be copied, by their identifiers.
-        public var group: CopyDecodingConfiguration<Item> = .init()
+        public var groups: CopyDecodingConfiguration<Item> = .init()
     }
 }

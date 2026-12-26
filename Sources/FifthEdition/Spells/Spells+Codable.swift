@@ -9,7 +9,7 @@ import Foundation
 
 extension Spells {
     enum CodingKeys: String, CodingKey {
-        case spell
+        case spells = "spell"
         case meta = "_meta"
     }
 }
@@ -24,7 +24,7 @@ extension Spells: CopyDecodableContainer {
     ///   when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: CopyDecodingConfiguration<Spell>?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        spell = try container.decodeCopies(Spell.self, forKey: .spell, configuration: configuration)
+        spells = try container.decodeCopies(Spell.self, forKey: .spells, configuration: configuration)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
     }
 }

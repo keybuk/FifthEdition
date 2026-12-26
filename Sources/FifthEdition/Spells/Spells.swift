@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Spells published in an adventure or source book.
 ///
-/// Each spell is parsed as a ``Spell`` and available through the ``spell`` property.
+/// Each spell is parsed as a ``Spell`` and available through the ``spells`` property.
 ///
 /// ## Parsing
 /// The collection of spell files in the 5etools data can be iterated by parsing the index at ``location`` using
@@ -56,14 +56,14 @@ public struct Spells: Encodable, Equatable, Hashable, Sendable {
 
     /// Collection of spells.
     @Init(label: "_")
-    public var spell: [Spell]
+    public var spells: [Spell]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension Spells: ExpressibleByArrayLiteral {
-    /// Initialize ``spell`` from an array literal.
+    /// Initialize ``spells`` from an array literal.
     public init(arrayLiteral elements: Spell...) {
         self.init(elements)
     }
@@ -71,7 +71,7 @@ extension Spells: ExpressibleByArrayLiteral {
 
 extension Spells: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.spell)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.spells)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .indexed(indexPath: jsonIndexPath, basePath: jsonBasePath)
@@ -87,6 +87,6 @@ extension Spells: CopyableContentContainer {
     ///
     /// - Parameter configuration: Configuration to add to.
     public func addParents(to configuration: inout CopyDecodingConfiguration<Spell>) {
-        configuration.addParents(spell)
+        configuration.addParents(spells)
     }
 }

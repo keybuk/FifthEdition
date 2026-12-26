@@ -7,8 +7,8 @@
 
 extension TrapsAndHazards {
     enum CodingKeys: String, CodingKey {
-        case trap
-        case hazard
+        case traps = "trap"
+        case hazards = "hazard"
         case meta = "_meta"
     }
 }

@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Objects that can be damaged or put to use.
 ///
-/// Each object is parsed as an ``Object`` and available through the ``object`` property.
+/// Each object is parsed as an ``Object`` and available through the ``objects`` property.
 ///
 /// ## Parsing
 /// The collection of objects in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
@@ -32,14 +32,14 @@ public struct Objects: Codable, Equatable, Hashable, Sendable {
 
     /// Collection of objects.
     @Init(label: "_")
-    public var object: [Object]
+    public var objects: [Object]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension Objects: ExpressibleByArrayLiteral {
-    /// Initialize ``object`` from an array literal.
+    /// Initialize ``objects`` from an array literal.
     public init(arrayLiteral elements: Object...) {
         self.init(elements)
     }
@@ -47,7 +47,7 @@ extension Objects: ExpressibleByArrayLiteral {
 
 extension Objects: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.object)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.objects)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)

@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Rules for senses.
 ///
-/// Rules for senses are parsed as ``Sense/Rules`` and available through the ``sense`` property.
+/// Rules for senses are parsed as ``Sense/Rules`` and available through the ``senses`` property.
 ///
 /// ## Parsing
 /// The collection of rules for senses in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -32,14 +32,14 @@ public struct Senses: Codable, Equatable, Hashable, Sendable {
 
     /// Collection of rules for senses.
     @Init(label: "_")
-    public var sense: [Sense.Rules]
+    public var senses: [Sense.Rules]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension Senses: ExpressibleByArrayLiteral {
-    /// Initialize ``sense`` from an array literal.
+    /// Initialize ``senses`` from an array literal.
     public init(arrayLiteral elements: Sense.Rules...) {
         self.init(elements)
     }
@@ -47,7 +47,7 @@ extension Senses: ExpressibleByArrayLiteral {
 
 extension Senses: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.sense)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.senses)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)

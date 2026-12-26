@@ -7,7 +7,7 @@
 
 extension Skills {
     enum CodingKeys: String, CodingKey {
-        case skill
+        case skills = "skill"
         case meta = "_meta"
     }
 }

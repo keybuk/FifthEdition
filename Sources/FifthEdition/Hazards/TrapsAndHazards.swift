@@ -9,8 +9,8 @@ import MemberwiseInit
 
 /// Traps and hazards.
 ///
-/// Each trap is parsed as a ``Trap`` and available through the ``trap`` property, and each hazard as a ``Hazard``
-/// through the ``hazard`` property.
+/// Each trap is parsed as a ``Trap`` and available through the ``traps`` property, and each hazard as a ``Hazard``
+/// through the ``hazards`` property.
 ///
 /// ## Parsing
 /// The collection of traps and hazards in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -32,10 +32,10 @@ public struct TrapsAndHazards: Codable, Equatable, Hashable, Sendable {
     public static let jsonPath: String = "data/trapshazards.json"
 
     /// Collection of traps.
-    public var trap: [Trap] = []
+    public var traps: [Trap] = []
 
     /// Collection of hazards.
-    public var hazard: [Hazard] = []
+    public var hazards: [Hazard] = []
 
     /// Metadata.
     public var meta: Meta?
@@ -44,8 +44,8 @@ public struct TrapsAndHazards: Codable, Equatable, Hashable, Sendable {
 extension TrapsAndHazards: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.trap),
-        .init(\.hazard),
+        .init(\.traps),
+        .init(\.hazards),
     ]
 
     /// Where the data files of the container are found.

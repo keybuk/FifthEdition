@@ -7,7 +7,7 @@
 
 extension Rules {
     enum CodingKeys: String, CodingKey {
-        case rule = "variantrule"
+        case rules = "variantrule"
         case meta = "_meta"
     }
 }

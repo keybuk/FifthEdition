@@ -9,7 +9,7 @@ import Foundation
 
 extension MagicVariants {
     enum CodingKeys: String, CodingKey {
-        case variant = "magicvariant"
+        case variants = "magicvariant"
         case lootTables = "linkedLootTables"
         case meta = "_meta"
     }
@@ -25,7 +25,7 @@ extension MagicVariants: CopyDecodableContainer {
     ///   when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: CopyDecodingConfiguration<MagicVariant>?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        variant = try container.decodeCopies(MagicVariant.self, forKey: .variant, configuration: configuration)
+        variants = try container.decodeCopies(MagicVariant.self, forKey: .variants, configuration: configuration)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
 
         // {"DMG": {"Shield +1": ["Magic Item Table F"]}}
@@ -43,7 +43,7 @@ extension MagicVariants: CopyDecodableContainer {
 extension MagicVariants: Encodable {
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(variant, forKey: .variant)
+        try container.encode(variants, forKey: .variants)
         try container.encodeIfPresent(meta, forKey: .meta)
 
         let tables = lootTables.reduce(into: [String: [String: [String]]]()) { tables, element in

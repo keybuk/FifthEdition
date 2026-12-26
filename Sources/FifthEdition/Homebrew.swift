@@ -26,8 +26,8 @@ import MemberwiseInit
 ///     homebrew = try decoder.decode(Homebrew.self, from: homebrewData, configuration: configuration)
 /// } catch let error as UnresolvedCopiesError {
 ///     // Use error.sources[.creature] and error.sources[.spell] to find the files holding them.
-///     bestiary.addParents(to: &configuration.creature)
-///     spells.addParents(to: &configuration.spell)
+///     bestiary.addParents(to: &configuration.creatures)
+///     spells.addParents(to: &configuration.spells)
 ///     homebrew = try decoder.decode(Homebrew.self, from: homebrewData, configuration: configuration)
 /// }
 /// ```
@@ -39,43 +39,43 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     public var meta: Meta
 
     /// List of adventures.
-    public var adventure: [Adventure] = []
+    public var adventures: [Adventure] = []
 
     /// List of creatures.
-    public var creature: [Creature] = []
+    public var creatures: [Creature] = []
 
     /// List of books.
-    public var book: [Book] = []
+    public var books: [Book] = []
 
     /// List of spells.
-    public var spell: [Spell] = []
+    public var spells: [Spell] = []
 
     /// List of rules for actions.
-    public var action: [Action.Rules] = []
+    public var actions: [Action.Rules] = []
 
     /// List of rules for conditions.
-    public var condition: [Condition.Rules] = []
+    public var conditions: [Condition.Rules] = []
 
     /// List of rules for diseases.
-    public var disease: [Disease.Rules] = []
+    public var diseases: [Disease.Rules] = []
 
     /// List of rules for statuses.
-    public var status: [Status.Rules] = []
+    public var statuses: [Status.Rules] = []
 
     /// List of rules for languages.
-    public var language: [Language.Rules] = []
+    public var languages: [Language.Rules] = []
 
     /// List of tables.
-    public var table: [Table] = []
+    public var tables: [Table] = []
 
     /// List of rules.
-    public var rule: [Rule] = []
+    public var rules: [Rule] = []
 
     /// List of rules for skills.
-    public var skill: [Skill.Rules] = []
+    public var skills: [Skill.Rules] = []
 
     /// List of rules for senses.
-    public var sense: [Sense.Rules] = []
+    public var senses: [Sense.Rules] = []
 }
 
 public extension Homebrew {

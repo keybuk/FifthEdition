@@ -12,7 +12,7 @@ public extension Disease {
     ///
     /// ## Parsing
     /// The collection of rules for diseases in the 5etools data is obtained by parsing ``ConditionsAndDiseases`` and
-    /// iterating the ``ConditionsAndDiseases/disease`` collection.
+    /// iterating the ``ConditionsAndDiseases/diseases`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name

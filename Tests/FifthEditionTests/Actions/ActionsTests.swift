@@ -85,7 +85,7 @@ struct ActionsCodableTests {
             entries: ["You gain extra movement for the current turn."],
         )
         let actions: Actions = [rules]
-        #expect(actions.action == [rules])
+        #expect(actions.actions == [rules])
         #expect(actions.meta == nil)
     }
 }

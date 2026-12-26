@@ -9,8 +9,8 @@ import MemberwiseInit
 
 /// Rules for languages and their scripts.
 ///
-/// Rules for languages are parsed as ``Language/Rules`` and available through the ``language`` property, and rules
-/// for scripts as ``Script/Rules`` through the ``script`` property.
+/// Rules for languages are parsed as ``Language/Rules`` and available through the ``languages`` property, and rules
+/// for scripts as ``Script/Rules`` through the ``scripts`` property.
 ///
 /// ## Parsing
 /// The collection of rules for languages in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -33,17 +33,17 @@ public struct Languages: Equatable, Hashable, Sendable {
 
     /// Collection of rules for languages.
     @Init(label: "_")
-    public var language: [Language.Rules]
+    public var languages: [Language.Rules]
 
     /// Collection of rules for scripts that languages are written in.
-    public var script: [Script.Rules] = []
+    public var scripts: [Script.Rules] = []
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension Languages: ExpressibleByArrayLiteral {
-    /// Initialize ``language`` from an array literal.
+    /// Initialize ``languages`` from an array literal.
     public init(arrayLiteral elements: Language.Rules...) {
         self.init(elements)
     }
@@ -51,7 +51,7 @@ extension Languages: ExpressibleByArrayLiteral {
 
 extension Languages: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.language)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.languages)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)

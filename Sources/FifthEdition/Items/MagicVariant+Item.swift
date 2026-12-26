@@ -64,7 +64,7 @@ public extension MagicVariant {
     /// Where and how the item was published is that of the variant, and its text is that of the variant followed by its
     /// own.
     ///
-    /// - Parameter baseItem: Item that gets the magic, such as one of ``BaseItems/item``.
+    /// - Parameter baseItem: Item that gets the magic, such as one of ``BaseItems/items``.
     /// - Returns: The item, or `nil` when `baseItem` can't have the magic.
     func item(from baseItem: Item) -> Item? {
         guard applies(to: baseItem) else { return nil }

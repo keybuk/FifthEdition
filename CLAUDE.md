@@ -369,7 +369,7 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   It refines `DecodableContent` (entity, name, source), which `Book` and `Adventure` conform to by itself.
 - Every container found at a fixed place in the 5etools source conforms to `ContentContainer`, which lists the
   `collections` of `DecodableContent` it holds and gives the `location` of its files. A collection only says its
-  `entity` when it differs from the type's (`.init(\.group, entity: .itemGroup)`). Add new containers to
+  `entity` when it differs from the type's (`.init(\.groups, entity: .itemGroup)`). Add new containers to
   `DataTests.containers`. `SpellSources` and `Homebrew` don't conform. One whose content may be a copy also conforms to
   `CopyableContentContainer`; add it to `DataTests.copyableContainers`, unless it needs templates.
 - References to other content by `name|source` decode to the shared `UID` struct, not a string.
@@ -403,7 +403,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
 - Rules text is `X.Rules` nested under the identifier `X` (always plural: `.rules`, `.Rules`, `RulesEntry`). Don't
   add lookup methods, stores or a shared context for finding content; Scotty will revisit stores once all the data is
   in.
-- Containers are plain plurals named for the Swift type (`Spells`, `Skills`, `Bestiary.creature` for the `monster` key);
+- Containers are plain plurals named for the Swift type (`Spells`, `Skills`), and so are the arrays of content in them
+  (`Bestiary.creatures` for the `monster` key, `Books.books`), with the singular key as the raw value of the coding key;
   never "Compendium", never `XList`; use a collective noun when a plural is awkward (`Taxonomy`). Don't use the
   5etools name when it is awkward in Swift (`Rule`, not `VariantRule`). Avoid names FifthEditionUI would itself use for a
   view, and never shadow Swift types (`Range`). `Reference` in a type name is reserved for the SRD `Reference` type.

@@ -45,21 +45,21 @@ struct ConditionsAndDiseasesCodableTests {
             }
             """,
             value: ConditionsAndDiseases(
-                condition: [
+                conditions: [
                     Condition.Rules(
                         name: "Blinded",
                         source: "PHB",
                         entries: ["A blinded creature can't see and automatically fails checks that require sight."],
                     ),
                 ],
-                disease: [
+                diseases: [
                     Disease.Rules(
                         name: "Cackle Fever",
                         source: "DMG",
                         entries: ["This disease targets humanoids, although gnomes are strangely immune."],
                     ),
                 ],
-                status: [
+                statuses: [
                     Status.Rules(
                         name: "Surprised",
                         source: "PHB",

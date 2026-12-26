@@ -12,7 +12,7 @@ public extension Skill {
     ///
     /// ## Parsing
     /// The collection of rules for skills in the 5etools data is obtained by parsing ``Skills`` and iterating the
-    /// ``Skills/skill`` collection.
+    /// ``Skills/skills`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name

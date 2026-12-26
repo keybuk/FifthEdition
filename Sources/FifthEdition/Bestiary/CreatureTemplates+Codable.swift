@@ -7,8 +7,8 @@
 
 extension CreatureTemplates {
     enum CodingKeys: String, CodingKey {
-        case template = "monsterTemplate"
-        case legendaryGroupTemplate
+        case templates = "monsterTemplate"
+        case legendaryGroupTemplates = "legendaryGroupTemplate"
         case meta = "_meta"
     }
 }
@@ -22,15 +22,15 @@ extension CreatureTemplates: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
-        legendaryGroupTemplate = try container.decodeIfPresent(
+        legendaryGroupTemplates = try container.decodeIfPresent(
             [LegendaryGroupTemplate].self,
-            forKey: .legendaryGroupTemplate,
+            forKey: .legendaryGroupTemplates,
         ) ?? []
 
         // Read each template's identity and parent first, keeping its decoder to decode it once its parent is known.
         var elements: [TemplateElement] = []
-        if container.contains(.template) {
-            var templateContainer = try container.nestedUnkeyedContainer(forKey: .template)
+        if container.contains(.templates) {
+            var templateContainer = try container.nestedUnkeyedContainer(forKey: .templates)
             while !templateContainer.isAtEnd {
                 let decoder = try templateContainer.superDecoder()
                 try elements.append(TemplateElement(decoder: decoder))
@@ -38,16 +38,16 @@ extension CreatureTemplates: Codable {
         }
 
         var resolver = TemplateResolver(elements: elements)
-        template = try elements.indices.map { try resolver.template(at: $0) }
+        templates = try elements.indices.map { try resolver.template(at: $0) }
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(meta, forKey: .meta)
-        try container.encode(template, forKey: .template)
+        try container.encode(templates, forKey: .templates)
         try container.encodeIfPresent(
-            !legendaryGroupTemplate.isEmpty ? legendaryGroupTemplate : nil,
-            forKey: .legendaryGroupTemplate,
+            !legendaryGroupTemplates.isEmpty ? legendaryGroupTemplates : nil,
+            forKey: .legendaryGroupTemplates,
         )
     }
 }

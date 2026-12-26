@@ -7,7 +7,7 @@
 
 extension Objects {
     enum CodingKeys: String, CodingKey {
-        case object
+        case objects = "object"
         case meta = "_meta"
     }
 }

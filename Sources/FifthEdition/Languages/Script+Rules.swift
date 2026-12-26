@@ -12,7 +12,7 @@ public extension Script {
     ///
     /// ## Parsing
     /// The collection of rules for scripts in the 5etools data is obtained by parsing ``Languages`` and iterating the
-    /// ``Languages/script`` collection.
+    /// ``Languages/scripts`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Codable, Equatable, Hashable, Sendable {
         // MARK: Name

@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Bestiary of creatures published in an adventure or source book.
 ///
-/// Each creature in the bestiary is parsed as a ``Creature`` and available through the ``creature`` property, followed
+/// Each creature in the bestiary is parsed as a ``Creature`` and available through the ``creatures`` property, followed
 /// by each of its ``Creature/versions``: those it writes, then the stat blocks of its ``Creature/variants``.
 ///
 /// ## Parsing
@@ -52,7 +52,7 @@ import MemberwiseInit
 ///     let templates = try decoder.decode(CreatureTemplates.self, from: templatesData)
 ///
 ///     configuration = CopyDecodingConfiguration<Creature>(
-///         templates: templates.template.reduce(into: [:]) { $0[$1.uid] = $1 },
+///         templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },
 ///     )
 /// }
 /// ```
@@ -86,14 +86,14 @@ public struct Bestiary: Encodable, Equatable, Hashable, Sendable {
 
     /// Collection of creatures.
     @Init(label: "_")
-    public var creature: [Creature]
+    public var creatures: [Creature]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension Bestiary: ExpressibleByArrayLiteral {
-    /// Initialize ``creature`` from an array literal.
+    /// Initialize ``creatures`` from an array literal.
     public init(arrayLiteral elements: Creature...) {
         self.init(elements)
     }
@@ -101,7 +101,7 @@ extension Bestiary: ExpressibleByArrayLiteral {
 
 extension Bestiary: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.creature)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.creatures)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .indexed(indexPath: jsonIndexPath, basePath: jsonBasePath)
@@ -117,6 +117,6 @@ extension Bestiary: CopyableContentContainer {
     ///
     /// - Parameter configuration: Configuration to add to.
     public func addParents(to configuration: inout CopyDecodingConfiguration<Creature>) {
-        configuration.addParents(creature)
+        configuration.addParents(creatures)
     }
 }

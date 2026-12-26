@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Backgrounds of characters.
 ///
-/// Each background is parsed as a ``Background`` and available through the ``background`` property.
+/// Each background is parsed as a ``Background`` and available through the ``backgrounds`` property.
 ///
 /// ## Parsing
 /// The collection of backgrounds in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -42,14 +42,14 @@ public struct Backgrounds: Encodable, Equatable, Hashable, Sendable {
 
     /// Collection of backgrounds.
     @Init(label: "_")
-    public var background: [Background]
+    public var backgrounds: [Background]
 
     /// Metadata.
     public var meta: Meta?
 }
 
 extension Backgrounds: ExpressibleByArrayLiteral {
-    /// Initialize ``background`` from an array literal.
+    /// Initialize ``backgrounds`` from an array literal.
     public init(arrayLiteral elements: Background...) {
         self.init(elements)
     }
@@ -57,7 +57,7 @@ extension Backgrounds: ExpressibleByArrayLiteral {
 
 extension Backgrounds: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.background)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.backgrounds)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)
@@ -73,6 +73,6 @@ extension Backgrounds: CopyableContentContainer {
     ///
     /// - Parameter configuration: Configuration to add to.
     public func addParents(to configuration: inout CopyDecodingConfiguration<Background>) {
-        configuration.addParents(background)
+        configuration.addParents(backgrounds)
     }
 }

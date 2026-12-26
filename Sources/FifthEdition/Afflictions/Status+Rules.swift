@@ -14,7 +14,7 @@ public extension Status {
     ///
     /// ## Parsing
     /// The collection of rules for statuses in the 5etools data is obtained by parsing ``ConditionsAndDiseases`` and
-    /// iterating the ``ConditionsAndDiseases/status`` collection.
+    /// iterating the ``ConditionsAndDiseases/statuses`` collection.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Rules: Equatable, Hashable, Sendable {
         // MARK: Name

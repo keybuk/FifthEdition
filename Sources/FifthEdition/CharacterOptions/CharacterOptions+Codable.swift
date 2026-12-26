@@ -7,7 +7,7 @@
 
 extension CharacterOptions {
     enum CodingKeys: String, CodingKey {
-        case characterOption = "charoption"
+        case characterOptions = "charoption"
         case meta = "_meta"
     }
 }

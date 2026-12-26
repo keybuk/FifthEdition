@@ -9,8 +9,8 @@ import Foundation
 
 extension Items {
     enum CodingKeys: String, CodingKey {
-        case item
-        case group = "itemGroup"
+        case items = "item"
+        case groups = "itemGroup"
         case meta = "_meta"
     }
 }
@@ -25,15 +25,15 @@ extension Items: CopyDecodableContainer {
     ///   when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        let items = try container.decodeCopyElements(Item.self, forKey: .item, configuration: configuration?.item)
-        item = items.elements.map(\.content)
+        let items = try container.decodeCopyElements(Item.self, forKey: .items, configuration: configuration?.items)
+        self.items = items.elements.map(\.content)
         let groups = try container.decodeCopyElements(
             Item.self,
-            forKey: .group,
+            forKey: .groups,
             entity: .itemGroup,
-            configuration: configuration?.group,
+            configuration: configuration?.groups,
         )
-        group = groups.elements.map(\.content)
+        self.groups = groups.elements.map(\.content)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
 
         // List everything that is missing at once, whatever kind it is.
