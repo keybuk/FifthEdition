@@ -9,6 +9,10 @@ import MemberwiseInit
 import RawRepresentableOptions
 
 /// Gift from a sinister power, such as a demon lord, to a creature that serves it.
+///
+/// ## Parsing
+/// The collection of boons in the 5etools data is obtained by parsing ``CultsAndBoons`` and iterating the
+/// ``CultsAndBoons/boons`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Boon: Equatable, Hashable, Sendable {
     // MARK: Name

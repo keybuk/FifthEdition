@@ -69,6 +69,7 @@ struct DataTests {
         CharacterOptions.self,
         ConditionsAndDiseases.self,
         CreatureTemplates.self,
+        CultsAndBoons.self,
         Deities.self,
         Feats.self,
         Items.self,
@@ -431,6 +432,37 @@ struct DataTests {
             in: "monsterTemplate",
             at: directory.appending(path: CreatureTemplates.jsonPath),
             for: CreatureTemplate.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode cults and boons`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: CultsAndBoons.jsonPath)
+        let cultsAndBoons = try Self.decode(CultsAndBoons.self, at: url)
+        #expect(!cultsAndBoons.cults.isEmpty)
+        #expect(!cultsAndBoons.boons.isEmpty)
+    }
+
+    @Test
+    func `Cult keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "cult",
+            at: directory.appending(path: CultsAndBoons.jsonPath),
+            for: Cult.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Boon keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "boon",
+            at: directory.appending(path: CultsAndBoons.jsonPath),
+            for: Boon.CodingKeys.self,
         )
         #expect(unknownKeys == [])
     }
