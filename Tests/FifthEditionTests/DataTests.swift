@@ -69,6 +69,7 @@ struct DataTests {
         CharacterOptions.self,
         ConditionsAndDiseases.self,
         CreatureTemplates.self,
+        Deities.self,
         Feats.self,
         Items.self,
         Languages.self,
@@ -89,6 +90,7 @@ struct DataTests {
     /// Containers that hold copies, and need no templates to resolve them.
     static let copyableContainers: [any CopyableContentContainer.Type] = [
         Backgrounds.self,
+        Deities.self,
         Feats.self,
         Items.self,
         MagicVariants.self,
@@ -429,6 +431,35 @@ struct DataTests {
             in: "monsterTemplate",
             at: directory.appending(path: CreatureTemplates.jsonPath),
             for: CreatureTemplate.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode deities`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Deities.jsonPath)
+        let deities = try JSONDecoder().decode(
+            Deities.self,
+            from: Data(contentsOf: url),
+            configuration: CopyDecodingConfiguration(),
+        ).deities
+        #expect(!deities.isEmpty)
+        #expect(Set(deities.map(\.identifier)).count == deities.count)
+
+        // Every copy is of the deity that it adds to.
+        let copies = deities.filter { $0.copyOf != nil }
+        #expect(!copies.isEmpty)
+        #expect(copies.allSatisfy { $0.copyOf == $0.extensionOf })
+    }
+
+    @Test
+    func `Deity keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "deity",
+            at: directory.appending(path: Deities.jsonPath),
+            for: Deity.CodingKeys.self,
         )
         #expect(unknownKeys == [])
     }

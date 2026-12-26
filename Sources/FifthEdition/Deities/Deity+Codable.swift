@@ -6,7 +6,7 @@
 //
 
 extension Deity: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case alias
         case reprintAlias
@@ -37,16 +37,29 @@ extension Deity: Codable {
         case isLegacy = "legacy"
         case extensionOf = "customExtensionOf"
         case hasPiety = "piety"
+        case copy = "_copy"
     }
 
     public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, startingFrom: nil)
+    }
+
+    /// Decodes what a deity writes for itself.
+    /// - Parameters:
+    ///   - decoder: Decoder for the deity.
+    ///   - parent: Deity that a copy starts from, or `nil` when the deity is not a copy. The copy takes the pantheon,
+    ///     which every deity must have, from it.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom parent: Self?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
         reprintAlias = try container.decodeIfPresent(String.self, forKey: .reprintAlias)
         alignment = try container.decodeIfPresent(Creature.Alignments.self, forKey: .alignment)
         title = try container.decodeIfPresent(Title.self, forKey: .title)
-        pantheon = try container.decode(Pantheon.self, forKey: .pantheon)
+        pantheon = try container.decodeIfPresent(Pantheon.self, forKey: .pantheon)
+            ?? parent?.pantheon
+            ?? container.decode(Pantheon.self, forKey: .pantheon)
         category = try container.decodeIfPresent(String.self, forKey: .category)
         domains = try container.decodeIfPresent(Set<Domain>.self, forKey: .domains) ?? []
         province = try container.decodeIfPresent(String.self, forKey: .province)
