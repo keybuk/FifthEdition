@@ -17,7 +17,7 @@ struct SearchResult: Sendable {
 }
 
 extension SearchResult: Identifiable {
-    var id: ContentLocation {
-        ContentLocation(kind: kind, uid: content.uid)
+    var id: WindowLocation {
+        WindowLocation(kind: kind, uid: content.uid)
     }
 }
