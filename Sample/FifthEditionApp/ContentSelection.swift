@@ -21,13 +21,13 @@ struct ContentSelection: Equatable, Hashable, Sendable {
     /// Location of the content displayed with the search results, or `nil` when none is.
     ///
     /// This isn't one of the results when it was opened by a reference from one.
-    var searchResult: ContentLocation?
+    var searchResult: WindowLocation?
 
     /// Location of the content displayed, or `nil` when none is.
-    var location: ContentLocation? {
+    var location: WindowLocation? {
         if isShowingSearchResults { return searchResult }
         guard let kind, let uid = contents[kind] else { return nil }
-        return ContentLocation(kind: kind, uid: uid)
+        return WindowLocation(kind: kind, uid: uid)
     }
 
     /// Item selected in the sidebar, or `nil` when none is.
@@ -62,7 +62,7 @@ struct ContentSelection: Equatable, Hashable, Sendable {
 
     /// Selects content in the list for its kind.
     /// - Parameter location: Location of the content.
-    mutating func open(_ location: ContentLocation) {
+    mutating func open(_ location: WindowLocation) {
         contents[location.kind] = location.uid
         sidebarItem = .content(location.kind)
     }
