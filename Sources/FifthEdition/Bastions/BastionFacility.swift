@@ -12,6 +12,10 @@ import RawRepresentableOptions
 ///
 /// A basic facility is a room to live in. A special facility has hirelings, who carry out one of its orders each time
 /// that the character takes a turn with their bastion.
+///
+/// ## Parsing
+/// The collection of facilities in the 5etools data is obtained by parsing ``BastionFacilities`` and iterating the
+/// ``BastionFacilities/facilities`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct BastionFacility: Equatable, Hashable, Sendable {
     // MARK: Name
