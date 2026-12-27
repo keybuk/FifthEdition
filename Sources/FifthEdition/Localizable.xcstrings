@@ -255,6 +255,17 @@
         }
       }
     },
+    "%@ ×%@" : {
+      "comment" : "A card that a deck has several copies of. The first argument is the name of the card. The second argument is the formatted number of copies, more than one.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ ×%2$@"
+          }
+        }
+      }
+    },
     "%@ Armor Training" : {
       "comment" : "A prerequisite of training with a category of armor. The argument is the category, such as Medium."
     },
