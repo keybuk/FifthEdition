@@ -321,6 +321,30 @@ struct OptionalFeatureTypeCodableTests {
     }
 }
 
+struct PsionicTypeCodableTests {
+    @Test(arguments: Psionic.PsionicType.tags)
+    func `Tagged psionic types`(psionicType: Psionic.PsionicType, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: psionicType,
+            configuration: .tag,
+        )
+    }
+
+    @Test
+    func `Unknown tag is the name of a type of psionic`() throws {
+        try testCodable(
+            json: """
+            "SpideySense"
+            """,
+            value: Psionic.PsionicType(rawValue: "SpideySense"),
+            configuration: .tag,
+        )
+    }
+}
+
 struct SpellAttackCodableTests {
     @Test(arguments: SpellAttack.tags)
     func `Tagged spell attacks`(spellAttack: SpellAttack, tag: String) throws {

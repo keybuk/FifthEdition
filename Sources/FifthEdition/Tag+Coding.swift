@@ -248,6 +248,14 @@ extension OptionalFeatureType: TagCoding {
     ]
 }
 
+extension Psionic.PsionicType: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(Psionic.PsionicType, String)] = [
+        (.discipline, "D"),
+        (.talent, "T"),
+    ]
+}
+
 extension Sense: TagCoding {
     /// Maps each value to its tag.
     public static let tags: [(Sense, String)] = [
