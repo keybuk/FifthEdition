@@ -20,13 +20,23 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = BastionFacilities.location {
 ///     let facilitiesData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let facilities = try decoder.decode(BastionFacilities.self, from: facilitiesData)
+///     let facilities = try decoder.decode(
+///         BastionFacilities.self,
+///         from: facilitiesData,
+///         configuration: BastionFacilities.emptyConfiguration,
+///     )
 ///
 ///     // ...
 /// }
 /// ```
+///
+/// ## Copies
+/// A facility may be a ``Copy`` of another, its parent. Decoding with a ``CopyDecodingConfiguration`` resolves every
+/// copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. Nothing in
+/// the 5etools data is a copy, so an empty configuration is enough. Decoding without one leaves out any copy whose
+/// parent is not in the file. See <doc:Parsing#Resolving-Copies> for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct BastionFacilities: Codable, Equatable, Hashable, Sendable {
+public struct BastionFacilities: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/bastions.json"
 
@@ -45,4 +55,18 @@ extension BastionFacilities: ContentContainer {
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)
+}
+
+extension BastionFacilities: CopyableContentContainer {
+    /// Configuration that holds no parents or templates.
+    public static let emptyConfiguration = CopyDecodingConfiguration<BastionFacility>()
+
+    /// Adds the content of the container, including versions, to the parents that a configuration holds.
+    ///
+    /// The configuration keeps any parent that it already holds with the same identity.
+    ///
+    /// - Parameter configuration: Configuration to add to.
+    public func addParents(to configuration: inout CopyDecodingConfiguration<BastionFacility>) {
+        configuration.addParents(facilities)
+    }
 }

@@ -125,6 +125,7 @@ These containers have copies:
 | Container | Configuration |
 | --- | --- |
 | ``Backgrounds`` | ``CopyDecodingConfiguration`` of ``Background`` |
+| ``BastionFacilities`` | ``CopyDecodingConfiguration`` of ``BastionFacility`` |
 | ``Bestiary`` | ``CopyDecodingConfiguration`` of ``Creature`` |
 | ``Deities`` | ``CopyDecodingConfiguration`` of ``Deity`` |
 | ``Feats`` | ``CopyDecodingConfiguration`` of ``Feat`` |
