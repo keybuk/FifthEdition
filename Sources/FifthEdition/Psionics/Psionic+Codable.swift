@@ -6,7 +6,7 @@
 //
 
 extension Psionic: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case source
         case page
@@ -15,17 +15,29 @@ extension Psionic: Codable {
         case order
         case modes
         case entries
-        // TODO: _copy.
         // TODO: brew foundrySystem, foundryActivities, foundryFlags, foundryEffects, foundryImg, foundryAdvice.
         // TODO: brew _foundryMerge.
+        case copy = "_copy"
     }
 
     public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, startingFrom: nil)
+    }
+
+    /// Decodes what a psionic writes for itself.
+    /// - Parameters:
+    ///   - decoder: Decoder for the psionic.
+    ///   - parent: Psionic that a copy starts from, or `nil` when the psionic is not a copy. The copy takes the type,
+    ///     which every psionic must have, from it.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom parent: Self?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         source = try container.decode(String.self, forKey: .source)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
-        type = try container.decode(PsionicType.self, forKey: .type, configuration: .tag)
+        type = try container.decodeIfPresent(PsionicType.self, forKey: .type, configuration: .tag)
+            ?? parent?.type
+            ?? container.decode(PsionicType.self, forKey: .type, configuration: .tag)
         focus = try container.decodeIfPresent(String.self, forKey: .focus)
         order = try container.decodeIfPresent(Order.self, forKey: .order)
         modes = try container.decodeIfPresent([Mode].self, forKey: .modes) ?? []
