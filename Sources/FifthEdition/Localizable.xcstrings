@@ -79,7 +79,7 @@
       }
     },
     "%@ (%@)" : {
-      "comment" : "A value followed by a detail in parentheses, such as hit points and their dice. The first argument is the formatted value. The second argument is the formatted detail.",
+      "comment" : "A value followed by a detail in parentheses, such as hit points and their dice, or a mode of a psionic discipline and what it costs. The first argument is the formatted value. The second argument is the formatted detail.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -107,6 +107,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ (%2$@, %3$@ Threat)"
+          }
+        }
+      }
+    },
+    "%@ (%@; %@)" : {
+      "comment" : "A mode of a psionic discipline, with what it costs and how long a character can concentrate on it. The first argument is the name of the mode, the second is the cost, and the third is how long it lasts.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@; %3$@)"
           }
         }
       }
@@ -1117,6 +1128,9 @@
     },
     "Psionic Talent feature or Wild Talent feat" : {
       "comment" : "A prerequisite of having psionic powers."
+    },
+    "Psychic Focus" : {
+      "comment" : "Heading of the benefit of focusing on a psionic discipline."
     },
     "R" : {
       "comment" : "Abbreviation of the royalty component of a spell."
