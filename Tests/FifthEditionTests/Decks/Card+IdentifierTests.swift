@@ -5,10 +5,18 @@
 //  Created by Scott James Remnant on 12/27/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
 struct CardIdentifierTests {
+    @Test
+    func `Identifier decodes from an object holding name, set, and source`() throws {
+        let json = #"{"name": "Sun", "set": "Deck of Many Things", "source": "DMG"}"#
+        let identifier = try JSONDecoder().decode(Card.Identifier.self, from: Data(json.utf8))
+        #expect(identifier == Card.Identifier("Sun", set: "Deck of Many Things", source: "DMG"))
+    }
+
     @Test(arguments: [
         ("Sun|Tarot Deck|TD", Card.Identifier("Sun", set: "Tarot Deck", source: "TD")),
         ("Sun|Deck of Many Things", Card.Identifier("Sun", set: "Deck of Many Things", source: "DMG")),
