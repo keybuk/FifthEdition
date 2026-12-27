@@ -22,6 +22,9 @@ extension Card: Codable {
         case entries
         case face
         case back
+        case suit
+        case value
+        case valueName
     }
 
     public init(from decoder: any Decoder) throws {
@@ -41,6 +44,19 @@ extension Card: Codable {
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
         face = try container.decodeImageIfPresent(forKey: .face)
         back = try container.decodeImageIfPresent(forKey: .back)
+        suit = try container.decodeIfPresent(Suit.self, forKey: .suit)
+
+        // {"value": 1, "valueName": "Ace"}
+        let valueName = try container.decodeIfPresent(String.self, forKey: .valueName)
+        if let number = try container.decodeIfPresent(Int.self, forKey: .value) {
+            value = Value(number, name: valueName)
+        } else if valueName != nil {
+            throw DecodingError.dataCorruptedError(
+                forKey: .valueName,
+                in: container,
+                debugDescription: "Name of a value without its number",
+            )
+        }
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -60,5 +76,8 @@ extension Card: Codable {
         try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
         try container.encodeImageIfPresent(face, forKey: .face)
         try container.encodeImageIfPresent(back, forKey: .back)
+        try container.encodeIfPresent(suit, forKey: .suit)
+        try container.encodeIfPresent(value?.number, forKey: .value)
+        try container.encodeIfPresent(value?.name, forKey: .valueName)
     }
 }

@@ -55,6 +55,12 @@ public struct Card: Equatable, Hashable, Sendable {
     /// Name of the set that the card belongs to.
     public var set: String
 
+    /// Suit of the card, or `nil` when it doesn't have one.
+    public var suit: Suit?
+
+    /// Value of the card within its ``suit``.
+    public var value: Value?
+
     // MARK: Entry
 
     /// Text of the card.

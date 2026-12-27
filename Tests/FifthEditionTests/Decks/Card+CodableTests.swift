@@ -70,7 +70,10 @@ struct CardCodableTests {
                         "type": "internal",
                         "path": "decks/back.webp"
                     }
-                }
+                },
+                "suit": "Wisdom",
+                "value": 1,
+                "valueName": "Ace"
             }
             """,
             value: Card(
@@ -86,6 +89,8 @@ struct CardCodableTests {
                 referenceSources: ["HB"],
                 reprintedAs: ["Ace of Wisdom|HB"],
                 set: "Tarot Deck",
+                suit: .wisdom,
+                value: .init(1, name: "Ace"),
                 entries: ["You know when not to say anything."],
                 face: .init(href: .path("decks/ace.webp"), credit: "An Illustrator", width: 600, height: 1000),
                 back: .init(href: .path("decks/back.webp")),
@@ -94,9 +99,30 @@ struct CardCodableTests {
     }
 
     @Test
-    func `Card without a set throws`() {
+    func `Card with a value that has no name`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Abjurer",
+                "source": "CoS",
+                "set": "Tarokka Deck",
+                "suit": "Stars",
+                "value": 4
+            }
+            """,
+            value: Card(name: "Abjurer", source: "CoS", set: "Tarokka Deck", suit: .stars, value: 4),
+        )
+    }
+
+    @Test(arguments: [
+        // No set.
+        #"{"name": "Sun", "source": "DMG"}"#,
+        // Name of a value without its number.
+        #"{"name": "Sun", "source": "DMG", "set": "Deck of Many Things", "valueName": "Ace"}"#,
+    ])
+    func `Card that isn't valid throws`(json: String) {
         #expect(throws: DecodingError.self) {
-            try JSONDecoder().decode(Card.self, from: Data(#"{"name": "Sun", "source": "DMG"}"#.utf8))
+            try JSONDecoder().decode(Card.self, from: Data(json.utf8))
         }
     }
 }
