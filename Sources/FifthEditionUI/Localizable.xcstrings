@@ -159,7 +159,7 @@
       "comment" : "The level and school of magic of a technomagic spell, as in 2024 stat blocks. The argument is the formatted level and school."
     },
     "%@ %@" : {
-      "comment" : "A title and the text that follows it on the same line, such as a stat in a creature's stat block, or the heading of a block of entries and its first paragraph; or the level and school of magic of a spell, in the order of the stat block. The first argument is the title, or the first of the level and school. The second argument is the text, or the second of the level and school.",
+      "comment" : "A title and the text that follows it on the same line, such as a stat in a creature's stat block, or the heading of a block of entries and its first paragraph; the level and school of magic of a spell, in the order of the stat block; or the order and type of a psionic. The first argument is the title, the first of the level and school, or the order. The second argument is the text, the second of the level and school, or the type.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
