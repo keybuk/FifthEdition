@@ -136,6 +136,11 @@ public extension AttributeScopes {
             public static let name = "ArmorClass"
         }
 
+        public enum BastionFacilityHirelingCountAttribute: AttributedStringKey {
+            public typealias Value = BastionFacility.HirelingCount
+            public static let name = "BastionFacility.HirelingCount"
+        }
+
         public enum BastionFacilityOrderAttribute: AttributedStringKey {
             public typealias Value = BastionFacility.Order
             public static let name = "BastionFacility.Order"
@@ -601,6 +606,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``ArmorClass`` that the text was formatted from.
         public let armorClass: ArmorClassAttribute
+
+        /// Attribute holding the ``BastionFacility/HirelingCount`` that the text was formatted from.
+        public let bastionFacilityHirelingCount: BastionFacilityHirelingCountAttribute
 
         /// Attribute holding the ``BastionFacility/Order`` that the text was formatted from.
         public let bastionFacilityOrder: BastionFacilityOrderAttribute
