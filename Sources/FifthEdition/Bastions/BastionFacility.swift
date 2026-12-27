@@ -64,6 +64,9 @@ public struct BastionFacility: Equatable, Hashable, Sendable {
     /// The character needs to meet only one of them.
     public var prerequisites: [Prerequisite] = []
 
+    /// Sizes that the facility can be.
+    public var spaces: Set<Space> = []
+
     /// Orders that a character can give to the hirelings of the facility.
     public var orders: Set<Order> = []
 
