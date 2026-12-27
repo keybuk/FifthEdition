@@ -219,6 +219,17 @@
     "%@ Object" : {
       "comment" : "Size of an object, as in 2024 books. The argument is the size, such as Large."
     },
+    "%@ of %@" : {
+      "comment" : "The value and suit of a card, such as Ace of Swords. The first argument is the name of the value, or its number in words. The second argument is the name of the suit.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
     "%@ or Ritual" : {
       "comment" : "The casting times of a spell that can also be cast as a ritual. The argument is the formatted list of casting times."
     },
