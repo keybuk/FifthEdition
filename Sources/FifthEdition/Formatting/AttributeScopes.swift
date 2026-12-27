@@ -356,6 +356,16 @@ public extension AttributeScopes {
             public static let name = "ProficiencyBonus"
         }
 
+        public enum PsiCostAttribute: AttributedStringKey {
+            public typealias Value = ClosedRange<Int>
+            public static let name = "PsiCost"
+        }
+
+        public enum PsionicConcentrationAttribute: AttributedStringKey {
+            public typealias Value = Psionic.Mode.Concentration
+            public static let name = "Psionic.Mode.Concentration"
+        }
+
         public enum PsionicOrderAttribute: AttributedStringKey {
             public typealias Value = Psionic.Order
             public static let name = "Psionic.Order"
@@ -713,6 +723,12 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``ProficiencyBonus`` that the text was formatted from.
         public let proficiencyBonus: ProficiencyBonusAttribute
+
+        /// Attribute holding the cost in psi points that the text was formatted from.
+        public let psiCost: PsiCostAttribute
+
+        /// Attribute holding the ``Psionic/Mode/Concentration`` that the text was formatted from.
+        public let psionicConcentration: PsionicConcentrationAttribute
 
         /// Attribute holding the ``Psionic/Order`` that the text was formatted from.
         public let psionicOrder: PsionicOrderAttribute
