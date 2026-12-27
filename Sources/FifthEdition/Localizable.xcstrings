@@ -90,7 +90,7 @@
       }
     },
     "%@ (%@)" : {
-      "comment" : "A value followed by a detail in parentheses, such as hit points and their dice, or a mode of a psionic discipline and what it costs. The first argument is the formatted value. The second argument is the formatted detail.",
+      "comment" : "A value followed by a detail in parentheses, such as hit points and their dice, a mode of a psionic discipline and what it costs, or the hirelings of a facility and the size that has them. The first argument is the formatted value. The second argument is the formatted detail.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -133,8 +133,19 @@
         }
       }
     },
+    "%@ (%@; see below)" : {
+      "comment" : "How many hirelings work in a facility of a bastion, when its description says how to get more. The first argument is the formatted number, and the second is the size of the facility, such as Vast.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@; see below)"
+          }
+        }
+      }
+    },
     "%@ (see below)" : {
-      "comment" : "The durations of an effect that has more than one. The argument is the formatted list of durations."
+      "comment" : "A value that the description says more about, such as the durations of an effect that has more than one, or how many hirelings work in a facility. The argument is the formatted value."
     },
     "%@ (at will)" : {
       "comment" : "Heading for spells of a level that a creature can cast at will rather than with slots. The argument is the level, such as “1st level” or “Cantrips”."
@@ -530,7 +541,7 @@
       "comment" : "A distance in yards placed before the shape it measures, such as a cone. The argument is the formatted number of yards."
     },
     "%@–%@" : {
-      "comment" : "A range of numbers, such as the dice roll results in a cell of a table or the cost of a feature. The arguments are the lowest and highest numbers of the range, formatted as numbers.",
+      "comment" : "A range of numbers, such as the dice roll results in a cell of a table, the cost of a feature, or how many hirelings work in a facility. The arguments are the lowest and highest numbers of the range, formatted as numbers.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -601,6 +612,9 @@
           }
         }
       }
+    },
+    "%@+" : {
+      "comment" : "The fewest hirelings that work in a facility of a bastion. The argument is the formatted number."
     },
     "%@s" : {
       "comment" : "Plural form of the \"celestial\" creature type. The argument is the formatted creature type."
