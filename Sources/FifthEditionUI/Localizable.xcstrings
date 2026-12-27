@@ -498,6 +498,9 @@
     "Haunt Bonus:" : {
       "comment" : "Title of the line that shows the bonus of a haunted trap."
     },
+    "Hirelings:" : {
+      "comment" : "Title of the stat that shows how many hirelings work in a facility of a bastion."
+    },
     "Hit Points" : {
       "comment" : "Title of the hit points stat in a creature's legacy stat block."
     },
@@ -559,6 +562,9 @@
     "Legendary Actions" : {
       "comment" : "The heading of the legendary actions in a creature's stat block."
     },
+    "Level %lld Bastion Facility" : {
+      "comment" : "Level of character that can have a facility of a bastion, displayed beneath the name of the facility. The argument is the level."
+    },
     "Mastery:" : {
       "comment" : "Title of the line that shows the mastery property of a weapon."
     },
@@ -575,10 +581,16 @@
       "comment" : "Text displayed for a language that nothing is known about but its name."
     },
     "None" : {
-      "comment" : "Value of the languages stat for a creature that has no languages."
+      "comment" : "Value of a stat that has nothing in it, such as the languages of a creature that has none, or the prerequisite of a facility of a bastion."
     },
     "Only one legendary action can be used at a time and only at the end of another creature's turn." : {
       "comment" : "Rule for when a creature can take its legendary actions, in a 2014 stat block."
+    },
+    "Order:" : {
+      "comment" : "Title of the stat that shows the order that hirelings in a facility of a bastion follow, when there is one."
+    },
+    "Orders:" : {
+      "comment" : "Title of the stat that shows the orders that hirelings in a facility of a bastion follow, when there are several."
     },
     "Origin:" : {
       "comment" : "Title of the stat of a language giving where it originates."
@@ -594,6 +606,9 @@
     },
     "Passive Perception %@" : {
       "comment" : "Value of the senses stat in a creature's stat block, for a creature that has no other senses. The argument is the formatted passive Perception score."
+    },
+    "Prerequisite:" : {
+      "comment" : "Title of the stat that shows what a character needs in order to have a facility of a bastion, besides a level."
     },
     "Prerequisite: %@" : {
       "comment" : "What a character needs in order to choose a feat or other feature. The argument is the prerequisites."
@@ -651,6 +666,9 @@
     },
     "Skills" : {
       "comment" : "Title of the skills stat in a creature's stat block."
+    },
+    "Space:" : {
+      "comment" : "Title of the stat that shows the sizes that a facility of a bastion can be."
     },
     "Speed" : {
       "comment" : "Title of the speed stat in a creature's stat block."
