@@ -6,7 +6,7 @@
 //
 
 extension Boon: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case source
         case page
@@ -17,12 +17,22 @@ extension Boon: Codable {
         case abilityScoreAdjustment = "abilityEntry"
         case signatureSpells
         case entries
-        // TODO: _copy.
         // TODO: brew foundrySystem, foundryActivities, foundryFlags, foundryEffects, foundryImg, foundryAdvice.
         // TODO: brew _foundryMerge.
+        case copy = "_copy"
     }
 
     public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, startingFrom: nil)
+    }
+
+    /// Decodes what a boon writes for itself.
+    /// - Parameters:
+    ///   - decoder: Decoder for the boon.
+    ///   - parent: Boon that a copy starts from, or `nil` when the boon is not a copy. The copy takes the type and the
+    ///     description, which every boon must have, from it.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom parent: Self?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         source = try container.decode(String.self, forKey: .source)
@@ -30,10 +40,14 @@ extension Boon: Codable {
         otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
-        type = try container.decode(BoonType.self, forKey: .type)
+        type = try container.decodeIfPresent(BoonType.self, forKey: .type)
+            ?? parent?.type
+            ?? container.decode(BoonType.self, forKey: .type)
         abilityScoreAdjustment = try container.decodeIfPresent(Entry.self, forKey: .abilityScoreAdjustment)
         signatureSpells = try container.decodeNestedEntryIfPresent(forKey: .signatureSpells)
-        entries = try container.decode([Entry].self, forKey: .entries)
+        entries = try container.decodeIfPresent([Entry].self, forKey: .entries)
+            ?? parent?.entries
+            ?? container.decode([Entry].self, forKey: .entries)
     }
 
     public func encode(to encoder: any Encoder) throws {

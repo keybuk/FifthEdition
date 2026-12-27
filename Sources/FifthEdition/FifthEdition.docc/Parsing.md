@@ -127,6 +127,7 @@ These containers have copies:
 | ``Backgrounds`` | ``CopyDecodingConfiguration`` of ``Background`` |
 | ``BastionFacilities`` | ``CopyDecodingConfiguration`` of ``BastionFacility`` |
 | ``Bestiary`` | ``CopyDecodingConfiguration`` of ``Creature`` |
+| ``CultsAndBoons`` | ``CultsAndBoons/DecodingConfiguration``, for cults and boons |
 | ``Deities`` | ``CopyDecodingConfiguration`` of ``Deity`` |
 | ``Feats`` | ``CopyDecodingConfiguration`` of ``Feat`` |
 | ``Homebrew`` | ``Homebrew/DecodingConfiguration``, for creatures and spells |

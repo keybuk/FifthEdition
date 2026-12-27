@@ -6,7 +6,7 @@
 //
 
 extension Cult: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case source
         case page
@@ -19,12 +19,22 @@ extension Cult: Codable {
         case cultists
         case signatureSpells
         case entries
-        // TODO: _copy.
         // TODO: brew foundrySystem, foundryActivities, foundryFlags, foundryEffects, foundryImg, foundryAdvice.
         // TODO: brew _foundryMerge.
+        case copy = "_copy"
     }
 
     public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, startingFrom: nil)
+    }
+
+    /// Decodes what a cult writes for itself.
+    /// - Parameters:
+    ///   - decoder: Decoder for the cult.
+    ///   - parent: Cult that a copy starts from, or `nil` when the cult is not a copy. The copy takes the description,
+    ///     which every cult must have, from it.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom parent: Self?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         source = try container.decode(String.self, forKey: .source)
@@ -37,7 +47,9 @@ extension Cult: Codable {
         goal = try container.decodeNestedEntryIfPresent(forKey: .goal)
         cultists = try container.decodeNestedEntryIfPresent(forKey: .cultists)
         signatureSpells = try container.decodeNestedEntryIfPresent(forKey: .signatureSpells)
-        entries = try container.decode([Entry].self, forKey: .entries)
+        entries = try container.decodeIfPresent([Entry].self, forKey: .entries)
+            ?? parent?.entries
+            ?? container.decode([Entry].self, forKey: .entries)
     }
 
     public func encode(to encoder: any Encoder) throws {

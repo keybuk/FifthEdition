@@ -73,6 +73,17 @@ struct CopyableContentContainerTests {
     }
 
     @Test
+    func `Adding parents of cults and boons keeps them apart`() {
+        let cult = Cult(name: "Orcus", source: "MTF", entries: [])
+        let boon = Boon(name: "Orcus", source: "MTF", type: .demonic, entries: [])
+
+        var configuration = CultsAndBoons.emptyConfiguration
+        CultsAndBoons(cults: [cult], boons: [boon]).addParents(to: &configuration)
+        #expect(configuration.cults.parents == [cult.uid: cult])
+        #expect(configuration.boons.parents == [boon.uid: boon])
+    }
+
+    @Test
     func `Adding parents of a taxonomy keeps species and subspecies apart`() {
         let species = Species(name: "Elf", source: "PHB")
         let subspecies = Subspecies(name: "High", species: "Elf|PHB", source: "PHB")

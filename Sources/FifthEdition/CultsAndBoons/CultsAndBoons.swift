@@ -21,13 +21,23 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = CultsAndBoons.location {
 ///     let cultsAndBoonsData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let cultsAndBoons = try decoder.decode(CultsAndBoons.self, from: cultsAndBoonsData)
+///     let cultsAndBoons = try decoder.decode(
+///         CultsAndBoons.self,
+///         from: cultsAndBoonsData,
+///         configuration: CultsAndBoons.emptyConfiguration,
+///     )
 ///
 ///     // ...
 /// }
 /// ```
+///
+/// ## Copies
+/// A cult or boon may be a ``Copy`` of another, its parent. Decoding with a ``DecodingConfiguration`` resolves every
+/// copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. Nothing in
+/// the 5etools data is a copy, so an empty configuration is enough. Decoding without one leaves out any copy whose
+/// parent is not in the file. See <doc:Parsing#Resolving-Copies> for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct CultsAndBoons: Codable, Equatable, Hashable, Sendable {
+public struct CultsAndBoons: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/cultsboons.json"
 
@@ -50,4 +60,19 @@ extension CultsAndBoons: ContentContainer {
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)
+}
+
+extension CultsAndBoons: CopyableContentContainer {
+    /// Configuration that holds no parents or templates.
+    public static let emptyConfiguration = DecodingConfiguration()
+
+    /// Adds the content of the container, including versions, to the parents that a configuration holds.
+    ///
+    /// The configuration keeps any parent that it already holds with the same identity.
+    ///
+    /// - Parameter configuration: Configuration to add to.
+    public func addParents(to configuration: inout DecodingConfiguration) {
+        configuration.cults.addParents(cults)
+        configuration.boons.addParents(boons)
+    }
 }

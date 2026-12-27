@@ -94,6 +94,7 @@ struct DataTests {
     static let copyableContainers: [any CopyableContentContainer.Type] = [
         Backgrounds.self,
         BastionFacilities.self,
+        CultsAndBoons.self,
         Deities.self,
         Feats.self,
         Items.self,
