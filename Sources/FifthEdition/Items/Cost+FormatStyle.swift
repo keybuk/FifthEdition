@@ -1,5 +1,5 @@
 //
-//  Item+Cost+FormatStyle.swift
+//  Cost+FormatStyle.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 12/24/26.
@@ -7,13 +7,13 @@
 
 import Foundation
 
-public extension Item.Cost {
-    /// Converts between ``Item/Cost`` values and their textual representations.
+public extension Cost {
+    /// Converts between ``Cost`` values and their textual representations.
     ///
     /// For example:
     /// ```swift
-    /// Item.Cost.copper(1550)
-    ///     .formatted(.itemCost())
+    /// Cost.copper(1550)
+    ///     .formatted(.cost())
     /// // "15 GP, 5 SP"
     /// ```
     struct FormatStyle: Foundation.FormatStyle, Sendable {
@@ -21,12 +21,12 @@ public extension Item.Cost {
         ///
         /// For example:
         /// ```swift
-        /// Item.Cost.copper(1500)
-        ///     .formatted(.itemCost(case: .uppercased))
+        /// Cost.copper(1500)
+        ///     .formatted(.cost(case: .uppercased))
         /// // "15 GP"
         ///
-        /// Item.Cost.copper(1500)
-        ///     .formatted(.itemCost(case: .lowercased))
+        /// Cost.copper(1500)
+        ///     .formatted(.cost(case: .lowercased))
         /// // "15 gp"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
@@ -72,14 +72,14 @@ public extension Item.Cost {
     }
 }
 
-public extension Item.Cost.FormatStyle {
-    /// Converts between ``Item/Cost`` values and their attributed textual representations.
+public extension Cost.FormatStyle {
+    /// Converts between ``Cost`` values and their attributed textual representations.
     struct Attributed: Foundation.FormatStyle, Sendable {
         /// Format style to use.
-        public private(set) var style: Item.Cost.FormatStyle
+        public private(set) var style: Cost.FormatStyle
 
         /// Formats a value, using this style.
-        public func format(_ value: Item.Cost) -> AttributedString {
+        public func format(_ value: Cost) -> AttributedString {
             let number: FloatingPointFormatStyle<Double> = .number.locale(style.locale)
             var attributed = switch value {
             case let .copper(copper):
@@ -110,7 +110,7 @@ public extension Item.Cost.FormatStyle {
                 )
             }
 
-            attributed.itemCost = value
+            attributed.cost = value
             return attributed
         }
 
@@ -128,23 +128,23 @@ public extension Item.Cost.FormatStyle {
     }
 
     /// Formats a value, using this style.
-    func format(_ value: Item.Cost) -> String {
+    func format(_ value: Cost) -> String {
         String(attributed.format(value).characters)
     }
 }
 
-public extension FormatStyle where Self == Item.Cost.FormatStyle {
-    /// Returns a format style to format what an item costs.
+public extension FormatStyle where Self == Cost.FormatStyle {
+    /// Returns a format style to format what something costs.
     ///
     /// - Parameters:
     ///   - case: How to capitalize the coins.
     /// - Returns: Format style.
-    static func itemCost(case: Self.Case = .uppercased) -> Self {
+    static func cost(case: Self.Case = .uppercased) -> Self {
         Self(case: `case`)
     }
 }
 
-private extension Item.Cost.FormatStyle {
+private extension Cost.FormatStyle {
     /// Returns the largest coins that make an amount.
     /// - Parameter copper: Amount in copper pieces.
     /// - Returns: Abbreviation of each coin that is needed, and how many, or no gold when the amount is nothing.

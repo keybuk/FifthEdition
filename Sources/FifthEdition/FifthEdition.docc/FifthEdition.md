@@ -75,6 +75,7 @@ Swift support for 5etools schema.
 
 ### Common Types
 
+- ``Cost``
 - ``Dice``
 - ``Die``
 - ``UID``

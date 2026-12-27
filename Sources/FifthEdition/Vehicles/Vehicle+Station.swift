@@ -46,7 +46,7 @@ public extension Vehicle.Station {
     struct Cost: Equatable, Hashable, Sendable {
         /// Amount that it costs, or `nil` when it has none of its own.
         @Init(label: "_")
-        public var cost: Item.Cost?
+        public var cost: FifthEdition.Cost?
 
         /// What the cost is for, or why there is none.
         public var note: String?

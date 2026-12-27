@@ -58,7 +58,7 @@ public struct LegacyVehicleUpgradeStats: View {
             }
 
             if let cost = vehicleUpgrade.cost {
-                Stat("Cost:", "\(cost, format: .itemCost(case: .lowercased), style: markupStyle, locale: locale)")
+                Stat("Cost:", "\(cost, format: .cost(case: .lowercased), style: markupStyle, locale: locale)")
             }
         }
         .idealHeight()

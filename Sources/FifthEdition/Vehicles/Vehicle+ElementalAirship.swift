@@ -69,7 +69,7 @@ public extension Vehicle {
         public var hull: Hull?
 
         /// What the airship costs.
-        public var cost: Item.Cost?
+        public var cost: Cost?
 
         // MARK: Entry
 

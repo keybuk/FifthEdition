@@ -57,7 +57,7 @@ struct VehicleStationSection: View {
             }
 
             if !station.costs.isEmpty {
-                let cost: Item.Cost.FormatStyle = .itemCost(case: edition == .legacy ? .lowercased : .uppercased)
+                let cost: Cost.FormatStyle = .cost(case: edition == .legacy ? .lowercased : .uppercased)
                 Stat(
                     "Cost:",
                     "\(station.costs, format: .vehicleStationCosts(memberStyle: .vehicleStationCost(cost: cost)), style: markupStyle, locale: locale)",

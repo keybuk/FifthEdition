@@ -82,6 +82,40 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(format.attributed.locale(locale).format(abilityScoreIncreases)))
     }
 
+    // MARK: Cost
+
+    /// Appends a formatted `Cost`.
+    ///
+    /// - Parameters:
+    ///   - cost: Value to format.
+    ///   - style: Markup style to display the formatted value in, usually that of the environment.
+    ///   - locale: Locale to format the value in.
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
+    mutating func appendInterpolation(
+        _ cost: Cost,
+        style: any MarkupStyle,
+        locale: Locale = .autoupdatingCurrent,
+    ) {
+        appendInterpolation(cost, format: .cost(), style: style, locale: locale)
+    }
+
+    /// Appends a `Cost`, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - cost: Value to format.
+    ///   - format: Format style to use.
+    ///   - style: Markup style to display the formatted value in, usually that of the environment.
+    ///   - locale: Locale to format the value in.
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
+    mutating func appendInterpolation(
+        _ cost: Cost,
+        format: Cost.FormatStyle,
+        style: any MarkupStyle,
+        locale: Locale = .autoupdatingCurrent,
+    ) {
+        appendInterpolation(style.resolve(format.attributed.locale(locale).format(cost)))
+    }
+
     // MARK: FeatCategory
 
     /// Appends a formatted `FeatCategory`.

@@ -38,7 +38,7 @@ extension VehicleUpgrade: Codable {
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
         types = try container.decodeIfPresent(Set<VehicleUpgradeType>.self, forKey: .types, configuration: .tag) ?? []
-        cost = try container.decodeIfPresent(Double.self, forKey: .cost).map(Item.Cost.copper)
+        cost = try container.decodeIfPresent(Double.self, forKey: .cost).map(Cost.copper)
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)

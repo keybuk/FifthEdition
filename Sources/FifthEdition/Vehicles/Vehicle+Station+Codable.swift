@@ -53,7 +53,7 @@ extension Vehicle.Station.Cost: Codable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        cost = try container.decodeIfPresent(Double.self, forKey: .cost).map(Item.Cost.copper)
+        cost = try container.decodeIfPresent(Double.self, forKey: .cost).map(FifthEdition.Cost.copper)
         note = try container.decodeIfPresent(String.self, forKey: .note)
     }
 

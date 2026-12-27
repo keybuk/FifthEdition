@@ -110,7 +110,7 @@ public struct ElementalAirshipStats: View {
                     if let cost = elementalAirship.cost {
                         Stat(
                             "Cost:",
-                            "\(cost, format: .itemCost(case: edition == .legacy ? .lowercased : .uppercased), style: markupStyle, locale: locale)",
+                            "\(cost, format: .cost(case: edition == .legacy ? .lowercased : .uppercased), style: markupStyle, locale: locale)",
                         )
                     } else {
                         Stat("Cost:", "—")

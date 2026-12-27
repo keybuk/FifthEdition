@@ -24,7 +24,7 @@ struct VehicleStationCostFormatStyleTests {
     @Test
     func `Costs`() {
         let formatted = [Vehicle.Station.Cost(.copper(5000), note: "ballista"), .init(.copper(500), note: "bolt")]
-            .formatted(.vehicleStationCosts(memberStyle: .vehicleStationCost(cost: .itemCost(case: .lowercased))))
+            .formatted(.vehicleStationCosts(memberStyle: .vehicleStationCost(cost: .cost(case: .lowercased))))
         #expect(formatted == "50 gp (ballista), 5 gp (bolt)")
     }
 }

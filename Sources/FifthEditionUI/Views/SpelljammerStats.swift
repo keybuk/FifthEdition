@@ -113,7 +113,7 @@ public struct SpelljammerStats: View {
                     if let cost = spelljammer.cost {
                         Stat(
                             "Cost:",
-                            "\(cost, format: .itemCost(case: edition == .legacy ? .lowercased : .uppercased), style: markupStyle, locale: locale)",
+                            "\(cost, format: .cost(case: edition == .legacy ? .lowercased : .uppercased), style: markupStyle, locale: locale)",
                         )
                     } else {
                         Stat("Cost:", "—")
