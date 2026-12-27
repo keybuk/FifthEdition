@@ -410,6 +410,9 @@
     "Bonus Actions" : {
       "comment" : "The heading of the bonus actions in a creature's stat block."
     },
+    "Cards" : {
+      "comment" : "Heading of the cards in a deck."
+    },
     "Cargo Capacity:" : {
       "comment" : "Title of the line that shows how much cargo a vehicle carries."
     },
