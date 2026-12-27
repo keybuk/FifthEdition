@@ -356,6 +356,16 @@ public extension AttributeScopes {
             public static let name = "ProficiencyBonus"
         }
 
+        public enum PsionicOrderAttribute: AttributedStringKey {
+            public typealias Value = Psionic.Order
+            public static let name = "Psionic.Order"
+        }
+
+        public enum PsionicTypeAttribute: AttributedStringKey {
+            public typealias Value = Psionic.PsionicType
+            public static let name = "Psionic.PsionicType"
+        }
+
         public enum RarityAttribute: AttributedStringKey {
             public typealias Value = Rarity
             public static let name = "Rarity"
@@ -703,6 +713,12 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``ProficiencyBonus`` that the text was formatted from.
         public let proficiencyBonus: ProficiencyBonusAttribute
+
+        /// Attribute holding the ``Psionic/Order`` that the text was formatted from.
+        public let psionicOrder: PsionicOrderAttribute
+
+        /// Attribute holding the ``Psionic/PsionicType`` that the text was formatted from.
+        public let psionicType: PsionicTypeAttribute
 
         /// Attribute holding the ``Rarity`` that the text was formatted from.
         public let rarity: RarityAttribute
