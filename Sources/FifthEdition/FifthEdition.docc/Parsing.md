@@ -80,8 +80,8 @@ Use the ``ContentCollection/entity`` of the collection, rather than that of the 
 specific. The groups of items in ``Items/groups`` are each an ``Item``, but their collection says that they are
 `.itemGroup`.
 
-A UID is enough to identify content of every kind but deities, which may share a name and source with a deity of another
-pantheon. Index those by their ``Deity/identifier``.
+A UID is enough to identify content of every kind but two. Deities may share a name and source with a deity of another
+pantheon, and cards with a card of another set. Index those by their ``Deity/identifier`` and ``Card/identifier``.
 
 Everything in a container is ``DecodableContent``, with a name and a source. All of it is ``PublishedContent`` too, with
 a page and an edition, except for each ``Book`` and ``Adventure``, which are ``PublishedCorpus``. Cast it to use those
@@ -128,6 +128,7 @@ These containers have copies:
 | ``BastionFacilities`` | ``CopyDecodingConfiguration`` of ``BastionFacility`` |
 | ``Bestiary`` | ``CopyDecodingConfiguration`` of ``Creature`` |
 | ``CultsAndBoons`` | ``CultsAndBoons/DecodingConfiguration``, for cults and boons |
+| ``Decks`` | ``Decks/DecodingConfiguration``, for decks and cards |
 | ``Deities`` | ``CopyDecodingConfiguration`` of ``Deity`` |
 | ``Feats`` | ``CopyDecodingConfiguration`` of ``Feat`` |
 | ``Homebrew`` | ``Homebrew/DecodingConfiguration``, for creatures and spells |

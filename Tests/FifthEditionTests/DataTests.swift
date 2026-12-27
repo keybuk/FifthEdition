@@ -71,6 +71,7 @@ struct DataTests {
         ConditionsAndDiseases.self,
         CreatureTemplates.self,
         CultsAndBoons.self,
+        Decks.self,
         Deities.self,
         Feats.self,
         Items.self,
@@ -95,6 +96,7 @@ struct DataTests {
         Backgrounds.self,
         BastionFacilities.self,
         CultsAndBoons.self,
+        Decks.self,
         Deities.self,
         Feats.self,
         Items.self,
@@ -468,6 +470,52 @@ struct DataTests {
             in: "boon",
             at: directory.appending(path: CultsAndBoons.jsonPath),
             for: Boon.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode decks`() throws {
+        let directory = try #require(Self.directory)
+        let decks = try JSONDecoder().decode(
+            Decks.self,
+            from: Data(contentsOf: directory.appending(path: Decks.jsonPath)),
+            configuration: Decks.emptyConfiguration,
+        )
+        #expect(!decks.decks.isEmpty)
+        #expect(decks.decks.contains { $0.copyOf != nil })
+
+        // Every card has an identifier of its own, and every deck and spread uses those of cards that exist.
+        let identifiers = Set(decks.cards.map(\.identifier))
+        #expect(!identifiers.isEmpty)
+        #expect(identifiers.count == decks.cards.count)
+        for deck in decks.decks {
+            #expect(identifiers.isSuperset(of: deck.cards.map(\.identifier)), "\(deck.name)")
+
+            let outcomes = deck.spreads.flatMap { [$0.outcomes] + $0.positions.map(\.outcomes) }
+            let maps = outcomes.flatMap { Array($0.adventures.values) + Array($0.books.values) }
+            #expect(identifiers.isSuperset(of: maps.flatMap(\.keys)), "\(deck.name)")
+        }
+    }
+
+    @Test
+    func `Deck keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "deck",
+            at: directory.appending(path: Decks.jsonPath),
+            for: Deck.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Card keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "card",
+            at: directory.appending(path: Decks.jsonPath),
+            for: Card.CodingKeys.self,
         )
         #expect(unknownKeys == [])
     }

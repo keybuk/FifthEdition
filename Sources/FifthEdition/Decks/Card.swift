@@ -11,6 +11,10 @@ import MemberwiseInit
 ///
 /// Cards belong to a set, which is usually named for the ``Deck`` they come in. Cards of different sets may share a
 /// name, even in one book, so a card is identified by its ``identifier`` rather than its ``uid``.
+///
+/// ## Parsing
+/// The collection of cards in the 5etools data is obtained by parsing ``Decks`` and iterating the ``Decks/cards``
+/// collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Card: Equatable, Hashable, Sendable {
     // MARK: Name
@@ -49,6 +53,12 @@ public struct Card: Equatable, Hashable, Sendable {
 
     /// Where the card is reprinted.
     public var reprintedAs: Set<Reprint> = []
+
+    /// Card that this is a copy of.
+    ///
+    /// Set when the card is decoded as a ``Copy`` of its parent. It isn't encoded, because every property that was
+    /// taken from the parent is.
+    public var copyOf: Identifier?
 
     // MARK: Stats
 

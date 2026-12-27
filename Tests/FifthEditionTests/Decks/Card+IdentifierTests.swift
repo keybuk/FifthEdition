@@ -38,6 +38,11 @@ struct CardIdentifierTests {
     }
 
     @Test
+    func `uid returns name and source`() {
+        #expect(Card.Identifier("Sun", set: "Tarot Deck", source: "TD").uid == UID("Sun", source: "TD"))
+    }
+
+    @Test
     func `Identifier from string literal`() {
         #expect("Sun|Tarot Deck|TD" as Card.Identifier == Card.Identifier("Sun", set: "Tarot Deck", source: "TD"))
     }
