@@ -54,6 +54,15 @@ extension Damage: TagCoding {
     ]
 }
 
+extension EffectDuration.Unit: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(EffectDuration.Unit, String)] = [
+        (.round, "rnd"),
+        (.minute, "min"),
+        (.hour, "hr"),
+    ]
+}
+
 extension FeatCategory: TagCoding {
     /// Maps each value to its tag.
     public static let tags: [(FeatCategory, String)] = [
