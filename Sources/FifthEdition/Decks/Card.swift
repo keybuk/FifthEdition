@@ -9,7 +9,7 @@ import MemberwiseInit
 
 /// Card of a deck.
 ///
-/// Cards belong to a set, which is usually named for the deck they come in. Cards of different sets may share a
+/// Cards belong to a set, which is usually named for the ``Deck`` they come in. Cards of different sets may share a
 /// name, even in one book, so a card is identified by its ``identifier`` rather than its ``uid``.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Card: Equatable, Hashable, Sendable {
