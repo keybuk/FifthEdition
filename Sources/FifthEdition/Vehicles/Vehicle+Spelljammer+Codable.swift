@@ -54,7 +54,7 @@ extension Vehicle.Spelljammer: Codable {
         paces = try container.decodeIfPresent([Movement: Vehicle.Pace].self, forKey: .paces) ?? [:]
         speeds = try container.decodeIfPresent(Speeds.self, forKey: .speeds)
         hull = try container.decodeIfPresent(Vehicle.Hull.self, forKey: .hull)
-        cost = try container.decodeIfPresent(Double.self, forKey: .cost).map(Item.Cost.copper)
+        cost = try container.decodeIfPresent(Double.self, forKey: .cost).map(Cost.copper)
         weapons = try container.decodeIfPresent([Vehicle.Station].self, forKey: .weapons) ?? []
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
         tokenCredit = try container.decodeIfPresent(String.self, forKey: .tokenCredit)

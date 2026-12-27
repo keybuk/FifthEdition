@@ -18,7 +18,7 @@ public extension Vehicle.Station.Cost {
     /// ```
     struct FormatStyle: Foundation.FormatStyle, Sendable {
         /// How to format the amount.
-        public var cost: Item.Cost.FormatStyle
+        public var cost: FifthEdition.Cost.FormatStyle
 
         /// The locale of the format style.
         public var locale: Locale
@@ -28,7 +28,7 @@ public extension Vehicle.Station.Cost {
         /// - Parameters:
         ///   - cost: How to format the amount.
         ///   - locale: The locale of the format style.
-        public init(cost: Item.Cost.FormatStyle = .itemCost(), locale: Locale = .autoupdatingCurrent) {
+        public init(cost: FifthEdition.Cost.FormatStyle = .cost(), locale: Locale = .autoupdatingCurrent) {
             self.cost = cost
             self.locale = locale
         }
@@ -96,7 +96,7 @@ public extension FormatStyle where Self == Vehicle.Station.Cost.FormatStyle {
     /// - Parameters:
     ///   - cost: How to format the amount.
     /// - Returns: Format style.
-    static func vehicleStationCost(cost: Item.Cost.FormatStyle = .itemCost()) -> Self {
+    static func vehicleStationCost(cost: FifthEdition.Cost.FormatStyle = .cost()) -> Self {
         Self(cost: cost)
     }
 }

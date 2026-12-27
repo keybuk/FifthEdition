@@ -1,5 +1,5 @@
 //
-//  Item+CostTests.swift
+//  CostTests.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 12/24/26.
@@ -9,7 +9,7 @@ import Foundation
 import Testing
 @testable import FifthEdition
 
-struct ItemCostCodableTests {
+struct CostCodableTests {
     @Test
     func `Cost in copper pieces`() throws {
         try testCodable(

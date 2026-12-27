@@ -156,6 +156,11 @@ public extension AttributeScopes {
             public static let name = "Condition"
         }
 
+        public enum CostAttribute: AttributedStringKey {
+            public typealias Value = Cost
+            public static let name = "Cost"
+        }
+
         public enum CreatureTypeAttribute: AttributedStringKey {
             public typealias Value = CreatureType
             public static let name = "CreatureType"
@@ -284,11 +289,6 @@ public extension AttributeScopes {
         public enum ItemClassificationAttribute: AttributedStringKey {
             public typealias Value = Item.Classification
             public static let name = "Item.Classification"
-        }
-
-        public enum ItemCostAttribute: AttributedStringKey {
-            public typealias Value = Item.Cost
-            public static let name = "Item.Cost"
         }
 
         public enum ItemDimensionsAttribute: AttributedStringKey {
@@ -604,6 +604,9 @@ public extension AttributeScopes {
         /// Attribute holding the ``Condition`` that the text was formatted from.
         public let condition: ConditionAttribute
 
+        /// Attribute holding the ``Cost`` that the text was formatted from.
+        public let cost: CostAttribute
+
         /// Attribute holding the ``CreatureType`` that the text was formatted from.
         public let creatureType: CreatureTypeAttribute
 
@@ -681,9 +684,6 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Item/Classification`` that the text was formatted from.
         public let itemClassification: ItemClassificationAttribute
-
-        /// Attribute holding the ``Item/Cost`` that the text was formatted from.
-        public let itemCost: ItemCostAttribute
 
         /// Attribute holding the ``Item/Dimensions`` that the text was formatted from.
         public let itemDimensions: ItemDimensionsAttribute

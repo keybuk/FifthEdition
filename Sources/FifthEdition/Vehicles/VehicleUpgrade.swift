@@ -53,7 +53,7 @@ public struct VehicleUpgrade: Equatable, Hashable, Sendable {
     public var types: Set<VehicleUpgradeType> = []
 
     /// What the upgrade costs.
-    public var cost: Item.Cost?
+    public var cost: Cost?
 
     // MARK: Entry
 

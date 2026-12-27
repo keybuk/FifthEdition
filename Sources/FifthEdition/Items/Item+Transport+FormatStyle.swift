@@ -124,20 +124,20 @@ private extension Item.Transport.FormatStyle {
     /// - Returns: The formatted parts.
     func parts(of value: Item.Transport) -> [AttributedString] {
         let number: IntegerFormatStyle<Int> = .number.locale(locale)
-        let costStyle: Item.Cost.FormatStyle = switch `case` {
-        case .uppercased: .itemCost(case: .uppercased)
-        case .lowercased: .itemCost(case: .lowercased)
+        let costStyle: Cost.FormatStyle = switch `case` {
+        case .uppercased: .cost(case: .uppercased)
+        case .lowercased: .cost(case: .lowercased)
         }
         return [
             value.speed.map { localized("Speed \($0.formatted(number)) ft.") },
             value.milesPerHour.map { localized("Speed \(fraction($0)) mph") },
             value.carryingCapacity.map { localized("Carrying Capacity \($0.formatted(number)) lb.") },
             value.travelCost.map { cost in
-                let cost = Item.Cost.copper(Double(cost)).formatted(costStyle.locale(locale))
+                let cost = Cost.copper(Double(cost)).formatted(costStyle.locale(locale))
                 return localized("\(cost) per mile per passenger")
             },
             value.shippingCost.map { cost in
-                let cost = Item.Cost.copper(Double(cost)).formatted(costStyle.locale(locale))
+                let cost = Cost.copper(Double(cost)).formatted(costStyle.locale(locale))
                 return localized("\(cost) per 100 pounds per mile")
             },
             value.crew.map { crew in

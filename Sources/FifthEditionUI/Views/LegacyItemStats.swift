@@ -51,7 +51,7 @@ public struct LegacyItemStats: View {
             ItemSummary(item: item, edition: .legacy)
 
             if let cost = item.cost {
-                Stat("Cost:", "\(cost, format: .itemCost(case: .lowercased), style: markupStyle, locale: locale)")
+                Stat("Cost:", "\(cost, format: .cost(case: .lowercased), style: markupStyle, locale: locale)")
             }
 
             if let weight = item.weight {
