@@ -1,0 +1,64 @@
+//
+//  Card+Codable.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/27/26.
+//
+
+extension Card: Codable {
+    enum CodingKeys: String, CodingKey {
+        case name
+        case alias
+        case source
+        case otherSources
+        case referenceSources
+        case reprintedAs
+        case set
+        case page
+        case srd
+        case srd52
+        case basicRules
+        case basicRules2024
+        case entries
+        case face
+        case back
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        name = try container.decode(String.self, forKey: .name)
+        alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
+        source = try container.decode(String.self, forKey: .source)
+        otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
+        referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
+        reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
+        set = try container.decode(String.self, forKey: .set)
+        page = try container.decodeIfPresent(Page.self, forKey: .page)
+        srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
+        srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
+        basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
+        basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
+        entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
+        face = try container.decodeImageIfPresent(forKey: .face)
+        back = try container.decodeImageIfPresent(forKey: .back)
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(!alias.isEmpty ? alias : nil, forKey: .alias)
+        try container.encode(source, forKey: .source)
+        try container.encodeIfPresent(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)
+        try container.encodeIfPresent(!referenceSources.isEmpty ? referenceSources : nil, forKey: .referenceSources)
+        try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
+        try container.encode(set, forKey: .set)
+        try container.encodeIfPresent(page, forKey: .page)
+        try container.encodeIfPresent(srd, forKey: .srd)
+        try container.encodeIfPresent(srd52, forKey: .srd52)
+        try container.encodeIfPresent(basicRules, forKey: .basicRules)
+        try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
+        try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
+        try container.encodeImageIfPresent(face, forKey: .face)
+        try container.encodeImageIfPresent(back, forKey: .back)
+    }
+}
