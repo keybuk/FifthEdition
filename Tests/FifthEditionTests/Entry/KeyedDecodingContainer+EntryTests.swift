@@ -59,3 +59,58 @@ struct KeyedDecodingContainerEntryTests {
         }
     }
 }
+
+struct KeyedDecodingContainerImageTests {
+    /// Value with an image that is written as an entry.
+    struct Container: Codable, Equatable {
+        enum CodingKeys: String, CodingKey {
+            case face
+        }
+
+        var face: Entry.Image?
+
+        init(face: Entry.Image?) {
+            self.face = face
+        }
+
+        init(from decoder: any Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            face = try container.decodeImageIfPresent(forKey: .face)
+        }
+
+        func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeImageIfPresent(face, forKey: .face)
+        }
+    }
+
+    @Test
+    func `Image`() throws {
+        try testCodable(
+            json: """
+            {
+                "face": {
+                    "type": "image",
+                    "href": {
+                        "type": "internal",
+                        "path": "decks/sun.webp"
+                    }
+                }
+            }
+            """,
+            value: Container(face: .init(href: .path("decks/sun.webp"))),
+        )
+    }
+
+    @Test
+    func `No image`() throws {
+        try testCodable(json: "{}", value: Container(face: nil))
+    }
+
+    @Test(arguments: ["{\"face\": \"Sun\"}", "{\"face\": {\"type\": \"hr\"}}"])
+    func `Entry that isn't an image is not valid`(json: String) {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Container.self, from: Data(json.utf8))
+        }
+    }
+}
