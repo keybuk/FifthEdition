@@ -21,6 +21,7 @@ extension BastionFacility: Codable {
         case type = "facilityType"
         case level
         case prerequisites = "prerequisite"
+        case spaces = "space"
         case orders
         case entries
         case hasFluff
@@ -45,6 +46,7 @@ extension BastionFacility: Codable {
         type = try container.decode(FacilityType.self, forKey: .type)
         level = try container.decodeIfPresent(Int.self, forKey: .level)
         prerequisites = try container.decodeIfPresent([Prerequisite].self, forKey: .prerequisites) ?? []
+        spaces = try container.decodeIfPresent(Set<Space>.self, forKey: .spaces) ?? []
         orders = try container.decodeIfPresent(Set<Order>.self, forKey: .orders) ?? []
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
@@ -67,6 +69,7 @@ extension BastionFacility: Codable {
         try container.encode(type, forKey: .type)
         try container.encodeIfPresent(level, forKey: .level)
         try container.encodeIfPresent(!prerequisites.isEmpty ? prerequisites : nil, forKey: .prerequisites)
+        try container.encodeIfPresent(!spaces.isEmpty ? spaces.sorted() : nil, forKey: .spaces)
         try container.encodeIfPresent(!orders.isEmpty ? orders.sorted() : nil, forKey: .orders)
         try container.encode(entries, forKey: .entries)
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)

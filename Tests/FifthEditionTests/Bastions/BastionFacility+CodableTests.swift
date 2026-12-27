@@ -62,6 +62,9 @@ struct BastionFacilityCodableTests {
                         ]
                     }
                 ],
+                "space": [
+                    "cramped"
+                ],
                 "orders": [
                     "harvest"
                 ],
@@ -87,6 +90,7 @@ struct BastionFacilityCodableTests {
                 type: .special,
                 level: 13,
                 prerequisites: [Prerequisite(spellcastingFocuses: [.druidic])],
+                spaces: [.cramped],
                 orders: [.harvest],
                 entries: ["This vault holds sacred objects."],
                 hasFluff: true,
