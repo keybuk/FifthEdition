@@ -59,6 +59,9 @@ public struct Psionic: Equatable, Hashable, Sendable {
     ///
     /// See <doc:Markup>.
     public var focus: String?
+
+    /// Ways to use the discipline.
+    public var modes: [Mode] = []
 }
 
 extension Psionic: PublishedContent {

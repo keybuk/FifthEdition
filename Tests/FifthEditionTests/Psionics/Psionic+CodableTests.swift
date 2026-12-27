@@ -34,6 +34,14 @@ struct PsionicCodableTests {
                 "type": "D",
                 "focus": "You don't need to eat, breathe, or sleep.",
                 "order": "Immortal",
+                "modes": [
+                    {
+                        "name": "Energy Immunity",
+                        "entries": [
+                            "You can grant immunity to fire."
+                        ]
+                    }
+                ],
                 "entries": [
                     "You can alter your body."
                 ]
@@ -47,6 +55,7 @@ struct PsionicCodableTests {
                 order: .immortal,
                 entries: ["You can alter your body."],
                 focus: "You don't need to eat, breathe, or sleep.",
+                modes: [Psionic.Mode(name: "Energy Immunity", entries: ["You can grant immunity to fire."])],
             ),
         )
     }
