@@ -21,7 +21,7 @@ public extension Card {
     /// Card.Identifier(string: "Sun|Deck of Many Things")      // The same
     /// ```
     @MemberwiseInit(.public)
-    struct Identifier: Sendable {
+    struct Identifier: Codable, Sendable {
         /// Name of the card.
         @Init(label: "_")
         public var name: String

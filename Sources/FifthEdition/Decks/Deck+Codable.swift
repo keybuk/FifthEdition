@@ -20,6 +20,7 @@ extension Deck: Codable {
         case basicRules2024
         case cards
         case entries
+        case spreads
         case back
         case hasCardArt
     }
@@ -39,6 +40,7 @@ extension Deck: Codable {
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         cards = try container.decode([CardReference].self, forKey: .cards)
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
+        spreads = try container.decodeIfPresent([Spread].self, forKey: .spreads) ?? []
         back = try container.decodeImageIfPresent(forKey: .back)
         hasCardArt = try container.decodeIfPresent(Bool.self, forKey: .hasCardArt) ?? false
     }
@@ -58,6 +60,7 @@ extension Deck: Codable {
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
         try container.encode(cards, forKey: .cards)
         try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
+        try container.encodeIfPresent(!spreads.isEmpty ? spreads : nil, forKey: .spreads)
         try container.encodeImageIfPresent(back, forKey: .back)
         try container.encodeIfPresent(hasCardArt ? true : nil, forKey: .hasCardArt)
     }

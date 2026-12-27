@@ -56,6 +56,9 @@ public struct Deck: Equatable, Hashable, Sendable {
     /// A card that is in the deck more than once may be repeated, or have a ``CardReference/count``.
     public var cards: [CardReference]
 
+    /// Ways to lay out the cards of the deck.
+    public var spreads: [Spread] = []
+
     // MARK: Entry
 
     /// Description of the deck.
