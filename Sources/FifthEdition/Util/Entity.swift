@@ -28,6 +28,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Base item, such as a weapon or armor, that magic variants apply to.
     @Option("baseitem") public static var baseItem: Self
 
+    /// Bastion facility.
+    @Option("facility") public static var bastionFacility: Self
+
     /// Book.
     public static var book: Self
 
@@ -90,9 +93,6 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
 
     /// Shape of an encounter.
     public static var encounterShape: Self
-
-    /// Bastion facility.
-    public static var facility: Self
 
     /// Feat.
     public static var feat: Self
