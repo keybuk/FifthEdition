@@ -136,6 +136,16 @@ public extension AttributeScopes {
             public static let name = "ArmorClass"
         }
 
+        public enum BastionFacilityOrderAttribute: AttributedStringKey {
+            public typealias Value = BastionFacility.Order
+            public static let name = "BastionFacility.Order"
+        }
+
+        public enum BastionFacilitySpaceAttribute: AttributedStringKey {
+            public typealias Value = BastionFacility.Space
+            public static let name = "BastionFacility.Space"
+        }
+
         public enum ChallengeRatingAttribute: AttributedStringKey {
             public typealias Value = ChallengeRating
             public static let name = "ChallengeRating"
@@ -591,6 +601,12 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``ArmorClass`` that the text was formatted from.
         public let armorClass: ArmorClassAttribute
+
+        /// Attribute holding the ``BastionFacility/Order`` that the text was formatted from.
+        public let bastionFacilityOrder: BastionFacilityOrderAttribute
+
+        /// Attribute holding the ``BastionFacility/Space`` that the text was formatted from.
+        public let bastionFacilitySpace: BastionFacilitySpaceAttribute
 
         /// Attribute holding the ``ChallengeRating`` that the text was formatted from.
         public let challengeRating: ChallengeRatingAttribute

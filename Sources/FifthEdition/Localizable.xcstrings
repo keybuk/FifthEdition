@@ -56,6 +56,17 @@
         }
       }
     },
+    "%@ (%@ squares, %@, %@ days)" : {
+      "comment" : "Size of a basic facility of a bastion, with what it takes to add one. The first argument is the name of the size, such as Roomy, the second is the number of squares it covers, the third is the cost, such as “500 GP”, and the fourth is how many days it takes.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@ squares, %3$@, %4$@ days)"
+          }
+        }
+      }
+    },
     "%@ (%@ threat)" : {
       "comment" : "How dangerous a trap or hazard is, as in 2014 books. The first argument is the kind of danger, such as Simple trap, and the second is how serious the threat is.",
       "localizations" : {
