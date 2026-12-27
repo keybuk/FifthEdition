@@ -13,6 +13,7 @@ extension Psionic: Codable {
         case type
         case focus
         case order
+        case modes
         case entries
         // TODO: _copy.
         // TODO: brew foundrySystem, foundryActivities, foundryFlags, foundryEffects, foundryImg, foundryAdvice.
@@ -27,6 +28,7 @@ extension Psionic: Codable {
         type = try container.decode(PsionicType.self, forKey: .type, configuration: .tag)
         focus = try container.decodeIfPresent(String.self, forKey: .focus)
         order = try container.decodeIfPresent(Order.self, forKey: .order)
+        modes = try container.decodeIfPresent([Mode].self, forKey: .modes) ?? []
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
     }
 
@@ -38,6 +40,7 @@ extension Psionic: Codable {
         try container.encode(type, forKey: .type, configuration: .tag)
         try container.encodeIfPresent(focus, forKey: .focus)
         try container.encodeIfPresent(order, forKey: .order)
+        try container.encodeIfPresent(!modes.isEmpty ? modes : nil, forKey: .modes)
         try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
     }
 }
