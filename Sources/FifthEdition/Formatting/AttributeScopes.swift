@@ -151,6 +151,16 @@ public extension AttributeScopes {
             public static let name = "BastionFacility.Space"
         }
 
+        public enum CardSuitAttribute: AttributedStringKey {
+            public typealias Value = Card.Suit
+            public static let name = "Card.Suit"
+        }
+
+        public enum CardValueAttribute: AttributedStringKey {
+            public typealias Value = Card.Value
+            public static let name = "Card.Value"
+        }
+
         public enum ChallengeRatingAttribute: AttributedStringKey {
             public typealias Value = ChallengeRating
             public static let name = "ChallengeRating"
@@ -615,6 +625,12 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``BastionFacility/Space`` that the text was formatted from.
         public let bastionFacilitySpace: BastionFacilitySpaceAttribute
+
+        /// Attribute holding the ``Card/Suit`` that the text was formatted from.
+        public let cardSuit: CardSuitAttribute
+
+        /// Attribute holding the ``Card/Value`` that the text was formatted from.
+        public let cardValue: CardValueAttribute
 
         /// Attribute holding the ``ChallengeRating`` that the text was formatted from.
         public let challengeRating: ChallengeRatingAttribute
