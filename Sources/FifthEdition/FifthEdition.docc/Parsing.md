@@ -133,6 +133,7 @@ These containers have copies:
 | ``Items`` | ``Items/DecodingConfiguration``, for items and groups of items |
 | ``LegendaryGroups`` | ``CopyDecodingConfiguration`` of ``LegendaryGroup`` |
 | ``MagicVariants`` | ``CopyDecodingConfiguration`` of ``MagicVariant`` |
+| ``Psionics`` | ``CopyDecodingConfiguration`` of ``Psionic`` |
 | ``Spells`` | ``CopyDecodingConfiguration`` of ``Spell`` |
 | ``Taxonomy`` | ``Taxonomy/DecodingConfiguration``, for species and subspecies |
 

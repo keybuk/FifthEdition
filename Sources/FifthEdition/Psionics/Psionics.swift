@@ -20,13 +20,23 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = Psionics.location {
 ///     let psionicsData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let psionics = try decoder.decode(Psionics.self, from: psionicsData)
+///     let psionics = try decoder.decode(
+///         Psionics.self,
+///         from: psionicsData,
+///         configuration: Psionics.emptyConfiguration,
+///     )
 ///
 ///     // ...
 /// }
 /// ```
+///
+/// ## Copies
+/// A psionic may be a ``Copy`` of another, its parent. Decoding with a ``CopyDecodingConfiguration`` resolves every
+/// copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. Nothing in
+/// the 5etools data is a copy, so an empty configuration is enough. Decoding without one leaves out any copy whose
+/// parent is not in the file. See <doc:Parsing#Resolving-Copies> for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Psionics: Codable, Equatable, Hashable, Sendable {
+public struct Psionics: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/psionics.json"
 
@@ -45,4 +55,18 @@ extension Psionics: ContentContainer {
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)
+}
+
+extension Psionics: CopyableContentContainer {
+    /// Configuration that holds no parents or templates.
+    public static let emptyConfiguration = CopyDecodingConfiguration<Psionic>()
+
+    /// Adds the content of the container, including versions, to the parents that a configuration holds.
+    ///
+    /// The configuration keeps any parent that it already holds with the same identity.
+    ///
+    /// - Parameter configuration: Configuration to add to.
+    public func addParents(to configuration: inout CopyDecodingConfiguration<Psionic>) {
+        configuration.addParents(psionics)
+    }
 }
