@@ -694,7 +694,7 @@ struct MarkupTextTests {
         ("cult", .cult),
         ("deck", .deck),
         ("disease", .disease),
-        ("facility", .facility),
+        ("facility", .bastionFacility),
         ("feat", .feat),
         ("hazard", .hazard),
         ("item", .item),
