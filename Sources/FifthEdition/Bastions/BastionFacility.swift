@@ -67,6 +67,9 @@ public struct BastionFacility: Equatable, Hashable, Sendable {
     /// Sizes that the facility can be.
     public var spaces: Set<Space> = []
 
+    /// Hirelings who work in the facility, with a count for each size when it depends on the size.
+    public var hirelings: Set<HirelingCount> = []
+
     /// Orders that a character can give to the hirelings of the facility.
     public var orders: Set<Order> = []
 
