@@ -93,6 +93,7 @@ struct DataTests {
     /// Containers that hold copies, and need no templates to resolve them.
     static let copyableContainers: [any CopyableContentContainer.Type] = [
         Backgrounds.self,
+        BastionFacilities.self,
         Deities.self,
         Feats.self,
         Items.self,

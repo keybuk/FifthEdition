@@ -6,7 +6,7 @@
 //
 
 extension BastionFacility: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case alias
         case source
@@ -28,10 +28,20 @@ extension BastionFacility: Codable {
         case hasFluff
         case hasFluffImages
         // TODO: brew fluff.
-        // TODO: _copy.
+        case copy = "_copy"
     }
 
     public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, startingFrom: nil)
+    }
+
+    /// Decodes what a facility writes for itself.
+    /// - Parameters:
+    ///   - decoder: Decoder for the facility.
+    ///   - parent: Facility that a copy starts from, or `nil` when the facility is not a copy. The copy takes the type,
+    ///     which every facility must have, from it.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom parent: Self?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
@@ -44,7 +54,9 @@ extension BastionFacility: Codable {
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
-        type = try container.decode(FacilityType.self, forKey: .type)
+        type = try container.decodeIfPresent(FacilityType.self, forKey: .type)
+            ?? parent?.type
+            ?? container.decode(FacilityType.self, forKey: .type)
         level = try container.decodeIfPresent(Int.self, forKey: .level)
         prerequisites = try container.decodeIfPresent([Prerequisite].self, forKey: .prerequisites) ?? []
         spaces = try container.decodeIfPresent(Set<Space>.self, forKey: .spaces) ?? []
