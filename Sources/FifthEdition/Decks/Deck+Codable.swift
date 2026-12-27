@@ -6,7 +6,7 @@
 //
 
 extension Deck: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case alias
         case source
@@ -23,9 +23,20 @@ extension Deck: Codable {
         case spreads
         case back
         case hasCardArt
+        case copy = "_copy"
     }
 
     public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, startingFrom: nil)
+    }
+
+    /// Decodes what a deck writes for itself.
+    /// - Parameters:
+    ///   - decoder: Decoder for the deck.
+    ///   - parent: Deck that a copy starts from, or `nil` when the deck is not a copy. The copy takes the cards, which
+    ///     every deck must have, from it.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom parent: Self?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
@@ -38,7 +49,9 @@ extension Deck: Codable {
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
-        cards = try container.decode([CardReference].self, forKey: .cards)
+        cards = try container.decodeIfPresent([CardReference].self, forKey: .cards)
+            ?? parent?.cards
+            ?? container.decode([CardReference].self, forKey: .cards)
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
         spreads = try container.decodeIfPresent([Spread].self, forKey: .spreads) ?? []
         back = try container.decodeImageIfPresent(forKey: .back)

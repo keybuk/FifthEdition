@@ -84,6 +84,18 @@ struct CopyableContentContainerTests {
     }
 
     @Test
+    func `Adding parents of decks and cards keeps them apart`() {
+        let deck = Deck(name: "Sun", source: "HB", cards: ["Sun|Sun|HB"])
+        let card = Card(name: "Sun", source: "HB", set: "Sun")
+        let tarot = Card(name: "Sun", source: "HB", set: "Tarot Deck")
+
+        var configuration = Decks.emptyConfiguration
+        Decks(decks: [deck], cards: [card, tarot]).addParents(to: &configuration)
+        #expect(configuration.decks.parents == [deck.uid: deck])
+        #expect(configuration.cards.parents == [card.identifier: card, tarot.identifier: tarot])
+    }
+
+    @Test
     func `Adding parents of a taxonomy keeps species and subspecies apart`() {
         let species = Species(name: "Elf", source: "PHB")
         let subspecies = Subspecies(name: "High", species: "Elf|PHB", source: "PHB")

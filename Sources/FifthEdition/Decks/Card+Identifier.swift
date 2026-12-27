@@ -84,3 +84,10 @@ extension Card.Identifier: Hashable {
         hasher.combine(string.lowercased())
     }
 }
+
+extension Card.Identifier: ContentIdentifier {
+    /// Name and source that are part of the identifier.
+    public var uid: UID {
+        UID(name, source: source)
+    }
+}

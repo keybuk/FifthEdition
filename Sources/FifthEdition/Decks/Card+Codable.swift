@@ -6,7 +6,7 @@
 //
 
 extension Card: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case alias
         case source
@@ -25,9 +25,20 @@ extension Card: Codable {
         case suit
         case value
         case valueName
+        case copy = "_copy"
     }
 
     public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, startingFrom: nil)
+    }
+
+    /// Decodes what a card writes for itself.
+    /// - Parameters:
+    ///   - decoder: Decoder for the card.
+    ///   - parent: Card that a copy starts from, or `nil` when the card is not a copy. The copy takes the set, which
+    ///     every card must have, and the number of a value that it only names, from it.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom parent: Self?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
@@ -35,7 +46,9 @@ extension Card: Codable {
         otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
-        set = try container.decode(String.self, forKey: .set)
+        set = try container.decodeIfPresent(String.self, forKey: .set)
+            ?? parent?.set
+            ?? container.decode(String.self, forKey: .set)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
@@ -49,6 +62,8 @@ extension Card: Codable {
         // {"value": 1, "valueName": "Ace"}
         let valueName = try container.decodeIfPresent(String.self, forKey: .valueName)
         if let number = try container.decodeIfPresent(Int.self, forKey: .value) {
+            value = Value(number, name: valueName)
+        } else if let valueName, let number = parent?.value?.number {
             value = Value(number, name: valueName)
         } else if valueName != nil {
             throw DecodingError.dataCorruptedError(

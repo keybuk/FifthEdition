@@ -10,6 +10,10 @@ import MemberwiseInit
 /// Deck of cards.
 ///
 /// The deck holds a ``CardReference`` for each card, in order, rather than the ``Card`` itself.
+///
+/// ## Parsing
+/// The collection of decks in the 5etools data is obtained by parsing ``Decks`` and iterating the ``Decks/decks``
+/// collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Deck: Equatable, Hashable, Sendable {
     // MARK: Name
@@ -48,6 +52,12 @@ public struct Deck: Equatable, Hashable, Sendable {
 
     /// Where the deck is reprinted.
     public var reprintedAs: Set<Reprint> = []
+
+    /// Deck that this is a copy of.
+    ///
+    /// Set when the deck is decoded as a ``Copy`` of its parent. It isn't encoded, because every property that was
+    /// taken from the parent is.
+    public var copyOf: UID?
 
     // MARK: Stats
 
