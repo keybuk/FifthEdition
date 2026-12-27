@@ -65,6 +65,11 @@ struct BastionFacilityCodableTests {
                 "space": [
                     "cramped"
                 ],
+                "hirelings": [
+                    {
+                        "exact": 1
+                    }
+                ],
                 "orders": [
                     "harvest"
                 ],
@@ -91,6 +96,7 @@ struct BastionFacilityCodableTests {
                 level: 13,
                 prerequisites: [Prerequisite(spellcastingFocuses: [.druidic])],
                 spaces: [.cramped],
+                hirelings: [.init(.exact(1))],
                 orders: [.harvest],
                 entries: ["This vault holds sacred objects."],
                 hasFluff: true,
