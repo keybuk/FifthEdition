@@ -381,6 +381,9 @@
     "%@ Property" : {
       "comment" : "A prerequisite of an item having properties. The argument is a list of properties."
     },
+    "%@ psi" : {
+      "comment" : "Cost of a mode of a psionic discipline, in psi points. The argument is the formatted number, or range of numbers."
+    },
     "%@ Saving Throw:" : {
       "comment" : "Label at the start of an effect that forces a saving throw, from {@actSave} markup. The argument is the name of the ability, or its abbreviation when the ability isn't known."
     },
@@ -817,6 +820,26 @@
           }
         }
       }
+    },
+    "conc., %@ %@." : {
+      "comment" : "How long a character can concentrate on a mode of a psionic discipline, abbreviated, in a unit from homebrew. The first argument is the formatted number, and the second is the unit.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "conc., %1$@ %2$@."
+          }
+        }
+      }
+    },
+    "conc., %@ hr." : {
+      "comment" : "How many hours a character can concentrate on a mode of a psionic discipline, abbreviated. The argument is the formatted number."
+    },
+    "conc., %@ min." : {
+      "comment" : "How many minutes a character can concentrate on a mode of a psionic discipline, abbreviated. The argument is the formatted number."
+    },
+    "conc., %@ rnd." : {
+      "comment" : "How many rounds a character can concentrate on a mode of a psionic discipline, abbreviated. The argument is the formatted number."
     },
     "Concentration" : {
       "comment" : "Duration of an effect that lasts as long as concentration is maintained."
