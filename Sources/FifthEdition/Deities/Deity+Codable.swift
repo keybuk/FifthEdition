@@ -77,19 +77,7 @@ extension Deity: Codable {
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         additionalSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .additionalSources) ?? []
         alternateNames = try container.decodeIfPresent([String].self, forKey: .alternateNames) ?? []
-
-        // The picture is written as an entry: {"type": "image", "href": {...}}
-        if let entry = try container.decodeIfPresent(Entry.self, forKey: .symbolImage) {
-            guard case let .image(image) = entry else {
-                throw DecodingError.dataCorruptedError(
-                    forKey: .symbolImage,
-                    in: container,
-                    debugDescription: "Symbol is not an image",
-                )
-            }
-            symbolImage = image
-        }
-
+        symbolImage = try container.decodeImageIfPresent(forKey: .symbolImage)
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
@@ -133,9 +121,7 @@ extension Deity: Codable {
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(!additionalSources.isEmpty ? additionalSources : nil, forKey: .additionalSources)
         try container.encodeIfPresent(!alternateNames.isEmpty ? alternateNames : nil, forKey: .alternateNames)
-        if let symbolImage {
-            try container.encode(Entry.image(symbolImage), forKey: .symbolImage)
-        }
+        try container.encodeImageIfPresent(symbolImage, forKey: .symbolImage)
         try container.encodeIfPresent(srd, forKey: .srd)
         try container.encodeIfPresent(srd52, forKey: .srd52)
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
