@@ -64,6 +64,7 @@ struct DataTests {
         Adventures.self,
         Backgrounds.self,
         BaseItems.self,
+        BastionFacilities.self,
         Bestiary.self,
         Books.self,
         CharacterOptions.self,
@@ -932,6 +933,25 @@ struct DataTests {
             in: "psionic",
             at: directory.appending(path: Psionics.jsonPath),
             for: Psionic.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode bastion facilities`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: BastionFacilities.jsonPath)
+        let facilities = try Self.decode(BastionFacilities.self, at: url)
+        #expect(!facilities.facilities.isEmpty)
+    }
+
+    @Test
+    func `Bastion facility keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "facility",
+            at: directory.appending(path: BastionFacilities.jsonPath),
+            for: BastionFacility.CodingKeys.self,
         )
         #expect(unknownKeys == [])
     }
