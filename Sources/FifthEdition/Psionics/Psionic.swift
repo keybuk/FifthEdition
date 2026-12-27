@@ -12,6 +12,10 @@ import RawRepresentableOptions
 ///
 /// A discipline gives a character a psychic focus, and a number of modes that they spend psi points to use. A talent
 /// is a minor power that costs nothing.
+///
+/// ## Parsing
+/// The collection of psionics in the 5etools data is obtained by parsing ``Psionics`` and iterating the
+/// ``Psionics/psionics`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Psionic: Equatable, Hashable, Sendable {
     // MARK: Name

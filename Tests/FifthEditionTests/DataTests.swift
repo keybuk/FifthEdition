@@ -78,6 +78,7 @@ struct DataTests {
         MagicVariants.self,
         Objects.self,
         OptionalFeatures.self,
+        Psionics.self,
         Rules.self,
         Senses.self,
         Skills.self,
@@ -912,6 +913,25 @@ struct DataTests {
             in: "optionalfeature",
             at: directory.appending(path: OptionalFeatures.jsonPath),
             for: OptionalFeature.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode psionics`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Psionics.jsonPath)
+        let psionics = try Self.decode(Psionics.self, at: url)
+        #expect(!psionics.psionics.isEmpty)
+    }
+
+    @Test
+    func `Psionic keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "psionic",
+            at: directory.appending(path: Psionics.jsonPath),
+            for: Psionic.CodingKeys.self,
         )
         #expect(unknownKeys == [])
     }
