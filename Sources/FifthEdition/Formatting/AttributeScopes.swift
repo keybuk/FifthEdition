@@ -126,6 +126,11 @@ public extension AttributeScopes {
             public static let name = "ActivationTime"
         }
 
+        public enum AdventureLevelAttribute: AttributedStringKey {
+            public typealias Value = Adventure.Level
+            public static let name = "Adventure.Level"
+        }
+
         public enum AlignmentAttribute: AttributedStringKey {
             public typealias Value = Alignment
             public static let name = "Alignment"
@@ -640,6 +645,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``ActivationTime`` that the text was formatted from.
         public let activationTime: ActivationTimeAttribute
+
+        /// Attribute holding the ``Adventure/Level`` that the text was formatted from.
+        public let adventureLevel: AdventureLevelAttribute
 
         /// Attribute holding the ``Alignment`` that the text was formatted from.
         public let alignment: AlignmentAttribute

@@ -599,7 +599,7 @@
       "comment" : "A distance in yards placed before the shape it measures, such as a cone. The argument is the formatted number of yards."
     },
     "%@–%@" : {
-      "comment" : "A range of numbers, such as the dice roll results in a cell of a table, the cost of a feature, or how many hirelings work in a facility. The arguments are the lowest and highest numbers of the range, formatted as numbers.",
+      "comment" : "A range of numbers, such as the dice roll results in a cell of a table, the cost of a feature, how many hirelings work in a facility, or the levels of the characters that an adventure is for. The arguments are the lowest and highest numbers of the range, formatted as numbers.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1157,7 +1157,7 @@
       "comment" : "The level of a spell, in lowercase. The argument is the formatted number of the level."
     },
     "Level %@" : {
-      "comment" : "The level of a spell, capitalized, or the heading of a level of a dungeon in an adventure. The argument is the formatted number of the level."
+      "comment" : "The level of a spell, capitalized, the level of the characters that an adventure is for, or the heading of a level of a dungeon in an adventure. The argument is the formatted number of the level."
     },
     "level %@–%@" : {
       "comment" : "Range of levels of the characters that a trap or hazard is a threat to, as in 2014 books. The arguments are the lowest and the highest.",
@@ -1174,7 +1174,7 @@
       "comment" : "The lowest level that a prerequisite needs. The argument is the formatted number of the level."
     },
     "Levels %@–%@" : {
-      "comment" : "Range of levels of the characters that a trap or hazard is a threat to, as in 2024 books. The arguments are the lowest and the highest.",
+      "comment" : "Range of levels of the characters that an adventure is for, or that a trap or hazard is a threat to, as in 2024 books. The arguments are the lowest and the highest.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
