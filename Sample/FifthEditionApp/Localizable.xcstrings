@@ -100,6 +100,9 @@
     "Psionics" : {
       "comment" : "Title of the list of psionics, shown in the sidebar."
     },
+    "Recipes" : {
+      "comment" : "Title of the list of recipes, shown in the sidebar."
+    },
     "Rewards" : {
       "comment" : "Title of the list of rewards, shown in the sidebar."
     },

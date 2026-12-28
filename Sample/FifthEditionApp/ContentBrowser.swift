@@ -50,6 +50,7 @@ struct ContentBrowser: View {
         .skills,
         .spells,
         .psionics,
+        .recipes,
         .tables,
     ]
 
@@ -163,6 +164,8 @@ struct ContentBrowser: View {
             }
         case .content(.psionics):
             ContentList(groups: library.psionics, selection: $navigation.selection[.psionics]) { ContentRow($0) }
+        case .content(.recipes):
+            ContentList(groups: library.recipes, selection: $navigation.selection[.recipes]) { ContentRow($0) }
         case .content(.rewards):
             ContentList(groups: library.rewards, selection: $navigation.selection[.rewards]) { ContentRow($0) }
         case .content(.rules):
@@ -290,6 +293,8 @@ struct ContentBrowser: View {
             }
         case .psionics:
             ContentDetail(groups: library.psionics, selection: location?.identity) { PsionicDetail(psionic: $0) }
+        case .recipes:
+            ContentDetail(groups: library.recipes, selection: location?.identity) { RecipeDetail(recipe: $0) }
         case .rewards:
             ContentDetail(groups: library.rewards, selection: location?.identity) { RewardDetail(reward: $0) }
         case .rules:

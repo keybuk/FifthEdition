@@ -67,6 +67,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Psionics.
     case psionics
 
+    /// Recipes.
+    case recipes
+
     /// Rewards.
     case rewards
 

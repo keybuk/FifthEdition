@@ -42,6 +42,7 @@ struct ReferencedContentDetail: View {
         case let .object(object): ObjectDetail(object: object)
         case let .optionalFeature(feature): OptionalFeatureDetail(feature: feature)
         case let .psionic(psionic): PsionicDetail(psionic: psionic)
+        case let .recipe(recipe): RecipeDetail(recipe: recipe)
         case let .reward(reward): RewardDetail(reward: reward)
         case let .rule(rule): RulesDetail(RulesEntry(rule))
         case let .sense(rules): RulesDetail(RulesEntry(rules))

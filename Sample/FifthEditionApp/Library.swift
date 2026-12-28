@@ -79,6 +79,9 @@ final class Library {
     /// Psionics, grouped by source.
     private(set) var psionics: [SourceGroup<Psionic>] = []
 
+    /// Recipes, grouped by source.
+    private(set) var recipes: [SourceGroup<Recipe>] = []
+
     /// Rewards, grouped by source.
     private(set) var rewards: [SourceGroup<Reward>] = []
 
@@ -134,6 +137,7 @@ final class Library {
             && objects.isEmpty
             && optionalFeatures.isEmpty
             && psionics.isEmpty
+            && recipes.isEmpty
             && rewards.isEmpty
             && rules.isEmpty
             && senses.isEmpty
@@ -170,6 +174,7 @@ final class Library {
             objects.map(\.source),
             optionalFeatures.map(\.source),
             psionics.map(\.source),
+            recipes.map(\.source),
             rewards.map(\.source),
             rules.map(\.source),
             senses.map(\.source),
@@ -350,6 +355,12 @@ final class Library {
             else { return nil }
             return .species(species)
 
+        // {@recipe braised lamb|HF}
+        case .recipe:
+            guard let recipe = recipes.lazy.flatMap(\.contents).first(named: name, source: source ?? "HF")
+            else { return nil }
+            return .recipe(recipe)
+
         // {@reward blessing of health|DMG}
         case .reward:
             guard let reward = rewards.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
@@ -441,6 +452,7 @@ final class Library {
             objects.searchResults(for: searchText, kind: .objects),
             optionalFeatures.searchResults(for: searchText, kind: .optionalFeatures),
             psionics.searchResults(for: searchText, kind: .psionics),
+            recipes.searchResults(for: searchText, kind: .recipes),
             rewards.searchResults(for: searchText, kind: .rewards),
             rules.searchResults(for: searchText, kind: .rules),
             senses.searchResults(for: searchText, kind: .senses),
@@ -497,6 +509,7 @@ final class Library {
         async let objects = loadedContent.groups(of: Object.self)
         async let optionalFeatures = loadedContent.groups(of: OptionalFeature.self)
         async let psionics = loadedContent.groups(of: Psionic.self)
+        async let recipes = loadedContent.groups(of: Recipe.self)
         async let rewards = loadedContent.groups(of: Reward.self)
         async let rules = loadedContent.groups(of: Rule.self)
         async let senses = loadedContent.groups(of: Sense.Rules.self)
@@ -532,6 +545,7 @@ final class Library {
             objects,
             optionalFeatures,
             psionics,
+            recipes,
             rewards,
             rules,
             senses,
@@ -566,6 +580,7 @@ final class Library {
             self.objects,
             self.optionalFeatures,
             self.psionics,
+            self.recipes,
             self.rewards,
             self.rules,
             self.senses,

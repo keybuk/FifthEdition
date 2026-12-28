@@ -124,6 +124,7 @@ final class Navigation {
                 identity: optionalFeature.identity,
             )
         case let .psionic(psionic): WindowLocation(kind: .psionics, identity: psionic.identity)
+        case let .recipe(recipe): WindowLocation(kind: .recipes, identity: recipe.identity)
         case let .reward(reward): WindowLocation(kind: .rewards, identity: reward.identity)
         case let .rule(rule): WindowLocation(kind: .rules, identity: rule.identity)
         case let .sense(rules): WindowLocation(kind: .senses, identity: rules.identity)
