@@ -21,8 +21,31 @@ public extension UID {
     /// // "Shove Aside"
     /// ```
     struct FormatStyle: Foundation.FormatStyle, Sendable {
+        /// How to capitalize the formatted value.
+        ///
+        /// For example:
+        /// ```swift
+        /// UID("arcane study", source: "XDMG")
+        ///     .formatted(.uid(.bastionFacility, case: .capitalized))
+        /// // "Arcane Study"
+        ///
+        /// UID("arcane study", source: "XDMG")
+        ///     .formatted(.uid(.bastionFacility, case: .unmarked))
+        /// // "arcane study"
+        /// ```
+        public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Capitalize each word but the short ones such as "of", as in a list of facilities to read about.
+            case capitalized
+
+            /// Leave the name as it is in the identifier, as in a list of actions to read about.
+            case unmarked
+        }
+
         /// Kind of content that is identified.
         public var entity: Entity
+
+        /// How to capitalize the formatted value.
+        public var `case`: Case
 
         /// The locale of the format style.
         public var locale: Locale
@@ -31,9 +54,11 @@ public extension UID {
         ///
         /// - Parameters:
         ///   - entity: Kind of content that is identified.
+        ///   - case: How to capitalize the formatted value.
         ///   - locale: The locale of the format style.
-        public init(entity: Entity, locale: Locale = .autoupdatingCurrent) {
+        public init(entity: Entity, case: Case = .unmarked, locale: Locale = .autoupdatingCurrent) {
             self.entity = entity
+            self.case = `case`
             self.locale = locale
         }
 
@@ -59,7 +84,11 @@ public extension UID.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: UID) -> AttributedString {
-            var attributed = AttributedString(value.name)
+            // Capitalization of English game term not localized.
+            var attributed = switch style.case {
+            case .capitalized: AttributedString(value.name).titleCased
+            case .unmarked: AttributedString(value.name)
+            }
             attributed.reference = .content(style.entity, name: value.name, source: value.source)
             return attributed
         }
@@ -88,9 +117,10 @@ public extension FormatStyle where Self == UID.FormatStyle {
     ///
     /// - Parameters:
     ///   - entity: Kind of content that is identified.
+    ///   - case: How to capitalize the formatted value.
     /// - Returns: Format style.
-    static func uid(_ entity: Entity) -> Self {
-        Self(entity: entity)
+    static func uid(_ entity: Entity, case: Self.Case = .unmarked) -> Self {
+        Self(entity: entity, case: `case`)
     }
 }
 
@@ -164,8 +194,11 @@ public extension FormatStyle {
     ///
     /// - Parameters:
     ///   - entity: Kind of content that is identified.
+    ///   - case: How to capitalize the formatted values.
     /// - Returns: Format style.
-    static func uids<Base>(_ entity: Entity) -> Self where Self == UID.ListFormatStyle<Base> {
-        Self(memberStyle: UID.FormatStyle(entity: entity))
+    static func uids<Base>(_ entity: Entity, case: UID.FormatStyle.Case = .unmarked) -> Self
+        where Self == UID.ListFormatStyle<Base>
+    {
+        Self(memberStyle: UID.FormatStyle(entity: entity, case: `case`))
     }
 }
