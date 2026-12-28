@@ -14,7 +14,8 @@ import SwiftUI
 /// variant does, and is headed by the title alone when the block has no name. The entries of the block are displayed
 /// at ``EntryDepth/inline``.
 ///
-/// The style of the block applies to both its heading and its entries.
+/// The style of the block applies to both its heading and its entries, and that of a comic has the entries beside
+/// pictures of who says them.
 ///
 /// A box has a rule along its top and bottom edges, or along the edges it is given, as a box of text to be read aloud
 /// has along all of them.
@@ -56,7 +57,11 @@ struct EntryInset: View {
                     .foregroundStyle(.tint)
             }
 
-            EntryView(block.entries)
+            if block.style == .comicSpeaker {
+                EntryComic(block.entries)
+            } else {
+                EntryView(block.entries)
+            }
         }
         .entriesStyle(block.style)
         .entryDepth(.inline)

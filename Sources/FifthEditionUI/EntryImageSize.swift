@@ -12,8 +12,11 @@ import FifthEdition
 ///
 /// A picture is displayed at its actual size, with each pixel as a point, unless that is larger than the space it has
 /// or the maximum size of the image, when it is made smaller in proportion. The symbol of a deity is always given the
-/// same small space.
+/// same small space, and the speaker of a comic is small enough to leave room for their speech.
 struct EntryImageSize: Equatable, Sendable {
+    /// Largest width of the speaker of a comic.
+    private static let speakerWidth: CGFloat = 160
+
     /// Width and height of the space for the symbol of a deity.
     private static let symbolLength: CGFloat = 120
 
@@ -36,6 +39,8 @@ struct EntryImageSize: Equatable, Sendable {
         isFixed = image.style == .deitySymbol
         maximumSize = if isFixed {
             CGSize(width: Self.symbolLength, height: Self.symbolLength)
+        } else if image.speakerEdge != nil {
+            CGSize(width: min(width ?? .infinity, Self.speakerWidth), height: height ?? .infinity)
         } else {
             CGSize(
                 width: min(width ?? .infinity, Self.length(image.maxWidth, units: image.maxWidthUnits) ?? .infinity),
