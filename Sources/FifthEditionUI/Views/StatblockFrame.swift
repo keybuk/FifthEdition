@@ -14,8 +14,11 @@ import SwiftUI
 ///
 /// The border has a neutral color, since the content may use a different ``tint(_:)`` from the text around it.
 struct StatblockFrame<Content: View>: View {
-    /// Whether the content of a collapsible statblock is displayed.
-    @State private var isExpanded = false
+    /// Titles of the statblocks that have been opened, when the surrounding view keeps track of them.
+    @Environment(\.expandedStatblocks) private var expandedStatblocks
+
+    /// Whether the content is displayed, when the surrounding view doesn't keep track of it.
+    @State private var _isExpanded = false
 
     /// Content of the statblock.
     private let content: () -> Content
@@ -25,6 +28,11 @@ struct StatblockFrame<Content: View>: View {
 
     /// Whether the statblock has a button that displays or hides its content.
     private let isCollapsible: Bool
+
+    /// Whether the content of a collapsible statblock is displayed.
+    private var isExpanded: Bool {
+        expandedStatblocks?.wrappedValue.contains(title) ?? _isExpanded
+    }
 
     /// Style of the statblock, or `nil` when it has none.
     private let style: Entry.Statblock.Style?
@@ -79,7 +87,7 @@ struct StatblockFrame<Content: View>: View {
     /// Button with the title of the statblock, which displays or hides its content.
     private var disclosureButton: some View {
         Button {
-            isExpanded.toggle()
+            toggle()
         } label: {
             HStack(alignment: .firstTextBaseline) {
                 // The title is not a link here, since a tap on it is for the button.
@@ -95,6 +103,15 @@ struct StatblockFrame<Content: View>: View {
         }
         .buttonStyle(.plain)
         .accessibilityValue(isExpanded ? Text("Expanded", bundle: .module) : Text("Collapsed", bundle: .module))
+    }
+
+    /// Displays the content if it is hidden, and hides it if it is displayed.
+    private func toggle() {
+        if let expandedStatblocks {
+            expandedStatblocks.wrappedValue.formSymmetricDifference([title])
+        } else {
+            _isExpanded.toggle()
+        }
     }
 }
 

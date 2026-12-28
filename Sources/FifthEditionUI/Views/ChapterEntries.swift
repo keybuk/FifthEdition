@@ -14,7 +14,12 @@ import SwiftUI
 ///
 /// Unlike the other views of entries, this doesn't use `idealHeight()`, which would create all of the rows to find
 /// their height.
+///
+/// A row that scrolls off the screen loses its state, so which statblocks have been opened is kept here.
 struct ChapterEntries: View {
+    /// Titles of the statblocks that have been opened, by the index path of the row they are in.
+    @State private var expandedStatblocks: [IndexPath: Set<String>] = [:]
+
     /// Chapter to display.
     private let chapter: Entry
 
@@ -29,6 +34,11 @@ struct ChapterEntries: View {
             ForEach(EntryRow.rows(of: chapter)) { row in
                 EntryView(row.entry)
                     .entryDepth(row.depth)
+                    .environment(\.expandedStatblocks, Binding {
+                        expandedStatblocks[row.id, default: []]
+                    } set: { titles in
+                        expandedStatblocks[row.id] = titles
+                    })
             }
         }
         .scrollTargetLayout()
@@ -47,8 +57,12 @@ struct ChapterEntries: View {
                 ])),
             ])),
             .insetReadaloud(.init(entries: ["\"Squeak,\" says the rat."])),
+            .statblock(.init(name: "Giant Rat", source: "MM", tag: .creature, collapsed: true)),
         ])))
         .padding()
+    }
+    .entryStatblock { _ in
+        Text(verbatim: "Opens its mouth. The rest is teeth.")
     }
     .textSelection(.enabled)
     .tint(.statBlock)
