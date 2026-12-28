@@ -30,6 +30,7 @@ struct ContentBrowser: View {
         .items,
         .itemProperties,
         .itemMasteries,
+        .rewards,
         .objects,
         .vehicles,
         .vehicleUpgrades,
@@ -162,6 +163,8 @@ struct ContentBrowser: View {
             }
         case .content(.psionics):
             ContentList(groups: library.psionics, selection: $navigation.selection[.psionics]) { ContentRow($0) }
+        case .content(.rewards):
+            ContentList(groups: library.rewards, selection: $navigation.selection[.rewards]) { ContentRow($0) }
         case .content(.rules):
             ContentList(groups: library.rules, selection: $navigation.selection[.rules]) { ContentRow($0) }
         case .content(.senses):
@@ -287,6 +290,8 @@ struct ContentBrowser: View {
             }
         case .psionics:
             ContentDetail(groups: library.psionics, selection: location?.identity) { PsionicDetail(psionic: $0) }
+        case .rewards:
+            ContentDetail(groups: library.rewards, selection: location?.identity) { RewardDetail(reward: $0) }
         case .rules:
             ContentDetail(groups: library.rules, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .senses:
