@@ -5,6 +5,8 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
+
 extension Item.Attunement.Attuner: Codable {
     enum CodingKeys: String, CodingKey {
         case background
@@ -21,17 +23,15 @@ extension Item.Attunement.Attuner: Codable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        if container.contains(.background) {
-            background = try container.decodeUID(forKey: .background, defaultSource: "PHB")
-        }
-        if container.contains(.species) {
-            species = try container.decodeUID(forKey: .species, defaultSource: "PHB")
-        }
+        background = try container.decodeIfPresent(UID.self, forKey: .background, configuration: .defaultSource("PHB"))
+        species = try container.decodeIfPresent(UID.self, forKey: .species, configuration: .defaultSource("PHB"))
         creatureType = try container.decodeIfPresent(CreatureType.self, forKey: .creatureType)
         size = try container.decodeIfPresent(Size.self, forKey: .size)
-        if container.contains(.characterClass) {
-            characterClass = try container.decodeUID(forKey: .characterClass, defaultSource: "PHB")
-        }
+        characterClass = try container.decodeIfPresent(
+            UID.self,
+            forKey: .characterClass,
+            configuration: .defaultSource("PHB"),
+        )
         language = try container.decodeIfPresent(Language.self, forKey: .language)
         skill = try container.decodeIfPresent(Skill.self, forKey: .skill)
         alignments = try container.decodeIfPresent(Creature.Alignments.self, forKey: .alignments)
@@ -50,11 +50,11 @@ extension Item.Attunement.Attuner: Codable {
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(background?.string, forKey: .background)
-        try container.encodeIfPresent(species?.string, forKey: .species)
+        try container.encodeIfPresent(background, forKey: .background)
+        try container.encodeIfPresent(species, forKey: .species)
         try container.encodeIfPresent(creatureType, forKey: .creatureType)
         try container.encodeIfPresent(size, forKey: .size)
-        try container.encodeIfPresent(characterClass?.string, forKey: .characterClass)
+        try container.encodeIfPresent(characterClass, forKey: .characterClass)
         try container.encodeIfPresent(language, forKey: .language)
         try container.encodeIfPresent(skill, forKey: .skill)
         try container.encodeIfPresent(alignments, forKey: .alignments)

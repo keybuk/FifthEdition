@@ -75,11 +75,11 @@ extension Spellcasting: Codable {
         section = try container.decodeIfPresent(Section.self, forKey: .section) ?? .trait
 
         // An item with no source is from the 2014 Dungeon Master's Guide, as 5etools assumes for items.
-        if let string = try container.decodeIfPresent(String.self, forKey: .chargesItem) {
-            chargesItem = UID(string: string) ?? UID(string, source: "DMG")
-        } else {
-            chargesItem = nil
-        }
+        chargesItem = try container.decodeIfPresent(
+            UID.self,
+            forKey: .chargesItem,
+            configuration: .defaultSource("DMG"),
+        )
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -102,7 +102,7 @@ extension Spellcasting: Codable {
         try container.encodeIfPresent(!footerEntries.isEmpty ? footerEntries : nil, forKey: .footerEntries)
         try container.encodeIfPresent(ability, forKey: .ability, configuration: .abbreviated)
         try container.encodeIfPresent(section != .trait ? section : nil, forKey: .section)
-        try container.encodeIfPresent(chargesItem?.string, forKey: .chargesItem)
+        try container.encodeIfPresent(chargesItem, forKey: .chargesItem)
     }
 }
 

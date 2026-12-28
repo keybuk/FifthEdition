@@ -5,6 +5,8 @@
 //  Created by Scott James Remnant on 12/27/26.
 //
 
+import Foundation
+
 extension LootItem: Codable {
     enum CodingKeys: String, CodingKey {
         case min
@@ -49,9 +51,6 @@ extension LootItem.Choice: Codable {
         case matching = "fromMatching"
     }
 
-    /// Source of the items that don't name one.
-    private static let defaultSource = "DMG"
-
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         guard let key = container.allKeys.first, container.allKeys.count == 1 else {
@@ -64,26 +63,26 @@ extension LootItem.Choice: Codable {
         self = switch key {
         case .groups:
             // {"fromGroup": ["Potion of Resistance"]}
-            try .groups(container.decodeUIDsIfPresent(forKey: key, defaultSource: Self.defaultSource))
+            try .groups(container.decode([UID].self, forKey: key, configuration: .defaultSource("DMG")))
         case .items:
             // {"fromItems": ["Spell Scroll (Cantrip)|XDMG", "Spell Scroll (Level 1)|XDMG"]}
-            try .items(container.decodeUIDsIfPresent(forKey: key, defaultSource: Self.defaultSource))
+            try .items(container.decode([UID].self, forKey: key, configuration: .defaultSource("DMG")))
         case .matching:
             // {"fromMatching": {"rarity": "common"}}
             try .matching(container.decode(MagicItemFilter.self, forKey: key))
         case .variants:
             // {"fromGeneric": ["Mithral Armor|XDMG"]}
-            try .variants(container.decodeUIDsIfPresent(forKey: key, defaultSource: Self.defaultSource))
+            try .variants(container.decode([UID].self, forKey: key, configuration: .defaultSource("DMG")))
         }
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         switch self {
-        case let .groups(uids): try container.encode(uids.map(\.string), forKey: .groups)
-        case let .items(uids): try container.encode(uids.map(\.string), forKey: .items)
+        case let .groups(uids): try container.encode(uids, forKey: .groups)
+        case let .items(uids): try container.encode(uids, forKey: .items)
         case let .matching(filter): try container.encode(filter, forKey: .matching)
-        case let .variants(uids): try container.encode(uids.map(\.string), forKey: .variants)
+        case let .variants(uids): try container.encode(uids, forKey: .variants)
         }
     }
 }

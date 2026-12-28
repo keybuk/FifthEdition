@@ -223,7 +223,7 @@ extension AdditionalSpells.Spell.Choice: Codable {
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.singleValueContainer()
         switch level {
-        case nil: try container.encode(uid.string)
+        case nil: try container.encode(uid)
         case 0?: try container.encode("\(uid.string)#c")
         case let level?: try container.encode("\(uid.string)#\(level)")
         }

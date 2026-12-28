@@ -233,7 +233,11 @@ extension Item: Codable {
         isSentient = try container.decodeIfPresent(Bool.self, forKey: .isSentient) ?? false
         reach = try container.decodeIfPresent(Int.self, forKey: .reach)
         charges = try decoder.decodeValue(Charges.self, unless: Charges())
-        optionalFeatures = try Set(container.decodeUIDsIfPresent(forKey: .optionalFeatures, defaultSource: "PHB"))
+        optionalFeatures = try container.decodeIfPresent(
+            Set<UID>.self,
+            forKey: .optionalFeatures,
+            configuration: .defaultSource("PHB"),
+        ) ?? []
         classFeatures = try container.decodeIfPresent(Set<String>.self, forKey: .classFeatures) ?? []
         attachedSpells = try container.decodeIfPresent(AttachedSpells.self, forKey: .attachedSpells)
         spellScrollLevel = try container.decodeIfPresent(Int.self, forKey: .spellScrollLevel)
@@ -259,14 +263,26 @@ extension Item: Codable {
         dimensions = try container.decodeIfPresent(Dimensions.self, forKey: .dimensions)
         contents = try container.decodeIfPresent([Content].self, forKey: .contents) ?? []
         isSoldWhole = try container.decodeIfPresent(Bool.self, forKey: .isSoldWhole) ?? false
-        items = try container.decodeUIDsIfPresent(forKey: .items, defaultSource: "DMG")
+        items = try container.decodeIfPresent([UID].self, forKey: .items, configuration: .defaultSource("DMG")) ?? []
         hidesItems = try container.decodeIfPresent(Bool.self, forKey: .hidesItems) ?? false
         givesProficiency = try container.decodeIfPresent(Bool.self, forKey: .givesProficiency) ?? false
         givesLanguage = try container.decodeIfPresent(Bool.self, forKey: .givesLanguage) ?? false
-        seeAlsoDecks = try Set(container.decodeUIDsIfPresent(forKey: .seeAlsoDecks, defaultSource: "DMG"))
-        seeAlsoVehicles = try Set(container.decodeUIDsIfPresent(forKey: .seeAlsoVehicles, defaultSource: "DMG"))
+        seeAlsoDecks = try container.decodeIfPresent(
+            Set<UID>.self,
+            forKey: .seeAlsoDecks,
+            configuration: .defaultSource("DMG"),
+        ) ?? []
+        seeAlsoVehicles = try container.decodeIfPresent(
+            Set<UID>.self,
+            forKey: .seeAlsoVehicles,
+            configuration: .defaultSource("DMG"),
+        ) ?? []
         traits = try container.decodeIfPresent(Set<Trait>.self, forKey: .traits, configuration: .tag) ?? []
-        lootTables = try Set(container.decodeUIDsIfPresent(forKey: .lootTables, defaultSource: "DMG"))
+        lootTables = try container.decodeIfPresent(
+            Set<UID>.self,
+            forKey: .lootTables,
+            configuration: .defaultSource("DMG"),
+        ) ?? []
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
         additionalEntries = try container.decodeIfPresent([Entry].self, forKey: .additionalEntries) ?? []
         hasReferences = try container.decodeIfPresent(Bool.self, forKey: .hasReferences) ?? false
@@ -354,7 +370,7 @@ extension Item: Codable {
         try container.encodeIfPresent(isSentient ? true : nil, forKey: .isSentient)
         try container.encodeIfPresent(reach, forKey: .reach)
         try charges?.encode(to: encoder)
-        try container.encodeUIDsIfPresent(optionalFeatures, forKey: .optionalFeatures)
+        try container.encodeIfPresent(!optionalFeatures.isEmpty ? optionalFeatures : nil, forKey: .optionalFeatures)
         try container.encodeIfPresent(!classFeatures.isEmpty ? classFeatures : nil, forKey: .classFeatures)
         try container.encodeIfPresent(attachedSpells, forKey: .attachedSpells)
         try container.encodeIfPresent(spellScrollLevel, forKey: .spellScrollLevel)
@@ -370,14 +386,14 @@ extension Item: Codable {
         try container.encodeIfPresent(dimensions, forKey: .dimensions)
         try container.encodeIfPresent(!contents.isEmpty ? contents : nil, forKey: .contents)
         try container.encodeIfPresent(isSoldWhole ? true : nil, forKey: .isSoldWhole)
-        try container.encodeUIDsIfPresent(items, forKey: .items)
+        try container.encodeIfPresent(!items.isEmpty ? items : nil, forKey: .items)
         try container.encodeIfPresent(hidesItems ? true : nil, forKey: .hidesItems)
         try container.encodeIfPresent(givesProficiency ? true : nil, forKey: .givesProficiency)
         try container.encodeIfPresent(givesLanguage ? true : nil, forKey: .givesLanguage)
-        try container.encodeUIDsIfPresent(seeAlsoDecks, forKey: .seeAlsoDecks)
-        try container.encodeUIDsIfPresent(seeAlsoVehicles, forKey: .seeAlsoVehicles)
+        try container.encodeIfPresent(!seeAlsoDecks.isEmpty ? seeAlsoDecks : nil, forKey: .seeAlsoDecks)
+        try container.encodeIfPresent(!seeAlsoVehicles.isEmpty ? seeAlsoVehicles : nil, forKey: .seeAlsoVehicles)
         try container.encodeIfPresent(!traits.isEmpty ? traits : nil, forKey: .traits, configuration: .tag)
-        try container.encodeUIDsIfPresent(lootTables, forKey: .lootTables)
+        try container.encodeIfPresent(!lootTables.isEmpty ? lootTables : nil, forKey: .lootTables)
         try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
         try container.encodeIfPresent(!additionalEntries.isEmpty ? additionalEntries : nil, forKey: .additionalEntries)
         try container.encodeIfPresent(hasReferences ? true : nil, forKey: .hasReferences)

@@ -184,7 +184,7 @@ extension Prerequisite.Content: Codable {
         if let displayName {
             try container.encode("\(uid.string)|\(displayName)")
         } else {
-            try container.encode(uid.string)
+            try container.encode(uid)
         }
     }
 }

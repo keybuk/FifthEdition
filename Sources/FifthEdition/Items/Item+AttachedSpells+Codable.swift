@@ -5,6 +5,8 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
+
 extension Item.AttachedSpells: Codable {
     enum CodingKeys: String, CodingKey {
         case rest
@@ -21,8 +23,8 @@ extension Item.AttachedSpells: Codable {
 
     public init(from decoder: any Decoder) throws {
         // ["fire bolt", "produce flame"]
-        if let strings = try? decoder.singleValueContainer().decode([String].self) {
-            spells = [.other: Set(strings.map(UID.init(spell:)))]
+        if let spells = try? Set<UID>(from: decoder, configuration: .defaultSource("PHB")) {
+            self.spells = [.other: spells]
             return
         }
 
@@ -58,7 +60,7 @@ extension Item.AttachedSpells: Codable {
         // Spells with nothing to say about their use are coded as an array.
         if ability == nil, resourceName == nil, spells.count == 1, let spells = spells[.other] {
             var container = encoder.singleValueContainer()
-            try container.encode(spells.map(\.string))
+            try container.encode(spells)
             return
         }
 
@@ -67,13 +69,13 @@ extension Item.AttachedSpells: Codable {
         try container.encodeIfPresent(resourceName, forKey: .resourceName)
 
         // Collect the spells of each key, since a nested container can only be made once.
-        var spellsByUses: [CodingKeys: [String: [String]]] = [:]
+        var spellsByUses: [CodingKeys: [String: Set<UID>]] = [:]
         for (usage, spells) in spells {
             let (key, uses) = usage.coding
             if let uses {
-                spellsByUses[key, default: [:]][uses] = spells.map(\.string)
+                spellsByUses[key, default: [:]][uses] = spells
             } else {
-                try container.encode(spells.map(\.string), forKey: key)
+                try container.encode(spells, forKey: key)
             }
         }
         for (key, spells) in spellsByUses {
@@ -117,19 +119,11 @@ private extension Item.AttachedSpells.Usage {
 }
 
 private extension KeyedDecodingContainer {
-    /// Decodes a list of spells.
+    /// Decodes a list of spells, which are from the 2014 Player's Handbook when they name no source.
     /// - Parameter key: Key of the list.
     /// - Returns: Identifiers of the spells.
-    /// - Throws: `DecodingError` when the value isn't an array of strings.
+    /// - Throws: `DecodingError` when the value isn't an array of identifiers.
     func decodeSpells(forKey key: Key) throws -> Set<UID> {
-        try Set(decode([String].self, forKey: key).map(UID.init(spell:)))
-    }
-}
-
-private extension UID {
-    /// Initialize from the identifier of a spell, which is one of the 2014 Player's Handbook when it names no source.
-    /// - Parameter string: Name of the spell, and its source when it isn't the usual one.
-    init(spell string: String) {
-        self = UID(string: string) ?? UID(string, source: "PHB")
+        try decode(Set<UID>.self, forKey: key, configuration: .defaultSource("PHB"))
     }
 }
