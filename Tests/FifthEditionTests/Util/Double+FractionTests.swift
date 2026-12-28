@@ -28,4 +28,21 @@ struct DoubleFractionTests {
     func `Number whose fraction has no character`() {
         #expect(0.05.formattedWithFraction(locale: Locale(identifier: "en_US")) == nil)
     }
+
+    @Test(arguments: [
+        (0, "zero"),
+        (3, "three"),
+        (21, "twenty-one"),
+        (0.5, "one-half"),
+        (1.5, "one and one-half"),
+        (2.67, "two and two-thirds"),
+    ])
+    func `Number in words`(number: Double, expected: String) {
+        #expect(number.spelledOutWithFraction() == expected)
+    }
+
+    @Test
+    func `Number whose fraction has no words`() {
+        #expect(1.05.spelledOutWithFraction() == nil)
+    }
 }

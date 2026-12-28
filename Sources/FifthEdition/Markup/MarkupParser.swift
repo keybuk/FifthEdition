@@ -18,6 +18,9 @@ struct MarkupParser {
     /// Locale of the text generated for tags.
     var locale: Locale
 
+    /// Ingredient whose amounts fill in the variables of the text, or `nil` to leave variables as written.
+    var ingredient: Entry.Ingredient?
+
     /// Parses a string containing markup.
     /// - Parameters:
     ///   - string: String containing markup.
@@ -33,7 +36,7 @@ struct MarkupParser {
             case let .variable(name):
                 var attributes = attributes
                 attributes[Attributes.VariableAttribute.self] = name
-                result += AttributedString("{=\(name)}", attributes: attributes)
+                result += AttributedString(variableText(name) ?? "{=\(name)}", attributes: attributes)
             case let .tag(name, text):
                 result += try parseTag(name, text: text, attributes: attributes)
             }
@@ -210,7 +213,7 @@ struct MarkupParser {
                                   singular: arguments[raw: 1, default: ""],
                                   plural: arguments[raw: 2])
             attributes[Attributes.UnitAttribute.self] = unit
-            let isPlural = Double(unit.amount.trimmingCharacters(in: .whitespaces)).map { $0 > 1 } ?? false
+            let isPlural = if let amount = unitAmount(unit) { amount > 1 } else { false }
             return try parse(isPlural ? unit.plural ?? unit.singular + "s" : unit.singular, attributes: attributes)
         // {@atk mw,rw}
         case "atk":
@@ -827,6 +830,30 @@ struct MarkupParser {
                 with: String(localized: "the spell's level", bundle: .module, locale: locale),
             )
             .replacing("summonClassLevel", with: String(localized: "your class level", bundle: .module, locale: locale))
+    }
+
+    /// Returns the amount that chooses between the forms of a unit.
+    /// - Parameter unit: Unit given in the markup.
+    /// - Returns: Amount, taken from the ingredient when it is a variable, or `nil` if it is not a number.
+    private func unitAmount(_ unit: MarkupUnit) -> Double? {
+        let text = unit.amount.trimmingCharacters(in: .whitespaces)
+        guard case let .variable(name)? = split(text).first else { return Double(text) }
+        guard let variable = Entry.Ingredient.Variable(name), let amount = ingredient?.amounts[variable.index] else {
+            return nil
+        }
+
+        return variable.rounded(amount)
+    }
+
+    /// Returns the text that fills in a variable.
+    /// - Parameter name: Name of the variable.
+    /// - Returns: Amount of the ingredient that the variable names, or `nil` if there is none.
+    private func variableText(_ name: String) -> String? {
+        guard let variable = Entry.Ingredient.Variable(name), let amount = ingredient?.amounts[variable.index] else {
+            return nil
+        }
+
+        return variable.text(for: amount, locale: locale)
     }
 }
 

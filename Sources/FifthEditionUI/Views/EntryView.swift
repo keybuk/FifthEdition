@@ -82,6 +82,8 @@ public struct EntryView: View {
             case let .inline(block), let .inlineBlock(block):
                 // Inline entries that are not all text are displayed as paragraphs.
                 EntryView(block.entries)
+            case let .ingredient(ingredient):
+                EntryView(ingredient.entry)
             case let .options(options):
                 EntryOptions(options)
             case let .list(list):
