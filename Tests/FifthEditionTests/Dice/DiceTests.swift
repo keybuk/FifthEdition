@@ -1103,6 +1103,97 @@ struct DiceOperatorTests {
         let dice: Dice = 7.5
         #expect(dice == .fixed(7.5))
     }
+
+    @Test
+    func `+ adds a die`() {
+        let dice: Dice = .dice(.d6, count: 2) + .d8
+        #expect(dice == .operation(.add, .dice(.d6, count: 2), .dice(.d8)))
+    }
+
+    @Test
+    func `+ adds to a die`() {
+        let dice: Dice = .d6 + 4
+        #expect(dice == .operation(.add, .dice(.d6), 4))
+    }
+
+    @Test
+    func `- subtracts a die`() {
+        let dice: Dice = 10 - .d4
+        #expect(dice == .operation(.subtract, 10, .dice(.d4)))
+    }
+
+    @Test
+    func `- subtracts from a die`() {
+        let dice: Dice = .d4 - 1
+        #expect(dice == .operation(.subtract, .dice(.d4), 1))
+    }
+
+    @Test
+    func `* by a die sets the number of dice`() {
+        let dice = Dice.fixed(2) * .d6
+        #expect(dice == .dice(.d6, count: 2))
+    }
+
+    @Test
+    func `* of a die sets the number of dice`() {
+        let dice: Dice = .d6 * 2
+        #expect(dice == .dice(.d6, count: 2))
+    }
+
+    @Test
+    func `* of a die and variable sets the number of dice`() {
+        let dice: Dice = .variable(.proficiencyBonus) * .d6
+        #expect(dice == .dice(.d6, count: .variable(.proficiencyBonus)))
+        #expect(dice == .d6 * .variable(.proficiencyBonus))
+    }
+
+    @Test
+    func `* of a rolled notation and die multiplies them`() {
+        let dice: Dice = .dice(.d4) * .d6
+        #expect(dice == .operation(.multiply, .dice(.d4), .dice(.d6)))
+    }
+
+    @Test
+    func `* of a die and rolled notation multiplies them`() {
+        let dice: Dice = .d6 * .dice(.d4)
+        #expect(dice == .operation(.multiply, .dice(.d6), .dice(.d4)))
+    }
+
+    @Test
+    func `* of a number and two dice multiplies the last`() {
+        let dice: Dice = 2 * .d6 * .d4
+        #expect(dice == .operation(.multiply, .dice(.d6, count: 2), .dice(.d4)))
+    }
+
+    @Test
+    func `* of notations does not set the number of dice`() {
+        let dice: Dice = .dice(.d6) * 2
+        #expect(dice == .operation(.multiply, .dice(.d6), 2))
+    }
+
+    @Test
+    func `/ divides by a die`() {
+        let dice: Dice = 10 / .d4
+        #expect(dice == .operation(.divide, 10, .dice(.d4)))
+    }
+
+    @Test
+    func `/ divides a die`() {
+        let dice: Dice = .d6 / 2
+        #expect(dice == .operation(.divide, .dice(.d6), 2))
+    }
+
+    @Test
+    func `operators combine dice and numbers`() {
+        let dice: Dice = .d6 * 2 + 3 * .d8 - 4
+        #expect(dice == .dice(.d6, count: 2) + .dice(.d8, count: 3) - 4)
+    }
+
+    @Test
+    func `operators combine single dice and numbers`() {
+        let dice: Dice = .d8 + .d6 + .d4 + 4
+        #expect(dice == .dice(.d8) + .dice(.d6) + .dice(.d4) + 4)
+    }
 }
 
 struct DiceRollableTests {

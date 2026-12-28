@@ -12,7 +12,17 @@ import Foundation
 /// Encodes dice to be rolled, and the arithmetic applied to the rolled total, as a tree. For example `"2d6 + 4"` is
 /// an ``Operation/add`` operation on two ``Die/d6`` dice and the number four.
 ///
-/// Notations can be built from the cases, or by combining them with operators, e.g. `.dice(.d6, count: 2) + 4`.
+/// Notations can be built from the cases, or by combining them with operators, e.g. `2 * .d6 + 4`.
+///
+/// Multiplying a ``Die`` by a number, or by another die, gives the number of dice, while multiplying a notation that is
+/// rolled multiplies its result:
+///
+/// | Operators | Notation |
+/// | --- | --- |
+/// | `2 * .d6` or `.d6 * 2` | `2d6` |
+/// | `.d4 * .d6` | `(1d4)d6` |
+/// | `.dice(.d6) * 2` | `1d6 × 2` |
+/// | `.dice(.d4) * .d6` | `1d4 × 1d6` |
 ///
 /// ## Format
 ///
