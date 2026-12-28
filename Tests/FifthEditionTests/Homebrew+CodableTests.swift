@@ -958,6 +958,57 @@ struct HomebrewMetaCodableTests {
     }
 
     @Test
+    func `Meta with psionic types`() throws {
+        try testCodable(
+            json: """
+            {
+                "sources": [
+                    {
+                        "json": "SandsOfDoom",
+                        "abbreviation": "SoD'24",
+                        "full": "Sands of Doom",
+                        "version": "1.0"
+                    }
+                ],
+                "psionicTypes": {
+                    "GD": {
+                        "full": "Greater Discipline",
+                        "short": "G. Discipline",
+                        "hasOrder": true
+                    },
+                    "LD": {
+                        "full": "Lesser Discipline",
+                        "short": "L. Discipline"
+                    }
+                },
+                "dateAdded": 1763070112,
+                "dateLastModified": 1773323977,
+                "edition": "one"
+            }
+            """,
+            value: Homebrew.Meta(
+                sources: [.init(
+                    source: "SandsOfDoom",
+                    abbreviation: "SoD'24",
+                    name: "Sands of Doom",
+                    version: "1.0",
+                )],
+                psionicTypes: [
+                    .init(rawValue: "GD"): .init(
+                        name: "Greater Discipline",
+                        abbreviation: "G. Discipline",
+                        hasOrder: true,
+                    ),
+                    .init(rawValue: "LD"): .init(name: "Lesser Discipline", abbreviation: "L. Discipline"),
+                ],
+                added: Date(timeIntervalSince1970: 1_763_070_112),
+                lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                edition: .one,
+            ),
+        )
+    }
+
+    @Test
     func `Meta with dependencies`() throws {
         try testCodable(
             json: """
@@ -1026,6 +1077,43 @@ struct HomebrewMetaCodableTests {
             lastModified: Date(timeIntervalSince1970: 1_773_323_977),
             internalCopies: [.creature, .creatureFluff],
             edition: .one),
+        )
+    }
+}
+
+struct HomebrewMetaPsionicTypeCodableTests {
+    @Test
+    func `Psionic type with required fields`() throws {
+        try testCodable(
+            json: """
+            {
+                "full": "Lesser Discipline",
+                "short": "L. Discipline"
+            }
+            """,
+            value: Homebrew.Meta.PsionicType(name: "Lesser Discipline", abbreviation: "L. Discipline"),
+        )
+    }
+
+    @Test
+    func `Psionic type with all fields`() throws {
+        try testCodable(
+            json: """
+            {
+                "full": "Greater Discipline",
+                "short": "G. Discipline",
+                "color": "006dbd",
+                "hasOrder": true,
+                "isAltDisplay": true
+            }
+            """,
+            value: Homebrew.Meta.PsionicType(
+                name: "Greater Discipline",
+                abbreviation: "G. Discipline",
+                color: "006dbd",
+                hasOrder: true,
+                isOrderInParentheses: true,
+            ),
         )
     }
 }

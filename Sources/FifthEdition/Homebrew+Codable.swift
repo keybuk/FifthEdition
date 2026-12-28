@@ -201,7 +201,7 @@ extension Homebrew.Meta: Codable {
         // TODO: spellDistanceUnits.
         // TODO: optionalFeatureTypes.
         // TODO: featCategories.
-        // TODO: psionicTypes.
+        case psionicTypes
         // TODO: currencyConversions.
         case added = "dateAdded"
         case lastModified = "dateLastModified"
@@ -218,6 +218,9 @@ extension Homebrew.Meta: Codable {
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         sources = try container.decode(Set<Source>.self, forKey: .sources)
+        // {"GD": {"full": "Greater Discipline", "short": "G. Discipline", "hasOrder": true}}
+        psionicTypes = try container.decodeIfPresent([String: PsionicType].self, forKey: .psionicTypes)?
+            .reduce(into: [:]) { $0[Psionic.PsionicType(tag: $1.key)] = $1.value } ?? [:]
         added = try Date(timeIntervalSince1970: container.decode(TimeInterval.self, forKey: .added))
         lastModified = try Date(timeIntervalSince1970: container.decode(TimeInterval.self, forKey: .lastModified))
         lastModifiedHash = try container.decodeIfPresent(String.self, forKey: .lastModifiedHash)
@@ -232,6 +235,8 @@ extension Homebrew.Meta: Codable {
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(sources, forKey: .sources)
+        let psionicTypes: [String: PsionicType] = psionicTypes.reduce(into: [:]) { $0[$1.key.tag] = $1.value }
+        try container.encodeIfPresent(!psionicTypes.isEmpty ? psionicTypes : nil, forKey: .psionicTypes)
         try container.encode(added.timeIntervalSince1970, forKey: .added)
         try container.encode(lastModified.timeIntervalSince1970, forKey: .lastModified)
         try container.encodeIfPresent(lastModifiedHash, forKey: .lastModifiedHash)
@@ -288,5 +293,33 @@ extension Homebrew.Meta.Source: Codable {
         try container.encode(version, forKey: .version)
         try container.encodeIfPresent(url, forKey: .url)
         try container.encodeIfPresent(isPartnered ? true : nil, forKey: .isPartnered)
+    }
+}
+
+extension Homebrew.Meta.PsionicType: Codable {
+    enum CodingKeys: String, CodingKey {
+        case name = "full"
+        case abbreviation = "short"
+        case color
+        case hasOrder
+        case isOrderInParentheses = "isAltDisplay"
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        name = try container.decode(String.self, forKey: .name)
+        abbreviation = try container.decode(String.self, forKey: .abbreviation)
+        color = try container.decodeIfPresent(String.self, forKey: .color)
+        hasOrder = try container.decodeIfPresent(Bool.self, forKey: .hasOrder) ?? false
+        isOrderInParentheses = try container.decodeIfPresent(Bool.self, forKey: .isOrderInParentheses) ?? false
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(name, forKey: .name)
+        try container.encode(abbreviation, forKey: .abbreviation)
+        try container.encodeIfPresent(color, forKey: .color)
+        try container.encodeIfPresent(hasOrder ? true : nil, forKey: .hasOrder)
+        try container.encodeIfPresent(isOrderInParentheses ? true : nil, forKey: .isOrderInParentheses)
     }
 }

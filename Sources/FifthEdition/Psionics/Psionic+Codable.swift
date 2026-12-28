@@ -60,14 +60,26 @@ extension Psionic: Codable {
 public extension Psionic.PsionicType {
     init(from decoder: any Decoder, configuration _: TagCodingConfiguration) throws {
         let container = try decoder.singleValueContainer()
-        let tag = try container.decode(String.self)
-
-        // Homebrew has types of its own, which are known only by their tag.
-        self = Self.value(for: tag) ?? Self(rawValue: tag)
+        self = try Self(tag: container.decode(String.self))
     }
 
     func encode(to encoder: any Encoder, configuration _: TagCodingConfiguration) throws {
         var container = encoder.singleValueContainer()
-        try container.encode(Self.tag(for: self) ?? rawValue)
+        try container.encode(tag)
+    }
+}
+
+extension Psionic.PsionicType {
+    /// Initialize from the tag of a type.
+    ///
+    /// Homebrew has types of its own, which are known only by their tag.
+    /// - Parameter tag: Tag from the data.
+    init(tag: String) {
+        self = Self.value(for: tag) ?? Self(rawValue: tag)
+    }
+
+    /// Tag of the type.
+    var tag: String {
+        Self.tag(for: self) ?? rawValue
     }
 }
