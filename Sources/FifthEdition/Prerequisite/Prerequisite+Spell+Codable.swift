@@ -54,7 +54,7 @@ extension Prerequisite.Spell: Codable {
             try container.encodeIfPresent(summary, forKey: .summary)
         case let .spell(uid):
             var container = encoder.singleValueContainer()
-            try container.encode(uid.string)
+            try container.encode(uid)
         }
     }
 }

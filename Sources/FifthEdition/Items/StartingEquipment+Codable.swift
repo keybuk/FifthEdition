@@ -91,7 +91,7 @@ extension StartingEquipment.Equipment: Codable {
         // An item with nothing more to say about it is coded as a string.
         if case let .item(uid) = kind, self == Self(.item(uid)) {
             var container = encoder.singleValueContainer()
-            try container.encode(uid.string)
+            try container.encode(uid)
             return
         }
 
@@ -104,7 +104,7 @@ extension StartingEquipment.Equipment: Codable {
                 try container.encode(types, forKey: .equipmentTypes)
             }
         case let .coins(value): try container.encode(value, forKey: .value)
-        case let .item(uid): try container.encode(uid.string, forKey: .item)
+        case let .item(uid): try container.encode(uid, forKey: .item)
         case let .special(name): try container.encode(name, forKey: .special)
         }
         try container.encodeIfPresent(quantity != 1 ? quantity : nil, forKey: .quantity)

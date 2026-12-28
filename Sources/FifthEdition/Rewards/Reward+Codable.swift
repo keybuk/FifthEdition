@@ -5,6 +5,8 @@
 //  Created by Scott James Remnant on 12/27/26.
 //
 
+import Foundation
+
 extension Reward: Codable {
     enum CodingKeys: String, CaseIterable, CodingKey {
         case name
@@ -55,7 +57,11 @@ extension Reward: Codable {
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries)
             ?? parent?.entries
             ?? container.decode([Entry].self, forKey: .entries)
-        seeAlsoFacilities = try container.decodeUIDsIfPresent(forKey: .seeAlsoFacilities, defaultSource: "XDMG")
+        seeAlsoFacilities = try container.decodeIfPresent(
+            [UID].self,
+            forKey: .seeAlsoFacilities,
+            configuration: .defaultSource("XDMG"),
+        ) ?? []
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
     }
@@ -74,7 +80,7 @@ extension Reward: Codable {
         try container.encodeIfPresent(rarity, forKey: .rarity)
         try container.encodeIfPresent(!additionalSpells.isEmpty ? additionalSpells : nil, forKey: .additionalSpells)
         try container.encode(entries, forKey: .entries)
-        try container.encodeUIDsIfPresent(seeAlsoFacilities, forKey: .seeAlsoFacilities)
+        try container.encodeIfPresent(!seeAlsoFacilities.isEmpty ? seeAlsoFacilities : nil, forKey: .seeAlsoFacilities)
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
         try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
     }

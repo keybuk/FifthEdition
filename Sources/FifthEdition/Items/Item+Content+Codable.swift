@@ -5,6 +5,8 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
+
 extension Item.Content: Codable {
     enum CodingKeys: String, CodingKey {
         case item
@@ -25,7 +27,7 @@ extension Item.Content: Codable {
             .special(special)
         } else {
             // {"item": "arrow|phb", "quantity": 20}
-            try .item(container.decodeUID(forKey: .item, defaultSource: "DMG"))
+            try .item(container.decode(UID.self, forKey: .item, configuration: .defaultSource("DMG")))
         }
         quantity = try container.decodeIfPresent(Int.self, forKey: .quantity) ?? 1
     }
@@ -34,13 +36,13 @@ extension Item.Content: Codable {
         // A single item is coded as a string.
         if case let .item(uid) = kind, quantity == 1 {
             var container = encoder.singleValueContainer()
-            try container.encode(uid.string)
+            try container.encode(uid)
             return
         }
 
         var container = encoder.container(keyedBy: CodingKeys.self)
         switch kind {
-        case let .item(uid): try container.encode(uid.string, forKey: .item)
+        case let .item(uid): try container.encode(uid, forKey: .item)
         case let .special(name): try container.encode(name, forKey: .special)
         }
         try container.encodeIfPresent(quantity != 1 ? quantity : nil, forKey: .quantity)

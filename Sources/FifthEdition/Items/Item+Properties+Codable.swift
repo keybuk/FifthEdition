@@ -5,6 +5,8 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
+
 extension Item.Properties: Codable {
     enum CodingKeys: String, CodingKey {
         case versatileDamage = "dmg2"
@@ -20,9 +22,7 @@ extension Item.Properties: Codable {
         values = try container.decodeIfPresent(Set<Sourced<ItemProperty>>.self, forKey: .values) ?? []
         range = try container.decodeIfPresent(Item.WeaponRange.self, forKey: .range)
         reload = try container.decodeIfPresent(Int.self, forKey: .reload)
-        if container.contains(.ammunition) {
-            ammunition = try container.decodeUID(forKey: .ammunition, defaultSource: "DMG")
-        }
+        ammunition = try container.decodeIfPresent(UID.self, forKey: .ammunition, configuration: .defaultSource("DMG"))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -31,6 +31,6 @@ extension Item.Properties: Codable {
         try container.encodeIfPresent(!values.isEmpty ? values : nil, forKey: .values)
         try container.encodeIfPresent(range, forKey: .range)
         try container.encodeIfPresent(reload, forKey: .reload)
-        try container.encodeIfPresent(ammunition?.string, forKey: .ammunition)
+        try container.encodeIfPresent(ammunition, forKey: .ammunition)
     }
 }

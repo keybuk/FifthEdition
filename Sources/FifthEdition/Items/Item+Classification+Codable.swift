@@ -5,6 +5,8 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
+
 extension Item.Classification: Codable {
     enum CodingKeys: String, CodingKey {
         case baseItem
@@ -17,9 +19,7 @@ extension Item.Classification: Codable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        if container.contains(.baseItem) {
-            baseItem = try container.decodeUID(forKey: .baseItem, defaultSource: "PHB")
-        }
+        baseItem = try container.decodeIfPresent(UID.self, forKey: .baseItem, configuration: .defaultSource("PHB"))
         type = try container.decodeIfPresent(Sourced<ItemType>.self, forKey: .type)
         alternativeType = try container.decodeIfPresent(Sourced<ItemType>.self, forKey: .alternativeType)
         weaponCategory = try container.decodeIfPresent(WeaponCategory.self, forKey: .weaponCategory)
@@ -35,7 +35,7 @@ extension Item.Classification: Codable {
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(baseItem?.string, forKey: .baseItem)
+        try container.encodeIfPresent(baseItem, forKey: .baseItem)
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(alternativeType, forKey: .alternativeType)
         try container.encodeIfPresent(weaponCategory, forKey: .weaponCategory)

@@ -5,6 +5,8 @@
 //  Created by Scott James Remnant on 12/22/26.
 //
 
+import Foundation
+
 extension CreatureTemplate.Replacements: Codable {
     public init(from decoder: any Decoder) throws {
         // Keys are those of a creature, and any that a template can't replace throws.
@@ -31,6 +33,6 @@ extension CreatureTemplate.Replacements: Codable {
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(speeds, forKey: .speeds)
         try container.encodeIfPresent(intelligence, forKey: .int)
-        try container.encodeIfPresent(legendaryGroup, forKey: .legendaryGroup)
+        try container.encodeIfPresent(legendaryGroup, forKey: .legendaryGroup, configuration: .object)
     }
 }
