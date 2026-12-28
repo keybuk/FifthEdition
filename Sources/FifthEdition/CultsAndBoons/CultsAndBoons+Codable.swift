@@ -25,23 +25,22 @@ extension CultsAndBoons: CopyDecodableContainer {
     ///   when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        let cultCopies = try container.decodeCopyElements(
+
+        // List everything that is missing at once, whatever kind it is.
+        var unresolved = UnresolvedCopiesError()
+        cults = try container.decodeCopies(
             Cult.self,
             forKey: .cults,
             configuration: configuration?.cults,
+            unresolved: &unresolved,
         )
-        let boonCopies = try container.decodeCopyElements(
+        boons = try container.decodeCopies(
             Boon.self,
             forKey: .boons,
             configuration: configuration?.boons,
+            unresolved: &unresolved,
         )
-        cults = cultCopies.elements.map(\.content)
-        boons = boonCopies.elements.map(\.content)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
-
-        // Report the missing parents of both together.
-        var unresolved = cultCopies.unresolved
-        unresolved.formUnion(boonCopies.unresolved)
         if configuration != nil, unresolved != UnresolvedCopiesError() {
             throw unresolved
         }
