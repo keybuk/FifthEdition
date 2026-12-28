@@ -6,7 +6,7 @@
 //
 
 extension Reward: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case source
         case otherSources
@@ -24,10 +24,20 @@ extension Reward: Codable {
         case hasFluffImages
         // TODO: brew foundrySystem, foundryActivities, foundryFlags, foundryEffects, foundryImg, foundryAdvice.
         // TODO: brew _foundryMerge.
-        // TODO: _copy.
+        case copy = "_copy"
     }
 
     public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, startingFrom: nil)
+    }
+
+    /// Decodes what a reward writes for itself.
+    /// - Parameters:
+    ///   - decoder: Decoder for the reward.
+    ///   - parent: Reward that a copy starts from, or `nil` when the reward is not a copy. The copy takes the type and
+    ///     description, which every reward must have, from it.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom parent: Self?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         source = try container.decode(String.self, forKey: .source)
@@ -36,11 +46,15 @@ extension Reward: Codable {
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
-        type = try container.decode(RewardType.self, forKey: .type)
+        type = try container.decodeIfPresent(RewardType.self, forKey: .type)
+            ?? parent?.type
+            ?? container.decode(RewardType.self, forKey: .type)
         abilityScoreAdjustment = try container.decodeIfPresent(Entry.self, forKey: .abilityScoreAdjustment)
         rarity = try container.decodeIfPresent(Rarity.self, forKey: .rarity)
         additionalSpells = try container.decodeIfPresent([AdditionalSpells].self, forKey: .additionalSpells) ?? []
-        entries = try container.decode([Entry].self, forKey: .entries)
+        entries = try container.decodeIfPresent([Entry].self, forKey: .entries)
+            ?? parent?.entries
+            ?? container.decode([Entry].self, forKey: .entries)
         seeAlsoFacilities = try container.decodeUIDsIfPresent(forKey: .seeAlsoFacilities, defaultSource: "XDMG")
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
