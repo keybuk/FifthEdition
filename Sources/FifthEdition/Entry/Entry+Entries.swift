@@ -6,6 +6,7 @@
 //
 
 import MemberwiseInit
+import RawRepresentableOptions
 
 public extension Entry {
     /// Entries with an optional heading.
@@ -45,9 +46,27 @@ public extension Entry {
         /// Alternative names for the heading.
         public var alias: [String] = []
 
-        /// Rendering style.
-        public var style: String?
+        /// Style of the text.
+        public var style: Style?
     }
 }
 
 extension Entry.Entries: Entry.Common {}
+
+public extension Entry.Entries {
+    /// Style of the text of entries.
+    @RawRepresentableOptions
+    struct Style: CaseIterable, Codable, Equatable, Hashable, Sendable {
+        /// Centered text, as on a title page.
+        @Option("text-center") public static var centered: Self
+
+        /// Speech of a character in a comic, beside a portrait of the speaker.
+        @Option("comic-speaker") public static var comicSpeaker: Self
+
+        /// Italic text.
+        public static var italic: Self
+
+        /// Text in small capitals.
+        @Option("small-caps") public static var smallCaps: Self
+    }
+}
