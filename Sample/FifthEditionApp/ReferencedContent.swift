@@ -63,6 +63,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Optional feature.
     case optionalFeature(OptionalFeature)
 
+    /// Psionic.
+    case psionic(Psionic)
+
     /// Rule.
     case rule(Rule)
 

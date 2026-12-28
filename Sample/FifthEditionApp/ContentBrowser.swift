@@ -47,6 +47,7 @@ struct ContentBrowser: View {
         .senses,
         .skills,
         .spells,
+        .psionics,
         .tables,
     ]
 
@@ -154,6 +155,8 @@ struct ContentBrowser: View {
             ContentList(groups: library.optionalFeatures, selection: $navigation.selection[.optionalFeatures]) {
                 ContentRow($0)
             }
+        case .content(.psionics):
+            ContentList(groups: library.psionics, selection: $navigation.selection[.psionics]) { ContentRow($0) }
         case .content(.rules):
             ContentList(groups: library.rules, selection: $navigation.selection[.rules]) { ContentRow($0) }
         case .content(.senses):
@@ -273,6 +276,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.optionalFeatures, selection: location?.identity) {
                 OptionalFeatureDetail(feature: $0)
             }
+        case .psionics:
+            ContentDetail(groups: library.psionics, selection: location?.identity) { PsionicDetail(psionic: $0) }
         case .rules:
             ContentDetail(groups: library.rules, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .senses:
