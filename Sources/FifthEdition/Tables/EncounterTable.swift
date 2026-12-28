@@ -9,7 +9,8 @@ import MemberwiseInit
 
 /// Table of encounters that is rolled on to find what the characters meet.
 ///
-/// The table doesn't have a name of its own, but takes it from the ``EncounterTableGroup`` that it belongs to.
+/// The table doesn't have a name of its own, but takes it from the ``EncounterTableGroup`` that it belongs to. Use
+/// ``EncounterTableGroup/printedTables(locale:)`` to display it.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct EncounterTable: Equatable, Hashable, Sendable {
     /// Caption of the table, or `nil` when it is made from the name of the group.
