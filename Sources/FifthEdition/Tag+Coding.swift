@@ -265,6 +265,15 @@ extension Psionic.PsionicType: TagCoding {
     ]
 }
 
+extension Recipe.Diet: TagCoding {
+    /// Maps each value to its tag.
+    public static let tags: [(Recipe.Diet, String)] = [
+        (.omnivorous, "X"),
+        (.vegan, "V"),
+        (.vegetarian, "C"),
+    ]
+}
+
 extension Sense: TagCoding {
     /// Maps each value to its tag.
     public static let tags: [(Sense, String)] = [
