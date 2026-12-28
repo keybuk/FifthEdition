@@ -10,7 +10,7 @@ extension Entry.Entries: Codable {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
         entries = try container.decode([Entry].self, forKey: .entries)
         alias = try container.decodeIfPresent([String].self, forKey: .alias) ?? []
-        style = try container.decodeIfPresent(String.self, forKey: .style)
+        style = try container.decodeIfPresent(Style.self, forKey: .style)
         try decodeCommonProperties(from: container)
     }
 

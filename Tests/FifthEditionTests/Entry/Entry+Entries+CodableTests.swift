@@ -46,7 +46,7 @@ struct EntryEntriesCodableTests {
                 "name": "Fireball",
                 "entries": [],
                 "alias": ["Ball of Fire"],
-                "style": "inline",
+                "style": "text-center",
                 "source": "PHB",
                 "page": 241,
                 "srd": "Fire Ball",
@@ -67,7 +67,7 @@ struct EntryEntriesCodableTests {
                 id: "001",
                 entries: [],
                 alias: ["Ball of Fire"],
-                style: "inline",
+                style: .centered,
             )),
         )
     }
