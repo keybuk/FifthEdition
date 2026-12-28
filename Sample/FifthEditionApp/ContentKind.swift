@@ -22,6 +22,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Creatures.
     case creatures
 
+    /// Deities.
+    case deities
+
     /// Diseases.
     case diseases
 

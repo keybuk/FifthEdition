@@ -24,6 +24,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Creature.
     case creature(Creature)
 
+    /// Deity.
+    case deity(Deity)
+
     /// Rules for a disease.
     case disease(Disease.Rules)
 
