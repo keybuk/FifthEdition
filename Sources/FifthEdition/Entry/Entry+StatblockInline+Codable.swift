@@ -16,6 +16,9 @@ extension Entry.StatblockInline: Codable {
         case .background:
             // {"type": "statblockInline", "statblockType": "background", "statblockData": {...}}
             statblock = try .background(container.decode(Background.self, forKey: .statblockData))
+        case .boon:
+            // {"type": "statblockInline", "statblockType": "boon", "statblockData": {...}}
+            statblock = try .boon(container.decode(Boon.self, forKey: .statblockData))
         case .characterOption:
             // {"type": "statblockInline", "statblockType": "charoption", "statblockData": {...}}
             statblock = try .characterOption(container.decode(CharacterOption.self, forKey: .statblockData))
@@ -25,6 +28,12 @@ extension Entry.StatblockInline: Codable {
         case .creature:
             // {"type": "statblockInline", "statblockType": "monster", "statblockData": {...}}
             statblock = try .creature(container.decode(Creature.self, forKey: .statblockData))
+        case .cult:
+            // {"type": "statblockInline", "statblockType": "cult", "statblockData": {...}}
+            statblock = try .cult(container.decode(Cult.self, forKey: .statblockData))
+        case .deity:
+            // {"type": "statblockInline", "statblockType": "deity", "statblockData": {...}}
+            statblock = try .deity(container.decode(Deity.self, forKey: .statblockData))
         case .disease:
             // {"type": "statblockInline", "statblockType": "disease", "statblockData": {...}}
             statblock = try .disease(container.decode(Disease.Rules.self, forKey: .statblockData))
@@ -49,6 +58,15 @@ extension Entry.StatblockInline: Codable {
         case .optionalFeature:
             // {"type": "statblockInline", "statblockType": "optionalfeature", "statblockData": {...}}
             statblock = try .optionalFeature(container.decode(OptionalFeature.self, forKey: .statblockData))
+        case .psionic:
+            // {"type": "statblockInline", "statblockType": "psionic", "statblockData": {...}}
+            statblock = try .psionic(container.decode(Psionic.self, forKey: .statblockData))
+        case .recipe:
+            // {"type": "statblockInline", "statblockType": "recipe", "statblockData": {...}}
+            statblock = try .recipe(container.decode(Recipe.self, forKey: .statblockData))
+        case .reward:
+            // {"type": "statblockInline", "statblockType": "reward", "statblockData": {...}}
+            statblock = try .reward(container.decode(Reward.self, forKey: .statblockData))
         case .rule:
             // {"type": "statblockInline", "statblockType": "variantrule", "statblockData": {...}}
             statblock = try .rule(container.decode(Rule.self, forKey: .statblockData))
@@ -94,9 +112,12 @@ extension Entry.StatblockInline: Codable {
         switch statblock {
         case let .action(value): try container.encode(value, forKey: .statblockData)
         case let .background(value): try container.encode(value, forKey: .statblockData)
+        case let .boon(value): try container.encode(value, forKey: .statblockData)
         case let .characterOption(value): try container.encode(value, forKey: .statblockData)
         case let .condition(value): try container.encode(value, forKey: .statblockData)
         case let .creature(value): try container.encode(value, forKey: .statblockData)
+        case let .cult(value): try container.encode(value, forKey: .statblockData)
+        case let .deity(value): try container.encode(value, forKey: .statblockData)
         case let .disease(value): try container.encode(value, forKey: .statblockData)
         case let .feat(value): try container.encode(value, forKey: .statblockData)
         case let .hazard(value): try container.encode(value, forKey: .statblockData)
@@ -105,6 +126,9 @@ extension Entry.StatblockInline: Codable {
         case let .legendaryGroup(value): try container.encode(value, forKey: .statblockData)
         case let .object(value): try container.encode(value, forKey: .statblockData)
         case let .optionalFeature(value): try container.encode(value, forKey: .statblockData)
+        case let .psionic(value): try container.encode(value, forKey: .statblockData)
+        case let .recipe(value): try container.encode(value, forKey: .statblockData)
+        case let .reward(value): try container.encode(value, forKey: .statblockData)
         case let .rule(value): try container.encode(value, forKey: .statblockData)
         case let .sense(value): try container.encode(value, forKey: .statblockData)
         case let .skill(value): try container.encode(value, forKey: .statblockData)

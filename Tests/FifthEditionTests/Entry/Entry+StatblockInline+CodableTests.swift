@@ -53,6 +53,11 @@ struct EntryStatblockInlineCodableTests {
             #"{"name": "Test", "source": "HB"}"#,
         ),
         (
+            .boon(Boon(name: "Test", source: "HB", type: .demonic, entries: ["Text."])),
+            .boon,
+            #"{"name": "Test", "source": "HB", "type": "Demonic", "entries": ["Text."]}"#,
+        ),
+        (
             .characterOption(CharacterOption(name: "Test", source: "HB")),
             .characterOption,
             #"{"name": "Test", "source": "HB"}"#,
@@ -61,6 +66,16 @@ struct EntryStatblockInlineCodableTests {
             .condition(Condition.Rules(name: "Test", source: "HB", entries: ["Text."])),
             .condition,
             #"{"name": "Test", "source": "HB", "entries": ["Text."]}"#,
+        ),
+        (
+            .cult(Cult(name: "Test", source: "HB", entries: ["Text."])),
+            .cult,
+            #"{"name": "Test", "source": "HB", "entries": ["Text."]}"#,
+        ),
+        (
+            .deity(Deity(name: "Test", source: "HB", pantheon: .greek)),
+            .deity,
+            #"{"name": "Test", "source": "HB", "pantheon": "Greek"}"#,
         ),
         (
             .disease(Disease.Rules(name: "Test", source: "HB", entries: ["Text."])),
@@ -101,6 +116,21 @@ struct EntryStatblockInlineCodableTests {
             .optionalFeature(OptionalFeature(name: "Test", source: "HB")),
             .optionalFeature,
             #"{"name": "Test", "source": "HB"}"#,
+        ),
+        (
+            .psionic(Psionic(name: "Test", source: "HB", type: .talent)),
+            .psionic,
+            #"{"name": "Test", "source": "HB", "type": "T"}"#,
+        ),
+        (
+            .recipe(Recipe(name: "Test", source: "HB", ingredients: ["Text."], instructions: ["Text."])),
+            .recipe,
+            #"{"name": "Test", "source": "HB", "ingredients": ["Text."], "instructions": ["Text."]}"#,
+        ),
+        (
+            .reward(Reward(name: "Test", source: "HB", type: .charm, entries: ["Text."])),
+            .reward,
+            #"{"name": "Test", "source": "HB", "type": "Charm", "entries": ["Text."]}"#,
         ),
         (
             .rule(Rule(name: "Test", source: "HB", entries: ["Text."])),
@@ -208,19 +238,19 @@ struct EntryStatblockInlineCodableTests {
             json: """
             {
                 "type": "statblockInline",
-                "statblockType": "recipe",
+                "statblockType": "citation",
                 "statblockData": {
-                    "name": "Boiled Eggs",
+                    "name": "Test",
                     "source": "HB"
                 },
                 "style": "inset"
             }
             """,
-            value: Entry.statblockInline(.init(.other(.recipe), style: .inset)),
+            value: Entry.statblockInline(.init(.other(.citation), style: .inset)),
             encodedJson: """
             {
                 "type": "statblockInline",
-                "statblockType": "recipe",
+                "statblockType": "citation",
                 "style": "inset"
             }
             """,

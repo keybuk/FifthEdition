@@ -19,6 +19,9 @@ public extension Entry {
             /// Background.
             case background(Background)
 
+            /// Boon granted by a supernatural being.
+            case boon(Boon)
+
             /// Character option.
             case characterOption(CharacterOption)
 
@@ -27,6 +30,12 @@ public extension Entry {
 
             /// Creature.
             case creature(Creature)
+
+            /// Cult.
+            case cult(Cult)
+
+            /// Deity.
+            case deity(Deity)
 
             /// Rules for a disease.
             case disease(Disease.Rules)
@@ -51,6 +60,15 @@ public extension Entry {
 
             /// Optional feature.
             case optionalFeature(OptionalFeature)
+
+            /// Psionic talent or discipline.
+            case psionic(Psionic)
+
+            /// Recipe.
+            case recipe(Recipe)
+
+            /// Reward, such as a blessing or charm.
+            case reward(Reward)
 
             /// Rule.
             case rule(Rule)
@@ -82,8 +100,6 @@ public extension Entry {
             /// Vehicle upgrade.
             case vehicleUpgrade(VehicleUpgrade)
 
-            // TODO: other statblock types, such as `deity`, `recipe` and `reward`.
-
             /// Statblock of any other kind, holding only the kind.
             case other(Entity)
 
@@ -92,9 +108,12 @@ public extension Entry {
                 switch self {
                 case .action: .action
                 case .background: .background
+                case .boon: .boon
                 case .characterOption: .characterOption
                 case .condition: .condition
                 case .creature: .creature
+                case .cult: .cult
+                case .deity: .deity
                 case .disease: .disease
                 case .feat: .feat
                 case .hazard: .hazard
@@ -103,6 +122,9 @@ public extension Entry {
                 case .legendaryGroup: .legendaryGroup
                 case .object: .object
                 case .optionalFeature: .optionalFeature
+                case .psionic: .psionic
+                case .recipe: .recipe
+                case .reward: .reward
                 case .rule: .rule
                 case .sense: .sense
                 case .skill: .skill
