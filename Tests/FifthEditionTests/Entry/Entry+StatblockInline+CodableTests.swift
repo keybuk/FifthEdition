@@ -5,6 +5,7 @@
 //  Created by Scott James Remnant on 12/28/25.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
@@ -233,27 +234,19 @@ struct EntryStatblockInlineCodableTests {
     }
 
     @Test
-    func `Inline statblock entry of other type`() throws {
-        try testCodable(
-            json: """
-            {
-                "type": "statblockInline",
-                "statblockType": "citation",
-                "statblockData": {
-                    "name": "Test",
-                    "source": "HB"
-                },
-                "style": "inset"
+    func `Unknown inline statblock is not decoded`() {
+        let json = """
+        {
+            "type": "statblockInline",
+            "statblockType": "citation",
+            "statblockData": {
+                "name": "Test",
+                "source": "HB"
             }
-            """,
-            value: Entry.statblockInline(.init(.other(.citation), style: .inset)),
-            encodedJson: """
-            {
-                "type": "statblockInline",
-                "statblockType": "citation",
-                "style": "inset"
-            }
-            """,
-        )
+        }
+        """
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Entry.self, from: Data(json.utf8))
+        }
     }
 }

@@ -98,8 +98,11 @@ extension Entry.StatblockInline: Codable {
             // {"type": "statblockInline", "statblockType": "vehicleUpgrade", "statblockData": {...}}
             statblock = try .vehicleUpgrade(container.decode(VehicleUpgrade.self, forKey: .statblockData))
         default:
-            // The statblockData of any other kind is ignored.
-            statblock = .other(entity)
+            throw DecodingError.dataCorruptedError(
+                forKey: .statblockType,
+                in: container,
+                debugDescription: "Unknown content: \(entity.rawValue)",
+            )
         }
         dependencies = try container.decodeIfPresent([String].self, forKey: .dependencies) ?? []
         style = try container.decodeIfPresent(Entry.Statblock.Style.self, forKey: .style)
@@ -139,7 +142,6 @@ extension Entry.StatblockInline: Codable {
         case let .trap(value): try container.encode(value, forKey: .statblockData)
         case let .vehicle(value): try container.encode(value, forKey: .statblockData)
         case let .vehicleUpgrade(value): try container.encode(value, forKey: .statblockData)
-        case .other: break
         }
         try container.encodeIfPresent(!dependencies.isEmpty ? dependencies : nil, forKey: .dependencies)
         try container.encodeIfPresent(style, forKey: .style)

@@ -100,9 +100,6 @@ public extension Entry {
             /// Vehicle upgrade.
             case vehicleUpgrade(VehicleUpgrade)
 
-            /// Statblock of any other kind, holding only the kind.
-            case other(Entity)
-
             /// Kind of content.
             public var entity: Entity {
                 switch self {
@@ -135,7 +132,6 @@ public extension Entry {
                 case .trap: .trap
                 case .vehicle: .vehicle
                 case .vehicleUpgrade: .vehicleUpgrade
-                case let .other(entity): entity
                 }
             }
         }
