@@ -34,6 +34,32 @@ struct AttributedStringEntryTests {
         #expect(String(attributed.characters) == "1200")
     }
 
+    @Test
+    func `link to an external URL has the link attribute`() throws {
+        let url = try #require(URL(string: "https://www.dndbeyond.com/"))
+        let link: Entry = .link(.init(entry: "D&D {@b Beyond}", href: .external(url)))
+        let entry: Entry = .inline(.init(entries: ["See ", link]))
+        let attributed = try #require(AttributedString(entry: entry, locale: Self.locale))
+        #expect(String(attributed.characters) == "See D&D Beyond")
+
+        let see = try #require(attributed.range(of: "See "))
+        #expect(attributed[see].link == nil)
+        let range = try #require(attributed.range(of: "D&D Beyond"))
+        #expect(attributed[range].link == url)
+    }
+
+    @Test
+    func `link to a page has the reference attribute`() throws {
+        let entry: Entry = .link(.init(
+            entry: "Point Buy Calculator",
+            href: .internal(.init(path: "statgen.html", hash: "pointbuy")),
+        ))
+        let attributed = try #require(AttributedString(entry: entry, locale: Self.locale))
+        #expect(String(attributed.characters) == "Point Buy Calculator")
+        #expect(attributed.reference == .page(path: "statgen.html", hash: "pointbuy"))
+        #expect(attributed.link == nil)
+    }
+
     @Test(arguments: [
         Entry.inline(.init(entries: ["advantage against ", .integer(2), " {@b humanoids}"])),
         .inlineBlock(.init(entries: ["advantage against ", .integer(2), " {@b humanoids}"])),
