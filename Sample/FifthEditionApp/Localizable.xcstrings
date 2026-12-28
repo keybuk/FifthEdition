@@ -91,6 +91,9 @@
     "No Sources Selected" : {
       "comment" : "Title shown in place of a list when the source filter hides everything in it."
     },
+    "Not in the library" : {
+      "comment" : "Shown in place of a statblock within text when its content hasn't been read."
+    },
     "Objects" : {
       "comment" : "Title of the list of objects, shown in the sidebar."
     },

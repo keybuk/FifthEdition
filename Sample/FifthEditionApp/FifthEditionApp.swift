@@ -17,6 +17,7 @@ struct FifthEditionApp: App {
                 // Set once here, away from state that changes, so that the views aren't created again each time it
                 // does.
                 .entryImage { LibraryImage($0) }
+                .entryStatblock { ReferencedContentView($0.reference) }
         }
         .commands {
             OpenCommands()
