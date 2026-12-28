@@ -23,7 +23,7 @@ extension Dice: Rollable {
     }
 
     /// The average roll, before rounding.
-    private var mean: Double {
+    var mean: Double {
         switch self {
         case let .dice(die, count, selection):
             return count.mean { value in

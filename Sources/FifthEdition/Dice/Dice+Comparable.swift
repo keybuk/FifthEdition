@@ -7,24 +7,23 @@
 
 extension Dice: Comparable {
     public static func < (lhs: Self, rhs: Self) -> Bool {
-        let (lhsTerms, rhsTerms) = (lhs.terms, rhs.terms)
-        return if lhsTerms.lexicographicallyPrecedes(rhsTerms, by: { $0.precedes($1) }) {
-            true
-        } else if rhsTerms.lexicographicallyPrecedes(lhsTerms, by: { $0.precedes($1) }) {
-            false
-        } else {
-            lhs.precedesByStructure(rhs)
-        }
+        let (lhsAverage, rhsAverage) = (lhs.comparableAverage, rhs.comparableAverage)
+        return if lhsAverage != rhsAverage { lhsAverage < rhsAverage } else { lhs.precedesByStructure(rhs) }
     }
 
-    /// Returns whether this notation is ordered before another whose terms compare as equal.
+    /// Average roll, without the error of floating-point arithmetic that would order equal averages at random.
+    private var comparableAverage: Double {
+        (mean * 1e9).rounded() / 1e9
+    }
+
+    /// Returns whether this notation is ordered before another with the same average.
     ///
     /// Dice are ordered by die, then count, then selection, and before numbers; variables and functions follow,
     /// and operations come last, in order of precedence.
     ///
     /// - Parameter other: Notation to compare with.
     /// - Returns: `true` if this notation is ordered before `other`.
-    fileprivate func precedesByStructure(_ other: Self) -> Bool {
+    private func precedesByStructure(_ other: Self) -> Bool {
         switch (self, other) {
         case let (.dice(lhsDie, lhsCount, lhsSelection), .dice(rhsDie, rhsCount, rhsSelection)):
             if lhsDie != rhsDie {
@@ -56,30 +55,6 @@ extension Dice: Comparable {
              (.function, .operation):
             true
         default: false
-        }
-    }
-}
-
-private extension Dice.Term {
-    /// Largest value the term can contribute to the result.
-    var largestValue: Double {
-        if isSubtracted { -notation.bounds.lowerBound } else { notation.bounds.upperBound }
-    }
-
-    /// Returns whether this term is ordered before another.
-    ///
-    /// Terms are ordered by the largest value they can contribute, then by the structure of their notation,
-    /// with a subtracted term before the same term added.
-    ///
-    /// - Parameter other: Term to compare with.
-    /// - Returns: `true` if this term is ordered before `other`.
-    func precedes(_ other: Self) -> Bool {
-        if largestValue != other.largestValue {
-            largestValue < other.largestValue
-        } else if notation != other.notation {
-            notation.precedesByStructure(other.notation)
-        } else {
-            isSubtracted && !other.isSubtracted
         }
     }
 }
