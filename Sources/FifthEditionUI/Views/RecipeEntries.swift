@@ -22,6 +22,11 @@ import SwiftUI
 /// .tint(.statBlock)
 /// ```
 ///
+/// To display a recipe that makes more or less, pass one that has been scaled:
+/// ```swift
+/// RecipeEntries(recipe: recipe.scaled(by: 2))
+/// ```
+///
 /// Both editions display a recipe's ingredients and instructions in the same format, so the edition is accepted for
 /// consistency with ``RecipeStats`` and ignored.
 ///
@@ -129,6 +134,39 @@ public struct RecipeEntries: View {
             .entries(.init(name: "To Make the Glaze", entries: ["Melt the sugar with a tablespoon of water."])),
         ],
     )
+
+    ScrollView {
+        VStack(alignment: .leading) {
+            RecipeStats(recipe: recipe)
+            RecipeEntries(recipe: recipe)
+        }
+        .tint(.statBlock)
+        .padding()
+    }
+}
+
+#Preview("Scaled") {
+    let recipe = Recipe(
+        name: "Owlbear Cookies",
+        source: "HF",
+        makes: "24 cookies",
+        ingredients: [
+            .ingredient(.init(entry: "{=amount1/v} cups flour", amounts: [1: 1.5])),
+            .ingredient(.init(entry: "{=amount1/c} large {@unit {=amount1/v}|egg|eggs}", amounts: [1: 1])),
+            .entries(.init(name: "Glaze", entries: [
+                .ingredient(.init(entry: "{=amount1/v} cup sugar", amounts: [1: 0.33])),
+            ])),
+            "Salt, to taste",
+        ],
+        equipment: [
+            .ingredient(.init(entry: "{=amount1/xt} baking sheet", amounts: [1: 1])),
+        ],
+        cooksNotes: ["Use the egg of a chicken. The owlbear will notice."],
+        instructions: [
+            "Mix everything but the sugar, and bake until golden.",
+            .entries(.init(name: "To Make the Glaze", entries: ["Melt the sugar with a tablespoon of water."])),
+        ],
+    ).scaled(by: 2)
 
     ScrollView {
         VStack(alignment: .leading) {

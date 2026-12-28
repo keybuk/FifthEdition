@@ -42,6 +42,11 @@ public extension Entry {
         ///
         /// The variables in the markup of ``entry`` refer to the amounts by these numbers.
         public var amounts: [Int: Double] = [:]
+
+        /// Amounts in the original recipe, by number, or empty when the ingredient hasn't been scaled.
+        ///
+        /// They aren't encoded.
+        public var originalAmounts: [Int: Double] = [:]
     }
 }
 

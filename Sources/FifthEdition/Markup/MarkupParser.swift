@@ -36,6 +36,9 @@ struct MarkupParser {
             case let .variable(name):
                 var attributes = attributes
                 attributes[Attributes.VariableAttribute.self] = name
+                if let note = originalAmountNote(name) {
+                    attributes[Attributes.TooltipAttribute.self] = note
+                }
                 result += AttributedString(variableText(name) ?? "{=\(name)}", attributes: attributes)
             case let .tag(name, text):
                 result += try parseTag(name, text: text, attributes: attributes)
@@ -779,6 +782,19 @@ struct MarkupParser {
         }
 
         return value
+    }
+
+    /// Returns a note of the amount in the original recipe.
+    /// - Parameter name: Name of the variable that the amount fills in.
+    /// - Returns: Localized text, or `nil` if the ingredient hasn't been scaled or the amount is written the same.
+    private func originalAmountNote(_ name: String) -> String? {
+        guard let variable = Entry.Ingredient.Variable(name),
+              let amount = ingredient?.originalAmounts[variable.index]
+        else { return nil }
+
+        let text = variable.text(for: amount, locale: locale)
+        guard text != variableText(name) else { return nil }
+        return String(localized: "In the original recipe: \(text)", bundle: .module, locale: locale)
     }
 
     /// Returns text with each prompt for a number replaced by a placeholder.

@@ -72,6 +72,11 @@ public struct Recipe: Equatable, Hashable, Sendable {
     /// Minutes that the recipe takes, for each part of the work that it gives a time for.
     public var time: [TimeType: ClosedRange<Int>] = [:]
 
+    /// How many times the original amounts the recipe has been scaled to, by ``scaled(by:)``.
+    ///
+    /// It isn't encoded, because the scaled amounts are.
+    public var scale: Double = 1
+
     // MARK: Entry
 
     /// Ingredients, which may be in groups with a name.

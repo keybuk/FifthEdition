@@ -1054,6 +1054,9 @@
     "If the wearer has a Strength score lower than %@, their speed is reduced by 10 feet." : {
       "comment" : "Rule for heavy armor. The argument is the Strength score that the armor needs."
     },
+    "In the original recipe: %@" : {
+      "comment" : "Tooltip of an amount in a recipe that has been scaled. The argument is the amount before it was, such as 1½."
+    },
     "Increase one ability score of your choice by %@, to a maximum of %@." : {
       "comment" : "An increase to any one ability score. The first argument is the formatted amount. The second argument is the formatted maximum score.",
       "localizations" : {
