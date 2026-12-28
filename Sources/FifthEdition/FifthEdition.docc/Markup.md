@@ -39,9 +39,9 @@ Parsing throws a ``MarkupError`` for a tag that is not known, and for a value th
 such as dice that are not a ``Dice`` notation, a modifier that is not a whole number, or an ability or skill that is
 not known. Optional arguments may be missing, and text beginning with a tag that is never closed is kept as written.
 
-Two other forms use braces. A variable such as `{=amount1/v}` is filled in by the entry it appears in, so is kept in
-the text as written, and marked with the `variable` attribute. Text beginning `{#`, such as `{#itemEntry ...}`, is a
-template expanded when items are loaded, and is left alone.
+Two other forms use braces. A variable such as `{=amount1/v}` is filled in with an amount when it appears in the text
+of an ``Entry/Ingredient``, and is otherwise kept as written. Either way it is marked with the `variable` attribute.
+Text beginning `{#`, such as `{#itemEntry ...}`, is a template expanded when items are loaded, and is left alone.
 
 ### Attributes
 
@@ -64,7 +64,7 @@ attribute in the ``Foundation/AttributeScopes/FifthEditionAttributes`` scope:
 | `difficultyClass` | ``MarkupDifficultyClass`` | Difficulty class. |
 | `roll` | ``MarkupRoll`` | Dice that can be rolled. |
 | `reference` | ``MarkupReference`` | Other content the text refers to. |
-| `variable` | `String` | Name of a variable to be filled in. |
+| `variable` | `String` | Name of a variable, whether or not it was filled in. |
 
 Read them from the runs of the parsed string:
 
@@ -104,7 +104,7 @@ These tags take the text to style as their only argument, except where shown.
 | `{@tip text\|tooltip}`, `{@help text\|tooltip}` | `tooltip` |
 | `{@footnote text\|footnote\|`*title*`}` | `footnote` |
 | `{@homebrew `*new text*`\|`*old text*`}` | `homebrew`, displaying `[...]` when text was only removed |
-| `{@unit amount\|singular\|`*plural*`}` | `unit`, displaying the plural when the amount is a number greater than one |
+| `{@unit amount\|singular\|`*plural*`}` | `unit`, displaying the plural when the amount is a number, or a variable filled in with one, greater than one |
 
 ### Labels
 

@@ -35,12 +35,12 @@ public extension Entry {
         /// Identifier of the entry.
         public var id: String?
 
-        /// Ingredient text.
+        /// Ingredient text, whose markup has a variable for each amount.
         public var entry: Entry
 
         /// Scalable amounts, by number.
         ///
-        /// The markup of ``entry`` has a variable for each amount, which refers to it by this number.
+        /// The variables in the markup of ``entry`` refer to the amounts by these numbers.
         public var amounts: [Int: Double] = [:]
     }
 }

@@ -14,7 +14,7 @@ public extension LocalizedStringKey.StringInterpolation {
 
     /// Appends an entry that is displayed as text, in a markup style.
     ///
-    /// Strings, integers, and inline entries made only of those are text, which is when
+    /// Strings, integers, and ingredients and inline entries made only of those are text, which is when
     /// `Entry.isText` is true. This is the text path of
     /// ``EntryView``, which a view uses directly to join the text of an entry with text of its own. Any other entry
     /// is displayed by ``EntryView``, and nothing is appended for it.
