@@ -33,6 +33,9 @@ public protocol PublishedCorpus: DecodableContent {
     /// Date of publication.
     var published: Date { get set }
 
+    /// Table of contents.
+    var contents: [Contents] { get set }
+
     /// Text of the book or adventure, with an entry for each item in its table of contents.
     ///
     /// Empty when the text has not been read, see <doc:Parsing#Reading-Books-and-Adventures>.
