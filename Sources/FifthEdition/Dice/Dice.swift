@@ -24,6 +24,8 @@ import Foundation
 /// | `.dice(.d6) * 2` | `1d6 × 2` |
 /// | `.dice(.d4) * .d6` | `1d4 × 1d6` |
 ///
+/// See <doc:RollingDice> for how to roll a notation, and fill in its variables.
+///
 /// ## Format
 ///
 /// ``init(string:)`` parses a notation from a string, which is also how a notation is decoded. The string is one or
