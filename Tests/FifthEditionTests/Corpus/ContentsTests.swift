@@ -140,6 +140,16 @@ struct ContentsCodableTests {
     }
 }
 
+struct HeaderCodableTests {
+    @Test(arguments: [
+        ("Aarakocra", #"{"header": "Aarakocra", "statblock": true}"#, nil),
+        ("Dwarf (Duergar)", #"{"header": "Dwarf (Duergar)", "source": "MTF", "statblock": true}"#, "MTF"),
+    ])
+    func `Header of a stat block found by name`(header: String, json: String, source: String?) throws {
+        try testCodable(json: json, value: Header(header, statblock: .named(source: source)))
+    }
+}
+
 struct HeaderInitTests {
     @Test
     func `init(stringLiteral:) sets header`() {

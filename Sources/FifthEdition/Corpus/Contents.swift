@@ -48,12 +48,25 @@ public struct Header: Equatable, Hashable, Sendable {
     /// For example, if there are two `"Treasure"` headings with a table of contents entry, and you wish the entry to
     /// link to the second instance, set ``index`` to `1`.
     public var index: Int?
+
+    /// Stat block that the heading is of, rather than of a section of text.
+    public var statblock: Statblock?
 }
 
 extension Header: ExpressibleByStringLiteral {
     /// Initialize ``header`` from a string literal.
     public init(stringLiteral value: String) {
         self.init(value)
+    }
+}
+
+public extension Header {
+    /// Stat block that a heading in the table of contents is of.
+    enum Statblock: Equatable, Hashable, Sendable {
+        /// Stat block of content of any kind that has the text of the heading as its name.
+        ///
+        /// The source is that of the content, or `nil` when it has the source of the book or adventure.
+        case named(source: String?)
     }
 }
 
