@@ -13,7 +13,8 @@ import SwiftUI
 /// Quotation marks surround the whole of the quote rather than each of its paragraphs, and its text is in italics,
 /// unless the quote is to be displayed without either. The people quoted follow it, then the work it is taken from.
 ///
-/// A quote with the style `Entry.Quote.Style.pull` is centered, and in larger type.
+/// A quote with the style `Entry.Quote.Style.pull` is centered, and in larger type. Any other is centered only where
+/// the text around it is.
 struct EntryQuote: View {
     /// Font of the text around the quote, or `nil` for the default.
     @Environment(\.font) private var font
@@ -23,6 +24,9 @@ struct EntryQuote: View {
 
     /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
+
+    /// Alignment of the text around the quote.
+    @Environment(\.multilineTextAlignment) private var multilineTextAlignment
 
     /// Quote to display.
     private let quote: Entry.Quote
@@ -35,8 +39,9 @@ struct EntryQuote: View {
 
     var body: some View {
         let isPull = quote.style == .pull
+        let isCentered = isPull || multilineTextAlignment == .center
 
-        VStack(alignment: isPull ? .center : .leading, spacing: 8) {
+        VStack(alignment: isCentered ? .center : .leading, spacing: 8) {
             ForEach(quote.entries.indices, id: \.self) { index in
                 paragraph(at: index)
             }
@@ -49,8 +54,8 @@ struct EntryQuote: View {
                     .frame(maxWidth: .infinity, alignment: isPull ? .center : .trailing)
             }
         }
-        .multilineTextAlignment(isPull ? .center : .leading)
-        .frame(maxWidth: .infinity, alignment: isPull ? .center : .leading)
+        .multilineTextAlignment(isCentered ? .center : .leading)
+        .frame(maxWidth: .infinity, alignment: isCentered ? .center : .leading)
     }
 
     /// Returns the view for a paragraph of the quote, with the quotation marks that it has.
