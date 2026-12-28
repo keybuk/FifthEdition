@@ -37,7 +37,7 @@ struct AdventureCodableTests {
                                                                 month: 7,
                                                                 day: 15).date),
                              level: .range(1...5),
-                             storyline: "Starter Set",
+                             storyline: .starterSet,
                              contents: []),
         )
     }
@@ -89,7 +89,7 @@ struct AdventureCodableTests {
                              publishedOrder: 0,
                              author: "Wizards RPG Team",
                              level: .range(1...6),
-                             storyline: "Essentials Kit",
+                             storyline: .essentialsKit,
                              cover: .path("covers/DIP.webp"),
                              contents: [
                                  Contents("Running the Adventure",
@@ -134,7 +134,7 @@ struct AdventureCodableTests {
                                                                 month: 10,
                                                                 day: 7).date),
                              level: .range(3...18),
-                             storyline: "Planescape",
+                             storyline: .planescape,
                              contents: []),
         )
     }
@@ -171,7 +171,7 @@ struct AdventureCodableTests {
                                                      month: 9,
                                                      day: 19).date,
                              level: .range(1...5),
-                             storyline: "Starter Set",
+                             storyline: .starterSet,
                              contents: []),
         )
     }
@@ -211,7 +211,7 @@ struct AdventureCodableTests {
                              alAveragePlayerLevel: 1,
                              alLength: 5...5,
                              alId: "DDEX1-01",
-                             storyline: "Tyranny of Dragons",
+                             storyline: .tyrannyOfDragons,
                              contents: []),
         )
     }
@@ -252,7 +252,7 @@ struct AdventureCodableTests {
                              alAveragePlayerLevel: 9,
                              alLength: 6...8,
                              alId: "DDIA-MORD",
-                             storyline: "Fifth Edition",
+                             storyline: .init(rawValue: "Fifth Edition"),
                              contents: []),
         )
     }

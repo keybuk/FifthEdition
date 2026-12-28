@@ -17,7 +17,7 @@ struct AdventuresCodableTests {
         group: .supplement,
         published: Date(timeIntervalSince1970: 0),
         level: .range(1...5),
-        storyline: "SpideySense",
+        storyline: .init(rawValue: "SpideySense"),
         contents: [Contents("Web-Slinging")],
     )
 
@@ -73,7 +73,7 @@ struct AdventuresCodableTests {
                                                              month: 7,
                                                              day: 15).date),
                           level: .range(1...5),
-                          storyline: "Starter Set",
+                          storyline: .starterSet,
                           contents: []),
             ]),
         )
@@ -161,7 +161,7 @@ struct AdventuresTests {
             group: .supplement,
             published: Date(timeIntervalSince1970: 0),
             level: .range(1...5),
-            storyline: "SpideySense",
+            storyline: .init(rawValue: "SpideySense"),
         )
         #expect(Adventures.entriesPath(for: adventure) == "data/adventure/adventure-pgte.json")
     }

@@ -65,7 +65,7 @@ extension Adventure: Codable {
         publishedOrder = try container.decodeIfPresent(Int.self, forKey: .publishedOrder)
         cover = try container.decodeIfPresent(MediaHref.self, forKey: .cover)
         coverCredit = try container.decodeIfPresent(String.self, forKey: .coverCredit)
-        storyline = try container.decode(String.self, forKey: .storyline)
+        storyline = try container.decode(Storyline.self, forKey: .storyline)
     }
 
     public func encode(to encoder: any Encoder) throws {
