@@ -26,6 +26,12 @@ public extension Homebrew {
         /// Psionics that may be copied, by their identifiers.
         public var psionics: CopyDecodingConfiguration<Psionic> = .init()
 
+        /// Recipes that may be copied, by their identifiers.
+        public var recipes: CopyDecodingConfiguration<Recipe> = .init()
+
+        /// Rewards that may be copied, by their identifiers.
+        public var rewards: CopyDecodingConfiguration<Reward> = .init()
+
         /// Bastion facilities that may be copied, by their identifiers.
         public var facilities: CopyDecodingConfiguration<BastionFacility> = .init()
     }

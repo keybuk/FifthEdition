@@ -170,4 +170,43 @@ struct HomebrewDecodingConfigurationTests {
         #expect(homebrew.psionics.map(\.type) == [.talent])
         #expect(homebrew.facilities.map(\.entries) == [bedroom.entries])
     }
+
+    @Test
+    func `Copies of recipes and rewards`() throws {
+        let data = Self.data(#"""
+        "recipe": [
+            {
+                "name": "Rustier Rations",
+                "source": "HB",
+                "_copy": {"name": "Iron Rations", "source": "HF"}
+            }
+        ],
+        "reward": [
+            {
+                "name": "Charm of Falling",
+                "source": "HB",
+                "_copy": {"name": "Charm of Feather Falling", "source": "DMG"}
+            }
+        ]
+        """#)
+        let rations = Recipe(name: "Iron Rations", source: "HF", ingredients: ["Hardtack"], instructions: ["Chew."])
+        let charm = Reward(name: "Charm of Feather Falling", source: "DMG", type: .charm, entries: ["You fall."])
+        #expect(throws: UnresolvedCopiesError([
+            .recipe: ["Iron Rations|HF"],
+            .reward: ["Charm of Feather Falling|DMG"],
+        ])) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        let homebrew = try JSONDecoder().decode(
+            Homebrew.self,
+            from: data,
+            configuration: Homebrew.DecodingConfiguration(
+                recipes: CopyDecodingConfiguration([rations.uid: rations]),
+                rewards: CopyDecodingConfiguration([charm.uid: charm]),
+            ),
+        )
+        #expect(homebrew.recipes.map(\.instructions) == [rations.instructions])
+        #expect(homebrew.rewards.map(\.type) == [.charm])
+    }
 }

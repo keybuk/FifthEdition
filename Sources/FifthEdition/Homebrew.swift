@@ -84,6 +84,12 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of psionics.
     public var psionics: [Psionic] = []
 
+    /// List of recipes.
+    public var recipes: [Recipe] = []
+
+    /// List of rewards.
+    public var rewards: [Reward] = []
+
     /// List of tables.
     public var tables: [Table] = []
 
