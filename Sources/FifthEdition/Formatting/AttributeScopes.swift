@@ -366,6 +366,11 @@ public extension AttributeScopes {
             public static let name = "OptionalFeatureType"
         }
 
+        public enum OrdinalAttribute: AttributedStringKey {
+            public typealias Value = Ordinal
+            public static let name = "Ordinal"
+        }
+
         public enum PassiveAttribute: AttributedStringKey {
             public typealias Value = Passive
             public static let name = "Passive"
@@ -774,6 +779,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``OptionalFeatureType`` that the text was formatted from.
         public let optionalFeatureType: OptionalFeatureTypeAttribute
+
+        /// Attribute holding the ``Ordinal`` that the text was formatted from.
+        public let ordinal: OrdinalAttribute
 
         /// Attribute holding the ``Passive`` that the text was formatted from.
         public let passive: PassiveAttribute
