@@ -79,6 +79,7 @@ struct DataTests {
         Languages.self,
         LegendaryGroups.self,
         MagicVariants.self,
+        NameTables.self,
         Objects.self,
         OptionalFeatures.self,
         Psionics.self,
@@ -809,6 +810,32 @@ struct DataTests {
             in: "magicvariant",
             at: directory.appending(path: MagicVariants.jsonPath),
             for: MagicVariant.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode name tables`() throws {
+        let directory = try #require(Self.directory)
+        let groups = try Self.decode(NameTables.self, at: directory.appending(path: NameTables.jsonPath)).groups
+        #expect(!groups.isEmpty)
+
+        // Every table has a row for each roll, up to the highest result of its dice.
+        for group in groups {
+            for table in group.tables {
+                let range = try #require(table.dice?.range)
+                #expect(table.rows.flatMap { Array($0.rolls) } == Array(range), "\(group.name)")
+            }
+        }
+    }
+
+    @Test
+    func `Name table group keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "name",
+            at: directory.appending(path: NameTables.jsonPath),
+            for: NameTableGroup.CodingKeys.self,
         )
         #expect(unknownKeys == [])
     }

@@ -30,6 +30,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/items.json`: 1.14.30
  * `schema-template/languages.json`: 1.2.0
  * `schema-template/magicvariants.json`: 1.9.21
+ * `schema-template/names.json`: 1.3.2
  * `schema-template/objects.json`: 1.4.0
  * `schema-template/optionalfeatures.json`: 1.12.12
  * `schema-template/psionics.json`: 1.3.0
