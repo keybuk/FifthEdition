@@ -189,6 +189,7 @@ struct EntryStatblockInlineCodableTests {
         statblockData: String,
     ) throws {
         #expect(statblock.entity == entity)
+        #expect(statblock.content.uid == "Test|HB")
         try testCodable(
             json: """
             {
