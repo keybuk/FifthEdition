@@ -449,6 +449,9 @@
     "Control: %@" : {
       "comment" : "Title of the section of a ship that describes a component that steers it. The argument is the name of the component."
     },
+    "Cook's Notes" : {
+      "comment" : "Heading of the advice from the cook in a recipe."
+    },
     "Cost:" : {
       "comment" : "Title of the line that shows the cost of an item."
     },
@@ -503,6 +506,9 @@
     "Duration:" : {
       "comment" : "Title of the duration stat of a spell."
     },
+    "Equipment" : {
+      "comment" : "Heading of the equipment that a recipe uses."
+    },
     "Expanded" : {
       "comment" : "Accessibility value of a button that displays the content of a statblock, when the content is displayed."
     },
@@ -539,8 +545,14 @@
     "Immunities" : {
       "comment" : "Title of the damage and condition immunities stat in a creature's stat block."
     },
+    "Ingredients" : {
+      "comment" : "Heading of the ingredients of a recipe."
+    },
     "Initiative" : {
       "comment" : "Title of the initiative stat in a creature's stat block."
+    },
+    "Instructions" : {
+      "comment" : "Heading of the steps of a recipe."
     },
     "Keel/Beam:" : {
       "comment" : "Title of the stat that shows the length and width of a spelljammer."
