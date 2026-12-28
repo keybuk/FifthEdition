@@ -245,6 +245,9 @@
     "%@ regains spent legendary actions at the start of their turn." : {
       "comment" : "Recovery of the legendary actions of a named creature in a 2014 stat block. The argument is the creature's name."
     },
+    "%@ Time:" : {
+      "comment" : "Title of a time that a recipe takes. The argument is the part of the work, such as Preparation."
+    },
     "%@ vehicle" : {
       "comment" : "Size of a vehicle, as in 2014 books. The argument is the size, such as Gargantuan."
     },
@@ -579,6 +582,9 @@
     "Level %lld Bastion Facility" : {
       "comment" : "Level of character that can have a facility of a bastion, displayed beneath the name of the facility. The argument is the level."
     },
+    "Makes" : {
+      "comment" : "Title of the stat of a recipe giving how much it makes, which reads on into the text, such as Makes 24 cookies."
+    },
     "Mastery:" : {
       "comment" : "Title of the line that shows the mastery property of a weapon."
     },
@@ -674,6 +680,9 @@
     },
     "Senses:" : {
       "comment" : "Title of the line that shows the senses of an object."
+    },
+    "Serves" : {
+      "comment" : "Title of the stat of a recipe giving how many people it serves, which reads on into the text, such as Serves 4 to 6."
     },
     "Size:" : {
       "comment" : "Title of the line that shows the size of a species."
