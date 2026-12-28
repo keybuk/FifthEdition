@@ -19,6 +19,9 @@
     "Boons" : {
       "comment" : "Title of the list of boons, shown in the sidebar."
     },
+    "Cards" : {
+      "comment" : "Title of the list of cards, shown in the sidebar."
+    },
     "Character Options" : {
       "comment" : "Title of the list of character options, shown in the sidebar."
     },
@@ -30,6 +33,9 @@
     },
     "Cults" : {
       "comment" : "Title of the list of cults, shown in the sidebar."
+    },
+    "Decks" : {
+      "comment" : "Title of the list of decks of cards, shown in the sidebar."
     },
     "Deities" : {
       "comment" : "Title of the list of deities, shown in the sidebar."

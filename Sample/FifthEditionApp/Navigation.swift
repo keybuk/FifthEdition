@@ -99,6 +99,7 @@ final class Navigation {
                 identity: bastionFacility.identity,
             )
         case let .boon(boon): WindowLocation(kind: .boons, identity: boon.identity)
+        case let .card(card): WindowLocation(kind: .cards, identity: card.identity)
         case let .characterOption(characterOption): WindowLocation(
                 kind: .characterOptions,
                 identity: characterOption.identity,
@@ -106,6 +107,7 @@ final class Navigation {
         case let .condition(rules): WindowLocation(kind: .conditions, identity: rules.identity)
         case let .creature(creature): WindowLocation(kind: .creatures, identity: creature.identity)
         case let .cult(cult): WindowLocation(kind: .cults, identity: cult.identity)
+        case let .deck(deck): WindowLocation(kind: .decks, identity: deck.identity)
         case let .deity(deity): WindowLocation(kind: .deities, identity: deity.identity)
         case let .disease(rules): WindowLocation(kind: .diseases, identity: rules.identity)
         case let .feat(feat): WindowLocation(kind: .feats, identity: feat.identity)

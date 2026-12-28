@@ -39,6 +39,7 @@ struct DataLoader {
         Backgrounds.self,
         BastionFacilities.self,
         CultsAndBoons.self,
+        Decks.self,
         Deities.self,
         Feats.self,
         Items.self,
