@@ -235,6 +235,32 @@ struct EntryStatblockInlineCodableTests {
     }
 
     @Test
+    func `Inline statblock entry of a copy`() throws {
+        let json = """
+        {
+            "type": "statblockInline",
+            "statblockType": "monster",
+            "statblockData": {
+                "name": "Goblin Cook",
+                "source": "HB",
+                "_copy": {
+                    "name": "Goblin",
+                    "source": "MM",
+                    "_mod": {
+                        "action": {"mode": "removeArr", "names": "Scimitar"}
+                    }
+                }
+            }
+        }
+        """
+        let entry = try JSONDecoder().decode(Entry.self, from: Data(json.utf8))
+        #expect(entry == .statblockInline(.init(
+            .creature(Creature(name: "Goblin Cook", source: "HB")),
+            copyOf: "Goblin|MM",
+        )))
+    }
+
+    @Test
     func `Unknown inline statblock is not decoded`() {
         let json = """
         {
