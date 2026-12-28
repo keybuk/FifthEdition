@@ -147,9 +147,9 @@ struct SpellCodableTests {
                 leveledDice: [
                     .init(label: "Acid damage", scaling: [
                         1: .dice(.d6),
-                        5: .dice(.d6, count: 2),
-                        11: .dice(.d6, count: 3),
-                        17: .dice(.d6, count: 4),
+                        5: 2 * .d6,
+                        11: 3 * .d6,
+                        17: 4 * .d6,
                     ]),
                 ],
             ),
@@ -274,10 +274,10 @@ struct SpellCodableTests {
                 duration: [EffectDuration(.instant)],
                 entries: [],
                 leveledDice: [
-                    .init(label: "Necrotic damage", scaling: [1: .dice(.d8), 5: .dice(.d8, count: 2)]),
+                    .init(label: "Necrotic damage", scaling: [1: .dice(.d8), 5: 2 * .d8]),
                     .init(
                         label: "Necrotic damage (damaged target)",
-                        scaling: [1: .dice(.d12), 5: .dice(.d12, count: 2)],
+                        scaling: [1: .dice(.d12), 5: 2 * .d12],
                     ),
                 ],
             ),
@@ -332,7 +332,7 @@ struct SpellCodableTests {
                 leveledDice: [
                     .init(label: "Fire damage to secondary creature", scaling: [
                         1: .variable(.spellcastingModifier),
-                        5: .dice(.d8) + .variable(.spellcastingModifier),
+                        5: .d8 + .variable(.spellcastingModifier),
                     ]),
                 ],
             ),

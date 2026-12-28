@@ -16,7 +16,7 @@ struct DiceCodableTests {
             json: """
             "4d6 + 10"
             """,
-            value: Dice.dice(.d6, count: 4) + 10,
+            value: 4 * .d6 + 10,
         )
     }
 
@@ -26,7 +26,7 @@ struct DiceCodableTests {
             json: """
             "1000d6 + 1000"
             """,
-            value: Dice.dice(.d6, count: 1000) + 1000,
+            value: 1000 * .d6 + 1000,
         )
     }
 
@@ -44,35 +44,35 @@ struct DiceCodableTests {
 struct DiceComparableTests {
     static let ordered: [Dice] = [
         // Averages of -3.5, and 0.
-        .dice(.d6, count: -1),
+        -1 * .d6,
         0,
 
         // Averages of 1, and 1.25.
         .dice(.d1),
         1,
-        10 / (.dice(.d4) - 2),
+        10 / (.d4 - 2),
 
         // Averages of 2.5, and 3.5.
         .dice(.d4),
         .dice(.d6),
         .dice(.d6) * 1,
-        .dice(.d6) / 1,
+        .d6 / 1,
 
         // Averages of 4, 4.5, and 5.
-        .dice(.d3, count: 2),
+        2 * .d3,
         4,
         .dice(.d8),
-        .dice(.d6) + 1,
-        .dice(.d4, count: 2),
-        .dice(.d4) + .dice(.d4),
+        .d6 + 1,
+        2 * .d4,
+        .d4 + .d4,
 
         // Averages of 6.5, 7, 7.175, 7.5, and 8.
-        .dice(.d4) + 4,
-        .dice(.d6, count: 2),
+        .d4 + 4,
+        2 * .d6,
         .dice(.d6) * 2,
         .dice(.d20, count: 2, selection: .dropHighest(1)),
         .dice(.d20, count: 2, selection: .keepLowest(1)),
-        .dice(.d4) + 5,
+        .d4 + 5,
         .dice(.d6) * 2 + 1,
 
         // Averages of 10, 10.5, and 13.825.
@@ -116,13 +116,13 @@ struct DiceComparableTests {
 struct DiceDescriptionTests {
     @Test
     func `description returns die only`() {
-        let dice = Dice.dice(.d6, count: 4)
+        let dice: Dice = 4 * .d6
         #expect(String(describing: dice) == "4d6")
     }
 
     @Test
     func `description returns die of negative count only`() {
-        let dice = Dice.dice(.d6, count: -4)
+        let dice: Dice = -4 * .d6
         #expect(String(describing: dice) == "-4d6")
     }
 
@@ -140,53 +140,53 @@ struct DiceDescriptionTests {
 
     @Test
     func `description returns die and added modifier`() {
-        let dice = Dice.dice(.d6, count: 4) + 10
+        let dice: Dice = 4 * .d6 + 10
         #expect(String(describing: dice) == "4d6 + 10")
     }
 
     @Test
     func `description returns die and subtracted modifier`() {
-        let dice = Dice.dice(.d6, count: 4) - 10
+        let dice: Dice = 4 * .d6 - 10
         #expect(String(describing: dice) == "4d6 - 10")
     }
 
     @Test
     func `description returns die added`() {
-        let dice = Dice.dice(.d6, count: 4) + .dice(.d8, count: 2)
+        let dice: Dice = 4 * .d6 + 2 * .d8
         #expect(String(describing: dice) == "4d6 + 2d8")
     }
 
     @Test
     func `description returns die subtracted`() {
-        let dice = Dice.dice(.d6, count: 4) - .dice(.d8, count: 2)
+        let dice: Dice = 4 * .d6 - 2 * .d8
         #expect(String(describing: dice) == "4d6 - 2d8")
     }
 
     @Test
     func `description returns modifier added`() {
-        let dice = Dice.dice(.d6, count: 4) + 10 + 6
+        let dice: Dice = 4 * .d6 + 10 + 6
         #expect(String(describing: dice) == "4d6 + 10 + 6")
     }
 
     @Test
     func `description returns modifier subtracted`() {
-        let dice = Dice.dice(.d6, count: 4) + 10 - 6
+        let dice: Dice = 4 * .d6 + 10 - 6
         #expect(String(describing: dice) == "4d6 + 10 - 6")
     }
 
     @Test
     func `description returns mixed dice and modifiers`() {
-        let dice = Dice.dice(.d6, count: 4) + 10 - .dice(.d8, count: 2) - 2
+        let dice: Dice = 4 * .d6 + 10 - 2 * .d8 - 2
         #expect(String(describing: dice) == "4d6 + 10 - 2d8 - 2")
     }
 
     static let grouped: [(Dice, String)] = [
-        (10 - (.dice(.d6) + 1), "10 - (1d6 + 1)"),
-        (10 - (.dice(.d6) - 1), "10 - (1d6 - 1)"),
-        (10 + (.dice(.d6) - 1), "10 + (1d6 - 1)"),
-        (.dice(.d6, count: .dice(.d4) + 1), "(1d4 + 1)d6"),
-        (.dice(.d6, count: .dice(.d4)), "(1d4)d6"),
-        (.dice(.d8) + .dice(.d6, count: .dice(.d4)), "1d8 + (1d4)d6"),
+        (10 - (.d6 + 1), "10 - (1d6 + 1)"),
+        (10 - (.d6 - 1), "10 - (1d6 - 1)"),
+        (10 + (.d6 - 1), "10 + (1d6 - 1)"),
+        (.dice(.d6, count: .d4 + 1), "(1d4 + 1)d6"),
+        (.d4 * .d6, "(1d4)d6"),
+        (.d8 + .d4 * .d6, "1d8 + (1d4)d6"),
     ]
 
     @Test(arguments: grouped)
@@ -196,14 +196,14 @@ struct DiceDescriptionTests {
 
     static let products: [(Dice, String)] = [
         (.dice(.d6) * 10, "1d6 × 10"),
-        (.dice(.d10, count: 2) * 1000, "2d10 × 1000"),
-        ((.dice(.d6) + 1) * 10, "(1d6 + 1) × 10"),
-        (.dice(.d6) + 1 * 10, "1d6 + 1 × 10"),
-        (.dice(.d10) * .dice(.d10), "1d10 × 1d10"),
-        (.dice(.d8, count: 2) / 2, "2d8 / 2"),
-        (.dice(.d8) / (.dice(.d4) * 2), "1d8 / (1d4 × 2)"),
-        (.dice(.d8) / .dice(.d4) * 2, "1d8 / 1d4 × 2"),
-        (.dice(.d8) - .dice(.d4) * 2, "1d8 - 1d4 × 2"),
+        (2 * .d10 * 1000, "2d10 × 1000"),
+        ((.d6 + 1) * 10, "(1d6 + 1) × 10"),
+        (.d6 + 1 * 10, "1d6 + 1 × 10"),
+        (.dice(.d10) * .d10, "1d10 × 1d10"),
+        (2 * .d8 / 2, "2d8 / 2"),
+        (.d8 / (.dice(.d4) * 2), "1d8 / (1d4 × 2)"),
+        (.d8 / .d4 * 2, "1d8 / 1d4 × 2"),
+        (.d8 - .dice(.d4) * 2, "1d8 - 1d4 × 2"),
         (.dice(.d20) * 7.5, "1d20 × 7.5"),
         (.dice(.d6) * -2, "1d6 × -2"),
     ]
@@ -217,12 +217,12 @@ struct DiceDescriptionTests {
     }
 
     static let functions: [(Dice, String)] = [
-        (.function(.ceiling, .dice(.d6) / 2), "ceil(1d6 / 2)"),
-        (.function(.floor, .dice(.d6) / 2), "floor(1d6 / 2)"),
-        (.function(.round, .dice(.d6) / 2), "round(1d6 / 2)"),
-        (.function(.ceiling, .dice(.d6) / 2) + 1, "ceil(1d6 / 2) + 1"),
-        (.function(.ceiling, .dice(.d6) / 2) * 10, "ceil(1d6 / 2) × 10"),
-        (.dice(.d6, count: .function(.ceiling, .dice(.d4) / 2)), "(ceil(1d4 / 2))d6"),
+        (.function(.ceiling, .d6 / 2), "ceil(1d6 / 2)"),
+        (.function(.floor, .d6 / 2), "floor(1d6 / 2)"),
+        (.function(.round, .d6 / 2), "round(1d6 / 2)"),
+        (.function(.ceiling, .d6 / 2) + 1, "ceil(1d6 / 2) + 1"),
+        (.function(.ceiling, .d6 / 2) * 10, "ceil(1d6 / 2) × 10"),
+        (.dice(.d6, count: .function(.ceiling, .d4 / 2)), "(ceil(1d4 / 2))d6"),
     ]
 
     @Test(arguments: functions)
@@ -231,10 +231,10 @@ struct DiceDescriptionTests {
     }
 
     static let variables: [(Dice, String)] = [
-        (.dice(.d10) + .variable(.proficiencyBonus), "1d10 + PB"),
-        (.dice(.d8) + 3 + .variable(.summonSpellLevel), "1d8 + 3 + summonSpellLevel"),
-        (.dice(.d4, count: .variable(.summonSpellLevel) - 4) + 3, "(summonSpellLevel - 4)d4 + 3"),
-        (.dice(.d100) + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier"))), "1d100 + Enter a Modifier"),
+        (.d10 + .variable(.proficiencyBonus), "1d10 + PB"),
+        (.d8 + 3 + .variable(.summonSpellLevel), "1d8 + 3 + summonSpellLevel"),
+        ((.variable(.summonSpellLevel) - 4) * .d4 + 3, "(summonSpellLevel - 4)d4 + 3"),
+        (.d100 + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier"))), "1d100 + Enter a Modifier"),
     ]
 
     @Test(arguments: variables)
@@ -262,7 +262,7 @@ struct DiceFormatStyleTests {
 
     @Test
     func `dice() formats die only`() throws {
-        let dice = Dice.dice(.d6, count: 4)
+        let dice: Dice = 4 * .d6
 
         let formatter = Dice.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(dice)
@@ -278,7 +278,7 @@ struct DiceFormatStyleTests {
 
     @Test
     func `dice() formats using locale`() {
-        let dice = Dice.dice(.d6, count: 1000) + .dice(.d8, count: 2000) + 3000
+        let dice: Dice = 1000 * .d6 + 2000 * .d8 + 3000
 
         let formatter = Dice.FormatStyle().locale(Locale(identifier: "de_DE"))
         #expect(formatter.format(dice) == "1.000d6 + 2.000d8 + 3.000")
@@ -286,7 +286,7 @@ struct DiceFormatStyleTests {
 
     @Test
     func `dice() formats die of negative count only`() throws {
-        let dice = Dice.dice(.d6, count: -4)
+        let dice: Dice = -4 * .d6
 
         let formatter = Dice.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(dice)
@@ -328,7 +328,7 @@ struct DiceFormatStyleTests {
 
     @Test
     func `dice() formats die and added modifier`() throws {
-        let dice = Dice.dice(.d6, count: 4) + 10
+        let dice: Dice = 4 * .d6 + 10
 
         let formatter = Dice.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(dice)
@@ -344,7 +344,7 @@ struct DiceFormatStyleTests {
 
     @Test
     func `dice() formats die and subtracted modifier`() throws {
-        let dice = Dice.dice(.d6, count: 4) - 10
+        let dice: Dice = 4 * .d6 - 10
 
         let formatter = Dice.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(dice)
@@ -360,7 +360,7 @@ struct DiceFormatStyleTests {
 
     @Test
     func `dice() formats die added`() throws {
-        let dice = Dice.dice(.d6, count: 4) + .dice(.d8, count: 2)
+        let dice: Dice = 4 * .d6 + 2 * .d8
 
         let formatter = Dice.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(dice)
@@ -379,7 +379,7 @@ struct DiceFormatStyleTests {
 
     @Test
     func `dice() formats die subtracted`() throws {
-        let dice = Dice.dice(.d6, count: 4) - .dice(.d8, count: 2)
+        let dice: Dice = 4 * .d6 - 2 * .d8
 
         let formatter = Dice.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(dice)
@@ -398,7 +398,7 @@ struct DiceFormatStyleTests {
 
     @Test
     func `dice() formats modifier added`() throws {
-        let dice = Dice.dice(.d6, count: 4) + 10 + 6
+        let dice: Dice = 4 * .d6 + 10 + 6
 
         let formatter = Dice.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(dice)
@@ -414,7 +414,7 @@ struct DiceFormatStyleTests {
 
     @Test
     func `dice() formats modifier subtracted`() throws {
-        let dice = Dice.dice(.d6, count: 4) + 10 - 6
+        let dice: Dice = 4 * .d6 + 10 - 6
 
         let formatter = Dice.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(dice)
@@ -430,7 +430,7 @@ struct DiceFormatStyleTests {
 
     @Test
     func `dice() formats mixed dice and modifiers`() throws {
-        let dice = Dice.dice(.d6, count: 4) + 10 - .dice(.d8, count: 2) - 2
+        let dice: Dice = 4 * .d6 + 10 - 2 * .d8 - 2
 
         let formatter = Dice.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(dice)
@@ -448,12 +448,12 @@ struct DiceFormatStyleTests {
     }
 
     static let grouped: [(Dice, String)] = [
-        (10 - (.dice(.d6) + 1), "10 - (1d6 + 1)"),
-        (10 - (.dice(.d6) - 1), "10 - (1d6 - 1)"),
-        (10 + (.dice(.d6) - 1), "10 + (1d6 - 1)"),
-        (.dice(.d6, count: .dice(.d4) + 1), "(1d4 + 1)d6"),
-        (.dice(.d6, count: .dice(.d4)), "(1d4)d6"),
-        (.dice(.d8) + .dice(.d6, count: .dice(.d4)), "1d8 + (1d4)d6"),
+        (10 - (.d6 + 1), "10 - (1d6 + 1)"),
+        (10 - (.d6 - 1), "10 - (1d6 - 1)"),
+        (10 + (.d6 - 1), "10 + (1d6 - 1)"),
+        (.dice(.d6, count: .d4 + 1), "(1d4 + 1)d6"),
+        (.d4 * .d6, "(1d4)d6"),
+        (.d8 + .d4 * .d6, "1d8 + (1d4)d6"),
     ]
 
     @Test(arguments: grouped)
@@ -469,11 +469,11 @@ struct DiceFormatStyleTests {
 
     static let products: [(Dice, String)] = [
         (.dice(.d6) * 10, "1d6 × 10"),
-        (.dice(.d10, count: 2) * 1000, "2d10 × 1,000"),
-        ((.dice(.d6) + 1) * 10, "(1d6 + 1) × 10"),
-        (.dice(.d6) + 1 * 10, "1d6 + 1 × 10"),
-        (.dice(.d8, count: 2) / 2, "2d8 ÷ 2"),
-        (.dice(.d8) / (.dice(.d4) * 2), "1d8 ÷ (1d4 × 2)"),
+        (2 * .d10 * 1000, "2d10 × 1,000"),
+        ((.d6 + 1) * 10, "(1d6 + 1) × 10"),
+        (.d6 + 1 * 10, "1d6 + 1 × 10"),
+        (2 * .d8 / 2, "2d8 ÷ 2"),
+        (.d8 / (.dice(.d4) * 2), "1d8 ÷ (1d4 × 2)"),
         (.dice(.d20) * 7.5, "1d20 × 7.5"),
     ]
 
@@ -489,11 +489,11 @@ struct DiceFormatStyleTests {
     }
 
     static let functions: [(Dice, String)] = [
-        (.function(.ceiling, .dice(.d6) / 2), "ceil(1d6 ÷ 2)"),
-        (.function(.floor, .dice(.d6) / 2), "floor(1d6 ÷ 2)"),
-        (.function(.round, .dice(.d6) / 2), "round(1d6 ÷ 2)"),
-        (.function(.ceiling, .dice(.d6) / 2) + 1, "ceil(1d6 ÷ 2) + 1"),
-        (.dice(.d6, count: .function(.ceiling, .dice(.d4) / 2)), "(ceil(1d4 ÷ 2))d6"),
+        (.function(.ceiling, .d6 / 2), "ceil(1d6 ÷ 2)"),
+        (.function(.floor, .d6 / 2), "floor(1d6 ÷ 2)"),
+        (.function(.round, .d6 / 2), "round(1d6 ÷ 2)"),
+        (.function(.ceiling, .d6 / 2) + 1, "ceil(1d6 ÷ 2) + 1"),
+        (.dice(.d6, count: .function(.ceiling, .d4 / 2)), "(ceil(1d4 ÷ 2))d6"),
     ]
 
     @Test(arguments: functions)
@@ -508,12 +508,12 @@ struct DiceFormatStyleTests {
     }
 
     static let variables: [(Dice, String)] = [
-        (.dice(.d10) + .variable(.proficiencyBonus), "1d10 + PB"),
-        (.dice(.d8) + 3 + .variable(.summonSpellLevel), "1d8 + 3 + the spell's level"),
-        (.dice(.d4, count: .variable(.summonSpellLevel) - 4) + 3, "(the spell's level - 4)d4 + 3"),
-        (.dice(.d6) + .variable(.summonClassLevel), "1d6 + your class level"),
-        (.dice(.d8) + .variable(.spellcastingModifier), "1d8 + your spellcasting modifier"),
-        (.dice(.d100) + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier"))), "1d100 + Enter a Modifier"),
+        (.d10 + .variable(.proficiencyBonus), "1d10 + PB"),
+        (.d8 + 3 + .variable(.summonSpellLevel), "1d8 + 3 + the spell's level"),
+        ((.variable(.summonSpellLevel) - 4) * .d4 + 3, "(the spell's level - 4)d4 + 3"),
+        (.d6 + .variable(.summonClassLevel), "1d6 + your class level"),
+        (.d8 + .variable(.spellcastingModifier), "1d8 + your spellcasting modifier"),
+        (.d100 + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier"))), "1d100 + Enter a Modifier"),
     ]
 
     @Test(arguments: variables)
@@ -557,7 +557,7 @@ struct DiceFormatStyleTests {
 
     @Test
     func `dice(roll:) sets the roll on the attributed text`() {
-        let dice = Dice.dice(.d12, count: 19) + 133
+        let dice: Dice = 19 * .d12 + 133
         let roll = MarkupRoll.dice(.dice(dice), name: nil)
 
         let formatter = Dice.FormatStyle.dice(roll: roll).locale(Self.locale)
@@ -570,7 +570,7 @@ struct DiceFormatStyleTests {
 
     @Test
     func `dice() sets no roll`() {
-        let dice = Dice.dice(.d12, count: 19) + 133
+        let dice: Dice = 19 * .d12 + 133
 
         let attributed = Dice.FormatStyle().locale(Self.locale).attributed.format(dice)
         #expect(attributed.roll == nil)
@@ -581,37 +581,37 @@ struct DiceInitStringTests {
     @Test
     func `init(string:) with count and die`() {
         let dice = Dice(string: "4d6")
-        #expect(dice == Dice.dice(.d6, count: 4))
+        #expect(dice == 4 * .d6)
     }
 
     @Test
     func `init(string:) with negative die count`() {
         let dice = Dice(string: "- 2d8")
-        #expect(dice == Dice.dice(.d8, count: -2))
+        #expect(dice == -2 * .d8)
     }
 
     @Test
     func `init(string:) with negative die count and no spaces`() {
         let dice = Dice(string: "-2d8")
-        #expect(dice == Dice.dice(.d8, count: -2))
+        #expect(dice == -2 * .d8)
     }
 
     @Test
     func `init(string:) with positive die count`() {
         let dice = Dice(string: "+ 3d12")
-        #expect(dice == Dice.dice(.d12, count: 3))
+        #expect(dice == 3 * .d12)
     }
 
     @Test
     func `init(string:) with positive die count and no spaces`() {
         let dice = Dice(string: "+3d12")
-        #expect(dice == Dice.dice(.d12, count: 3))
+        #expect(dice == 3 * .d12)
     }
 
     @Test
     func `init(string:) with die only`() {
         let dice = Dice(string: "d10")
-        #expect(dice == Dice.dice(.d10, count: 1))
+        #expect(dice == .dice(.d10))
     }
 
     @Test(arguments: Die.allCases)
@@ -666,91 +666,91 @@ struct DiceInitStringTests {
     @Test
     func `init(string:) with die and modifier`() {
         let dice = Dice(string: "4d6 + 10")
-        #expect(dice == Dice.dice(.d6, count: 4) + 10)
+        #expect(dice == 4 * .d6 + 10 as Dice)
     }
 
     @Test
     func `init(string:) with die and modifier without spaces`() {
         let dice = Dice(string: "4d6+10")
-        #expect(dice == Dice.dice(.d6, count: 4) + 10)
+        #expect(dice == 4 * .d6 + 10 as Dice)
     }
 
     @Test
     func `init(string:) with die and negative modifier`() {
         let dice = Dice(string: "4d6 - 10")
-        #expect(dice == Dice.dice(.d6, count: 4) - 10)
+        #expect(dice == 4 * .d6 - 10 as Dice)
     }
 
     @Test
     func `init(string:) with die and negative modifier without spaces`() {
         let dice = Dice(string: "4d6-10")
-        #expect(dice == Dice.dice(.d6, count: 4) - 10)
+        #expect(dice == 4 * .d6 - 10 as Dice)
     }
 
     @Test
     func `init(string:) with die and negative modifier using figure dash`() {
         let dice = Dice(string: "4d6 \u{2012} 10")
-        #expect(dice == Dice.dice(.d6, count: 4) - 10)
+        #expect(dice == 4 * .d6 - 10 as Dice)
     }
 
     @Test
     func `init(string:) with die and negative modifier using minus sign`() {
         let dice = Dice(string: "4d6 \u{2212} 10")
-        #expect(dice == Dice.dice(.d6, count: 4) - 10)
+        #expect(dice == 4 * .d6 - 10 as Dice)
     }
 
     @Test
     func `init(string:) with die added`() {
         let dice = Dice(string: "4d6 + 2d8")
-        #expect(dice == Dice.dice(.d6, count: 4) + .dice(.d8, count: 2))
+        #expect(dice == 4 * .d6 + 2 * .d8 as Dice)
     }
 
     @Test
     func `init(string:) with die added without spaces`() {
         let dice = Dice(string: "4d6+2d8")
-        #expect(dice == Dice.dice(.d6, count: 4) + .dice(.d8, count: 2))
+        #expect(dice == 4 * .d6 + 2 * .d8 as Dice)
     }
 
     @Test
     func `init(string:) with die subtracted`() {
         let dice = Dice(string: "4d6 - 2d8")
-        #expect(dice == Dice.dice(.d6, count: 4) - .dice(.d8, count: 2))
+        #expect(dice == 4 * .d6 - 2 * .d8 as Dice)
     }
 
     @Test
     func `init(string:) with die subtracted without spaces`() {
         let dice = Dice(string: "4d6-2d8")
-        #expect(dice == Dice.dice(.d6, count: 4) - .dice(.d8, count: 2))
+        #expect(dice == 4 * .d6 - 2 * .d8 as Dice)
     }
 
     @Test
     func `init(string:) with die subtracted using figure dash`() {
         let dice = Dice(string: "4d6 \u{2012} 2d8")
-        #expect(dice == Dice.dice(.d6, count: 4) - .dice(.d8, count: 2))
+        #expect(dice == 4 * .d6 - 2 * .d8 as Dice)
     }
 
     @Test
     func `init(string:) with die subtracted using minus sign`() {
         let dice = Dice(string: "4d6 \u{2212} 2d8")
-        #expect(dice == Dice.dice(.d6, count: 4) - .dice(.d8, count: 2))
+        #expect(dice == 4 * .d6 - 2 * .d8 as Dice)
     }
 
     @Test
     func `init(string:) with modifier added`() {
         let dice = Dice(string: "4d6 + 10 + 6")
-        #expect(dice == Dice.dice(.d6, count: 4) + 10 + 6)
+        #expect(dice == 4 * .d6 + 10 + 6 as Dice)
     }
 
     @Test
     func `init(string:) with modifier subtracted`() {
         let dice = Dice(string: "4d6 + 10 - 6")
-        #expect(dice == Dice.dice(.d6, count: 4) + 10 - 6)
+        #expect(dice == 4 * .d6 + 10 - 6 as Dice)
     }
 
     @Test
     func `init(string:) with mixed dice and modifiers`() {
         let dice = Dice(string: "4d6 + 10 - 2d8 - 2")
-        #expect(dice == Dice.dice(.d6, count: 4) + 10 - .dice(.d8, count: 2) - 2)
+        #expect(dice == 4 * .d6 + 10 - 2 * .d8 - 2 as Dice)
     }
 
     @Test(arguments: ["99999999999999999999d6", "1d99999999999999999999", "1d6 + 99999999999999999999"])
@@ -761,16 +761,16 @@ struct DiceInitStringTests {
     @Test
     func `init(stringLiteral:) parses string as dice`() {
         let dice: Dice = "4d6 + 10"
-        #expect(dice == Dice.dice(.d6, count: 4) + 10)
+        #expect(dice == 4 * .d6 + 10 as Dice)
     }
 
     static let grouped: [(Dice, String)] = [
-        (10 - (.dice(.d6) + 1), "10 - (1d6 + 1)"),
-        (10 - (.dice(.d6) - 1), "10 - (1d6 - 1)"),
-        (10 + (.dice(.d6) - 1), "10 + (1d6 - 1)"),
-        (.dice(.d6, count: .dice(.d4) + 1), "(1d4 + 1)d6"),
-        (.dice(.d6, count: .dice(.d4)), "(1d4)d6"),
-        (.dice(.d8) + .dice(.d6, count: .dice(.d4)), "1d8 + (1d4)d6"),
+        (10 - (.d6 + 1), "10 - (1d6 + 1)"),
+        (10 - (.d6 - 1), "10 - (1d6 - 1)"),
+        (10 + (.d6 - 1), "10 + (1d6 - 1)"),
+        (.dice(.d6, count: .d4 + 1), "(1d4 + 1)d6"),
+        (.d4 * .d6, "(1d4)d6"),
+        (.d8 + .d4 * .d6, "1d8 + (1d4)d6"),
     ]
 
     @Test(arguments: grouped)
@@ -781,25 +781,25 @@ struct DiceInitStringTests {
     @Test
     func `init(string:) with parentheses and no spaces`() {
         let dice = Dice(string: "10-(1d6+1)")
-        #expect(dice == 10 - (.dice(.d6) + 1))
+        #expect(dice == 10 - (.d6 + 1))
     }
 
     @Test
     func `init(string:) with spaces inside parentheses`() {
         let dice = Dice(string: "10 - ( 1d6 + 1 )")
-        #expect(dice == 10 - (.dice(.d6) + 1))
+        #expect(dice == 10 - (.d6 + 1))
     }
 
     @Test
     func `init(string:) with parentheses around a single term`() {
         let dice = Dice(string: "(4)d6 + (10)")
-        #expect(dice == Dice.dice(.d6, count: 4) + 10)
+        #expect(dice == 4 * .d6 + 10 as Dice)
     }
 
     @Test
     func `init(string:) with negative parentheses`() {
         let dice = Dice(string: "-(1d6 + 1)")
-        #expect(dice == 0 - (.dice(.d6) + 1))
+        #expect(dice == 0 - (.d6 + 1))
     }
 
     @Test(arguments: ["(1d6 + 1", "1d6 + 1)", "()", "(1d6 +)", "10 (1d6)"])
@@ -814,25 +814,25 @@ struct DiceInitStringTests {
 
     @Test(arguments: [" 4d6", "4d6 ", "4D6"])
     func `init(string:) with surrounding spaces or capital die`(string: String) {
-        #expect(Dice(string: string) == Dice.dice(.d6, count: 4))
+        #expect(Dice(string: string) == 4 * .d6)
     }
 
     @Test
     func `init(string:) with signed term after operator`() {
         let dice = Dice(string: "4d6 + -2")
-        #expect(dice == Dice.dice(.d6, count: 4) + .fixed(-2))
+        #expect(dice == 4 * .d6 + .fixed(-2) as Dice)
     }
 
     static let products: [(Dice, String)] = [
         (.dice(.d6) * 10, "1d6 × 10"),
-        (.dice(.d10, count: 2) * 1000, "2d10 × 1000"),
-        ((.dice(.d6) + 1) * 10, "(1d6 + 1) × 10"),
-        (.dice(.d6) + 1 * 10, "1d6 + 1 × 10"),
-        (.dice(.d10) * .dice(.d10), "1d10 × 1d10"),
-        (.dice(.d8, count: 2) / 2, "2d8 / 2"),
-        (.dice(.d8) / (.dice(.d4) * 2), "1d8 / (1d4 × 2)"),
-        (.dice(.d8) / .dice(.d4) * 2, "1d8 / 1d4 × 2"),
-        (.dice(.d8) - .dice(.d4) * 2, "1d8 - 1d4 × 2"),
+        (2 * .d10 * 1000, "2d10 × 1000"),
+        ((.d6 + 1) * 10, "(1d6 + 1) × 10"),
+        (.d6 + 1 * 10, "1d6 + 1 × 10"),
+        (.dice(.d10) * .d10, "1d10 × 1d10"),
+        (2 * .d8 / 2, "2d8 / 2"),
+        (.d8 / (.dice(.d4) * 2), "1d8 / (1d4 × 2)"),
+        (.d8 / .d4 * 2, "1d8 / 1d4 × 2"),
+        (.d8 - .dice(.d4) * 2, "1d8 - 1d4 × 2"),
         (.dice(.d20) * 7.5, "1d20 × 7.5"),
         (.dice(.d6) * -2, "1d6 × -2"),
     ]
@@ -849,7 +849,7 @@ struct DiceInitStringTests {
 
     @Test(arguments: ["2d8/2", "2d8 / 2", "2d8 ÷ 2"])
     func `init(string:) with each division sign`(string: String) {
-        #expect(Dice(string: string) == .dice(.d8, count: 2) / 2)
+        #expect(Dice(string: string) == 2 * .d8 / 2)
     }
 
     @Test
@@ -861,7 +861,7 @@ struct DiceInitStringTests {
     @Test
     func `init(string:) with thousands separators`() {
         let dice = Dice(string: "2d10 × 1,000 + 1,000,000")
-        #expect(dice == .dice(.d10, count: 2) * 1000 + 1_000_000)
+        #expect(dice == 2 * .d10 * 1000 + 1_000_000)
     }
 
     @Test(arguments: ["1d6 × 1,00", "1d6 × 1,0000", "1d6 ×", "× 10", "1d6 × × 10", "1d6 × 7."])
@@ -870,12 +870,12 @@ struct DiceInitStringTests {
     }
 
     static let functions: [(Dice, String)] = [
-        (.function(.ceiling, .dice(.d6) / 2), "ceil(1d6 / 2)"),
-        (.function(.floor, .dice(.d6) / 2), "floor(1d6 / 2)"),
-        (.function(.round, .dice(.d6) / 2), "round(1d6 / 2)"),
-        (.function(.ceiling, .dice(.d6) / 2) + 1, "ceil(1d6 / 2) + 1"),
-        (.function(.ceiling, .dice(.d6) / 2) * 10, "ceil(1d6 / 2) × 10"),
-        (.dice(.d6, count: .function(.ceiling, .dice(.d4) / 2)), "(ceil(1d4 / 2))d6"),
+        (.function(.ceiling, .d6 / 2), "ceil(1d6 / 2)"),
+        (.function(.floor, .d6 / 2), "floor(1d6 / 2)"),
+        (.function(.round, .d6 / 2), "round(1d6 / 2)"),
+        (.function(.ceiling, .d6 / 2) + 1, "ceil(1d6 / 2) + 1"),
+        (.function(.ceiling, .d6 / 2) * 10, "ceil(1d6 / 2) × 10"),
+        (.dice(.d6, count: .function(.ceiling, .d4 / 2)), "(ceil(1d4 / 2))d6"),
     ]
 
     @Test(arguments: functions)
@@ -886,13 +886,13 @@ struct DiceInitStringTests {
     @Test
     func `init(string:) with function as count of dice without parentheses`() {
         let dice = Dice(string: "ceil(1d4 / 2)d6")
-        #expect(dice == .dice(.d6, count: .function(.ceiling, .dice(.d4) / 2)))
+        #expect(dice == .dice(.d6, count: .function(.ceiling, .d4 / 2)))
     }
 
     @Test
     func `init(string:) with negative function`() {
         let dice = Dice(string: "-ceil(1d6 / 2)")
-        #expect(dice == 0 - .function(.ceiling, .dice(.d6) / 2))
+        #expect(dice == 0 - .function(.ceiling, .d6 / 2) as Dice)
     }
 
     @Test(arguments: ["ceil", "ceil 1d6", "ceil(1d6", "ceil()", "sqrt(1d6)", "Ceil(1d6)"])
@@ -901,15 +901,15 @@ struct DiceInitStringTests {
     }
 
     static let variables: [(Dice, String)] = [
-        (.dice(.d10) + .variable(.proficiencyBonus), "1d10 + PB"),
-        (.dice(.d8) + 3 + .variable(.summonSpellLevel), "1d8 + 3 + summonSpellLevel"),
-        (.dice(.d4, count: .variable(.summonSpellLevel) - 4) + 3, "(summonSpellLevel - 4)d4 + 3"),
-        (.dice(.d6) + .variable(.summonClassLevel), "1d6 + summonClassLevel"),
-        (.dice(.d8) + .variable(.spellcastingModifier), "1d8 + {{spellcasting_mod}}"),
+        (.d10 + .variable(.proficiencyBonus), "1d10 + PB"),
+        (.d8 + 3 + .variable(.summonSpellLevel), "1d8 + 3 + summonSpellLevel"),
+        ((.variable(.summonSpellLevel) - 4) * .d4 + 3, "(summonSpellLevel - 4)d4 + 3"),
+        (.d6 + .variable(.summonClassLevel), "1d6 + summonClassLevel"),
+        (.d8 + .variable(.spellcastingModifier), "1d8 + {{spellcasting_mod}}"),
         (.variable(.spellcastingModifier), "{{spellcasting_mod}}"),
-        (.dice(.d4, count: .variable(.proficiencyBonus)), "(PB)d4"),
+        (.variable(.proficiencyBonus) * .d4, "(PB)d4"),
         (
-            .dice(.d100) + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier", defaultValue: 10))),
+            .d100 + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier", defaultValue: 10))),
             "1d100 + #$prompt_number:title=Enter a Modifier,default=10$#",
         ),
         (
@@ -930,14 +930,14 @@ struct DiceInitStringTests {
     @Test
     func `init(string:) with variable as count of dice without parentheses`() {
         let dice = Dice(string: "PBd4")
-        #expect(dice == .dice(.d4, count: .variable(.proficiencyBonus)))
+        #expect(dice == .variable(.proficiencyBonus) * .d4)
     }
 
     @Test
     func `init(string:) with prompt options in any order`() {
         let dice = Dice(string: "1d6 + #$prompt_number:default=0,min=0,max=2,title=Enter +2$#")
         let prompt = Dice.Prompt(title: "Enter +2", defaultValue: 0, minimum: 0, maximum: 2)
-        #expect(dice == .dice(.d6) + .variable(.prompt(prompt)))
+        #expect(dice == .d6 + .variable(.prompt(prompt)))
     }
 
     @Test(arguments: [
@@ -1234,13 +1234,13 @@ struct DiceRollableTests {
 
     @Test
     func `average is die average`() {
-        let dice = Dice.dice(.d6, count: 2)
+        let dice: Dice = 2 * .d6
         #expect(dice.average == 7)
     }
 
     @Test
     func `average is negative die average`() {
-        let dice = Dice.dice(.d6, count: -2)
+        let dice: Dice = -2 * .d6
         #expect(dice.average == -7)
     }
 
@@ -1258,61 +1258,61 @@ struct DiceRollableTests {
 
     @Test
     func `average is sum of dice averages`() {
-        let dice = Dice.dice(.d6, count: 4) + .dice(.d8, count: 2)
+        let dice: Dice = 4 * .d6 + 2 * .d8
         #expect(dice.average == 23)
     }
 
     @Test
     func `average subtracts die`() {
-        let dice = Dice.dice(.d6, count: 4) - .dice(.d8, count: 2)
+        let dice: Dice = 4 * .d6 - 2 * .d8
         #expect(dice.average == 5)
     }
 
     @Test
     func `average rounds down sum of dice`() {
-        let dice = Dice.dice(.d8, count: 1) + .dice(.d6, count: 1)
+        let dice: Dice = .d8 + .d6
         #expect(dice.average == 8)
     }
 
     @Test
     func `average rounds down sum of three dice`() {
-        let dice = Dice.dice(.d8, count: 1) + .dice(.d6, count: 1) + .dice(.d4, count: 1)
+        let dice: Dice = .d8 + .d6 + .d4
         #expect(dice.average == 10)
     }
 
     @Test
     func `average rounds down after subtracting die`() {
-        let dice = Dice.dice(.d6, count: 2) - .dice(.d4, count: 1)
+        let dice: Dice = 2 * .d6 - .d4
         #expect(dice.average == 4)
     }
 
     @Test
     func `average rounds down after subtracting modifier`() {
-        let dice = Dice.dice(.d4, count: 1) - 3
+        let dice: Dice = .d4 - 3
         #expect(dice.average == -1)
     }
 
     @Test
     func `average rounds down after adding modifier to negative dice`() {
-        let dice = Dice.dice(.d4, count: -1) + 3
+        let dice: Dice = -1 * .d4 + 3
         #expect(dice.average == 0)
     }
 
     @Test
     func `average rounds down after subtracting modifier from negative dice`() {
-        let dice = Dice.dice(.d4, count: -1) - 3
+        let dice: Dice = -1 * .d4 - 3
         #expect(dice.average == -6)
     }
 
     @Test
     func `average rounds down after subtracting modifier from sum of dice`() {
-        let dice = Dice.dice(.d8, count: 1) + .dice(.d6, count: 1) + .dice(.d4, count: 1) - 12
+        let dice: Dice = .d8 + .d6 + .d4 - 12
         #expect(dice.average == -2)
     }
 
     @Test
     func `average rounds down only the whole notation`() {
-        let dice = Dice.fixed(7) / 2 + .dice(.d6)
+        let dice = Dice.fixed(7) / 2 + .d6
         #expect(dice.average == 7)
     }
 
@@ -1330,19 +1330,19 @@ struct DiceRollableTests {
 
     @Test
     func `average is sum of die and modifier`() {
-        let dice = Dice.dice(.d6, count: 2) + 10
+        let dice: Dice = 2 * .d6 + 10
         #expect(dice.average == 17)
     }
 
     @Test
     func `range is die range`() {
-        let dice = Dice.dice(.d6, count: 2)
+        let dice: Dice = 2 * .d6
         #expect(dice.range == 2...12)
     }
 
     @Test
     func `range is negative die range`() {
-        let dice = Dice.dice(.d6, count: -2)
+        let dice: Dice = -2 * .d6
         #expect(dice.range == -12 ... -2)
     }
 
@@ -1360,13 +1360,13 @@ struct DiceRollableTests {
 
     @Test
     func `range is sum of dice ranges`() {
-        let dice = Dice.dice(.d6, count: 4) + .dice(.d8, count: 2)
+        let dice: Dice = 4 * .d6 + 2 * .d8
         #expect(dice.range == 6...40)
     }
 
     @Test
     func `range subtracts die`() {
-        let dice = Dice.dice(.d6, count: 4) - .dice(.d8, count: 2)
+        let dice: Dice = 4 * .d6 - 2 * .d8
         #expect(dice.range == -12...22)
     }
 
@@ -1384,7 +1384,7 @@ struct DiceRollableTests {
 
     @Test
     func `range is sum of die and modifier`() {
-        let dice = Dice.dice(.d6, count: 2) + 10
+        let dice: Dice = 2 * .d6 + 10
         #expect(dice.range == 12...22)
     }
 
@@ -1414,13 +1414,13 @@ struct DiceRollableTests {
 
     @Test
     func `roll() with die added`() {
-        let dice = Dice.dice(.d6, count: 4) + .dice(.d8, count: 2)
+        let dice: Dice = 4 * .d6 + 2 * .d8
         #expect(dice.range.contains(dice.roll()))
     }
 
     @Test
     func `roll() with die subtracted`() {
-        let dice = Dice.dice(.d6, count: 4) - .dice(.d8, count: 2)
+        let dice: Dice = 4 * .d6 - 2 * .d8
         #expect(dice.range.contains(dice.roll()))
     }
 
@@ -1433,7 +1433,7 @@ struct DiceRollableTests {
     @Test(arguments: Die.allCases)
     func `roll(using:)`(die: Die) {
         var generator = CheatingRandomNumberGenerator()
-        let dice = Dice.dice(die, count: 2) + 4
+        let dice: Dice = 2 * die + 4
         #expect(dice.roll(using: &generator) == die.sides * 2 + 4)
     }
 
@@ -1446,14 +1446,14 @@ struct DiceRollableTests {
     @Test
     func `roll(using:) rolls each die`() {
         var generator = WheatonRandomNumberGenerator()
-        let dice = Dice.dice(.d6, count: 12) + .dice(.d8, count: 8)
+        let dice: Dice = 12 * .d6 + 8 * .d8
         #expect(dice.roll(using: &generator) == 20)
     }
 
     @Test
     func `roll(using:) rolls each die with die subtracted`() {
         var generator = WheatonRandomNumberGenerator()
-        let dice = Dice.dice(.d6, count: 12) - .dice(.d8, count: 8) + 3
+        let dice: Dice = 12 * .d6 - 8 * .d8 + 3
         #expect(dice.roll(using: &generator) == 7)
     }
 
@@ -1477,44 +1477,44 @@ struct DiceRollableTests {
 
     @Test
     func `range of dice with a count of dice`() {
-        let dice = Dice.dice(.d6, count: .dice(.d4) + 1)
+        let dice: Dice = .dice(.d6, count: .d4 + 1)
         #expect(dice.range == 2...30)
     }
 
     @Test
     func `range subtracts sum in parentheses`() {
-        let dice: Dice = 10 - (.dice(.d6) + 1)
+        let dice: Dice = 10 - (.d6 + 1)
         #expect(dice.range == 3...8)
     }
 
     @Test
     func `roll(using:) rolls the count of dice`() {
         var generator = CheatingRandomNumberGenerator()
-        let dice = Dice.dice(.d6, count: .dice(.d4))
+        let dice: Dice = .d4 * .d6
         #expect(dice.roll(using: &generator) == 24)
     }
 
     @Test
     func `average of product uses exact average of dice`() {
-        let dice = Dice.dice(.d6) * 10
+        let dice: Dice = .dice(.d6) * 10
         #expect(dice.average == 35)
     }
 
     @Test
     func `average of quotient rounds down`() {
-        let dice = Dice.dice(.d6) / 2
+        let dice: Dice = .d6 / 2
         #expect(dice.average == 1)
     }
 
     static let distributionAverages: [(Dice, Int)] = [
-        (10 / .dice(.d4), 5),
-        (10 / (.dice(.d4) - 2), 1),
-        (10 / (.dice(.d4) / 2 - 1), 2),
+        (10 / .d4, 5),
+        (10 / (.d4 - 2), 1),
+        (10 / (.d4 / 2 - 1), 2),
         (60 / .dice(.d20, count: 2, selection: .keepHighest(1)), 5),
-        (.function(.ceiling, .dice(.d10) / 4), 1),
+        (.function(.ceiling, .d10 / 4), 1),
         (.function(.ceiling, .dice(.d6, count: 4, selection: .dropLowest(1)) / 2), 6),
-        (.dice(.d6, count: .dice(.d4)), 8),
-        (.dice(.d6, count: .dice(.d4) / 2), 3),
+        (.d4 * .d6, 8),
+        (.dice(.d6, count: .d4 / 2), 3),
         (.dice(.d6, count: .dice(.d4), selection: .keepHighest(1)), 4),
     ]
 
@@ -1525,7 +1525,7 @@ struct DiceRollableTests {
 
     @Test
     func `average estimates with too many dice`() {
-        let dice = 1_000_000 / Dice.dice(.d100, count: 100)
+        let dice: Dice = 1_000_000 / (100 * .d100)
         #expect(dice.average == 198)
     }
 
@@ -1537,76 +1537,76 @@ struct DiceRollableTests {
 
     @Test
     func `average rounds count of dice towards zero`() {
-        let dice = Dice.dice(.d6, count: 2.5)
+        let dice: Dice = 2.5 * .d6
         #expect(dice.average == 7)
     }
 
     @Test
     func `average rounds negative count of dice towards zero`() {
-        let dice = Dice.dice(.d6, count: -2.5)
+        let dice: Dice = -2.5 * .d6
         #expect(dice.average == -7)
     }
 
     @Test
     func `range of product`() {
-        let dice = (Dice.dice(.d6) + 1) * 10
+        let dice: Dice = (.d6 + 1) * 10
         #expect(dice.range == 20...70)
     }
 
     @Test
     func `range of product by negative number`() {
-        let dice = Dice.dice(.d6) * -2
+        let dice: Dice = .dice(.d6) * -2
         #expect(dice.range == -12 ... -2)
     }
 
     @Test
     func `range of product of dice`() {
-        let dice = Dice.dice(.d10) * .dice(.d10)
+        let dice: Dice = .dice(.d10) * .d10
         #expect(dice.range == 1...100)
     }
 
     @Test
     func `range of quotient rounds towards zero`() {
-        let dice = Dice.dice(.d8, count: 2) / 4
+        let dice: Dice = 2 * .d8 / 4
         #expect(dice.range == 0...4)
     }
 
     @Test
     func `range of quotient by divisor that may be zero`() {
-        let dice = 12 / (Dice.dice(.d4) - 2)
+        let dice: Dice = 12 / (.d4 - 2)
         #expect(dice.range == -12...12)
     }
 
     @Test
     func `range of quotient by divisor that may be a fraction`() {
-        let dice = 10 / (Dice.dice(.d4) / 2 - 1)
+        let dice: Dice = 10 / (.d4 / 2 - 1)
         #expect(dice.range == -20...20)
     }
 
     @Test
     func `range of quotient by divisor that skips the numbers nearest zero`() {
-        let dice = 12 / (Dice.dice(.d3) * 4 - 8)
+        let dice: Dice = 12 / (.dice(.d3) * 4 - 8)
         #expect(dice.range == -3...3)
     }
 
     @Test
     func `roll(using:) multiplies`() {
         var generator = CheatingRandomNumberGenerator()
-        let dice = (Dice.dice(.d6) + 1) * 10
+        let dice: Dice = (.d6 + 1) * 10
         #expect(dice.roll(using: &generator) == 70)
     }
 
     @Test
     func `roll(using:) divides and rounds towards zero`() {
         var generator = CheatingRandomNumberGenerator()
-        let dice = Dice.dice(.d6) / 4
+        let dice: Dice = .d6 / 4
         #expect(dice.roll(using: &generator) == 1)
     }
 
     @Test
     func `roll(using:) gives zero when dividing by zero`() {
         var generator = CheatingRandomNumberGenerator()
-        let dice = Dice.dice(.d6) / (Dice.dice(.d4) - 4)
+        let dice: Dice = .d6 / (.d4 - 4)
         #expect(dice.roll(using: &generator) == 0)
     }
 
@@ -1618,7 +1618,7 @@ struct DiceRollableTests {
 
     @Test(arguments: functionAverages)
     func `average applies function to exact average`(function: Dice.Function, average: Int) {
-        let dice = Dice.function(function, .dice(.d6) / 2)
+        let dice = Dice.function(function, .d6 / 2)
         #expect(dice.average == average)
     }
 
@@ -1630,7 +1630,7 @@ struct DiceRollableTests {
 
     @Test(arguments: functionRanges)
     func `range applies function to bounds`(function: Dice.Function, range: ClosedRange<Int>) {
-        let dice = Dice.function(function, .dice(.d10) / 4)
+        let dice = Dice.function(function, .d10 / 4)
         #expect(dice.range == range)
     }
 
@@ -1643,40 +1643,40 @@ struct DiceRollableTests {
     @Test(arguments: functionRolls)
     func `roll(using:) applies function`(function: Dice.Function, roll: Int) {
         var generator = CheatingRandomNumberGenerator()
-        let dice = Dice.function(function, .dice(.d10) / 4)
+        let dice = Dice.function(function, .d10 / 4)
         #expect(dice.roll(using: &generator) == roll)
     }
 
     @Test
     func `average counts variable as zero`() {
-        let dice = Dice.dice(.d8) + 3 + .variable(.summonSpellLevel)
+        let dice: Dice = .d8 + 3 + .variable(.summonSpellLevel)
         #expect(dice.average == 7)
     }
 
     @Test
     func `average counts prompt as its default value`() {
         let prompt = Dice.Prompt(title: "Enter a Modifier", defaultValue: 10)
-        let dice = Dice.dice(.d8) + .variable(.prompt(prompt))
+        let dice: Dice = .d8 + .variable(.prompt(prompt))
         #expect(dice.average == 14)
     }
 
     @Test
     func `range counts variable as zero`() {
-        let dice = Dice.dice(.d8) + 3 + .variable(.summonSpellLevel)
+        let dice: Dice = .d8 + 3 + .variable(.summonSpellLevel)
         #expect(dice.range == 4...11)
     }
 
     @Test
     func `roll(using:) counts variable as zero`() {
         var generator = CheatingRandomNumberGenerator()
-        let dice = Dice.dice(.d8) + 3 + .variable(.summonSpellLevel)
+        let dice: Dice = .d8 + 3 + .variable(.summonSpellLevel)
         #expect(dice.roll(using: &generator) == 11)
     }
 
     @Test
     func `roll(using:) rolls resolved count of dice`() {
         var generator = CheatingRandomNumberGenerator()
-        let dice = Dice.dice(.d4, count: .variable(.summonSpellLevel) - 4) + 3
+        let dice: Dice = (.variable(.summonSpellLevel) - 4) * .d4 + 3
         #expect(dice.resolving([.summonSpellLevel: 6]).roll(using: &generator) == 11)
     }
 
@@ -1737,7 +1737,7 @@ struct DiceRollableTests {
     }
 
     static let selectionRolls: [(Dice, Int)] = [
-        (.dice(.d6, count: 4), 14),
+        (4 * .d6, 14),
         (.dice(.d6, count: 4, selection: .dropHighest(1)), 8),
         (.dice(.d6, count: 4, selection: .dropLowest(1)), 13),
         (.dice(.d6, count: 4, selection: .keepHighest(1)), 6),
@@ -1761,13 +1761,13 @@ struct DiceRollableTests {
 struct DiceStringTests {
     @Test
     func `string returns die only`() {
-        let dice = Dice.dice(.d6, count: 4)
+        let dice: Dice = 4 * .d6
         #expect(dice.string == "4d6")
     }
 
     @Test
     func `string returns die of negative count only`() {
-        let dice = Dice.dice(.d6, count: -4)
+        let dice: Dice = -4 * .d6
         #expect(dice.string == "-4d6")
     }
 
@@ -1785,23 +1785,23 @@ struct DiceStringTests {
 
     @Test
     func `string returns mixed dice and modifiers`() {
-        let dice = Dice.dice(.d6, count: 4) - .dice(.d8, count: 2) + 10 - 3
+        let dice: Dice = 4 * .d6 - 2 * .d8 + 10 - 3
         #expect(dice.string == "4d6 - 2d8 + 10 - 3")
     }
 
     @Test
     func `string returns large values without grouping`() {
-        let dice = Dice.dice(.d6, count: 1000) + 1000
+        let dice: Dice = 1000 * .d6 + 1000
         #expect(dice.string == "1000d6 + 1000")
     }
 
     static let grouped: [(Dice, String)] = [
-        (10 - (.dice(.d6) + 1), "10 - (1d6 + 1)"),
-        (10 - (.dice(.d6) - 1), "10 - (1d6 - 1)"),
-        (10 + (.dice(.d6) - 1), "10 + (1d6 - 1)"),
-        (.dice(.d6, count: .dice(.d4) + 1), "(1d4 + 1)d6"),
-        (.dice(.d6, count: .dice(.d4)), "(1d4)d6"),
-        (.dice(.d8) + .dice(.d6, count: .dice(.d4)), "1d8 + (1d4)d6"),
+        (10 - (.d6 + 1), "10 - (1d6 + 1)"),
+        (10 - (.d6 - 1), "10 - (1d6 - 1)"),
+        (10 + (.d6 - 1), "10 + (1d6 - 1)"),
+        (.dice(.d6, count: .d4 + 1), "(1d4 + 1)d6"),
+        (.d4 * .d6, "(1d4)d6"),
+        (.d8 + .d4 * .d6, "1d8 + (1d4)d6"),
     ]
 
     @Test(arguments: grouped)
@@ -1811,21 +1811,21 @@ struct DiceStringTests {
 
     @Test
     func `string of signed term after operator is parsed back`() {
-        let dice = Dice.dice(.d6, count: 4) + .fixed(-2)
+        let dice: Dice = 4 * .d6 + .fixed(-2)
         #expect(dice.string == "4d6 + -2")
         #expect(Dice(string: dice.string) == dice)
     }
 
     static let products: [(Dice, String)] = [
         (.dice(.d6) * 10, "1d6 × 10"),
-        (.dice(.d10, count: 2) * 1000, "2d10 × 1000"),
-        ((.dice(.d6) + 1) * 10, "(1d6 + 1) × 10"),
-        (.dice(.d6) + 1 * 10, "1d6 + 1 × 10"),
-        (.dice(.d10) * .dice(.d10), "1d10 × 1d10"),
-        (.dice(.d8, count: 2) / 2, "2d8 / 2"),
-        (.dice(.d8) / (.dice(.d4) * 2), "1d8 / (1d4 × 2)"),
-        (.dice(.d8) / .dice(.d4) * 2, "1d8 / 1d4 × 2"),
-        (.dice(.d8) - .dice(.d4) * 2, "1d8 - 1d4 × 2"),
+        (2 * .d10 * 1000, "2d10 × 1000"),
+        ((.d6 + 1) * 10, "(1d6 + 1) × 10"),
+        (.d6 + 1 * 10, "1d6 + 1 × 10"),
+        (.dice(.d10) * .d10, "1d10 × 1d10"),
+        (2 * .d8 / 2, "2d8 / 2"),
+        (.d8 / (.dice(.d4) * 2), "1d8 / (1d4 × 2)"),
+        (.d8 / .d4 * 2, "1d8 / 1d4 × 2"),
+        (.d8 - .dice(.d4) * 2, "1d8 - 1d4 × 2"),
         (.dice(.d20) * 7.5, "1d20 × 7.5"),
         (.dice(.d6) * -2, "1d6 × -2"),
     ]
@@ -1836,12 +1836,12 @@ struct DiceStringTests {
     }
 
     static let functions: [(Dice, String)] = [
-        (.function(.ceiling, .dice(.d6) / 2), "ceil(1d6 / 2)"),
-        (.function(.floor, .dice(.d6) / 2), "floor(1d6 / 2)"),
-        (.function(.round, .dice(.d6) / 2), "round(1d6 / 2)"),
-        (.function(.ceiling, .dice(.d6) / 2) + 1, "ceil(1d6 / 2) + 1"),
-        (.function(.ceiling, .dice(.d6) / 2) * 10, "ceil(1d6 / 2) × 10"),
-        (.dice(.d6, count: .function(.ceiling, .dice(.d4) / 2)), "(ceil(1d4 / 2))d6"),
+        (.function(.ceiling, .d6 / 2), "ceil(1d6 / 2)"),
+        (.function(.floor, .d6 / 2), "floor(1d6 / 2)"),
+        (.function(.round, .d6 / 2), "round(1d6 / 2)"),
+        (.function(.ceiling, .d6 / 2) + 1, "ceil(1d6 / 2) + 1"),
+        (.function(.ceiling, .d6 / 2) * 10, "ceil(1d6 / 2) × 10"),
+        (.dice(.d6, count: .function(.ceiling, .d4 / 2)), "(ceil(1d4 / 2))d6"),
     ]
 
     @Test(arguments: functions)
@@ -1850,15 +1850,15 @@ struct DiceStringTests {
     }
 
     static let variables: [(Dice, String)] = [
-        (.dice(.d10) + .variable(.proficiencyBonus), "1d10 + PB"),
-        (.dice(.d8) + 3 + .variable(.summonSpellLevel), "1d8 + 3 + summonSpellLevel"),
-        (.dice(.d4, count: .variable(.summonSpellLevel) - 4) + 3, "(summonSpellLevel - 4)d4 + 3"),
-        (.dice(.d6) + .variable(.summonClassLevel), "1d6 + summonClassLevel"),
-        (.dice(.d8) + .variable(.spellcastingModifier), "1d8 + {{spellcasting_mod}}"),
+        (.d10 + .variable(.proficiencyBonus), "1d10 + PB"),
+        (.d8 + 3 + .variable(.summonSpellLevel), "1d8 + 3 + summonSpellLevel"),
+        ((.variable(.summonSpellLevel) - 4) * .d4 + 3, "(summonSpellLevel - 4)d4 + 3"),
+        (.d6 + .variable(.summonClassLevel), "1d6 + summonClassLevel"),
+        (.d8 + .variable(.spellcastingModifier), "1d8 + {{spellcasting_mod}}"),
         (.variable(.spellcastingModifier), "{{spellcasting_mod}}"),
-        (.dice(.d4, count: .variable(.proficiencyBonus)), "(PB)d4"),
+        (.variable(.proficiencyBonus) * .d4, "(PB)d4"),
         (
-            .dice(.d100) + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier", defaultValue: 10))),
+            .d100 + .variable(.prompt(Dice.Prompt(title: "Enter a Modifier", defaultValue: 10))),
             "1d100 + #$prompt_number:title=Enter a Modifier,default=10$#",
         ),
         (
@@ -1879,7 +1879,7 @@ struct DiceStringTests {
     @Test
     func `string returns prompt with all options`() {
         let prompt = Dice.Prompt(title: "Enter +2", defaultValue: 0, minimum: 0, maximum: 2)
-        let dice = Dice.dice(.d6) + .variable(.prompt(prompt))
+        let dice: Dice = .d6 + .variable(.prompt(prompt))
         #expect(dice.string == "1d6 + #$prompt_number:title=Enter +2,default=0,min=0,max=2$#")
     }
 
@@ -1902,14 +1902,14 @@ struct DiceStringTests {
 struct DiceVariablesTests {
     @Test
     func `variables is empty without variables`() {
-        let dice = Dice.dice(.d8) + 3
+        let dice: Dice = .d8 + 3
         #expect(dice.variables.isEmpty)
     }
 
     @Test
     func `variables returns each variable once`() {
         let prompt = Dice.Prompt(title: "Enter a Modifier")
-        let dice = Dice.dice(.d4, count: .variable(.summonSpellLevel) - 4)
+        let dice: Dice = (.variable(.summonSpellLevel) - 4) * .d4
             + .function(.ceiling, .variable(.proficiencyBonus) / 2)
             + .variable(.summonSpellLevel)
             + .variable(.prompt(prompt))
@@ -1918,17 +1918,17 @@ struct DiceVariablesTests {
 
     @Test
     func `resolving(_:) replaces variables with numbers`() {
-        let dice = Dice.dice(.d4, count: .variable(.summonSpellLevel) - 4)
+        let dice: Dice = (.variable(.summonSpellLevel) - 4) * .d4
             + .function(.ceiling, .variable(.proficiencyBonus) / 2)
-        let resolved: Dice = .dice(.d4, count: 6 - 4) + .function(.ceiling, 3 / 2)
+        let resolved: Dice = (6 - 4) * .d4 + .function(.ceiling, 3 / 2)
         #expect(dice.resolving([.proficiencyBonus: 3, .summonSpellLevel: 6]) == resolved)
     }
 
     @Test
     func `resolving(_:) leaves variables without a value`() {
-        let dice = Dice.dice(.d8) + .variable(.proficiencyBonus) + .variable(.summonSpellLevel)
+        let dice: Dice = .d8 + .variable(.proficiencyBonus) + .variable(.summonSpellLevel)
         #expect(dice.resolving([.summonSpellLevel: 6])
-            == .dice(.d8) + .variable(.proficiencyBonus) + 6)
+            == .d8 + .variable(.proficiencyBonus) + 6)
     }
 
     @Test

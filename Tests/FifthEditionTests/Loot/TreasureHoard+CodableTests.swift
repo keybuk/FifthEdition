@@ -61,18 +61,18 @@ struct TreasureHoardCodableTests {
                 source: "DMG",
                 page: 137,
                 challengeRatings: 0...4,
-                coins: [.gold: .dice(.d6, count: 2) * 10],
+                coins: [.gold: 2 * .d6 * 10],
                 rows: [
                     .init(rolls: 1...6),
                     .init(
                         rolls: 7...44,
-                        gemstones: .init(amount: .dice(.d6, count: 2), value: .fixed(10)),
+                        gemstones: .init(amount: 2 * .d6, value: .fixed(10)),
                         magicItems: [
                             .init(amount: .dice(.d6), table: .fixed(.lettered(.a))),
                             .init(amount: 1, table: .fixed(.lettered(.f))),
                         ],
                     ),
-                    .init(rolls: 45...100, artObjects: .init(amount: .dice(.d4, count: 2), value: .fixed(25))),
+                    .init(rolls: 45...100, artObjects: .init(amount: 2 * .d4, value: .fixed(25))),
                 ],
             ),
         )

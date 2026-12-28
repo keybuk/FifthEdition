@@ -24,7 +24,7 @@ struct ItemWeaponDamageFormatStyleTests {
 
     @Test
     func `Damage of no type`() {
-        let formatted = Item.WeaponDamage(roll: .dice(.d6, count: 2)).formatted()
+        let formatted = Item.WeaponDamage(roll: 2 * .d6).formatted()
         #expect(formatted == "2d6")
     }
 

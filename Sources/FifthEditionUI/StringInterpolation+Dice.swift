@@ -80,7 +80,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text(verbatim: "Dice")
                 .font(.headline)
                 .padding(.top, 8)
-            Text("\(Dice(.d6, count: 4, modifier: 10), style: .default)")
+            Text("\(4 * .d6 + 10, style: .default)")
         }
     }
     .padding()

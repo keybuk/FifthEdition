@@ -17,21 +17,21 @@ struct CreatureDiceTests {
 
     /// Rolls and the dice expected for each, typed here to spare the compiler from inferring them.
     private static let expectedDice: [(MarkupRoll, Dice)] = [
-        (MarkupRoll.d20(.modifier(-4), name: nil), Dice(.d20, modifier: -4)),
-        (MarkupRoll.hit(.modifier(5), name: nil), Dice(.d20, modifier: 5)),
-        (MarkupRoll.initiative(.modifier(2)), Dice(.d20, modifier: 2)),
-        (MarkupRoll.savingThrow(ability: .strength, modifier: .modifier(5), name: nil), Dice(.d20, modifier: 5)),
-        (MarkupRoll.skillCheck(skill: .animalHandling, modifier: .modifier(5), name: nil), Dice(.d20, modifier: 5)),
-        (MarkupRoll.abilityCheck(ability: .strength, score: 20, name: nil), Dice(.d20, modifier: 5)),
-        (MarkupRoll.abilityCheck(ability: .strength, score: 7, name: nil), Dice(.d20, modifier: -2)),
-        (MarkupRoll.chance(50, name: nil, success: nil, failure: nil), Dice(.d100)),
-        (MarkupRoll.coinFlip(name: nil, success: nil, failure: nil), Dice(.d2)),
-        (MarkupRoll.recharge(5), Dice(.d6)),
-        (MarkupRoll.hitPoints(.dice(.d12, count: 19) + 133, given: nil), Dice.dice(.d12, count: 19) + 133),
-        (MarkupRoll.hitPoints(.dice(.d12, count: 19) + 133, given: 128), Dice.dice(.d12, count: 19) + 133),
-        (MarkupRoll.damage(.dice(.dice(.d6, count: 2) + 3), name: nil, type: "fire"), Dice.dice(.d6, count: 2) + 3),
-        (MarkupRoll.dice(.dice(.dice(.d8)), name: nil), Dice.dice(.d8)),
-        (MarkupRoll.autoDice(.dice(.dice(.d10, count: 2) + 2), name: nil), Dice.dice(.d10, count: 2) + 2),
+        (MarkupRoll.d20(.modifier(-4), name: nil), .d20 - 4),
+        (MarkupRoll.hit(.modifier(5), name: nil), .d20 + 5),
+        (MarkupRoll.initiative(.modifier(2)), .d20 + 2),
+        (MarkupRoll.savingThrow(ability: .strength, modifier: .modifier(5), name: nil), .d20 + 5),
+        (MarkupRoll.skillCheck(skill: .animalHandling, modifier: .modifier(5), name: nil), .d20 + 5),
+        (MarkupRoll.abilityCheck(ability: .strength, score: 20, name: nil), .d20 + 5),
+        (MarkupRoll.abilityCheck(ability: .strength, score: 7, name: nil), .d20 - 2),
+        (MarkupRoll.chance(50, name: nil, success: nil, failure: nil), .dice(.d100)),
+        (MarkupRoll.coinFlip(name: nil, success: nil, failure: nil), .dice(.d2)),
+        (MarkupRoll.recharge(5), .dice(.d6)),
+        (MarkupRoll.hitPoints(19 * .d12 + 133, given: nil), 19 * .d12 + 133),
+        (MarkupRoll.hitPoints(19 * .d12 + 133, given: 128), 19 * .d12 + 133),
+        (MarkupRoll.damage(.dice(2 * .d6 + 3), name: nil, type: "fire"), 2 * .d6 + 3),
+        (MarkupRoll.dice(.dice(.dice(.d8)), name: nil), .dice(.d8)),
+        (MarkupRoll.autoDice(.dice(2 * .d10 + 2), name: nil), 2 * .d10 + 2),
     ]
 
     @Test
@@ -70,7 +70,7 @@ struct CreatureDiceTests {
 
     @Test
     func `dice(for:) replaces variables the creature has a value for`() throws {
-        let roll = MarkupRoll.dice(.dice(.dice(.d8) + .variable(.proficiencyBonus)), name: nil)
+        let roll = MarkupRoll.dice(.dice(.d8 + .variable(.proficiencyBonus)), name: nil)
         let dice = try #require(Self.creature.dice(for: roll))
         #expect(dice.variables == [])
         #expect(dice.range == 4...11)
@@ -78,7 +78,7 @@ struct CreatureDiceTests {
 
     @Test
     func `dice(for:) leaves other variables in the notation`() throws {
-        let roll = MarkupRoll.dice(.dice(.dice(.d8) + .variable(.summonSpellLevel)), name: nil)
+        let roll = MarkupRoll.dice(.dice(.d8 + .variable(.summonSpellLevel)), name: nil)
         let dice = try #require(Self.creature.dice(for: roll))
         #expect(dice.variables == [.summonSpellLevel])
     }
@@ -91,7 +91,7 @@ struct CreatureDiceTests {
 
     @Test
     func `dice(for:) returns nil for leveled dice`() {
-        let leveled = MarkupLeveledDice(base: .dice(.dice(.d6, count: 2)),
+        let leveled = MarkupLeveledDice(base: .dice(2 * .d6),
                                         increment: .dice(.d6),
                                         levels: [1, 3, 5],
                                         mode: .spellSlot)

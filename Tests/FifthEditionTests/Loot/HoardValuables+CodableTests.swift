@@ -18,7 +18,7 @@ struct HoardValuablesCodableTests {
                 "amount": "3d6"
             }
             """,
-            value: HoardValuables(amount: .dice(.d6, count: 3), value: .fixed(50)),
+            value: HoardValuables(amount: 3 * .d6, value: .fixed(50)),
         )
     }
 
@@ -43,7 +43,7 @@ struct HoardValuablesCodableTests {
             }
             """,
             value: HoardValuables(
-                amount: .dice(.d8, count: 2),
+                amount: 2 * .d8,
                 value: .rolled([.init(rolls: 1...99, value: 10), .init(rolls: 100...100, value: 50)]),
             ),
         )

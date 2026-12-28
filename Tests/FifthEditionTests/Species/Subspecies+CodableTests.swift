@@ -268,7 +268,7 @@ struct SubspeciesCodableTests {
                 age: .init(mature: 100, maximum: 750),
                 heightAndWeight: .init(
                     baseHeight: 54,
-                    heightModifier: .dice(.d10, count: 2),
+                    heightModifier: 2 * .d10,
                     baseWeight: 90,
                     weightModifier: .dice(.d4),
                 ),

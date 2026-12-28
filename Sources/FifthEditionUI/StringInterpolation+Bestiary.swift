@@ -1225,7 +1225,7 @@ public extension LocalizedStringKey.StringInterpolation {
             Text(verbatim: "HitPoints")
                 .font(.headline)
                 .padding(.top, 8)
-            Text("\(HitPoints.hp(Dice(.d6, count: 4, modifier: 10)), style: .default)")
+            Text("\(HitPoints.hp(4 * .d6 + 10), style: .default)")
 
             Text(verbatim: "Movement")
                 .font(.headline)

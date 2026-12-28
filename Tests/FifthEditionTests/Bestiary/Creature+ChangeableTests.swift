@@ -105,7 +105,7 @@ struct CreatureChangeableTests {
     @Test
     func `applying(_:) changes the hit points`() throws {
         var creature = Self.goblin
-        creature.hitPoints = .hp(.dice(.d6, count: 2), given: 7)
+        creature.hitPoints = .hp(2 * .d6, given: 7)
         let changed = try creature.applying(Creature.Change(hitPoints: [
             .multiplyAverage(by: 0.5, roundingDown: true),
             .wrapFormula(prefix: "floor((", suffix: ") ÷ 2)"),

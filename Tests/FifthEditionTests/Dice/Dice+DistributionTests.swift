@@ -20,7 +20,7 @@ struct DiceDistributionTests {
     }
 
     static let fourDice: [(Dice, [Double: Double])] = [
-        (.dice(.d6, count: 4), chances(ofFourDice: { $0.reduce(0, +) })),
+        (4 * .d6, chances(ofFourDice: { $0.reduce(0, +) })),
         (.dice(.d6, count: 4, selection: .dropHighest(1)), chances(ofFourDice: { $0.prefix(3).reduce(0, +) })),
         (.dice(.d6, count: 4, selection: .dropLowest(1)), chances(ofFourDice: { $0.suffix(3).reduce(0, +) })),
         (.dice(.d6, count: 4, selection: .keepHighest(2)), chances(ofFourDice: { $0.suffix(2).reduce(0, +) })),
@@ -52,19 +52,19 @@ struct DiceDistributionTests {
 
     @Test
     func `Operation combines the values of each side`() {
-        let dice = Dice.dice(.d2) * .dice(.d2)
+        let dice: Dice = .dice(.d2) * .d2
         #expect(dice.distribution?.chances == [1: 0.25, 2: 0.5, 4: 0.25])
     }
 
     @Test
     func `Function combines the chances of values it makes the same`() {
-        let dice = Dice.function(.ceiling, .dice(.d4) / 2)
+        let dice = Dice.function(.ceiling, .d4 / 2)
         #expect(dice.distribution?.chances == [1: 0.5, 2: 0.5])
     }
 
     @Test
     func `Count of dice is rounded towards zero`() {
-        let dice = Dice.dice(.d1, count: .dice(.d4) / 2)
+        let dice: Dice = .dice(.d1, count: .d4 / 2)
         #expect(dice.distribution?.chances == [0: 0.25, 1: 0.5, 2: 0.25])
     }
 
@@ -74,11 +74,11 @@ struct DiceDistributionTests {
     }
 
     @Test(arguments: [
-        .dice(.d100, count: 100),
+        100 * .d100,
         .dice(.d20, count: 100, selection: .keepHighest(1)),
-        .dice(.d6, count: 1e30),
-        .dice(.d6, count: .dice(.d100, count: 100)),
-        .dice(.d6, count: 100) * .dice(.d6, count: 100),
+        1e30 * .d6,
+        .dice(.d6, count: 100 * .d100),
+        100 * .d6 * (100 * .d6),
     ] as [Dice])
     func `Too many dice have no distribution`(dice: Dice) {
         #expect(dice.distribution == nil)

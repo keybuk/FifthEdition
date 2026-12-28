@@ -536,7 +536,10 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
 - Swift Testing, one `struct` suite per area. Suites are sorted alphabetically within a file; the tests inside a suite
   keep the logical order they were written in. Inline JSON fixtures. No helper enum when a suite can hold the shared
   statics.
-- Build `Dice` fixtures in operator form, `.dice(.d6, count: 2) + 4`, except in tests of an `init`.
+- Build a `Dice` notation with operators, count first, as it is written: `2 * .d6 + 4`, `.d8 + 3 * .d6`, and `.dice(.d6)`
+  for a single die by itself. Use `.dice(_:count:selection:)` for a selection or a count that is itself rolled and added
+  to, and `Dice(_:count:modifier:)` for a modifier that may be negative. Tests of an `init` or an operator spell out the
+  cases. In an `#expect`, write `4 * .d6 + 10 as Dice`, because the compiler is slow to find the type without it.
 - `Set` properties encode in no particular order; `testCodable` compares normalized JSON for that reason.
 - Coding tests use `testCodable(json:value:)`; don't repeat a long JSON as `encodedJson:`. Fix the input to the canonical
   form, or put the alternate form in its own short test.

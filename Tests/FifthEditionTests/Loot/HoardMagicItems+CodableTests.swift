@@ -31,7 +31,7 @@ struct HoardMagicItemsCodableTests {
                 "amount": "1d4 - 1"
             }
             """,
-            value: HoardMagicItems(amount: .dice(.d4) - 1, table: .characterLevel),
+            value: HoardMagicItems(amount: .d4 - 1, table: .characterLevel),
         )
     }
 
