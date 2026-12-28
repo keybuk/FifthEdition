@@ -575,6 +575,92 @@ struct HomebrewCodableTests {
             ),
         )
     }
+
+    @Test
+    func `Homebrew with encounter and name tables`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "encounter": [
+                    {
+                        "name": "Dunes",
+                        "source": "SandsOfDoom",
+                        "tables": [
+                            {
+                                "diceExpression": "1d6",
+                                "table": [
+                                    {
+                                        "min": 1,
+                                        "max": 6,
+                                        "result": "A mirage"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "name": [
+                    {
+                        "name": "Nomad",
+                        "source": "SandsOfDoom",
+                        "tables": [
+                            {
+                                "option": "Clan",
+                                "table": [
+                                    {
+                                        "min": 1,
+                                        "max": 6,
+                                        "result": "Dunewalker"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                encounterTableGroups: [
+                    EncounterTableGroup(
+                        name: "Dunes",
+                        source: "SandsOfDoom",
+                        tables: [.init(dice: .dice(.d6), rows: [.init(rolls: 1...6, encounter: "A mirage")])],
+                    ),
+                ],
+                nameTableGroups: [
+                    NameTableGroup(
+                        name: "Nomad",
+                        source: "SandsOfDoom",
+                        tables: [.init(option: "Clan", rows: [.init(rolls: 1...6, name: "Dunewalker")])],
+                    ),
+                ],
+            ),
+        )
+    }
 }
 
 struct HomebrewMetaCodableTests {
