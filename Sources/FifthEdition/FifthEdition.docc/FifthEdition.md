@@ -20,6 +20,7 @@ Swift support for 5etools schema.
 - ``CultsAndBoons``
 - ``Decks``
 - ``Deities``
+- ``EncounterTables``
 - ``Feats``
 - ``Items``
 - ``Languages``
