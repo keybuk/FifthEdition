@@ -19,6 +19,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Contents of an adventure.
     public static var adventureData: Self
 
+    /// Table of art objects of one value.
+    @Option("artObjects") public static var artObjectTable: Self
+
     /// Character background.
     public static var background: Self
 
@@ -102,6 +105,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
 
     /// Descriptive text and images for a feat.
     public static var featFluff: Self
+
+    /// Table of gemstones of one value.
+    @Option("gems") public static var gemstoneTable: Self
 
     /// Hazard.
     public static var hazard: Self
