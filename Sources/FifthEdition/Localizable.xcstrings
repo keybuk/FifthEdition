@@ -153,8 +153,30 @@
     "%@ (Info)" : {
       "comment" : "Name of a statblock that is for the descriptive text of content, such as a creature, rather than its statistics. The argument is the name of the content."
     },
+    "%@ (Level %@)" : {
+      "comment" : "Caption of a table of encounters for characters of one level. The first argument is the caption, such as “Arctic Encounters”, and the second is the level.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (Level %2$@)"
+          }
+        }
+      }
+    },
+    "%@ (Levels %@–%@)" : {
+      "comment" : "Caption of a table of encounters for characters of a range of levels. The first argument is the caption, such as “Arctic Encounters”. The other arguments are the lowest and the highest level.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (Levels %2$@–%3$@)"
+          }
+        }
+      }
+    },
     "%@ %@" : {
-      "comment" : "A name followed by its value, such as a skill and its modifier, the size of an area followed by its shape, or a distance or time in a unit from homebrew. The first argument is the formatted name, size or number. The second argument is the formatted value, shape or unit.",
+      "comment" : "A name followed by its value, such as a skill and its modifier, the size of an area followed by its shape, or a distance or time in a unit from homebrew. It is also a word and the name of a group of encounters, in either order, such as “Sigil Undersigil”. The first argument is the formatted name, size or number. The second argument is the formatted value, shape or unit.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -300,6 +322,9 @@
     },
     "%@ each" : {
       "comment" : "Number of times each of the spells in a list can be cast, as in “3/day each”. The argument is the formatted number of uses, such as “3/day”."
+    },
+    "%@ Encounters" : {
+      "comment" : "Caption of a table of encounters. The argument is where or with whom they are, such as “Arctic” or “Sigil Undersigil”."
     },
     "%@ Failure:" : {
       "comment" : "Label for the effect of failing a saving throw a number of times, from {@actSaveFail} markup, used beyond the third failure. The argument is the ordinal number of the failure."
@@ -824,6 +849,9 @@
     "Attack:" : {
       "comment" : "Label at the start of an attack in a 2014 stat block when the kind of attack isn't given, from {@atk} markup."
     },
+    "Attitude" : {
+      "comment" : "Label of the column of a table of encounters with the attitude of the creatures toward the characters."
+    },
     "Attunement Optional" : {
       "comment" : "Shown for an item that has more magic for a character who attunes to it."
     },
@@ -938,6 +966,9 @@
     },
     "Effect" : {
       "comment" : "Heading of a section of the description of a trap, for what it does."
+    },
+    "Encounter" : {
+      "comment" : "Label of the column of a table of encounters with what the characters meet."
     },
     "equal to your walking speed" : {
       "comment" : "A speed that is the same as the walking speed of the character the creature accompanies."
