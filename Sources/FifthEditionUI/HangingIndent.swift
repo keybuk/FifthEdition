@@ -57,6 +57,9 @@ public struct HangingIndent: ViewModifier {
         content
             .padding(.leading, indent)
             .textRenderer(HangingIndentRenderer(indent: indent))
+            // As of iOS 27, selectable text without a shape also takes taps from just outside it, including any on a
+            // link in the line above.
+            .contentShape(.rect)
     }
 }
 
