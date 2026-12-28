@@ -10,9 +10,10 @@ import Foundation
 extension Double {
     /// Fractions that have a character, with the words for each.
     ///
-    /// The data rounds thirds to two or three places, so a number needs only to be close to one of these.
+    /// The data rounds thirds and sixths to two or three places, so a number needs only to be close to one of these.
     private static let fractions: [(value: Double, character: String, words: String)] = [
         (0.125, "⅛", "one-eighth"),
+        (1 / 6, "⅙", "one-sixth"),
         (0.25, "¼", "one-quarter"),
         (1 / 3, "⅓", "one-third"),
         (0.375, "⅜", "three-eighths"),
@@ -20,6 +21,7 @@ extension Double {
         (0.625, "⅝", "five-eighths"),
         (2 / 3, "⅔", "two-thirds"),
         (0.75, "¾", "three-quarters"),
+        (5 / 6, "⅚", "five-sixths"),
         (0.875, "⅞", "seven-eighths"),
     ]
 

@@ -61,7 +61,12 @@ public struct RecipeStats: View {
             }
 
             if let makes = recipe.makes {
-                Stat("Makes", "\(entry: makes, style: markupStyle, locale: locale)")
+                if recipe.scale != 1 {
+                    let scale = recipe.scale.formatted(.number.precision(.fractionLength(0...2)).locale(locale))
+                    Stat("Makes", "\(scale) × \(entry: makes, style: markupStyle, locale: locale)")
+                } else {
+                    Stat("Makes", "\(entry: makes, style: markupStyle, locale: locale)")
+                }
             }
 
             if let servings = recipe.serves {
@@ -151,6 +156,23 @@ public struct RecipeStats: View {
         ingredients: [],
         instructions: [],
     )
+
+    ScrollView {
+        RecipeStats(recipe: recipe)
+            .tint(.statBlock)
+            .padding()
+    }
+}
+
+#Preview("Scaled") {
+    let recipe = Recipe(
+        name: "Owlbear Cookies",
+        source: "HF",
+        makes: "24 cookies",
+        serves: .init(4...4, note: "as a snack"),
+        ingredients: [],
+        instructions: [],
+    ).scaled(by: 2)
 
     ScrollView {
         RecipeStats(recipe: recipe)

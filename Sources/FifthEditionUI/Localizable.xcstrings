@@ -169,6 +169,17 @@
         }
       }
     },
+    "%@ × %@" : {
+      "comment" : "How much a recipe makes, once it has been scaled. The first argument is the number of times to make it, and the second is what it makes, such as about 2 quarts.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ × %2$@"
+          }
+        }
+      }
+    },
     "%@ can take %@ (or %lld when %@), choosing from the options below." : {
       "comment" : "Introduction to the legendary actions of a creature in a 2014 stat block, when the creature has more uses under some condition. The first argument is the creature's name. The second argument is the number of legendary actions, such as “3 legendary actions”. The third argument is the number of uses under the condition. The fourth argument is the condition.",
       "localizations" : {
