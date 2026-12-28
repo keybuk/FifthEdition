@@ -154,6 +154,9 @@ public struct ModernAbilities: View {
     /// - Returns: The view with the padding, size and background of a cell.
     private func cell(_ content: some View, for ability: Ability, isModifier: Bool = false) -> some View {
         content
+            // As of iOS 27, selectable text without a shape also takes taps from just outside it, including any on a
+            // link in another cell.
+            .contentShape(.rect)
             .padding([.top, .bottom], 4)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(isModifier ? ability.group.modifierBackground : ability.group.scoreBackground)
