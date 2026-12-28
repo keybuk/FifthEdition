@@ -94,6 +94,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Descriptive text and images for a disease.
     public static var diseaseFluff: Self
 
+    /// Treasure hoard of a dragon.
+    @Option("dragon") public static var dragonHoard: Self
+
     /// Shape of an encounter.
     public static var encounterShape: Self
 
@@ -237,6 +240,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
 
     /// Descriptive text and images for a trap.
     public static var trapFluff: Self
+
+    /// Treasure amassed by a group of creatures.
+    @Option("hoard") public static var treasureHoard: Self
 
     /// Vehicle.
     public static var vehicle: Self
