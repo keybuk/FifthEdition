@@ -211,7 +211,7 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
   `StringInterpolation` files are allowed to be long; they're already split by folder.
 - Code lives with its feature: markup in `Markup/`, entries and spellcasting in `Entry/`, effects in `Effect/`,
   conditions, diseases and damage in `Afflictions/`, creature parts in `Bestiary/`. A general enum lives with
-  the feature that introduced it, while its TagCoding tables stay in `Tag+Coding.swift`.
+  the feature that introduced it, and its `TagCoding` conformance goes beside it in `Type+TagCoding.swift`.
 - `Util/` holds only what the schema's `util*.json` files define. General code, such as `ContentContainer` or
   `Double+Fraction`, goes at the top level of the target.
 
