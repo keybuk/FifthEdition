@@ -12,6 +12,9 @@ import SwiftUI
 ///
 /// The style of the list decides the marker before each item, and how the lines of an item are indented. A list
 /// that is an item of another is displayed within it, without a marker of its own.
+///
+/// A list with columns has its items divided evenly between them, read down and then across. It has fewer columns, or
+/// only one, where they would be too narrow to read.
 struct EntryList: View {
     /// Locale to format text in.
     @Environment(\.locale) private var locale
@@ -19,11 +22,17 @@ struct EntryList: View {
     /// Style to display inline markup in.
     @Environment(\.markupStyle) private var markupStyle
 
+    /// Width of a few words, which a column of the list is never narrower than when its items need more.
+    @ScaledMetric private var proseWidth: CGFloat = 240
+
     /// Indentation of the lines of an item.
     static let indent: CGFloat = 10
 
     /// Width of the number before an item.
     private static let numberWidth: CGFloat = 24
+
+    /// Space between items.
+    private static let spacing: CGFloat = 4
 
     /// List to display.
     private let list: Entry.List
@@ -35,22 +44,33 @@ struct EntryList: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: Self.spacing) {
             if let name = list.name {
                 Text(markup: name, style: markupStyle, locale: locale)
                     .bold()
             }
 
-            ForEach(list.items.indices, id: \.self) { index in
-                if case let .list(child) = list.items[index] {
-                    EntryList(child)
-                        .padding(.leading, Self.indent)
-                } else {
-                    row(for: list.items[index], at: index)
+            if let columns = list.columns, columns > 1 {
+                EntryColumnsLayout(columnCount: columns, minimumWidth: proseWidth, spacing: Self.spacing) {
+                    rows
                 }
+            } else {
+                rows
             }
         }
         .bold(list.style == .name)
+    }
+
+    /// Items of the list, each with its marker.
+    private var rows: some View {
+        ForEach(list.items.indices, id: \.self) { index in
+            if case let .list(child) = list.items[index] {
+                EntryList(child)
+                    .padding(.leading, Self.indent)
+            } else {
+                row(for: list.items[index], at: index)
+            }
+        }
     }
 
     /// Marker before each item of the list.
@@ -163,5 +183,32 @@ private extension EntryList {
     }
     .textSelection(.enabled)
     .tint(.statBlock)
+    .padding()
+}
+
+#Preview("Columns") {
+    ScrollView {
+        EntryView(
+            .list(.init(items: [
+                "{@spell acid splash|XPHB}",
+                "{@spell chill touch|XPHB}",
+                "{@spell fire bolt|XPHB}",
+                "{@spell light|XPHB}",
+                "{@spell mage hand|XPHB}",
+                "{@spell minor illusion|XPHB}",
+                "{@spell ray of frost|XPHB}",
+            ], columns: 3)),
+            .list(.init(items: [
+                .item(.init(name: "Acrobatics", entry: "Stay on your feet in a tricky situation.")),
+                .item(.init(name: "Arcana", entry: "Recall lore about spells, magic items, and the planes.")),
+                .item(.init(name: "Deception", entry: "Tell a convincing lie.")),
+                .item(.init(name: "Stealth", entry: "Escape notice by moving quietly and hiding behind things.")),
+            ], style: .hangNoTitle, columns: 2)),
+        )
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    .textSelection(.enabled)
+    .tint(.statBlock)
+    .frame(width: 480, height: 300)
     .padding()
 }
