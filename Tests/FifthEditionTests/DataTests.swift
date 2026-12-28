@@ -78,6 +78,7 @@ struct DataTests {
         Items.self,
         Languages.self,
         LegendaryGroups.self,
+        LootTables.self,
         MagicVariants.self,
         NameTables.self,
         Objects.self,
@@ -609,6 +610,71 @@ struct DataTests {
             for: LegendaryGroup.CodingKeys.self,
         )
         #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode loot tables`() throws {
+        let directory = try #require(Self.directory)
+        let loot = try Self.decode(LootTables.self, at: directory.appending(path: LootTables.jsonPath))
+        #expect(!loot.individualTreasures.isEmpty)
+        #expect(!loot.hoards.isEmpty)
+        #expect(!loot.dragonHoards.isEmpty)
+
+        // Every table has a row for each roll of a d100.
+        let tables = loot.individualTreasures.map { $0.rows.map(\.rolls) }
+            + loot.hoards.map { $0.rows.map(\.rolls) }
+            + loot.magicItems.map { $0.rows.map(\.rolls) }
+            + [loot.dragonMundaneItems.map(\.rolls)]
+        for rolls in tables {
+            #expect(rolls.flatMap { Array($0) } == Array(1...100))
+        }
+    }
+
+    @Test
+    func `Hoards refer to tables that exist`() throws {
+        let directory = try #require(Self.directory)
+        let loot = try Self.decode(LootTables.self, at: directory.appending(path: LootTables.jsonPath))
+        let gemstones = Set(loot.gemstones.map(\.value))
+        let artObjects = Set(loot.artObjects.map(\.value))
+        let magicItems = Set(loot.magicItems.map(\.type))
+
+        func values(of valuables: HoardValuables?) -> [Int] {
+            switch valuables?.value {
+            case let .fixed(value): [value]
+            case let .rolled(rows): rows.map(\.value)
+            case nil: []
+            }
+        }
+
+        func types(of items: HoardMagicItems) -> [MagicItemTable.TableType] {
+            switch items.table {
+            case .characterLevel: []
+            case let .fixed(type): [type]
+            case let .rolled(rows): rows.map(\.type)
+            }
+        }
+
+        let rows = loot.hoards.flatMap(\.rows)
+        let dragonHoards = loot.dragonHoards
+        #expect(gemstones.isSuperset(of: rows.flatMap { values(of: $0.gemstones) }))
+        #expect(gemstones.isSuperset(of: dragonHoards.flatMap { values(of: $0.gemstones) }))
+        #expect(artObjects.isSuperset(of: rows.flatMap { values(of: $0.artObjects) }))
+        #expect(artObjects.isSuperset(of: dragonHoards.flatMap { values(of: $0.artObjects) }))
+        #expect(magicItems.isSuperset(of: rows.flatMap(\.magicItems).flatMap(types(of:))))
+        #expect(magicItems.isSuperset(of: dragonHoards.flatMap(\.magicItems).flatMap(types(of:))))
+    }
+
+    @Test
+    func `Loot table keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: LootTables.jsonPath)
+        #expect(try Self.unknownKeys(in: "individual", at: url, for: IndividualTreasure.CodingKeys.self) == [])
+        #expect(try Self.unknownKeys(in: "hoard", at: url, for: TreasureHoard.CodingKeys.self) == [])
+        #expect(try Self.unknownKeys(in: "gems", at: url, for: ValuablesTable.CodingKeys.self) == [])
+        #expect(try Self.unknownKeys(in: "artObjects", at: url, for: ValuablesTable.CodingKeys.self) == [])
+        #expect(try Self.unknownKeys(in: "magicItems", at: url, for: MagicItemTable.CodingKeys.self) == [])
+        #expect(try Self.unknownKeys(in: "dragonMundaneItems", at: url, for: LootItem.CodingKeys.self) == [])
+        #expect(try Self.unknownKeys(in: "dragon", at: url, for: DragonHoard.CodingKeys.self) == [])
     }
 
     @Test
