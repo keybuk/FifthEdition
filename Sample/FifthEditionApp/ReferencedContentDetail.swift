@@ -40,6 +40,7 @@ struct ReferencedContentDetail: View {
         case let .legendaryGroup(legendaryGroup): LegendaryGroupDetail(legendaryGroup: legendaryGroup)
         case let .object(object): ObjectDetail(object: object)
         case let .optionalFeature(feature): OptionalFeatureDetail(feature: feature)
+        case let .psionic(psionic): PsionicDetail(psionic: psionic)
         case let .rule(rule): RulesDetail(RulesEntry(rule))
         case let .sense(rules): RulesDetail(RulesEntry(rules))
         case let .skill(rules): RulesDetail(RulesEntry(rules))

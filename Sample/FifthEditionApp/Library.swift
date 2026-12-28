@@ -73,6 +73,9 @@ final class Library {
     /// Optional features, grouped by source.
     private(set) var optionalFeatures: [SourceGroup<OptionalFeature>] = []
 
+    /// Psionics, grouped by source.
+    private(set) var psionics: [SourceGroup<Psionic>] = []
+
     /// Rules, grouped by source.
     private(set) var rules: [SourceGroup<Rule>] = []
 
@@ -123,6 +126,7 @@ final class Library {
             && legendaryGroups.isEmpty
             && objects.isEmpty
             && optionalFeatures.isEmpty
+            && psionics.isEmpty
             && rules.isEmpty
             && senses.isEmpty
             && skills.isEmpty
@@ -156,6 +160,7 @@ final class Library {
             legendaryGroups.map(\.source),
             objects.map(\.source),
             optionalFeatures.map(\.source),
+            psionics.map(\.source),
             rules.map(\.source),
             senses.map(\.source),
             skills.map(\.source),
@@ -315,6 +320,13 @@ final class Library {
             else { return nil }
             return .optionalFeature(optionalFeature)
 
+        // {@psionic mind thrust|UATheMysticClass}
+        case .psionic:
+            guard let psionic = psionics.lazy.flatMap(\.contents)
+                .first(named: name, source: source ?? "UATheMysticClass")
+            else { return nil }
+            return .psionic(psionic)
+
         // {@race human|PHB}
         case .species:
             guard let species = species.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
@@ -404,6 +416,7 @@ final class Library {
             legendaryGroups.searchResults(for: searchText, kind: .legendaryGroups),
             objects.searchResults(for: searchText, kind: .objects),
             optionalFeatures.searchResults(for: searchText, kind: .optionalFeatures),
+            psionics.searchResults(for: searchText, kind: .psionics),
             rules.searchResults(for: searchText, kind: .rules),
             senses.searchResults(for: searchText, kind: .senses),
             skills.searchResults(for: searchText, kind: .skills),
@@ -457,6 +470,7 @@ final class Library {
         async let legendaryGroups = loadedContent.groups(of: LegendaryGroup.self)
         async let objects = loadedContent.groups(of: Object.self)
         async let optionalFeatures = loadedContent.groups(of: OptionalFeature.self)
+        async let psionics = loadedContent.groups(of: Psionic.self)
         async let rules = loadedContent.groups(of: Rule.self)
         async let senses = loadedContent.groups(of: Sense.Rules.self)
         async let skills = loadedContent.groups(of: Skill.Rules.self)
@@ -489,6 +503,7 @@ final class Library {
             legendaryGroups,
             objects,
             optionalFeatures,
+            psionics,
             rules,
             senses,
             skills,
@@ -520,6 +535,7 @@ final class Library {
             self.legendaryGroups,
             self.objects,
             self.optionalFeatures,
+            self.psionics,
             self.rules,
             self.senses,
             self.skills,

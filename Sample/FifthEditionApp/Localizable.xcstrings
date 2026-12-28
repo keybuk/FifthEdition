@@ -94,6 +94,9 @@
     "Page %@" : {
       "comment" : "Page of a book that content is printed on. The argument is a page number or Roman numeral."
     },
+    "Psionics" : {
+      "comment" : "Title of the list of psionics, shown in the sidebar."
+    },
     "Rules" : {
       "comment" : "Title of the list of rules, shown in the sidebar."
     },

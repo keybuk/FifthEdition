@@ -119,6 +119,7 @@ final class Navigation {
                 kind: .optionalFeatures,
                 identity: optionalFeature.identity,
             )
+        case let .psionic(psionic): WindowLocation(kind: .psionics, identity: psionic.identity)
         case let .rule(rule): WindowLocation(kind: .rules, identity: rule.identity)
         case let .sense(rules): WindowLocation(kind: .senses, identity: rules.identity)
         case let .skill(rules): WindowLocation(kind: .skills, identity: rules.identity)

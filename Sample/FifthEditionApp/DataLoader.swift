@@ -40,6 +40,7 @@ struct DataLoader {
         Feats.self,
         Items.self,
         MagicVariants.self,
+        Psionics.self,
         Spells.self,
         Taxonomy.self,
     ]

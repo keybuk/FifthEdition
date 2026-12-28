@@ -61,6 +61,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Optional features.
     case optionalFeatures
 
+    /// Psionics.
+    case psionics
+
     /// Rules.
     case rules
 
