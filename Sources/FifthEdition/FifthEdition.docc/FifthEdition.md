@@ -82,6 +82,7 @@ Swift support for 5etools schema.
 
 ### Common Types
 
+- <doc:RollingDice>
 - ``Cost``
 - ``Dice``
 - ``Die``
