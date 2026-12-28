@@ -9,7 +9,8 @@ import MemberwiseInit
 
 /// Table of names that is rolled on to name a character.
 ///
-/// The table belongs to a ``NameTableGroup``, which says whose names they are.
+/// The table belongs to a ``NameTableGroup``, which says whose names they are. Use
+/// ``NameTableGroup/printedTables(locale:)`` to display it.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct NameTable: Codable, Equatable, Hashable, Sendable {
     /// Which of the names of the group the table has, such as "Female" or "Clan".

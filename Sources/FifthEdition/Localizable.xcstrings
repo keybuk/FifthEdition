@@ -404,6 +404,17 @@
     "%@ mph" : {
       "comment" : "How far a vehicle travels in an hour. The argument is a number of miles."
     },
+    "%@ Names – %@" : {
+      "comment" : "Caption of a table of names. The first argument is whose names they are, such as “Dragonborn”, and the second is which of their names, such as “Female” or “Clan”.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ Names – %2$@"
+          }
+        }
+      }
+    },
     "%@ of %@" : {
       "comment" : "A number of susceptibilities that a player chooses. The first argument is the formatted number to choose. The second argument is a list of susceptibilities, such as acid, cold, or fire.",
       "localizations" : {
@@ -1141,6 +1152,9 @@
     },
     "Multiple variations of this item exist, as listed below:" : {
       "comment" : "Introduces the list of the items that a group of items stands for."
+    },
+    "Name" : {
+      "comment" : "Label of the column of a table of names with the name."
     },
     "No" : {
       "comment" : "The value of a property that homebrew content has under a name of its own, when it is not true."
