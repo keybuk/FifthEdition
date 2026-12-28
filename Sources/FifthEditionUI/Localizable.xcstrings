@@ -667,7 +667,7 @@
       "comment" : "Title of the stat of a language giving the script that it is written in."
     },
     "See also: %@." : {
-      "comment" : "Note after the rules for an action. The argument is a list of the names of other actions to read about."
+      "comment" : "Note after the rules for an action, or the description of a reward. The argument is a list of the names of other actions, or of facilities of a bastion, to read about."
     },
     "Senses" : {
       "comment" : "Title of the senses stat in a creature's stat block."
