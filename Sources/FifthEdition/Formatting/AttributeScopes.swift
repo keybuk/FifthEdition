@@ -406,6 +406,11 @@ public extension AttributeScopes {
             public static let name = "Rarity"
         }
 
+        public enum RecipeServingsAttribute: AttributedStringKey {
+            public typealias Value = Recipe.Servings
+            public static let name = "Recipe.Servings"
+        }
+
         public enum ReferenceAttribute: AttributedStringKey {
             public typealias Value = MarkupReference
             public static let name = "MarkupReference"
@@ -783,6 +788,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Rarity`` that the text was formatted from.
         public let rarity: RarityAttribute
+
+        /// Attribute holding the ``Recipe/Servings`` that the text was formatted from.
+        public let recipeServings: RecipeServingsAttribute
 
         /// Attribute holding the ``MarkupReference`` given by inline markup.
         public let reference: ReferenceAttribute
