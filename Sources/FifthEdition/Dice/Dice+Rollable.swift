@@ -133,7 +133,7 @@ extension Dice: Rollable {
     }
 }
 
-private extension Dice {
+extension Dice {
     /// Whether any dice are rolled.
     var rollsDice: Bool {
         switch self {

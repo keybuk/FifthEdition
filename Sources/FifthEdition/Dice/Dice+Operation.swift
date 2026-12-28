@@ -82,6 +82,54 @@ public extension Dice {
     }
 }
 
+public extension Dice {
+    /// Returns the notation adding one of `rhs` to `lhs`.
+    static func + (lhs: Self, rhs: Die) -> Self {
+        lhs + .dice(rhs)
+    }
+
+    /// Returns the notation adding `rhs` to one of `lhs`.
+    static func + (lhs: Die, rhs: Self) -> Self {
+        .dice(lhs) + rhs
+    }
+
+    /// Returns the notation subtracting one of `rhs` from `lhs`.
+    static func - (lhs: Self, rhs: Die) -> Self {
+        lhs - .dice(rhs)
+    }
+
+    /// Returns the notation subtracting `rhs` from one of `lhs`.
+    static func - (lhs: Die, rhs: Self) -> Self {
+        .dice(lhs) - rhs
+    }
+
+    /// Returns the notation rolling `lhs` of the die `rhs`, so that `2 * .d6` is `2d6`.
+    ///
+    /// The number of dice is a number or variable, or arithmetic on them. A notation that is rolled is multiplied by
+    /// one of the die instead, so that `.dice(.d4) * .d6` is `1d4 × 1d6`.
+    static func * (lhs: Self, rhs: Die) -> Self {
+        if lhs.rollsDice { lhs * .dice(rhs) } else { .dice(rhs, count: lhs) }
+    }
+
+    /// Returns the notation rolling `rhs` of the die `lhs`, so that `.d6 * 2` is `2d6`.
+    ///
+    /// The number of dice is a number or variable, or arithmetic on them. A notation that is rolled is multiplied by
+    /// one of the die instead, so that `.d6 * .dice(.d4)` is `1d6 × 1d4`.
+    static func * (lhs: Die, rhs: Self) -> Self {
+        if rhs.rollsDice { .dice(lhs) * rhs } else { .dice(lhs, count: rhs) }
+    }
+
+    /// Returns the notation dividing `lhs` by one of `rhs`.
+    static func / (lhs: Self, rhs: Die) -> Self {
+        lhs / .dice(rhs)
+    }
+
+    /// Returns the notation dividing one of `lhs` by `rhs`.
+    static func / (lhs: Die, rhs: Self) -> Self {
+        .dice(lhs) / rhs
+    }
+}
+
 extension Dice {
     /// How tightly a notation binds when it is one side of an operation, lowest first.
     enum Precedence: Comparable {
