@@ -20,10 +20,11 @@ struct SearchResultRow: View {
     }
 
     var body: some View {
-        if let creature = result.content as? Creature {
-            CreatureRow(creature)
-        } else {
-            HStack {
+        // A list has to make every row to count them, not only those shown, when the outermost view is conditional.
+        HStack {
+            if let creature = result.content as? Creature {
+                CreatureRow(creature)
+            } else {
                 ContentKindLabel(result.kind)
                     .labelStyle(.iconOnly)
                     .foregroundStyle(.secondary)

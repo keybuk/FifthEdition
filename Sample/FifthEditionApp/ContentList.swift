@@ -78,7 +78,8 @@ struct ContentList<Content, ID: Hashable, Row: View>: View {
             }
             // Content may be selected by opening a reference to it, rather than in the list.
             .onChange(of: selection, initial: true) {
-                if let selection {
+                // Looking for content that isn't listed takes as long as making every row.
+                if let selection, listedSelection.isListed {
                     // A list that isn't shown yet stops short, so scroll once it has been.
                     Task { list.scrollTo(selection) }
                 }

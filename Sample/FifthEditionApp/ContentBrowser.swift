@@ -61,6 +61,9 @@ struct ContentBrowser: View {
     /// Whether the sources to list are being chosen.
     @State private var isFiltering = false
 
+    /// Content that matches the search, or `nil` until there has been a pause in changing it.
+    @State private var searchResults: [SourceGroup<SearchResult>]?
+
     /// Creates a view of the content in the library.
     init() {}
 
@@ -91,6 +94,7 @@ struct ContentBrowser: View {
                     }
                 }
         }
+        .task(id: navigation.searchText) { await search() }
     }
 
     /// Kinds of content, and the search results while there is a search.
@@ -205,14 +209,32 @@ struct ContentBrowser: View {
                 ContentRow($0)
             }
         case .searchResults:
-            ContentList(
-                groups: library.searchResults(for: navigation.searchText),
-                id: \.id,
-                selection: $navigation.selection.searchResult,
-            ) { SearchResultRow($0) }
+            if let searchResults {
+                ContentList(groups: searchResults, id: \.id, selection: $navigation.selection.searchResult) {
+                    SearchResultRow($0)
+                }
+            } else {
+                ProgressView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
         case nil:
             EmptyView()
         }
+    }
+
+    /// Finds the content that matches the search, once there has been a pause in changing it.
+    ///
+    /// The results of the last search are kept until then.
+    private func search() async {
+        guard !navigation.searchText.isEmpty else {
+            searchResults = nil
+            return
+        }
+
+        // Listing thousands of results takes long enough that doing so for each key typed falls behind the typing. A
+        // further change cancels the task.
+        do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
+        searchResults = library.searchResults(for: navigation.searchText)
     }
 
     /// Button that shows the sources whose content can be listed.
