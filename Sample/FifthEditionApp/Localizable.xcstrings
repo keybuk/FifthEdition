@@ -37,6 +37,9 @@
     "Diseases" : {
       "comment" : "Title of the list of diseases, shown in the sidebar."
     },
+    "Encounter Tables" : {
+      "comment" : "Title of the list of encounter tables, shown in the sidebar."
+    },
     "Every source with this content is hidden." : {
       "comment" : "Shown in place of a list when the source filter hides everything in it."
     },
@@ -69,6 +72,9 @@
     },
     "Loading…" : {
       "comment" : "Shown while the 5etools data is being read."
+    },
+    "Name Tables" : {
+      "comment" : "Title of the list of name tables, shown in the sidebar."
     },
     "No Data" : {
       "comment" : "Title shown before a directory of 5etools data has been opened."
