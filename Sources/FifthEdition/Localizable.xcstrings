@@ -498,7 +498,7 @@
       "comment" : "How serious a threat is, with each word capitalized. The argument is a word such as Deadly."
     },
     "%@ to %@" : {
-      "comment" : "A range, such as how many people a recipe serves. The first argument is the lowest number, and the second is the highest.",
+      "comment" : "A range, such as how many people a recipe serves, or the time that it takes. The first argument is the lowest number or time, and the second is the highest, which has the unit when both have the same one.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
