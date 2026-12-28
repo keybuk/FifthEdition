@@ -5,6 +5,7 @@
 //  Created by Scott James Remnant on 5/2/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
@@ -147,6 +148,104 @@ struct HeaderCodableTests {
     ])
     func `Header of a stat block found by name`(header: String, json: String, source: String?) throws {
         try testCodable(json: json, value: Header(header, statblock: .named(source: source)))
+    }
+
+    @Test
+    func `Header of the stat block of a creature`() throws {
+        try testCodable(
+            json: """
+            {
+                "header": "Blight, Tree",
+                "depth": 1,
+                "statblock": true,
+                "tag": "creature",
+                "uid": "Tree Blight|CoS",
+                "index": 1
+            }
+            """,
+            value: Header("Blight, Tree",
+                          depth: 1,
+                          index: 1,
+                          statblock: .content(.content(.creature, name: "Tree Blight", source: "CoS"))),
+        )
+    }
+
+    @Test
+    func `Header of the stat block of an optional feature`() throws {
+        try testCodable(
+            json: """
+            {
+                "header": "Call of the Void",
+                "statblock": true,
+                "tag": "optfeature",
+                "uid": "Call of the Void|WoW"
+            }
+            """,
+            value: Header("Call of the Void",
+                          statblock: .content(.content(.optionalFeature, name: "Call of the Void", source: "WoW"))),
+        )
+    }
+
+    @Test
+    func `Header of the stat block of a class`() throws {
+        try testCodable(
+            json: """
+            {
+                "header": "Druid",
+                "statblock": true,
+                "tag": "class",
+                "uid": "Druid|WoW"
+            }
+            """,
+            value: Header("Druid", statblock: .content(.characterClass(name: "Druid",
+                                                                       source: "WoW",
+                                                                       subclassName: nil,
+                                                                       subclassSource: nil,
+                                                                       feature: nil))),
+        )
+    }
+
+    @Test
+    func `Header of the stat block of a subclass`() throws {
+        try testCodable(
+            json: """
+            {
+                "header": "Arcana Domain (Cleric)",
+                "statblock": true,
+                "tag": "subclass",
+                "uid": "arcana|cleric|xphb|au"
+            }
+            """,
+            value: Header("Arcana Domain (Cleric)", statblock: .content(.subclass(name: "arcana",
+                                                                                  className: "cleric",
+                                                                                  classSource: "xphb",
+                                                                                  source: "au"))),
+        )
+    }
+
+    @Test
+    func `Header with an unknown tag throws`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Header.self, from: Data("""
+            {
+                "header": "Peter Parker",
+                "statblock": true,
+                "tag": "SpideySense",
+                "uid": "Peter Parker|MCU"
+            }
+            """.utf8))
+        }
+    }
+
+    @Test(arguments: [
+        .area(id: "001"),
+        .content(.book, name: "Player's Handbook", source: "PHB"),
+        .subclass(name: "arcana", className: nil, classSource: nil, source: "au"),
+    ] as [MarkupReference])
+    func `Header of content that it can't refer to throws`(reference: MarkupReference) {
+        #expect(throws: EncodingError.self) {
+            try JSONEncoder().encode(Header("Introduction", statblock: .content(reference)))
+        }
     }
 }
 

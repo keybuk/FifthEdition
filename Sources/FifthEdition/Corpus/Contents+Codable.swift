@@ -33,6 +33,8 @@ extension Header: Codable {
         case source
         case depth
         case statblock
+        case tag
+        case uid
         case index
     }
 
@@ -47,8 +49,21 @@ extension Header: Codable {
             index = try container.decodeIfPresent(Int.self, forKey: .index)
 
             if try container.decodeIfPresent(Bool.self, forKey: .statblock) ?? false {
-                // {"header": "Dwarf (Duergar)", "source": "MTF", "statblock": true}
-                statblock = try .named(source: container.decodeIfPresent(String.self, forKey: .source))
+                if let tag = try container.decodeIfPresent(String.self, forKey: .tag) {
+                    // {"header": "Druid", "statblock": true, "tag": "class", "uid": "Druid|WoW"}
+                    let uid = try container.decode(String.self, forKey: .uid)
+                    guard let reference = MarkupReference(headerTag: tag, uid: uid) else {
+                        throw DecodingError.dataCorruptedError(
+                            forKey: .tag,
+                            in: container,
+                            debugDescription: "Unknown tag \(tag)",
+                        )
+                    }
+                    statblock = .content(reference)
+                } else {
+                    // {"header": "Dwarf (Duergar)", "source": "MTF", "statblock": true}
+                    statblock = try .named(source: container.decodeIfPresent(String.self, forKey: .source))
+                }
             }
         }
     }
@@ -65,6 +80,15 @@ extension Header: Codable {
             }
             try container.encodeIfPresent(depth, forKey: .depth)
             try container.encodeIfPresent(statblock != nil ? true : nil, forKey: .statblock)
+            if case let .content(reference) = statblock {
+                guard let (tag, uid) = reference.headerTagAndUID else {
+                    let context = EncodingError.Context(codingPath: container.codingPath + [CodingKeys.uid],
+                                                        debugDescription: "Heading can't refer to the content")
+                    throw EncodingError.invalidValue(reference, context)
+                }
+                try container.encode(tag, forKey: .tag)
+                try container.encode(uid, forKey: .uid)
+            }
             try container.encodeIfPresent(index, forKey: .index)
         }
     }
@@ -133,6 +157,59 @@ extension Ordinal: Codable {
         case let .section(identifier):
             try container.encode(TypeCodingValues.section, forKey: .type)
             try container.encodeIfPresent(identifier, forKey: .identifier)
+        }
+    }
+}
+
+private extension MarkupReference {
+    /// Creates a reference to the content that a heading is the stat block of.
+    /// - Parameters:
+    ///   - tag: Name of the markup tag for the kind of content.
+    ///   - uid: Identifier of the content, in the form that the tag has.
+    /// - Returns: `nil` if `tag` is not such a tag.
+    init?(headerTag tag: String, uid: String) {
+        let parts = uid.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+        let name = parts[0]
+        let source = parts.count > 1 ? parts[1] : nil
+
+        switch tag {
+        // "Druid|WoW"
+        case "class":
+            self = .characterClass(
+                name: name,
+                source: source,
+                subclassName: nil,
+                subclassSource: nil,
+                feature: nil,
+            )
+        // "arcana|cleric|xphb|au"
+        case "subclass":
+            self = .subclass(
+                name: name,
+                className: source,
+                classSource: parts.count > 2 ? parts[2] : nil,
+                source: parts.count > 3 ? parts[3] : nil,
+            )
+        // "Tree Blight|CoS"
+        default:
+            guard let entity = Entity(markupTag: tag) else { return nil }
+            self = .content(entity, name: name, source: source)
+        }
+    }
+
+    /// Name of the markup tag, and identifier in the form that the tag has, that a heading refers to the content with,
+    /// or `nil` when it can't.
+    var headerTagAndUID: (tag: String, uid: String)? {
+        switch self {
+        case let .characterClass(name, source, nil, nil, nil):
+            return ("class", [name, source].compactMap(\.self).joined(separator: "|"))
+        case let .content(entity, name, source):
+            guard let tag = entity.markupTag else { return nil }
+            return (tag, [name, source].compactMap(\.self).joined(separator: "|"))
+        case let .subclass(name, className?, classSource?, source):
+            return ("subclass", [name, className, classSource, source].compactMap(\.self).joined(separator: "|"))
+        default:
+            return nil
         }
     }
 }
