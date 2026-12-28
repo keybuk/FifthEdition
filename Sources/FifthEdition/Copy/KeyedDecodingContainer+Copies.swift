@@ -28,6 +28,33 @@ extension KeyedDecodingContainer {
         return elements.map(\.content)
     }
 
+    /// Decodes an array of content, in which some may be copies of others, and leaves out those that are missing a
+    /// parent or template.
+    /// - Parameters:
+    ///   - type: Type of the content.
+    ///   - key: Key of the array.
+    ///   - entity: Kind of the content, when it differs from the kind of its type.
+    ///   - configuration: Configuration that holds templates, and the parents from other files.
+    ///   - unresolved: Error to which the parents and templates that are missing are added.
+    /// - Returns: The content in order, or an empty array when the key is absent.
+    /// - Throws: `DecodingError` when the data is not valid, a copy leads back to itself, or can't make a change.
+    func decodeCopies<Content: CopyResolvable>(
+        _: Content.Type,
+        forKey key: Key,
+        entity: Entity = Content.entity,
+        configuration: CopyDecodingConfiguration<Content>?,
+        unresolved: inout UnresolvedCopiesError,
+    ) throws -> [Content] {
+        let copies = try decodeCopyElements(
+            Content.self,
+            forKey: key,
+            entity: entity,
+            configuration: configuration,
+        )
+        unresolved.formUnion(copies.unresolved)
+        return copies.elements.map(\.content)
+    }
+
     /// Decodes an array of content, in which some may be copies of others, each followed by its versions.
     /// - Parameters:
     ///   - type: Type of the content.

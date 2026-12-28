@@ -74,17 +74,21 @@ extension Homebrew: CopyDecodableContainer {
     ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+
+        // List everything that is missing at once, whatever kind it is.
+        var unresolved = UnresolvedCopiesError()
         meta = try container.decode(Meta.self, forKey: .meta)
         adventures = try container.decodeIfPresent([Adventure].self, forKey: .adventures) ?? []
         let creatures = try container.decodeCreatures(forKey: .creatures, configuration: configuration?.creatures)
         self.creatures = creatures.creatures
+        unresolved.formUnion(creatures.unresolved)
         books = try container.decodeIfPresent([Book].self, forKey: .books) ?? []
-        let spells = try container.decodeCopyElements(
+        spells = try container.decodeCopies(
             Spell.self,
             forKey: .spells,
             configuration: configuration?.spells,
+            unresolved: &unresolved,
         )
-        self.spells = spells.elements.map(\.content)
         actions = try container.decodeIfPresent([Action.Rules].self, forKey: .actions) ?? []
         conditions = try container.decodeIfPresent([Condition.Rules].self, forKey: .conditions) ?? []
         diseases = try container.decodeIfPresent([Disease.Rules].self, forKey: .diseases) ?? []
@@ -95,9 +99,6 @@ extension Homebrew: CopyDecodableContainer {
         skills = try container.decodeIfPresent([Skill.Rules].self, forKey: .skills) ?? []
         senses = try container.decodeIfPresent([Sense.Rules].self, forKey: .senses) ?? []
 
-        // List everything that is missing at once, whatever kind it is.
-        var unresolved = creatures.unresolved
-        unresolved.formUnion(spells.unresolved)
         if configuration != nil, unresolved != UnresolvedCopiesError() {
             throw unresolved
         }

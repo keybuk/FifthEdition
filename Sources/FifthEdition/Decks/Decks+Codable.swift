@@ -25,23 +25,22 @@ extension Decks: CopyDecodableContainer {
     ///   when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        let deckCopies = try container.decodeCopyElements(
+
+        // List everything that is missing at once, whatever kind it is.
+        var unresolved = UnresolvedCopiesError()
+        decks = try container.decodeCopies(
             Deck.self,
             forKey: .decks,
             configuration: configuration?.decks,
+            unresolved: &unresolved,
         )
-        let cardCopies = try container.decodeCopyElements(
+        cards = try container.decodeCopies(
             Card.self,
             forKey: .cards,
             configuration: configuration?.cards,
+            unresolved: &unresolved,
         )
-        decks = deckCopies.elements.map(\.content)
-        cards = cardCopies.elements.map(\.content)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
-
-        // Report the missing parents of both together.
-        var unresolved = deckCopies.unresolved
-        unresolved.formUnion(cardCopies.unresolved)
         if configuration != nil, unresolved != UnresolvedCopiesError() {
             throw unresolved
         }
