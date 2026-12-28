@@ -51,7 +51,7 @@ struct EntryBlock: View {
                         .font(font(for: depth))
                         .foregroundStyle(.tint)
 
-                    EntryView(block.entries)
+                    entries(block.entries)
                 } else {
                     let heading = Text(heading: name, style: markupStyle, locale: locale)
                         .bold()
@@ -61,13 +61,11 @@ struct EntryBlock: View {
                     if let first = block.entries.first, first.isText {
                         Text("\(heading) \(entry: first, style: markupStyle, locale: locale)", bundle: .module)
 
-                        if block.entries.count > 1 {
-                            EntryView(Array(block.entries.dropFirst()))
-                        }
+                        entries(Array(block.entries.dropFirst()))
                     } else {
                         heading
 
-                        EntryView(block.entries)
+                        entries(block.entries)
                     }
                 }
             } else {
@@ -76,6 +74,18 @@ struct EntryBlock: View {
         }
         .entriesStyle(block.style)
         .entryDepth(depth.next)
+    }
+
+    /// Returns the view of the entries below the heading.
+    ///
+    /// There is no view when there are no entries, because the stack would leave a space for it.
+    ///
+    /// - Parameter entries: Entries to display.
+    @ViewBuilder
+    private func entries(_ entries: [Entry]) -> some View {
+        if !entries.isEmpty {
+            EntryView(entries)
+        }
     }
 
     /// Returns the font for a heading that has a line of its own.
