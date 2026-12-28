@@ -119,6 +119,9 @@ public extension Homebrew {
         /// Sources defined by the homebrew.
         public var sources: Set<Source>
 
+        /// Types of psionics defined by the homebrew.
+        public var psionicTypes: [Psionic.PsionicType: PsionicType] = [:]
+
         /// When the homebrew was added to the repository.
         ///
         /// Not guaranteed to be anywhere near accurate.
@@ -208,6 +211,31 @@ public extension Homebrew.Meta {
         ///
         /// Usually shown under the "Partnered" section of "https://www.dndbeyond.com/sources".
         public var isPartnered: Bool = false
+    }
+}
+
+public extension Homebrew.Meta {
+    /// Description of a type of psionic.
+    ///
+    /// A psionic has only the tag of its type, such as "GD", which this names.
+    @MemberwiseInit(.public, optionalsDefaultNil: true)
+    struct PsionicType: Equatable, Hashable, Sendable {
+        /// Name of the type, such as "Greater Discipline".
+        public var name: String
+
+        /// Abbreviated name of the type for use in lists, such as "G. Discipline".
+        public var abbreviation: String
+
+        /// HTML hex color code this type should use when displayed in lists, e.g. 'ff00ff'.
+        public var color: String?
+
+        /// Whether psionics of this type have an order.
+        public var hasOrder: Bool = false
+
+        /// Whether the order is printed in parentheses after the type, rather than before it.
+        ///
+        /// For example, "Greater Discipline (Awakened)" rather than "Awakened Greater Discipline".
+        public var isOrderInParentheses: Bool = false
     }
 }
 
