@@ -96,4 +96,11 @@ struct EntryImageSizeTests {
         #expect(sized.size(within: CGSize(width: 400, height: 400)) == CGSize(width: 120, height: 120))
         #expect(unsized.size(within: CGSize(width: 400, height: 400)) == CGSize(width: 120, height: 120))
     }
+
+    @Test
+    func `Speaker of a comic is never wide`() {
+        let size = EntryImageSize(.init(href: Self.href, width: 320, height: 400, style: .comicSpeakerLeft))
+        #expect(size.size(within: Self.unlimited) == CGSize(width: 160, height: 200))
+        #expect(size.size(within: CGSize(width: 80, height: 400)) == CGSize(width: 80, height: 100))
+    }
 }

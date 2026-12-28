@@ -12,7 +12,7 @@ import SwiftUI
 ///
 /// The picture is displayed by the view that ``SwiftUICore/View/entryImage(content:)`` provides, in a space with the
 /// proportions of the image. Without one only the title and credit are displayed, and nothing at all for an image that
-/// has neither.
+/// has neither. The speaker of a comic is always without them.
 struct EntryImage: View {
     /// Provider of the view displaying the picture.
     @Environment(\.entryImage) private var entryImage
@@ -33,7 +33,11 @@ struct EntryImage: View {
     }
 
     var body: some View {
-        if entryImage != nil || image.title != nil || image.credit != nil {
+        if image.speakerEdge != nil {
+            if let entryImage {
+                picture(entryImage(image))
+            }
+        } else if entryImage != nil || image.title != nil || image.credit != nil {
             VStack(spacing: 4) {
                 if let entryImage {
                     picture(entryImage(image))
