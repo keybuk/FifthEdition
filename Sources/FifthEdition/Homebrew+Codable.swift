@@ -53,7 +53,10 @@ extension Homebrew: Encodable {
         // TODO: vehicle, vehicleUpgrade, vehicleFluff.
         case skills = "skill"
         case senses = "sense"
-        // TODO: spellList, deck, card, citation.
+        // TODO: spellList.
+        case decks = "deck"
+        case cards = "card"
+        // TODO: citation.
         case facilities = "facility"
         // TODO: facilityFluff, encounterShape.
     }
@@ -85,6 +88,8 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!rules.isEmpty ? rules : nil, forKey: .rules)
         try container.encodeIfPresent(!skills.isEmpty ? skills : nil, forKey: .skills)
         try container.encodeIfPresent(!senses.isEmpty ? senses : nil, forKey: .senses)
+        try container.encodeIfPresent(!decks.isEmpty ? decks : nil, forKey: .decks)
+        try container.encodeIfPresent(!cards.isEmpty ? cards : nil, forKey: .cards)
         try container.encodeIfPresent(!facilities.isEmpty ? facilities : nil, forKey: .facilities)
     }
 }
@@ -164,6 +169,18 @@ extension Homebrew: CopyDecodableContainer {
         rules = try container.decodeIfPresent([Rule].self, forKey: .rules) ?? []
         skills = try container.decodeIfPresent([Skill.Rules].self, forKey: .skills) ?? []
         senses = try container.decodeIfPresent([Sense.Rules].self, forKey: .senses) ?? []
+        decks = try container.decodeCopies(
+            Deck.self,
+            forKey: .decks,
+            configuration: configuration?.decks.decks,
+            unresolved: &unresolved,
+        )
+        cards = try container.decodeCopies(
+            Card.self,
+            forKey: .cards,
+            configuration: configuration?.decks.cards,
+            unresolved: &unresolved,
+        )
         facilities = try container.decodeCopies(
             BastionFacility.self,
             forKey: .facilities,

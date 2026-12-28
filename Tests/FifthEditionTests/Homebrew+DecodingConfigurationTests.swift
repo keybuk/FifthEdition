@@ -209,4 +209,37 @@ struct HomebrewDecodingConfigurationTests {
         #expect(homebrew.recipes.map(\.instructions) == [rations.instructions])
         #expect(homebrew.rewards.map(\.type) == [.charm])
     }
+
+    @Test
+    func `Copies of decks and cards`() throws {
+        let data = Self.data(#"""
+        "deck": [{"name": "Shuffled Deck", "source": "HB", "_copy": {"name": "Tarokka Deck", "source": "CoS"}}],
+        "card": [
+            {
+                "name": "Moon",
+                "source": "HB",
+                "set": "Shuffled Deck",
+                "_copy": {"name": "Sun", "source": "DMG", "set": "Deck of Many Things"}
+            }
+        ]
+        """#)
+        let deck = Deck(name: "Tarokka Deck", source: "CoS", cards: ["Abjurer|Tarokka Deck|CoS"])
+        let card = Card(name: "Sun", source: "DMG", set: "Deck of Many Things", entries: ["It is bright."])
+        #expect(throws: UnresolvedCopiesError([.deck: ["Tarokka Deck|CoS"], .card: ["Sun|DMG"]])) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        let homebrew = try JSONDecoder().decode(
+            Homebrew.self,
+            from: data,
+            configuration: Homebrew.DecodingConfiguration(
+                decks: .init(
+                    decks: CopyDecodingConfiguration([deck.uid: deck]),
+                    cards: CopyDecodingConfiguration([card.identifier: card]),
+                ),
+            ),
+        )
+        #expect(homebrew.decks.map(\.cards) == [deck.cards])
+        #expect(homebrew.cards.map(\.entries) == [card.entries])
+    }
 }
