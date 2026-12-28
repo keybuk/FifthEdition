@@ -35,10 +35,13 @@ extension Homebrew: Encodable {
         case cults = "cult"
         case boons = "boon"
         case deities = "deity"
-        // TODO: encounter, feat, featFluff.
+        case encounterTableGroups = "encounter"
+        // TODO: feat, featFluff.
         case languages = "language"
-        // TODO: languageFluff, monsterfeatures, name, object, objectFluff, optionalfeature, optionalfeatureFluff,
-        // psionic, race, subrace, raceFluff, recipe, recipeFluff, reward, rewardFluff.
+        // TODO: languageFluff, monsterfeatures.
+        case nameTableGroups = "name"
+        // TODO: object, objectFluff, optionalfeature, optionalfeatureFluff, psionic, race, subrace, raceFluff, recipe,
+        // recipeFluff, reward, rewardFluff.
         case tables = "table"
         // TODO: trap, trapFluff, hazard, hazardFluff.
         case rules = "variantrule"
@@ -62,7 +65,12 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!cults.isEmpty ? cults : nil, forKey: .cults)
         try container.encodeIfPresent(!boons.isEmpty ? boons : nil, forKey: .boons)
         try container.encodeIfPresent(!deities.isEmpty ? deities : nil, forKey: .deities)
+        try container.encodeIfPresent(
+            !encounterTableGroups.isEmpty ? encounterTableGroups : nil,
+            forKey: .encounterTableGroups,
+        )
         try container.encodeIfPresent(!languages.isEmpty ? languages : nil, forKey: .languages)
+        try container.encodeIfPresent(!nameTableGroups.isEmpty ? nameTableGroups : nil, forKey: .nameTableGroups)
         try container.encodeIfPresent(!tables.isEmpty ? tables : nil, forKey: .tables)
         try container.encodeIfPresent(!rules.isEmpty ? rules : nil, forKey: .rules)
         try container.encodeIfPresent(!skills.isEmpty ? skills : nil, forKey: .skills)
@@ -117,7 +125,12 @@ extension Homebrew: CopyDecodableContainer {
             configuration: configuration?.deities,
             unresolved: &unresolved,
         )
+        encounterTableGroups = try container.decodeIfPresent(
+            [EncounterTableGroup].self,
+            forKey: .encounterTableGroups,
+        ) ?? []
         languages = try container.decodeIfPresent([Language.Rules].self, forKey: .languages) ?? []
+        nameTableGroups = try container.decodeIfPresent([NameTableGroup].self, forKey: .nameTableGroups) ?? []
         tables = try container.decodeIfPresent([Table].self, forKey: .tables) ?? []
         rules = try container.decodeIfPresent([Rule].self, forKey: .rules) ?? []
         skills = try container.decodeIfPresent([Skill.Rules].self, forKey: .skills) ?? []

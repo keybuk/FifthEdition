@@ -72,8 +72,14 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of deities.
     public var deities: [Deity] = []
 
+    /// List of groups of encounter tables.
+    public var encounterTableGroups: [EncounterTableGroup] = []
+
     /// List of rules for languages.
     public var languages: [Language.Rules] = []
+
+    /// List of groups of name tables.
+    public var nameTableGroups: [NameTableGroup] = []
 
     /// List of tables.
     public var tables: [Table] = []
