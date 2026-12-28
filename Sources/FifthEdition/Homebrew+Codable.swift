@@ -40,15 +40,18 @@ extension Homebrew: Encodable {
         case languages = "language"
         // TODO: languageFluff, monsterfeatures.
         case nameTableGroups = "name"
-        // TODO: object, objectFluff, optionalfeature, optionalfeatureFluff, psionic, race, subrace, raceFluff, recipe,
-        // recipeFluff, reward, rewardFluff.
+        // TODO: object, objectFluff, optionalfeature, optionalfeatureFluff.
+        case psionics = "psionic"
+        // TODO: race, subrace, raceFluff, recipe, recipeFluff, reward, rewardFluff.
         case tables = "table"
         // TODO: trap, trapFluff, hazard, hazardFluff.
         case rules = "variantrule"
         // TODO: vehicle, vehicleUpgrade, vehicleFluff.
         case skills = "skill"
         case senses = "sense"
-        // TODO: spellList, deck, card, citation, facility, facilityFluff, encounterShape.
+        // TODO: spellList, deck, card, citation.
+        case facilities = "facility"
+        // TODO: facilityFluff, encounterShape.
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -71,10 +74,12 @@ extension Homebrew: Encodable {
         )
         try container.encodeIfPresent(!languages.isEmpty ? languages : nil, forKey: .languages)
         try container.encodeIfPresent(!nameTableGroups.isEmpty ? nameTableGroups : nil, forKey: .nameTableGroups)
+        try container.encodeIfPresent(!psionics.isEmpty ? psionics : nil, forKey: .psionics)
         try container.encodeIfPresent(!tables.isEmpty ? tables : nil, forKey: .tables)
         try container.encodeIfPresent(!rules.isEmpty ? rules : nil, forKey: .rules)
         try container.encodeIfPresent(!skills.isEmpty ? skills : nil, forKey: .skills)
         try container.encodeIfPresent(!senses.isEmpty ? senses : nil, forKey: .senses)
+        try container.encodeIfPresent(!facilities.isEmpty ? facilities : nil, forKey: .facilities)
     }
 }
 
@@ -131,10 +136,22 @@ extension Homebrew: CopyDecodableContainer {
         ) ?? []
         languages = try container.decodeIfPresent([Language.Rules].self, forKey: .languages) ?? []
         nameTableGroups = try container.decodeIfPresent([NameTableGroup].self, forKey: .nameTableGroups) ?? []
+        psionics = try container.decodeCopies(
+            Psionic.self,
+            forKey: .psionics,
+            configuration: configuration?.psionics,
+            unresolved: &unresolved,
+        )
         tables = try container.decodeIfPresent([Table].self, forKey: .tables) ?? []
         rules = try container.decodeIfPresent([Rule].self, forKey: .rules) ?? []
         skills = try container.decodeIfPresent([Skill.Rules].self, forKey: .skills) ?? []
         senses = try container.decodeIfPresent([Sense.Rules].self, forKey: .senses) ?? []
+        facilities = try container.decodeCopies(
+            BastionFacility.self,
+            forKey: .facilities,
+            configuration: configuration?.facilities,
+            unresolved: &unresolved,
+        )
 
         if configuration != nil, unresolved != UnresolvedCopiesError() {
             throw unresolved

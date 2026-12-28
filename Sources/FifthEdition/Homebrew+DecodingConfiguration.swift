@@ -22,5 +22,11 @@ public extension Homebrew {
 
         /// Deities that may be copied, by their identifiers.
         public var deities: CopyDecodingConfiguration<Deity> = .init()
+
+        /// Psionics that may be copied, by their identifiers.
+        public var psionics: CopyDecodingConfiguration<Psionic> = .init()
+
+        /// Bastion facilities that may be copied, by their identifiers.
+        public var facilities: CopyDecodingConfiguration<BastionFacility> = .init()
     }
 }

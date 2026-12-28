@@ -131,4 +131,43 @@ struct HomebrewDecodingConfigurationTests {
         #expect(homebrew.boons.map(\.type) == [.demonic])
         #expect(homebrew.deities.map(\.title) == ["God of Justice"])
     }
+
+    @Test
+    func `Copies of psionics and bastion facilities`() throws {
+        let data = Self.data(#"""
+        "psionic": [
+            {
+                "name": "Lighthouse",
+                "source": "HB",
+                "_copy": {"name": "Beacon", "source": "UATheMysticClass"}
+            }
+        ],
+        "facility": [
+            {
+                "name": "Dormitory",
+                "source": "HB",
+                "_copy": {"name": "Bedroom", "source": "XDMG"}
+            }
+        ]
+        """#)
+        let beacon = Psionic(name: "Beacon", source: "UATheMysticClass", type: .talent)
+        let bedroom = BastionFacility(name: "Bedroom", source: "XDMG", type: .basic, entries: ["Somewhere to sleep."])
+        #expect(throws: UnresolvedCopiesError([
+            .psionic: ["Beacon|UATheMysticClass"],
+            .bastionFacility: ["Bedroom|XDMG"],
+        ])) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        let homebrew = try JSONDecoder().decode(
+            Homebrew.self,
+            from: data,
+            configuration: Homebrew.DecodingConfiguration(
+                psionics: CopyDecodingConfiguration([beacon.uid: beacon]),
+                facilities: CopyDecodingConfiguration([bedroom.uid: bedroom]),
+            ),
+        )
+        #expect(homebrew.psionics.map(\.type) == [.talent])
+        #expect(homebrew.facilities.map(\.entries) == [bedroom.entries])
+    }
 }

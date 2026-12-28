@@ -81,6 +81,9 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of groups of name tables.
     public var nameTableGroups: [NameTableGroup] = []
 
+    /// List of psionics.
+    public var psionics: [Psionic] = []
+
     /// List of tables.
     public var tables: [Table] = []
 
@@ -92,6 +95,9 @@ public struct Homebrew: Equatable, Hashable, Sendable {
 
     /// List of rules for senses.
     public var senses: [Sense.Rules] = []
+
+    /// List of bastion facilities.
+    public var facilities: [BastionFacility] = []
 }
 
 public extension Homebrew {

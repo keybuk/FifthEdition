@@ -661,6 +661,70 @@ struct HomebrewCodableTests {
             ),
         )
     }
+
+    @Test
+    func `Homebrew with psionics and bastion facilities`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "psionic": [
+                    {
+                        "name": "Sandstep",
+                        "source": "SandsOfDoom",
+                        "type": "T"
+                    }
+                ],
+                "facility": [
+                    {
+                        "name": "Sandpit",
+                        "source": "SandsOfDoom",
+                        "facilityType": "basic",
+                        "entries": [
+                            "Somewhere to sink."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                psionics: [
+                    Psionic(name: "Sandstep", source: "SandsOfDoom", type: .talent),
+                ],
+                facilities: [
+                    BastionFacility(
+                        name: "Sandpit",
+                        source: "SandsOfDoom",
+                        type: .basic,
+                        entries: ["Somewhere to sink."],
+                    ),
+                ],
+            ),
+        )
+    }
 }
 
 struct HomebrewMetaCodableTests {
