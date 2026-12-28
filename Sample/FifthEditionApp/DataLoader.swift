@@ -42,6 +42,7 @@ struct DataLoader {
         Items.self,
         MagicVariants.self,
         Psionics.self,
+        Recipes.self,
         Rewards.self,
         Spells.self,
         Taxonomy.self,
