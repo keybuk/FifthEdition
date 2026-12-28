@@ -146,6 +146,12 @@ public extension Entry {
         @Init(label: "_")
         public var statblock: Content
 
+        /// Content that the statblock's is a copy of, or `nil` when it isn't a copy.
+        ///
+        /// The parent isn't available when an entry is decoded, so the content of a copy has only the properties that
+        /// it states for itself. This isn't encoded.
+        public var copyOf: UID?
+
         /// Sources the statblock depends on.
         public var dependencies: [String] = []
 

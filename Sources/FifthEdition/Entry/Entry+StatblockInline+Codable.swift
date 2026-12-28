@@ -6,6 +6,11 @@
 //
 
 extension Entry.StatblockInline: Codable {
+    /// Coding keys of the content that say what it is a copy of.
+    private enum CopyCodingKeys: String, CodingKey {
+        case copy = "_copy"
+    }
+
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Entry.CodingKeys.self)
         let entity = try container.decode(Entity.self, forKey: .statblockType)
@@ -104,6 +109,9 @@ extension Entry.StatblockInline: Codable {
                 debugDescription: "Unknown content: \(entity.rawValue)",
             )
         }
+        // {"_copy": {"name": "Goblin", "source": "MM", "_mod": {...}}, "name": "Goblin Boss", "source": "HB"}
+        copyOf = try container.nestedContainer(keyedBy: CopyCodingKeys.self, forKey: .statblockData)
+            .decodeIfPresent(UID.self, forKey: .copy)
         dependencies = try container.decodeIfPresent([String].self, forKey: .dependencies) ?? []
         style = try container.decodeIfPresent(Entry.Statblock.Style.self, forKey: .style)
         collapsed = try container.decodeIfPresent(Bool.self, forKey: .collapsed)
