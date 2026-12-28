@@ -35,6 +35,9 @@ public extension View {
     /// Without this modifier, a statblock is displayed as its name, which is a link that performs the action set by
     /// ``SwiftUICore/View/onOpenReference(perform:)-(_)->_``.
     ///
+    /// A few entries do hold the content of their statblock. Those are displayed by the library's own views, in the
+    /// same frame, and don't need this modifier.
+    ///
     /// SwiftUI can't always tell that a closure hasn't changed, so the views of all of the statblocks may be created
     /// again each time that the view using this modifier is updated. Use it high in the view hierarchy, away from state
     /// that changes often, and find the content within the view returned rather than in the closure.
