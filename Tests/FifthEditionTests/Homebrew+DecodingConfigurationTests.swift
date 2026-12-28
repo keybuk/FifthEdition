@@ -44,6 +44,23 @@ struct HomebrewDecodingConfigurationTests {
     }
     """#.utf8)
 
+    /// Returns homebrew with some content.
+    /// - Parameter content: Keys and values of the content.
+    /// - Returns: Data of the homebrew.
+    static func data(_ content: String) -> Data {
+        Data(#"""
+        {
+            "_meta": {
+                "sources": [{"json": "HB", "abbreviation": "HB", "full": "Homebrew", "version": "1.0"}],
+                "dateAdded": 1763070112,
+                "dateLastModified": 1773323977,
+                "edition": "one"
+            },
+            \#(content)
+        }
+        """#.utf8)
+    }
+
     @Test
     func `Copies of content in other files are left out`() throws {
         let homebrew = try JSONDecoder().decode(Homebrew.self, from: Self.data)
@@ -76,5 +93,42 @@ struct HomebrewDecodingConfigurationTests {
         #expect(homebrew.creatures.map(\.passivePerception) == [.passive(9), .passive(9)])
         #expect(homebrew.spells.map(\.level) == [9])
         #expect(homebrew.spells.map(\.entries) == [Self.fireball.entries])
+    }
+
+    @Test
+    func `Copies of cults, boons, and deities`() throws {
+        let data = Self.data(#"""
+        "cult": [{"name": "Bigger Cult", "source": "HB", "_copy": {"name": "Cult", "source": "MTF"}}],
+        "boon": [{"name": "Bigger Boon", "source": "HB", "_copy": {"name": "Boon", "source": "MTF"}}],
+        "deity": [
+            {
+                "name": "Bigger Tyr",
+                "pantheon": "Norse",
+                "source": "HB",
+                "_copy": {"name": "Tyr", "pantheon": "Norse", "source": "PHB"}
+            }
+        ]
+        """#)
+        let cult = Cult(name: "Cult", source: "MTF", entries: ["Everything burns."])
+        let boon = Boon(name: "Boon", source: "MTF", type: .demonic, entries: ["Everything still burns."])
+        let deity = Deity(name: "Tyr", title: "God of Justice", source: "PHB", pantheon: .norse)
+        #expect(throws: UnresolvedCopiesError([.cult: ["Cult|MTF"], .boon: ["Boon|MTF"], .deity: ["Tyr|PHB"]])) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        let homebrew = try JSONDecoder().decode(
+            Homebrew.self,
+            from: data,
+            configuration: Homebrew.DecodingConfiguration(
+                cultsAndBoons: .init(
+                    cults: CopyDecodingConfiguration(["Cult|MTF": cult]),
+                    boons: CopyDecodingConfiguration(["Boon|MTF": boon]),
+                ),
+                deities: CopyDecodingConfiguration([deity.identifier: deity]),
+            ),
+        )
+        #expect(homebrew.cults.map(\.entries) == [cult.entries])
+        #expect(homebrew.boons.map(\.type) == [.demonic])
+        #expect(homebrew.deities.map(\.title) == ["God of Justice"])
     }
 }

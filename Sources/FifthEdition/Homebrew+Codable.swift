@@ -32,7 +32,10 @@ extension Homebrew: Encodable {
         // TODO: diseaseFluff.
         case statuses = "status"
         // TODO: statusFluff.
-        // TODO: cult, boon, deity, encounter, feat, featFluff.
+        case cults = "cult"
+        case boons = "boon"
+        case deities = "deity"
+        // TODO: encounter, feat, featFluff.
         case languages = "language"
         // TODO: languageFluff, monsterfeatures, name, object, objectFluff, optionalfeature, optionalfeatureFluff,
         // psionic, race, subrace, raceFluff, recipe, recipeFluff, reward, rewardFluff.
@@ -56,6 +59,9 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!conditions.isEmpty ? conditions : nil, forKey: .conditions)
         try container.encodeIfPresent(!diseases.isEmpty ? diseases : nil, forKey: .diseases)
         try container.encodeIfPresent(!statuses.isEmpty ? statuses : nil, forKey: .statuses)
+        try container.encodeIfPresent(!cults.isEmpty ? cults : nil, forKey: .cults)
+        try container.encodeIfPresent(!boons.isEmpty ? boons : nil, forKey: .boons)
+        try container.encodeIfPresent(!deities.isEmpty ? deities : nil, forKey: .deities)
         try container.encodeIfPresent(!languages.isEmpty ? languages : nil, forKey: .languages)
         try container.encodeIfPresent(!tables.isEmpty ? tables : nil, forKey: .tables)
         try container.encodeIfPresent(!rules.isEmpty ? rules : nil, forKey: .rules)
@@ -93,6 +99,24 @@ extension Homebrew: CopyDecodableContainer {
         conditions = try container.decodeIfPresent([Condition.Rules].self, forKey: .conditions) ?? []
         diseases = try container.decodeIfPresent([Disease.Rules].self, forKey: .diseases) ?? []
         statuses = try container.decodeIfPresent([Status.Rules].self, forKey: .statuses) ?? []
+        cults = try container.decodeCopies(
+            Cult.self,
+            forKey: .cults,
+            configuration: configuration?.cultsAndBoons.cults,
+            unresolved: &unresolved,
+        )
+        boons = try container.decodeCopies(
+            Boon.self,
+            forKey: .boons,
+            configuration: configuration?.cultsAndBoons.boons,
+            unresolved: &unresolved,
+        )
+        deities = try container.decodeCopies(
+            Deity.self,
+            forKey: .deities,
+            configuration: configuration?.deities,
+            unresolved: &unresolved,
+        )
         languages = try container.decodeIfPresent([Language.Rules].self, forKey: .languages) ?? []
         tables = try container.decodeIfPresent([Table].self, forKey: .tables) ?? []
         rules = try container.decodeIfPresent([Rule].self, forKey: .rules) ?? []
