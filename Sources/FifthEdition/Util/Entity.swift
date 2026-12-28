@@ -148,8 +148,8 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Creature trait for use when creating homebrew.
     public static var makebrewCreatureTrait: Self
 
-    /// Table of names.
-    public static var name: Self
+    /// Group of tables of names.
+    @Option("name") public static var nameTableGroup: Self
 
     /// Object.
     public static var object: Self
