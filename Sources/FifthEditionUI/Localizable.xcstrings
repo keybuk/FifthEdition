@@ -48,7 +48,7 @@
       }
     },
     "%@ (%@)" : {
-      "comment" : "A value followed by another in parentheses: a modifier followed by its passive score or an ability score followed by its modifier, such as a creature's initiative; or the level and school of magic of a spell followed by its subschools of magic. The first argument is the formatted first value. The second argument is the formatted value in parentheses.",
+      "comment" : "A value followed by another in parentheses: a modifier followed by its passive score or an ability score followed by its modifier, such as a creature's initiative; the level and school of magic of a spell followed by its subschools of magic; or the type of a psionic from homebrew followed by its order. The first argument is the formatted first value. The second argument is the formatted value in parentheses.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
