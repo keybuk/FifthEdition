@@ -52,6 +52,8 @@ struct ContentBrowser: View {
         .psionics,
         .recipes,
         .tables,
+        .encounterTables,
+        .nameTables,
     ]
 
     /// Whether the sources to list are being chosen.
@@ -136,6 +138,10 @@ struct ContentBrowser: View {
             ContentList(groups: library.deities, selection: $navigation.selection[.deities]) { ContentRow($0) }
         case .content(.diseases):
             ContentList(groups: library.diseases, selection: $navigation.selection[.diseases]) { ContentRow($0) }
+        case .content(.encounterTables):
+            ContentList(groups: library.encounterTables, selection: $navigation.selection[.encounterTables]) {
+                ContentRow($0)
+            }
         case .content(.feats):
             ContentList(groups: library.feats, selection: $navigation.selection[.feats]) { ContentRow($0) }
         case .content(.hazards):
@@ -156,6 +162,8 @@ struct ContentBrowser: View {
             ContentList(groups: library.legendaryGroups, selection: $navigation.selection[.legendaryGroups]) {
                 ContentRow($0)
             }
+        case .content(.nameTables):
+            ContentList(groups: library.nameTables, selection: $navigation.selection[.nameTables]) { ContentRow($0) }
         case .content(.objects):
             ContentList(groups: library.objects, selection: $navigation.selection[.objects]) { ContentRow($0) }
         case .content(.optionalFeatures):
@@ -269,6 +277,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.deities, selection: location?.identity) { DeityDetail(deity: $0) }
         case .diseases:
             ContentDetail(groups: library.diseases, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
+        case .encounterTables:
+            ContentDetail(groups: library.encounterTables, selection: location?.identity) { TableDetail(group: $0) }
         case .feats:
             ContentDetail(groups: library.feats, selection: location?.identity) { FeatDetail(feat: $0) }
         case .hazards:
@@ -285,6 +295,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.legendaryGroups, selection: location?.identity) {
                 LegendaryGroupDetail(legendaryGroup: $0)
             }
+        case .nameTables:
+            ContentDetail(groups: library.nameTables, selection: location?.identity) { TableDetail(group: $0) }
         case .objects:
             ContentDetail(groups: library.objects, selection: location?.identity) { ObjectDetail(object: $0) }
         case .optionalFeatures:

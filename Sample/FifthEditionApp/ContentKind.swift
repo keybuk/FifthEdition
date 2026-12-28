@@ -37,6 +37,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Diseases.
     case diseases
 
+    /// Encounter tables.
+    case encounterTables
+
     /// Feats.
     case feats
 
@@ -57,6 +60,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
 
     /// Legendary groups.
     case legendaryGroups
+
+    /// Name tables.
+    case nameTables
 
     /// Objects.
     case objects

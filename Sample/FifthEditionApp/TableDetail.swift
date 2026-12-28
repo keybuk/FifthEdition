@@ -9,19 +9,31 @@ import FifthEdition
 import FifthEditionUI
 import SwiftUI
 
-/// View displaying a table, with rolls that can be made.
+/// View displaying a table, or a group of them, with rolls that can be made.
 struct TableDetail: View {
-    /// Table to display.
-    private let table: FifthEdition.Table
+    /// View of the table or group.
+    private let content: TableView
 
     /// Creates a view of a table.
     /// - Parameter table: Table to display.
     init(table: FifthEdition.Table) {
-        self.table = table
+        content = TableView(table: table)
+    }
+
+    /// Creates a view of a group of encounter tables.
+    /// - Parameter group: Group to display.
+    init(group: EncounterTableGroup) {
+        content = TableView(group: group)
+    }
+
+    /// Creates a view of a group of name tables.
+    /// - Parameter group: Group to display.
+    init(group: NameTableGroup) {
+        content = TableView(group: group)
     }
 
     var body: some View {
-        TableView(table: table)
+        content
             .rollPopover(dice: \.dice)
             .tint(.statBlock)
     }

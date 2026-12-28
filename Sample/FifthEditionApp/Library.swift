@@ -46,6 +46,9 @@ final class Library {
     /// Rules for diseases, grouped by source.
     private(set) var diseases: [SourceGroup<Disease.Rules>] = []
 
+    /// Encounter tables, grouped by source.
+    private(set) var encounterTables: [SourceGroup<EncounterTableGroup>] = []
+
     /// Feats, grouped by source.
     private(set) var feats: [SourceGroup<Feat>] = []
 
@@ -69,6 +72,9 @@ final class Library {
 
     /// Legendary groups, grouped by source.
     private(set) var legendaryGroups: [SourceGroup<LegendaryGroup>] = []
+
+    /// Name tables, grouped by source.
+    private(set) var nameTables: [SourceGroup<NameTableGroup>] = []
 
     /// Objects, grouped by source.
     private(set) var objects: [SourceGroup<Object>] = []
@@ -127,6 +133,7 @@ final class Library {
             && cults.isEmpty
             && deities.isEmpty
             && diseases.isEmpty
+            && encounterTables.isEmpty
             && feats.isEmpty
             && hazards.isEmpty
             && itemMasteries.isEmpty
@@ -134,6 +141,7 @@ final class Library {
             && items.isEmpty
             && languages.isEmpty
             && legendaryGroups.isEmpty
+            && nameTables.isEmpty
             && objects.isEmpty
             && optionalFeatures.isEmpty
             && psionics.isEmpty
@@ -164,6 +172,7 @@ final class Library {
             cults.map(\.source),
             deities.map(\.source),
             diseases.map(\.source),
+            encounterTables.map(\.source),
             feats.map(\.source),
             hazards.map(\.source),
             itemMasteries.map(\.source),
@@ -171,6 +180,7 @@ final class Library {
             items.map(\.source),
             languages.map(\.source),
             legendaryGroups.map(\.source),
+            nameTables.map(\.source),
             objects.map(\.source),
             optionalFeatures.map(\.source),
             psionics.map(\.source),
@@ -442,6 +452,7 @@ final class Library {
             cults.searchResults(for: searchText, kind: .cults),
             deities.searchResults(for: searchText, kind: .deities),
             diseases.searchResults(for: searchText, kind: .diseases),
+            encounterTables.searchResults(for: searchText, kind: .encounterTables),
             feats.searchResults(for: searchText, kind: .feats),
             hazards.searchResults(for: searchText, kind: .hazards),
             itemMasteries.searchResults(for: searchText, kind: .itemMasteries),
@@ -449,6 +460,7 @@ final class Library {
             items.searchResults(for: searchText, kind: .items),
             languages.searchResults(for: searchText, kind: .languages),
             legendaryGroups.searchResults(for: searchText, kind: .legendaryGroups),
+            nameTables.searchResults(for: searchText, kind: .nameTables),
             objects.searchResults(for: searchText, kind: .objects),
             optionalFeatures.searchResults(for: searchText, kind: .optionalFeatures),
             psionics.searchResults(for: searchText, kind: .psionics),
@@ -499,6 +511,7 @@ final class Library {
         async let cults = loadedContent.groups(of: Cult.self)
         async let deities = loadedContent.groups(of: Deity.self)
         async let diseases = loadedContent.groups(of: Disease.Rules.self)
+        async let encounterTables = loadedContent.groups(of: EncounterTableGroup.self)
         async let feats = loadedContent.groups(of: Feat.self)
         async let hazards = loadedContent.groups(of: Hazard.self)
         async let itemMasteries = loadedContent.groups(of: ItemMastery.Rules.self)
@@ -506,6 +519,7 @@ final class Library {
         async let items = loadedContent.itemGroups()
         async let languages = loadedContent.groups(of: Language.Rules.self)
         async let legendaryGroups = loadedContent.groups(of: LegendaryGroup.self)
+        async let nameTables = loadedContent.groups(of: NameTableGroup.self)
         async let objects = loadedContent.groups(of: Object.self)
         async let optionalFeatures = loadedContent.groups(of: OptionalFeature.self)
         async let psionics = loadedContent.groups(of: Psionic.self)
@@ -535,6 +549,7 @@ final class Library {
             cults,
             deities,
             diseases,
+            encounterTables,
             feats,
             hazards,
             itemMasteries,
@@ -542,6 +557,7 @@ final class Library {
             items,
             languages,
             legendaryGroups,
+            nameTables,
             objects,
             optionalFeatures,
             psionics,
@@ -570,6 +586,7 @@ final class Library {
             self.cults,
             self.deities,
             self.diseases,
+            self.encounterTables,
             self.feats,
             self.hazards,
             self.itemMasteries,
@@ -577,6 +594,7 @@ final class Library {
             self.items,
             self.languages,
             self.legendaryGroups,
+            self.nameTables,
             self.objects,
             self.optionalFeatures,
             self.psionics,
