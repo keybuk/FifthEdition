@@ -181,6 +181,11 @@ public extension AttributeScopes {
             public static let name = "Condition"
         }
 
+        public enum ContentsAttribute: AttributedStringKey {
+            public typealias Value = Contents
+            public static let name = "Contents"
+        }
+
         public enum CostAttribute: AttributedStringKey {
             public typealias Value = Cost
             public static let name = "Cost"
@@ -668,6 +673,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Condition`` that the text was formatted from.
         public let condition: ConditionAttribute
+
+        /// Attribute holding the ``Contents`` that the text was formatted from.
+        public let contents: ContentsAttribute
 
         /// Attribute holding the ``Cost`` that the text was formatted from.
         public let cost: CostAttribute
