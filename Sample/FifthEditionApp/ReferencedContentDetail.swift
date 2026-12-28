@@ -24,6 +24,7 @@ struct ReferencedContentDetail: View {
         switch content {
         case let .action(rules): RulesDetail(RulesEntry(rules))
         case let .background(background): BackgroundDetail(background: background)
+        case let .bastionFacility(facility): BastionFacilityDetail(facility: facility)
         case let .boon(boon): BoonDetail(boon: boon)
         case let .characterOption(option): CharacterOptionDetail(option: option)
         case let .condition(rules): RulesDetail(RulesEntry(rules))

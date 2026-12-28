@@ -94,6 +94,10 @@ final class Navigation {
         let location = switch content {
         case let .action(rules): WindowLocation(kind: .actions, identity: rules.identity)
         case let .background(background): WindowLocation(kind: .backgrounds, identity: background.identity)
+        case let .bastionFacility(bastionFacility): WindowLocation(
+                kind: .bastionFacilities,
+                identity: bastionFacility.identity,
+            )
         case let .boon(boon): WindowLocation(kind: .boons, identity: boon.identity)
         case let .characterOption(characterOption): WindowLocation(
                 kind: .characterOptions,

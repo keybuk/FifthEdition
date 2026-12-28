@@ -13,6 +13,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Backgrounds.
     case backgrounds
 
+    /// Bastion facilities.
+    case bastionFacilities
+
     /// Boons.
     case boons
 
