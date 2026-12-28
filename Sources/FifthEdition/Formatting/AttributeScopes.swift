@@ -411,6 +411,16 @@ public extension AttributeScopes {
             public static let name = "Recipe.Servings"
         }
 
+        public enum RecipeTimeAttribute: AttributedStringKey {
+            public typealias Value = ClosedRange<Int>
+            public static let name = "RecipeTime"
+        }
+
+        public enum RecipeTimeTypeAttribute: AttributedStringKey {
+            public typealias Value = Recipe.TimeType
+            public static let name = "Recipe.TimeType"
+        }
+
         public enum ReferenceAttribute: AttributedStringKey {
             public typealias Value = MarkupReference
             public static let name = "MarkupReference"
@@ -791,6 +801,12 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Recipe/Servings`` that the text was formatted from.
         public let recipeServings: RecipeServingsAttribute
+
+        /// Attribute holding the time in minutes that the text was formatted from.
+        public let recipeTime: RecipeTimeAttribute
+
+        /// Attribute holding the ``Recipe/TimeType`` that the text was formatted from.
+        public let recipeTimeType: RecipeTimeTypeAttribute
 
         /// Attribute holding the ``MarkupReference`` given by inline markup.
         public let reference: ReferenceAttribute
