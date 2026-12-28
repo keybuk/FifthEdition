@@ -104,6 +104,10 @@ public struct EntryView: View {
                 }
             case let .image(image):
                 EntryImage(image)
+            case let .flowchart(flowchart):
+                EntryFlowchart(flowchart)
+            case let .flowBlock(block):
+                EntryFlowBlock(block)
             case let .statblock(statblock):
                 EntryStatblock(statblock)
             case let .statblockInline(statblock):
