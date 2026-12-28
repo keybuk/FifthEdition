@@ -154,6 +154,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Template applied to a legendary group.
     public static var legendaryGroupTemplate: Self
 
+    /// Table of magic items.
+    @Option("magicItems") public static var magicItemTable: Self
+
     /// Magic variant that applies to a base item.
     @Option("magicvariant") public static var magicVariant: Self
 
