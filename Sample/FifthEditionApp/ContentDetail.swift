@@ -17,14 +17,18 @@ struct ContentDetail<Content: PublishedContent, Detail: View>: View {
     private let groups: [SourceGroup<Content>]
 
     /// Identity of the content selected.
-    private let selection: UID?
+    private let selection: ContentIdentity?
 
     /// Creates a view of the content selected in a list.
     /// - Parameters:
     ///   - groups: Content listed.
     ///   - selection: Identity of the content selected.
     ///   - detail: Makes the view of the content selected.
-    init(groups: [SourceGroup<Content>], selection: UID?, @ViewBuilder detail: @escaping (Content) -> Detail) {
+    init(
+        groups: [SourceGroup<Content>],
+        selection: ContentIdentity?,
+        @ViewBuilder detail: @escaping (Content) -> Detail,
+    ) {
         self.detail = detail
         self.groups = groups
         self.selection = selection
@@ -40,7 +44,7 @@ struct ContentDetail<Content: PublishedContent, Detail: View>: View {
             }
             .textSelection(.enabled)
             // Start at the top each time the selection changes.
-            .id(content.uid)
+            .id(content.identity)
         } else {
             ContentUnavailableView("No Selection", systemImage: "book")
         }
@@ -49,7 +53,7 @@ struct ContentDetail<Content: PublishedContent, Detail: View>: View {
     /// Content selected, or `nil` when none is.
     private var selectedContent: Content? {
         guard let selection else { return nil }
-        return groups.lazy.flatMap(\.contents).first { $0.uid == selection }
+        return groups.lazy.flatMap(\.contents).first { $0.identity == selection }
     }
 }
 
@@ -58,7 +62,7 @@ struct ContentDetail<Content: PublishedContent, Detail: View>: View {
 
     ContentDetail(groups: [
         SourceGroup(contents: [aboleth], source: Source(id: "XMM", name: "Monster Manual (2024)", published: nil)),
-    ], selection: aboleth.uid) { creature in
+    ], selection: aboleth.identity) { creature in
         Text(verbatim: creature.name)
     }
     .environment(Library())

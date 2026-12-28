@@ -92,31 +92,43 @@ final class Navigation {
     /// - Parameter content: Content to display.
     func open(_ content: ReferencedContent) {
         let location = switch content {
-        case let .action(rules): WindowLocation(kind: .actions, uid: rules.uid)
-        case let .background(background): WindowLocation(kind: .backgrounds, uid: background.uid)
-        case let .characterOption(characterOption): WindowLocation(kind: .characterOptions, uid: characterOption.uid)
-        case let .condition(rules): WindowLocation(kind: .conditions, uid: rules.uid)
-        case let .creature(creature): WindowLocation(kind: .creatures, uid: creature.uid)
-        case let .disease(rules): WindowLocation(kind: .diseases, uid: rules.uid)
-        case let .feat(feat): WindowLocation(kind: .feats, uid: feat.uid)
-        case let .hazard(hazard): WindowLocation(kind: .hazards, uid: hazard.uid)
-        case let .item(item): WindowLocation(kind: .items, uid: item.uid)
-        case let .itemMastery(itemMastery): WindowLocation(kind: .itemMasteries, uid: itemMastery.uid)
-        case let .itemProperty(itemProperty): WindowLocation(kind: .itemProperties, uid: itemProperty.uid)
-        case let .language(rules): WindowLocation(kind: .languages, uid: rules.uid)
-        case let .legendaryGroup(legendaryGroup): WindowLocation(kind: .legendaryGroups, uid: legendaryGroup.uid)
-        case let .object(object): WindowLocation(kind: .objects, uid: object.uid)
-        case let .optionalFeature(optionalFeature): WindowLocation(kind: .optionalFeatures, uid: optionalFeature.uid)
-        case let .rule(rule): WindowLocation(kind: .rules, uid: rule.uid)
-        case let .sense(rules): WindowLocation(kind: .senses, uid: rules.uid)
-        case let .skill(rules): WindowLocation(kind: .skills, uid: rules.uid)
-        case let .species(species): WindowLocation(kind: .species, uid: species.uid)
-        case let .spell(spell): WindowLocation(kind: .spells, uid: spell.uid)
-        case let .status(rules): WindowLocation(kind: .statuses, uid: rules.uid)
-        case let .table(table): WindowLocation(kind: .tables, uid: table.uid)
-        case let .trap(trap): WindowLocation(kind: .traps, uid: trap.uid)
-        case let .vehicle(vehicle): WindowLocation(kind: .vehicles, uid: vehicle.uid)
-        case let .vehicleUpgrade(vehicleUpgrade): WindowLocation(kind: .vehicleUpgrades, uid: vehicleUpgrade.uid)
+        case let .action(rules): WindowLocation(kind: .actions, identity: rules.identity)
+        case let .background(background): WindowLocation(kind: .backgrounds, identity: background.identity)
+        case let .characterOption(characterOption): WindowLocation(
+                kind: .characterOptions,
+                identity: characterOption.identity,
+            )
+        case let .condition(rules): WindowLocation(kind: .conditions, identity: rules.identity)
+        case let .creature(creature): WindowLocation(kind: .creatures, identity: creature.identity)
+        case let .disease(rules): WindowLocation(kind: .diseases, identity: rules.identity)
+        case let .feat(feat): WindowLocation(kind: .feats, identity: feat.identity)
+        case let .hazard(hazard): WindowLocation(kind: .hazards, identity: hazard.identity)
+        case let .item(item): WindowLocation(kind: .items, identity: item.identity)
+        case let .itemMastery(itemMastery): WindowLocation(kind: .itemMasteries, identity: itemMastery.identity)
+        case let .itemProperty(itemProperty): WindowLocation(kind: .itemProperties, identity: itemProperty.identity)
+        case let .language(rules): WindowLocation(kind: .languages, identity: rules.identity)
+        case let .legendaryGroup(legendaryGroup): WindowLocation(
+                kind: .legendaryGroups,
+                identity: legendaryGroup.identity,
+            )
+        case let .object(object): WindowLocation(kind: .objects, identity: object.identity)
+        case let .optionalFeature(optionalFeature): WindowLocation(
+                kind: .optionalFeatures,
+                identity: optionalFeature.identity,
+            )
+        case let .rule(rule): WindowLocation(kind: .rules, identity: rule.identity)
+        case let .sense(rules): WindowLocation(kind: .senses, identity: rules.identity)
+        case let .skill(rules): WindowLocation(kind: .skills, identity: rules.identity)
+        case let .species(species): WindowLocation(kind: .species, identity: species.identity)
+        case let .spell(spell): WindowLocation(kind: .spells, identity: spell.identity)
+        case let .status(rules): WindowLocation(kind: .statuses, identity: rules.identity)
+        case let .table(table): WindowLocation(kind: .tables, identity: table.identity)
+        case let .trap(trap): WindowLocation(kind: .traps, identity: trap.identity)
+        case let .vehicle(vehicle): WindowLocation(kind: .vehicles, identity: vehicle.identity)
+        case let .vehicleUpgrade(vehicleUpgrade): WindowLocation(
+                kind: .vehicleUpgrades,
+                identity: vehicleUpgrade.identity,
+            )
         }
 
         if selection.isShowingSearchResults {
