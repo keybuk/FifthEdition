@@ -35,6 +35,7 @@ struct ContentBrowser: View {
         .vehicleUpgrades,
         .traps,
         .hazards,
+        .deities,
         .actions,
         .rules,
         .languages,
@@ -117,6 +118,8 @@ struct ContentBrowser: View {
             ContentList(groups: library.conditions, selection: $navigation.selection[.conditions]) { ContentRow($0) }
         case .content(.creatures):
             ContentList(groups: library.creatures, selection: $navigation.selection[.creatures]) { CreatureRow($0) }
+        case .content(.deities):
+            ContentList(groups: library.deities, selection: $navigation.selection[.deities]) { ContentRow($0) }
         case .content(.diseases):
             ContentList(groups: library.diseases, selection: $navigation.selection[.diseases]) { ContentRow($0) }
         case .content(.feats):
@@ -234,6 +237,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.conditions, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .creatures:
             ContentDetail(groups: library.creatures, selection: location?.identity) { CreatureDetail(creature: $0) }
+        case .deities:
+            ContentDetail(groups: library.deities, selection: location?.identity) { DeityDetail(deity: $0) }
         case .diseases:
             ContentDetail(groups: library.diseases, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .feats:

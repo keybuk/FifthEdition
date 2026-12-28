@@ -100,6 +100,7 @@ final class Navigation {
             )
         case let .condition(rules): WindowLocation(kind: .conditions, identity: rules.identity)
         case let .creature(creature): WindowLocation(kind: .creatures, identity: creature.identity)
+        case let .deity(deity): WindowLocation(kind: .deities, identity: deity.identity)
         case let .disease(rules): WindowLocation(kind: .diseases, identity: rules.identity)
         case let .feat(feat): WindowLocation(kind: .feats, identity: feat.identity)
         case let .hazard(hazard): WindowLocation(kind: .hazards, identity: hazard.identity)

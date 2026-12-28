@@ -31,6 +31,9 @@ final class Library {
     /// Creatures, grouped by source.
     private(set) var creatures: [SourceGroup<Creature>] = []
 
+    /// Deities, grouped by source.
+    private(set) var deities: [SourceGroup<Deity>] = []
+
     /// Rules for diseases, grouped by source.
     private(set) var diseases: [SourceGroup<Disease.Rules>] = []
 
@@ -101,6 +104,7 @@ final class Library {
             && characterOptions.isEmpty
             && conditions.isEmpty
             && creatures.isEmpty
+            && deities.isEmpty
             && diseases.isEmpty
             && feats.isEmpty
             && hazards.isEmpty
@@ -131,6 +135,7 @@ final class Library {
             characterOptions.map(\.source),
             conditions.map(\.source),
             creatures.map(\.source),
+            deities.map(\.source),
             diseases.map(\.source),
             feats.map(\.source),
             hazards.map(\.source),
@@ -169,8 +174,31 @@ final class Library {
     /// - Parameter reference: Reference from markup.
     /// - Returns: `nil` if the content hasn't been read, or is of a kind that the app doesn't display.
     func content(for reference: MarkupReference) -> ReferencedContent? {
-        guard case let .content(entity, name, source) = reference else { return nil }
+        switch reference {
+        // {@creature aboleth|XMM}
+        case let .content(entity, name, source):
+            return content(of: entity, named: name, source: source)
 
+        // {@deity Tyr|Norse|PHB}
+        case let .deity(name, pantheon, source):
+            let pantheon: Pantheon = if let pantheon { Pantheon(rawValue: pantheon) } else { .forgottenRealms }
+            let identifier = Deity.Identifier(name, pantheon: pantheon, source: source ?? "PHB")
+            guard let deity = deities.lazy.flatMap(\.contents).first(where: { $0.identifier == identifier })
+            else { return nil }
+            return .deity(deity)
+
+        default:
+            return nil
+        }
+    }
+
+    /// Returns the content of a kind that is identified by its name and source.
+    /// - Parameters:
+    ///   - entity: Kind of the content.
+    ///   - name: Name of the content, in any case.
+    ///   - source: Source identifier the content comes from, or `nil` for the one that a reference to the kind means.
+    /// - Returns: `nil` if the content hasn't been read, or is of a kind that the app doesn't display.
+    private func content(of entity: Entity, named name: String, source: String?) -> ReferencedContent? {
         switch entity {
         // {@action dash|XPHB}
         case .action:
@@ -341,6 +369,7 @@ final class Library {
             characterOptions.searchResults(for: searchText, kind: .characterOptions),
             conditions.searchResults(for: searchText, kind: .conditions),
             creatures.searchResults(for: searchText, kind: .creatures),
+            deities.searchResults(for: searchText, kind: .deities),
             diseases.searchResults(for: searchText, kind: .diseases),
             feats.searchResults(for: searchText, kind: .feats),
             hazards.searchResults(for: searchText, kind: .hazards),
@@ -391,6 +420,7 @@ final class Library {
         async let characterOptions = loadedContent.groups(of: CharacterOption.self)
         async let conditions = loadedContent.groups(of: Condition.Rules.self)
         async let creatures = loadedContent.groups(of: Creature.self)
+        async let deities = loadedContent.groups(of: Deity.self)
         async let diseases = loadedContent.groups(of: Disease.Rules.self)
         async let feats = loadedContent.groups(of: Feat.self)
         async let hazards = loadedContent.groups(of: Hazard.self)
@@ -420,6 +450,7 @@ final class Library {
             characterOptions,
             conditions,
             creatures,
+            deities,
             diseases,
             feats,
             hazards,
@@ -448,6 +479,7 @@ final class Library {
             self.characterOptions,
             self.conditions,
             self.creatures,
+            self.deities,
             self.diseases,
             self.feats,
             self.hazards,

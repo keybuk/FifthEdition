@@ -27,6 +27,7 @@ struct ReferencedContentDetail: View {
         case let .characterOption(option): CharacterOptionDetail(option: option)
         case let .condition(rules): RulesDetail(RulesEntry(rules))
         case let .creature(creature): CreatureDetail(creature: creature)
+        case let .deity(deity): DeityDetail(deity: deity)
         case let .disease(rules): RulesDetail(RulesEntry(rules))
         case let .feat(feat): FeatDetail(feat: feat)
         case let .hazard(hazard): HazardDetail(hazard: hazard)

@@ -22,6 +22,9 @@
     "Creatures" : {
       "comment" : "Title of the list of creatures, shown in the sidebar."
     },
+    "Deities" : {
+      "comment" : "Title of the list of deities, shown in the sidebar."
+    },
     "Diseases" : {
       "comment" : "Title of the list of diseases, shown in the sidebar."
     },
