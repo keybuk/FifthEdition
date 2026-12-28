@@ -94,6 +94,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Shape of an encounter.
     public static var encounterShape: Self
 
+    /// Group of tables of encounters.
+    @Option("encounter") public static var encounterTableGroup: Self
+
     /// Feat.
     public static var feat: Self
 

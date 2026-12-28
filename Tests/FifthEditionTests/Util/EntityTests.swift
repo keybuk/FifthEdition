@@ -102,6 +102,7 @@ struct EntityRawRepresentableTests {
         (.disease, "disease"),
         (.diseaseFluff, "diseaseFluff"),
         (.encounterShape, "encounterShape"),
+        (.encounterTableGroup, "encounter"),
         (.feat, "feat"),
         (.featFluff, "featFluff"),
         (.hazard, "hazard"),

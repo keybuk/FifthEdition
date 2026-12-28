@@ -73,6 +73,7 @@ struct DataTests {
         CultsAndBoons.self,
         Decks.self,
         Deities.self,
+        EncounterTables.self,
         Feats.self,
         Items.self,
         Languages.self,
@@ -545,6 +546,33 @@ struct DataTests {
             in: "deity",
             at: directory.appending(path: Deities.jsonPath),
             for: Deity.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode encounter tables`() throws {
+        let directory = try #require(Self.directory)
+        let groups = try Self.decode(EncounterTables.self, at: directory.appending(path: EncounterTables.jsonPath))
+            .groups
+        #expect(!groups.isEmpty)
+
+        // Every table has a row for each roll, up to the highest result of its dice.
+        for group in groups {
+            for table in group.tables {
+                let range = try #require(table.dice?.range)
+                #expect(table.rows.flatMap { Array($0.rolls) } == Array(range), "\(group.name)")
+            }
+        }
+    }
+
+    @Test
+    func `Encounter table group keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "encounter",
+            at: directory.appending(path: EncounterTables.jsonPath),
+            for: EncounterTableGroup.CodingKeys.self,
         )
         #expect(unknownKeys == [])
     }

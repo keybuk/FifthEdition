@@ -22,6 +22,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/cultsboons.json`: 1.4.0
  * `schema-template/decks.json`: 1.1.0
  * `schema-template/deities.json`: 1.2.14
+ * `schema-template/encounters.json`: 1.3.4
  * `schema-template/entry.json`: 1.12.3
  * `schema-template/feats.json`: 1.7.15
  * `schema-template/homebrew.json`: 1.12.0
