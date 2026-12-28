@@ -14,6 +14,8 @@ import SwiftUI
 /// variant does, and is headed by the title alone when the block has no name. The entries of the block are displayed
 /// at ``EntryDepth/inline``.
 ///
+/// The style of the block applies to both its heading and its entries.
+///
 /// A box has a rule along its top and bottom edges, or along the edges it is given, as a box of text to be read aloud
 /// has along all of them.
 ///
@@ -46,7 +48,7 @@ struct EntryInset: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        EntryStack {
             if let heading {
                 heading
                     .font(.title3.lowercaseSmallCaps())
@@ -56,6 +58,7 @@ struct EntryInset: View {
 
             EntryView(block.entries)
         }
+        .entriesStyle(block.style)
         .entryDepth(.inline)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 12)

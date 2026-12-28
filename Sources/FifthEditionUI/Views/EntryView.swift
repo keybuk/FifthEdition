@@ -54,7 +54,7 @@ public struct EntryView: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        EntryStack {
             ForEach(entries.indices, id: \.self) { index in
                 view(for: entries[index])
             }

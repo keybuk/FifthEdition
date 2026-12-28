@@ -12,7 +12,7 @@ import SwiftUI
 ///
 /// The depth of the block decides how the heading is displayed. Above ``EntryDepth/inline`` the heading has a line
 /// of its own, and at that depth it runs in to the first paragraph of the block. The entries of the block are
-/// displayed at the next depth.
+/// displayed at the next depth. The style of the block applies to both.
 struct EntryBlock: View {
     /// Depth of the entries, from the environment.
     @Environment(\.entryDepth) private var environmentDepth
@@ -44,7 +44,7 @@ struct EntryBlock: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        EntryStack {
             if let name = block.name {
                 if depth < .inline {
                     Text(markup: name, style: markupStyle, locale: locale)
@@ -74,6 +74,7 @@ struct EntryBlock: View {
                 EntryView(block.entries)
             }
         }
+        .entriesStyle(block.style)
         .entryDepth(depth.next)
     }
 

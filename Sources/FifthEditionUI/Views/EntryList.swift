@@ -59,6 +59,9 @@ struct EntryList: View {
             }
         }
         .bold(list.style == .name)
+        // The text of an item stays beside its marker, even where the text around the list is centered.
+        .multilineTextAlignment(.leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// Items of the list, each with its marker.
