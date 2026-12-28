@@ -131,7 +131,7 @@ These containers have copies:
 | ``Decks`` | ``Decks/DecodingConfiguration``, for decks and cards |
 | ``Deities`` | ``CopyDecodingConfiguration`` of ``Deity`` |
 | ``Feats`` | ``CopyDecodingConfiguration`` of ``Feat`` |
-| ``Homebrew`` | ``Homebrew/DecodingConfiguration``, for creatures and spells |
+| ``Homebrew`` | ``Homebrew/DecodingConfiguration``, for each kind of content that may be a copy |
 | ``Items`` | ``Items/DecodingConfiguration``, for items and groups of items |
 | ``LegendaryGroups`` | ``CopyDecodingConfiguration`` of ``LegendaryGroup`` |
 | ``MagicVariants`` | ``CopyDecodingConfiguration`` of ``MagicVariant`` |
@@ -223,8 +223,8 @@ do {
 
 Those bestiaries may hold copies too, so decode them in the same way.
 
-``Homebrew`` may copy creatures and spells from the books. Use the sources of `.creature` and `.spell` to find the
-bestiaries and spell files, and add the content of each to the part of the configuration for its kind:
+``Homebrew`` may copy content of many kinds from the books. Use the sources of each kind, such as `.creature` and
+`.spell`, to find the files that hold it, and add their content to the part of the configuration for that kind:
 
 ```swift
 bestiary.addParents(to: &configuration.creatures)

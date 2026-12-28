@@ -13,9 +13,10 @@ import MemberwiseInit
 /// Homebrew.
 ///
 /// ## Copies
-/// A creature or spell may be a ``Copy`` of another, its parent, which may come from a book or from other homebrew.
-/// Creatures are followed by their versions, as they are in a ``Bestiary``. Decoding resolves each copy whose parent is
-/// in the same file, and leaves out any whose parent is not, or that applies a template.
+/// Content of many kinds, such as a creature or spell, may be a ``Copy`` of another, its parent, which may come from a
+/// book or from other homebrew. Creatures are followed by their versions, as they are in a ``Bestiary``. Decoding
+/// resolves each copy whose parent is in the same file, and leaves out any whose parent is not, or that applies a
+/// template.
 ///
 /// To resolve those too, decode with a ``DecodingConfiguration`` that holds the parents and templates. Decoding then
 /// throws ``UnresolvedCopiesError`` when some are missing, which lists every one that the file needs:
@@ -32,7 +33,7 @@ import MemberwiseInit
 /// }
 /// ```
 ///
-/// See <doc:Parsing#Resolving-Copies> for how to find and load the parents of creatures and spells from the books.
+/// See <doc:Parsing#Resolving-Copies> for how to find and load the parents of content from the books.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Homebrew: Equatable, Hashable, Sendable {
     /// Metadata.
@@ -61,6 +62,15 @@ public struct Homebrew: Equatable, Hashable, Sendable {
 
     /// List of rules for statuses.
     public var statuses: [Status.Rules] = []
+
+    /// List of cults.
+    public var cults: [Cult] = []
+
+    /// List of boons.
+    public var boons: [Boon] = []
+
+    /// List of deities.
+    public var deities: [Deity] = []
 
     /// List of rules for languages.
     public var languages: [Language.Rules] = []

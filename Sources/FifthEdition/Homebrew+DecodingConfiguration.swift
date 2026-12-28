@@ -16,5 +16,11 @@ public extension Homebrew {
 
         /// Spells that may be copied, by their identifiers.
         public var spells: CopyDecodingConfiguration<Spell> = .init()
+
+        /// Cults and boons that may be copied, by their identifiers.
+        public var cultsAndBoons: CultsAndBoons.DecodingConfiguration = .init()
+
+        /// Deities that may be copied, by their identifiers.
+        public var deities: CopyDecodingConfiguration<Deity> = .init()
     }
 }

@@ -499,6 +499,82 @@ struct HomebrewCodableTests {
             ),
         )
     }
+
+    @Test
+    func `Homebrew with cults, boons, and deities`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "cult": [
+                    {
+                        "name": "Cult of the Buried Sun",
+                        "source": "SandsOfDoom",
+                        "entries": [
+                            "They keep digging."
+                        ]
+                    }
+                ],
+                "boon": [
+                    {
+                        "name": "Boon of the Dunes",
+                        "source": "SandsOfDoom",
+                        "type": "Demonic",
+                        "entries": [
+                            "Sand no longer gets everywhere."
+                        ]
+                    }
+                ],
+                "deity": [
+                    {
+                        "name": "Sahra",
+                        "pantheon": "Desert",
+                        "source": "SandsOfDoom"
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                cults: [
+                    Cult(name: "Cult of the Buried Sun", source: "SandsOfDoom", entries: ["They keep digging."]),
+                ],
+                boons: [
+                    Boon(
+                        name: "Boon of the Dunes",
+                        source: "SandsOfDoom",
+                        type: .demonic,
+                        entries: ["Sand no longer gets everywhere."],
+                    ),
+                ],
+                deities: [
+                    Deity(name: "Sahra", source: "SandsOfDoom", pantheon: Pantheon(rawValue: "Desert")),
+                ],
+            ),
+        )
+    }
 }
 
 struct HomebrewMetaCodableTests {
