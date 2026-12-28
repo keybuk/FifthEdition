@@ -13,6 +13,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Backgrounds.
     case backgrounds
 
+    /// Boons.
+    case boons
+
     /// Character options.
     case characterOptions
 
@@ -21,6 +24,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
 
     /// Creatures.
     case creatures
+
+    /// Cults.
+    case cults
 
     /// Deities.
     case deities

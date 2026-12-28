@@ -22,6 +22,9 @@ final class Library {
     /// Mundane items and the rules that items refer to, or `nil` when they haven't been read.
     private(set) var baseItems: BaseItems?
 
+    /// Boons, grouped by source.
+    private(set) var boons: [SourceGroup<Boon>] = []
+
     /// Character options, grouped by source.
     private(set) var characterOptions: [SourceGroup<CharacterOption>] = []
 
@@ -30,6 +33,9 @@ final class Library {
 
     /// Creatures, grouped by source.
     private(set) var creatures: [SourceGroup<Creature>] = []
+
+    /// Cults, grouped by source.
+    private(set) var cults: [SourceGroup<Cult>] = []
 
     /// Deities, grouped by source.
     private(set) var deities: [SourceGroup<Deity>] = []
@@ -101,9 +107,11 @@ final class Library {
     var isEmpty: Bool {
         actions.isEmpty
             && backgrounds.isEmpty
+            && boons.isEmpty
             && characterOptions.isEmpty
             && conditions.isEmpty
             && creatures.isEmpty
+            && cults.isEmpty
             && deities.isEmpty
             && diseases.isEmpty
             && feats.isEmpty
@@ -132,9 +140,11 @@ final class Library {
         let sources: [[Source]] = [
             actions.map(\.source),
             backgrounds.map(\.source),
+            boons.map(\.source),
             characterOptions.map(\.source),
             conditions.map(\.source),
             creatures.map(\.source),
+            cults.map(\.source),
             deities.map(\.source),
             diseases.map(\.source),
             feats.map(\.source),
@@ -212,6 +222,12 @@ final class Library {
             else { return nil }
             return .background(background)
 
+        // {@boon demonic boon of balor|MTF}
+        case .boon:
+            guard let boon = boons.lazy.flatMap(\.contents).first(named: name, source: source ?? "MTF")
+            else { return nil }
+            return .boon(boon)
+
         // {@charoption anvilwrought|MOT}
         case .characterOption:
             guard let characterOption = characterOptions.lazy.flatMap(\.contents)
@@ -224,6 +240,12 @@ final class Library {
             guard let rules = conditions.lazy.flatMap(\.contents).first(named: name, source: source ?? "PHB")
             else { return nil }
             return .condition(rules)
+
+        // {@cult cult of asmodeus|MTF}
+        case .cult:
+            guard let cult = cults.lazy.flatMap(\.contents).first(named: name, source: source ?? "MTF")
+            else { return nil }
+            return .cult(cult)
 
         // {@disease cackle fever|XDMG}
         case .disease:
@@ -366,9 +388,11 @@ final class Library {
         let results: [[SourceGroup<SearchResult>]] = [
             actions.searchResults(for: searchText, kind: .actions),
             backgrounds.searchResults(for: searchText, kind: .backgrounds),
+            boons.searchResults(for: searchText, kind: .boons),
             characterOptions.searchResults(for: searchText, kind: .characterOptions),
             conditions.searchResults(for: searchText, kind: .conditions),
             creatures.searchResults(for: searchText, kind: .creatures),
+            cults.searchResults(for: searchText, kind: .cults),
             deities.searchResults(for: searchText, kind: .deities),
             diseases.searchResults(for: searchText, kind: .diseases),
             feats.searchResults(for: searchText, kind: .feats),
@@ -417,9 +441,11 @@ final class Library {
 
         async let actions = loadedContent.groups(of: Action.Rules.self)
         async let backgrounds = loadedContent.groups(of: Background.self)
+        async let boons = loadedContent.groups(of: Boon.self)
         async let characterOptions = loadedContent.groups(of: CharacterOption.self)
         async let conditions = loadedContent.groups(of: Condition.Rules.self)
         async let creatures = loadedContent.groups(of: Creature.self)
+        async let cults = loadedContent.groups(of: Cult.self)
         async let deities = loadedContent.groups(of: Deity.self)
         async let diseases = loadedContent.groups(of: Disease.Rules.self)
         async let feats = loadedContent.groups(of: Feat.self)
@@ -447,9 +473,11 @@ final class Library {
             actions,
             backgrounds,
             baseItems,
+            boons,
             characterOptions,
             conditions,
             creatures,
+            cults,
             deities,
             diseases,
             feats,
@@ -476,9 +504,11 @@ final class Library {
             self.actions,
             self.backgrounds,
             self.baseItems,
+            self.boons,
             self.characterOptions,
             self.conditions,
             self.creatures,
+            self.cults,
             self.deities,
             self.diseases,
             self.feats,
