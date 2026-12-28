@@ -725,6 +725,81 @@ struct HomebrewCodableTests {
             ),
         )
     }
+
+    @Test
+    func `Homebrew with recipes and rewards`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "recipe": [
+                    {
+                        "name": "Sand Tea",
+                        "source": "SandsOfDoom",
+                        "ingredients": [
+                            "Sand",
+                            "Tea"
+                        ],
+                        "instructions": [
+                            "Strain."
+                        ]
+                    }
+                ],
+                "reward": [
+                    {
+                        "name": "Charm of Shade",
+                        "source": "SandsOfDoom",
+                        "type": "Charm",
+                        "entries": [
+                            "It is always a little cooler where you are."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                recipes: [
+                    Recipe(
+                        name: "Sand Tea",
+                        source: "SandsOfDoom",
+                        ingredients: ["Sand", "Tea"],
+                        instructions: ["Strain."],
+                    ),
+                ],
+                rewards: [
+                    Reward(
+                        name: "Charm of Shade",
+                        source: "SandsOfDoom",
+                        type: .charm,
+                        entries: ["It is always a little cooler where you are."],
+                    ),
+                ],
+            ),
+        )
+    }
 }
 
 struct HomebrewMetaCodableTests {

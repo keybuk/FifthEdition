@@ -42,7 +42,11 @@ extension Homebrew: Encodable {
         case nameTableGroups = "name"
         // TODO: object, objectFluff, optionalfeature, optionalfeatureFluff.
         case psionics = "psionic"
-        // TODO: race, subrace, raceFluff, recipe, recipeFluff, reward, rewardFluff.
+        // TODO: race, subrace, raceFluff.
+        case recipes = "recipe"
+        // TODO: recipeFluff.
+        case rewards = "reward"
+        // TODO: rewardFluff.
         case tables = "table"
         // TODO: trap, trapFluff, hazard, hazardFluff.
         case rules = "variantrule"
@@ -75,6 +79,8 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!languages.isEmpty ? languages : nil, forKey: .languages)
         try container.encodeIfPresent(!nameTableGroups.isEmpty ? nameTableGroups : nil, forKey: .nameTableGroups)
         try container.encodeIfPresent(!psionics.isEmpty ? psionics : nil, forKey: .psionics)
+        try container.encodeIfPresent(!recipes.isEmpty ? recipes : nil, forKey: .recipes)
+        try container.encodeIfPresent(!rewards.isEmpty ? rewards : nil, forKey: .rewards)
         try container.encodeIfPresent(!tables.isEmpty ? tables : nil, forKey: .tables)
         try container.encodeIfPresent(!rules.isEmpty ? rules : nil, forKey: .rules)
         try container.encodeIfPresent(!skills.isEmpty ? skills : nil, forKey: .skills)
@@ -140,6 +146,18 @@ extension Homebrew: CopyDecodableContainer {
             Psionic.self,
             forKey: .psionics,
             configuration: configuration?.psionics,
+            unresolved: &unresolved,
+        )
+        recipes = try container.decodeCopies(
+            Recipe.self,
+            forKey: .recipes,
+            configuration: configuration?.recipes,
+            unresolved: &unresolved,
+        )
+        rewards = try container.decodeCopies(
+            Reward.self,
+            forKey: .rewards,
+            configuration: configuration?.rewards,
             unresolved: &unresolved,
         )
         tables = try container.decodeIfPresent([Table].self, forKey: .tables) ?? []
