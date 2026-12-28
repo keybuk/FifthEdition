@@ -69,6 +69,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Psionic.
     case psionic(Psionic)
 
+    /// Reward.
+    case reward(Reward)
+
     /// Rule.
     case rule(Rule)
 
