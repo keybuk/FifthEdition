@@ -13,6 +13,9 @@
     "Backgrounds" : {
       "comment" : "Title of the list of backgrounds, shown in the sidebar."
     },
+    "Bastion Facilities" : {
+      "comment" : "Title of the list of bastion facilities, shown in the sidebar."
+    },
     "Boons" : {
       "comment" : "Title of the list of boons, shown in the sidebar."
     },

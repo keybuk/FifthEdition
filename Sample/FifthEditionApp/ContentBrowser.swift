@@ -35,6 +35,7 @@ struct ContentBrowser: View {
         .vehicleUpgrades,
         .traps,
         .hazards,
+        .bastionFacilities,
         .deities,
         .cults,
         .boons,
@@ -113,6 +114,10 @@ struct ContentBrowser: View {
             ContentList(groups: library.actions, selection: $navigation.selection[.actions]) { ContentRow($0) }
         case .content(.backgrounds):
             ContentList(groups: library.backgrounds, selection: $navigation.selection[.backgrounds]) { ContentRow($0) }
+        case .content(.bastionFacilities):
+            ContentList(groups: library.bastionFacilities, selection: $navigation.selection[.bastionFacilities]) {
+                ContentRow($0)
+            }
         case .content(.boons):
             ContentList(groups: library.boons, selection: $navigation.selection[.boons]) { ContentRow($0) }
         case .content(.characterOptions):
@@ -237,6 +242,10 @@ struct ContentBrowser: View {
         case .backgrounds:
             ContentDetail(groups: library.backgrounds, selection: location?.identity) {
                 BackgroundDetail(background: $0)
+            }
+        case .bastionFacilities:
+            ContentDetail(groups: library.bastionFacilities, selection: location?.identity) {
+                BastionFacilityDetail(facility: $0)
             }
         case .boons:
             ContentDetail(groups: library.boons, selection: location?.identity) { BoonDetail(boon: $0) }

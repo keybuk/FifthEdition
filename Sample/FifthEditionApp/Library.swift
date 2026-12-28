@@ -22,6 +22,9 @@ final class Library {
     /// Mundane items and the rules that items refer to, or `nil` when they haven't been read.
     private(set) var baseItems: BaseItems?
 
+    /// Bastion facilities, grouped by source.
+    private(set) var bastionFacilities: [SourceGroup<BastionFacility>] = []
+
     /// Boons, grouped by source.
     private(set) var boons: [SourceGroup<Boon>] = []
 
@@ -110,6 +113,7 @@ final class Library {
     var isEmpty: Bool {
         actions.isEmpty
             && backgrounds.isEmpty
+            && bastionFacilities.isEmpty
             && boons.isEmpty
             && characterOptions.isEmpty
             && conditions.isEmpty
@@ -144,6 +148,7 @@ final class Library {
         let sources: [[Source]] = [
             actions.map(\.source),
             backgrounds.map(\.source),
+            bastionFacilities.map(\.source),
             boons.map(\.source),
             characterOptions.map(\.source),
             conditions.map(\.source),
@@ -257,6 +262,13 @@ final class Library {
             guard let rules = diseases.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
             else { return nil }
             return .disease(rules)
+
+        // {@facility arcane study|XDMG}
+        case .bastionFacility:
+            guard let bastionFacility = bastionFacilities.lazy.flatMap(\.contents)
+                .first(named: name, source: source ?? "XDMG")
+            else { return nil }
+            return .bastionFacility(bastionFacility)
 
         // {@feat alert|XPHB}
         case .feat:
@@ -400,6 +412,7 @@ final class Library {
         let results: [[SourceGroup<SearchResult>]] = [
             actions.searchResults(for: searchText, kind: .actions),
             backgrounds.searchResults(for: searchText, kind: .backgrounds),
+            bastionFacilities.searchResults(for: searchText, kind: .bastionFacilities),
             boons.searchResults(for: searchText, kind: .boons),
             characterOptions.searchResults(for: searchText, kind: .characterOptions),
             conditions.searchResults(for: searchText, kind: .conditions),
@@ -454,6 +467,7 @@ final class Library {
 
         async let actions = loadedContent.groups(of: Action.Rules.self)
         async let backgrounds = loadedContent.groups(of: Background.self)
+        async let bastionFacilities = loadedContent.groups(of: BastionFacility.self)
         async let boons = loadedContent.groups(of: Boon.self)
         async let characterOptions = loadedContent.groups(of: CharacterOption.self)
         async let conditions = loadedContent.groups(of: Condition.Rules.self)
@@ -487,6 +501,7 @@ final class Library {
             actions,
             backgrounds,
             baseItems,
+            bastionFacilities,
             boons,
             characterOptions,
             conditions,
@@ -519,6 +534,7 @@ final class Library {
             self.actions,
             self.backgrounds,
             self.baseItems,
+            self.bastionFacilities,
             self.boons,
             self.characterOptions,
             self.conditions,

@@ -15,6 +15,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Background.
     case background(Background)
 
+    /// Facility of a bastion.
+    case bastionFacility(BastionFacility)
+
     /// Boon.
     case boon(Boon)
 
