@@ -21,4 +21,12 @@ struct KeyedEncodingContainerRollsTests {
         #expect(object["min"] as? Int == min)
         #expect(object["max"] as? Int == max)
     }
+
+    @Test
+    func `Range is encoded as it is`() throws {
+        let data = try JSONEncoder().encode(IndividualTreasure.Row(rolls: 97...100, coins: [:]))
+        let object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        #expect(object["min"] as? Int == 97)
+        #expect(object["max"] as? Int == 100)
+    }
 }

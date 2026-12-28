@@ -109,6 +109,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Descriptive text and images for a hazard.
     public static var hazardFluff: Self
 
+    /// Treasure that a single creature carries.
+    @Option("individual") public static var individualTreasure: Self
+
     /// Item.
     public static var item: Self
 

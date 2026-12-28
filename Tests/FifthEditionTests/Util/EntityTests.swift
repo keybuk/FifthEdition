@@ -107,6 +107,7 @@ struct EntityRawRepresentableTests {
         (.featFluff, "featFluff"),
         (.hazard, "hazard"),
         (.hazardFluff, "hazardFluff"),
+        (.individualTreasure, "individual"),
         (.item, "item"),
         (.itemEntry, "itemEntry"),
         (.itemFluff, "itemFluff"),

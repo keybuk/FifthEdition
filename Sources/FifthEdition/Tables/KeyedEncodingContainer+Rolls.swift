@@ -6,6 +6,17 @@
 //
 
 extension KeyedEncodingContainer {
+    /// Encodes a range to the keys of its bounds.
+    /// - Parameters:
+    ///   - range: Range to encode.
+    ///   - lowerKey: Key of the lower bound.
+    ///   - upperKey: Key of the upper bound.
+    /// - Throws: `EncodingError` when a bound can't be encoded.
+    mutating func encodeRange(_ range: ClosedRange<Int>, from lowerKey: Key, to upperKey: Key) throws {
+        try encode(range.lowerBound, forKey: lowerKey)
+        try encode(range.upperBound, forKey: upperKey)
+    }
+
     /// Encodes the rolls that match a row of a table to the keys of the lowest and highest.
     ///
     /// A roll of 100 is encoded as zero, for the "00" of percentile dice.
