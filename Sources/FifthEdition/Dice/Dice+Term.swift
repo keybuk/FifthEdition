@@ -10,8 +10,7 @@ extension Dice {
     ///
     /// The add and subtract operations at the root of a notation split it into terms, and a notation without
     /// them is a single term. For example `2d6 + 1d8 - 3` has the terms `2d6`, `1d8` and a subtracted `3`, while
-    /// `2d6` has only itself. Terms are compared in turn to order notations, and averaged apart so that dice are
-    /// rounded before modifiers are added.
+    /// `2d6` has only itself. Terms are compared in turn to order notations.
     struct Term {
         /// Notation added or subtracted.
         var notation: Dice

@@ -1109,8 +1109,8 @@ struct DiceRollableTests {
     }
 
     @Test
-    func `average of negative single die rounds towards zero`() {
-        #expect(Dice.dice(.d6, count: -1).average == -3)
+    func `average of negative single die rounds down`() {
+        #expect(Dice.dice(.d6, count: -1).average == -4)
     }
 
     @Test(arguments: Die.allCases)
@@ -1165,45 +1165,51 @@ struct DiceRollableTests {
     }
 
     @Test
-    func `average rounds sum of dice towards zero`() {
+    func `average rounds down sum of dice`() {
         let dice = Dice.dice(.d8, count: 1) + .dice(.d6, count: 1)
         #expect(dice.average == 8)
     }
 
     @Test
-    func `average rounds sum of three dice towards zero`() {
+    func `average rounds down sum of three dice`() {
         let dice = Dice.dice(.d8, count: 1) + .dice(.d6, count: 1) + .dice(.d4, count: 1)
         #expect(dice.average == 10)
     }
 
     @Test
-    func `average rounds towards zero after subtracting die`() {
+    func `average rounds down after subtracting die`() {
         let dice = Dice.dice(.d6, count: 2) - .dice(.d4, count: 1)
         #expect(dice.average == 4)
     }
 
     @Test
-    func `average rounds dice before applying modifier`() {
+    func `average rounds down after subtracting modifier`() {
         let dice = Dice.dice(.d4, count: 1) - 3
         #expect(dice.average == -1)
     }
 
     @Test
-    func `average rounds negative dice before adding modifier`() {
+    func `average rounds down after adding modifier to negative dice`() {
         let dice = Dice.dice(.d4, count: -1) + 3
-        #expect(dice.average == 1)
+        #expect(dice.average == 0)
     }
 
     @Test
-    func `average rounds negative dice before subtracting modifier`() {
+    func `average rounds down after subtracting modifier from negative dice`() {
         let dice = Dice.dice(.d4, count: -1) - 3
-        #expect(dice.average == -5)
+        #expect(dice.average == -6)
     }
 
     @Test
-    func `average rounds sum of dice before applying modifier`() {
+    func `average rounds down after subtracting modifier from sum of dice`() {
         let dice = Dice.dice(.d8, count: 1) + .dice(.d6, count: 1) + .dice(.d4, count: 1) - 12
         #expect(dice.average == -2)
+    }
+
+    @Test
+    func `average rounds down only the whole notation`() {
+        let dice = Dice.fixed(7) / 2 + .dice(.d6)
+        #expect(dice.average == 7)
     }
 
     @Test
@@ -1391,9 +1397,32 @@ struct DiceRollableTests {
     }
 
     @Test
-    func `average of quotient rounds towards zero`() {
+    func `average of quotient rounds down`() {
         let dice = Dice.dice(.d6) / 2
         #expect(dice.average == 1)
+    }
+
+    static let distributionAverages: [(Dice, Int)] = [
+        (10 / .dice(.d4), 5),
+        (10 / (.dice(.d4) - 2), 1),
+        (10 / (.dice(.d4) / 2 - 1), 2),
+        (60 / .dice(.d20, count: 2, selection: .keepHighest(1)), 5),
+        (.function(.ceiling, .dice(.d10) / 4), 1),
+        (.function(.ceiling, .dice(.d6, count: 4, selection: .dropLowest(1)) / 2), 6),
+        (.dice(.d6, count: .dice(.d4)), 8),
+        (.dice(.d6, count: .dice(.d4) / 2), 3),
+        (.dice(.d6, count: .dice(.d4), selection: .keepHighest(1)), 4),
+    ]
+
+    @Test(arguments: distributionAverages)
+    func `average uses the chance of each value`(dice: Dice, average: Int) {
+        #expect(dice.average == average)
+    }
+
+    @Test
+    func `average estimates with too many dice`() {
+        let dice = 1_000_000 / Dice.dice(.d100, count: 100)
+        #expect(dice.average == 198)
     }
 
     @Test
@@ -1442,6 +1471,18 @@ struct DiceRollableTests {
     func `range of quotient by divisor that may be zero`() {
         let dice = 12 / (Dice.dice(.d4) - 2)
         #expect(dice.range == -12...12)
+    }
+
+    @Test
+    func `range of quotient by divisor that may be a fraction`() {
+        let dice = 10 / (Dice.dice(.d4) / 2 - 1)
+        #expect(dice.range == -20...20)
+    }
+
+    @Test
+    func `range of quotient by divisor that skips the numbers nearest zero`() {
+        let dice = 12 / (Dice.dice(.d3) * 4 - 8)
+        #expect(dice.range == -3...3)
     }
 
     @Test
@@ -1544,7 +1585,7 @@ struct DiceRollableTests {
         (.dice(.d6, count: 4, selection: .keepHighest(3)), 12),
         (.dice(.d6, count: 3, selection: .keepLowest(2)), 5),
         (.dice(.d8, count: 3, selection: .dropHighest(1)), 7),
-        (.dice(.d20, count: -2, selection: .keepHighest(1)), -13),
+        (.dice(.d20, count: -2, selection: .keepHighest(1)), -14),
         (.dice(.d20, count: 2, selection: .keepHighest(1)) + 5, 18),
         (.dice(.d6, count: 4, selection: .keepHighest(3)) + .dice(.d6, count: 4, selection: .keepLowest(1)), 14),
     ]

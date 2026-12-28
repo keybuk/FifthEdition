@@ -38,7 +38,7 @@ extension Dice.Selection {
     }
 
     /// Whether the dice added to the total are the highest rolled, rather than the lowest.
-    private var keepsHighest: Bool {
+    var keepsHighest: Bool {
         switch self {
         case .dropLowest, .keepHighest: true
         case .dropHighest, .keepLowest: false
