@@ -850,6 +850,18 @@
     "Any Other %@" : {
       "comment" : "An increase to abilities of the player's choice, other than the ones before it. The argument is the formatted amounts, such as +1/+1."
     },
+    "App." : {
+      "comment" : "Abbreviation of the heading of an appendix of a book or adventure, when it has no number."
+    },
+    "App. %@" : {
+      "comment" : "Abbreviated heading of an appendix of a book or adventure. The argument is its letter or number."
+    },
+    "Appendix" : {
+      "comment" : "Heading of an appendix of a book or adventure, when it has no number."
+    },
+    "Appendix %@" : {
+      "comment" : "Heading of an appendix of a book or adventure. The argument is its letter or number."
+    },
     "Area" : {
       "comment" : "Kind of attack that affects an area, as in “Area Attack:”, from {@atk} markup."
     },
@@ -906,6 +918,18 @@
     },
     "ceil(%@)" : {
       "comment" : "A dice notation rounded up to a whole number. The argument is the formatted notation."
+    },
+    "Ch." : {
+      "comment" : "Abbreviation of the heading of a chapter of a book or adventure, when it has no number."
+    },
+    "Ch. %@" : {
+      "comment" : "Abbreviated heading of a chapter of a book or adventure. The argument is its number."
+    },
+    "Chapter" : {
+      "comment" : "Heading of a chapter of a book or adventure, when it has no number."
+    },
+    "Chapter %@" : {
+      "comment" : "Heading of a chapter of a book or adventure. The argument is its number."
     },
     "Choose %@, to a maximum of %@." : {
       "comment" : "An increase to several ability scores of the player's choice. The first argument is a list of the scores to increase. The second argument is the formatted maximum score.",
@@ -991,6 +1015,18 @@
     },
     "Encounter" : {
       "comment" : "Label of the column of a table of encounters with what the characters meet."
+    },
+    "Ep." : {
+      "comment" : "Abbreviation of the heading of an episode of a book or adventure, when it has no number."
+    },
+    "Ep. %@" : {
+      "comment" : "Abbreviated heading of an episode of a book or adventure. The argument is its number."
+    },
+    "Episode" : {
+      "comment" : "Heading of an episode of a book or adventure, when it has no number."
+    },
+    "Episode %@" : {
+      "comment" : "Heading of an episode of a book or adventure. The argument is its number."
     },
     "equal to your walking speed" : {
       "comment" : "A speed that is the same as the walking speed of the character the creature accompanies."
@@ -1103,11 +1139,14 @@
     "Languages" : {
       "comment" : "Name of the trait of a species that says which languages its members know."
     },
+    "Level" : {
+      "comment" : "Heading of a level of a dungeon in an adventure, when it has no number."
+    },
     "level %@" : {
       "comment" : "The level of a spell, in lowercase. The argument is the formatted number of the level."
     },
     "Level %@" : {
-      "comment" : "The level of a spell, capitalized. The argument is the formatted number of the level."
+      "comment" : "The level of a spell, capitalized, or the heading of a level of a dungeon in an adventure. The argument is the formatted number of the level."
     },
     "level %@–%@" : {
       "comment" : "Range of levels of the characters that a trap or hazard is a threat to, as in 2014 books. The arguments are the lowest and the highest.",
@@ -1184,6 +1223,12 @@
     },
     "Pact of the %@" : {
       "comment" : "A prerequisite of a warlock having made a pact. The argument is the name of the pact, such as Blade."
+    },
+    "Part" : {
+      "comment" : "Heading of a part of a book or adventure, when it has no number."
+    },
+    "Part %@" : {
+      "comment" : "Heading of a part of a book or adventure. The argument is its number."
     },
     "PB" : {
       "comment" : "Abbreviation of Proficiency Bonus, shown in a dice notation that adds the Proficiency Bonus of whoever rolls it."
@@ -1292,11 +1337,23 @@
     "S" : {
       "comment" : "Abbreviation of the somatic component of a spell."
     },
+    "Sec." : {
+      "comment" : "Abbreviation of the heading of a section of a book or adventure, when it has no number."
+    },
+    "Sec. %@" : {
+      "comment" : "Abbreviated heading of a section of a book or adventure. The argument is its number."
+    },
     "Second Failure:" : {
       "comment" : "Label for the effect of failing a saving throw for the second time, from {@actSaveFail 2} markup."
     },
     "Secret language" : {
       "comment" : "The type of a language that is taught only to members of a group, displayed beneath the name of the language."
+    },
+    "Section" : {
+      "comment" : "Heading of a section of a book or adventure, when it has no number."
+    },
+    "Section %@" : {
+      "comment" : "Heading of a section of a book or adventure. The argument is its number."
     },
     "Self" : {
       "comment" : "Range of an effect that originates from its caster."
