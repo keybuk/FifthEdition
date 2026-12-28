@@ -84,6 +84,7 @@ struct DataTests {
         Objects.self,
         OptionalFeatures.self,
         Psionics.self,
+        Recipes.self,
         Rewards.self,
         Rules.self,
         Senses.self,
@@ -106,6 +107,7 @@ struct DataTests {
         Items.self,
         MagicVariants.self,
         Psionics.self,
+        Recipes.self,
         Rewards.self,
         Spells.self,
         Taxonomy.self,
@@ -1107,6 +1109,25 @@ struct DataTests {
             in: "psionic",
             at: directory.appending(path: Psionics.jsonPath),
             for: Psionic.CodingKeys.self,
+        )
+        #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode recipes`() throws {
+        let directory = try #require(Self.directory)
+        let url = directory.appending(path: Recipes.jsonPath)
+        let recipes = try Self.decode(Recipes.self, at: url)
+        #expect(!recipes.recipes.isEmpty)
+    }
+
+    @Test
+    func `Recipe keys are all known`() throws {
+        let directory = try #require(Self.directory)
+        let unknownKeys = try Self.unknownKeys(
+            in: "recipe",
+            at: directory.appending(path: Recipes.jsonPath),
+            for: Recipe.CodingKeys.self,
         )
         #expect(unknownKeys == [])
     }

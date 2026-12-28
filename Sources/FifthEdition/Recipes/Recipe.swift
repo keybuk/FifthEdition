@@ -9,6 +9,10 @@ import MemberwiseInit
 import RawRepresentableOptions
 
 /// Recipe for a dish or a drink, for adventurers who have been to the shops.
+///
+/// ## Parsing
+/// The collection of recipes in the 5etools data is obtained by parsing ``Recipes`` and iterating the
+/// ``Recipes/recipes`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Recipe: Equatable, Hashable, Sendable {
     // MARK: Name
@@ -47,6 +51,12 @@ public struct Recipe: Equatable, Hashable, Sendable {
 
     /// Where the recipe is reprinted.
     public var reprintedAs: Set<Reprint> = []
+
+    /// Recipe that this is a copy of.
+    ///
+    /// Set when the recipe is decoded as a ``Copy`` of its parent. It isn't encoded, because every property that was
+    /// taken from the parent is.
+    public var copyOf: UID?
 
     // MARK: Stats
 

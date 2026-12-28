@@ -6,7 +6,7 @@
 //
 
 extension Recipe: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case alias
         case source
@@ -28,7 +28,7 @@ extension Recipe: Codable {
         case dishTypes
         case hasFluff
         case hasFluffImages
-        // TODO: _copy.
+        case copy = "_copy"
     }
 
     /// Keys of the times that lie between two others.
@@ -38,6 +38,16 @@ extension Recipe: Codable {
     }
 
     public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, startingFrom: nil)
+    }
+
+    /// Decodes what a recipe writes for itself.
+    /// - Parameters:
+    ///   - decoder: Decoder for the recipe.
+    ///   - parent: Recipe that a copy starts from, or `nil` when the recipe is not a copy. The copy takes the
+    ///     ingredients and instructions, which every recipe must have, from it.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom parent: Self?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
@@ -60,9 +70,13 @@ extension Recipe: Codable {
         }
         serves = try container.decodeIfPresent(Servings.self, forKey: .serves)
         makes = try container.decodeIfPresent(Entry.self, forKey: .makes)
-        ingredients = try container.decode([Entry].self, forKey: .ingredients)
+        ingredients = try container.decodeIfPresent([Entry].self, forKey: .ingredients)
+            ?? parent?.ingredients
+            ?? container.decode([Entry].self, forKey: .ingredients)
         equipment = try container.decodeIfPresent([Entry].self, forKey: .equipment) ?? []
-        instructions = try container.decode([Entry].self, forKey: .instructions)
+        instructions = try container.decodeIfPresent([Entry].self, forKey: .instructions)
+            ?? parent?.instructions
+            ?? container.decode([Entry].self, forKey: .instructions)
         cooksNotes = try container.decodeIfPresent([Entry].self, forKey: .cooksNotes) ?? []
         type = try container.decodeIfPresent(String.self, forKey: .type)
         diet = try container.decodeIfPresent(Diet.self, forKey: .diet, configuration: .tag)
