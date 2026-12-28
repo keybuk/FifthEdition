@@ -1,0 +1,72 @@
+//
+//  Recipes.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/27/26.
+//
+
+import MemberwiseInit
+
+/// Recipes for the dishes and drinks of the D&D worlds.
+///
+/// Each is parsed as a ``Recipe`` and available through the ``recipes`` property.
+///
+/// ## Parsing
+/// The collection of recipes in the 5etools data can be obtained by parsing the file at ``location``. See
+/// <doc:Parsing> for how to load every container in the same way.
+///
+/// ```swift
+/// let decoder = JSONDecoder()
+///
+/// if case let .shared(path) = Recipes.location {
+///     let recipesData = try Data(contentsOf: sourceURL.appending(path: path))
+///     let recipes = try decoder.decode(
+///         Recipes.self,
+///         from: recipesData,
+///         configuration: Recipes.emptyConfiguration,
+///     )
+///
+///     // ...
+/// }
+/// ```
+///
+/// ## Copies
+/// A recipe may be a ``Copy`` of another, its parent. Decoding with a ``CopyDecodingConfiguration`` resolves every
+/// copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. Nothing in
+/// the 5etools data is a copy, so an empty configuration is enough. Decoding without one leaves out any copy whose
+/// parent is not in the file. See <doc:Parsing#Resolving-Copies> for more.
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct Recipes: Encodable, Equatable, Hashable, Sendable {
+    /// Relative path of the data file within the 5etools source archive.
+    public static let jsonPath: String = "data/recipes.json"
+
+    /// Collection of recipes.
+    public var recipes: [Recipe]
+
+    /// Metadata.
+    public var meta: Meta?
+}
+
+extension Recipes: ContentContainer {
+    /// Collections of content in the container.
+    public static let collections: [ContentCollection<Self>] = [
+        .init(\.recipes),
+    ]
+
+    /// Where the data files of the container are found.
+    public static let location: ContentLocation = .shared(path: jsonPath)
+}
+
+extension Recipes: CopyableContentContainer {
+    /// Configuration that holds no parents or templates.
+    public static let emptyConfiguration = CopyDecodingConfiguration<Recipe>()
+
+    /// Adds the content of the container, including versions, to the parents that a configuration holds.
+    ///
+    /// The configuration keeps any parent that it already holds with the same identity.
+    ///
+    /// - Parameter configuration: Configuration to add to.
+    public func addParents(to configuration: inout CopyDecodingConfiguration<Recipe>) {
+        configuration.addParents(recipes)
+    }
+}
