@@ -233,7 +233,7 @@ struct SpeciesCodableTests {
                 age: .init(mature: 100, maximum: 750),
                 heightAndWeight: .init(
                     baseHeight: 54,
-                    heightModifier: .dice(.d10, count: 2),
+                    heightModifier: 2 * .d10,
                     baseWeight: 90,
                     weightModifier: .dice(.d4),
                 ),
@@ -287,7 +287,7 @@ struct SpeciesHeightAndWeightCodableTests {
                 "baseWeight": 35
             }
             """,
-            value: Species.HeightAndWeight(baseHeight: 35, heightModifier: .dice(.d4, count: 2), baseWeight: 35),
+            value: Species.HeightAndWeight(baseHeight: 35, heightModifier: 2 * .d4, baseWeight: 35),
         )
     }
 }

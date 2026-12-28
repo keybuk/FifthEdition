@@ -29,7 +29,7 @@ extension MarkupRoll {
         case let .leveledDamage(dice), let .leveledDice(dice): dice.increment
 
         // {@chance 25}
-        case .chance: Dice(.d100)
+        case .chance: .dice(.d100)
 
         default: nil
         }

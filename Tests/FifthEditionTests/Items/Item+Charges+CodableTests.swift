@@ -20,7 +20,7 @@ struct ItemChargesCodableTests {
                 "rechargeAmount": "{@dice 1d6 + 1}"
             }
             """,
-            value: Item.Charges(maximum: 7, recharge: .dawn, rechargeAmount: .dice(.d6) + 1),
+            value: Item.Charges(maximum: 7, recharge: .dawn, rechargeAmount: .d6 + 1),
         )
     }
 
@@ -32,7 +32,7 @@ struct ItemChargesCodableTests {
                 "charges": "{@dice 1d4 - 1}"
             }
             """,
-            value: Item.Charges(maximum: .dice(.d4) - 1),
+            value: Item.Charges(maximum: .d4 - 1),
         )
     }
 

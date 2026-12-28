@@ -15,14 +15,14 @@ import SwiftUI
 /// value, as does the button beside the value, which rolls the dice.
 ///
 /// ```swift
-/// DiceView(.dice(.d6, count: 2) + 3)
+/// DiceView(2 * .d6 + 3)
 /// ```
 ///
 /// The value is usually just read from the view. To use it elsewhere, give an action to perform when the dice are
 /// rolled or the slider changes the value:
 ///
 /// ```swift
-/// DiceView(.dice(.d6, count: 2) + 3) { value in
+/// DiceView(2 * .d6 + 3) { value in
 ///     damage = value
 /// }
 /// ```
@@ -31,7 +31,7 @@ import SwiftUI
 /// average of their dice:
 ///
 /// ```swift
-/// DiceView(.dice(.d8, count: 2) + 2, value: 15) { value in
+/// DiceView(2 * .d8 + 2, value: 15) { value in
 ///     hitPoints = value
 /// }
 /// ```
@@ -124,7 +124,7 @@ public struct DiceView: View {
 }
 
 #Preview {
-    DiceView(.dice(.d6, count: 2) + 3)
+    DiceView(2 * .d6 + 3)
         .padding()
 }
 
@@ -137,7 +137,7 @@ public struct DiceView: View {
     @Previewable @State var damage: Int?
 
     VStack {
-        DiceView(.dice(.d6, count: 2) + 3) { damage = $0 }
+        DiceView(2 * .d6 + 3) { damage = $0 }
 
         if let damage {
             Text(verbatim: "\(damage) Fire damage")
@@ -149,7 +149,7 @@ public struct DiceView: View {
 #Preview("Hit Points") {
     @Previewable @State var tapped: MarkupRoll?
 
-    let hitPoints = HitPoints.hp(.dice(.d8, count: 2) + 2, given: 15)
+    let hitPoints = HitPoints.hp(2 * .d8 + 2, given: 15)
 
     Text("\(hitPoints, style: .default)")
         .padding()

@@ -61,7 +61,7 @@ struct ItemCopyingTests {
             source: "HB",
             copyOf: "Doombringer|HB",
             classification: .init(type: Sourced(.meleeWeapon, source: "XPHB"), kinds: [.sword]),
-            damage: .init(roll: .dice(.d8, count: 2), type: .slashing),
+            damage: .init(roll: 2 * .d8, type: .slashing),
             properties: .init(values: [Sourced(.evolvingItem, source: "AU"), Sourced(.twoHanded, source: "XPHB")]),
             charges: .init(maximum: 5, recharge: .dawn),
             bonuses: [.armorClass: 1, .weapons: 3],

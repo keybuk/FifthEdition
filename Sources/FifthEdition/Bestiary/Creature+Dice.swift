@@ -73,20 +73,20 @@ public extension Creature {
 
         // {@chance 50}
         case .chance:
-            return Dice(.d100)
+            return .dice(.d100)
 
         // {@coinflip}
         case .coinFlip:
-            return Dice(.d2)
+            return .dice(.d2)
 
         // {@recharge 5}
         case .recharge:
-            return Dice(.d6)
+            return .dice(.d6)
 
         // {@hitYourSpellAttack}
         case .spellAttack:
             // The attack is made with the modifiers of the caster that summoned the creature, not its own.
-            return Dice(.d20) + .variable(.spellcastingModifier) + .variable(.proficiencyBonus)
+            return .d20 + .variable(.spellcastingModifier) + .variable(.proficiencyBonus)
         }
     }
 }

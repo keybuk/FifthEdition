@@ -189,7 +189,7 @@ struct CreatureCodableTests {
                 type: [.undead],
                 alignment: [.chaoticEvil],
                 armorClass: [.ac(20)],
-                hitPoints: .hp(.dice(.d8, count: 10) + 10),
+                hitPoints: .hp(10 * .d8 + 10),
                 speeds: Speeds(
                     [
                         .walk: [60],
@@ -385,7 +385,7 @@ struct CreatureCodableTests {
                 type: [.construct],
                 alignment: [.chaoticEvil],
                 armorClass: [.ac(15)],
-                hitPoints: .hp(.dice(.d6, count: 2) + 10),
+                hitPoints: .hp(2 * .d6 + 10),
                 speeds: [.walk: [0]],
                 languages: [.common],
                 summonedBySpell: "Animate Toaster|RD",

@@ -24,7 +24,7 @@ struct HitPointsCodableTests {
                 "average": 12
             }
             """,
-            value: HitPoints.hp(.dice(.d8, count: 2) + 3),
+            value: HitPoints.hp(2 * .d8 + 3),
         )
     }
 
@@ -37,7 +37,7 @@ struct HitPointsCodableTests {
                 "average": 14
             }
             """,
-            value: HitPoints.hp(.dice(.d8, count: 2) + 3, given: 14),
+            value: HitPoints.hp(2 * .d8 + 3, given: 14),
         )
     }
 
@@ -76,7 +76,7 @@ struct HitPointsCodableTests {
                 "isTemporary": true
             }
             """,
-            value: HitPoints.hp(.dice(.d8, count: 2) + 3, isTemporary: true),
+            value: HitPoints.hp(2 * .d8 + 3, isTemporary: true),
         )
     }
 
@@ -97,14 +97,14 @@ struct HitPointsCodableTests {
 struct HitPointsComparableTests {
     @Test
     func `hp(:_) compare by average`() {
-        #expect(HitPoints.hp(.dice(.d6, count: 4) + 10)
-            < HitPoints.hp(.dice(.d8, count: 4) + 10))
+        #expect(HitPoints.hp(4 * .d6 + 10)
+            < HitPoints.hp(4 * .d8 + 10))
     }
 
     @Test
     func `hp(:_) compare by average uses given`() {
-        #expect(HitPoints.hp(.dice(.d6, count: 4) + 10, given: 14)
-            < HitPoints.hp(.dice(.d6, count: 4) + 10))
+        #expect(HitPoints.hp(4 * .d6 + 10, given: 14)
+            < HitPoints.hp(4 * .d6 + 10))
     }
 
     @Test
@@ -114,26 +114,26 @@ struct HitPointsComparableTests {
 
     @Test
     func `hp(:_) compare to other(:_) by average`() {
-        #expect(HitPoints.hp(.dice(.d6, count: 4) + 10)
+        #expect(HitPoints.hp(4 * .d6 + 10)
             < HitPoints.other(25, formula: "coin toss"))
     }
 
     @Test
     func `hp(:_) compare to other(:_) by given average`() {
-        #expect(HitPoints.hp(.dice(.d6, count: 4) + 10, given: 14)
+        #expect(HitPoints.hp(4 * .d6 + 10, given: 14)
             < HitPoints.other(15, formula: "coin toss"))
     }
 
     @Test
     func `other(:_) compare to hp(:_) by average`() {
         #expect(HitPoints.other(20, formula: "coin toss") <
-            HitPoints.hp(.dice(.d6, count: 4) + 10))
+            HitPoints.hp(4 * .d6 + 10))
     }
 
     @Test
     func `other(:_) compare to hp(:_) by given average`() {
         #expect(HitPoints.other(10, formula: "coin toss") <
-            HitPoints.hp(.dice(.d6, count: 4) + 10, given: 14))
+            HitPoints.hp(4 * .d6 + 10, given: 14))
     }
 
     @Test
@@ -148,7 +148,7 @@ struct HitPointsComparableTests {
 
     @Test
     func `hp(:_) compares less than special(:_)`() {
-        #expect(HitPoints.hp(.dice(.d6, count: 4) + 10) < HitPoints.special("1"))
+        #expect(HitPoints.hp(4 * .d6 + 10) < HitPoints.special("1"))
     }
 
     @Test
@@ -158,18 +158,18 @@ struct HitPointsComparableTests {
 
     static let ordered: [HitPoints] = [
         .other(10, formula: "coin toss"),
-        .hp(.dice(.d6, count: 4) + 10, given: 14),
-        .hp(.dice(.d6, count: 4) + 10, given: 14, isTemporary: true),
+        .hp(4 * .d6 + 10, given: 14),
+        .hp(4 * .d6 + 10, given: 14, isTemporary: true),
         .other(14, formula: "coin toss"),
         .other(14, formula: "coin toss", isTemporary: true),
         .other(14, formula: "dice roll"),
         .fixed(14),
         .fixed(20),
-        .hp(.dice(.d6, count: 4) + 10),
-        .hp(.dice(.d8, count: 4) + 6),
+        .hp(4 * .d6 + 10),
+        .hp(4 * .d8 + 6),
         .other(24, formula: "coin toss"),
         .fixed(24),
-        .hp(.dice(.d8, count: 4) + 10),
+        .hp(4 * .d8 + 10),
         .special("a"),
         .special("a", isTemporary: true),
         .special("b"),
@@ -208,7 +208,7 @@ struct HitPointsFormatStyleTests {
 
     @Test
     func `hitPoints() formats notation and typical average`() throws {
-        let notation = Dice.dice(.d12, count: 19) + 133
+        let notation: Dice = 19 * .d12 + 133
         let hitPoints = HitPoints.hp(notation)
 
         let formatter = HitPoints.FormatStyle().locale(Self.locale)
@@ -226,7 +226,7 @@ struct HitPointsFormatStyleTests {
 
     @Test
     func `hitPoints() formats notation and given average`() throws {
-        let notation = Dice.dice(.d12, count: 19) + 133
+        let notation: Dice = 19 * .d12 + 133
         let hitPoints = HitPoints.hp(notation, given: 128)
 
         let formatter = HitPoints.FormatStyle().locale(Self.locale)
@@ -286,7 +286,7 @@ struct HitPointsInitTests {
     @Test
     func `init(stringLiteral:) sets hp when parseable`() {
         let hitPoints: HitPoints = "4d6 + 10"
-        #expect(hitPoints == .hp(.dice(.d6, count: 4) + 10))
+        #expect(hitPoints == .hp(4 * .d6 + 10 as Dice))
     }
 
     @Test
@@ -299,7 +299,7 @@ struct HitPointsInitTests {
 struct HitPointsIsTemporaryTests {
     @Test(arguments: [false, true])
     func `isTemporary returns hp value`(isTemporary: Bool) {
-        let hitPoints = HitPoints.hp(.dice(.d8, count: 2) + 3, isTemporary: isTemporary)
+        let hitPoints = HitPoints.hp(2 * .d8 + 3, isTemporary: isTemporary)
         #expect(hitPoints.isTemporary == isTemporary)
     }
 

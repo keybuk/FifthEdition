@@ -44,7 +44,7 @@ struct IndividualTreasureCodableTests {
                 page: 136,
                 challengeRatings: 0...4,
                 rows: [
-                    .init(rolls: 1...95, coins: [.copper: .dice(.d6, count: 4) * 100, .electrum: .dice(.d6) * 10]),
+                    .init(rolls: 1...95, coins: [.copper: 4 * .d6 * 100, .electrum: .dice(.d6) * 10]),
                     .init(rolls: 96...100, coins: [.platinum: .dice(.d6)]),
                 ],
             ),

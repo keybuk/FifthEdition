@@ -11,9 +11,9 @@ import Testing
 struct EntryTableRollsTests {
     @Test(arguments: [
         (.dice(.d100), "{@dice 1d100|d100}"),
-        (.dice(.d12) + .dice(.d8), "{@dice 1d12 + 1d8|d12 + d8}"),
-        (.dice(.d6, count: 2), "{@dice 2d6|2d6}"),
-        (.dice(.d6, count: 11), "{@dice 11d6|11d6}"),
+        (.d12 + .d8, "{@dice 1d12 + 1d8|d12 + d8}"),
+        (2 * .d6, "{@dice 2d6|2d6}"),
+        (11 * .d6, "{@dice 11d6|11d6}"),
         (nil, ""),
     ] as [(Dice?, String)])
     func `Label leaves out a count of one`(dice: Dice?, label: String) {

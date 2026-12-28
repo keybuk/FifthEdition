@@ -71,7 +71,7 @@ struct EncounterTableGroupPrintedTablesTests {
             tables: [
                 .init(
                     page: 7,
-                    dice: .dice(.d12) + .dice(.d8),
+                    dice: .d12 + .d8,
                     hasAttitudes: true,
                     rows: [
                         .init(rolls: 2...10, encounter: "Bombard*", attitude: "{@dice 1d12}"),
