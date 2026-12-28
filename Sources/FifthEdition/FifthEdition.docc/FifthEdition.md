@@ -25,6 +25,7 @@ Swift support for 5etools schema.
 - ``Items``
 - ``Languages``
 - ``LegendaryGroups``
+- ``LootTables``
 - ``MagicVariants``
 - ``NameTables``
 - ``Objects``
