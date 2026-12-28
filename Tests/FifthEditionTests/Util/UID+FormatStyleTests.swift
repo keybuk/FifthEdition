@@ -23,6 +23,20 @@ struct UIDFormatStyleTests {
         #expect(String(attributed.characters) == formatted)
         #expect(attributed.reference == .content(.action, name: "Shove Aside", source: "DMG"))
     }
+
+    @Test(arguments: [
+        (.capitalized, "Hall of Emissaries"),
+        (.unmarked, "hall of emissaries"),
+    ] as [(UID.FormatStyle.Case, String)])
+    func `uid() formats name in the case given`(case: UID.FormatStyle.Case, expected: String) {
+        let uid = UID("hall of emissaries", source: "HB")
+        let formatter: UID.FormatStyle = .uid(.bastionFacility, case: `case`).locale(Self.locale)
+        #expect(formatter.format(uid) == expected)
+
+        // The reference keeps the name of the identifier.
+        let attributed = formatter.attributed.format(uid)
+        #expect(attributed.reference == .content(.bastionFacility, name: "hall of emissaries", source: "HB"))
+    }
 }
 
 struct UIDListFormatStyleTests {
@@ -48,5 +62,11 @@ struct UIDListFormatStyleTests {
     func `uids() formats a single identifier as its name`() {
         let formatter: UID.ListFormatStyle<[UID]> = .uids(.action).locale(Self.locale)
         #expect(formatter.format(["Attack|PHB"]) == "Attack")
+    }
+
+    @Test
+    func `uids() formats identifiers in the case given`() {
+        let formatter: UID.ListFormatStyle<[UID]> = .uids(.bastionFacility, case: .capitalized).locale(Self.locale)
+        #expect(formatter.format(["lighthouse|au", "arcane study|xdmg"]) == "Lighthouse, Arcane Study")
     }
 }
