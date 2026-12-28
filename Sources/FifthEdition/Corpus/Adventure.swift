@@ -82,8 +82,8 @@ public struct Adventure: Equatable, Hashable, Sendable {
     /// - Note: For use in homebrew.
     public var alId: String?
 
-    /// Name of the storyline common to one or more adventures.
-    public var storyline: String
+    /// Storyline common to one or more adventures.
+    public var storyline: Storyline
 
     // MARK: Media
 

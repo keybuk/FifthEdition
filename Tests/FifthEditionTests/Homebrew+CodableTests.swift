@@ -98,7 +98,7 @@ struct HomebrewCodableTests {
                                               day: 2,
                                           ).date),
                                           level: .range(1...11),
-                                          storyline: "Sands of Doom",
+                                          storyline: .init(rawValue: "Sands of Doom"),
                                           contents: []),
                             ]),
         )
@@ -185,7 +185,7 @@ struct HomebrewCodableTests {
                                           group: .supplement,
                                           published: published,
                                           level: .range(1...11),
-                                          storyline: "Sands of Doom",
+                                          storyline: .init(rawValue: "Sands of Doom"),
                                           contents: [Contents("Introduction")],
                                           entries: [.section(.init(name: "Introduction", entries: ["Sand."]))]),
                             ],
