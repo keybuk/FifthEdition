@@ -103,6 +103,31 @@ for vehicles in try load(Vehicles.self) {
 }
 ```
 
+## Reading Books and Adventures
+
+``Books`` and ``Adventures`` hold information about each book and adventure, including its table of contents, but not
+its text. That is large, and in a file for each, so read it only when it is needed. Decode the file with the books
+already loaded as the configuration, and the result is a collection of the one book with its ``Book/entries``:
+
+```swift
+let books = try load(Books.self)[0]
+
+func text(of book: Book) throws -> Book? {
+    let url = sourceURL.appending(path: Books.entriesPath(for: book))
+    return try decoder.decode(Books.self, from: Data(contentsOf: url), configuration: books).books.first
+}
+```
+
+There is an entry for each item of the table of contents, in the same order:
+
+```swift
+for (contents, entry) in zip(book.contents, book.entries) {
+    // Show the entry as a chapter named contents.name.
+}
+```
+
+Adventures work in the same way, with ``Adventures/entriesPath(for:)`` and ``Adventure/entries``.
+
 ## Resolving Copies
 
 The books often describe content by how it differs from something else, and so does the data. Content like this is a

@@ -27,6 +27,25 @@ struct DataTests {
         URL(fileURLWithPath: $0, isDirectory: true)
     }
 
+    /// Adventures in the data.
+    ///
+    /// Empty when the data is not available; the test that decodes the adventures fails in that case.
+    static let adventures: [Adventure] = {
+        guard let directory,
+              let adventures = try? decode(Adventures.self, at: directory.appending(path: Adventures.jsonPath))
+        else { return [] }
+        return adventures.adventures
+    }()
+
+    /// Books in the data.
+    ///
+    /// Empty when the data is not available; the test that decodes the books fails in that case.
+    static let books: [Book] = {
+        guard let directory, let books = try? decode(Books.self, at: directory.appending(path: Books.jsonPath))
+        else { return [] }
+        return books.books
+    }()
+
     static let bestiaryIndexURL: URL? = directory?.appending(path: Bestiary.jsonIndexPath)
 
     /// Bestiary data files listed in the bestiary index, relative to the index.
@@ -317,6 +336,18 @@ struct DataTests {
         #expect(!adventures.adventures.isEmpty)
     }
 
+    @Test(arguments: DataTests.adventures)
+    func `Decode text of adventure`(adventure: Adventure) throws {
+        let directory = try #require(Self.directory)
+        let adventures = try JSONDecoder().decode(
+            Adventures.self,
+            from: Data(contentsOf: directory.appending(path: Adventures.entriesPath(for: adventure))),
+            configuration: [adventure],
+        )
+        #expect(adventures.adventures.map(\.id) == [adventure.id])
+        #expect(adventures.adventures.first?.entries.count == adventure.contents.count)
+    }
+
     @Test
     func `Adventure keys are all known`() throws {
         let directory = try #require(Self.directory)
@@ -357,6 +388,18 @@ struct DataTests {
         let url = directory.appending(path: Books.jsonPath)
         let books = try Self.decode(Books.self, at: url)
         #expect(!books.books.isEmpty)
+    }
+
+    @Test(arguments: DataTests.books)
+    func `Decode text of book`(book: Book) throws {
+        let directory = try #require(Self.directory)
+        let books = try JSONDecoder().decode(
+            Books.self,
+            from: Data(contentsOf: directory.appending(path: Books.entriesPath(for: book))),
+            configuration: [book],
+        )
+        #expect(books.books.map(\.id) == [book.id])
+        #expect(books.books.first?.entries.count == book.contents.count)
     }
 
     @Test

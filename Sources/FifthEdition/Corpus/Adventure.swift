@@ -12,7 +12,8 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of published adventure information in the 5etools data is obtained by parsing ``Adventures`` and
-/// iterating the ``Adventures/adventures`` collection.
+/// iterating the ``Adventures/adventures`` collection. The text of an adventure is parsed from a file of its own, and
+/// is in ``entries``.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Adventure: Equatable, Hashable, Sendable {
     // MARK: Name
@@ -98,6 +99,14 @@ public struct Adventure: Equatable, Hashable, Sendable {
 
     /// Table of contents.
     public var contents: [Contents] = []
+
+    // MARK: Entry
+
+    /// Text of the adventure, with an entry for each item in ``contents``.
+    ///
+    /// The text of each adventure is in a file of its own, so this is empty until that is read, see
+    /// <doc:Parsing#Reading-Books-and-Adventures>. It is encoded by ``Adventures``, and not with the adventure.
+    public var entries: [Entry] = []
 }
 
 extension Adventure: DecodableContent {
