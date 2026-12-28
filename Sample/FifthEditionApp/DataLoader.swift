@@ -35,6 +35,7 @@ struct DataLoader {
     /// Containers whose content may be copies of that in other files, and that need no templates.
     private static let copyableContainers: [any CopyableContentContainer.Type] = [
         Backgrounds.self,
+        CultsAndBoons.self,
         Deities.self,
         Feats.self,
         Items.self,

@@ -36,6 +36,8 @@ struct ContentBrowser: View {
         .traps,
         .hazards,
         .deities,
+        .cults,
+        .boons,
         .actions,
         .rules,
         .languages,
@@ -110,6 +112,8 @@ struct ContentBrowser: View {
             ContentList(groups: library.actions, selection: $navigation.selection[.actions]) { ContentRow($0) }
         case .content(.backgrounds):
             ContentList(groups: library.backgrounds, selection: $navigation.selection[.backgrounds]) { ContentRow($0) }
+        case .content(.boons):
+            ContentList(groups: library.boons, selection: $navigation.selection[.boons]) { ContentRow($0) }
         case .content(.characterOptions):
             ContentList(groups: library.characterOptions, selection: $navigation.selection[.characterOptions]) {
                 ContentRow($0)
@@ -118,6 +122,8 @@ struct ContentBrowser: View {
             ContentList(groups: library.conditions, selection: $navigation.selection[.conditions]) { ContentRow($0) }
         case .content(.creatures):
             ContentList(groups: library.creatures, selection: $navigation.selection[.creatures]) { CreatureRow($0) }
+        case .content(.cults):
+            ContentList(groups: library.cults, selection: $navigation.selection[.cults]) { ContentRow($0) }
         case .content(.deities):
             ContentList(groups: library.deities, selection: $navigation.selection[.deities]) { ContentRow($0) }
         case .content(.diseases):
@@ -229,6 +235,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.backgrounds, selection: location?.identity) {
                 BackgroundDetail(background: $0)
             }
+        case .boons:
+            ContentDetail(groups: library.boons, selection: location?.identity) { BoonDetail(boon: $0) }
         case .characterOptions:
             ContentDetail(groups: library.characterOptions, selection: location?.identity) {
                 CharacterOptionDetail(option: $0)
@@ -237,6 +245,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.conditions, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .creatures:
             ContentDetail(groups: library.creatures, selection: location?.identity) { CreatureDetail(creature: $0) }
+        case .cults:
+            ContentDetail(groups: library.cults, selection: location?.identity) { CultDetail(cult: $0) }
         case .deities:
             ContentDetail(groups: library.deities, selection: location?.identity) { DeityDetail(deity: $0) }
         case .diseases:
