@@ -18,7 +18,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/books.json`: 1.2.21
  * `schema-template/charcreationoptions.json`: 1.3.1
  * `schema-template/conditionsdiseases.json`: 1.2.13
- * `schema-template/corpus-shared.json`: 1.0.3
+ * `schema-template/corpus-shared.json`: 1.0.4
  * `schema-template/cultsboons.json`: 1.4.0
  * `schema-template/decks.json`: 1.1.0
  * `schema-template/deities.json`: 1.2.14

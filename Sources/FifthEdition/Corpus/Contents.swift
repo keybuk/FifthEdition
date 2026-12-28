@@ -63,6 +63,9 @@ extension Header: ExpressibleByStringLiteral {
 public extension Header {
     /// Stat block that a heading in the table of contents is of.
     enum Statblock: Equatable, Hashable, Sendable {
+        /// Stat block of the content referred to, such as a creature or subclass.
+        case content(MarkupReference)
+
         /// Stat block of content of any kind that has the text of the heading as its name.
         ///
         /// The source is that of the content, or `nil` when it has the source of the book or adventure.
