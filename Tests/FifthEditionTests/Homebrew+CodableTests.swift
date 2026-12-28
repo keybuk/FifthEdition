@@ -800,6 +800,64 @@ struct HomebrewCodableTests {
             ),
         )
     }
+
+    @Test
+    func `Homebrew with decks and cards`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "deck": [
+                    {
+                        "name": "Deck of Dunes",
+                        "source": "SandsOfDoom",
+                        "cards": [
+                            "Mirage|Deck of Dunes|SandsOfDoom"
+                        ]
+                    }
+                ],
+                "card": [
+                    {
+                        "name": "Mirage",
+                        "source": "SandsOfDoom",
+                        "set": "Deck of Dunes"
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                decks: [
+                    Deck(name: "Deck of Dunes", source: "SandsOfDoom", cards: ["Mirage|Deck of Dunes|SandsOfDoom"]),
+                ],
+                cards: [
+                    Card(name: "Mirage", source: "SandsOfDoom", set: "Deck of Dunes"),
+                ],
+            ),
+        )
+    }
 }
 
 struct HomebrewMetaCodableTests {

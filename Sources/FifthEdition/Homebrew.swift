@@ -102,6 +102,12 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of rules for senses.
     public var senses: [Sense.Rules] = []
 
+    /// List of decks.
+    public var decks: [Deck] = []
+
+    /// List of cards.
+    public var cards: [Card] = []
+
     /// List of bastion facilities.
     public var facilities: [BastionFacility] = []
 }

@@ -32,6 +32,9 @@ public extension Homebrew {
         /// Rewards that may be copied, by their identifiers.
         public var rewards: CopyDecodingConfiguration<Reward> = .init()
 
+        /// Decks and cards that may be copied, by their identifiers.
+        public var decks: Decks.DecodingConfiguration = .init()
+
         /// Bastion facilities that may be copied, by their identifiers.
         public var facilities: CopyDecodingConfiguration<BastionFacility> = .init()
     }
