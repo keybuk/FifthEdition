@@ -37,6 +37,8 @@ struct EntryImage: View {
             VStack(spacing: 4) {
                 if let entryImage {
                     picture(entryImage(image))
+                        // Pictures side by side in a gallery are level with each other.
+                        .alignmentGuide(.pictureBottom) { $0[.bottom] }
                 }
 
                 if let title = image.title {
