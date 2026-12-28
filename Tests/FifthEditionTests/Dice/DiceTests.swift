@@ -43,33 +43,46 @@ struct DiceCodableTests {
 
 struct DiceComparableTests {
     static let ordered: [Dice] = [
+        // Averages of -3.5, and 0.
+        .dice(.d6, count: -1),
         0,
+
+        // Averages of 1, and 1.25.
         .dice(.d1),
         1,
+        10 / (.dice(.d4) - 2),
+
+        // Averages of 2.5, and 3.5.
         .dice(.d4),
-        .dice(.d4) + .dice(.d4),
-        .dice(.d4) + 4,
-        .dice(.d4) + 5,
-        4,
-        .dice(.d3, count: 2),
         .dice(.d6),
-        .dice(.d6) + 1,
         .dice(.d6) * 1,
         .dice(.d6) / 1,
-        .dice(.d4, count: 2),
+
+        // Averages of 4, 4.5, and 5.
+        .dice(.d3, count: 2),
+        4,
         .dice(.d8),
+        .dice(.d6) + 1,
+        .dice(.d4, count: 2),
+        .dice(.d4) + .dice(.d4),
+
+        // Averages of 6.5, 7, 7.175, 7.5, and 8.
+        .dice(.d4) + 4,
         .dice(.d6, count: 2),
         .dice(.d6) * 2,
+        .dice(.d20, count: 2, selection: .dropHighest(1)),
+        .dice(.d20, count: 2, selection: .keepLowest(1)),
+        .dice(.d4) + 5,
         .dice(.d6) * 2 + 1,
+
+        // Averages of 10, 10.5, and 13.825.
         .dice(.d4) * 4,
         .dice(.d20),
         .dice(.d20, selection: .keepHighest(1)),
-        .dice(.d20, count: 2, selection: .dropHighest(1)),
-        .dice(.d20, count: 2, selection: .keepLowest(1)),
-        .dice(.d20, count: 2, selection: .dropLowest(1)),
-        .dice(.d20, count: 2, selection: .keepHighest(1)),
         .function(.ceiling, .dice(.d20)),
         .function(.floor, .dice(.d20)),
+        .dice(.d20, count: 2, selection: .dropLowest(1)),
+        .dice(.d20, count: 2, selection: .keepHighest(1)),
     ]
 
     @Test(arguments: ordered)

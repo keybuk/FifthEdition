@@ -226,7 +226,7 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
   to constants and properties shared by several functions or other types; a constant, or even a property, used by a
   single function may instead go immediately before that function.
 - Paired members live together (`init(string:)` and `var string` in one extension).
-- Helper types (such as `Dice.Term`) and complete sets of case tests (`isDice`, `isFixed`, …) go in their own
+- Helper types (such as `Dice.Precedence`) and complete sets of case tests (`isDice`, `isFixed`, …) go in their own
   extensions after the standard conformances.
 - Enum cases are alphabetical unless the order means something, such as precedence
   (`add, subtract, multiply, divide`); then say why.
@@ -379,8 +379,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   printing, it is a `Set`.
 - "Formatting first": hold whatever prints as one line in a type that formats directly, usually a `Set` of a Comparable
   enum in print order (`Spell.components`, `Speeds`). Fold keys that encode one value into one property.
-- `Comparable` orders must make sense to a reader, not just be total (dice compare each term by maximum value, then
-  modifiers). Never order by `description`. Every Comparable type gets the law tests (copy
+- `Comparable` orders must make sense to a reader, not just be total (dice compare by exact average, then by the
+  structure of the notation). Never order by `description`. Every Comparable type gets the law tests (copy
   `SusceptibleComparableTests`).
 - Ranges of amounts are `ClosedRange` (`.timed(0...10, .minute)` is "up to 10 minutes").
 - Equality and hashing of `UID` ignore case on purpose; any deliberate departure like that carries a comment saying so.
