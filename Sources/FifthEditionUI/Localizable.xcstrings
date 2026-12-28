@@ -731,6 +731,9 @@
     "Speed:" : {
       "comment" : "Title of the line that shows the speed of an object or a species."
     },
+    "Stat Block" : {
+      "comment" : "Accessibility label of an image before the name of a stat block in a table of contents."
+    },
     "Storyline:" : {
       "comment" : "Title of a line in the details of an adventure, with the storyline that it belongs to."
     },
