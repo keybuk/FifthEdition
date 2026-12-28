@@ -31,6 +31,7 @@ Swift support for 5etools schema.
 - ``Objects``
 - ``OptionalFeatures``
 - ``Psionics``
+- ``Rewards``
 - ``Rules``
 - ``Senses``
 - ``Skills``

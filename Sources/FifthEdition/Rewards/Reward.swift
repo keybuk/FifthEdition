@@ -11,6 +11,10 @@ import RawRepresentableOptions
 /// Supernatural reward for a character, such as a blessing from a god or a charm.
 ///
 /// Not all of them are welcome: curses, and creatures that move in and won't leave, are rewards too.
+///
+/// ## Parsing
+/// The collection of rewards in the 5etools data is obtained by parsing ``Rewards`` and iterating the
+/// ``Rewards/rewards`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Reward: Equatable, Hashable, Sendable {
     // MARK: Name
@@ -49,6 +53,12 @@ public struct Reward: Equatable, Hashable, Sendable {
 
     /// Where the reward is reprinted.
     public var reprintedAs: Set<Reprint> = []
+
+    /// Reward that this is a copy of.
+    ///
+    /// Set when the reward is decoded as a ``Copy`` of its parent. It isn't encoded, because every property that was
+    /// taken from the parent is.
+    public var copyOf: UID?
 
     // MARK: Stats
 
