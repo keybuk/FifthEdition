@@ -21,6 +21,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Boon.
     case boon(Boon)
 
+    /// Card of a deck.
+    case card(Card)
+
     /// Character option.
     case characterOption(CharacterOption)
 
@@ -32,6 +35,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
 
     /// Cult.
     case cult(Cult)
+
+    /// Deck of cards.
+    case deck(Deck)
 
     /// Deity.
     case deity(Deity)

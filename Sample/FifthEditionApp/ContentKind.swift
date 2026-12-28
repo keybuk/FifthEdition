@@ -19,6 +19,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Boons.
     case boons
 
+    /// Cards.
+    case cards
+
     /// Character options.
     case characterOptions
 
@@ -30,6 +33,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
 
     /// Cults.
     case cults
+
+    /// Decks of cards.
+    case decks
 
     /// Deities.
     case deities

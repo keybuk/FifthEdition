@@ -28,6 +28,9 @@ final class Library {
     /// Boons, grouped by source.
     private(set) var boons: [SourceGroup<Boon>] = []
 
+    /// Cards, grouped by source.
+    private(set) var cards: [SourceGroup<Card>] = []
+
     /// Character options, grouped by source.
     private(set) var characterOptions: [SourceGroup<CharacterOption>] = []
 
@@ -39,6 +42,9 @@ final class Library {
 
     /// Cults, grouped by source.
     private(set) var cults: [SourceGroup<Cult>] = []
+
+    /// Decks of cards, grouped by source.
+    private(set) var decks: [SourceGroup<Deck>] = []
 
     /// Deities, grouped by source.
     private(set) var deities: [SourceGroup<Deity>] = []
@@ -127,10 +133,12 @@ final class Library {
             && backgrounds.isEmpty
             && bastionFacilities.isEmpty
             && boons.isEmpty
+            && cards.isEmpty
             && characterOptions.isEmpty
             && conditions.isEmpty
             && creatures.isEmpty
             && cults.isEmpty
+            && decks.isEmpty
             && deities.isEmpty
             && diseases.isEmpty
             && encounterTables.isEmpty
@@ -166,10 +174,12 @@ final class Library {
             backgrounds.map(\.source),
             bastionFacilities.map(\.source),
             boons.map(\.source),
+            cards.map(\.source),
             characterOptions.map(\.source),
             conditions.map(\.source),
             creatures.map(\.source),
             cults.map(\.source),
+            decks.map(\.source),
             deities.map(\.source),
             diseases.map(\.source),
             encounterTables.map(\.source),
@@ -215,6 +225,13 @@ final class Library {
     /// - Returns: `nil` if the content hasn't been read, or is of a kind that the app doesn't display.
     func content(for reference: MarkupReference) -> ReferencedContent? {
         switch reference {
+        // {@card Sun|Deck of Many Things|DMG}
+        case let .card(name, set, source):
+            let identifier = Card.Identifier(name, set: set ?? "none", source: source ?? "DMG")
+            guard let card = cards.lazy.flatMap(\.contents).first(where: { $0.identifier == identifier })
+            else { return nil }
+            return .card(card)
+
         // {@creature aboleth|XMM}
         case let .content(entity, name, source):
             return content(of: entity, named: name, source: source)
@@ -276,6 +293,12 @@ final class Library {
             guard let cult = cults.lazy.flatMap(\.contents).first(named: name, source: source ?? "MTF")
             else { return nil }
             return .cult(cult)
+
+        // {@deck deck of many things|DMG}
+        case .deck:
+            guard let deck = decks.lazy.flatMap(\.contents).first(named: name, source: source ?? "DMG")
+            else { return nil }
+            return .deck(deck)
 
         // {@disease cackle fever|XDMG}
         case .disease:
@@ -446,10 +469,12 @@ final class Library {
             backgrounds.searchResults(for: searchText, kind: .backgrounds),
             bastionFacilities.searchResults(for: searchText, kind: .bastionFacilities),
             boons.searchResults(for: searchText, kind: .boons),
+            cards.searchResults(for: searchText, kind: .cards),
             characterOptions.searchResults(for: searchText, kind: .characterOptions),
             conditions.searchResults(for: searchText, kind: .conditions),
             creatures.searchResults(for: searchText, kind: .creatures),
             cults.searchResults(for: searchText, kind: .cults),
+            decks.searchResults(for: searchText, kind: .decks),
             deities.searchResults(for: searchText, kind: .deities),
             diseases.searchResults(for: searchText, kind: .diseases),
             encounterTables.searchResults(for: searchText, kind: .encounterTables),
@@ -505,10 +530,12 @@ final class Library {
         async let backgrounds = loadedContent.groups(of: Background.self)
         async let bastionFacilities = loadedContent.groups(of: BastionFacility.self)
         async let boons = loadedContent.groups(of: Boon.self)
+        async let cards = loadedContent.groups(of: Card.self)
         async let characterOptions = loadedContent.groups(of: CharacterOption.self)
         async let conditions = loadedContent.groups(of: Condition.Rules.self)
         async let creatures = loadedContent.groups(of: Creature.self)
         async let cults = loadedContent.groups(of: Cult.self)
+        async let decks = loadedContent.groups(of: Deck.self)
         async let deities = loadedContent.groups(of: Deity.self)
         async let diseases = loadedContent.groups(of: Disease.Rules.self)
         async let encounterTables = loadedContent.groups(of: EncounterTableGroup.self)
@@ -543,10 +570,12 @@ final class Library {
             baseItems,
             bastionFacilities,
             boons,
+            cards,
             characterOptions,
             conditions,
             creatures,
             cults,
+            decks,
             deities,
             diseases,
             encounterTables,
@@ -580,10 +609,12 @@ final class Library {
             self.baseItems,
             self.bastionFacilities,
             self.boons,
+            self.cards,
             self.characterOptions,
             self.conditions,
             self.creatures,
             self.cults,
+            self.decks,
             self.deities,
             self.diseases,
             self.encounterTables,
