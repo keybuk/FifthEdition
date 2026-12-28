@@ -105,6 +105,103 @@ struct HomebrewCodableTests {
     }
 
     @Test
+    func `Homebrew with the text of an adventure and a book`() throws {
+        let published = try #require(DateComponents(
+            calendar: Calendar(identifier: .iso8601),
+            year: 2022,
+            month: 5,
+            day: 2,
+        ).date)
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "adventure": [
+                    {
+                        "name": "Sands of Doom",
+                        "id": "SandsOfDoom",
+                        "source": "SandsOfDoom",
+                        "group": "supplement",
+                        "published": "2022-05-02",
+                        "storyline": "Sands of Doom",
+                        "contents": [{"name": "Introduction"}],
+                        "level": {
+                            "start": 1,
+                            "end": 11
+                        }
+                    }
+                ],
+                "adventureData": [
+                    {
+                        "id": "SandsOfDoom",
+                        "source": "SandsOfDoom",
+                        "data": [{"type": "section", "name": "Introduction", "entries": ["Sand."]}]
+                    }
+                ],
+                "book": [
+                    {
+                        "name": "Player's Guide",
+                        "id": "SandsOfDoomPG",
+                        "source": "SandsOfDoom",
+                        "group": "homebrew",
+                        "published": "2022-05-02",
+                        "contents": [{"name": "Characters"}]
+                    }
+                ],
+                "bookData": [
+                    {
+                        "id": "SandsOfDoomPG",
+                        "source": "SandsOfDoom",
+                        "data": [{"type": "section", "name": "Characters", "entries": ["More sand."]}]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(meta: .init(sources: [
+                                .init(source: "SandsOfDoom",
+                                      abbreviation: "SoD'24",
+                                      name: "Sands of Doom",
+                                      version: "1.0"),
+                            ],
+                            added: Date(timeIntervalSince1970: 1_763_070_112),
+                            lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                            edition: .one),
+                            adventures: [
+                                Adventure(name: "Sands of Doom",
+                                          id: "SandsOfDoom",
+                                          source: "SandsOfDoom",
+                                          group: .supplement,
+                                          published: published,
+                                          level: .range(1...11),
+                                          storyline: "Sands of Doom",
+                                          contents: [Contents("Introduction")],
+                                          entries: [.section(.init(name: "Introduction", entries: ["Sand."]))]),
+                            ],
+                            books: [
+                                Book(name: "Player's Guide",
+                                     id: "SandsOfDoomPG",
+                                     source: "SandsOfDoom",
+                                     group: .homebrew,
+                                     published: published,
+                                     contents: [Contents("Characters")],
+                                     entries: [.section(.init(name: "Characters", entries: ["More sand."]))]),
+                            ]),
+        )
+    }
+
+    @Test
     func `Homebrew with creature`() throws {
         try testCodable(
             json: """

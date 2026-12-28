@@ -79,7 +79,7 @@ public struct Book: Equatable, Hashable, Sendable {
     /// Text of the book, with an entry for each item in ``contents``.
     ///
     /// The text of each book is in a file of its own, so this is empty until that is read, see
-    /// <doc:Parsing#Reading-Books-and-Adventures>. It is encoded by ``Books``, and not with the book.
+    /// <doc:Parsing#Reading-Books-and-Adventures>. It is encoded by ``Books`` and ``Homebrew``, and not with the book.
     public var entries: [Entry] = []
 }
 
