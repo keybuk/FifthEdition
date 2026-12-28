@@ -7,7 +7,7 @@
 
 /// Something that can be rolled.
 public protocol Rollable {
-    /// Average roll, rounded towards zero.
+    /// Average roll, rounded down.
     var average: Int { get }
 
     /// Range of possible rolls.

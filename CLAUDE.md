@@ -411,8 +411,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
 - Don't use "Real" in names (`DataTests`). Environment variables start with `FIFTHEDITION_` and are named constants.
 - Domain helpers live on the domain type (`Ability.abbreviation`), not in the parser that uses them. Behaviour always
   true of a model type belongs on the model (`Creature.sortedTraits`, `Entry.Options.sortedEntries`), public and tested.
-- Rules details Scotty has decided: dice averages sum the exact averages of the dice terms, round toward zero, then add
-  modifiers (1d8+1d6 is 8); a fractional dice count rolls and averages as its whole part; creatures have challenge
+- Rules details Scotty has decided: a dice average is worked out exactly for the whole notation, then rounded down once
+  (1d8+1d6 is 8, -1d6 is -4); a fractional dice count rolls and averages as its whole part; creatures have challenge
   ratings, not levels.
 - `Dice` should represent anything in the books (and keep/drop for the app's own rolls); extend it rather than leaving
   text unparsed.
