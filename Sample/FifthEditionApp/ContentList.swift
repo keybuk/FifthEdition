@@ -103,7 +103,7 @@ private struct ListedSelection<ID: Hashable>: Equatable {
     let selection: ID?
 }
 
-extension ContentList where Content: PublishedContent, ID == UID {
+extension ContentList where Content: PublishedContent, ID == ContentIdentity {
     /// Creates a view of a list of content of one kind.
     /// - Parameters:
     ///   - groups: Content to list.
@@ -111,15 +111,15 @@ extension ContentList where Content: PublishedContent, ID == UID {
     ///   - row: Makes the view of content in the list.
     init(
         groups: [SourceGroup<Content>],
-        selection: Binding<UID?>,
+        selection: Binding<ContentIdentity?>,
         @ViewBuilder row: @escaping (Content) -> Row,
     ) {
-        self.init(groups: groups, id: \.uid, selection: selection, row: row)
+        self.init(groups: groups, id: \.identity, selection: selection, row: row)
     }
 }
 
 #Preview {
-    @Previewable @State var selection: UID?
+    @Previewable @State var selection: ContentIdentity?
 
     ContentList(groups: [
         SourceGroup(contents: [

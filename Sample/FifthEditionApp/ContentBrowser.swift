@@ -221,61 +221,63 @@ struct ContentBrowser: View {
 
         switch location?.kind {
         case .actions:
-            ContentDetail(groups: library.actions, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.actions, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .backgrounds:
-            ContentDetail(groups: library.backgrounds, selection: location?.uid) { BackgroundDetail(background: $0) }
+            ContentDetail(groups: library.backgrounds, selection: location?.identity) {
+                BackgroundDetail(background: $0)
+            }
         case .characterOptions:
-            ContentDetail(groups: library.characterOptions, selection: location?.uid) {
+            ContentDetail(groups: library.characterOptions, selection: location?.identity) {
                 CharacterOptionDetail(option: $0)
             }
         case .conditions:
-            ContentDetail(groups: library.conditions, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.conditions, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .creatures:
-            ContentDetail(groups: library.creatures, selection: location?.uid) { CreatureDetail(creature: $0) }
+            ContentDetail(groups: library.creatures, selection: location?.identity) { CreatureDetail(creature: $0) }
         case .diseases:
-            ContentDetail(groups: library.diseases, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.diseases, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .feats:
-            ContentDetail(groups: library.feats, selection: location?.uid) { FeatDetail(feat: $0) }
+            ContentDetail(groups: library.feats, selection: location?.identity) { FeatDetail(feat: $0) }
         case .hazards:
-            ContentDetail(groups: library.hazards, selection: location?.uid) { HazardDetail(hazard: $0) }
+            ContentDetail(groups: library.hazards, selection: location?.identity) { HazardDetail(hazard: $0) }
         case .itemMasteries:
-            ContentDetail(groups: library.itemMasteries, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.itemMasteries, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .itemProperties:
-            ContentDetail(groups: library.itemProperties, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.itemProperties, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .items:
-            ContentDetail(groups: library.items, selection: location?.uid) { ItemDetail(item: $0) }
+            ContentDetail(groups: library.items, selection: location?.identity) { ItemDetail(item: $0) }
         case .languages:
-            ContentDetail(groups: library.languages, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.languages, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .legendaryGroups:
-            ContentDetail(groups: library.legendaryGroups, selection: location?.uid) {
+            ContentDetail(groups: library.legendaryGroups, selection: location?.identity) {
                 LegendaryGroupDetail(legendaryGroup: $0)
             }
         case .objects:
-            ContentDetail(groups: library.objects, selection: location?.uid) { ObjectDetail(object: $0) }
+            ContentDetail(groups: library.objects, selection: location?.identity) { ObjectDetail(object: $0) }
         case .optionalFeatures:
-            ContentDetail(groups: library.optionalFeatures, selection: location?.uid) {
+            ContentDetail(groups: library.optionalFeatures, selection: location?.identity) {
                 OptionalFeatureDetail(feature: $0)
             }
         case .rules:
-            ContentDetail(groups: library.rules, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.rules, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .senses:
-            ContentDetail(groups: library.senses, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.senses, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .skills:
-            ContentDetail(groups: library.skills, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.skills, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .species:
-            ContentDetail(groups: library.species, selection: location?.uid) { SpeciesDetail(species: $0) }
+            ContentDetail(groups: library.species, selection: location?.identity) { SpeciesDetail(species: $0) }
         case .spells:
-            ContentDetail(groups: library.spells, selection: location?.uid) { SpellDetail(spell: $0) }
+            ContentDetail(groups: library.spells, selection: location?.identity) { SpellDetail(spell: $0) }
         case .statuses:
-            ContentDetail(groups: library.statuses, selection: location?.uid) { RulesDetail(RulesEntry($0)) }
+            ContentDetail(groups: library.statuses, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .tables:
-            ContentDetail(groups: library.tables, selection: location?.uid) { TableDetail(table: $0) }
+            ContentDetail(groups: library.tables, selection: location?.identity) { TableDetail(table: $0) }
         case .traps:
-            ContentDetail(groups: library.traps, selection: location?.uid) { TrapDetail(trap: $0) }
+            ContentDetail(groups: library.traps, selection: location?.identity) { TrapDetail(trap: $0) }
         case .vehicles:
-            ContentDetail(groups: library.vehicles, selection: location?.uid) { VehicleDetail(vehicle: $0) }
+            ContentDetail(groups: library.vehicles, selection: location?.identity) { VehicleDetail(vehicle: $0) }
         case .vehicleUpgrades:
-            ContentDetail(groups: library.vehicleUpgrades, selection: location?.uid) {
+            ContentDetail(groups: library.vehicleUpgrades, selection: location?.identity) {
                 VehicleUpgradeDetail(vehicleUpgrade: $0)
             }
         case nil:

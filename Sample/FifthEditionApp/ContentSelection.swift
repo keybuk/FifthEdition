@@ -5,12 +5,10 @@
 //  Created by Scott James Remnant on 12/23/26.
 //
 
-import FifthEdition
-
 /// What is selected in the sidebar, and in the list for each of its items.
 struct ContentSelection: Equatable, Hashable, Sendable {
     /// Identity of the content selected in the list for each kind.
-    private var contents: [ContentKind: UID] = [:]
+    private var contents: [ContentKind: ContentIdentity] = [:]
 
     /// Whether the search results are shown in place of the content of ``kind``.
     private(set) var isShowingSearchResults = false
@@ -26,8 +24,8 @@ struct ContentSelection: Equatable, Hashable, Sendable {
     /// Location of the content displayed, or `nil` when none is.
     var location: WindowLocation? {
         if isShowingSearchResults { return searchResult }
-        guard let kind, let uid = contents[kind] else { return nil }
-        return WindowLocation(kind: kind, uid: uid)
+        guard let kind, let identity = contents[kind] else { return nil }
+        return WindowLocation(kind: kind, identity: identity)
     }
 
     /// Item selected in the sidebar, or `nil` when none is.
@@ -51,7 +49,7 @@ struct ContentSelection: Equatable, Hashable, Sendable {
 
     /// Identity of the content selected in the list for a kind, or `nil` when none is.
     /// - Parameter kind: Kind of content listed.
-    subscript(kind: ContentKind) -> UID? {
+    subscript(kind: ContentKind) -> ContentIdentity? {
         get {
             contents[kind]
         }
@@ -63,7 +61,7 @@ struct ContentSelection: Equatable, Hashable, Sendable {
     /// Selects content in the list for its kind.
     /// - Parameter location: Location of the content.
     mutating func open(_ location: WindowLocation) {
-        contents[location.kind] = location.uid
+        contents[location.kind] = location.identity
         sidebarItem = .content(location.kind)
     }
 
