@@ -43,7 +43,7 @@ private struct ReferencePopoverModifier: ViewModifier {
             }
             .popover(item: $opened, attachmentAnchor: anchor) { content in
                 ScrollView {
-                    detail(for: content)
+                    button(opening: content)
                 }
                 // Without its own identity, content that replaces another starts where that was scrolled to.
                 .id(content)
@@ -58,57 +58,15 @@ private struct ReferencePopoverModifier: ViewModifier {
             }
     }
 
-    /// Returns the view of the content of a reference.
-    /// - Parameter content: Content to display.
-    /// - Returns: Button that opens the content in the window.
-    @ViewBuilder
-    private func detail(for content: ReferencedContent) -> some View {
-        switch content {
-        case let .action(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
-        case let .background(background): button(opening: content, label: BackgroundDetail(background: background))
-        case let .characterOption(option): button(opening: content, label: CharacterOptionDetail(option: option))
-        case let .condition(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
-        case let .creature(creature): button(opening: content, label: CreatureDetail(creature: creature))
-        case let .disease(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
-        case let .feat(feat): button(opening: content, label: FeatDetail(feat: feat))
-        case let .hazard(hazard): button(opening: content, label: HazardDetail(hazard: hazard))
-        case let .item(item): button(opening: content, label: ItemDetail(item: item))
-        case let .itemMastery(itemMastery): button(opening: content, label: RulesDetail(RulesEntry(itemMastery)))
-        case let .itemProperty(itemProperty): button(opening: content, label: RulesDetail(RulesEntry(itemProperty)))
-        case let .language(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
-        case let .legendaryGroup(legendaryGroup): button(
-                opening: content,
-                label: LegendaryGroupDetail(legendaryGroup: legendaryGroup),
-            )
-        case let .object(object): button(opening: content, label: ObjectDetail(object: object))
-        case let .optionalFeature(feature): button(opening: content, label: OptionalFeatureDetail(feature: feature))
-        case let .rule(rule): button(opening: content, label: RulesDetail(RulesEntry(rule)))
-        case let .sense(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
-        case let .skill(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
-        case let .species(species): button(opening: content, label: SpeciesDetail(species: species))
-        case let .spell(spell): button(opening: content, label: SpellDetail(spell: spell))
-        case let .status(rules): button(opening: content, label: RulesDetail(RulesEntry(rules)))
-        case let .table(table): button(opening: content, label: TableDetail(table: table))
-        case let .trap(trap): button(opening: content, label: TrapDetail(trap: trap))
-        case let .vehicle(vehicle): button(opening: content, label: VehicleDetail(vehicle: vehicle))
-        case let .vehicleUpgrade(upgrade): button(
-                opening: content,
-                label: VehicleUpgradeDetail(vehicleUpgrade: upgrade),
-            )
-        }
-    }
-
     /// Returns a button that closes the popover and opens its content in the window.
-    /// - Parameters:
-    ///   - content: Content to open.
-    ///   - label: View of the content.
+    /// - Parameter content: Content to open.
     /// - Returns: Button with the view of the content as its label.
-    private func button(opening content: ReferencedContent, label: some View) -> some View {
+    private func button(opening content: ReferencedContent) -> some View {
         Button {
             opened = nil
             navigation.open(content)
         } label: {
-            label
+            ReferencedContentDetail(content)
                 .textSelection(.disabled)
                 .popoverContent()
                 // Covers the links in the text, so that a tap anywhere is one on the button.
