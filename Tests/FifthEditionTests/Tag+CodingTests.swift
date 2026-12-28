@@ -369,6 +369,19 @@ struct PsionicTypeCodableTests {
     }
 }
 
+struct RecipeDietCodableTests {
+    @Test(arguments: Recipe.Diet.tags)
+    func `Tagged diets`(diet: Recipe.Diet, tag: String) throws {
+        try testCodable(
+            json: """
+            "\(tag)"
+            """,
+            value: diet,
+            configuration: .tag,
+        )
+    }
+}
+
 struct SpellAttackCodableTests {
     @Test(arguments: SpellAttack.tags)
     func `Tagged spell attacks`(spellAttack: SpellAttack, tag: String) throws {
