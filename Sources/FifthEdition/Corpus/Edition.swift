@@ -33,6 +33,12 @@ public protocol PublishedCorpus: DecodableContent {
     /// Date of publication.
     var published: Date { get set }
 
+    /// Cover image.
+    var cover: MediaHref? { get set }
+
+    /// Artist credited for the cover image.
+    var coverCredit: String? { get set }
+
     /// Table of contents.
     var contents: [Contents] { get set }
 
