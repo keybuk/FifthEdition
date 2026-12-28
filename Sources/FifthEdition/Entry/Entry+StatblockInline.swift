@@ -100,39 +100,45 @@ public extension Entry {
             /// Vehicle upgrade.
             case vehicleUpgrade(VehicleUpgrade)
 
+            /// Content itself, for what all kinds of content have, such as its name.
+            public var content: any PublishedContent {
+                switch self {
+                case let .action(value): value
+                case let .background(value): value
+                case let .boon(value): value
+                case let .characterOption(value): value
+                case let .condition(value): value
+                case let .creature(value): value
+                case let .cult(value): value
+                case let .deity(value): value
+                case let .disease(value): value
+                case let .feat(value): value
+                case let .hazard(value): value
+                case let .item(value): value
+                case let .language(value): value
+                case let .legendaryGroup(value): value
+                case let .object(value): value
+                case let .optionalFeature(value): value
+                case let .psionic(value): value
+                case let .recipe(value): value
+                case let .reward(value): value
+                case let .rule(value): value
+                case let .sense(value): value
+                case let .skill(value): value
+                case let .species(value): value
+                case let .spell(value): value
+                case let .status(value): value
+                case let .table(value): value
+                case let .trap(value): value
+                case let .vehicle(value): value
+                case let .vehicleUpgrade(value): value
+                }
+            }
+
             /// Kind of content.
             public var entity: Entity {
-                switch self {
-                case .action: .action
-                case .background: .background
-                case .boon: .boon
-                case .characterOption: .characterOption
-                case .condition: .condition
-                case .creature: .creature
-                case .cult: .cult
-                case .deity: .deity
-                case .disease: .disease
-                case .feat: .feat
-                case .hazard: .hazard
-                case .item: .item
-                case .language: .language
-                case .legendaryGroup: .legendaryGroup
-                case .object: .object
-                case .optionalFeature: .optionalFeature
-                case .psionic: .psionic
-                case .recipe: .recipe
-                case .reward: .reward
-                case .rule: .rule
-                case .sense: .sense
-                case .skill: .skill
-                case .species: .species
-                case .spell: .spell
-                case .status: .status
-                case .table: .table
-                case .trap: .trap
-                case .vehicle: .vehicle
-                case .vehicleUpgrade: .vehicleUpgrade
-                }
+                // Without the module, `type` is the property of `Entry`.
+                Swift.type(of: content).entity
             }
         }
 
