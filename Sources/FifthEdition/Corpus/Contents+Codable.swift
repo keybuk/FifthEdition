@@ -30,7 +30,9 @@ extension Contents: Codable {
 extension Header: Codable {
     enum CodingKeys: String, CodingKey {
         case header
+        case source
         case depth
+        case statblock
         case index
     }
 
@@ -43,17 +45,26 @@ extension Header: Codable {
             header = try container.decode(String.self, forKey: .header)
             depth = try container.decodeIfPresent(Int.self, forKey: .depth)
             index = try container.decodeIfPresent(Int.self, forKey: .index)
+
+            if try container.decodeIfPresent(Bool.self, forKey: .statblock) ?? false {
+                // {"header": "Dwarf (Duergar)", "source": "MTF", "statblock": true}
+                statblock = try .named(source: container.decodeIfPresent(String.self, forKey: .source))
+            }
         }
     }
 
     public func encode(to encoder: any Encoder) throws {
-        if depth == nil, index == nil {
+        if depth == nil, index == nil, statblock == nil {
             var container = encoder.singleValueContainer()
             try container.encode(header)
         } else {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(header, forKey: .header)
+            if case let .named(source) = statblock {
+                try container.encodeIfPresent(source, forKey: .source)
+            }
             try container.encodeIfPresent(depth, forKey: .depth)
+            try container.encodeIfPresent(statblock != nil ? true : nil, forKey: .statblock)
             try container.encodeIfPresent(index, forKey: .index)
         }
     }
