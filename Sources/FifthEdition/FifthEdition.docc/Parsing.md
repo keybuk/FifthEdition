@@ -126,7 +126,8 @@ for (contents, entry) in zip(book.contents, book.entries) {
 }
 ```
 
-Adventures work in the same way, with ``Adventures/entriesPath(for:)`` and ``Adventure/entries``.
+Adventures work in the same way, with ``Adventures/entriesPath(for:)`` and ``Adventure/entries``. ``Homebrew`` keeps
+the text in the same file, so its books and adventures already have their entries.
 
 ## Resolving Copies
 

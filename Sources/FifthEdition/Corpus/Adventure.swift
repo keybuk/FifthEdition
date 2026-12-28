@@ -105,7 +105,8 @@ public struct Adventure: Equatable, Hashable, Sendable {
     /// Text of the adventure, with an entry for each item in ``contents``.
     ///
     /// The text of each adventure is in a file of its own, so this is empty until that is read, see
-    /// <doc:Parsing#Reading-Books-and-Adventures>. It is encoded by ``Adventures``, and not with the adventure.
+    /// <doc:Parsing#Reading-Books-and-Adventures>. It is encoded by ``Adventures`` and ``Homebrew``, and not with the
+    /// adventure.
     public var entries: [Entry] = []
 }
 

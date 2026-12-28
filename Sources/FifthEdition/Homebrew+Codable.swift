@@ -14,12 +14,12 @@ extension Homebrew: Encodable {
         // TODO: $schema.
         // TODO: blocklist.
         case adventures = "adventure"
-        // TODO: adventureData.
+        case adventureEntries = "adventureData"
         case creatures = "monster"
         // TODO: monsterFluff.
         // TODO: legendaryGroup.
         case books = "book"
-        // TODO: bookData.
+        case bookEntries = "bookData"
         // TODO: class, classFluff, subclass, subclassFluff, classFeature, subclassFeature.
         case spells = "spell"
         // TODO: spellFluff.
@@ -65,8 +65,10 @@ extension Homebrew: Encodable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(meta, forKey: .meta)
         try container.encodeIfPresent(!adventures.isEmpty ? adventures : nil, forKey: .adventures)
+        try container.encodeText(of: adventures, forKey: .adventureEntries)
         try container.encodeIfPresent(!creatures.isEmpty ? creatures : nil, forKey: .creatures)
         try container.encodeIfPresent(!books.isEmpty ? books : nil, forKey: .books)
+        try container.encodeText(of: books, forKey: .bookEntries)
         try container.encodeIfPresent(!spells.isEmpty ? spells : nil, forKey: .spells)
         try container.encodeIfPresent(!actions.isEmpty ? actions : nil, forKey: .actions)
         try container.encodeIfPresent(!conditions.isEmpty ? conditions : nil, forKey: .conditions)
@@ -108,11 +110,17 @@ extension Homebrew: CopyDecodableContainer {
         // List everything that is missing at once, whatever kind it is.
         var unresolved = UnresolvedCopiesError()
         meta = try container.decode(Meta.self, forKey: .meta)
-        adventures = try container.decodeIfPresent([Adventure].self, forKey: .adventures) ?? []
+        adventures = try container.decodeText(
+            forKey: .adventureEntries,
+            of: container.decodeIfPresent([Adventure].self, forKey: .adventures) ?? [],
+        )
         let creatures = try container.decodeCreatures(forKey: .creatures, configuration: configuration?.creatures)
         self.creatures = creatures.creatures
         unresolved.formUnion(creatures.unresolved)
-        books = try container.decodeIfPresent([Book].self, forKey: .books) ?? []
+        books = try container.decodeText(
+            forKey: .bookEntries,
+            of: container.decodeIfPresent([Book].self, forKey: .books) ?? [],
+        )
         spells = try container.decodeCopies(
             Spell.self,
             forKey: .spells,
