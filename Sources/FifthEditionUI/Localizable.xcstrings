@@ -421,6 +421,9 @@
     "As a Mythic Encounter" : {
       "comment" : "The heading of how to run a creature as a mythic encounter, in its stat block."
     },
+    "Author:" : {
+      "comment" : "Title of a line in the details of a book or adventure, with the name of its author."
+    },
     "Bonus Actions" : {
       "comment" : "The heading of the bonus actions in a creature's stat block."
     },
@@ -602,6 +605,9 @@
     "Legendary Actions" : {
       "comment" : "The heading of the legendary actions in a creature's stat block."
     },
+    "Level:" : {
+      "comment" : "Title of a line in the details of an adventure, with the character levels that it is for, such as 1–5."
+    },
     "Level %lld Bastion Facility" : {
       "comment" : "Level of character that can have a facility of a bastion, displayed beneath the name of the facility. The argument is the level."
     },
@@ -665,6 +671,9 @@
     "Province:" : {
       "comment" : "Title of a line in the stats of a deity, with its province, what it has power over."
     },
+    "Published:" : {
+      "comment" : "Title of a line in the details of a book or adventure, with the date it was published."
+    },
     "Reactions" : {
       "comment" : "The heading of the reactions in a creature's stat block."
     },
@@ -721,6 +730,9 @@
     },
     "Speed:" : {
       "comment" : "Title of the line that shows the speed of an object or a species."
+    },
+    "Storyline:" : {
+      "comment" : "Title of a line in the details of an adventure, with the storyline that it belongs to."
     },
     "Symbol:" : {
       "comment" : "Title of a line in the stats of a deity, with its symbol, as a description."
