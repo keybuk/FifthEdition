@@ -620,6 +620,17 @@
         }
       }
     },
+    "%@: %@" : {
+      "comment" : "Name of an entry in the table of contents of a book or adventure, such as “Chapter 2: Races”. The first argument is its formatted type and number, and the second is its name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
     "%@. %@" : {
       "comment" : "A prerequisite followed by a note. The first argument is the formatted prerequisite. The second argument is the note.",
       "localizations" : {
