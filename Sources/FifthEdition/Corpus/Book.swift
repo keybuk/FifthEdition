@@ -12,7 +12,8 @@ import MemberwiseInit
 ///
 /// ## Parsing
 /// The collection of published source book information in the 5etools data is obtained by parsing ``Books`` and
-/// iterating the ``Books/books`` collection.
+/// iterating the ``Books/books`` collection. The text of a book is parsed from a file of its own, and is in
+/// ``entries``.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Book: Equatable, Hashable, Sendable {
     // MARK: Name
@@ -72,6 +73,14 @@ public struct Book: Equatable, Hashable, Sendable {
 
     /// Table of contents.
     public var contents: [Contents] = []
+
+    // MARK: Entry
+
+    /// Text of the book, with an entry for each item in ``contents``.
+    ///
+    /// The text of each book is in a file of its own, so this is empty until that is read, see
+    /// <doc:Parsing#Reading-Books-and-Adventures>. It is encoded by ``Books``, and not with the book.
+    public var entries: [Entry] = []
 }
 
 extension Book: DecodableContent {

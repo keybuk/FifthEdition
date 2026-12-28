@@ -25,14 +25,31 @@ import MemberwiseInit
 ///     // ...
 /// }
 /// ```
+///
+/// The text of each book is in a file of its own, at ``entriesPath(for:)``. Decode that file with the books already
+/// parsed as the configuration, for a collection of the one book with its ``Book/entries``:
+///
+/// ```swift
+/// let entriesURL = sourceURL.appending(path: Books.entriesPath(for: book))
+/// let entriesData = try Data(contentsOf: entriesURL)
+/// let booksWithEntries = try decoder.decode(Books.self, from: entriesData, configuration: books)
+/// ```
 @MemberwiseInit(.public)
-public struct Books: Codable, Equatable, Hashable, Sendable {
+public struct Books: Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/books.json"
 
     /// Collection of source books.
     @Init(label: "_")
     public var books: [Book] = []
+
+    /// Returns the relative path, within the 5etools source archive, of the data file with the text of a book.
+    /// - Parameter book: Book to find the text of.
+    /// - Returns: The path, whether or not there is such a file.
+    public static func entriesPath(for book: Book) -> String {
+        // Lowercasing of identifier not localized.
+        "data/book/book-\(book.id.lowercased()).json"
+    }
 }
 
 extension Books: ExpressibleByArrayLiteral {

@@ -25,14 +25,31 @@ import MemberwiseInit
 ///     // ...
 /// }
 /// ```
+///
+/// The text of each adventure is in a file of its own, at ``entriesPath(for:)``. Decode that file with the adventures
+/// already parsed as the configuration, for a collection of the one adventure with its ``Adventure/entries``:
+///
+/// ```swift
+/// let entriesURL = sourceURL.appending(path: Adventures.entriesPath(for: adventure))
+/// let entriesData = try Data(contentsOf: entriesURL)
+/// let adventuresWithEntries = try decoder.decode(Adventures.self, from: entriesData, configuration: adventures)
+/// ```
 @MemberwiseInit(.public)
-public struct Adventures: Codable, Equatable, Hashable, Sendable {
+public struct Adventures: Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/adventures.json"
 
     /// Collection of adventures.
     @Init(label: "_")
     public var adventures: [Adventure] = []
+
+    /// Returns the relative path, within the 5etools source archive, of the data file with the text of an adventure.
+    /// - Parameter adventure: Adventure to find the text of.
+    /// - Returns: The path, whether or not there is such a file.
+    public static func entriesPath(for adventure: Adventure) -> String {
+        // Lowercasing of identifier not localized.
+        "data/adventure/adventure-\(adventure.id.lowercased()).json"
+    }
 }
 
 extension Adventures: ExpressibleByArrayLiteral {

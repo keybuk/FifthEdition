@@ -25,10 +25,18 @@ public enum Edition: String, CaseIterable, Codable, Sendable {
     public static let one = Edition.modern
 }
 
-/// Common ``published`` property for source books and adventures.
-public protocol PublishedCorpus {
+/// Common properties of source books and adventures.
+public protocol PublishedCorpus: DecodableContent {
+    /// Unique identifier used to reference the book or adventure in links.
+    var id: String { get set }
+
     /// Date of publication.
     var published: Date { get set }
+
+    /// Text of the book or adventure, with an entry for each item in its table of contents.
+    ///
+    /// Empty when the text has not been read, see <doc:Parsing#Reading-Books-and-Adventures>.
+    var entries: [Entry] { get set }
 }
 
 extension Adventure: PublishedCorpus {}
