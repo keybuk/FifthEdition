@@ -8,7 +8,7 @@
 import FifthEdition
 import SwiftUI
 
-/// View displaying a list of content grouped by source.
+/// View displaying a list of content, usually grouped by source.
 ///
 /// Only the content of sources that the window's ``Navigation`` doesn't hide is listed.
 struct ContentList<Content, ID: Hashable, Row: View>: View {
@@ -17,6 +17,9 @@ struct ContentList<Content, ID: Hashable, Row: View>: View {
 
     /// Content to list.
     private let groups: [SourceGroup<Content>]
+
+    /// Whether each source has a section of its own.
+    private let hasSections: Bool
 
     /// Identity of content in the list.
     private let id: KeyPath<Content, ID>
@@ -33,16 +36,19 @@ struct ContentList<Content, ID: Hashable, Row: View>: View {
     /// Creates a view of a list of content.
     /// - Parameters:
     ///   - groups: Content to list.
+    ///   - hasSections: Whether each source has a section of its own.
     ///   - id: Identity of content in the list.
     ///   - selection: Identity of the content selected.
     ///   - row: Makes the view of content in the list.
     init(
         groups: [SourceGroup<Content>],
+        hasSections: Bool = true,
         id: KeyPath<Content, ID>,
         selection: Binding<ID?>,
         @ViewBuilder row: @escaping (Content) -> Row,
     ) {
         self.groups = groups
+        self.hasSections = hasSections
         self.id = id
         self.row = row
         _selection = selection
@@ -57,13 +63,7 @@ struct ContentList<Content, ID: Hashable, Row: View>: View {
 
         ScrollViewReader { list in
             List(selection: $selection) {
-                ForEach(shownGroups) { group in
-                    Section(group.source.name) {
-                        ForEach(group.contents, id: id) { content in
-                            row(content)
-                        }
-                    }
-                }
+                rows(of: shownGroups)
             }
             .overlay {
                 if groups.isEmpty, navigation.selection.isShowingSearchResults {
@@ -93,6 +93,26 @@ struct ContentList<Content, ID: Hashable, Row: View>: View {
             }
         }
     }
+
+    /// Returns the rows of the list, in sections if it has them.
+    /// - Parameter groups: Content that isn't hidden.
+    /// - Returns: Content of the list.
+    @ViewBuilder
+    private func rows(of groups: [SourceGroup<Content>]) -> some View {
+        if hasSections {
+            ForEach(groups) { group in
+                Section(group.source.name) {
+                    ForEach(group.contents, id: id) { content in
+                        row(content)
+                    }
+                }
+            }
+        } else {
+            ForEach(groups.flatMap(\.contents), id: id) { content in
+                row(content)
+            }
+        }
+    }
 }
 
 /// Content selected, and whether there is a row for it.
@@ -104,18 +124,20 @@ private struct ListedSelection<ID: Hashable>: Equatable {
     let selection: ID?
 }
 
-extension ContentList where Content: PublishedContent, ID == ContentIdentity {
+extension ContentList where Content: DecodableContent, ID == ContentIdentity {
     /// Creates a view of a list of content of one kind.
     /// - Parameters:
     ///   - groups: Content to list.
+    ///   - hasSections: Whether each source has a section of its own.
     ///   - selection: Identity of the content selected.
     ///   - row: Makes the view of content in the list.
     init(
         groups: [SourceGroup<Content>],
+        hasSections: Bool = true,
         selection: Binding<ContentIdentity?>,
         @ViewBuilder row: @escaping (Content) -> Row,
     ) {
-        self.init(groups: groups, id: \.identity, selection: selection, row: row)
+        self.init(groups: groups, hasSections: hasSections, id: \.identity, selection: selection, row: row)
     }
 }
 

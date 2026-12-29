@@ -21,8 +21,10 @@ struct ContentKindLabel: View {
     var body: some View {
         switch kind {
         case .actions: Label("Actions", systemImage: "figure.run")
+        case .adventures: Label("Adventures", systemImage: "map")
         case .backgrounds: Label("Backgrounds", systemImage: "person.text.rectangle")
         case .bastionFacilities: Label("Bastion Facilities", systemImage: "building.columns")
+        case .books: Label("Books", systemImage: "books.vertical")
         case .boons: Label("Boons", systemImage: "gift")
         case .cards: Label("Cards", systemImage: "rectangle.portrait")
         case .characterOptions: Label("Character Options", systemImage: "person.crop.rectangle")

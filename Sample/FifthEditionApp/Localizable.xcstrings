@@ -7,6 +7,9 @@
     "Actions" : {
       "comment" : "Title of the list of actions, shown in the sidebar."
     },
+    "Adventures" : {
+      "comment" : "Title of the list of adventures, shown in the sidebar."
+    },
     "Back" : {
       "comment" : "Toolbar button that displays the content that was displayed before."
     },
@@ -15,6 +18,9 @@
     },
     "Bastion Facilities" : {
       "comment" : "Title of the list of bastion facilities, shown in the sidebar."
+    },
+    "Books" : {
+      "comment" : "Title of the list of books, shown in the sidebar."
     },
     "Boons" : {
       "comment" : "Title of the list of boons, shown in the sidebar."

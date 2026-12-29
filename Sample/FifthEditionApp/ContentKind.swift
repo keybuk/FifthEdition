@@ -10,11 +10,17 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Actions.
     case actions
 
+    /// Adventures.
+    case adventures
+
     /// Backgrounds.
     case backgrounds
 
     /// Bastion facilities.
     case bastionFacilities
+
+    /// Books.
+    case books
 
     /// Boons.
     case boons

@@ -46,6 +46,21 @@ struct LoadedContent: Sendable {
         contents[entity, default: []].compactMap { $0 as? Content }
     }
 
+    /// Returns books or adventures, each in the group of its source.
+    /// - Parameter type: Type of the books or adventures.
+    /// - Returns: Groups sorted by date of publication.
+    func corpusGroups<Corpus: PublishedCorpus>(of type: Corpus.Type) -> [SourceGroup<Corpus>] {
+        let sources = sources
+        return contents(of: type)
+            .map { corpus in
+                // An adventure published in a book has the source of the book, which is named for the book.
+                let source = sources[corpus.source]
+                    ?? Source(id: corpus.source, name: corpus.name, published: corpus.published)
+                return SourceGroup(contents: [corpus], source: source)
+            }
+            .sorted { $0.source < $1.source }
+    }
+
     /// Returns the content of a type, grouped by source.
     /// - Parameter type: Type of the content.
     /// - Returns: Groups sorted by name.

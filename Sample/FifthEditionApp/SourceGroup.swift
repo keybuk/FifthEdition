@@ -29,19 +29,38 @@ extension SourceGroup: Identifiable {
 
 extension SourceGroup: Sendable where Content: Sendable {}
 
-private extension PublishedContent {
-    /// Returns whether this content is printed before other content of the same source.
-    ///
-    /// Content on the same page is sorted by name, and content without a page follows the rest.
-    /// - Parameter other: Content to compare with.
-    /// - Returns: `true` if this content comes first.
-    func isPrinted(before other: any PublishedContent) -> Bool {
-        switch (page, other.page) {
+/// Where content is printed in its source.
+private struct PrintedPosition: Equatable, Sendable {
+    /// Name of the content.
+    let name: String
+
+    /// Page that the content is printed on, or `nil` when it has none.
+    let page: Page?
+}
+
+extension PrintedPosition: Comparable {
+    /// Orders by page, with content that doesn't have one following the rest, and then by name.
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        switch (lhs.page, rhs.page) {
         case let (page?, otherPage?) where page != otherPage: page < otherPage
         case (_?, nil): true
         case (nil, _?): false
-        default: name.localizedStandardCompare(other.name) == .orderedAscending
+        default: lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
         }
+    }
+}
+
+private extension PublishedContent {
+    /// Where the content is printed.
+    var position: PrintedPosition {
+        PrintedPosition(name: name, page: page)
+    }
+}
+
+private extension SearchResult {
+    /// Where the content is printed.
+    var position: PrintedPosition {
+        PrintedPosition(name: content.name, page: page)
     }
 }
 
@@ -52,7 +71,7 @@ extension Sequence<SourceGroup<SearchResult>> {
         Dictionary(grouping: self, by: \.source)
             .map { source, groups in
                 SourceGroup(
-                    contents: groups.flatMap(\.contents).sorted { $0.content.isPrinted(before: $1.content) },
+                    contents: groups.flatMap(\.contents).sorted { $0.position < $1.position },
                     source: source,
                 )
             }
@@ -70,7 +89,7 @@ extension Sequence where Element: PublishedContent {
         Dictionary(grouping: self, by: \.source)
             .map { source, contents in
                 SourceGroup(
-                    contents: contents.sorted { $0.isPrinted(before: $1) },
+                    contents: contents.sorted { $0.position < $1.position },
                     source: sources[source] ?? Source(id: source, name: source, published: nil),
                 )
             }

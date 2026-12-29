@@ -9,7 +9,7 @@ import FifthEdition
 import SwiftUI
 
 /// View displaying the content selected in a list.
-struct ContentDetail<Content: PublishedContent, Detail: View>: View {
+struct ContentDetail<Content: DecodableContent, Detail: View>: View {
     /// Makes the view of the content selected.
     private let detail: (Content) -> Detail
 
