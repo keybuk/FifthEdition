@@ -10,6 +10,14 @@ import RawRepresentableOptions
 
 public extension Entry {
     /// Ability-based formula, used by ``Entry/abilityDc(_:)`` and ``Entry/abilityAttackMod(_:)``.
+    ///
+    /// ## Formatting
+    /// Format as a string with ``FormatStyle``, or as an attributed string with ``FormatStyle/Attributed``.
+    /// ```swift
+    /// Entry.AbilityFormula(name: "Spell", attributes: [.charisma])
+    ///     .formatted(.abilityDc())
+    /// // "Spell save DC = 8 + Charisma modifier + Proficiency Bonus"
+    /// ```
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct AbilityFormula: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.

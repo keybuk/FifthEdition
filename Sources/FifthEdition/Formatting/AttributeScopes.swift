@@ -106,6 +106,11 @@ public extension AttributeScopes {
             public static let name = "Ability"
         }
 
+        public enum AbilityFormulaAttribute: AttributedStringKey {
+            public typealias Value = Entry.AbilityFormula
+            public static let name = "Entry.AbilityFormula"
+        }
+
         public enum AbilityModifierAttribute: AttributedStringKey {
             public typealias Value = AbilityModifier
             public static let name = "AbilityModifier"
@@ -638,6 +643,9 @@ public extension AttributeScopes {
 
         /// Attribute holding the ``Ability`` that the text was formatted from.
         public let ability: AbilityAttribute
+
+        /// Attribute holding the ``Entry/AbilityFormula`` that the text was formatted from.
+        public let abilityFormula: AbilityFormulaAttribute
 
         /// Attribute holding the ``AbilityModifier`` that the text was formatted from.
         public let abilityModifier: AbilityModifierAttribute
