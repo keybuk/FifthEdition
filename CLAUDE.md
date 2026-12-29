@@ -151,8 +151,8 @@ more to catch grouping separators leaking into coding.
   the PR beneath it has been approved and merged.
 - After a merge, GitHub may or may not restack the branches above by itself. Fetch, compare, and reset local branches
   to the remote before doing anything; its restack push does start CI, but the runs can take ten minutes to appear.
-- Scotty merges by rebase (`PUT pulls/N/merge` with `merge_method=rebase` when he asks you to); the repository has no
-  auto-merge.
+- Scotty merges by rebase, and the repository has no auto-merge. When he asks you to merge, use `PUT pulls/N/merge` with
+  `merge_method=rebase`, or `PUT pulls/N/merge-async` for a pull request in a stack, which also merges those below it.
 
 ### Reviews
 

@@ -11,8 +11,8 @@ public extension Entry {
     /// Reference to a class feature.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct RefClassFeature: Codable, Equatable, Hashable, Sendable {
-        /// UID of the class feature.
+        /// Identifier of the class feature.
         @Init(label: "_")
-        public var classFeature: String
+        public var classFeature: ClassFeature.Identifier
     }
 }
