@@ -26,6 +26,9 @@ public struct FeatureProgression<FeatureType: FeatureProgressionType>: Equatable
 
     /// Number of features gained, and when.
     public var gains: Gains
+
+    /// Features that the character must choose at each level, as some of those they gain.
+    public var required: [Int: Set<UID>] = [:]
 }
 
 public extension FeatureProgression {
