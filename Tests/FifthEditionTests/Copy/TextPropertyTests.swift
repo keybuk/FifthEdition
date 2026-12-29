@@ -10,7 +10,7 @@ import Testing
 
 struct TextPropertyTests {
     @Test
-    func `defaults holds every property except name`() {
-        #expect(TextProperty.defaults == Set(TextProperty.allCases).subtracting([.name]))
+    func `defaults holds every property except labels and name`() {
+        #expect(TextProperty.defaults == Set(TextProperty.allCases).subtracting([.columnLabels, .name]))
     }
 }

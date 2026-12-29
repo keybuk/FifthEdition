@@ -34,7 +34,7 @@ extension TextChange: Codable {
                                                        debugDescription: "Invalid regular expression: /\(source)/\(flags)")
             }
 
-            // Without props, text is replaced in all but the name; null stands for the value itself.
+            // Without props, text is replaced in all but the name and labels; null stands for the value itself.
             let properties: Set<TextProperty> = if mode == "replaceName" {
                 [.name]
             } else if let props = try container.decodeIfPresent([String?].self, forKey: .props) {
@@ -42,6 +42,7 @@ extension TextChange: Codable {
                     switch prop {
                     case nil: .text
                     case "caption": .caption
+                    case "colLabels": .columnLabels
                     case "entries": .entries
                     case "footerEntries": .footerEntries
                     case "headerEntries": .headerEntries
@@ -96,6 +97,7 @@ extension TextChange: Codable {
                 let props: [String?] = TextProperty.allCases.filter(properties.contains).map { property in
                     switch property {
                     case .caption: "caption"
+                    case .columnLabels: "colLabels"
                     case .entries: "entries"
                     case .footerEntries: "footerEntries"
                     case .headerEntries: "headerEntries"
