@@ -5,6 +5,7 @@
 //  Created by Scott James Remnant on 12/22/26.
 //
 
+import FifthEdition
 import FifthEditionUI
 import SwiftUI
 
@@ -22,5 +23,17 @@ struct FifthEditionApp: App {
         .commands {
             OpenCommands()
         }
+
+        // An image that is already open has its window brought to the front.
+        WindowGroup("Image", for: Entry.Image.self) { $image in
+            if let image {
+                NavigationStack {
+                    ImageDetail(image)
+                }
+            }
+        }
+        // Without an image there is nothing for a new window to show, so it has no command in the File menu.
+        .commandsRemoved()
+        .defaultSize(width: 900, height: 700)
     }
 }

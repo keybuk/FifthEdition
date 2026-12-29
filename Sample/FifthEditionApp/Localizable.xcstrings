@@ -52,6 +52,9 @@
     "Diseases" : {
       "comment" : "Title of the list of diseases, shown in the sidebar."
     },
+    "Done" : {
+      "comment" : "Button that closes an image shown over the whole window."
+    },
     "Encounter Tables" : {
       "comment" : "Title of the list of encounter tables, shown in the sidebar."
     },
@@ -72,6 +75,9 @@
     },
     "Hide All" : {
       "comment" : "Button that hides the content of every source."
+    },
+    "Image" : {
+      "comment" : "Title of the window of an image that doesn’t have a title."
     },
     "Item Properties" : {
       "comment" : "Title of the list of item properties, shown in the sidebar."
@@ -96,6 +102,9 @@
     },
     "No Data" : {
       "comment" : "Title shown before a directory of 5etools data has been opened."
+    },
+    "No Picture" : {
+      "comment" : "Title shown in place of a picture that can’t be loaded."
     },
     "No Selection" : {
       "comment" : "Shown beside a list when nothing in it is selected."
