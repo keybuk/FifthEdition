@@ -9,6 +9,18 @@ import MemberwiseInit
 
 public extension Entry {
     /// Numeric bonus, used by ``Entry/bonus(_:)`` and ``Entry/bonusSpeed(_:)``.
+    ///
+    /// ## Formatting
+    /// Format as a string with ``FormatStyle``, or as an attributed string with ``FormatStyle/Attributed``.
+    /// ```swift
+    /// Entry.Bonus(value: 2)
+    ///     .formatted(.bonus)
+    /// // "+2"
+    ///
+    /// Entry.Bonus(value: 10)
+    ///     .formatted(.bonusSpeed)
+    /// // "+10 ft."
+    /// ```
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Bonus: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.

@@ -18,6 +18,9 @@
     " plus %@ other language" : {
       "comment" : "Additional languages of a creature's choice, placed after its other languages. The argument is the number of languages spelled out. The word language is inflected to agree with the number."
     },
+    "—" : {
+      "comment" : "Shown in place of a bonus to speed when there is none, as in the table of a class."
+    },
     ", " : {
       "comment" : "Separator between the armor classes of a creature that has more than one."
     },
@@ -345,7 +348,7 @@
       "comment" : "A speed or distance in feet, with the unit in full, as in the traits of a species. The argument is the number of feet."
     },
     "%@ ft." : {
-      "comment" : "A speed in feet. The argument is the formatted number of feet."
+      "comment" : "A speed, or a bonus to speed, in feet. The argument is the formatted number of feet, which has its sign when it is a bonus."
     },
     "%@ ft. by %@ ft." : {
       "comment" : "Size of a ship. The arguments are its length and its width in feet.",
