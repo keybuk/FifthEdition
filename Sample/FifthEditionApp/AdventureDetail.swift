@@ -9,7 +9,7 @@ import FifthEdition
 import FifthEditionUI
 import SwiftUI
 
-/// View displaying the details of an adventure.
+/// View displaying the details and table of contents of an adventure.
 struct AdventureDetail: View {
     /// Adventure to display.
     private let adventure: Adventure
@@ -21,8 +21,11 @@ struct AdventureDetail: View {
     }
 
     var body: some View {
-        AdventureStats(adventure: adventure)
-            .statBlockStyle(edition: adventure.edition)
+        VStack(alignment: .leading, spacing: 16) {
+            AdventureStats(adventure: adventure)
+            AdventureContents(adventure: adventure)
+        }
+        .statBlockStyle(edition: adventure.edition)
     }
 }
 
@@ -37,6 +40,7 @@ struct AdventureDetail: View {
             author: "A Rat",
             level: .range(1...2),
             storyline: .init(rawValue: "Vermin"),
+            contents: [Contents("Introduction"), Contents("The Cellar", ordinal: .chapter(1))],
         ))
         .padding()
     }

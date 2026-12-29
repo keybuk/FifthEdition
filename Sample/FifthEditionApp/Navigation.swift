@@ -21,6 +21,11 @@ final class Navigation {
     /// Selections that can be gone forward to, with the next last.
     private var forwardSelections: [ContentSelection] = []
 
+    /// Number of times that a location has been opened or returned to.
+    ///
+    /// Opening the location that is already displayed changes only this, and scrolls to it again.
+    private(set) var openCount = 0
+
     /// Identifiers of the sources whose content isn't listed.
     var hiddenSources: Set<String> = []
 
@@ -143,8 +148,15 @@ final class Navigation {
             )
         }
 
+        open(location)
+    }
+
+    /// Displays a location with the search results while they are shown, or otherwise in the list for its kind.
+    /// - Parameter location: Location to display.
+    func open(_ location: WindowLocation) {
+        openCount += 1
         if selection.isShowingSearchResults {
-            selection.searchResult = location
+            selection.openInSearchResults(location)
         } else {
             selection.open(location)
         }
@@ -156,9 +168,10 @@ final class Navigation {
     /// - Parameter selection: Selection to return to.
     private func restore(_ selection: ContentSelection) {
         guard let location = selection.location else { return }
+
+        openCount += 1
         if selection.isShowingSearchResults, !searchText.isEmpty {
-            currentSelection.searchResult = location
-            currentSelection.sidebarItem = .searchResults
+            currentSelection.openInSearchResults(location)
         } else {
             currentSelection.open(location)
         }

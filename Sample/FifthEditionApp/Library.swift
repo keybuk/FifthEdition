@@ -58,6 +58,9 @@ final class Library {
     /// Rules for diseases, grouped by source.
     private(set) var diseases: [SourceGroup<Disease.Rules>] = []
 
+    /// 5etools source directory that the content was read from, or `nil` before there is one.
+    @ObservationIgnored private var directory: URL?
+
     /// Encounter tables, grouped by source.
     private(set) var encounterTables: [SourceGroup<EncounterTableGroup>] = []
 
@@ -226,6 +229,34 @@ final class Library {
     func legendaryGroup(of creature: Creature) -> LegendaryGroup? {
         guard let uid = creature.legendaryGroup else { return nil }
         return legendaryGroups.lazy.flatMap(\.contents).first { $0.uid == uid }
+    }
+
+    /// Returns the location that a reference to a book or adventure refers to.
+    /// - Parameter reference: Reference from markup.
+    /// - Returns: `nil` if the reference is to something else, or to a book or adventure that hasn't been read.
+    func location(of reference: MarkupReference) -> WindowLocation? {
+        switch reference {
+        // {@adventure Treasure|LMoP|2|Treasure|1}
+        case let .adventure(id, chapter, section, index):
+            guard let adventure = adventures.lazy.flatMap(\.contents).first(withID: id) else { return nil }
+            return WindowLocation(
+                kind: .adventures,
+                identity: adventure.identity,
+                chapter: ChapterLocation(chapter: chapter, section: section, index: index),
+            )
+
+        // {@book chapter 9|PHB|9|Cover}
+        case let .book(id, chapter, section, index):
+            guard let book = books.lazy.flatMap(\.contents).first(withID: id) else { return nil }
+            return WindowLocation(
+                kind: .books,
+                identity: book.identity,
+                chapter: ChapterLocation(chapter: chapter, section: section, index: index),
+            )
+
+        default:
+            return nil
+        }
     }
 
     /// Returns the content that a reference in markup refers to.
@@ -517,6 +548,29 @@ final class Library {
         return results.joined().mergedBySource()
     }
 
+    /// Reads the text of a book or adventure, which is only read when it is needed.
+    /// - Parameter corpus: Book or adventure to read the text of.
+    /// - Returns: The book or adventure with its text, or `nil` if there is none.
+    /// - Throws: ``LoadError`` if the file can't be read.
+    func text<Corpus: PublishedCorpus>(of corpus: Corpus) async throws -> Corpus? {
+        guard let directory else { return nil }
+
+        // A directory chosen in the Open dialog can only be read between these calls.
+        let isAccessing = directory.startAccessingSecurityScopedResource()
+        defer {
+            if isAccessing {
+                directory.stopAccessingSecurityScopedResource()
+            }
+        }
+
+        let loader = DataLoader(directory: directory)
+        return switch corpus {
+        case let adventure as Adventure: try await loader.text(of: adventure) as? Corpus
+        case let book as Book: try await loader.text(of: book) as? Corpus
+        default: nil
+        }
+    }
+
     /// Replaces the content with that of a 5etools source directory.
     ///
     /// The content is left as it was if the directory can't be read.
@@ -660,6 +714,22 @@ final class Library {
             self.vehicles,
             self.vehicleUpgrades,
         ) = content
+        self.directory = directory
+    }
+}
+
+private extension ChapterLocation {
+    /// Creates the location that a reference to a book or adventure gives.
+    /// - Parameters:
+    ///   - chapter: Index of the chapter, or `nil` if the reference is to the whole of the book or adventure.
+    ///   - section: Heading in the chapter, or `nil` for the beginning.
+    ///   - index: Which of the headings with the same name it is, or `nil` for the first.
+    init?(chapter: Int?, section: String?, index: Int?) {
+        guard let chapter else { return nil }
+        self.init(index: chapter)
+        if let section {
+            place = .heading(section, index: index ?? 0)
+        }
     }
 }
 
@@ -672,6 +742,16 @@ private extension Sequence where Element: PublishedContent {
     func first(named name: String, source: String) -> Element? {
         let uid = UID(name, source: source)
         return first { $0.uid == uid }
+    }
+}
+
+private extension Sequence where Element: PublishedCorpus {
+    /// Returns the book or adventure with an identifier.
+    /// - Parameter id: Identifier of the book or adventure, in any case.
+    /// - Returns: `nil` if there is no such book or adventure.
+    func first(withID id: String?) -> Element? {
+        guard let id else { return nil }
+        return first { $0.id.caseInsensitiveCompare(id) == .orderedSame }
     }
 }
 

@@ -34,6 +34,9 @@
     "Conditions" : {
       "comment" : "Title of the list of conditions, shown in the sidebar."
     },
+    "Contents" : {
+      "comment" : "Button that displays the table of contents of a book or adventure."
+    },
     "Creatures" : {
       "comment" : "Title of the list of creatures, shown in the sidebar."
     },
@@ -88,6 +91,9 @@
     "Name Tables" : {
       "comment" : "Title of the list of name tables, shown in the sidebar."
     },
+    "Next" : {
+      "comment" : "Button that displays the next chapter of a book or adventure."
+    },
     "No Data" : {
       "comment" : "Title shown before a directory of 5etools data has been opened."
     },
@@ -96,6 +102,9 @@
     },
     "No Sources Selected" : {
       "comment" : "Title shown in place of a list when the source filter hides everything in it."
+    },
+    "No Text" : {
+      "comment" : "Title shown in place of a chapter of a book or adventure whose text can’t be read."
     },
     "Not in the library" : {
       "comment" : "Shown in place of a statblock within text when its content hasn't been read."
@@ -117,6 +126,9 @@
     },
     "Page %@" : {
       "comment" : "Page of a book that content is printed on. The argument is a page number or Roman numeral."
+    },
+    "Previous" : {
+      "comment" : "Button that displays the previous chapter of a book or adventure."
     },
     "Psionics" : {
       "comment" : "Title of the list of psionics, shown in the sidebar."

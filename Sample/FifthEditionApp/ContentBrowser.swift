@@ -294,9 +294,7 @@ struct ContentBrowser: View {
         case .actions:
             ContentDetail(groups: library.actions, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .adventures:
-            ContentDetail(groups: library.adventures, selection: location?.identity) {
-                AdventureDetail(adventure: $0)
-            }
+            CorpusDetail(groups: library.adventures, location: location) { AdventureDetail(adventure: $0) }
         case .backgrounds:
             ContentDetail(groups: library.backgrounds, selection: location?.identity) {
                 BackgroundDetail(background: $0)
@@ -306,7 +304,7 @@ struct ContentBrowser: View {
                 BastionFacilityDetail(facility: $0)
             }
         case .books:
-            ContentDetail(groups: library.books, selection: location?.identity) { BookDetail(book: $0) }
+            CorpusDetail(groups: library.books, location: location) { BookDetail(book: $0) }
         case .boons:
             ContentDetail(groups: library.boons, selection: location?.identity) { BoonDetail(boon: $0) }
         case .cards:

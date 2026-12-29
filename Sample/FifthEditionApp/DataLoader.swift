@@ -92,6 +92,24 @@ struct DataLoader {
         }
     }
 
+    /// Reads the text of an adventure.
+    /// - Parameter adventure: Adventure to read the text of.
+    /// - Returns: The adventure with its text, or `nil` if the file doesn't have it.
+    /// - Throws: ``LoadError`` if the file can't be read.
+    func text(of adventure: Adventure) async throws -> Adventure? {
+        let path = Adventures.entriesPath(for: adventure)
+        return try decode(Adventures.self, at: path, configuration: [adventure]).adventures.first
+    }
+
+    /// Reads the text of a book.
+    /// - Parameter book: Book to read the text of.
+    /// - Returns: The book with its text, or `nil` if the file doesn't have it.
+    /// - Throws: ``LoadError`` if the file can't be read.
+    func text(of book: Book) async throws -> Book? {
+        let path = Books.entriesPath(for: book)
+        return try decode(Books.self, at: path, configuration: [book]).books.first
+    }
+
     /// Transforms the content of files concurrently.
     /// - Parameters:
     ///   - paths: Paths of the files within the 5etools source.

@@ -12,4 +12,7 @@ struct WindowLocation: Equatable, Hashable, Sendable {
 
     /// Identity of the content.
     let identity: ContentIdentity
+
+    /// Where in the text of a book or adventure, or `nil` for its details and other content.
+    var chapter: ChapterLocation?
 }
