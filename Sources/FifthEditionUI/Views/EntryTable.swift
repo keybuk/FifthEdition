@@ -337,6 +337,43 @@ private extension EntryTable {
     .padding()
 }
 
+#Preview("Bonuses and Dice") {
+    @Previewable @State var tapped: MarkupRoll?
+
+    ScrollView {
+        EntryTable(.init(
+            caption: "Rat Catcher Features",
+            colLabels: [.string("Level"), .string("Rat Damage"), .string("Trap Die"), .string("Scurrying Speed")],
+            colStyles: ["col-3 text-center", "col-3 text-center", "col-3 text-center", "col-3 text-center"],
+            rows: [
+                .cells([
+                    1,
+                    .bonus(.init(value: 1)),
+                    .dice(.init(toRoll: .dice(.d6), rollable: true)),
+                    .bonusSpeed(.init(value: 0)),
+                ]),
+                .cells([
+                    2,
+                    .bonus(.init(value: 2)),
+                    .dice(.init(toRoll: 2 * .d6, rollable: true)),
+                    .bonusSpeed(.init(value: 10)),
+                ]),
+            ],
+        ))
+        .onRoll { tapped = $0 }
+        .popover(item: $tapped) { roll in
+            if case let .dice(.dice(dice), _) = roll {
+                DiceView(dice)
+                    .frame(minWidth: 200)
+                    .padding()
+            }
+        }
+    }
+    .textSelection(.enabled)
+    .tint(.statBlock)
+    .padding()
+}
+
 #Preview("Scrolling") {
     ScrollView {
         EntryTable(.init(

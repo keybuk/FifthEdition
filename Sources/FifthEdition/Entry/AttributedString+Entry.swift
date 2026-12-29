@@ -10,9 +10,12 @@ import Foundation
 public extension AttributedString {
     /// Creates an attributed string from an entry that is text.
     ///
-    /// Strings, integers, links, and ingredients, inline entries and attacks made only of those are text. Inline markup
-    /// in the strings is parsed as by ``MarkupFormatStyle``, so each tag is replaced by its display text, with
-    /// attributes recording what the tag meant. The amounts of an ingredient fill in the variables of its text.
+    /// Strings, integers, bonuses, dice, links, and ingredients, inline entries and attacks made only of those are
+    /// text. Inline markup in the strings is parsed as by ``MarkupFormatStyle``, so each tag is replaced by its display
+    /// text, with attributes recording what the tag meant. The amounts of an ingredient fill in the variables of its
+    /// text.
+    ///
+    /// Dice that can be rolled have the `roll` attribute, as the same dice have in inline markup.
     ///
     /// The text of a link has the standard `link` attribute when it opens an external URL, and the `reference`
     /// attribute when it opens a page within 5etools, as the same links have in inline markup.
@@ -39,6 +42,21 @@ private extension AttributedString {
             self.init(markup: string, attributes: AttributeContainer(), of: ingredient, locale: locale)
         case let .integer(integer):
             self.init(integer.formatted(.number.grouping(.never).locale(locale)))
+        case let .bonus(bonus):
+            self = bonus.formatted(.bonus.attributed.locale(locale))
+        case let .bonusSpeed(bonus):
+            self = bonus.formatted(.bonusSpeed.attributed.locale(locale))
+        case let .dice(dice):
+            if let toRoll = dice.toRoll {
+                let roll: MarkupRoll? = if dice.rollable == true {
+                    .dice(.dice(toRoll), name: dice.name)
+                } else {
+                    nil
+                }
+                self = toRoll.formatted(.dice(roll: roll).attributed.locale(locale))
+            } else {
+                self.init()
+            }
         case let .link(link):
             var attributes = AttributeContainer()
             switch link.href {

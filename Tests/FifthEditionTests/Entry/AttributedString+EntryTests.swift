@@ -34,6 +34,38 @@ struct AttributedStringEntryTests {
         #expect(String(attributed.characters) == "1200")
     }
 
+    @Test(arguments: [
+        (Entry.bonus(.init(value: 2)), "+2"),
+        (.bonusSpeed(.init(value: 10)), "+10 ft."),
+        (.bonusSpeed(.init(value: 0)), "—"),
+    ])
+    func `bonus is formatted for what it is added to`(entry: Entry, expected: String) throws {
+        let attributed = try #require(AttributedString(entry: entry, locale: Self.locale))
+        #expect(String(attributed.characters) == expected)
+    }
+
+    @Test(arguments: [nil, "Bardic Inspiration"])
+    func `dice that can be rolled have the roll attribute`(name: String?) throws {
+        let entry: Entry = .dice(.init(name: name, toRoll: .dice(.d6), rollable: true))
+        let attributed = try #require(AttributedString(entry: entry, locale: Self.locale))
+        #expect(String(attributed.characters) == "1d6")
+        #expect(attributed.roll == .dice(.dice(.dice(.d6)), name: name))
+    }
+
+    @Test(arguments: [nil, false])
+    func `dice that can't be rolled have no roll attribute`(rollable: Bool?) throws {
+        let entry: Entry = .dice(.init(toRoll: 2 * .d6 + 3, rollable: rollable))
+        let attributed = try #require(AttributedString(entry: entry, locale: Self.locale))
+        #expect(String(attributed.characters) == "2d6 + 3")
+        #expect(attributed.runs.allSatisfy { $0.roll == nil })
+    }
+
+    @Test
+    func `dice without any rolls are empty`() throws {
+        let attributed = try #require(AttributedString(entry: .dice(.init(rollable: true)), locale: Self.locale))
+        #expect(attributed.characters.isEmpty)
+    }
+
     @Test
     func `link to an external URL has the link attribute`() throws {
         let url = try #require(URL(string: "https://www.dndbeyond.com/"))
@@ -67,6 +99,13 @@ struct AttributedStringEntryTests {
     func `inline entries are joined`(entry: Entry) throws {
         let attributed = try #require(AttributedString(entry: entry, locale: Self.locale))
         #expect(String(attributed.characters) == "advantage against 2 humanoids")
+    }
+
+    @Test
+    func `inline entries may be bonuses`() throws {
+        let entry: Entry = .inline(.init(entries: ["{@b Speed} ", .bonusSpeed(.init(value: 10))]))
+        let attributed = try #require(AttributedString(entry: entry, locale: Self.locale))
+        #expect(String(attributed.characters) == "Speed +10 ft.")
     }
 
     @Test
@@ -117,6 +156,9 @@ struct AttributedStringEntryTests {
         Entry.entries(.init(entries: ["advantage against humanoids"])),
         .ingredient(.init(entry: .hr)),
         .inline(.init(entries: ["advantage against ", .entries(.init(entries: ["humanoids"]))])),
+        .abilityDc(.init(name: "Spell", attributes: [.charisma])),
+        .abilityAttackMod(.init(name: "Spell", attributes: [.charisma])),
+        .abilityGeneric(.init(name: "Miles per hour", entry: "Speed ÷ 10")),
         .hr,
     ])
     func `entry that is not text returns nil`(entry: Entry) {
