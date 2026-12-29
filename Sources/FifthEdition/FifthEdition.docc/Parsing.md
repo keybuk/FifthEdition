@@ -356,16 +356,13 @@ item with the magic, so make them from the mundane ones in ``BaseItems``:
 
 ```swift
 let baseItems = try load(BaseItems.self).flatMap(\.items)
-let variants = try load(MagicVariants.self).flatMap(\.variants)
-
-let magicItems = variants.flatMap { variant in
-    baseItems.compactMap { variant.item(from: $0) }
-}
+let magicItems = try load(MagicVariants.self).flatMap { $0.items(from: baseItems) }
 // Includes "+1 Longsword", "+1 Shortsword", and so on.
 ```
 
-``MagicVariant/item(from:)`` returns `nil` when an item can't have the magic. ``MagicVariant/item`` is the magic as an
-item of its own, as the books list it.
+``MagicVariants/items(from:)`` also puts each item in the ``MagicVariants/lootTables`` that name it. To make one item,
+use ``MagicVariant/item(from:)``, which returns `nil` when the item can't have the magic. The variant alone doesn't know
+those tables, so the item isn't in them. ``MagicVariant/item`` is the magic as an item of its own, as the books list it.
 
 ## Combining Species
 

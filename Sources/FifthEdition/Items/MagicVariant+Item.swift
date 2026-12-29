@@ -64,6 +64,9 @@ public extension MagicVariant {
     /// Where and how the item was published is that of the variant, and its text is that of the variant followed by its
     /// own. ``Item/printedEntries(using:edition:locale:)`` fills in the values of the item that the text stands for.
     ///
+    /// The item isn't in the ``MagicVariants/lootTables`` that name it, unless it is made with
+    /// ``MagicVariants/items(from:)``.
+    ///
     /// - Parameter baseItem: Item that gets the magic, such as one of ``BaseItems/items``.
     /// - Returns: The item, or `nil` when `baseItem` can't have the magic.
     func item(from baseItem: Item) -> Item? {
