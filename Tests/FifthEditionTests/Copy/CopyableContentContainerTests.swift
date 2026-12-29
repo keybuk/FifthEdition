@@ -96,6 +96,17 @@ struct CopyableContentContainerTests {
     }
 
     @Test
+    func `Adding parents of items keeps items and groups apart`() {
+        let item = Item(name: "Dagger", source: "PHB")
+        let group = Item(name: "Daggers", source: "DMG")
+
+        var configuration = Items.emptyConfiguration
+        Items(items: [item], groups: [group]).addParents(to: &configuration)
+        #expect(configuration.items.parents == [item.uid: item])
+        #expect(configuration.groups.parents == [group.uid: group])
+    }
+
+    @Test
     func `Adding parents of a taxonomy keeps species and subspecies apart`() {
         let species = Species(name: "Elf", source: "PHB")
         let subspecies = Subspecies(name: "High", species: "Elf|PHB", source: "PHB")
@@ -104,5 +115,35 @@ struct CopyableContentContainerTests {
         Taxonomy(species: [species], subspecies: [subspecies]).addParents(to: &configuration)
         #expect(configuration.species.parents == [species.uid: species])
         #expect(configuration.subspecies.parents == [subspecies.uid: subspecies])
+    }
+
+    @Test
+    func `Adding stored content adds it to the parents of its kind`() {
+        let group = Item(name: "Daggers", source: "DMG")
+
+        var configuration = Items.emptyConfiguration
+        Items.addParents([group], of: .itemGroup, to: &configuration)
+        #expect(configuration.items.parents.isEmpty)
+        #expect(configuration.groups.parents == [group.uid: group])
+    }
+
+    @Test
+    func `Adding stored content of a kind that the container doesn't hold is ignored`() {
+        let baseItem = Item(name: "Dagger", source: "PHB")
+        let goblin = Creature(name: "Goblin", source: "MM", passivePerception: .passive(9))
+
+        var configuration = Items.emptyConfiguration
+        Items.addParents([baseItem], of: .baseItem, to: &configuration)
+        Items.addParents([goblin], of: .creature, to: &configuration)
+        #expect(configuration == Items.emptyConfiguration)
+    }
+
+    @Test
+    func `Adding stored content of another type is ignored`() {
+        let cult = Cult(name: "Orcus", source: "MTF", entries: [])
+
+        var configuration = Bestiary.emptyConfiguration
+        Bestiary.addParents([cult], of: .creature, to: &configuration)
+        #expect(configuration.parents.isEmpty)
     }
 }

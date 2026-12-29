@@ -257,6 +257,23 @@ bestiary.addParents(to: &configuration.creatures)
 spells.addParents(to: &configuration.spells)
 ```
 
+### Supplying Stored Content
+
+An app that stores the content it loads doesn't need to decode the files that hold the parents again. Read the content
+of the missing parents from the store instead, for each of the ``ContentContainer/collections`` of the container, and
+add it to the configuration:
+
+```swift
+for collection in Container.collections {
+    guard let sources = error.sources[collection.entity] else { continue }
+    // Fetch the stored content of that kind from the sources.
+    Container.addParents(storedContent, of: collection.entity, to: &configuration)
+}
+```
+
+Pass the ``ContentCollection/entity`` of the collection rather than that of the content, because ``Items`` holds groups
+of items apart from the rest, and each of both is an ``Item``.
+
 ## Finding Versions
 
 Some content is printed once with several versions, such as the Magic Initiate feat for each spell list. A container

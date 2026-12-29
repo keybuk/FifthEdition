@@ -61,12 +61,21 @@ extension Recipes: CopyableContentContainer {
     /// Configuration that holds no parents or templates.
     public static let emptyConfiguration = CopyDecodingConfiguration<Recipe>()
 
-    /// Adds the content of the container, including versions, to the parents that a configuration holds.
+    /// Adds content to the parents that a configuration holds.
     ///
-    /// The configuration keeps any parent that it already holds with the same identity.
+    /// The configuration keeps any parent that it already holds with the same identity. Content of a kind that the
+    /// container doesn't hold is ignored.
     ///
-    /// - Parameter configuration: Configuration to add to.
-    public func addParents(to configuration: inout CopyDecodingConfiguration<Recipe>) {
-        configuration.addParents(recipes)
+    /// - Parameters:
+    ///   - contents: Content that copies may start from.
+    ///   - entity: Kind of the content, as given by one of the ``collections``.
+    ///   - configuration: Configuration to add to.
+    public static func addParents(
+        _ contents: [any DecodableContent],
+        of entity: Entity,
+        to configuration: inout CopyDecodingConfiguration<Recipe>,
+    ) {
+        guard entity == .recipe else { return }
+        configuration.addParents(contents)
     }
 }
