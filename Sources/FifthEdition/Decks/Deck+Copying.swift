@@ -42,7 +42,7 @@ extension Deck: CopyDecodable {
     ///   - parent: Content that the copy starts from.
     mutating func inherit(_ key: CodingKeys, from parent: Self) {
         switch key {
-        case .name, .source, .copy: break
+        case .name, .source, .copy, .copyOf: break
         case .alias: alias = parent.alias
         case .otherSources: otherSources = parent.otherSources
         case .referenceSources: referenceSources = parent.referenceSources

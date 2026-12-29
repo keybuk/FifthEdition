@@ -22,6 +22,9 @@ extension Cult: Codable {
         // TODO: brew foundrySystem, foundryActivities, foundryFlags, foundryEffects, foundryImg, foundryAdvice.
         // TODO: brew _foundryMerge.
         case copy = "_copy"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case copyOf = "_copyOf"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -50,6 +53,7 @@ extension Cult: Codable {
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries)
             ?? parent?.entries
             ?? container.decode([Entry].self, forKey: .entries)
+        copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -66,5 +70,6 @@ extension Cult: Codable {
         try container.encodeNestedEntryIfPresent(cultists, forKey: .cultists)
         try container.encodeNestedEntryIfPresent(signatureSpells, forKey: .signatureSpells)
         try container.encode(entries, forKey: .entries)
+        try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
     }
 }

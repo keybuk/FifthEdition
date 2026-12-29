@@ -33,6 +33,33 @@ struct RewardCodableTests {
     }
 
     @Test
+    func `Reward that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Charm of Falling",
+                "source": "HB",
+                "type": "Charm",
+                "entries": [
+                    "You fall."
+                ],
+                "_copyOf": {
+                    "name": "Charm of Feather Falling",
+                    "source": "DMG"
+                }
+            }
+            """,
+            value: Reward(
+                name: "Charm of Falling",
+                source: "HB",
+                copyOf: "Charm of Feather Falling|DMG",
+                type: .charm,
+                entries: ["You fall."],
+            ),
+        )
+    }
+
+    @Test
     func `Reward with all properties`() throws {
         try testCodable(
             json: """

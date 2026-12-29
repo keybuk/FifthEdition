@@ -26,6 +26,9 @@ extension Card: Codable {
         case value
         case valueName
         case copy = "_copy"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case copyOf = "_copyOf"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -72,6 +75,7 @@ extension Card: Codable {
                 debugDescription: "Name of a value without its number",
             )
         }
+        copyOf = try container.decodeIfPresent(Identifier.self, forKey: .copyOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -94,5 +98,6 @@ extension Card: Codable {
         try container.encodeIfPresent(suit, forKey: .suit)
         try container.encodeIfPresent(value?.number, forKey: .value)
         try container.encodeIfPresent(value?.name, forKey: .valueName)
+        try container.encodeIfPresent(copyOf, forKey: .copyOf)
     }
 }

@@ -37,7 +37,7 @@ extension Psionic: CopyDecodable {
     ///   - parent: Content that the copy starts from.
     mutating func inherit(_ key: CodingKeys, from parent: Self) {
         switch key {
-        case .name, .source, .copy: break
+        case .name, .source, .copy, .copyOf: break
         case .page: page = parent.page
         case .type: type = parent.type
         case .focus: focus = parent.focus

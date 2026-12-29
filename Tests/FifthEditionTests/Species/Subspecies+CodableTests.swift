@@ -29,6 +29,34 @@ struct SubspeciesCodableTests {
     }
 
     @Test
+    func `Subspecies that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Dale",
+                "source": "HB",
+                "raceName": "Dwarf",
+                "raceSource": "PHB",
+                "entries": [
+                    "You are wise."
+                ],
+                "_copyOf": {
+                    "name": "Hill",
+                    "source": "PHB"
+                }
+            }
+            """,
+            value: Subspecies(
+                name: "Dale",
+                species: "Dwarf|PHB",
+                source: "HB",
+                copyOf: "Hill|PHB",
+                entries: ["You are wise."],
+            ),
+        )
+    }
+
+    @Test
     func `Subspecies without a name of its own`() throws {
         try testCodable(
             json: """

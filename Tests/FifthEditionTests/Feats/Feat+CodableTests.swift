@@ -26,6 +26,31 @@ struct FeatCodableTests {
     }
 
     @Test
+    func `Feat that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Vigilant",
+                "source": "HB",
+                "entries": [
+                    "You sleep with one eye open."
+                ],
+                "_copyOf": {
+                    "name": "Alert",
+                    "source": "XPHB"
+                }
+            }
+            """,
+            value: Feat(
+                name: "Vigilant",
+                source: "HB",
+                copyOf: "Alert|XPHB",
+                entries: ["You sleep with one eye open."],
+            ),
+        )
+    }
+
+    @Test
     func `Feat with all properties`() throws {
         try testCodable(
             json: """

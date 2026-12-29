@@ -337,6 +337,9 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   with the type's `CodingKeys`; a type it checks needs an explicit `enum CodingKeys` (synthesized ones are private).
 - Hand-written coding: keys, `init(from:)` and `encode(to:)` follow the schema's property order. Shared coding keys
   live on the type as `X.CodingKeys`, grouped by struct with a comment each.
+- A property that the schema doesn't have, such as `copyOf`, is still encoded and decoded, because Material Plane stores
+  content with `Codable`. Its key is ours, starts with an underscore (`_copyOf`), goes last in `CodingKeys`, and must
+  not be one that 5etools uses.
 - Helpers use configuration coding (`CodableWithConfiguration`), never wrapper types: `TagCoding` with
   `configuration: .tag`; `Ability` with `configuration: .abbreviated` wherever data writes `"str"`/`"dex"`.
 - A type that the data writes as an abbreviation (`ItemType` as `"M"`) codes it with `TagCoding`, and its raw value is

@@ -27,6 +27,33 @@ struct BastionFacilityCodableTests {
     }
 
     @Test
+    func `Facility that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Greenhouse",
+                "source": "HB",
+                "facilityType": "special",
+                "entries": [
+                    "Somewhere to grow."
+                ],
+                "_copyOf": {
+                    "name": "Garden",
+                    "source": "XDMG"
+                }
+            }
+            """,
+            value: BastionFacility(
+                name: "Greenhouse",
+                source: "HB",
+                copyOf: "Garden|XDMG",
+                type: .special,
+                entries: ["Somewhere to grow."],
+            ),
+        )
+    }
+
+    @Test
     func `Facility with all properties`() throws {
         try testCodable(
             json: """

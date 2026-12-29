@@ -29,6 +29,9 @@ extension Recipe: Codable {
         case hasFluff
         case hasFluffImages
         case copy = "_copy"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case copyOf = "_copyOf"
     }
 
     /// Keys of the times that lie between two others.
@@ -85,6 +88,7 @@ extension Recipe: Codable {
         dishTypes = try container.decodeIfPresent(Set<DishType>.self, forKey: .dishTypes) ?? []
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
+        copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -120,5 +124,6 @@ extension Recipe: Codable {
         try container.encodeIfPresent(!dishTypes.isEmpty ? dishTypes : nil, forKey: .dishTypes)
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
         try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
+        try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
     }
 }

@@ -27,6 +27,9 @@ extension Reward: Codable {
         // TODO: brew foundrySystem, foundryActivities, foundryFlags, foundryEffects, foundryImg, foundryAdvice.
         // TODO: brew _foundryMerge.
         case copy = "_copy"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case copyOf = "_copyOf"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -64,6 +67,7 @@ extension Reward: Codable {
         ) ?? []
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
+        copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -83,5 +87,6 @@ extension Reward: Codable {
         try container.encodeIfPresent(!seeAlsoFacilities.isEmpty ? seeAlsoFacilities : nil, forKey: .seeAlsoFacilities)
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
         try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
+        try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
     }
 }

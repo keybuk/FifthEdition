@@ -110,7 +110,9 @@ extension Entry.StatblockInline: Codable {
             )
         }
         // {"_copy": {"name": "Goblin", "source": "MM", "_mod": {...}}, "name": "Goblin Boss", "source": "HB"}
-        copyOf = try container.nestedContainer(keyedBy: CopyCodingKeys.self, forKey: .statblockData)
+        // The encoded content isn't a copy, so FifthEdition adds "_copyOf" beside it to say what it was one of.
+        copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
+            ?? container.nestedContainer(keyedBy: CopyCodingKeys.self, forKey: .statblockData)
             .decodeIfPresent(UID.self, forKey: .copy)
         dependencies = try container.decodeIfPresent([String].self, forKey: .dependencies) ?? []
         style = try container.decodeIfPresent(Entry.Statblock.Style.self, forKey: .style)
@@ -151,6 +153,7 @@ extension Entry.StatblockInline: Codable {
         case let .vehicle(value): try container.encode(value, forKey: .statblockData)
         case let .vehicleUpgrade(value): try container.encode(value, forKey: .statblockData)
         }
+        try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
         try container.encodeIfPresent(!dependencies.isEmpty ? dependencies : nil, forKey: .dependencies)
         try container.encodeIfPresent(style, forKey: .style)
         try container.encodeIfPresent(collapsed, forKey: .collapsed)

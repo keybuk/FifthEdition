@@ -32,6 +32,33 @@ struct BoonCodableTests {
     }
 
     @Test
+    func `Boon that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Boon of the Ram",
+                "source": "HB",
+                "type": "Demonic",
+                "entries": [
+                    "You grow horns."
+                ],
+                "_copyOf": {
+                    "name": "Demonic Boon of Orcus",
+                    "source": "MTF"
+                }
+            }
+            """,
+            value: Boon(
+                name: "Boon of the Ram",
+                source: "HB",
+                copyOf: "Demonic Boon of Orcus|MTF",
+                type: .demonic,
+                entries: ["You grow horns."],
+            ),
+        )
+    }
+
+    @Test
     func `Boon with all properties`() throws {
         try testCodable(
             json: """

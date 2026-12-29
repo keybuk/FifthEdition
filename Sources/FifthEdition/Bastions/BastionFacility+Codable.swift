@@ -29,6 +29,9 @@ extension BastionFacility: Codable {
         case hasFluffImages
         // TODO: brew fluff.
         case copy = "_copy"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case copyOf = "_copyOf"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -65,6 +68,7 @@ extension BastionFacility: Codable {
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
+        copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -89,5 +93,6 @@ extension BastionFacility: Codable {
         try container.encode(entries, forKey: .entries)
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
         try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
+        try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
     }
 }

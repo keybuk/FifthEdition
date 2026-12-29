@@ -85,7 +85,7 @@ extension Item: CopyDecodable {
     ///   - parent: Content that the copy starts from.
     mutating func inherit(_ key: CodingKeys, from parent: Self) {
         switch key {
-        case .name, .source, .copy: break
+        case .name, .source, .copy, .copyOf: break
         case .alias: alias = parent.alias
         case .groups: groups = parent.groups
         case .edition: _edition = parent._edition

@@ -23,6 +23,23 @@ struct LegendaryGroupCodableTests {
     }
 
     @Test
+    func `Legendary group that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Duke",
+                "source": "HB",
+                "_copyOf": {
+                    "name": "Archdevil",
+                    "source": "CoA"
+                }
+            }
+            """,
+            value: LegendaryGroup("Duke", source: "HB", copyOf: "Archdevil|CoA"),
+        )
+    }
+
+    @Test
     func `Legendary group with all properties`() throws {
         try testCodable(
             json: """

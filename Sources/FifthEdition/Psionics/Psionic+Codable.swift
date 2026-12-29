@@ -18,6 +18,9 @@ extension Psionic: Codable {
         // TODO: brew foundrySystem, foundryActivities, foundryFlags, foundryEffects, foundryImg, foundryAdvice.
         // TODO: brew _foundryMerge.
         case copy = "_copy"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case copyOf = "_copyOf"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -42,6 +45,7 @@ extension Psionic: Codable {
         order = try container.decodeIfPresent(Order.self, forKey: .order)
         modes = try container.decodeIfPresent([Mode].self, forKey: .modes) ?? []
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
+        copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -54,5 +58,6 @@ extension Psionic: Codable {
         try container.encodeIfPresent(order, forKey: .order)
         try container.encodeIfPresent(!modes.isEmpty ? modes : nil, forKey: .modes)
         try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
+        try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
     }
 }

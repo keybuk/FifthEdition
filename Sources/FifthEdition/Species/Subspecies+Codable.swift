@@ -63,6 +63,9 @@ extension Subspecies: Codable {
         case speciesSource = "raceSource"
         case replacedProperties = "overwrite"
         case copy = "_copy"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case copyOf = "_copyOf"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -211,6 +214,7 @@ extension Subspecies: Codable {
                 replacedProperties.insert(property)
             }
         }
+        copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -305,6 +309,7 @@ extension Subspecies: Codable {
             }
         }
         try container.encodeIfPresent(!overwrites.isEmpty ? overwrites : nil, forKey: .replacedProperties)
+        try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
     }
 }
 

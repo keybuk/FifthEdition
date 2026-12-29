@@ -22,6 +22,9 @@ extension MagicVariant: Codable {
         case customProperties
         case copy = "_copy"
 
+        /// Added by FifthEdition, and not part of the schema.
+        case copyOf = "_copyOf"
+
         // Copies change what an item gets by the path of its key.
         case inheritedEntries = "inherits.entries"
         case inheritedNamePrefix = "inherits.namePrefix"
@@ -62,6 +65,7 @@ extension MagicVariant: Codable {
             [String: CustomProperty].self,
             forKey: .customProperties,
         ) ?? [:]
+        copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
 
         // A copy has only a source, and takes the rest from its parent.
         guard container.contains(.inherited) else {
@@ -142,6 +146,7 @@ extension MagicVariant: Codable {
         if removesStrengthRequirement {
             try inheritedContainer.encodeNil(forKey: .strength)
         }
+        try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
     }
 }
 

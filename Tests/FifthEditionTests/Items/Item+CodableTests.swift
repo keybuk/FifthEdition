@@ -27,6 +27,26 @@ struct ItemCodableTests {
     }
 
     @Test
+    func `Item that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Clothesline",
+                "source": "HB",
+                "entries": [
+                    "It is still rope."
+                ],
+                "_copyOf": {
+                    "name": "Rope",
+                    "source": "PHB"
+                }
+            }
+            """,
+            value: Item(name: "Clothesline", source: "HB", copyOf: "Rope|PHB", entries: ["It is still rope."]),
+        )
+    }
+
+    @Test
     func `Item with all properties`() throws {
         try testCodable(
             json: """

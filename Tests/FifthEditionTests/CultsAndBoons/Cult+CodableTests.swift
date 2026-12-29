@@ -26,6 +26,31 @@ struct CultCodableTests {
     }
 
     @Test
+    func `Cult that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Cult of the Ram",
+                "source": "HB",
+                "entries": [
+                    "Horns are worn."
+                ],
+                "_copyOf": {
+                    "name": "Cult of Orcus",
+                    "source": "MPMM"
+                }
+            }
+            """,
+            value: Cult(
+                name: "Cult of the Ram",
+                source: "HB",
+                copyOf: "Cult of Orcus|MPMM",
+                entries: ["Horns are worn."],
+            ),
+        )
+    }
+
+    @Test
     func `Cult with all properties`() throws {
         try testCodable(
             json: """

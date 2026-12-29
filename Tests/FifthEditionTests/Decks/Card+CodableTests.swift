@@ -25,6 +25,30 @@ struct CardCodableTests {
     }
 
     @Test
+    func `Card that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Sunburn",
+                "source": "HB",
+                "set": "Deck of Many Things",
+                "_copyOf": {
+                    "name": "Sun",
+                    "set": "Deck of Many Things",
+                    "source": "DMG"
+                }
+            }
+            """,
+            value: Card(
+                name: "Sunburn",
+                source: "HB",
+                copyOf: "Sun|Deck of Many Things|DMG",
+                set: "Deck of Many Things",
+            ),
+        )
+    }
+
+    @Test
     func `Card with all properties`() throws {
         try testCodable(
             json: """

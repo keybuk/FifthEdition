@@ -48,8 +48,8 @@ public struct Psionic: Equatable, Hashable, Sendable {
 
     /// Psionic that this is a copy of.
     ///
-    /// Set when the psionic is decoded as a ``Copy`` of its parent. It isn't encoded, because every property that was
-    /// taken from the parent is.
+    /// Set when the psionic is decoded as a ``Copy`` of its parent. It is encoded along with every property that was
+    /// taken from the parent.
     public var copyOf: UID?
 
     // MARK: Stats

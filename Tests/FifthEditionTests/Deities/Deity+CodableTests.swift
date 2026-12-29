@@ -25,6 +25,25 @@ struct DeityCodableTests {
     }
 
     @Test
+    func `Deity that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Tyr",
+                "pantheon": "Forgotten Realms",
+                "source": "HB",
+                "_copyOf": {
+                    "name": "Tyr",
+                    "pantheon": "Norse",
+                    "source": "PHB"
+                }
+            }
+            """,
+            value: Deity(name: "Tyr", source: "HB", copyOf: "Tyr|Norse|PHB", pantheon: .forgottenRealms),
+        )
+    }
+
+    @Test
     func `Deity with every property`() throws {
         try testCodable(
             json: """

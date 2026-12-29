@@ -88,8 +88,8 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Creature that this creature is a copy of.
     ///
     /// Set when the creature is decoded as a ``Copy`` with its parent, or made with
-    /// ``copy(name:source:preserving:applying:)``. It isn't encoded: a creature encodes complete, with every property
-    /// it took from its parent.
+    /// ``copy(name:source:preserving:applying:)``. It is encoded along with every property that was taken from the
+    /// parent.
     public var copyOf: UID?
 
     /// Versions of the creature: alternative stat blocks printed alongside it.
