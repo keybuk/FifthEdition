@@ -89,7 +89,18 @@ public extension UID.FormatStyle {
             case .titleCased: AttributedString(value.name).titleCased
             case .unmarked: AttributedString(value.name)
             }
-            attributed.reference = .content(style.entity, name: value.name, source: value.source)
+            attributed.reference = switch style.entity {
+            case .class:
+                .characterClass(
+                    name: value.name,
+                    source: value.source,
+                    subclassName: nil,
+                    subclassSource: nil,
+                    feature: nil,
+                )
+            default:
+                .content(style.entity, name: value.name, source: value.source)
+            }
             return attributed
         }
 
