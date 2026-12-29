@@ -242,7 +242,8 @@ extension Item: Codable {
             forKey: .optionalFeatures,
             configuration: .defaultSource("PHB"),
         ) ?? []
-        classFeatures = try container.decodeIfPresent(Set<String>.self, forKey: .classFeatures) ?? []
+        classFeatures = try container
+            .decodeIfPresent(Set<ClassFeature.Identifier>.self, forKey: .classFeatures) ?? []
         attachedSpells = try container.decodeIfPresent(AttachedSpells.self, forKey: .attachedSpells)
         spellScrollLevel = try container.decodeIfPresent(Int.self, forKey: .spellScrollLevel)
         abilityScores = try container.decodeIfPresent(AbilityScores.self, forKey: .abilityScores)

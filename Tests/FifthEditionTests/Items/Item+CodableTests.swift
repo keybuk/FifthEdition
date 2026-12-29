@@ -116,7 +116,7 @@ struct ItemCodableTests {
                     "replicate magic item|tce"
                 ],
                 "classFeatures": [
-                    "replicate magic item|artificer|efa|2|efa"
+                    "Replicate Magic Item|Artificer|EFA|2"
                 ],
                 "grantsProficiency": true,
                 "grantsLanguage": true,
@@ -170,7 +170,7 @@ struct ItemCodableTests {
                 hasReferences: true,
                 primaryDetail: "green",
                 secondaryDetail: "Beasts",
-                classFeatures: ["replicate magic item|artificer|efa|2|efa"],
+                classFeatures: ["Replicate Magic Item|Artificer|EFA|2"],
                 givesLanguage: true,
                 givesProficiency: true,
                 lootTables: ["Magic Item Table I|DMG"],

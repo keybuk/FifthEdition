@@ -216,7 +216,7 @@ public struct Item: Equatable, Hashable, Sendable {
     // MARK: Tags
 
     /// Class features that can make the item.
-    public var classFeatures: Set<String> = []
+    public var classFeatures: Set<ClassFeature.Identifier> = []
 
     /// Whether the item lets a character speak or understand a language.
     public var givesLanguage: Bool = false
