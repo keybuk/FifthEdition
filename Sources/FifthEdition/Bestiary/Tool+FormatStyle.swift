@@ -47,7 +47,11 @@ public extension Gear.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Gear) -> AttributedString {
-            var name = AttributedString(value.displayName ?? value.name)
+            var name = if let displayName = value.displayName {
+                AttributedString(displayName)
+            } else {
+                AttributedString(value.uid.name).titleCased
+            }
             var attributed: AttributedString
             if value.quantity > 1 {
                 var morphology = Morphology()

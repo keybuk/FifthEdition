@@ -13,30 +13,17 @@ extension Gear: Codable {
     }
 
     public init(from decoder: any Decoder) throws {
-        // Value is an string item reference, or an object.
-        if let container = try? decoder.singleValueContainer(),
-           let item = try? container.decode(String.self)
-        {
-            if let gear = Self(uid: item) {
-                self = gear
-            } else {
-                throw DecodingError.dataCorruptedError(in: container,
-                                                       debugDescription: "Could not parse gear: \(item)")
-            }
-        } else {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            let item = try container.decode(String.self, forKey: .item)
-            if let gear = try Self(uid: item,
-                                   displayName: container.decodeIfPresent(String.self, forKey: .displayName),
-                                   quantity: container.decodeIfPresent(Int.self, forKey: .quantity) ?? 1)
-            {
-                self = gear
-            } else {
-                throw DecodingError.dataCorruptedError(forKey: .item,
-                                                       in: container,
-                                                       debugDescription: "Could not parse gear: \(item)")
-            }
+        // "chain mail|xphb"
+        if (try? decoder.singleValueContainer().decode(String.self)) != nil {
+            uid = try UID(from: decoder)
+            return
         }
+
+        // {"item": "dagger|xphb", "quantity": 6, "displayName": "Silvered Dagger"}
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        uid = try container.decode(UID.self, forKey: .item)
+        quantity = try container.decodeIfPresent(Int.self, forKey: .quantity) ?? 1
+        displayName = try container.decodeIfPresent(String.self, forKey: .displayName)
     }
 
     public func encode(to encoder: any Encoder) throws {

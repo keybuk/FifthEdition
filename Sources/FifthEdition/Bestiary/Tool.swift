@@ -14,11 +14,9 @@ import RawRepresentableOptions
 /// items are given in the stat block.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Gear: Equatable, Hashable, Sendable {
-    /// Item name.
-    public var name: String
-
-    /// Source identifier the item comes from.
-    public var source: String
+    /// Identifier of the item.
+    @Init(label: "_")
+    public var uid: UID
 
     /// Alternate name to use for display.
     public var displayName: String?
@@ -27,39 +25,26 @@ public struct Gear: Equatable, Hashable, Sendable {
     public var quantity: Int = 1
 }
 
-public extension Gear {
-    /// Initialize gear from a uid.
-    /// - Parameters:
-    ///   - uid: Name and source in uid format.
-    ///   - displayName: Alternate name to use for display.
-    ///   - quantity: Quantity of item equipped.
-    init?(uid: String, displayName: String? = nil, quantity: Int = 1) {
-        guard let index = uid.firstIndex(of: "|") else { return nil }
-
-        // Capitalization of English game term not localized.
-        name = uid[..<index].capitalized
-        source = uid[uid.index(after: index)...].uppercased()
-
-        self.displayName = displayName
-        self.quantity = quantity
-    }
-
-    /// Returns the gear name and source in uid format.
-    var uid: String {
-        "\(name.lowercased())|\(source.lowercased())"
-    }
-}
-
 extension Gear: Comparable {
     public static func < (lhs: Self, rhs: Self) -> Bool {
-        if (lhs.displayName ?? lhs.name) != (rhs.displayName ?? rhs.name) {
-            (lhs.displayName ?? lhs.name) < (rhs.displayName ?? rhs.name)
-        } else if lhs.name != rhs.name {
-            lhs.name < rhs.name
+        // Case is not significant in an identifier, so it doesn't change the order. English names not localized.
+        let lhsName = lhs.uid.name.lowercased()
+        let rhsName = rhs.uid.name.lowercased()
+        let lhsSource = lhs.uid.source.lowercased()
+        let rhsSource = rhs.uid.source.lowercased()
+
+        // The order of names as printed is that of the stat block.
+        let lhsPrintedName = lhs.displayName?.lowercased() ?? lhsName
+        let rhsPrintedName = rhs.displayName?.lowercased() ?? rhsName
+
+        return if lhsPrintedName != rhsPrintedName {
+            lhsPrintedName < rhsPrintedName
+        } else if lhsName != rhsName {
+            lhsName < rhsName
         } else if lhs.displayName != rhs.displayName {
-            lhs.displayName == nil
-        } else if lhs.source != rhs.source {
-            lhs.source < rhs.source
+            (lhs.displayName ?? "") < (rhs.displayName ?? "")
+        } else if lhsSource != rhsSource {
+            lhsSource < rhsSource
         } else {
             lhs.quantity < rhs.quantity
         }
