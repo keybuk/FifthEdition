@@ -78,6 +78,11 @@ struct CharacterClassCodableTests {
                         ]
                     }
                 ],
+                "startingProficiencies": {
+                    "tools": [
+                        "one type of {@item artisan's tools|PHB}"
+                    ]
+                },
                 "primaryAbility": [
                     {
                         "dex": true,
@@ -118,6 +123,7 @@ struct CharacterClassCodableTests {
                 primaryAbility: [[.dexterity, .wisdom]],
                 hitDie: .d8,
                 savingThrows: [.strength, .dexterity],
+                startingProficiencies: .init(tools: ["one type of {@item artisan's tools|PHB}"]),
                 classGroups: [.warrior],
                 isSidekick: true,
                 isHero: true,
