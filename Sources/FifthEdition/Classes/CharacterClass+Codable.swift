@@ -1,0 +1,143 @@
+//
+//  CharacterClass+Codable.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/29/26.
+//
+
+extension CharacterClass: Codable {
+    enum CodingKeys: String, CaseIterable, CodingKey {
+        case name
+        case alias
+        case source
+        case otherSources
+        case referenceSources
+        case edition
+        case hasReprint = "isReprinted"
+        case reprintedAs
+        case reskinOf
+        case subclassesFrom = "includeSubclassesFrom"
+        case classGroups = "classGroup"
+        case isSidekick
+        case isHero
+        case hitDie = "hd"
+        case savingThrows = "proficiency"
+        case primaryAbility
+        case features = "classFeatures"
+        case subclassTitle
+        case page
+        // TODO: fluff.
+        case hasFluff
+        case hasFluffImages
+        case srd
+        case srd52
+        case basicRules
+        case basicRules2024
+    }
+
+    enum HitDieCodingKeys: String, CodingKey {
+        case number
+        case faces
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        name = try container.decode(String.self, forKey: .name)
+        alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
+        source = try container.decode(String.self, forKey: .source)
+        otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
+        referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
+        hasReprint = try container.decodeIfPresent(Bool.self, forKey: .hasReprint) ?? false
+        reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
+        reskinOf = try container.decodeIfPresent(
+            [UID].self,
+            forKey: .reskinOf,
+            configuration: .defaultSource("PHB"),
+        ) ?? []
+        subclassesFrom = try container.decodeIfPresent(
+            Set<UID>.self,
+            forKey: .subclassesFrom,
+            configuration: .defaultSource("PHB"),
+        ) ?? []
+        classGroups = try container.decodeIfPresent(Set<Prerequisite.ClassGroup>.self, forKey: .classGroups) ?? []
+        isSidekick = try container.decodeIfPresent(Bool.self, forKey: .isSidekick) ?? false
+        isHero = try container.decodeIfPresent(Bool.self, forKey: .isHero) ?? false
+
+        // {"number": 1, "faces": 12}
+        if container.contains(.hitDie) {
+            let hitDieContainer = try container.nestedContainer(keyedBy: HitDieCodingKeys.self, forKey: .hitDie)
+            let number = try hitDieContainer.decode(Int.self, forKey: .number)
+            let faces = try hitDieContainer.decode(Int.self, forKey: .faces)
+            guard number == 1, let hitDie = Die(sides: faces) else {
+                throw DecodingError.dataCorruptedError(
+                    forKey: .hitDie,
+                    in: container,
+                    debugDescription: "Hit die is not a single die: \(number)d\(faces)",
+                )
+            }
+            self.hitDie = hitDie
+        }
+
+        savingThrows = try container.decodeIfPresent(
+            Set<Ability>.self,
+            forKey: .savingThrows,
+            configuration: .abbreviated,
+        ) ?? []
+
+        // [{"dex": true, "wis": true}] for both, or [{"str": true}, {"dex": true}] for either.
+        let primaryAbility = try container.decodeIfPresent([[Ability: Bool]].self, forKey: .primaryAbility) ?? []
+        self.primaryAbility = primaryAbility.map { abilities in Set(abilities.filter(\.value).keys) }
+        features = try container.decodeIfPresent([Feature].self, forKey: .features) ?? []
+        subclassTitle = try container.decodeIfPresent(String.self, forKey: .subclassTitle)
+        page = try container.decodeIfPresent(Page.self, forKey: .page)
+        hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
+        hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
+        srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
+        srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
+        basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
+        basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(!alias.isEmpty ? alias : nil, forKey: .alias)
+        try container.encode(source, forKey: .source)
+        try container.encodeIfPresent(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)
+        try container.encodeIfPresent(!referenceSources.isEmpty ? referenceSources : nil, forKey: .referenceSources)
+        try container.encodeIfPresent(_edition, forKey: .edition)
+        try container.encodeIfPresent(hasReprint ? true : nil, forKey: .hasReprint)
+        try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
+        try container.encodeIfPresent(!reskinOf.isEmpty ? reskinOf : nil, forKey: .reskinOf)
+        try container.encodeIfPresent(!subclassesFrom.isEmpty ? subclassesFrom : nil, forKey: .subclassesFrom)
+        try container.encodeIfPresent(!classGroups.isEmpty ? classGroups : nil, forKey: .classGroups)
+        try container.encodeIfPresent(isSidekick ? true : nil, forKey: .isSidekick)
+        try container.encodeIfPresent(isHero ? true : nil, forKey: .isHero)
+        if let hitDie {
+            var hitDieContainer = container.nestedContainer(keyedBy: HitDieCodingKeys.self, forKey: .hitDie)
+            try hitDieContainer.encode(1, forKey: .number)
+            try hitDieContainer.encode(hitDie.sides, forKey: .faces)
+        }
+        try container.encodeIfPresent(
+            !savingThrows.isEmpty ? savingThrows : nil,
+            forKey: .savingThrows,
+            configuration: .abbreviated,
+        )
+        if !primaryAbility.isEmpty {
+            let primaryAbility = primaryAbility.map { abilities in
+                Dictionary(uniqueKeysWithValues: abilities.map { ($0, true) })
+            }
+            try container.encode(primaryAbility, forKey: .primaryAbility)
+        }
+        try container.encodeIfPresent(!features.isEmpty ? features : nil, forKey: .features)
+        try container.encodeIfPresent(subclassTitle, forKey: .subclassTitle)
+        try container.encodeIfPresent(page, forKey: .page)
+        try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
+        try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
+        try container.encodeIfPresent(srd, forKey: .srd)
+        try container.encodeIfPresent(srd52, forKey: .srd52)
+        try container.encodeIfPresent(basicRules, forKey: .basicRules)
+        try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
+    }
+}
