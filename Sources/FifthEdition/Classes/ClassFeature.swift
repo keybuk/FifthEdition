@@ -11,6 +11,10 @@ import MemberwiseInit
 ///
 /// A class may give features of one name at several levels, so a feature is identified by its ``identifier``
 /// rather than its ``uid``.
+///
+/// ## Parsing
+/// The collection of the features of classes in the 5etools data is obtained by parsing ``Classes`` and iterating the
+/// ``Classes/classFeatures`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct ClassFeature: Equatable, Hashable, Sendable {
     // MARK: Name

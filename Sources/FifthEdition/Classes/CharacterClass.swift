@@ -11,6 +11,10 @@ import MemberwiseInit
 ///
 /// A class lists the ``ClassFeature``s that it gives, and a character of the class goes on to choose a
 /// ``Subclass`` with features of its own.
+///
+/// ## Parsing
+/// The collection of classes in the 5etools data is obtained by parsing ``Classes`` and iterating the
+/// ``Classes/classes`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct CharacterClass: Equatable, Hashable, Sendable {
     // MARK: Name
