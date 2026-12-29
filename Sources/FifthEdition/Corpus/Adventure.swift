@@ -110,7 +110,7 @@ public struct Adventure: Equatable, Hashable, Sendable {
     public var entries: [Entry] = []
 }
 
-extension Adventure: DecodableContent {
+extension Adventure: CodableContent {
     /// Kind of content that this is.
     public static let entity: Entity = .adventure
 }

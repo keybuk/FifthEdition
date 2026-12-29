@@ -10,7 +10,7 @@ import FifthEdition
 /// Content of any number of containers, by kind.
 struct LoadedContent: Sendable {
     /// Content of each kind.
-    private var contents: [Entity: [any DecodableContent]] = [:]
+    private var contents: [Entity: [any CodableContent]] = [:]
 
     /// Books and adventures, by source identifier.
     private var sources: [String: Source] {
@@ -39,7 +39,7 @@ struct LoadedContent: Sendable {
     ///   - type: Type of the content.
     ///   - entity: Kind of the content, when it differs from the kind of its type.
     /// - Returns: Content, in no particular order.
-    func contents<Content: DecodableContent>(
+    func contents<Content: CodableContent>(
         of _: Content.Type,
         entity: Entity = Content.entity,
     ) -> [Content] {

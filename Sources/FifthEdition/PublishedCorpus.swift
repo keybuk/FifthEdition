@@ -8,7 +8,7 @@
 import Foundation
 
 /// Common properties of source books and adventures.
-public protocol PublishedCorpus: DecodableContent {
+public protocol PublishedCorpus: CodableContent {
     /// Unique identifier used to reference the book or adventure in links.
     var id: String { get set }
 

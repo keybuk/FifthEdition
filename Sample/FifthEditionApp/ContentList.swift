@@ -124,7 +124,7 @@ private struct ListedSelection<ID: Hashable>: Equatable {
     let selection: ID?
 }
 
-extension ContentList where Content: DecodableContent, ID == ContentIdentity {
+extension ContentList where Content: CodableContent, ID == ContentIdentity {
     /// Creates a view of a list of content of one kind.
     /// - Parameters:
     ///   - groups: Content to list.

@@ -65,7 +65,7 @@ Each ``ContentCollection`` pairs a property of the container with the kind of co
 without knowing which properties a container has, such as to index it by kind and identity:
 
 ```swift
-var library: [Entity: [UID: any DecodableContent]] = [:]
+var library: [Entity: [UID: any CodableContent]] = [:]
 
 func add<Container: ContentContainer>(_ container: Container) {
     for collection in Container.collections {
@@ -83,7 +83,7 @@ specific. The groups of items in ``Items/groups`` are each an ``Item``, but thei
 A UID is enough to identify content of every kind but two. Deities may share a name and source with a deity of another
 pantheon, and cards with a card of another set. Index those by their ``Deity/identifier`` and ``Card/identifier``.
 
-Everything in a container is ``DecodableContent``, with a name and a source. All of it is ``PublishedContent`` too, with
+Everything in a container is ``CodableContent``, with a name and a source. All of it is ``PublishedContent`` too, with
 a page and an edition, except for each ``Book`` and ``Adventure``, which are ``PublishedCorpus``. Cast it to use those
 properties:
 
@@ -276,7 +276,7 @@ of items apart from the rest, and each of both is an ``Item``.
 
 ### Storing Content
 
-An app can store each piece of content by itself, because all ``DecodableContent`` can be encoded. Decode it again with
+An app can store each piece of content by itself, because all ``CodableContent`` can be encoded. Decode it again with
 the ``ContentCollection/type`` of the collection that it came from:
 
 ```swift

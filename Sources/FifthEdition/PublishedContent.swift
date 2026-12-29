@@ -12,8 +12,8 @@
 ///
 /// Not every kind of content has every property in the 5etools schema; they are provided regardless, so that all
 /// content can be handled in the same way.
-public protocol PublishedContent: DecodableContent {
-    /// Page number in ``DecodableContent/source``.
+public protocol PublishedContent: CodableContent {
+    /// Page number in ``CodableContent/source``.
     var page: Page? { get set }
 
     /// Whether this content is present in SRD 5.1

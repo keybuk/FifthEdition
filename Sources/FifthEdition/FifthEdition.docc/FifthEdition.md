@@ -50,13 +50,13 @@ Swift support for 5etools schema.
 
 ### Parsing Support
 
+- ``CodableContent``
 - ``ContentCollection``
 - ``ContentContainer``
 - ``ContentIdentifier``
 - ``ContentLocation``
 - ``CopyableContentContainer``
 - ``CopyDecodingConfiguration``
-- ``DecodableContent``
 - ``Entity``
 - ``Index``
 - ``Meta``

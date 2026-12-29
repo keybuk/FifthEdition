@@ -11,11 +11,11 @@ import SwiftUI
 /// View of content in a list, displaying its name and page, or the date of publication of a book or adventure.
 struct ContentRow: View {
     /// Content to display.
-    private let content: any DecodableContent
+    private let content: any CodableContent
 
     /// Creates a view of content in a list.
     /// - Parameter content: Content to display.
-    init(_ content: any DecodableContent) {
+    init(_ content: any CodableContent) {
         self.content = content
     }
 
