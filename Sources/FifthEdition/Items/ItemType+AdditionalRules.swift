@@ -24,3 +24,8 @@ public extension ItemType {
         public var entries: [Entry] = []
     }
 }
+
+extension ItemType.AdditionalRules: CodableContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .itemTypeAdditionalEntries
+}
