@@ -45,7 +45,7 @@ struct EntryCodableTests {
                 },
                 {
                     "type": "refOptionalfeature",
-                    "optionalfeature": "agonizing blast|phb",
+                    "optionalfeature": "Agonizing Blast|PHB",
                     "name": "Blast",
                     "preserve": {
                         "prerequisite": true,
@@ -54,7 +54,7 @@ struct EntryCodableTests {
                 },
                 {
                     "type": "refFeat",
-                    "feat": "alert|xphb",
+                    "feat": "Alert|XPHB",
                     "name": "Alert"
                 }
             ]
@@ -95,11 +95,11 @@ struct EntryCodableTests {
             [
                 {
                     "type": "refOptionalfeature",
-                    "optionalfeature": "agonizing blast|phb"
+                    "optionalfeature": "Agonizing Blast|PHB"
                 },
                 {
                     "type": "refFeat",
-                    "feat": "alert|phb"
+                    "feat": "Alert|PHB"
                 }
             ]
             """,
