@@ -8,11 +8,11 @@
 public extension Entry {
     /// Whether the entry is text.
     ///
-    /// Strings, integers, links, and ingredients, inline entries and attacks made only of those are text, which
-    /// `AttributedString(entry:locale:)` formats. Any other entry, such as a list or a table, is not.
+    /// Strings, integers, bonuses, dice, links, and ingredients, inline entries and attacks made only of those are
+    /// text, which `AttributedString(entry:locale:)` formats. Any other entry, such as a list or a table, is not.
     var isText: Bool {
         switch self {
-        case .integer, .link, .string: true
+        case .bonus, .bonusSpeed, .dice, .integer, .link, .string: true
         case let .attack(attack): attack.text.isText
         case let .ingredient(ingredient): ingredient.entry.isText
         case let .inline(block), let .inlineBlock(block): block.entries.allSatisfy(\.isText)

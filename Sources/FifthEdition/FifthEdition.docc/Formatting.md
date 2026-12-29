@@ -140,8 +140,8 @@ themselves written this way.
 ## Formatting Entries
 
 An ``Entry`` has no format style, because most kinds of entry aren't a line of text: a list or a table needs a view to
-lay it out. Those that are text, being strings, numbers, and inline entries made only of those, can be made into an
-attributed string with ``Foundation/AttributedString/init(entry:locale:)``:
+lay it out. Those that are text, being strings, numbers, bonuses, dice, and inline entries made only of those, can be
+made into an attributed string with ``Foundation/AttributedString/init(entry:locale:)``:
 
 ```swift
 let entry: Entry = "The target has the {@condition poisoned} condition."
@@ -151,6 +151,10 @@ AttributedString(entry: entry)
 let list: Entry = .list(.init(items: ["A torch", "A rope"]))
 AttributedString(entry: list)
 // nil
+
+let bonus: Entry = .bonusSpeed(.init(value: 10))
+AttributedString(entry: bonus)
+// "+10 ft."
 ```
 
 The markup in the strings is parsed, so the text has the same attributes as text from ``MarkupFormatStyle``. Check
