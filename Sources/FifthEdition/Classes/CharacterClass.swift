@@ -77,6 +77,9 @@ public struct CharacterClass: Equatable, Hashable, Sendable {
     /// Proficiencies that the class gives to a new character.
     public var startingProficiencies: StartingProficiencies?
 
+    /// Equipment that the class gives to a new character.
+    public var startingEquipment: Equipment?
+
     /// Requirements that a character must meet to take the class at all, or `nil` when there are none.
     public var requirements: Requirements?
 

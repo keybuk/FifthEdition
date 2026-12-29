@@ -24,6 +24,7 @@ extension CharacterClass: Codable {
         case savingThrows = "proficiency"
         case tableGroups = "classTableGroups"
         case startingProficiencies
+        case startingEquipment
         case requirements
         case primaryAbility
         case multiclassing
@@ -104,6 +105,7 @@ extension CharacterClass: Codable {
             StartingProficiencies.self,
             forKey: .startingProficiencies,
         )
+        startingEquipment = try container.decodeIfPresent(Equipment.self, forKey: .startingEquipment)
         requirements = try container.decodeIfPresent(Requirements.self, forKey: .requirements)
 
         // [{"dex": true, "wis": true}] for both, or [{"str": true}, {"dex": true}] for either.
@@ -149,6 +151,7 @@ extension CharacterClass: Codable {
         )
         try container.encodeIfPresent(!tableGroups.isEmpty ? tableGroups : nil, forKey: .tableGroups)
         try container.encodeIfPresent(startingProficiencies, forKey: .startingProficiencies)
+        try container.encodeIfPresent(startingEquipment, forKey: .startingEquipment)
         try container.encodeIfPresent(requirements, forKey: .requirements)
         if !primaryAbility.isEmpty {
             let primaryAbility = primaryAbility.map { abilities in

@@ -83,6 +83,12 @@ struct CharacterClassCodableTests {
                         "one type of {@item artisan's tools|PHB}"
                     ]
                 },
+                "startingEquipment": {
+                    "additionalFromBackground": true,
+                    "default": [
+                        "10 {@item dart|phb|darts}"
+                    ]
+                },
                 "requirements": {
                     "wis": 15
                 },
@@ -133,6 +139,7 @@ struct CharacterClassCodableTests {
                 hitDie: .d8,
                 savingThrows: [.strength, .dexterity],
                 startingProficiencies: .init(tools: ["one type of {@item artisan's tools|PHB}"]),
+                startingEquipment: .init(isInAdditionToBackground: true, items: ["10 {@item dart|phb|darts}"]),
                 requirements: .init(abilities: [.wisdom: 15]),
                 multiclassing: .init(requirements: .init(abilities: [.dexterity: 13, .wisdom: 13])),
                 classGroups: [.warrior],
