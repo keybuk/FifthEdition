@@ -54,6 +54,19 @@ struct ItemEntriesTests {
     }
 
     @Test
+    func `Several resistances are listed in English`() {
+        let item = Item(
+            name: "Ring",
+            source: "HB",
+            damageResistances: [.damage(.fire), .damage(.cold)],
+            entries: ["{#itemEntry Ring of Resistance|XDMG}"],
+            hasReferences: true,
+            secondaryDetail: "gems",
+        )
+        #expect(item.resolvingEntries(using: Self.itemEntries).entries == ["cold and fire gems"])
+    }
+
+    @Test
     func `Shared text that isn't known is left as it is`() {
         let item = Item(
             name: "Ring",

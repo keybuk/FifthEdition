@@ -51,8 +51,12 @@ private extension Item {
     /// - Parameter entry: Text to fill in.
     /// - Returns: The filled-in text.
     func filling(_ entry: Entry) -> Entry {
+        // The text is English in any locale, so what is filled in must be as well.
         let resistances = damageResistances.sorted()
-            .formatted(.list(memberStyle: .susceptible(case: .lowercased), type: .and))
+            .formatted(
+                .list(memberStyle: .susceptible(case: .lowercased), type: .and).locale(Locale(identifier: "en_US")),
+            )
+
         return entry
             // {{item.resist}}, {{getFullImmRes item.resist}}
             .replacing("{{item.resist}}", with: resistances)
