@@ -1,5 +1,5 @@
 //
-//  DecodableContentTests.swift
+//  CodableContentTests.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 12/25/26.
@@ -9,7 +9,7 @@ import Foundation
 import Testing
 @testable import FifthEdition
 
-struct DecodableContentTests {
+struct CodableContentTests {
     static let book = Book(
         name: "Plane Shift: Zendikar",
         id: "PS-Z",
@@ -21,19 +21,19 @@ struct DecodableContentTests {
 
     @Test
     func `entity of the type is used through the protocol`() {
-        let content: any DecodableContent = Condition.Rules(name: "Blinded", source: "XPHB", entries: [])
+        let content: any CodableContent = Condition.Rules(name: "Blinded", source: "XPHB", entries: [])
         #expect(type(of: content).entity == .condition)
     }
 
     @Test
     func `uid is made from the name and source`() {
-        let content: any DecodableContent = Self.book
+        let content: any CodableContent = Self.book
         #expect(content.uid == UID("Plane Shift: Zendikar", source: "PSZ"))
     }
 
     @Test
     func `Published content is told from books`() {
-        let content: [any DecodableContent] = [
+        let content: [any CodableContent] = [
             Self.book,
             Condition.Rules(name: "Blinded", source: "XPHB", entries: []),
         ]

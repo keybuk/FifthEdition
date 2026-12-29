@@ -71,7 +71,7 @@ extension BastionFacilities: CopyableContentContainer {
     ///   - entity: Kind of the content, as given by one of the ``collections``.
     ///   - configuration: Configuration to add to.
     public static func addParents(
-        _ contents: [any DecodableContent],
+        _ contents: [any CodableContent],
         of entity: Entity,
         to configuration: inout CopyDecodingConfiguration<BastionFacility>,
     ) {

@@ -60,7 +60,7 @@ struct ContentCollectionTests {
         let content = try #require(collection.content(of: conditions).first)
         let data = try JSONEncoder().encode(content)
 
-        let decoded: any DecodableContent = try JSONDecoder().decode(collection.type, from: data)
+        let decoded: any CodableContent = try JSONDecoder().decode(collection.type, from: data)
         #expect(decoded as? Condition.Rules == conditions.conditions.first)
     }
 

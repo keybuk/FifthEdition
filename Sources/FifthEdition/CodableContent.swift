@@ -1,5 +1,5 @@
 //
-//  DecodableContent.swift
+//  CodableContent.swift
 //  FifthEdition
 //
 //  Created by Scott James Remnant on 12/25/26.
@@ -13,7 +13,7 @@
 ///
 /// All content can be encoded, so an app can keep each piece of it in a store of its own, and later decode it by the
 /// ``ContentCollection/type`` of the collection that it came from. See <doc:Parsing#Storing-Content>.
-public protocol DecodableContent: Codable, Equatable, Hashable, Sendable {
+public protocol CodableContent: Codable, Equatable, Hashable, Sendable {
     /// Kind of content that this is.
     static var entity: Entity { get }
 
@@ -24,7 +24,7 @@ public protocol DecodableContent: Codable, Equatable, Hashable, Sendable {
     var source: String { get set }
 }
 
-public extension DecodableContent {
+public extension CodableContent {
     /// Identifier used to refer to this content.
     var uid: UID {
         UID(name, source: source)

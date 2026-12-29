@@ -83,7 +83,7 @@ public struct Book: Equatable, Hashable, Sendable {
     public var entries: [Entry] = []
 }
 
-extension Book: DecodableContent {
+extension Book: CodableContent {
     /// Kind of content that this is.
     public static let entity: Entity = .book
 }

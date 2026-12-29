@@ -14,7 +14,7 @@ import MemberwiseInit
 /// items there are, and which tables each is in. Those are the ``gemstones`` and ``artObjects``, found by their
 /// ``ValuablesTable/value``, and the ``magicItems``, found by their ``MagicItemTable/type``.
 ///
-/// The tables of the 2014 and the 2024 books are both here, so use those that come from the ``DecodableContent/source``
+/// The tables of the 2014 and the 2024 books are both here, so use those that come from the ``CodableContent/source``
 /// of the hoard. The dragon hoards use the 2014 tables.
 ///
 /// ## Parsing

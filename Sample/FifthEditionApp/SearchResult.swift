@@ -10,7 +10,7 @@ import FifthEdition
 /// Content of any kind that matches a search.
 struct SearchResult: Sendable {
     /// Content that matches.
-    let content: any DecodableContent
+    let content: any CodableContent
 
     /// Kind of the content.
     let kind: ContentKind
@@ -22,7 +22,7 @@ struct SearchResult: Sendable {
     /// - Parameters:
     ///   - content: Content that matches.
     ///   - kind: Kind of the content.
-    init(content: any DecodableContent, kind: ContentKind) {
+    init(content: any CodableContent, kind: ContentKind) {
         self.content = content
         self.kind = kind
         // Sorting thousands of results by page takes much longer when each comparison has to look for it.

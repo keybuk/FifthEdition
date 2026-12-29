@@ -19,7 +19,7 @@ enum ContentIdentity: Equatable, Hashable, Sendable {
     case uid(UID)
 }
 
-extension DecodableContent {
+extension CodableContent {
     /// Identity of the content.
     var identity: ContentIdentity {
         switch self {

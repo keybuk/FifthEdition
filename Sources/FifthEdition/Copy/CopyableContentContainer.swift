@@ -55,7 +55,7 @@ public protocol CopyableContentContainer: ContentContainer, DecodableWithConfigu
     ///   - entity: Kind of the content, as given by one of the ``ContentContainer/collections``.
     ///   - configuration: Configuration to add to.
     static func addParents(
-        _ contents: [any DecodableContent],
+        _ contents: [any CodableContent],
         of entity: Entity,
         to configuration: inout DecodingConfiguration,
     )

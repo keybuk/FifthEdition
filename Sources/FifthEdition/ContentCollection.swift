@@ -19,25 +19,25 @@
 public struct ContentCollection<Container>: Sendable {
     /// Kind of the content.
     ///
-    /// This differs from the ``DecodableContent/entity`` of ``type`` when the container holds a more specific kind,
+    /// This differs from the ``CodableContent/entity`` of ``type`` when the container holds a more specific kind,
     /// such as the groups of items in ``Items/groups``.
     public let entity: Entity
 
     /// Closure that returns the content of a container, with its type erased.
-    private let erasedContent: @Sendable (Container) -> [any DecodableContent]
+    private let erasedContent: @Sendable (Container) -> [any CodableContent]
 
     /// Key path of the property of the container that holds the content.
     public let keyPath: PartialKeyPath<Container> & Sendable
 
     /// Type of the content.
-    public let type: any DecodableContent.Type
+    public let type: any CodableContent.Type
 
     /// Creates a collection.
     ///
     /// - Parameters:
     ///   - keyPath: Key path of the property of the container that holds the content.
     ///   - entity: Kind of the content, when it differs from the kind of its type.
-    public init<Content: DecodableContent>(
+    public init<Content: CodableContent>(
         _ keyPath: KeyPath<Container, [Content]> & Sendable,
         entity: Entity = Content.entity,
     ) {
@@ -53,7 +53,7 @@ public struct ContentCollection<Container>: Sendable {
     ///   - container: Container that holds the content.
     ///
     /// - Returns: Content, in the order of the container.
-    public func content(of container: Container) -> [any DecodableContent] {
+    public func content(of container: Container) -> [any CodableContent] {
         erasedContent(container)
     }
 }
