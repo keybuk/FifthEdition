@@ -14,9 +14,9 @@ struct GearCodableTests {
     func `Gear encodes as uid string`() throws {
         try testCodable(
             json: """
-            "chain mail|xphb"
+            "Chain Mail|XPHB"
             """,
-            value: Gear(name: "Chain Mail", source: "XPHB"),
+            value: Gear("Chain Mail|XPHB"),
         )
     }
 
@@ -25,11 +25,11 @@ struct GearCodableTests {
         try testCodable(
             json: """
             {
-                "item": "dagger|xphb",
+                "item": "Dagger|XPHB",
                 "quantity": 4
             }
             """,
-            value: Gear(name: "Dagger", source: "XPHB", quantity: 4),
+            value: Gear("Dagger|XPHB", quantity: 4),
         )
     }
 
@@ -38,38 +38,60 @@ struct GearCodableTests {
         try testCodable(
             json: """
             {
-                "item": "dagger|xphb",
+                "item": "Dagger|XPHB",
                 "displayName": "Unsilvered Dagger"
             }
             """,
-            value: Gear(name: "Dagger", source: "XPHB", displayName: "Unsilvered Dagger"),
+            value: Gear("Dagger|XPHB", displayName: "Unsilvered Dagger"),
         )
+    }
+
+    @Test
+    func `Gear encodes identifier in the case that it is written`() throws {
+        try testCodable(
+            json: """
+            "brass knuckles|Pugilist2024"
+            """,
+            value: Gear("brass knuckles|Pugilist2024"),
+        )
+    }
+
+    @Test
+    func `Gear without a source throws`() {
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Gear.self, from: Data(#""manacles""#.utf8))
+        }
     }
 }
 
 struct GearComparableTests {
     @Test
+    func `Gear compare without regard to case of identifier`() {
+        #expect(Gear("dagger|xphb") == Gear("Dagger|XPHB"))
+        #expect(!(Gear("dagger|xphb") < Gear("Dagger|XPHB")))
+        #expect(!(Gear("Dagger|XPHB") < Gear("dagger|xphb")))
+        #expect(Gear("breastplate|xphb") < Gear("Longbow|XPHB"))
+    }
+
+    @Test
     func `Gear compare by name`() {
-        #expect(Gear(name: "Breastplate", source: "XPHB") < Gear(name: "Longbow", source: "XPHB"))
+        #expect(Gear("Breastplate|XPHB") < Gear("Longbow|XPHB"))
     }
 
     @Test
     func `Gear compare by displayName`() {
-        #expect(Gear(name: "Manacles", source: "XPHB", displayName: "Leather Cuffs") < Gear(
-            name: "Longbow",
-            source: "XPHB",
-        ))
+        #expect(Gear("Manacles|XPHB", displayName: "Leather Cuffs") < Gear("Longbow|XPHB"))
     }
 
     static let ordered: [Gear] = [
-        Gear(name: "Breastplate", source: "XPHB"),
-        Gear(name: "Dagger", source: "PHB"),
-        Gear(name: "Dagger", source: "XPHB"),
-        Gear(name: "Dagger", source: "XPHB", quantity: 4),
-        Gear(name: "Dagger", source: "XPHB", displayName: "Dagger"),
-        Gear(name: "Knife", source: "XPHB", displayName: "Dagger"),
-        Gear(name: "Manacles", source: "XPHB", displayName: "Leather Cuffs"),
-        Gear(name: "Longbow", source: "XPHB"),
+        Gear("Breastplate|XPHB"),
+        Gear("Dagger|PHB"),
+        Gear("Dagger|XPHB"),
+        Gear("Dagger|XPHB", quantity: 4),
+        Gear("Dagger|XPHB", displayName: "Dagger"),
+        Gear("Knife|XPHB", displayName: "Dagger"),
+        Gear("Manacles|XPHB", displayName: "Leather Cuffs"),
+        Gear("Longbow|XPHB"),
     ]
 
     @Test(arguments: ordered)
@@ -105,7 +127,7 @@ struct GearFormatStyleTests {
 
     @Test
     func `gear() formats name`() {
-        let gear = Gear(name: "Manacles", source: "XPHB")
+        let gear = Gear("Manacles|XPHB")
 
         let formatter = Gear.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(gear)
@@ -117,9 +139,21 @@ struct GearFormatStyleTests {
     }
 
     @Test
+    func `gear() capitalizes name`() {
+        let gear = Gear("helm of domination|wow")
+
+        let formatter = Gear.FormatStyle().locale(Self.locale)
+        let formatted = formatter.format(gear)
+        #expect(formatted == "Helm of Domination")
+
+        let attributed = formatter.attributed.format(gear)
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.gear == gear)
+    }
+
+    @Test
     func `gear() formats display name`() {
-        let gear = Gear(name: "Manacles",
-                        source: "XPHB",
+        let gear = Gear("Manacles|XPHB",
                         displayName: "Leather Cuffs")
 
         let formatter = Gear.FormatStyle().locale(Self.locale)
@@ -133,8 +167,7 @@ struct GearFormatStyleTests {
 
     @Test
     func `gear() formats quantity with plural name`() {
-        let gear = Gear(name: "Longbow",
-                        source: "XPHB",
+        let gear = Gear("Longbow|XPHB",
                         quantity: 2)
 
         let formatter = Gear.FormatStyle().locale(Self.locale)
@@ -149,61 +182,27 @@ struct GearFormatStyleTests {
 
 struct GearInitTests {
     @Test
-    func `init(name:source:) initializes name and source`() {
-        let gear = Gear(name: "Manacles", source: "XPHB")
-        #expect(gear.name == "Manacles")
-        #expect(gear.source == "XPHB")
+    func `init(_:) initializes identifier`() {
+        let gear = Gear("Manacles|XPHB")
+        #expect(gear.uid == "Manacles|XPHB")
     }
 
     @Test
-    func `init(name:source:displayName:) initializes display name`() {
-        let gear = Gear(name: "Manacles",
-                        source: "XPHB",
-                        displayName: "Leather Cuffs")
+    func `init(_:displayName:) initializes display name`() {
+        let gear = Gear("Manacles|XPHB", displayName: "Leather Cuffs")
         #expect(gear.displayName == "Leather Cuffs")
     }
 
     @Test
-    func `init(name:source:quantity:) initializes quantity`() {
-        let gear = Gear(name: "Manacles", source: "XPHB", quantity: 2)
+    func `init(_:quantity:) initializes quantity`() {
+        let gear = Gear("Manacles|XPHB", quantity: 2)
         #expect(gear.quantity == 2)
     }
 
     @Test
-    func `init(name:source:) defaults quantity to 1`() {
-        let gear = Gear(name: "Manacles", source: "XPHB")
+    func `init(_:) defaults quantity to 1`() {
+        let gear = Gear("Manacles|XPHB")
         #expect(gear.quantity == 1)
-    }
-
-    @Test
-    func `init(uid:) sets capitalized name and uppercase source`() {
-        let gear = Gear(uid: "manacles|xphb")
-        #expect(gear != nil)
-        #expect(gear?.name == "Manacles")
-        #expect(gear?.source == "XPHB")
-    }
-
-    @Test
-    func `init(uid:displayName:quantity") sets properties`() {
-        let gear = Gear(uid: "manacles|xphb",
-                        displayName: "Leather Cuffs",
-                        quantity: 2)
-        #expect(gear?.displayName == "Leather Cuffs")
-        #expect(gear?.quantity == 2)
-    }
-
-    @Test
-    func `init(uid:) returns nil if incorrectly formatted`() {
-        let gear = Gear(uid: "wrong format")
-        #expect(gear == nil)
-    }
-}
-
-struct GearUidTests {
-    @Test
-    func `uid returns name and lowercased source`() {
-        let gear = Gear(name: "Manacles", source: "XPHB")
-        #expect(gear.uid == "manacles|xphb")
     }
 }
 

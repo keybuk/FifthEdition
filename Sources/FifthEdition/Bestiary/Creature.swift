@@ -474,13 +474,13 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// ``Gear/FormatStyle`` formats ``Gear`` in the representation used in stat blocks, and
     /// ``Gear/ListFormatStyle`` formats the ``gear`` set:
     /// ```swift
-    /// Gear(name: "Longbow", source: "XPHB", quantity: 2)
+    /// Gear("Longbow|XPHB", quantity: 2)
     ///     .formatted()
     /// // "Longbows (2)"
     ///
     /// [
-    ///     Gear(name: "Longbow", source: "XPHB", quantity: 2),
-    ///     Gear(name: "Manacles", source: "XPHB"),
+    ///     Gear("Longbow|XPHB", quantity: 2),
+    ///     Gear("Manacles|XPHB"),
     /// ]
     /// .formatted(.gears())
     /// // "Manacles, Longbows (2)"

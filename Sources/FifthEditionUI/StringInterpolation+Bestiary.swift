@@ -1286,13 +1286,13 @@ public extension LocalizedStringKey.StringInterpolation {
             Text(verbatim: "Gear")
                 .font(.headline)
                 .padding(.top, 8)
-            Text("\(Gear(name: "Manacles", source: "XPHB"), style: .default)")
-            Text("\(Gear(name: "Dagger", source: "XPHB", quantity: 2), style: .default)")
+            Text("\(Gear("Manacles|XPHB"), style: .default)")
+            Text("\(Gear("Dagger|XPHB", quantity: 2), style: .default)")
 
             let gear: Set<Gear> = [
-                Gear(name: "Dagger", source: "XPHB", quantity: 2),
-                Gear(name: "Longsword", source: "XPHB"),
-                Gear(name: "Shortbow", source: "XPHB"),
+                Gear("Dagger|XPHB", quantity: 2),
+                Gear("Longsword|XPHB"),
+                Gear("Shortbow|XPHB"),
             ]
             Text("\(gear, style: .default)")
 

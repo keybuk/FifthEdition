@@ -180,10 +180,10 @@ struct CreatureCodableTests {
                 },
                 "gear": [
                     {
-                      "item": "dagger|xphb",
+                      "item": "Dagger|XPHB",
                       "quantity": 6
                     },
-                    "studded leather armor|xphb"
+                    "Studded Leather Armor|XPHB"
                 ],
                 "senses": [
                     "darkvision 60 ft."
@@ -317,8 +317,8 @@ struct CreatureCodableTests {
                     .condition(.frightened),
                 ],
                 gear: [
-                    Gear(name: "Dagger", source: "XPHB", quantity: 6),
-                    Gear(name: "Studded Leather Armor", source: "XPHB"),
+                    Gear("Dagger|XPHB", quantity: 6),
+                    Gear("Studded Leather Armor|XPHB"),
                 ],
                 senses: [.sense(.darkvision, range: 60)],
                 passivePerception: 16,
