@@ -293,6 +293,9 @@ struct CreatureVersionsTests {
         #expect(summoner.otherSources == [])
         #expect(summoner.hasToken == false)
         #expect(summoner.action.map(\.name) == ["Claws", "Summon Yugoloth (1/Day)"])
+
+        // The versions and stat blocks of variants aren't made a second time when these are encoded and decoded.
+        #expect(try JSONDecoder().decode(Bestiary.self, from: JSONEncoder().encode(bestiary)) == bestiary)
     }
 
     @Test

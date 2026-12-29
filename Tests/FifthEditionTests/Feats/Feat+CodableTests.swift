@@ -51,6 +51,62 @@ struct FeatCodableTests {
     }
 
     @Test
+    func `Feat with versions`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Magic Initiate",
+                "source": "XPHB",
+                "entries": [
+                    "You learn cantrips."
+                ],
+                "_versionUIDs": [
+                    {
+                        "name": "Magic Initiate (Cleric)",
+                        "source": "XPHB"
+                    },
+                    {
+                        "name": "Magic Initiate (Druid)",
+                        "source": "XPHB"
+                    }
+                ]
+            }
+            """,
+            value: Feat(
+                name: "Magic Initiate",
+                source: "XPHB",
+                versions: ["Magic Initiate (Cleric)|XPHB", "Magic Initiate (Druid)|XPHB"],
+                entries: ["You learn cantrips."],
+            ),
+        )
+    }
+
+    @Test
+    func `Feat that is a version`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Magic Initiate (Cleric)",
+                "source": "XPHB",
+                "entries": [
+                    "You learn cantrips."
+                ],
+                "_versionOf": {
+                    "name": "Magic Initiate",
+                    "source": "XPHB"
+                }
+            }
+            """,
+            value: Feat(
+                name: "Magic Initiate (Cleric)",
+                source: "XPHB",
+                versionOf: "Magic Initiate|XPHB",
+                entries: ["You learn cantrips."],
+            ),
+        )
+    }
+
+    @Test
     func `Feat with all properties`() throws {
         try testCodable(
             json: """

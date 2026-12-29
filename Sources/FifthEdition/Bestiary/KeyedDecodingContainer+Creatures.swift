@@ -22,6 +22,10 @@ extension KeyedDecodingContainer {
         // Each creature is followed by its versions, then the stat blocks of its variants, built from it once it is
         // complete.
         let creatures: [Creature] = try copies.elements.flatMap { content, decoder in
+            // A creature that FifthEdition encoded has its versions, and those of its variants, beside it already.
+            let container = try decoder.container(keyedBy: Creature.CodingKeys.self)
+            guard !container.contains(.versionUIDs), !container.contains(.versionOf) else { return [content] }
+
             var creature = content
             let versions = try creature.decodeVersions(from: decoder)
             let variantVersions: [Creature]

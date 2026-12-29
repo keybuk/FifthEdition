@@ -57,6 +57,40 @@ struct SubspeciesCodableTests {
     }
 
     @Test
+    func `Subspecies with versions`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Ravenite",
+                "source": "EGW",
+                "raceName": "Dragonborn",
+                "raceSource": "PHB",
+                "entries": [
+                    "You strike back."
+                ],
+                "_versionUIDs": [
+                    {
+                        "name": "Dragonborn (Ravenite; Black)",
+                        "source": "EGW"
+                    },
+                    {
+                        "name": "Dragonborn (Ravenite; Red)",
+                        "source": "EGW"
+                    }
+                ]
+            }
+            """,
+            value: Subspecies(
+                name: "Ravenite",
+                species: "Dragonborn|PHB",
+                source: "EGW",
+                versions: ["Dragonborn (Ravenite; Black)|EGW", "Dragonborn (Ravenite; Red)|EGW"],
+                entries: ["You strike back."],
+            ),
+        )
+    }
+
+    @Test
     func `Subspecies without a name of its own`() throws {
         try testCodable(
             json: """

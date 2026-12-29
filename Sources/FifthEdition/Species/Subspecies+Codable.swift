@@ -64,8 +64,9 @@ extension Subspecies: Codable {
         case replacedProperties = "overwrite"
         case copy = "_copy"
 
-        /// Added by FifthEdition, and not part of the schema.
+        // Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case versionUIDs = "_versionUIDs"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -181,7 +182,8 @@ extension Subspecies: Codable {
         age = try container.decodeIfPresent(Species.Age.self, forKey: .age)
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
-        versions = try VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
+        versions = try container.decodeIfPresent([UID].self, forKey: .versionUIDs)
+            ?? VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
@@ -310,6 +312,7 @@ extension Subspecies: Codable {
         }
         try container.encodeIfPresent(!overwrites.isEmpty ? overwrites : nil, forKey: .replacedProperties)
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
+        try container.encodeIfPresent(!versions.isEmpty ? versions : nil, forKey: .versionUIDs, configuration: .object)
     }
 }
 

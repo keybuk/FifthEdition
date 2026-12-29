@@ -64,8 +64,8 @@ public struct LegendaryGroup: Equatable, Hashable, Sendable {
 
     /// Legendary group that this is a version of.
     ///
-    /// Set on each of the ``versions`` that ``LegendaryGroups`` decodes. It isn't encoded: a version encodes complete,
-    /// as a legendary group of its own.
+    /// Set on each of the ``versions`` that ``LegendaryGroups`` decodes. A version is complete, as a legendary group of
+    /// its own.
     public var versionOf: UID?
 
     // MARK: Entry

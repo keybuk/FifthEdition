@@ -61,6 +61,62 @@ struct SpeciesCodableTests {
     }
 
     @Test
+    func `Species with versions`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Elf",
+                "source": "HB",
+                "entries": [
+                    "You are graceful."
+                ],
+                "_versionUIDs": [
+                    {
+                        "name": "Elf (Drow)",
+                        "source": "HB"
+                    },
+                    {
+                        "name": "Elf (Wood Elf)",
+                        "source": "HB"
+                    }
+                ]
+            }
+            """,
+            value: Species(
+                name: "Elf",
+                source: "HB",
+                versions: ["Elf (Drow)|HB", "Elf (Wood Elf)|HB"],
+                entries: ["You are graceful."],
+            ),
+        )
+    }
+
+    @Test
+    func `Species that is a version`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Elf (Drow)",
+                "source": "HB",
+                "entries": [
+                    "You are graceful."
+                ],
+                "_versionOf": {
+                    "name": "Elf",
+                    "source": "HB"
+                }
+            }
+            """,
+            value: Species(
+                name: "Elf (Drow)",
+                source: "HB",
+                versionOf: "Elf|HB",
+                entries: ["You are graceful."],
+            ),
+        )
+    }
+
+    @Test
     func `Legacy species`() throws {
         try testCodable(
             json: """

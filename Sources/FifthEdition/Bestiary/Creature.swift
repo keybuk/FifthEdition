@@ -101,8 +101,7 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     /// Creature that this creature is a version of.
     ///
-    /// Set on each of the ``versions`` that ``Bestiary`` decodes. It isn't encoded: a version encodes complete, as a
-    /// creature of its own.
+    /// Set on each of the ``versions`` that ``Bestiary`` decodes. A version is complete, as a creature of its own.
     public var versionOf: UID?
 
     // MARK: Stats

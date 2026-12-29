@@ -146,6 +146,13 @@ struct SubspeciesVersionsTests {
             ),
         )
         #expect(taxonomy.species == [Self.version])
+
+        // The version has been made, so doesn't need the species again when these are encoded and decoded.
+        #expect(try JSONDecoder().decode(
+            Taxonomy.self,
+            from: JSONEncoder().encode(taxonomy),
+            configuration: Taxonomy.DecodingConfiguration(),
+        ) == taxonomy)
     }
 
     @Test
