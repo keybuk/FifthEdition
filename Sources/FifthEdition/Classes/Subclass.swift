@@ -62,6 +62,12 @@ public struct Subclass: Equatable, Hashable, Sendable {
     /// Where the subclass is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Subclass that this is a copy of.
+    ///
+    /// Set when the subclass is decoded as a ``Copy`` of its parent. It is encoded along with every property that
+    /// was taken from the parent.
+    public var copyOf: Identifier?
+
     // MARK: Stats
 
     /// Class that the subclass belongs to.
