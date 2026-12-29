@@ -921,6 +921,20 @@ struct DataTests {
     }
 
     @Test
+    func `Magic variant values are all filled in`() throws {
+        let directory = try #require(Self.directory)
+        let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.jsonPath))
+        let magicVariants = try Self.decode(MagicVariants.self, at: directory.appending(path: MagicVariants.jsonPath))
+        for variant in magicVariants.variants {
+            // Every item gets the same text, so one of them is enough.
+            guard let item = baseItems.items.lazy.compactMap({ variant.item(from: $0) }).first else { continue }
+
+            let entries = try JSONEncoder().encode(item.printedEntries(using: baseItems))
+            #expect(!String(decoding: entries, as: UTF8.self).contains("{="), "\(item.uid.string)")
+        }
+    }
+
+    @Test
     func `Magic variant keys are all known`() throws {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(

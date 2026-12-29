@@ -91,6 +91,41 @@ struct ItemPrintedEntriesTests {
     }
 
     @Test
+    func `Values of the item are filled in`() {
+        var item = Item(
+            name: "+1 Arrow",
+            source: "DMG",
+            classification: .init(baseItem: "Arrow|PHB"),
+            damage: .init(roll: .dice(.d6), type: .piercing),
+            bonuses: [.armorClass: -1, .weapons: 1],
+            entries: [
+                "{=baseName/at} {=baseName/l}, or {=baseName/a} {=baseName}.",
+                "A {=bonusWeapon} bonus to {=dmgType} damage, and {=bonusAc} to AC.",
+                "A {=bonusSpellAttack} bonus.",
+            ],
+        )
+        #expect(item.printedEntries(locale: Self.locale) == [
+            "An arrow, or an Arrow.",
+            "A +1 bonus to piercing damage, and -1 to AC.",
+            "A {=bonusSpellAttack} bonus.",
+        ])
+
+        item.classification?.baseItem = "Longsword|PHB"
+        #expect(item.printedEntries(locale: Self.locale).first == "A longsword, or a Longsword.")
+    }
+
+    @Test
+    func `Values of the item in the locale of the reader`() {
+        let item = Item(
+            name: "Cursed Shield",
+            source: "HB",
+            bonuses: [.armorClass: -1],
+            entries: ["A {=bonusAc} penalty."],
+        )
+        #expect(item.printedEntries(locale: Locale(identifier: "sv_SE")) == ["A \u{2212}1 penalty."])
+    }
+
+    @Test
     func `Shared text takes the place of its name`() {
         let item = Item(
             name: "Ring",

@@ -68,7 +68,10 @@ struct MagicVariantItemTests {
             damage: .init(roll: .dice(.d8), type: .slashing),
             properties: .init(values: [Sourced(.evolvingItem, source: "AU")]),
             bonuses: [.weapons: 1],
-            entries: ["A longsword has a +1 bonus to slashing damage.", "It is long."],
+            entries: [
+                "{=baseName/at} {=baseName/l} has a {=bonusWeapon} bonus to {=dmgType} damage.",
+                "It is long.",
+            ],
             hasFluffImages: true,
         ))
     }
@@ -170,7 +173,7 @@ struct MagicVariantItemTests {
             source: "DMG",
             classification: .init(type: Sourced(.genericVariant, source: "DMG")),
             bonuses: [.weapons: 1],
-            entries: ["A +1 bonus."],
+            entries: ["A {=bonusWeapon} bonus."],
         ))
 
         variant.entries = ["It is magic."]

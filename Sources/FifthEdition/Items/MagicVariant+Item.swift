@@ -26,7 +26,7 @@ public extension MagicVariant {
             item.properties = item.properties ?? .init()
             item.properties?.values.formUnion(addedProperties)
         }
-        item.entries = entries.isEmpty ? inheritedEntries(for: nil) : entries
+        item.entries = entries.isEmpty ? inherited.entries : entries
         return item
     }
 
@@ -62,7 +62,7 @@ public extension MagicVariant {
     /// ```
     ///
     /// Where and how the item was published is that of the variant, and its text is that of the variant followed by its
-    /// own.
+    /// own. ``Item/printedEntries(using:edition:locale:)`` fills in the values of the item that the text stands for.
     ///
     /// - Parameter baseItem: Item that gets the magic, such as one of ``BaseItems/items``.
     /// - Returns: The item, or `nil` when `baseItem` can't have the magic.
@@ -141,7 +141,7 @@ public extension MagicVariant {
             .subtracting(inherited.damageImmunities)
             .union(inherited.damageVulnerabilities)
 
-        item.entries = inheritedEntries(for: baseItem) + item.entries
+        item.entries = inherited.entries + item.entries
         item.hasReferences = item.hasReferences || inherited.hasReferences
         item.classFeatures.formUnion(inherited.classFeatures)
         item.givesLanguage = item.givesLanguage || inherited.givesLanguage
@@ -154,34 +154,6 @@ public extension MagicVariant {
 }
 
 private extension MagicVariant {
-    /// Returns the text that an item gets, with the values of the item filled in.
-    /// - Parameter baseItem: Item that gets the magic, or `nil` to fill in only the values of the magic itself.
-    /// - Returns: The filled-in text.
-    func inheritedEntries(for baseItem: Item?) -> [Entry] {
-        // {=bonusWeapon}
-        var values = inherited.bonuses.reduce(into: [:]) { values, element in
-            values["{=\(element.key.rawValue)}"] = element.value < 0 ? "\(element.value)" : "+\(element.value)"
-        }
-
-        if let baseItem {
-            // {=baseName/a} {=baseName/l} is "an arrow", and {=baseName/at} begins a sentence with "An".
-            //
-            // Capitalization of English game term not localized.
-            let name = baseItem.name.lowercased()
-            let hasLeadingVowel = name.first.map { "aeiou".contains($0) } ?? false
-            values["{=baseName}"] = baseItem.name
-            values["{=baseName/l}"] = name
-            values["{=baseName/a}"] = hasLeadingVowel ? "an" : "a"
-            values["{=baseName/at}"] = hasLeadingVowel ? "An" : "A"
-            // {=dmgType}
-            values["{=dmgType}"] = baseItem.damage?.type.map { $0.formatted(.damage(case: .lowercased)) }
-        }
-
-        return values.reduce(inherited.entries) { entries, element in
-            entries.map { $0.replacing(element.key, with: element.value) }
-        }
-    }
-
     /// Returns the name of an item with the magic.
     /// - Parameter baseItem: Item that gets the magic.
     /// - Returns: The name.
