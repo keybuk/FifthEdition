@@ -42,14 +42,6 @@ public struct Adventures: Equatable, Hashable, Sendable {
     /// Collection of adventures.
     @Init(label: "_")
     public var adventures: [Adventure] = []
-
-    /// Returns the relative path, within the 5etools source archive, of the data file with the text of an adventure.
-    /// - Parameter adventure: Adventure to find the text of.
-    /// - Returns: The path, whether or not there is such a file.
-    public static func entriesPath(for adventure: Adventure) -> String {
-        // Lowercasing of identifier not localized.
-        "data/adventure/adventure-\(adventure.id.lowercased()).json"
-    }
 }
 
 extension Adventures: ExpressibleByArrayLiteral {
@@ -65,4 +57,14 @@ extension Adventures: ContentContainer {
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)
+}
+
+extension Adventures: PublishedCorpusContainer {
+    /// Returns the relative path, within the 5etools source archive, of the data file with the text of an adventure.
+    /// - Parameter adventure: Adventure to find the text of.
+    /// - Returns: The path, whether or not there is such a file.
+    public static func entriesPath(for adventure: Adventure) -> String {
+        // Lowercasing of identifier not localized.
+        "data/adventure/adventure-\(adventure.id.lowercased()).json"
+    }
 }

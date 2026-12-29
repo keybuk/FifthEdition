@@ -126,8 +126,20 @@ for (contents, entry) in zip(book.contents, book.entries) {
 }
 ```
 
-Adventures work in the same way, with ``Adventures/entriesPath(for:)`` and ``Adventure/entries``. ``Homebrew`` keeps
-the text in the same file, so its books and adventures already have their entries.
+Adventures work in the same way, with ``Adventures/entriesPath(for:)`` and ``Adventure/entries``. Both containers
+conform to ``PublishedCorpusContainer``, so that the same code can read the text of either:
+
+```swift
+func loadText<Container: PublishedCorpusContainer>(
+    of corpus: Container.Corpus,
+    in container: Container,
+) throws -> Container {
+    let url = sourceURL.appending(path: Container.entriesPath(for: corpus))
+    return try decoder.decode(Container.self, from: Data(contentsOf: url), configuration: container)
+}
+```
+
+``Homebrew`` keeps the text in the same file, so its books and adventures already have their entries.
 
 ## Resolving Copies
 

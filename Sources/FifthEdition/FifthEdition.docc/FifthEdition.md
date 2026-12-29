@@ -62,6 +62,7 @@ Swift support for 5etools schema.
 - ``Meta``
 - ``PublishedContent``
 - ``PublishedCorpus``
+- ``PublishedCorpusContainer``
 - ``UnresolvedCopiesError``
 
 ### Formatting

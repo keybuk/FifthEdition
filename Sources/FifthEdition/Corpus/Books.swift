@@ -42,14 +42,6 @@ public struct Books: Equatable, Hashable, Sendable {
     /// Collection of source books.
     @Init(label: "_")
     public var books: [Book] = []
-
-    /// Returns the relative path, within the 5etools source archive, of the data file with the text of a book.
-    /// - Parameter book: Book to find the text of.
-    /// - Returns: The path, whether or not there is such a file.
-    public static func entriesPath(for book: Book) -> String {
-        // Lowercasing of identifier not localized.
-        "data/book/book-\(book.id.lowercased()).json"
-    }
 }
 
 extension Books: ExpressibleByArrayLiteral {
@@ -65,4 +57,14 @@ extension Books: ContentContainer {
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: jsonPath)
+}
+
+extension Books: PublishedCorpusContainer {
+    /// Returns the relative path, within the 5etools source archive, of the data file with the text of a book.
+    /// - Parameter book: Book to find the text of.
+    /// - Returns: The path, whether or not there is such a file.
+    public static func entriesPath(for book: Book) -> String {
+        // Lowercasing of identifier not localized.
+        "data/book/book-\(book.id.lowercased()).json"
+    }
 }
