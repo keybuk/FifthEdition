@@ -1,0 +1,162 @@
+//
+//  CharacterClass+CodableTests.swift
+//  FifthEditionTests
+//
+//  Created by Scott James Remnant on 12/29/26.
+//
+
+import Foundation
+import Testing
+@testable import FifthEdition
+
+struct CharacterClassCodableTests {
+    @Test
+    func `Class with minimal properties`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Warrior Sidekick",
+                "source": "TCE"
+            }
+            """,
+            value: CharacterClass(name: "Warrior Sidekick", source: "TCE"),
+        )
+    }
+
+    @Test
+    func `Class with all properties`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Monk",
+                "alias": [
+                    "Brawler"
+                ],
+                "source": "PHB",
+                "otherSources": [
+                    {
+                        "source": "TCE",
+                        "page": 48
+                    }
+                ],
+                "referenceSources": [
+                    "DMG"
+                ],
+                "edition": "classic",
+                "isReprinted": true,
+                "reprintedAs": [
+                    "Monk|XPHB"
+                ],
+                "reskinOf": [
+                    "Fighter|PHB"
+                ],
+                "includeSubclassesFrom": [
+                    "Rogue|PHB"
+                ],
+                "classGroup": [
+                    "warrior"
+                ],
+                "isSidekick": true,
+                "isHero": true,
+                "hd": {
+                    "number": 1,
+                    "faces": 8
+                },
+                "proficiency": [
+                    "str",
+                    "dex"
+                ],
+                "primaryAbility": [
+                    {
+                        "dex": true,
+                        "wis": true
+                    }
+                ],
+                "classFeatures": [
+                    "Unarmored Defense|Monk||1",
+                    {
+                        "classFeature": "Monastic Tradition|Monk||3",
+                        "gainSubclassFeature": true
+                    }
+                ],
+                "subclassTitle": "Monastic Tradition",
+                "page": 76,
+                "hasFluff": true,
+                "hasFluffImages": true,
+                "srd": true,
+                "srd52": true,
+                "basicRules": true,
+                "basicRules2024": true
+            }
+            """,
+            value: CharacterClass(
+                name: "Monk",
+                alias: ["Brawler"],
+                source: "PHB",
+                page: 76,
+                srd: .present,
+                srd52: .present,
+                basicRules: .present,
+                basicRules2024: .present,
+                edition: .legacy,
+                otherSources: [Citation("TCE", page: 48)],
+                referenceSources: ["DMG"],
+                hasReprint: true,
+                reprintedAs: ["Monk|XPHB"],
+                primaryAbility: [[.dexterity, .wisdom]],
+                hitDie: .d8,
+                savingThrows: [.strength, .dexterity],
+                classGroups: [.warrior],
+                isSidekick: true,
+                isHero: true,
+                reskinOf: ["Fighter|PHB"],
+                subclassesFrom: ["Rogue|PHB"],
+                subclassTitle: "Monastic Tradition",
+                features: [
+                    "Unarmored Defense|Monk||1",
+                    .init("Monastic Tradition|Monk||3", subclassGain: .placeholder),
+                ],
+                hasFluff: true,
+                hasFluffImages: true,
+            ),
+        )
+    }
+
+    @Test
+    func `Class with a choice of primary ability`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Fighter",
+                "source": "XPHB",
+                "primaryAbility": [
+                    {
+                        "str": true
+                    },
+                    {
+                        "dex": true
+                    }
+                ]
+            }
+            """,
+            value: CharacterClass(name: "Fighter", source: "XPHB", primaryAbility: [[.strength], [.dexterity]]),
+        )
+    }
+
+    @Test
+    func `More than one hit die throws`() {
+        let json = """
+        {
+            "name": "Barbarian",
+            "source": "XPHB",
+            "hd": {
+                "number": 2,
+                "faces": 6
+            }
+        }
+        """
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(CharacterClass.self, from: Data(json.utf8))
+        }
+    }
+}

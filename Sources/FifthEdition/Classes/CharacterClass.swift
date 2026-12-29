@@ -1,0 +1,123 @@
+//
+//  CharacterClass.swift
+//  FifthEdition
+//
+//  Created by Scott James Remnant on 12/29/26.
+//
+
+import MemberwiseInit
+
+/// Class of a character, such as a barbarian or wizard.
+///
+/// A class lists the ``ClassFeature``s that it gives, and a character of the class goes on to choose a
+/// ``Subclass`` with features of its own.
+@MemberwiseInit(.public, optionalsDefaultNil: true)
+public struct CharacterClass: Equatable, Hashable, Sendable {
+    // MARK: Name
+
+    /// Name of the class.
+    public var name: String
+
+    /// Other names the class is known by.
+    ///
+    /// Used for searching.
+    public var alias: Set<String> = []
+
+    // MARK: Source
+
+    /// Source identifier.
+    public var source: String
+
+    /// Page number in ``source``.
+    public var page: Page?
+
+    /// Whether this class is present in SRD 5.1.
+    public var srd: Reference?
+
+    /// Whether this class is present in SRD 5.2.
+    public var srd52: Reference?
+
+    /// Whether this class is present in 5e/2014 Basic Rules.
+    public var basicRules: Reference?
+
+    /// Whether this class is present in 5.5e/2024 Basic Rules.
+    public var basicRules2024: Reference?
+
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
+    /// Other sources that the class comes from.
+    public var otherSources: Set<Citation> = []
+
+    /// Sources that reference the class.
+    public var referenceSources: Set<String> = []
+
+    /// Whether the class has been reprinted, which it may be without saying where in ``reprintedAs``.
+    public var hasReprint: Bool = false
+
+    /// Where the class is reprinted.
+    public var reprintedAs: Set<Reprint> = []
+
+    // MARK: Stats
+
+    /// Abilities that matter most to the class.
+    ///
+    /// Each element is a choice of its own, with every ability in it needed. The fighter has `[[.strength],
+    /// [.dexterity]]` for Strength or Dexterity, and the monk `[[.dexterity, .wisdom]]` for Dexterity and Wisdom.
+    public var primaryAbility: [Set<Ability>] = []
+
+    /// Die that a character of the class rolls for hit points, or `nil` when the class doesn't give one, as for a
+    /// sidekick.
+    public var hitDie: Die?
+
+    /// Saving throws that the class gives proficiency in.
+    public var savingThrows: Set<Ability> = []
+
+    /// Groups of classes that this one is in.
+    public var classGroups: Set<Prerequisite.ClassGroup> = []
+
+    /// Whether the class is for the sidekick of a party, rather than one of its members.
+    public var isSidekick: Bool = false
+
+    /// Whether the class is a hero class.
+    public var isHero: Bool = false
+
+    /// Classes that this one presents under a new name.
+    public var reskinOf: [UID] = []
+
+    /// Other classes whose subclasses a character of this class may choose.
+    public var subclassesFrom: Set<UID> = []
+
+    // MARK: Entry
+
+    /// What the class calls its subclasses, such as `Primal Path`, or `nil` when it has none.
+    public var subclassTitle: String?
+
+    /// Features that the class gives, in the order they are printed.
+    public var features: [Feature] = []
+
+    // MARK: Media
+
+    /// Whether there is lore about the class.
+    public var hasFluff: Bool = false
+
+    /// Whether there are images of the class.
+    public var hasFluffImages: Bool = false
+}
+
+extension CharacterClass: PublishedContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .class
+}
+
+public extension CharacterClass {
+    /// Edition of the rules that the class is for.
+    ///
+    /// Unless it is set, the edition is inferred. A class that has been reprinted belongs to the ``Edition/legacy``
+    /// edition, and any other to the ``Edition/modern`` one.
+    var edition: Edition {
+        get { _edition ?? (reprintedAs.isEmpty && !hasReprint ? .modern : .legacy) }
+        set { _edition = newValue }
+    }
+}
