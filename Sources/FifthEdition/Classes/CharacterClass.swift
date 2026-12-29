@@ -59,6 +59,12 @@ public struct CharacterClass: Equatable, Hashable, Sendable {
     /// Where the class is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Class that this is a copy of.
+    ///
+    /// Set when the class is decoded as a ``Copy`` of its parent. It is encoded along with every property that
+    /// was taken from the parent.
+    public var copyOf: UID?
+
     // MARK: Stats
 
     /// Abilities that matter most to the class.
