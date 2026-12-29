@@ -14,7 +14,8 @@ import SwiftUI
 /// would otherwise be narrower than a few words. Alternate rows are striped with the active ``tint(_:)`` color, unless
 /// the table has no stripes.
 ///
-/// Entries within the cells are displayed at ``EntryDepth/inline``.
+/// Entries within the cells are displayed at ``EntryDepth/inline``. A cell that is all one link can be tapped anywhere
+/// within it.
 struct EntryTable: View {
     /// Locale to format text in.
     @Environment(\.locale) private var locale
@@ -173,6 +174,16 @@ struct EntryTable: View {
         }
         .padding(.leading, isIndented ? 16 : 0)
         .modifier(CellModifier(textAlignment: textAlignment(of: column)))
+        .modifier(CellLinkModifier(link: link(of: entry)))
+    }
+
+    /// Returns the link of a cell whose text is all one link.
+    /// - Parameter entry: Entry displayed in the cell, which may be a cell with a roll.
+    /// - Returns: `nil` if any of the cell isn't part of the link.
+    private func link(of entry: Entry) -> URL? {
+        let entry = if case let .tableCell(cell) = entry { cell.entry } else { entry as Entry? }
+        guard let entry, entry.isText, let text = AttributedString(entry: entry, locale: locale) else { return nil }
+        return markupStyle.resolve(text).wholeLink
     }
 
     /// Returns the alignment of text in a column.
@@ -201,6 +212,38 @@ private extension EntryTable {
         /// First column, since no other cell of the row begins there.
         var id: Int {
             column
+        }
+    }
+}
+
+private extension EntryTable {
+    /// Modifies a cell to open a link when tapped anywhere within it.
+    ///
+    /// Links in text as narrow as a number don't respond to taps, as of iOS 27, when the text can be selected.
+    struct CellLinkModifier: ViewModifier {
+        /// Action that opens the URLs of links.
+        @Environment(\.openURL) private var openURL
+
+        /// Link to open, or `nil` when the cell has none.
+        let link: URL?
+
+        func body(content: Content) -> some View {
+            if let link {
+                content
+                    .frame(maxHeight: .infinity, alignment: .top)
+                    .overlay {
+                        Button {
+                            openURL(link)
+                        } label: {
+                            Color.clear.contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
+                        // The text is already a link.
+                        .accessibilityHidden(true)
+                    }
+            } else {
+                content
+            }
         }
     }
 }
@@ -264,6 +307,30 @@ private extension EntryTable {
                 .row(.init(style: .indentFirst, row: ["Longsword", "{@damage 1d8}", "{@damage 1d10}"])),
             ],
         ))
+    }
+    .textSelection(.enabled)
+    .tint(.statBlock)
+    .padding()
+}
+
+#Preview("Links") {
+    @Previewable @State var opened: MarkupReference?
+
+    ScrollView {
+        EntryTable(.init(
+            caption: "Levels of the Cellar",
+            colLabels: [.string("Level"), .string("Name"), .string("Guardian")],
+            colStyles: ["col-2 text-center", "col-5", "col-5"],
+            rows: [
+                .cells(["{@area 1|02c|x}", "Cheese Store", "{@creature Giant Rat|XMM}"]),
+                .cells(["{@area 2|0dc|x}", "Wine Racks", "A {@creature mimic|XMM}, which looks like a wine rack"]),
+            ],
+        ))
+        .onOpenReference { opened = $0 }
+        .popover(item: $opened) { reference in
+            Text(verbatim: "\(reference)")
+                .padding()
+        }
     }
     .textSelection(.enabled)
     .tint(.statBlock)
