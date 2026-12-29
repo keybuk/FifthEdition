@@ -11,24 +11,6 @@ public extension Entry {
     /// Dice roll.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Dice: Equatable, Hashable, Sendable {
-        /// Dice to roll.
-        @MemberwiseInit(.public, optionalsDefaultNil: true)
-        public struct Roll: Codable, Equatable, Hashable, Sendable {
-            // The 5etools schema warns that its "modifier" and "hideModifier" are unused.
-
-            /// Number of dice.
-            public var number: Int
-
-            /// Number of faces on each die.
-            public var faces: Int
-
-            /// Modifier added to the roll.
-            public var modifier: Int?
-
-            /// Whether the modifier is hidden.
-            public var hideModifier: Bool?
-        }
-
         /// Name, or heading, of the entry, which may contain inline markup.
         public var name: String?
 
@@ -54,7 +36,7 @@ public extension Entry {
         public var id: String?
 
         /// Dice to roll.
-        public var toRoll: [Roll] = []
+        public var toRoll: FifthEdition.Dice?
 
         /// Whether the dice can be rolled.
         public var rollable: Bool?
