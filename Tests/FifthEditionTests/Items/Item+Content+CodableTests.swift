@@ -14,7 +14,7 @@ struct ItemContentCodableTests {
         try testCodable(
             json: """
             {
-                "item": "arrow|phb",
+                "item": "Arrow|PHB",
                 "quantity": 20
             }
             """,
@@ -37,6 +37,6 @@ struct ItemContentCodableTests {
 
     @Test
     func `Single item`() throws {
-        try testCodable(json: "\"backpack|phb\"", value: Item.Content(.item("Backpack|PHB")))
+        try testCodable(json: "\"Backpack|PHB\"", value: Item.Content(.item("Backpack|PHB")))
     }
 }

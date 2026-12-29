@@ -42,7 +42,7 @@ struct ItemAttunementCodableTests {
                 "reqAttune": "by a cleric or paladin of good alignment",
                 "reqAttuneTags": [
                     {
-                        "class": "cleric|phb",
+                        "class": "Cleric|PHB",
                         "alignment": [
                             "L",
                             "C",
@@ -51,7 +51,7 @@ struct ItemAttunementCodableTests {
                         ]
                     },
                     {
-                        "class": "paladin|phb",
+                        "class": "Paladin|PHB",
                         "alignment": [
                             "L",
                             "C",
@@ -108,8 +108,8 @@ struct ItemAttunementCodableTests {
                 "reqAttune": "by a specific individual",
                 "reqAttuneTags": [
                     {
-                        "background": "dimir operative|ggr",
-                        "race": "elf|phb",
+                        "background": "Dimir Operative|GGR",
+                        "race": "Elf|PHB",
                         "creatureType": "humanoid",
                         "size": "S",
                         "languageProficiency": "infernal",

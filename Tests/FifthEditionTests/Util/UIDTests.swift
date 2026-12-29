@@ -30,9 +30,9 @@ struct UIDTests {
     }
 
     @Test
-    func `string returns lowercased name and source`() {
+    func `string returns name and source as written`() {
         let uid = UID("Longsword", source: "PHB")
-        #expect(uid.string == "longsword|phb")
+        #expect(uid.string == "Longsword|PHB")
     }
 
     @Test

@@ -23,7 +23,7 @@ struct ActionRulesCodableTests {
                 "reprintedAs": [
                     "Disarm|XDMG"
                 ],
-                "fromVariant": "action options|dmg",
+                "fromVariant": "Action Options|DMG",
                 "time": [
                     {
                         "number": 1,
@@ -35,8 +35,8 @@ struct ActionRulesCodableTests {
                     }
                 ],
                 "seeAlsoAction": [
-                    "attack|phb",
-                    "shove aside|dmg"
+                    "Attack|PHB",
+                    "Shove Aside|DMG"
                 ],
                 "entries": [
                     "A creature can use a weapon attack to knock an item from a target's grasp."

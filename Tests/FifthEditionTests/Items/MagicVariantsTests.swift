@@ -36,7 +36,7 @@ struct MagicVariantsCodableTests {
                     },
                     "XDMG": {
                         "+1 Shield": [
-                            "armaments - rare|xdmg"
+                            "Armaments - Rare|XDMG"
                         ]
                     }
                 }

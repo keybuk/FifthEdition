@@ -14,7 +14,7 @@ struct ItemClassificationCodableTests {
         try testCodable(
             json: """
             {
-                "baseItem": "longsword|xphb",
+                "baseItem": "Longsword|XPHB",
                 "type": "M|XPHB",
                 "weaponCategory": "martial",
                 "weapon": true,

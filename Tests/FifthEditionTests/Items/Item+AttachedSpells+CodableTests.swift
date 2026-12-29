@@ -15,7 +15,7 @@ struct ItemAttachedSpellsCodableTests {
         try testCodable(
             json: """
             [
-                "fire bolt|phb"
+                "Fire Bolt|PHB"
             ]
             """,
             value: Item.AttachedSpells(spells: [.other: ["Fire Bolt|PHB"]]),
@@ -30,10 +30,10 @@ struct ItemAttachedSpellsCodableTests {
                 "ability": "int",
                 "charges": {
                     "1": [
-                        "jump|phb"
+                        "Jump|PHB"
                     ],
                     "2": [
-                        "levitate|phb"
+                        "Levitate|PHB"
                     ]
                 }
             }
@@ -52,20 +52,20 @@ struct ItemAttachedSpellsCodableTests {
             {
                 "daily": {
                     "1e": [
-                        "fabricate|phb"
+                        "Fabricate|PHB"
                     ],
                     "3": [
-                        "light|phb"
+                        "Light|PHB"
                     ]
                 },
                 "limited": {
                     "1": [
-                        "wish|phb"
+                        "Wish|PHB"
                     ]
                 },
                 "rest": {
                     "1e": [
-                        "shield|phb"
+                        "Shield|PHB"
                     ]
                 }
             }
@@ -85,17 +85,17 @@ struct ItemAttachedSpellsCodableTests {
             json: """
             {
                 "will": [
-                    "light|phb"
+                    "Light|PHB"
                 ],
                 "ritual": [
-                    "identify|phb"
+                    "Identify|PHB"
                 ],
                 "other": [
-                    "wish|phb"
+                    "Wish|PHB"
                 ],
                 "resource": {
                     "2": [
-                        "fly|phb"
+                        "Fly|PHB"
                     ]
                 },
                 "resourceName": "Sparks"

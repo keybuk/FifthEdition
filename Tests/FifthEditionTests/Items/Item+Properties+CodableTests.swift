@@ -41,7 +41,7 @@ struct ItemPropertiesCodableTests {
                 ],
                 "range": "50/150",
                 "reload": 15,
-                "ammoType": "modern bullet|dmg"
+                "ammoType": "Modern Bullet|DMG"
             }
             """,
             value: Item.Properties(

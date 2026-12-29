@@ -48,11 +48,11 @@ struct ItemCapacityCodableTests {
             {
                 "item": [
                     {
-                        "arrow|phb": 60,
-                        "crossbow bolt|phb": 60
+                        "Arrow|PHB": 60,
+                        "Crossbow Bolt|PHB": 60
                     },
                     {
-                        "javelin|phb": 18
+                        "Javelin|PHB": 18
                     }
                 ]
             }

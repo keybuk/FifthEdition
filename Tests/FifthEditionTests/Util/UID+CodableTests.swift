@@ -12,7 +12,7 @@ import Testing
 struct UIDCodableTests {
     @Test
     func `UID codes as a string holding name and source`() throws {
-        try testCodable(json: #""goblin|mm""#, value: UID("Goblin", source: "MM"))
+        try testCodable(json: #""Goblin|MM""#, value: UID("Goblin", source: "MM"))
     }
 
     @Test

@@ -58,9 +58,9 @@ struct LootItemCodableTests {
     }
 
     @Test(arguments: [
-        (#"{"fromGroup": ["potion of resistance|dmg"]}"#, .groups(["Potion of Resistance|DMG"])),
-        (#"{"fromGeneric": ["mithral armor|xdmg"]}"#, .variants(["Mithral Armor|XDMG"])),
-        (#"{"fromItems": ["ioun stone, protection|xdmg"]}"#, .items(["Ioun Stone, Protection|XDMG"])),
+        (#"{"fromGroup": ["Potion of Resistance|DMG"]}"#, .groups(["Potion of Resistance|DMG"])),
+        (#"{"fromGeneric": ["Mithral Armor|XDMG"]}"#, .variants(["Mithral Armor|XDMG"])),
+        (#"{"fromItems": ["Ioun Stone, Protection|XDMG"]}"#, .items(["Ioun Stone, Protection|XDMG"])),
         (#"{"fromMatching": {"rarity": "very rare"}}"#, .matching(.init(rarity: .veryRare))),
         (#"{"fromMatching": {"tier": "minor"}}"#, .matching(.init(tier: .minor))),
     ] as [(String, LootItem.Choice)])

@@ -17,7 +17,7 @@ struct AdditionalSpellsCodableTests {
             {
                 "known": {
                     "_": [
-                        "light|phb#c"
+                        "Light|PHB#c"
                     ]
                 }
             }
@@ -33,10 +33,10 @@ struct AdditionalSpellsCodableTests {
             {
                 "prepared": {
                     "3": [
-                        "bless|xphb"
+                        "Bless|XPHB"
                     ],
                     "5": [
-                        "aid|xphb"
+                        "Aid|XPHB"
                     ]
                 }
             }
@@ -55,7 +55,7 @@ struct AdditionalSpellsCodableTests {
             {
                 "expanded": {
                     "s1": [
-                        "shield|phb"
+                        "Shield|PHB"
                     ]
                 }
             }
@@ -122,8 +122,8 @@ struct AdditionalSpellsCodableTests {
                         {
                             "choose": {
                                 "from": [
-                                    "hex|phb",
-                                    "light|phb#c"
+                                    "Hex|PHB",
+                                    "Light|PHB#c"
                                 ],
                                 "count": 2
                             }
@@ -146,30 +146,30 @@ struct AdditionalSpellsCodableTests {
                 "innate": {
                     "_": {
                         "_": [
-                            "light|phb#c"
+                            "Light|PHB#c"
                         ],
                         "will": [
-                            "message|phb"
+                            "Message|PHB"
                         ],
                         "ritual": [
-                            "identify|phb"
+                            "Identify|PHB"
                         ],
                         "daily": {
                             "1": [
-                                "sleep|phb"
+                                "Sleep|PHB"
                             ],
                             "1e": [
-                                "fly|phb"
+                                "Fly|PHB"
                             ]
                         },
                         "rest": {
                             "1": [
-                                "blur|phb"
+                                "Blur|PHB"
                             ]
                         },
                         "limited": {
                             "3": [
-                                "wish|phb"
+                                "Wish|PHB"
                             ]
                         }
                     }
@@ -197,16 +197,16 @@ struct AdditionalSpellsCodableTests {
                     "_": {
                         "daily": {
                             "pb": [
-                                "fly|phb"
+                                "Fly|PHB"
                             ],
                             "halfPbe": [
-                                "blur|phb"
+                                "Blur|PHB"
                             ],
                             "wis": [
-                                "sleep|phb"
+                                "Sleep|PHB"
                             ],
                             "mod": [
-                                "wish|phb"
+                                "Wish|PHB"
                             ]
                         }
                     }
@@ -236,7 +236,7 @@ struct AdditionalSpellsCodableTests {
                     "3": {
                         "resource": {
                             "2": [
-                                "darkness|phb"
+                                "Darkness|PHB"
                             ]
                         }
                     }
@@ -264,7 +264,7 @@ struct AdditionalSpellsCodableTests {
                     "3": {
                         "daily": {
                             "1": [
-                                "hellish rebuke|phb#2"
+                                "Hellish Rebuke|PHB#2"
                             ]
                         }
                     }
@@ -291,7 +291,7 @@ struct AdditionalSpellsCodableTests {
                 "ability": "con",
                 "known": {
                     "_": [
-                        "gust|xge#c"
+                        "Gust|XGE#c"
                     ]
                 }
             }
@@ -315,7 +315,7 @@ struct AdditionalSpellsCodableTests {
                 },
                 "known": {
                     "_": [
-                        "gust|xge#c"
+                        "Gust|XGE#c"
                     ]
                 }
             }
@@ -333,7 +333,7 @@ struct AdditionalSpellsCodableTests {
                 "ability": "inherit",
                 "known": {
                     "_": [
-                        "gust|xge#c"
+                        "Gust|XGE#c"
                     ]
                 }
             }
@@ -360,7 +360,7 @@ struct AdditionalSpellsCodableTests {
             {
                 "known": {
                     "_": [
-                        "light|phb#c"
+                        "Light|PHB#c"
                     ]
                 }
             }
