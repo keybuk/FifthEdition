@@ -115,6 +115,8 @@ extension Adventure: DecodableContent {
     public static let entity: Entity = .adventure
 }
 
+extension Adventure: PublishedCorpus {}
+
 public extension Adventure {
     /// Kinds of adventure publications, used for grouping.
     enum Group: String, CaseIterable, Codable, Sendable {

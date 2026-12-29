@@ -88,6 +88,8 @@ extension Book: DecodableContent {
     public static let entity: Entity = .book
 }
 
+extension Book: PublishedCorpus {}
+
 public extension Book {
     /// Kinds of source book publications, used for grouping.
     enum Group: String, CaseIterable, Codable, Sendable {
