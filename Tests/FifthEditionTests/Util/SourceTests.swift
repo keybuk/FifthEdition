@@ -192,6 +192,18 @@ struct ReprintCodableTests {
     }
 
     @Test
+    func `Reprint encodes parent in uid`() throws {
+        try testCodable(
+            json: """
+            "Berserker|Barbarian|XPHB|XPHB"
+            """,
+            value: Reprint(name: "Berserker",
+                           source: "XPHB",
+                           parent: "Barbarian|XPHB"),
+        )
+    }
+
+    @Test
     func `Reprint encodes entity in object as tag`() throws {
         try testCodable(
             json: """
@@ -248,6 +260,15 @@ struct ReprintUidTests {
     }
 
     @Test
+    func `init(uid:) sets parent`() {
+        let reprint = Reprint(uid: "Zealot|Barbarian|PHB|XGE")
+        #expect(reprint.name == "Zealot")
+        #expect(reprint.source == "XGE")
+        #expect(reprint.parent == "Barbarian|PHB")
+        #expect(reprint.displayName == nil)
+    }
+
+    @Test
     func `init(uid:entity:edition:) sets additional properties`() {
         let reprint = Reprint(uid: "Priest Acolyte|XMM",
                               entity: .creature,
@@ -263,6 +284,14 @@ struct ReprintUidTests {
         let reprint = Reprint(name: "Priest Acolyte",
                               source: "XMM")
         #expect(reprint.uid == "Priest Acolyte|XMM")
+    }
+
+    @Test
+    func `uid includes parent`() {
+        let reprint = Reprint(name: "Zealot",
+                              source: "XGE",
+                              parent: "Barbarian|PHB")
+        #expect(reprint.uid == "Zealot|Barbarian|PHB|XGE")
     }
 
     @Test
