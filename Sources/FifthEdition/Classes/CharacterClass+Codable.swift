@@ -23,6 +23,7 @@ extension CharacterClass: Codable {
         case hitDie = "hd"
         case savingThrows = "proficiency"
         case tableGroups = "classTableGroups"
+        case startingProficiencies
         case primaryAbility
         case casterProgression
         case spellcastingAbility
@@ -97,6 +98,10 @@ extension CharacterClass: Codable {
         ) ?? []
 
         tableGroups = try container.decodeIfPresent([ClassTableGroup].self, forKey: .tableGroups) ?? []
+        startingProficiencies = try container.decodeIfPresent(
+            StartingProficiencies.self,
+            forKey: .startingProficiencies,
+        )
 
         // [{"dex": true, "wis": true}] for both, or [{"str": true}, {"dex": true}] for either.
         let primaryAbility = try container.decodeIfPresent([[Ability: Bool]].self, forKey: .primaryAbility) ?? []
@@ -139,6 +144,7 @@ extension CharacterClass: Codable {
             configuration: .abbreviated,
         )
         try container.encodeIfPresent(!tableGroups.isEmpty ? tableGroups : nil, forKey: .tableGroups)
+        try container.encodeIfPresent(startingProficiencies, forKey: .startingProficiencies)
         if !primaryAbility.isEmpty {
             let primaryAbility = primaryAbility.map { abilities in
                 Dictionary(uniqueKeysWithValues: abilities.map { ($0, true) })

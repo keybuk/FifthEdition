@@ -74,6 +74,9 @@ public struct CharacterClass: Equatable, Hashable, Sendable {
     /// Saving throws that the class gives proficiency in.
     public var savingThrows: Set<Ability> = []
 
+    /// Proficiencies that the class gives to a new character.
+    public var startingProficiencies: StartingProficiencies?
+
     /// How the class casts spells, or `nil` when it doesn't.
     public var spellcasting: Spellcasting?
 
