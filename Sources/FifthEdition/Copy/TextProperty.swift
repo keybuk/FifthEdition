@@ -16,6 +16,9 @@ public enum TextProperty: CaseIterable, Equatable, Hashable, Sendable {
     /// Caption of a table, which also counts as one of its ``entries``.
     case caption
 
+    /// Labels of the columns of a class's table, see ``ClassTableGroup/columns``.
+    case columnLabels
+
     /// Entries of the value, and any other text it holds that isn't a name.
     case entries
 
@@ -33,6 +36,7 @@ public enum TextProperty: CaseIterable, Equatable, Hashable, Sendable {
 }
 
 public extension TextProperty {
-    /// Properties a text change reaches unless it names others: every property except ``name``.
+    /// Properties a text change reaches unless it names others: every property except
+    /// ``columnLabels`` and ``name``.
     static let defaults: Set<Self> = [.caption, .entries, .footerEntries, .headerEntries, .text]
 }

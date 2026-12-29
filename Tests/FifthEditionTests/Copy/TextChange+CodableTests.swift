@@ -24,7 +24,7 @@ struct TextChangeCodableTests {
             "replace": "^wolf",
             "with": "$1dog",
             "flags": "i",
-            "props": [null, "name", "headerEntries", "caption"],
+            "props": [null, "name", "headerEntries", "caption", "colLabels"],
             "tagInsensitive": true
         }
         """#
@@ -33,7 +33,7 @@ struct TextChangeCodableTests {
                         value: TextChange.replace(Replacement(pattern,
                                                               replacement: "$1dog",
                                                               isTagInsensitive: true),
-                                                  in: [.text, .name, .headerEntries, .caption]))
+                                                  in: [.text, .name, .headerEntries, .caption, .columnLabels]))
     }
 
     @Test
@@ -72,7 +72,7 @@ struct TextChangeCodableTests {
         #"{"mode": "appendArr", "items": []}"#,
         #"{"mode": "replaceTxt", "replace": "(wolf", "with": "dog"}"#,
         #"{"mode": "replaceTxt", "replace": "wolf", "with": "dog", "flags": "m"}"#,
-        #"{"mode": "replaceTxt", "replace": "wolf", "with": "dog", "props": ["colLabels"]}"#,
+        #"{"mode": "replaceTxt", "replace": "wolf", "with": "dog", "props": ["rowLabels"]}"#,
     ])
     func `decoding throws on an unknown mode, pattern, flag or property`(json: String) {
         #expect(throws: DecodingError.self) {
