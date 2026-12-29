@@ -73,6 +73,10 @@ private extension Entry {
         switch self {
         case let .entries(block), let .section(block): block.name
         case let .item(item), let .itemSub(item): item.name
+        case let .refClassFeature(reference): reference.displayName
+        case let .refFeat(reference): reference.displayName
+        case let .refOptionalFeature(reference): reference.displayName
+        case let .refSubclassFeature(reference): reference.displayName
         default: nil
         }
     }

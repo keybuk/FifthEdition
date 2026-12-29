@@ -24,6 +24,22 @@ struct EntryOptionsTests {
     }
 
     @Test
+    func `sortedEntries orders options that refer to content by the name displayed`() {
+        let options = Entry.Options(entries: [
+            .refOptionalFeature(.init("Fighting Style: Archery|UA", name: "Defense")),
+            .refSubclassFeature(.init("Frenzy|Barbarian||Berserker||3")),
+            .refFeat(.init("Archery|XPHB")),
+            .refClassFeature(.init("Rage|Barbarian||1")),
+        ])
+        #expect(options.sortedEntries == [
+            .refFeat(.init("Archery|XPHB")),
+            .refOptionalFeature(.init("Fighting Style: Archery|UA", name: "Defense")),
+            .refSubclassFeature(.init("Frenzy|Barbarian||Berserker||3")),
+            .refClassFeature(.init("Rage|Barbarian||1")),
+        ])
+    }
+
+    @Test
     func `sortedEntries places options without a name last`() {
         let options = Entry.Options(entries: [
             "First without a name.",
