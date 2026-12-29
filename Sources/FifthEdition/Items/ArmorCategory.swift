@@ -26,3 +26,18 @@ extension ArmorCategory: Comparable {
         allCases.firstIndex(of: lhs)! < allCases.firstIndex(of: rhs)!
     }
 }
+
+extension ArmorCategory {
+    /// Creates the category of armor that a type of item gives.
+    /// - Parameter type: Type of the item.
+    /// - Returns: `nil` if `type` is not one of armor or a shield.
+    init?(_ type: ItemType) {
+        switch type {
+        case .heavyArmor: self = .heavy
+        case .lightArmor: self = .light
+        case .mediumArmor: self = .medium
+        case .shield: self = .shield
+        default: return nil
+        }
+    }
+}

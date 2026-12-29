@@ -75,6 +75,27 @@ struct ItemArmorCodableTests {
     }
 
     @Test
+    func `Armor that the type of the item says nothing about`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Plate Barding",
+                "source": "PHB",
+                "type": "TAH",
+                "ac": 18,
+                "_armorCategory": "heavy"
+            }
+            """,
+            value: Item(
+                name: "Plate Barding",
+                source: "PHB",
+                classification: .init(type: Sourced(.tackAndHarness)),
+                armor: .init(armorClass: 18, category: .heavy),
+            ),
+        )
+    }
+
+    @Test
     func `Strength that isn't a number`() {
         let json = """
         {
