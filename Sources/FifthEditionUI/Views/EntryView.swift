@@ -26,6 +26,9 @@ import SwiftUI
 /// The headings of the first level of entries are displayed for the depth set by
 /// ``SwiftUICore/View/entryDepth(_:)``.
 ///
+/// The formulas for save DCs and attack modifiers are displayed in the format style set by
+/// ``SwiftUICore/View/abilityFormulaStyle(_:)``.
+///
 /// The pictures of images are displayed by the view set by ``SwiftUICore/View/entryImage(content:)``, without which
 /// only their titles and credits are. The content of statblocks that refer to it is displayed by the
 /// view set by ``SwiftUICore/View/entryStatblock(content:)``, without which their names are.
@@ -71,6 +74,12 @@ public struct EntryView: View {
             Text("\(entry: entry, style: markupStyle, locale: locale)", bundle: .module)
         } else {
             switch entry {
+            case let .abilityAttackMod(formula):
+                EntryAbilityFormula(formula, kind: .attackModifier)
+            case let .abilityDc(formula):
+                EntryAbilityFormula(formula, kind: .difficultyClass)
+            case let .abilityGeneric(formula):
+                EntryAbilityGeneric(formula)
             case let .actions(block):
                 EntryBlock(block, depth: .inline)
             case let .section(block):
