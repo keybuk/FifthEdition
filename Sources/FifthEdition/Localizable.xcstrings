@@ -179,7 +179,7 @@
       }
     },
     "%@ %@" : {
-      "comment" : "A name followed by its value, such as a skill and its modifier, the size of an area followed by its shape, a distance or time in a unit from homebrew, or how many people a recipe serves and a note. It is also a word and the name of a group of encounters, in either order, such as “Sigil Undersigil”. The first argument is the formatted name, size or number. The second argument is the formatted value, shape, unit or note.",
+      "comment" : "A name followed by its value, such as a skill and its modifier, the size of an area followed by its shape, a distance or time in a unit from homebrew, how many people a recipe serves and a note, or the text of a formula and the ability modifier that follows it. It is also a word and the name of a group of encounters, in either order, such as “Sigil Undersigil”. The first argument is the formatted name, size, number or text. The second argument is the formatted value, shape, unit, note or ability modifier.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -287,6 +287,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ ×%2$@"
+          }
+        }
+      }
+    },
+    "%@ = %@" : {
+      "comment" : "A formula with its name. The first argument is the name, such as “Miles per hour”. The second argument is the text of the formula.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ = %2$@"
           }
         }
       }
