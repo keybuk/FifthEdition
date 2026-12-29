@@ -9,6 +9,14 @@ import MemberwiseInit
 
 public extension Entry {
     /// Generic ability formula.
+    ///
+    /// ## Formatting
+    /// Format as a string with ``FormatStyle``, or as an attributed string with ``FormatStyle/Attributed``.
+    /// ```swift
+    /// Entry.AbilityGeneric(name: "Miles per hour", entry: "Speed ÷ 10")
+    ///     .formatted(.abilityGeneric)
+    /// // "Miles per hour = Speed ÷ 10"
+    /// ```
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct AbilityGeneric: Equatable, Hashable, Sendable {
         /// Name, or heading, of the entry, which may contain inline markup.
