@@ -47,3 +47,18 @@ public extension View {
         abilityFormulaStyle(.abilityDc(case: `case`, order: order, possessive: possessive))
     }
 }
+
+extension View {
+    /// Sets how the formulas for save DCs and attack modifiers are worded within this view to the format of an edition.
+    ///
+    /// The style of the environment is kept for the modern edition, since that is the format of the default.
+    ///
+    /// - Parameter edition: Edition whose format to use.
+    func abilityFormulaStyle(edition: Edition) -> some View {
+        transformEnvironment(\.abilityFormulaStyle) { style in
+            if edition == .legacy {
+                style = .abilityDc(case: .lowercased, order: .proficiencyFirst, possessive: .shown)
+            }
+        }
+    }
+}
