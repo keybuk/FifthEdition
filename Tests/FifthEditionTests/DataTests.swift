@@ -781,7 +781,11 @@ struct DataTests {
         let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.jsonPath))
         let items = try Self.decode(Items.self, at: directory.appending(path: Items.jsonPath))
         for item in items.items + items.groups {
-            #expect(!item.resolvingEntries(using: baseItems.entries).hasReferences, "\(item.uid.string)")
+            let entries = item.printedEntries(using: baseItems)
+            #expect(!entries.contains { entry in
+                guard case let .string(string) = entry else { return false }
+                return string.hasPrefix("{#itemEntry")
+            }, "\(item.uid.string)")
         }
     }
 
