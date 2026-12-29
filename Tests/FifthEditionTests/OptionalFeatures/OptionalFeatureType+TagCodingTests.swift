@@ -19,4 +19,15 @@ struct OptionalFeatureTypeTagCodingTests {
             configuration: .tag,
         )
     }
+
+    @Test
+    func `Unknown tag is the name of a type of optional feature`() throws {
+        try testCodable(
+            json: """
+            "SpideySense"
+            """,
+            value: OptionalFeatureType(rawValue: "SpideySense"),
+            configuration: .tag,
+        )
+    }
 }

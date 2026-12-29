@@ -5,73 +5,76 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import RawRepresentableOptions
+
 /// Type of optional feature.
 ///
 /// A class or subclass gives a character features of a type, such as a warlock's Eldritch Invocations, for the player
 /// to choose from.
-public enum OptionalFeatureType: String, CaseIterable, Codable, Sendable {
+@RawRepresentableOptions
+public struct OptionalFeatureType: CaseIterable, Codable, Equatable, Hashable, Sendable {
     /// Formula of an alchemist.
-    case alchemicalFormula = "Alchemical Formula"
+    @Option("Alchemical Formula") public static var alchemicalFormula: Self
 
     /// Shot of an arcane archer.
-    case arcaneShot = "Arcane Shot"
+    @Option("Arcane Shot") public static var arcaneShot: Self
 
     /// Shot of an arcane archer, as first tested in Unearthed Arcana.
-    case arcaneShotV1 = "Arcane Shot, V1 (UA)"
+    @Option("Arcane Shot, V1 (UA)") public static var arcaneShotV1: Self
 
     /// Shot of an arcane archer, as tested again in Unearthed Arcana.
-    case arcaneShotV2 = "Arcane Shot, V2 (UA)"
+    @Option("Arcane Shot, V2 (UA)") public static var arcaneShotV2: Self
 
     /// Infusion of an artificer.
-    case artificerInfusion = "Artificer Infusion"
+    @Option("Artificer Infusion") public static var artificerInfusion: Self
 
     /// Fighting style of a bard.
-    case bardFightingStyle = "Fighting Style; Bard"
+    @Option("Fighting Style; Bard") public static var bardFightingStyle: Self
 
     /// Maneuver of a battle master.
-    case battleMasterManeuver = "Maneuver, Battle Master"
+    @Option("Maneuver, Battle Master") public static var battleMasterManeuver: Self
 
     /// Maneuver of a cavalier, as tested in Unearthed Arcana.
-    case cavalierManeuver = "Maneuver, Cavalier V2 (UA)"
+    @Option("Maneuver, Cavalier V2 (UA)") public static var cavalierManeuver: Self
 
     /// Invocation of a warlock.
-    case eldritchInvocation = "Eldritch Invocation"
+    @Option("Eldritch Invocation") public static var eldritchInvocation: Self
 
     /// Discipline of a monk of the Four Elements.
-    case elementalDiscipline = "Elemental Discipline"
+    @Option("Elemental Discipline") public static var elementalDiscipline: Self
 
     /// Fighting style of a fighter.
-    case fighterFightingStyle = "Fighting Style; Fighter"
+    @Option("Fighting Style; Fighter") public static var fighterFightingStyle: Self
 
     /// Maneuver that belongs to no one subclass.
-    case maneuver = "Maneuver"
+    @Option("Maneuver") public static var maneuver: Self
 
     /// Metamagic of a sorcerer.
-    case metamagic = "Metamagic"
+    @Option("Metamagic") public static var metamagic: Self
 
     /// Resonant of a wizard who studies true names.
-    case onomancyResonant = "Onomancy Resonant"
+    @Option("Onomancy Resonant") public static var onomancyResonant: Self
 
     /// Boon of a warlock's patron.
-    case pactBoon = "Pact Boon"
+    @Option("Pact Boon") public static var pactBoon: Self
 
     /// Fighting style of a paladin.
-    case paladinFightingStyle = "Fighting Style; Paladin"
+    @Option("Fighting Style; Paladin") public static var paladinFightingStyle: Self
 
     /// Fighting style of a ranger.
-    case rangerFightingStyle = "Fighting Style; Ranger"
+    @Option("Fighting Style; Ranger") public static var rangerFightingStyle: Self
 
     /// Perk of being renowned in a group.
-    case renownPerk = "Renown Perk"
+    @Option("Renown Perk") public static var renownPerk: Self
 
     /// Rune of a rune knight.
-    case rune = "Rune Knight Rune"
+    @Option("Rune Knight Rune") public static var rune: Self
 
     /// Trick of someone well traveled.
-    case travelersTrick = "Traveler's Trick"
+    @Option("Traveler's Trick") public static var travelersTrick: Self
 
     /// Feature of no other type.
-    case other = "Other"
+    @Option("Other") public static var other: Self
 }
 
 extension OptionalFeatureType: Comparable {
