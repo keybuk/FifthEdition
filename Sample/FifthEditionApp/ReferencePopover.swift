@@ -27,6 +27,9 @@ private struct ReferencePopoverModifier: ViewModifier {
     /// Content of the reference that was tapped, or `nil` when there is no popover.
     @State private var opened: ReferencedContent?
 
+    /// Book or adventure that the content is the text of, or `nil` when it is other content.
+    let text: (any PublishedCorpus)?
+
     /// Gives the content an action for references that shows the popover.
     /// - Parameter content: View to modify.
     /// - Returns: Modified view.
@@ -34,7 +37,7 @@ private struct ReferencePopoverModifier: ViewModifier {
         content
             .onOpenReference { reference, location in
                 // A chapter is much too long for a popover.
-                if let location = library.location(of: reference) {
+                if let location = library.location(of: reference, in: text) {
                     opened = nil
                     navigation.open(location)
                     return
@@ -100,9 +103,10 @@ extension View {
     ///
     /// Tapping the content in the popover opens it in the window. A reference to a book or adventure opens there
     /// without a popover. References to content that isn't in the ``Library`` of the environment are ignored.
+    /// - Parameter text: Book or adventure that this is the text of, which references to its areas are looked up in.
     /// - Returns: Modified view.
-    func referencePopover() -> some View {
-        modifier(ReferencePopoverModifier())
+    func referencePopover(in text: (any PublishedCorpus)? = nil) -> some View {
+        modifier(ReferencePopoverModifier(text: text))
     }
 }
 
