@@ -49,6 +49,21 @@ struct ContentView: View {
             } message: { error in
                 Text(verbatim: error.recoverySuggestion ?? "")
             }
+            #if os(iOS)
+            // Rotating the device can remove the view of the image that was tapped, so it can't present this itself.
+            .fullScreenCover(item: $navigation.presentedImage) { presented in
+                NavigationStack {
+                    ImageDetail(presented.image)
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button("Done") {
+                                    navigation.presentedImage = nil
+                                }
+                            }
+                        }
+                }
+            }
+            #endif
             .onAppear(perform: reopen)
     }
 

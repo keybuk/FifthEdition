@@ -29,6 +29,9 @@ final class Navigation {
     /// Identifiers of the sources whose content isn't listed.
     var hiddenSources: Set<String> = []
 
+    /// Image shown over the whole window, or `nil` when none is.
+    var presentedImage: PresentedImage?
+
     /// Text that the names of the search results contain, or an empty string when there is no search.
     ///
     /// Changing this shows the search results, and clearing it returns to the content of a kind.
