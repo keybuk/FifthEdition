@@ -27,8 +27,9 @@ extension CopyDecodingConfiguration: Hashable where Content: Hashable {}
 
 extension CopyDecodingConfiguration where Content: CopyResolvable {
     /// Adds content to the parents, keeping any already held with the same identity.
-    /// - Parameter contents: Content that copies may start from.
-    mutating func addParents(_ contents: [Content]) {
+    /// - Parameter contents: Content that copies may start from. Any of another type is ignored.
+    mutating func addParents(_ contents: [any DecodableContent]) {
+        let contents = contents.compactMap { $0 as? Content }
         parents.merge(contents.map { ($0.identifier, $0) }) { held, _ in held }
     }
 }

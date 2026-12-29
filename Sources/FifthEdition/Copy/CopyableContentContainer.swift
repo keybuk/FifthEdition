@@ -44,10 +44,32 @@ public protocol CopyableContentContainer: ContentContainer, DecodableWithConfigu
     /// Configuration that holds no parents or templates.
     static var emptyConfiguration: DecodingConfiguration { get }
 
+    /// Adds content to the parents that a configuration holds.
+    ///
+    /// Use this for content that was decoded earlier and stored apart from its container. The configuration keeps any
+    /// parent that it already holds with the same identity. Content of a kind that the container doesn't hold is
+    /// ignored.
+    ///
+    /// - Parameters:
+    ///   - contents: Content that copies may start from.
+    ///   - entity: Kind of the content, as given by one of the ``ContentContainer/collections``.
+    ///   - configuration: Configuration to add to.
+    static func addParents(
+        _ contents: [any DecodableContent],
+        of entity: Entity,
+        to configuration: inout DecodingConfiguration,
+    )
+}
+
+public extension CopyableContentContainer {
     /// Adds the content of the container, including versions, to the parents that a configuration holds.
     ///
     /// The configuration keeps any parent that it already holds with the same identity.
     ///
     /// - Parameter configuration: Configuration to add to.
-    func addParents(to configuration: inout DecodingConfiguration)
+    func addParents(to configuration: inout DecodingConfiguration) {
+        for collection in Self.collections {
+            Self.addParents(collection.content(of: self), of: collection.entity, to: &configuration)
+        }
+    }
 }

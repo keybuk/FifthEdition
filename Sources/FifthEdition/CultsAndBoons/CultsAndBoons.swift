@@ -66,13 +66,24 @@ extension CultsAndBoons: CopyableContentContainer {
     /// Configuration that holds no parents or templates.
     public static let emptyConfiguration = DecodingConfiguration()
 
-    /// Adds the content of the container, including versions, to the parents that a configuration holds.
+    /// Adds content to the parents that a configuration holds.
     ///
-    /// The configuration keeps any parent that it already holds with the same identity.
+    /// The configuration keeps any parent that it already holds with the same identity. Content of a kind that the
+    /// container doesn't hold is ignored.
     ///
-    /// - Parameter configuration: Configuration to add to.
-    public func addParents(to configuration: inout DecodingConfiguration) {
-        configuration.cults.addParents(cults)
-        configuration.boons.addParents(boons)
+    /// - Parameters:
+    ///   - contents: Content that copies may start from.
+    ///   - entity: Kind of the content, as given by one of the ``collections``.
+    ///   - configuration: Configuration to add to.
+    public static func addParents(
+        _ contents: [any DecodableContent],
+        of entity: Entity,
+        to configuration: inout DecodingConfiguration,
+    ) {
+        switch entity {
+        case .cult: configuration.cults.addParents(contents)
+        case .boon: configuration.boons.addParents(contents)
+        default: break
+        }
     }
 }
