@@ -108,7 +108,8 @@ public struct DeckView: View {
                     open(reference)
                 } label: {
                     EntryImage(face)
-                        .contentShape(.rect)
+                        // The app's view of the picture may have an action of its own, which this covers.
+                        .overlay { Color.clear.contentShape(.rect) }
                 }
                 .buttonStyle(.plain)
                 // The name below the picture already describes it, and is a link to the same card.
