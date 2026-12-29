@@ -332,6 +332,9 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   schema drift. No raw-JSON fallbacks, no `.other` cases. Don't parse free-form fields such as entry `data`.
 - But follow Postel's law for values: don't tighten parsers to validate the schema (accepting `"+1"` is fine), and don't
   model implausible cases.
+- Decode everything that the schema allows, even when no data uses it (`_versions` of a class), and check
+  `copyableProps` in `util-copy.json` for whether content can be a copy. A rare value that doesn't fit the type may be
+  left out if decoding it throws (more than one hit die), but never silently.
 - Required identity throws when missing (`Creature` `name` and `source` are non-optional and always encoded).
 - `JSONDecoder` ignores unknown keys, so decode-only tests miss dropped fields. `DataTests` compares each object's keys
   with the type's `CodingKeys`; a type it checks needs an explicit `enum CodingKeys` (synthesized ones are private).
