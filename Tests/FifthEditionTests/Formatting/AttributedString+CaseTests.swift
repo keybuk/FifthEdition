@@ -70,6 +70,12 @@ struct AttributedStringCaseTests {
     }
 
     @Test
+    func `sentenceCased capitalizes only the first letter`() {
+        #expect(AttributedString("shields (Druids only)").sentenceCased == AttributedString("Shields (Druids only)"))
+        #expect(AttributedString().sentenceCased == AttributedString())
+    }
+
+    @Test
     func `titleCased leaves short words in lowercase`() {
         let attributed = AttributedString("initiate of high sorcery")
         #expect(attributed.titleCased == AttributedString("Initiate of High Sorcery"))

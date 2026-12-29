@@ -192,6 +192,9 @@
         }
       }
     },
+    "%@ (optional)" : {
+      "comment" : "Weapons that a class gives proficiency with only in some campaigns. The argument is the name of the weapons, such as firearms."
+    },
     "%@ %@" : {
       "comment" : "A name followed by its value, such as a skill and its modifier, the size of an area followed by its shape, a distance or time in a unit from homebrew, how many people a recipe serves and a note, or the text of a formula and the ability modifier that follows it. It is also a word and the name of a group of encounters, in either order, such as “Sigil Undersigil”. The first argument is the formatted name, size, number or text. The second argument is the formatted value, shape, unit, note or ability modifier.",
       "localizations" : {
@@ -337,6 +340,9 @@
           }
         }
       }
+    },
+    "%@ armor" : {
+      "comment" : "Armor that a class gives training with. The argument is a category such as Light, or a list of them."
     },
     "%@ Armor Training" : {
       "comment" : "A prerequisite of training with a category of armor. The argument is the category, such as Medium."
@@ -572,6 +578,9 @@
     },
     "%@ Weapon Proficiency" : {
       "comment" : "A prerequisite of proficiency with every weapon of a category. The argument is the category, such as Martial."
+    },
+    "%@ weapons" : {
+      "comment" : "Weapons that a class gives proficiency with. The argument is a category such as Simple, or a list of them."
     },
     "%@ when encountered in lair" : {
       "comment" : "Challenge rating of a creature encountered in its lair. The argument is the formatted challenge rating."
@@ -1465,6 +1474,12 @@
     },
     "Shield Training" : {
       "comment" : "A prerequisite of training with shields."
+    },
+    "shields" : {
+      "comment" : "Shields in a list of the armor that a class gives training with, in lowercase."
+    },
+    "Shields" : {
+      "comment" : "Shields in a list of the armor that a class gives training with, capitalized."
     },
     "Sight" : {
       "comment" : "Range of an effect that reaches anywhere within sight."
