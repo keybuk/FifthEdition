@@ -13,7 +13,7 @@ extension FeatureProgression: Codable {
         case featureType
         case category
         case gains = "progression"
-        // TODO: required.
+        case required
 
         /// Key that the types are coded with, which depends on what they are types of.
         static var types: Self {
@@ -26,6 +26,20 @@ extension FeatureProgression: Codable {
         name = try container.decode(String.self, forKey: .name)
         types = try container.decode(Set<FeatureType>.self, forKey: .types, configuration: .tag)
         gains = try container.decode(Gains.self, forKey: .gains)
+        if container.contains(.required) {
+            let required = if (try? container.nestedUnkeyedContainer(forKey: .required)) != nil {
+                // [[], [], ["Elemental Attunement|PHB"], ...], with an array for each level.
+                try Dictionary(uniqueKeysWithValues: zip(1..., container.decode(
+                    [Set<UID>].self,
+                    forKey: .required,
+                    configuration: .defaultSource("PHB"),
+                )))
+            } else {
+                // {"3": ["Elemental Attunement|PHB"]}
+                try container.decode([Int: Set<UID>].self, forKey: .required)
+            }
+            self.required = required.filter { !$0.value.isEmpty }
+        }
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -33,6 +47,7 @@ extension FeatureProgression: Codable {
         try container.encode(name, forKey: .name)
         try container.encode(types, forKey: .types, configuration: .tag)
         try container.encode(gains, forKey: .gains)
+        try container.encodeIfPresent(!required.isEmpty ? required : nil, forKey: .required)
     }
 }
 

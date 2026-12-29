@@ -76,6 +76,57 @@ struct FeatureProgressionCodableTests {
     }
 
     @Test
+    func `Progression with required features`() throws {
+        let value = FeatureProgression<OptionalFeatureType>(
+            "Elemental Disciplines",
+            types: [.elementalDiscipline],
+            gains: .atLevels([3: 2]),
+            required: [3: ["Elemental Attunement|PHB"]],
+        )
+        let encodedJson = """
+        {
+            "name": "Elemental Disciplines",
+            "featureType": [
+                "ED"
+            ],
+            "progression": {
+                "3": 2
+            },
+            "required": {
+                "3": [
+                    "Elemental Attunement|PHB"
+                ]
+            }
+        }
+        """
+        try testCodable(json: encodedJson, value: value)
+
+        // The features may also be given for every level.
+        try testCodable(
+            json: """
+            {
+                "name": "Elemental Disciplines",
+                "featureType": [
+                    "ED"
+                ],
+                "progression": {
+                    "3": 2
+                },
+                "required": [
+                    [],
+                    [],
+                    [
+                        "Elemental Attunement"
+                    ]
+                ]
+            }
+            """,
+            value: value,
+            encodedJson: encodedJson,
+        )
+    }
+
+    @Test
     func `Progression at an unknown level throws`() {
         #expect(throws: DecodingError.self) {
             try JSONDecoder().decode(
