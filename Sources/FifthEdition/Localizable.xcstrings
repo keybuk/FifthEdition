@@ -291,8 +291,33 @@
         }
       }
     },
+    "%@ = %@ + %@" : {
+      "comment" : "Formula for an attack modifier. The first argument is the heading, such as “Spell attack modifier”. The second and third arguments are the ability modifier and the Proficiency Bonus, in the order that the book adds them.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ = %2$@ + %3$@"
+          }
+        }
+      }
+    },
+    "%@ = 8 + %@ + %@" : {
+      "comment" : "Formula for a saving throw DC. The first argument is the heading, such as “Spell save DC”. The second and third arguments are the ability modifier and the Proficiency Bonus, in the order that the book adds them.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ = 8 + %2$@ + %3$@"
+          }
+        }
+      }
+    },
     "%@ Armor Training" : {
       "comment" : "A prerequisite of training with a category of armor. The argument is the category, such as Medium."
+    },
+    "%@ attack modifier" : {
+      "comment" : "Heading of the formula for an attack modifier. The argument is the kind of attack, such as “Spell”."
     },
     "%@ Attack Roll:" : {
       "comment" : "Label at the start of an attack in a 2024 stat block, from {@atkr} markup. The argument is the kinds of attack, such as “Melee or Ranged”."
@@ -404,6 +429,12 @@
         }
       }
     },
+    "%@ modifier" : {
+      "comment" : "The modifier of an ability, as a part of a formula. The argument is the ability, such as “Charisma” or “spellcasting ability”."
+    },
+    "%@ modifier (your choice)" : {
+      "comment" : "The modifier of one of several abilities, as a part of a formula. The argument is the list of abilities, such as “Strength or Dexterity”."
+    },
     "%@ mph" : {
       "comment" : "How far a vehicle travels in an hour. The argument is a number of miles."
     },
@@ -466,6 +497,9 @@
     },
     "%@ psi" : {
       "comment" : "Cost of a mode of a psionic discipline, in psi points. The argument is the formatted number, or range of numbers."
+    },
+    "%@ save DC" : {
+      "comment" : "Heading of the formula for a saving throw DC. The argument is what the DC is for, such as “Spell”."
     },
     "%@ Saving Throw:" : {
       "comment" : "Label at the start of an effect that forces a saving throw, from {@actSave} markup. The argument is the name of the ability, or its abbreviation when the ability isn't known."
@@ -891,6 +925,9 @@
     "At will" : {
       "comment" : "Heading for spells that can be cast at will."
     },
+    "Attack modifier" : {
+      "comment" : "Heading of the formula for an attack modifier that has no name."
+    },
     "Attack Roll:" : {
       "comment" : "Label at the start of an attack in a 2024 stat block when the kind of attack isn't given, from {@atkr} markup."
     },
@@ -1256,6 +1293,12 @@
     "Power" : {
       "comment" : "Means of an attack made with a psionic power, as in “Melee Power Attack:”, from {@atk} markup."
     },
+    "proficiency bonus" : {
+      "comment" : "Proficiency Bonus as a part of a formula, in lowercase as in 2014 books."
+    },
+    "Proficiency Bonus" : {
+      "comment" : "Proficiency Bonus as a part of a formula, capitalized as in 2024 books."
+    },
     "Proficiency in a skill" : {
       "comment" : "A prerequisite of proficiency in any skill."
     },
@@ -1350,6 +1393,9 @@
     },
     "S" : {
       "comment" : "Abbreviation of the somatic component of a spell."
+    },
+    "Save DC" : {
+      "comment" : "Heading of the formula for a saving throw DC that has no name."
     },
     "Sec." : {
       "comment" : "Abbreviation of the heading of a section of a book or adventure, when it has no number."
@@ -1540,6 +1586,9 @@
     },
     "You can speak, read, and write Common and one other language that you and your DM agree is appropriate for your character." : {
       "comment" : "Text of the Languages trait of a species that gives no languages of its own. DM is the Dungeon Master."
+    },
+    "your %@" : {
+      "comment" : "A part of a formula that belongs to the reader, as 2014 books write it, such as “your proficiency bonus”. The argument is the part."
     },
     "your class level" : {
       "comment" : "Shown in a dice notation of a summoned creature in place of the class level of its summoner."
