@@ -83,6 +83,16 @@ public enum Reference: Equatable, Hashable, Sendable {
 }
 
 /// Source that reprints this entity.
+///
+/// ## Format
+/// A reprint is parsed from the name of the entity and its source, separated by `|`. Between them go the name and
+/// source of the content that it belongs to, for an entity that needs it, such as a subclass. The name to display may
+/// come last:
+/// ```swift
+/// "Alarm|XPHB" as Reprint                      // Name and source
+/// "Priest Acolyte|XMM|Acolyte" as Reprint      // Displayed as "Acolyte"
+/// "Berserker|Barbarian|XPHB|XPHB" as Reprint   // Belongs to the Barbarian from XPHB
+/// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Reprint: Equatable, Hashable, Sendable {
     /// Name of the entity in the reprinting source.
@@ -90,6 +100,9 @@ public struct Reprint: Equatable, Hashable, Sendable {
 
     /// Source identifier that reprints the entity.
     public var source: String
+
+    /// Content that the reprint belongs to, such as the class of a subclass.
+    public var parent: UID?
 
     /// Alternate name to use for display.
     public var displayName: String?
@@ -109,16 +122,22 @@ extension Reprint: ExpressibleByStringLiteral {
 
     /// Initialize from a uid.
     /// - Parameters:
-    ///   - uid: Name and source in uid format.
+    ///   - uid: Name, parent, source, and display name in uid format.
     ///   - entity: Entity type for linking.
     ///   - edition: Edition of reference.
     init(uid: String, entity: Entity? = nil, edition: Edition? = nil) {
-        var uidParts = uid.split(separator: "|", maxSplits: 2)
+        var parts = uid.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
 
-        name = String(uidParts.removeFirst())
-        source = !uidParts.isEmpty ? String(uidParts.removeFirst()) : ""
-        if !uidParts.isEmpty {
-            displayName = String(uidParts.removeFirst())
+        name = parts.removeFirst()
+
+        // The parent has a name and source of its own, so it is there only when there are at least three more parts.
+        if parts.count > 2 {
+            parent = UID(parts.removeFirst(), source: parts.removeFirst())
+        }
+
+        source = if !parts.isEmpty { parts.removeFirst() } else { "" }
+        if let displayName = parts.first, !displayName.isEmpty {
+            self.displayName = displayName
         }
 
         self.entity = entity
@@ -127,7 +146,7 @@ extension Reprint: ExpressibleByStringLiteral {
 
     /// Returns the reprint in uid format.
     var uid: String {
-        [name, source, displayName]
+        [name, parent?.name, parent?.source, source, displayName]
             .compactMap(\.self)
             .joined(separator: "|")
     }
