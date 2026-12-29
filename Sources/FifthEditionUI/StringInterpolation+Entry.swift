@@ -39,6 +39,55 @@ public extension LocalizedStringKey.StringInterpolation {
         appendInterpolation(style.resolve(AttributedString(entry: entry, locale: locale) ?? AttributedString()))
     }
 
+    /// Appends an `Entry.AbilityFormula`, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - formula: Value to format.
+    ///   - format: Format style to use.
+    ///   - style: Markup style to display the formatted value in, usually that of the environment.
+    ///   - locale: Locale to format the value in.
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
+    mutating func appendInterpolation(
+        _ formula: Entry.AbilityFormula,
+        format: Entry.AbilityFormula.FormatStyle,
+        style: any MarkupStyle,
+        locale: Locale = .autoupdatingCurrent,
+    ) {
+        appendInterpolation(style.resolve(format.attributed.locale(locale).format(formula)))
+    }
+
+    /// Appends a formatted `Entry.AbilityGeneric`.
+    ///
+    /// - Parameters:
+    ///   - formula: Value to format.
+    ///   - style: Markup style to display the formatted value in, usually that of the environment.
+    ///   - locale: Locale to format the value in.
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
+    mutating func appendInterpolation(
+        _ formula: Entry.AbilityGeneric,
+        style: any MarkupStyle,
+        locale: Locale = .autoupdatingCurrent,
+    ) {
+        appendInterpolation(formula, format: .abilityGeneric, style: style, locale: locale)
+    }
+
+    /// Appends an `Entry.AbilityGeneric`, formatted using the specified style.
+    ///
+    /// - Parameters:
+    ///   - formula: Value to format.
+    ///   - format: Format style to use.
+    ///   - style: Markup style to display the formatted value in, usually that of the environment.
+    ///   - locale: Locale to format the value in.
+    @_semantics("swiftui.localized.appendInterpolation_@_specifier")
+    mutating func appendInterpolation(
+        _ formula: Entry.AbilityGeneric,
+        format: Entry.AbilityGeneric.FormatStyle,
+        style: any MarkupStyle,
+        locale: Locale = .autoupdatingCurrent,
+    ) {
+        appendInterpolation(style.resolve(format.attributed.locale(locale).format(formula)))
+    }
+
     /// Appends a formatted `Entry.Statblock`.
     ///
     /// - Parameters:
@@ -108,6 +157,8 @@ public extension LocalizedStringKey.StringInterpolation {
     VStack(alignment: .leading) {
         Text("\(entry: "The target has the {@condition poisoned} condition.", style: .default)")
         Text("\(entry: .string("{@hit 5} to hit, {@damage 1d8 + 3} slashing damage."), style: .default)")
+        Text("\(Entry.AbilityFormula(name: "Spell", attributes: [.wisdom]), format: .abilityDc(), style: .default)")
+        Text("\(Entry.AbilityGeneric(name: "Miles per hour", entry: "Speed ÷ 10"), style: .default)")
         Text("\(Entry.Statblock(name: "Goblin", source: "MM", tag: .creature), style: .default)")
         Text("\(Entry.Table.Cell.Roll.range(min: 97, max: 0, pad: true), style: .default)")
     }
