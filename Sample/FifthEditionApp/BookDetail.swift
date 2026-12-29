@@ -9,7 +9,7 @@ import FifthEdition
 import FifthEditionUI
 import SwiftUI
 
-/// View displaying the details of a book.
+/// View displaying the details and table of contents of a book.
 struct BookDetail: View {
     /// Book to display.
     private let book: Book
@@ -21,8 +21,11 @@ struct BookDetail: View {
     }
 
     var body: some View {
-        BookStats(book: book)
-            .statBlockStyle(edition: book.edition)
+        VStack(alignment: .leading, spacing: 16) {
+            BookStats(book: book)
+            BookContents(book: book)
+        }
+        .statBlockStyle(edition: book.edition)
     }
 }
 
@@ -35,6 +38,7 @@ struct BookDetail: View {
             group: .homebrew,
             published: .now,
             author: "A Rat",
+            contents: [Contents("Introduction"), Contents("Cheeses", ordinal: .appendix("A"))],
         ))
         .padding()
     }
