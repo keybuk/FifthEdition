@@ -115,6 +115,20 @@ public struct CharacterClass: Equatable, Hashable, Sendable {
     /// Columns of the class's table, besides those that every class has.
     public var tableGroups: [ClassTableGroup] = []
 
+    // MARK: Tags
+
+    /// Spells that the class gives, with a set for each choice that the player has.
+    public var additionalSpells: [AdditionalSpells] = []
+
+    /// Feats that the class lets the player choose.
+    public var feats: [FeatureProgression<FeatCategory>] = []
+
+    /// Optional features that the class lets the player choose.
+    public var optionalFeatures: [FeatureProgression<OptionalFeatureType>] = []
+
+    /// Number of kinds of weapon whose mastery properties a character can use, from each level that changes it.
+    public var weaponMasteries: [Int: Int] = [:]
+
     // MARK: Media
 
     /// Whether there is lore about the class.

@@ -104,6 +104,33 @@ struct CharacterClassCodableTests {
                         "wis": 13
                     }
                 },
+                "optionalfeatureProgression": [
+                    {
+                        "name": "Fighting Style",
+                        "featureType": [
+                            "FS:F"
+                        ],
+                        "progression": {
+                            "1": 1
+                        }
+                    }
+                ],
+                "featProgression": [
+                    {
+                        "name": "Epic Boon",
+                        "category": [
+                            "EB"
+                        ],
+                        "progression": {
+                            "19": 1
+                        }
+                    }
+                ],
+                "itemMasteries": true,
+                "itemMasteriesProgression": {
+                    "1": 2,
+                    "4": 3
+                },
                 "classFeatures": [
                     "Unarmored Defense|Monk||1",
                     {
@@ -113,6 +140,15 @@ struct CharacterClassCodableTests {
                 ],
                 "subclassTitle": "Monastic Tradition",
                 "page": 76,
+                "additionalSpells": [
+                    {
+                        "prepared": {
+                            "3": [
+                                "Bless|PHB"
+                            ]
+                        }
+                    }
+                ],
                 "hasFluff": true,
                 "hasFluffImages": true,
                 "srd": true,
@@ -153,6 +189,12 @@ struct CharacterClassCodableTests {
                     .init("Monastic Tradition|Monk||3", subclassGain: .placeholder),
                 ],
                 tableGroups: [ClassTableGroup(columns: ["Focus Points"], rows: .entries([[.integer(1)]]))],
+                additionalSpells: [.init(grants: [.init([.spell("Bless|PHB")], access: .prepared, level: .level(3))])],
+                feats: [.init("Epic Boon", types: [.epicBoon], gains: .atLevels([19: 1]))],
+                optionalFeatures: [
+                    .init("Fighting Style", types: [.fighterFightingStyle], gains: .atLevels([1: 1])),
+                ],
+                weaponMasteries: [1: 2, 4: 3],
                 hasFluff: true,
                 hasFluffImages: true,
             ),

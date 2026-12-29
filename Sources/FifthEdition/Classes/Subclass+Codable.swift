@@ -27,10 +27,14 @@ extension Subclass: Codable {
         case fixedSpellsKnown = "spellsKnownProgressionFixed"
         case canFixedSpellsBeLowerLevel = "spellsKnownProgressionFixedAllowLowerLevel"
         case fixedSpellsKnownByLevel = "spellsKnownProgressionFixedByLevel"
+        case optionalFeatures = "optionalfeatureProgression"
+        case feats = "featProgression"
         case features = "subclassFeatures"
         case tableGroups = "subclassTableGroups"
         case otherSources
         case referenceSources
+        case additionalSpells
+        // TODO: _versions.
         case hasFluff
         case hasFluffImages
         // TODO: fluff.
@@ -58,10 +62,16 @@ extension Subclass: Codable {
             CharacterClass.Spellcasting.self,
             unless: CharacterClass.Spellcasting(),
         )
+        optionalFeatures = try container.decodeIfPresent(
+            [FeatureProgression<OptionalFeatureType>].self,
+            forKey: .optionalFeatures,
+        ) ?? []
+        feats = try container.decodeIfPresent([FeatureProgression<FeatCategory>].self, forKey: .feats) ?? []
         features = try container.decodeIfPresent([SubclassFeature.Identifier].self, forKey: .features) ?? []
         tableGroups = try container.decodeIfPresent([ClassTableGroup].self, forKey: .tableGroups) ?? []
         otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
+        additionalSpells = try container.decodeIfPresent([AdditionalSpells].self, forKey: .additionalSpells) ?? []
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
@@ -83,10 +93,13 @@ extension Subclass: Codable {
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try container.encodeIfPresent(page, forKey: .page)
         try spellcasting?.encode(to: encoder)
+        try container.encodeIfPresent(!optionalFeatures.isEmpty ? optionalFeatures : nil, forKey: .optionalFeatures)
+        try container.encodeIfPresent(!feats.isEmpty ? feats : nil, forKey: .feats)
         try container.encodeIfPresent(!features.isEmpty ? features : nil, forKey: .features)
         try container.encodeIfPresent(!tableGroups.isEmpty ? tableGroups : nil, forKey: .tableGroups)
         try container.encodeIfPresent(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)
         try container.encodeIfPresent(!referenceSources.isEmpty ? referenceSources : nil, forKey: .referenceSources)
+        try container.encodeIfPresent(!additionalSpells.isEmpty ? additionalSpells : nil, forKey: .additionalSpells)
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
         try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
         try container.encodeIfPresent(srd, forKey: .srd)
