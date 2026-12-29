@@ -30,8 +30,8 @@ struct WeaponProficienciesCodableTests {
         try testCodable(
             json: """
             {
-                "longsword|phb": true,
-                "shortbow|phb": true
+                "Longsword|PHB": true,
+                "Shortbow|PHB": true
             }
             """,
             value: WeaponProficiencies([.weapon("Longsword|PHB"), .weapon("Shortbow|PHB")]),

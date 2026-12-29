@@ -14,7 +14,7 @@ struct PrerequisiteSpellCodableTests {
     func `Cantrip`() throws {
         try testCodable(
             json: """
-            "eldritch blast|phb#c"
+            "Eldritch Blast|PHB#c"
             """,
             value: Prerequisite.Spell.cantrip("Eldritch Blast|PHB"),
         )
@@ -24,7 +24,7 @@ struct PrerequisiteSpellCodableTests {
     func `Spell or curse`() throws {
         try testCodable(
             json: """
-            "hex|phb#x"
+            "Hex|PHB#x"
             """,
             value: Prerequisite.Spell.curse("Hex|PHB"),
         )
@@ -34,7 +34,7 @@ struct PrerequisiteSpellCodableTests {
     func `Spell`() throws {
         try testCodable(
             json: """
-            "hunger of hadar|xphb"
+            "Hunger of Hadar|XPHB"
             """,
             value: Prerequisite.Spell.spell("Hunger of Hadar|XPHB"),
         )
@@ -66,7 +66,7 @@ struct PrerequisiteSpellCodableTests {
             """,
             value: Prerequisite.Spell.cantrip("Eldritch Blast|PHB"),
             encodedJson: """
-            "eldritch blast|phb#c"
+            "Eldritch Blast|PHB#c"
             """,
         )
     }

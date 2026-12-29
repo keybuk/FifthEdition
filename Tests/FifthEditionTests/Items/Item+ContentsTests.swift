@@ -17,7 +17,7 @@ struct ItemContentsCodableTests {
                 "name": "Quiver of Doom",
                 "source": "HB",
                 "packContents": [
-                    "arrow|phb"
+                    "Arrow|PHB"
                 ],
                 "atomicPackContents": true,
                 "containerCapacity": {
@@ -42,14 +42,14 @@ struct ItemContentsCodableTests {
                     "h": 0.75
                 },
                 "items": [
-                    "quiver|phb"
+                    "Quiver|PHB"
                 ],
                 "itemsHidden": true,
                 "seeAlsoDeck": [
-                    "deck of doom|hb"
+                    "Deck of Doom|HB"
                 ],
                 "seeAlsoVehicle": [
-                    "doomship|hb"
+                    "Doomship|HB"
                 ]
             }
             """,

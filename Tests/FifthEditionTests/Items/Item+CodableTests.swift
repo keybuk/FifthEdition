@@ -53,7 +53,7 @@ struct ItemCodableTests {
             {
                 "name": "+1 Rope",
                 "source": "HB",
-                "baseItem": "rope|phb",
+                "baseItem": "Rope|PHB",
                 "entries": [
                     "It is better rope."
                 ],
@@ -113,7 +113,7 @@ struct ItemCodableTests {
                 "tier": "major",
                 "sentient": true,
                 "optionalfeatures": [
-                    "replicate magic item|tce"
+                    "Replicate Magic Item|TCE"
                 ],
                 "classFeatures": [
                     "replicate magic item|artificer|efa|2|efa"
@@ -124,7 +124,7 @@ struct ItemCodableTests {
                     "TT"
                 ],
                 "lootTables": [
-                    "magic item table i|dmg"
+                    "Magic Item Table I|DMG"
                 ],
                 "entries": [
                     "It stares."

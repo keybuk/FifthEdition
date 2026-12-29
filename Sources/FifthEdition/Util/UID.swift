@@ -31,10 +31,9 @@ public extension UID {
         source = String(string[string.index(after: index)...])
     }
 
-    /// Returns the UID in its lowercased string format.
+    /// Returns the UID in its string format, with the name and source as written.
     var string: String {
-        // Lowercasing of English name and source not localized.
-        "\(name.lowercased())|\(source.lowercased())"
+        "\(name)|\(source)"
     }
 }
 
@@ -51,8 +50,8 @@ extension UID: ExpressibleByStringLiteral {
 extension UID: Equatable {
     /// Returns whether two identifiers are equal, without regard to case.
     public static func == (lhs: Self, rhs: Self) -> Bool {
-        // Deliberately compares the lowercased format, since case is not significant.
-        lhs.string == rhs.string
+        // Deliberately compares the lowercased format, since case is not significant. English names not localized.
+        lhs.string.lowercased() == rhs.string.lowercased()
     }
 }
 
@@ -60,7 +59,7 @@ extension UID: Hashable {
     /// Hashes the identifier, without regard to case.
     public func hash(into hasher: inout Hasher) {
         // Deliberately hashes the lowercased format, to match equality.
-        hasher.combine(string)
+        hasher.combine(string.lowercased())
     }
 }
 

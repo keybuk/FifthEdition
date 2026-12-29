@@ -41,8 +41,8 @@ struct PrerequisiteCodableTests {
             json: """
             {
                 "feat": [
-                    "spellfire spark|frhof",
-                    "initiate of high sorcery|dsotdq|initiate of high sorcery (nuitari)"
+                    "Spellfire Spark|FRHoF",
+                    "Initiate of High Sorcery|DSotDQ|initiate of high sorcery (nuitari)"
                 ]
             }
             """,
@@ -83,7 +83,7 @@ struct PrerequisiteCodableTests {
             json: """
             {
                 "optionalfeature": [
-                    "pact of the legion|wow"
+                    "Pact of the Legion|WoW"
                 ]
             }
             """,
@@ -432,7 +432,7 @@ struct PrerequisiteCodableTests {
             encodedJson: """
             {
                 "feat": [
-                    "lucky|phb"
+                    "Lucky|PHB"
                 ]
             }
             """,

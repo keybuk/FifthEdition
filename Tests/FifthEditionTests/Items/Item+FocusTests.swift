@@ -49,7 +49,7 @@ struct ItemFocusCodableTests {
                 "source": "DMG",
                 "spellScrollLevel": 0,
                 "attachedSpells": [
-                    "light|phb"
+                    "Light|PHB"
                 ]
             }
             """,

@@ -112,7 +112,7 @@ struct ProficienciesCodableTests {
             {
                 "light": true,
                 "shield": true,
-                "spiked armor|scag": true
+                "Spiked Armor|SCAG": true
             }
             """,
             value: Proficiencies<ArmorProficiency>([
