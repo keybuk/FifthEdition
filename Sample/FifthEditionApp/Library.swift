@@ -16,6 +16,9 @@ final class Library {
     /// Rules for actions, grouped by source.
     private(set) var actions: [SourceGroup<Action.Rules>] = []
 
+    /// Adventures, sorted by date of publication.
+    private(set) var adventures: [SourceGroup<Adventure>] = []
+
     /// Backgrounds, grouped by source.
     private(set) var backgrounds: [SourceGroup<Background>] = []
 
@@ -24,6 +27,9 @@ final class Library {
 
     /// Bastion facilities, grouped by source.
     private(set) var bastionFacilities: [SourceGroup<BastionFacility>] = []
+
+    /// Books, sorted by date of publication.
+    private(set) var books: [SourceGroup<Book>] = []
 
     /// Boons, grouped by source.
     private(set) var boons: [SourceGroup<Boon>] = []
@@ -130,8 +136,10 @@ final class Library {
     /// Whether nothing has been read.
     var isEmpty: Bool {
         actions.isEmpty
+            && adventures.isEmpty
             && backgrounds.isEmpty
             && bastionFacilities.isEmpty
+            && books.isEmpty
             && boons.isEmpty
             && cards.isEmpty
             && characterOptions.isEmpty
@@ -171,8 +179,10 @@ final class Library {
     var sources: [Source] {
         let sources: [[Source]] = [
             actions.map(\.source),
+            adventures.map(\.source),
             backgrounds.map(\.source),
             bastionFacilities.map(\.source),
+            books.map(\.source),
             boons.map(\.source),
             cards.map(\.source),
             characterOptions.map(\.source),
@@ -466,8 +476,10 @@ final class Library {
     func searchResults(for searchText: String) -> [SourceGroup<SearchResult>] {
         let results: [[SourceGroup<SearchResult>]] = [
             actions.searchResults(for: searchText, kind: .actions),
+            adventures.searchResults(for: searchText, kind: .adventures),
             backgrounds.searchResults(for: searchText, kind: .backgrounds),
             bastionFacilities.searchResults(for: searchText, kind: .bastionFacilities),
+            books.searchResults(for: searchText, kind: .books),
             boons.searchResults(for: searchText, kind: .boons),
             cards.searchResults(for: searchText, kind: .cards),
             characterOptions.searchResults(for: searchText, kind: .characterOptions),
@@ -527,8 +539,10 @@ final class Library {
         let loadedContent = try await loader.content()
 
         async let actions = loadedContent.groups(of: Action.Rules.self)
+        async let adventures = loadedContent.corpusGroups(of: Adventure.self)
         async let backgrounds = loadedContent.groups(of: Background.self)
         async let bastionFacilities = loadedContent.groups(of: BastionFacility.self)
+        async let books = loadedContent.corpusGroups(of: Book.self)
         async let boons = loadedContent.groups(of: Boon.self)
         async let cards = loadedContent.groups(of: Card.self)
         async let characterOptions = loadedContent.groups(of: CharacterOption.self)
@@ -566,9 +580,11 @@ final class Library {
         // Nothing is replaced until everything has been read.
         let content = try await (
             actions,
+            adventures,
             backgrounds,
             baseItems,
             bastionFacilities,
+            books,
             boons,
             cards,
             characterOptions,
@@ -605,9 +621,11 @@ final class Library {
         )
         (
             self.actions,
+            self.adventures,
             self.backgrounds,
             self.baseItems,
             self.bastionFacilities,
+            self.books,
             self.boons,
             self.cards,
             self.characterOptions,
@@ -675,7 +693,7 @@ private extension Sequence {
     ///   - searchText: Text to search for.
     ///   - kind: Kind of the content.
     /// - Returns: Groups that have matching content.
-    func searchResults<Content: PublishedContent>(
+    func searchResults<Content: DecodableContent>(
         for searchText: String,
         kind: ContentKind,
     ) -> [SourceGroup<SearchResult>] where Element == SourceGroup<Content> {

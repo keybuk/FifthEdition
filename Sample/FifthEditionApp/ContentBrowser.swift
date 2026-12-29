@@ -20,6 +20,8 @@ struct ContentBrowser: View {
 
     /// Kinds of content, in the order they are shown in the sidebar.
     private static let kinds: [ContentKind] = [
+        .books,
+        .adventures,
         .creatures,
         .legendaryGroups,
         .species,
@@ -122,10 +124,20 @@ struct ContentBrowser: View {
         switch navigation.selection.sidebarItem {
         case .content(.actions):
             ContentList(groups: library.actions, selection: $navigation.selection[.actions]) { ContentRow($0) }
+        case .content(.adventures):
+            ContentList(
+                groups: library.adventures,
+                hasSections: false,
+                selection: $navigation.selection[.adventures],
+            ) { ContentRow($0) }
         case .content(.backgrounds):
             ContentList(groups: library.backgrounds, selection: $navigation.selection[.backgrounds]) { ContentRow($0) }
         case .content(.bastionFacilities):
             ContentList(groups: library.bastionFacilities, selection: $navigation.selection[.bastionFacilities]) {
+                ContentRow($0)
+            }
+        case .content(.books):
+            ContentList(groups: library.books, hasSections: false, selection: $navigation.selection[.books]) {
                 ContentRow($0)
             }
         case .content(.boons):
@@ -281,6 +293,10 @@ struct ContentBrowser: View {
         switch location?.kind {
         case .actions:
             ContentDetail(groups: library.actions, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
+        case .adventures:
+            ContentDetail(groups: library.adventures, selection: location?.identity) {
+                AdventureDetail(adventure: $0)
+            }
         case .backgrounds:
             ContentDetail(groups: library.backgrounds, selection: location?.identity) {
                 BackgroundDetail(background: $0)
@@ -289,6 +305,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.bastionFacilities, selection: location?.identity) {
                 BastionFacilityDetail(facility: $0)
             }
+        case .books:
+            ContentDetail(groups: library.books, selection: location?.identity) { BookDetail(book: $0) }
         case .boons:
             ContentDetail(groups: library.boons, selection: location?.identity) { BoonDetail(boon: $0) }
         case .cards:
