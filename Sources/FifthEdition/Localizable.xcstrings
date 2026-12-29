@@ -1402,6 +1402,9 @@
     "Spell" : {
       "comment" : "Means of an attack made with a spell, as in “Ranged Spell Attack:”, from {@atk} markup."
     },
+    "spellcasting ability" : {
+      "comment" : "The ability that a character casts spells with, in the middle of a formula such as “8 + spellcasting ability modifier + Proficiency Bonus”."
+    },
     "Spellcasting feature" : {
       "comment" : "A prerequisite of having the Spellcasting feature, in lowercase."
     },
