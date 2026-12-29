@@ -196,6 +196,11 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Rule, including optional and variant rules.
     @Option("variantrule") public static var rule: Self
 
+    /// Script that languages are written in.
+    ///
+    /// The schema has no entity for scripts, so this is named for where the data lists them.
+    @Option("languageScript") public static var script: Self
+
     /// Sense.
     public static var sense: Self
 

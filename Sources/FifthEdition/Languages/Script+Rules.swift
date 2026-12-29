@@ -31,3 +31,8 @@ public extension Script {
         public var fonts: [String]
     }
 }
+
+extension Script.Rules: CodableContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .script
+}
