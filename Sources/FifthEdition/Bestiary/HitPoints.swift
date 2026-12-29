@@ -103,6 +103,25 @@ extension HitPoints: Comparable {
     }
 }
 
+extension HitPoints {
+    /// Creates hit points from their average and the text of their formula.
+    ///
+    /// Sets ``hp(_:given:isTemporary:)`` when `formula` is parseable as a ``Dice`` formula, otherwise sets
+    /// ``other(_:formula:isTemporary:)``.
+    ///
+    /// - Parameters:
+    ///   - average: Hit Points value.
+    ///   - formula: Text of the formula.
+    ///   - isTemporary: Whether the creature gains these as Temporary Hit Points.
+    init(average: Int, formula: String, isTemporary: Bool) {
+        if let notation = Dice(string: formula) {
+            self = .hp(notation, given: average != notation.average ? average : nil, isTemporary: isTemporary)
+        } else {
+            self = .other(average, formula: formula, isTemporary: isTemporary)
+        }
+    }
+}
+
 public extension HitPoints {
     /// Whether the creature gains these as Temporary Hit Points.
     var isTemporary: Bool {

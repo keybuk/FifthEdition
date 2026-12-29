@@ -13,6 +13,6 @@ public enum HitPointsChange: Equatable, Hashable, Sendable {
     /// Removes the hit points.
     case removeAll
 
-    /// Puts text before and after the formula, which then no longer reads as dice.
+    /// Puts text before and after the formula, such as to halve it.
     case wrapFormula(prefix: String, suffix: String)
 }
