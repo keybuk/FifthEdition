@@ -873,6 +873,9 @@
     "alt. %@" : {
       "comment" : "Second roll for damage of a weapon that isn’t versatile. The argument is the dice."
     },
+    "Alternatively, you may start with %@ gp to buy your own equipment." : {
+      "comment" : "Sentence after the list of equipment that a class gives to a new character, as in the 2014 books. The argument is an amount of gold, usually dice to roll such as “2d4 × 10”."
+    },
     "an ability score to increase by %@" : {
       "comment" : "First of several ability scores that the player chooses, in a list of them. The argument is the formatted amount."
     },
@@ -1669,6 +1672,12 @@
     },
     "You can speak, read, and write Common and one other language that you and your DM agree is appropriate for your character." : {
       "comment" : "Text of the Languages trait of a species that gives no languages of its own. DM is the Dungeon Master."
+    },
+    "You start with the following equipment, in addition to the equipment granted by your background:" : {
+      "comment" : "Sentence before the list of equipment that a class gives to a new character, as in the 2014 books."
+    },
+    "You start with the following equipment:" : {
+      "comment" : "Sentence before the list of equipment that a class gives to a new character, when the character has no equipment from a background."
     },
     "your %@" : {
       "comment" : "A part of a formula that belongs to the reader, as 2014 books write it, such as “your proficiency bonus”. The argument is the part."
