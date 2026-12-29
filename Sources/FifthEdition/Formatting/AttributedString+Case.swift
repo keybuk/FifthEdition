@@ -19,6 +19,13 @@ extension AttributedString {
         changingCase(to: String(characters).lowercased())
     }
 
+    /// A copy of the string with its first letter changed to uppercase, and the rest left as it is, keeping the
+    /// attributes of the text.
+    var sentenceCased: AttributedString {
+        let string = String(characters)
+        return changingCase(to: string.prefix(1).uppercased() + string.dropFirst())
+    }
+
     /// A copy of the string with the first letter of each word changed to uppercase, except for short words such as
     /// "of" that aren't at the start, and the rest to lowercase, keeping the attributes of the text.
     var titleCased: AttributedString {
