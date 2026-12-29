@@ -1079,6 +1079,9 @@
     "Core Rule" : {
       "comment" : "The type of a rule that is a core rule of the game, displayed beneath the name of the rule."
     },
+    "Cost: %@" : {
+      "comment" : "What a character spends to use an optional feature. The argument is the cost, such as 2 Sorcery Points."
+    },
     "Countermeasures" : {
       "comment" : "Heading of a section of the description of a trap, for how to stop it."
     },
@@ -1360,6 +1363,9 @@
     },
     "Power" : {
       "comment" : "Means of an attack made with a psionic power, as in “Melee Power Attack:”, from {@atk} markup."
+    },
+    "Prerequisite: %@" : {
+      "comment" : "What a character needs in order to choose an optional feature. The argument is the prerequisites."
     },
     "proficiency bonus" : {
       "comment" : "Proficiency Bonus as a part of a formula, in lowercase as in 2014 books."
