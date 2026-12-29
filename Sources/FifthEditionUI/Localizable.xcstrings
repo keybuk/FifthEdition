@@ -135,6 +135,17 @@
         }
       }
     },
+    "%@ (or %lld) + your Constitution modifier per %@ level after 1st" : {
+      "comment" : "Hit points that a character gains with each level of a class. The first argument is the dice to roll, the second is the fixed number to use in place of the roll, and the third is the name of the class.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (or %2$lld) + your Constitution modifier per %3$@ level after 1st"
+          }
+        }
+      }
+    },
     "%@ (Prerequisite: %@)" : {
       "comment" : "The category of a feat, followed by what a character needs in order to choose it. The first argument is the category, such as General Feat. The second argument is the prerequisites.",
       "localizations" : {
@@ -243,6 +254,17 @@
     },
     "%@ or Ritual" : {
       "comment" : "The casting times of a spell that can also be cast as a ritual. The argument is the formatted list of casting times."
+    },
+    "%@ per %@ level" : {
+      "comment" : "Die that a character of a class rolls for hit points. The first argument is the die, such as D8 or 1d8. The second argument is the name of the class.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ per %2$@ level"
+          }
+        }
+      }
     },
     "%@ regains all expended uses at the start of each of its turns." : {
       "comment" : "Recovery of the legendary actions of an unnamed creature in a 2024 stat block. The argument is the creature's name."
@@ -379,6 +401,9 @@
         }
       }
     },
+    "%lld + your Constitution modifier" : {
+      "comment" : "Hit points that a new character of a class has. The argument is the number of sides of the class’s hit die."
+    },
     "%lld ft." : {
       "comment" : "Speed of a war machine. The argument is the number of feet."
     },
@@ -390,6 +415,9 @@
     },
     "%lld Medium creatures" : {
       "comment" : "How many creatures a war machine has room for. The argument is the number."
+    },
+    "Ability Score Minimum:" : {
+      "comment" : "Title of the lowest ability scores that a character needs to gain a class."
     },
     "Ability Scores:" : {
       "comment" : "Title of the line that shows the increases to ability scores that a species gives."
@@ -417,6 +445,12 @@
     },
     "Armor Class:" : {
       "comment" : "Title of the line that shows the Armor Class of an object, or the Armor Class that armor gives."
+    },
+    "Armor Training:" : {
+      "comment" : "Title of the armor that a class gives training with, as in the 2024 books."
+    },
+    "Armor:" : {
+      "comment" : "Title of the armor that a class gives proficiency with, as in the 2014 books."
     },
     "As a Mythic Encounter" : {
       "comment" : "The heading of how to run a creature as a mythic encounter, in its stat block."
@@ -465,6 +499,9 @@
     },
     "Cook's Notes" : {
       "comment" : "Heading of the advice from the cook in a recipe."
+    },
+    "Core %@ Traits" : {
+      "comment" : "Heading of the traits of a class, as in the 2024 books. The argument is the name of the class."
     },
     "Cost:" : {
       "comment" : "Title of the line that shows the cost of an item."
@@ -521,7 +558,7 @@
       "comment" : "Title of the duration stat of a spell."
     },
     "Equipment" : {
-      "comment" : "Heading of the equipment that a recipe uses."
+      "comment" : "Heading of the equipment that a recipe uses, or that a class gives to a new character."
     },
     "Expanded" : {
       "comment" : "Accessibility value of a button that displays the content of a statblock, when the content is displayed."
@@ -535,11 +572,26 @@
     "Haunt Bonus:" : {
       "comment" : "Title of the line that shows the bonus of a haunted trap."
     },
+    "Hero Class" : {
+      "comment" : "Displayed beneath the name of a class that is a hero class."
+    },
     "Hirelings:" : {
       "comment" : "Title of the stat that shows how many hirelings work in a facility of a bastion."
     },
+    "Hit Dice:" : {
+      "comment" : "Title of the dice that a character of a class has for hit points, as in the 2014 books."
+    },
+    "Hit Point Die:" : {
+      "comment" : "Title of the die that a character of a class rolls for hit points, as in the 2024 books."
+    },
     "Hit Points" : {
-      "comment" : "Title of the hit points stat in a creature's legacy stat block."
+      "comment" : "Title of the hit points stat in a creature's legacy stat block, or heading of the hit points that a class gives."
+    },
+    "Hit Points at 1st Level:" : {
+      "comment" : "Title of the hit points that a new character of a class has, as in the 2014 books."
+    },
+    "Hit Points at Higher Levels:" : {
+      "comment" : "Title of the hit points that a character gains with each level of a class, as in the 2014 books."
     },
     "Hit Points:" : {
       "comment" : "Title of the line that shows the hit points of an object."
@@ -623,6 +675,9 @@
     "Movement: %@" : {
       "comment" : "Title of the section of a ship that describes a component that moves it. The argument is the name of the component."
     },
+    "Multiclassing" : {
+      "comment" : "Heading of the rules for gaining a class in addition to another."
+    },
     "Mythic Actions" : {
       "comment" : "The heading of the mythic actions in a creature's stat block."
     },
@@ -630,7 +685,7 @@
       "comment" : "Text displayed for a language that nothing is known about but its name."
     },
     "None" : {
-      "comment" : "Value of a stat that has nothing in it, such as the languages of a creature that has none, or the prerequisite of a facility of a bastion."
+      "comment" : "Value of a stat that has nothing in it, such as the languages of a creature that has none, the prerequisite of a facility of a bastion, or the armor that a class gives proficiency with."
     },
     "Only one legendary action can be used at a time and only at the end of another creature's turn." : {
       "comment" : "Rule for when a creature can take its legendary actions, in a 2014 stat block."
@@ -662,6 +717,15 @@
     "Prerequisite: %@" : {
       "comment" : "What a character needs in order to choose a feat or other feature. The argument is the prerequisites."
     },
+    "Prerequisites" : {
+      "comment" : "Heading of what a character needs in order to take a class at all."
+    },
+    "Primary Ability:" : {
+      "comment" : "Title of the abilities that matter most to a class."
+    },
+    "Proficiencies" : {
+      "comment" : "Heading of the proficiencies that a class gives to a new character, as in the 2014 books."
+    },
     "Proficiency Bonus" : {
       "comment" : "Title of the proficiency bonus stat in a creature's legacy stat block."
     },
@@ -686,6 +750,9 @@
     "Resistances" : {
       "comment" : "Title of the damage resistances stat in a creature's stat block."
     },
+    "Reskin of %@" : {
+      "comment" : "Displayed beneath the name of a class that presents another under a new name. The argument is a list of the names of the other classes."
+    },
     "Resources" : {
       "comment" : "Title of the resources stat in a creature's stat block."
     },
@@ -698,8 +765,14 @@
     "SAVE" : {
       "comment" : "Heading of the saving throw column in a creature's ability scores."
     },
+    "Saving Throw Proficiencies:" : {
+      "comment" : "Title of the saving throws that a class gives proficiency in, as in the 2024 books."
+    },
     "Saving Throws" : {
       "comment" : "Title of the saving throws stat in a creature's stat block."
+    },
+    "Saving Throws:" : {
+      "comment" : "Title of the saving throws that a class gives proficiency in, as in the 2014 books."
     },
     "Script:" : {
       "comment" : "Title of the stat of a language giving the script that it is written in."
@@ -719,8 +792,14 @@
     "Size:" : {
       "comment" : "Title of the line that shows the size of a species."
     },
+    "Skill Proficiencies:" : {
+      "comment" : "Title of the skills that a class gives proficiency in, as in the 2024 books."
+    },
     "Skills" : {
       "comment" : "Title of the skills stat in a creature's stat block."
+    },
+    "Skills:" : {
+      "comment" : "Title of the skills that a class gives proficiency in, as in the 2014 books."
     },
     "Space:" : {
       "comment" : "Title of the stat that shows the sizes that a facility of a bastion can be."
@@ -730,6 +809,9 @@
     },
     "Speed:" : {
       "comment" : "Title of the line that shows the speed of an object or a species."
+    },
+    "Starting Equipment:" : {
+      "comment" : "Title of the equipment that a class gives to a new character, as in the 2024 books."
     },
     "Stat Block" : {
       "comment" : "Accessibility label of an image before the name of a stat block in a table of contents."
@@ -752,8 +834,17 @@
     "This language is a family which includes the following dialects: %@. Creatures that speak different dialects of the same language can communicate with one another." : {
       "comment" : "Note after the rules for a language that has dialects. The argument is a list of the names of the dialects."
     },
+    "To qualify for a new class, you must have a score of at least 13 in the primary ability of the new class and your current classes." : {
+      "comment" : "Requirement for gaining a class in addition to another, which is the same for every class in the 2024 books."
+    },
+    "Tool Proficiencies:" : {
+      "comment" : "Title of the tools that a class gives proficiency with, as in the 2024 books."
+    },
     "Tools" : {
       "comment" : "Title of the tools stat in a creature's stat block."
+    },
+    "Tools:" : {
+      "comment" : "Title of the tools that a class gives proficiency with, as in the 2014 books."
     },
     "Traits" : {
       "comment" : "The heading of the traits in a creature's stat block."
@@ -785,6 +876,12 @@
     "Vulnerabilities" : {
       "comment" : "Title of the damage vulnerabilities stat in a creature's stat block."
     },
+    "Weapon Proficiencies:" : {
+      "comment" : "Title of the weapons that a class gives proficiency with, as in the 2024 books."
+    },
+    "Weapons:" : {
+      "comment" : "Title of the weapons that a class gives proficiency with, as in the 2014 books."
+    },
     "Weapons: %@" : {
       "comment" : "Title of the section of a ship that describes a weapon. The argument is the name of the weapon."
     },
@@ -801,6 +898,9 @@
     },
     "Weight:" : {
       "comment" : "Title of the line that shows the weight of an item."
+    },
+    "When you gain a level in a class other than your first, you gain only some of that class’s starting proficiencies." : {
+      "comment" : "Sentence before the proficiencies that a class gives to a character who gains it in addition to another."
     },
     "Yes" : {
       "comment" : "Says that a character can choose a feat more than once, after the title Repeatable."
