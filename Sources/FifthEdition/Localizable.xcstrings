@@ -398,7 +398,7 @@
       "comment" : "A prerequisite of having a feature. The argument is the name of the feature."
     },
     "%@ Features" : {
-      "comment" : "A prerequisite of having any one of several features. The argument is a list of the names of the features."
+      "comment" : "A prerequisite of having any one of several features, where the argument is a list of the names of the features; or the caption of the table of a class in the 2024 books, where it is the name of the class."
     },
     "%@ feet" : {
       "comment" : "A speed or distance in feet, with the unit in full, as in the traits of a species. The argument is the number of feet."
@@ -1041,6 +1041,9 @@
     "Choose any %@" : {
       "comment" : "Any skills that the player chooses, as for a class in the 2014 books. The argument is the number of skills, spelled out."
     },
+    "Class Features" : {
+      "comment" : "Label of the column of a class’s table that names the features gained at each level, as in the 2024 books."
+    },
     "conc., %@ %@." : {
       "comment" : "How long a character can concentrate on a mode of a psionic discipline, abbreviated, in a unit from homebrew. The first argument is the formatted number, and the second is the unit.",
       "localizations" : {
@@ -1148,6 +1151,9 @@
     "Failure:" : {
       "comment" : "Label for the effect of failing a saving throw, from {@actSaveFail} markup."
     },
+    "Features" : {
+      "comment" : "Label of the column of a class’s table that names the features gained at each level, as in the 2014 books."
+    },
     "First Failure:" : {
       "comment" : "Label for the effect of failing a saving throw for the first time, from {@actSaveFail 1} markup."
     },
@@ -1242,7 +1248,7 @@
       "comment" : "Name of the trait of a species that says which languages its members know."
     },
     "Level" : {
-      "comment" : "Heading of a level of a dungeon in an adventure, when it has no number."
+      "comment" : "Heading of a level of a dungeon in an adventure, when it has no number; or the label of the column of a class’s table that gives the level."
     },
     "level %@" : {
       "comment" : "The level of a spell, in lowercase. The argument is the formatted number of the level."
@@ -1348,7 +1354,7 @@
       "comment" : "Proficiency Bonus as a part of a formula, in lowercase as in 2014 books."
     },
     "Proficiency Bonus" : {
-      "comment" : "Proficiency Bonus as a part of a formula, capitalized as in 2024 books."
+      "comment" : "Proficiency Bonus as a part of a formula, capitalized as in 2024 books; or the label of the column of a class’s table that gives the bonus."
     },
     "Proficiency in a skill" : {
       "comment" : "A prerequisite of proficiency in any skill."
@@ -1534,6 +1540,9 @@
     },
     "telepathy %@ ft." : {
       "comment" : "Telepathy and its range in feet. The argument is the formatted number of feet."
+    },
+    "The %@" : {
+      "comment" : "Caption of the table of a class in the 2014 books. The argument is the name of the class, such as Barbarian."
     },
     "The ability to cast at least one spell" : {
       "comment" : "A prerequisite of being able to cast any spell."
