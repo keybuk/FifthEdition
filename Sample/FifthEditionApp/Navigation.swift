@@ -112,6 +112,8 @@ final class Navigation {
                 kind: .characterOptions,
                 identity: characterOption.identity,
             )
+        // A feature is displayed with the rest of its class or subclass.
+        case let .classFeature(feature): WindowLocation(kind: .classes, identity: .uid(feature.characterClass))
         case let .condition(rules): WindowLocation(kind: .conditions, identity: rules.identity)
         case let .creature(creature): WindowLocation(kind: .creatures, identity: creature.identity)
         case let .cult(cult): WindowLocation(kind: .cults, identity: cult.identity)
@@ -142,6 +144,8 @@ final class Navigation {
         case let .species(species): WindowLocation(kind: .species, identity: species.identity)
         case let .spell(spell): WindowLocation(kind: .spells, identity: spell.identity)
         case let .status(rules): WindowLocation(kind: .statuses, identity: rules.identity)
+        case let .subclass(subclass): WindowLocation(kind: .subclasses, identity: subclass.identity)
+        case let .subclassFeature(feature): WindowLocation(kind: .subclasses, identity: .subclass(feature.subclass))
         case let .table(table): WindowLocation(kind: .tables, identity: table.identity)
         case let .trap(trap): WindowLocation(kind: .traps, identity: trap.identity)
         case let .vehicle(vehicle): WindowLocation(kind: .vehicles, identity: vehicle.identity)

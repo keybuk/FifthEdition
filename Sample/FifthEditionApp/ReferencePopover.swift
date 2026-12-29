@@ -9,8 +9,8 @@ import FifthEdition
 import FifthEditionUI
 import SwiftUI
 
-/// Modifies a view so that a reference tapped in its markup shows its content in a popover, or opens the chapter of a
-/// book or adventure in the window.
+/// Modifies a view so that a reference tapped in its markup shows its content in a popover, or opens the class, or the
+/// chapter of a book or adventure, in the window.
 private struct ReferencePopoverModifier: ViewModifier {
     /// Content that references are looked up in.
     @Environment(Library.self) private var library
@@ -36,7 +36,7 @@ private struct ReferencePopoverModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onOpenReference { reference, location in
-                // A chapter is much too long for a popover.
+                // A chapter or class is much too long for a popover.
                 if let location = library.location(of: reference, in: text) {
                     opened = nil
                     navigation.open(location)
@@ -101,8 +101,8 @@ private extension View {
 extension View {
     /// Shows the content of the references tapped in the markup within this view in a popover.
     ///
-    /// Tapping the content in the popover opens it in the window. A reference to a book or adventure opens there
-    /// without a popover. References to content that isn't in the ``Library`` of the environment are ignored.
+    /// Tapping the content in the popover opens it in the window. A reference to a class, book, or adventure opens
+    /// there without a popover. References to content that isn't in the ``Library`` of the environment are ignored.
     /// - Parameter text: Book or adventure that this is the text of, which references to its areas are looked up in.
     /// - Returns: Modified view.
     func referencePopover(in text: (any PublishedCorpus)? = nil) -> some View {

@@ -38,6 +38,7 @@ struct DataLoader {
     private static let copyableContainers: [any CopyableContentContainer.Type] = [
         Backgrounds.self,
         BastionFacilities.self,
+        Classes.self,
         CultsAndBoons.self,
         Decks.self,
         Deities.self,

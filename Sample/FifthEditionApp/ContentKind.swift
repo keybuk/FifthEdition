@@ -31,6 +31,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
     /// Character options.
     case characterOptions
 
+    /// Classes.
+    case classes
+
     /// Conditions.
     case conditions
 
@@ -108,6 +111,9 @@ enum ContentKind: Equatable, Hashable, Sendable {
 
     /// Statuses.
     case statuses
+
+    /// Subclasses.
+    case subclasses
 
     /// Tables.
     case tables

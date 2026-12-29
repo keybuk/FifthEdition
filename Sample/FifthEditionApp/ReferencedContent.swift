@@ -27,6 +27,9 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
     /// Character option.
     case characterOption(CharacterOption)
 
+    /// Feature of a class.
+    case classFeature(ClassFeature)
+
     /// Rules for a condition.
     case condition(Condition.Rules)
 
@@ -98,6 +101,12 @@ enum ReferencedContent: Equatable, Hashable, Sendable {
 
     /// Rules for a status.
     case status(Status.Rules)
+
+    /// Subclass.
+    case subclass(Subclass)
+
+    /// Feature of a subclass.
+    case subclassFeature(SubclassFeature)
 
     /// Table.
     case table(Table)

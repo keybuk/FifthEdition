@@ -37,8 +37,14 @@ final class Library {
     /// Cards, grouped by source.
     private(set) var cards: [SourceGroup<Card>] = []
 
+    /// Classes, grouped by source.
+    private(set) var characterClasses: [SourceGroup<CharacterClass>] = []
+
     /// Character options, grouped by source.
     private(set) var characterOptions: [SourceGroup<CharacterOption>] = []
+
+    /// Features of classes, by their identifiers.
+    private(set) var classFeatures: [ClassFeature.Identifier: ClassFeature] = [:]
 
     /// Rules for conditions, grouped by source.
     private(set) var conditions: [SourceGroup<Condition.Rules>] = []
@@ -124,6 +130,12 @@ final class Library {
     /// Rules for statuses, grouped by source.
     private(set) var statuses: [SourceGroup<Status.Rules>] = []
 
+    /// Subclasses, grouped by source.
+    private(set) var subclasses: [SourceGroup<Subclass>] = []
+
+    /// Features of subclasses, by their identifiers.
+    private(set) var subclassFeatures: [SubclassFeature.Identifier: SubclassFeature] = [:]
+
     /// Tables, grouped by source.
     private(set) var tables: [SourceGroup<Table>] = []
 
@@ -145,6 +157,7 @@ final class Library {
             && books.isEmpty
             && boons.isEmpty
             && cards.isEmpty
+            && characterClasses.isEmpty
             && characterOptions.isEmpty
             && conditions.isEmpty
             && creatures.isEmpty
@@ -172,6 +185,7 @@ final class Library {
             && species.isEmpty
             && spells.isEmpty
             && statuses.isEmpty
+            && subclasses.isEmpty
             && tables.isEmpty
             && traps.isEmpty
             && vehicles.isEmpty
@@ -188,6 +202,7 @@ final class Library {
             books.map(\.source),
             boons.map(\.source),
             cards.map(\.source),
+            characterClasses.map(\.source),
             characterOptions.map(\.source),
             conditions.map(\.source),
             creatures.map(\.source),
@@ -215,12 +230,23 @@ final class Library {
             species.map(\.source),
             spells.map(\.source),
             statuses.map(\.source),
+            subclasses.map(\.source),
             tables.map(\.source),
             traps.map(\.source),
             vehicles.map(\.source),
             vehicleUpgrades.map(\.source),
         ]
         return Set(sources.joined()).sorted()
+    }
+
+    /// Returns the features of a subclass, including any that its other features refer to.
+    /// - Parameter subclass: Subclass to find the features of.
+    /// - Returns: Features, in no particular order, or none if there is no subclass.
+    func features(of subclass: Subclass?) -> [SubclassFeature] {
+        guard let subclass else { return [] }
+        // A copy lists the features of its parent.
+        let subclasses = Set(subclass.features.map(\.subclass) + [subclass.identifier])
+        return subclassFeatures.values.filter { subclasses.contains($0.subclass) }
     }
 
     /// Returns the legendary group of a creature.
@@ -231,11 +257,18 @@ final class Library {
         return legendaryGroups.lazy.flatMap(\.contents).first { $0.uid == uid }
     }
 
-    /// Returns the location that a reference to a book or adventure, or an area of one, refers to.
+    /// Returns a class.
+    /// - Parameter uid: Identifier of the class.
+    /// - Returns: `nil` if it isn't in the library.
+    func characterClass(_ uid: UID) -> CharacterClass? {
+        characterClasses.lazy.flatMap(\.contents).first { $0.uid == uid }
+    }
+
+    /// Returns the location that a reference to a class, a book or adventure, or an area of one, refers to.
     /// - Parameters:
     ///   - reference: Reference from markup.
     ///   - text: Book or adventure that the reference is in the text of, or `nil` when it is in other content.
-    /// - Returns: `nil` if the reference is to something else, or to a book or adventure that hasn't been read.
+    /// - Returns: `nil` if the reference is to something else, or to content that hasn't been read.
     func location(of reference: MarkupReference, in text: (any PublishedCorpus)? = nil) -> WindowLocation? {
         switch reference {
         // {@adventure Treasure|LMoP|2|Treasure|1}
@@ -267,6 +300,11 @@ final class Library {
                 chapter: ChapterLocation(chapter: chapter, section: section, index: index),
             )
 
+        // {@class barbarian|XPHB}
+        case let .characterClass(name, source, nil, _, _):
+            guard let characterClass = characterClass(UID(name, source: source ?? "PHB")) else { return nil }
+            return WindowLocation(kind: .classes, identity: characterClass.identity)
+
         default:
             return nil
         }
@@ -286,6 +324,23 @@ final class Library {
             else { return nil }
             return .card(card)
 
+        // {@class fighter|PHB|samurai|samurai|XGE}
+        case let .characterClass(name, source, subclassName?, subclassSource, _):
+            let identifier = Subclass.Identifier(
+                subclassName,
+                characterClass: UID(name, source: source ?? "PHB"),
+                source: subclassSource ?? "PHB",
+            )
+            guard let subclass = subclass(identifier) else { return nil }
+            return .subclass(subclass)
+
+        // {@classFeature Rage|Barbarian||1}
+        case .classFeature:
+            guard let identifier = ClassFeature.Identifier(reference: reference),
+                  let feature = classFeatures[identifier]
+            else { return nil }
+            return .classFeature(feature)
+
         // {@creature aboleth|XMM}
         case let .content(entity, name, source):
             return content(of: entity, named: name, source: source)
@@ -297,6 +352,20 @@ final class Library {
             guard let deity = deities.lazy.flatMap(\.contents).first(where: { $0.identifier == identifier })
             else { return nil }
             return .deity(deity)
+
+        // {@subclass Berserker|Barbarian|PHB|PHB}
+        case .subclass:
+            guard let identifier = Subclass.Identifier(reference: reference),
+                  let subclass = subclass(identifier)
+            else { return nil }
+            return .subclass(subclass)
+
+        // {@subclassFeature Frenzy|Barbarian||Berserker||3}
+        case .subclassFeature:
+            guard let identifier = SubclassFeature.Identifier(reference: reference),
+                  let feature = subclassFeatures[identifier]
+            else { return nil }
+            return .subclassFeature(feature)
 
         default:
             return nil
@@ -514,6 +583,31 @@ final class Library {
         }
     }
 
+    /// Returns the feature or feat that an entry refers to, as it is printed in place of the reference.
+    /// - Parameter entry: Entry that refers to it.
+    /// - Returns: `nil` if the feature or feat hasn't been read, or the entry doesn't refer to one.
+    func entry(for entry: Entry) -> Entry? {
+        switch entry {
+        case let .refClassFeature(reference):
+            guard let feature = classFeatures[reference.classFeature] else { return nil }
+            return reference.printedEntry(for: feature)
+        case let .refFeat(reference):
+            guard let feat = feats.lazy.flatMap(\.contents).first(where: { $0.uid == reference.feat })
+            else { return nil }
+            return reference.printedEntry(for: feat)
+        case let .refOptionalFeature(reference):
+            guard let feature = optionalFeatures.lazy.flatMap(\.contents)
+                .first(where: { $0.uid == reference.optionalFeature })
+            else { return nil }
+            return reference.printedEntry(for: feature)
+        case let .refSubclassFeature(reference):
+            guard let feature = subclassFeatures[reference.subclassFeature] else { return nil }
+            return reference.printedEntry(for: feature)
+        default:
+            return nil
+        }
+    }
+
     /// Returns the content of any kind whose name contains text.
     /// - Parameter searchText: Text to search for.
     /// - Returns: Content grouped by source.
@@ -526,6 +620,7 @@ final class Library {
             books.searchResults(for: searchText, kind: .books),
             boons.searchResults(for: searchText, kind: .boons),
             cards.searchResults(for: searchText, kind: .cards),
+            characterClasses.searchResults(for: searchText, kind: .classes),
             characterOptions.searchResults(for: searchText, kind: .characterOptions),
             conditions.searchResults(for: searchText, kind: .conditions),
             creatures.searchResults(for: searchText, kind: .creatures),
@@ -553,12 +648,33 @@ final class Library {
             species.searchResults(for: searchText, kind: .species),
             spells.searchResults(for: searchText, kind: .spells),
             statuses.searchResults(for: searchText, kind: .statuses),
+            subclasses.searchResults(for: searchText, kind: .subclasses),
             tables.searchResults(for: searchText, kind: .tables),
             traps.searchResults(for: searchText, kind: .traps),
             vehicles.searchResults(for: searchText, kind: .vehicles),
             vehicleUpgrades.searchResults(for: searchText, kind: .vehicleUpgrades),
         ]
         return results.joined().mergedBySource()
+    }
+
+    /// Returns a subclass.
+    /// - Parameter identifier: Identifier of the subclass.
+    /// - Returns: `nil` if it isn't in the library.
+    func subclass(_ identifier: Subclass.Identifier) -> Subclass? {
+        subclasses.lazy.flatMap(\.contents).first { $0.identifier == identifier }
+    }
+
+    /// Returns the subclasses that a character of a class may choose.
+    /// - Parameter characterClass: Class to find the subclasses of.
+    /// - Returns: Subclasses, sorted by name.
+    func subclasses(of characterClass: CharacterClass) -> [Subclass] {
+        subclasses
+            .flatMap(\.contents)
+            .filter { subclass in
+                subclass.characterClass == characterClass.uid
+                    || characterClass.subclassesFrom.contains(subclass.characterClass)
+            }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
     /// Reads the text of a book or adventure, which is only read when it is needed.
@@ -612,7 +728,9 @@ final class Library {
         async let books = loadedContent.corpusGroups(of: Book.self)
         async let boons = loadedContent.groups(of: Boon.self)
         async let cards = loadedContent.groups(of: Card.self)
+        async let characterClasses = loadedContent.groups(of: CharacterClass.self)
         async let characterOptions = loadedContent.groups(of: CharacterOption.self)
+        async let classFeatures = loadedContent.classFeatures()
         async let conditions = loadedContent.groups(of: Condition.Rules.self)
         async let creatures = loadedContent.groups(of: Creature.self)
         async let cults = loadedContent.groups(of: Cult.self)
@@ -639,6 +757,8 @@ final class Library {
         async let species = loadedContent.speciesGroups()
         async let spells = loadedContent.groups(of: Spell.self)
         async let statuses = loadedContent.groups(of: Status.Rules.self)
+        async let subclasses = loadedContent.groups(of: Subclass.self)
+        async let subclassFeatures = loadedContent.subclassFeatures()
         async let tables = loadedContent.groups(of: Table.self)
         async let traps = loadedContent.groups(of: Trap.self)
         async let vehicles = loadedContent.groups(of: Vehicle.self)
@@ -654,7 +774,9 @@ final class Library {
             books,
             boons,
             cards,
+            characterClasses,
             characterOptions,
+            classFeatures,
             conditions,
             creatures,
             cults,
@@ -681,6 +803,8 @@ final class Library {
             species,
             spells,
             statuses,
+            subclasses,
+            subclassFeatures,
             tables,
             traps,
             vehicles,
@@ -695,7 +819,9 @@ final class Library {
             self.books,
             self.boons,
             self.cards,
+            self.characterClasses,
             self.characterOptions,
+            self.classFeatures,
             self.conditions,
             self.creatures,
             self.cults,
@@ -722,6 +848,8 @@ final class Library {
             self.species,
             self.spells,
             self.statuses,
+            self.subclasses,
+            self.subclassFeatures,
             self.tables,
             self.traps,
             self.vehicles,
