@@ -38,10 +38,16 @@ extension CharacterClass: Codable {
         case fixedSpellsKnown = "spellsKnownProgressionFixed"
         case canFixedSpellsBeLowerLevel = "spellsKnownProgressionFixedAllowLowerLevel"
         case fixedSpellsKnownByLevel = "spellsKnownProgressionFixedByLevel"
+        case optionalFeatures = "optionalfeatureProgression"
+        case feats = "featProgression"
+        case hasWeaponMasteries = "itemMasteries"
+        case weaponMasteries = "itemMasteriesProgression"
         case features = "classFeatures"
         case subclassTitle
         case page
         // TODO: fluff.
+        case additionalSpells
+        // TODO: _versions.
         case hasFluff
         case hasFluffImages
         case srd
@@ -113,9 +119,25 @@ extension CharacterClass: Codable {
         self.primaryAbility = primaryAbility.map { abilities in Set(abilities.filter(\.value).keys) }
         multiclassing = try container.decodeIfPresent(Multiclassing.self, forKey: .multiclassing)
         spellcasting = try decoder.decodeValue(Spellcasting.self, unless: Spellcasting())
+        optionalFeatures = try container.decodeIfPresent(
+            [FeatureProgression<OptionalFeatureType>].self,
+            forKey: .optionalFeatures,
+        ) ?? []
+        feats = try container.decodeIfPresent([FeatureProgression<FeatCategory>].self, forKey: .feats) ?? []
+        weaponMasteries = try container.decodeIfPresent([Int: Int].self, forKey: .weaponMasteries) ?? [:]
+
+        // True, for every weapon that the class gives proficiency with.
+        if try container.decodeIfPresent(Bool.self, forKey: .hasWeaponMasteries) == true, weaponMasteries.isEmpty {
+            throw DecodingError.dataCorruptedError(
+                forKey: .hasWeaponMasteries,
+                in: container,
+                debugDescription: "Weapon masteries without the number of them",
+            )
+        }
         features = try container.decodeIfPresent([Feature].self, forKey: .features) ?? []
         subclassTitle = try container.decodeIfPresent(String.self, forKey: .subclassTitle)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
+        additionalSpells = try container.decodeIfPresent([AdditionalSpells].self, forKey: .additionalSpells) ?? []
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
@@ -161,9 +183,16 @@ extension CharacterClass: Codable {
         }
         try container.encodeIfPresent(multiclassing, forKey: .multiclassing)
         try spellcasting?.encode(to: encoder)
+        try container.encodeIfPresent(!optionalFeatures.isEmpty ? optionalFeatures : nil, forKey: .optionalFeatures)
+        try container.encodeIfPresent(!feats.isEmpty ? feats : nil, forKey: .feats)
+        if !weaponMasteries.isEmpty {
+            try container.encode(true, forKey: .hasWeaponMasteries)
+            try container.encode(weaponMasteries, forKey: .weaponMasteries)
+        }
         try container.encodeIfPresent(!features.isEmpty ? features : nil, forKey: .features)
         try container.encodeIfPresent(subclassTitle, forKey: .subclassTitle)
         try container.encodeIfPresent(page, forKey: .page)
+        try container.encodeIfPresent(!additionalSpells.isEmpty ? additionalSpells : nil, forKey: .additionalSpells)
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
         try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
         try container.encodeIfPresent(srd, forKey: .srd)

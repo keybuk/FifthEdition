@@ -49,6 +49,28 @@ struct SubclassCodableTests {
                     "Berserker|Barbarian|XPHB|XPHB"
                 ],
                 "page": 49,
+                "optionalfeatureProgression": [
+                    {
+                        "name": "Fighting Style",
+                        "featureType": [
+                            "FS:F"
+                        ],
+                        "progression": {
+                            "1": 1
+                        }
+                    }
+                ],
+                "featProgression": [
+                    {
+                        "name": "Epic Boon",
+                        "category": [
+                            "EB"
+                        ],
+                        "progression": {
+                            "19": 1
+                        }
+                    }
+                ],
                 "subclassFeatures": [
                     "Path of the Berserker|Barbarian||Berserker||3",
                     "Mindless Rage|Barbarian||Berserker||6"
@@ -73,6 +95,15 @@ struct SubclassCodableTests {
                 ],
                 "referenceSources": [
                     "DMG"
+                ],
+                "additionalSpells": [
+                    {
+                        "prepared": {
+                            "3": [
+                                "Bless|PHB"
+                            ]
+                        }
+                    }
                 ],
                 "hasFluff": true,
                 "hasFluffImages": true,
@@ -103,6 +134,11 @@ struct SubclassCodableTests {
                     "Mindless Rage|Barbarian||Berserker||6",
                 ],
                 tableGroups: [ClassTableGroup(columns: ["Fury"], rows: .entries([[.integer(1)]]))],
+                additionalSpells: [.init(grants: [.init([.spell("Bless|PHB")], access: .prepared, level: .level(3))])],
+                feats: [.init("Epic Boon", types: [.epicBoon], gains: .atLevels([19: 1]))],
+                optionalFeatures: [
+                    .init("Fighting Style", types: [.fighterFightingStyle], gains: .atLevels([1: 1])),
+                ],
                 hasFluff: true,
                 hasFluffImages: true,
             ),

@@ -78,6 +78,17 @@ public struct Subclass: Equatable, Hashable, Sendable {
     /// Columns that the subclass adds to its class's table.
     public var tableGroups: [ClassTableGroup] = []
 
+    // MARK: Tags
+
+    /// Spells that the subclass gives, with a set for each choice that the player has.
+    public var additionalSpells: [AdditionalSpells] = []
+
+    /// Feats that the subclass lets the player choose.
+    public var feats: [FeatureProgression<FeatCategory>] = []
+
+    /// Optional features that the subclass lets the player choose.
+    public var optionalFeatures: [FeatureProgression<OptionalFeatureType>] = []
+
     // MARK: Media
 
     /// Whether there is lore about the subclass.
