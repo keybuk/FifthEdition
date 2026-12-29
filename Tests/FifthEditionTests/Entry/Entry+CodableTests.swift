@@ -45,7 +45,7 @@ struct EntryCodableTests {
                 },
                 {
                     "type": "refOptionalfeature",
-                    "optionalfeature": "Agonizing Blast",
+                    "optionalfeature": "agonizing blast|phb",
                     "name": "Blast",
                     "preserve": {
                         "prerequisite": true,
@@ -54,7 +54,7 @@ struct EntryCodableTests {
                 },
                 {
                     "type": "refFeat",
-                    "feat": "Alert|XPHB",
+                    "feat": "alert|xphb",
                     "name": "Alert"
                 }
             ]
@@ -63,12 +63,46 @@ struct EntryCodableTests {
                 Entry.refClassFeature(.init("Rage|Barbarian||1")),
                 Entry.refSubclassFeature(.init("Frenzy|Barbarian||Berserker||3")),
                 Entry.refOptionalFeature(.init(
-                    "Agonizing Blast",
+                    "Agonizing Blast|PHB",
                     name: "Blast",
                     preserve: .init(prerequisite: true, consumes: true),
                 )),
                 Entry.refFeat(.init("Alert|XPHB", name: "Alert")),
             ],
+        )
+    }
+
+    @Test
+    func `Reference entries without a source are from the Player's Handbook`() throws {
+        try testCodable(
+            json: """
+            [
+                {
+                    "type": "refOptionalfeature",
+                    "optionalfeature": "Agonizing Blast"
+                },
+                {
+                    "type": "refFeat",
+                    "feat": "Alert"
+                }
+            ]
+            """,
+            value: [
+                Entry.refOptionalFeature(.init("Agonizing Blast|PHB")),
+                Entry.refFeat(.init("Alert|PHB")),
+            ],
+            encodedJson: """
+            [
+                {
+                    "type": "refOptionalfeature",
+                    "optionalfeature": "agonizing blast|phb"
+                },
+                {
+                    "type": "refFeat",
+                    "feat": "alert|phb"
+                }
+            ]
+            """,
         )
     }
 
