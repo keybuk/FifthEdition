@@ -231,10 +231,12 @@ final class Library {
         return legendaryGroups.lazy.flatMap(\.contents).first { $0.uid == uid }
     }
 
-    /// Returns the location that a reference to a book or adventure refers to.
-    /// - Parameter reference: Reference from markup.
+    /// Returns the location that a reference to a book or adventure, or an area of one, refers to.
+    /// - Parameters:
+    ///   - reference: Reference from markup.
+    ///   - text: Book or adventure that the reference is in the text of, or `nil` when it is in other content.
     /// - Returns: `nil` if the reference is to something else, or to a book or adventure that hasn't been read.
-    func location(of reference: MarkupReference) -> WindowLocation? {
+    func location(of reference: MarkupReference, in text: (any PublishedCorpus)? = nil) -> WindowLocation? {
         switch reference {
         // {@adventure Treasure|LMoP|2|Treasure|1}
         case let .adventure(id, chapter, section, index):
@@ -243,6 +245,17 @@ final class Library {
                 kind: .adventures,
                 identity: adventure.identity,
                 chapter: ChapterLocation(chapter: chapter, section: section, index: index),
+            )
+
+        // {@area area 3|0a7}
+        case let .area(id):
+            guard let id, let text,
+                  let index = text.entries.firstIndex(where: { $0.indexPath(ofEntryWithID: id) != nil })
+            else { return nil }
+            return WindowLocation(
+                kind: text is Adventure ? .adventures : .books,
+                identity: text.identity,
+                chapter: ChapterLocation(index: index, place: .entry(id: id)),
             )
 
         // {@book chapter 9|PHB|9|Cover}

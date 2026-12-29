@@ -17,6 +17,9 @@ struct ChapterLocation: Equatable, Hashable, Sendable {
 extension ChapterLocation {
     /// Place in a chapter that a reference can refer to.
     enum Place: Equatable, Hashable, Sendable {
+        /// Entry with an identifier.
+        case entry(id: String)
+
         /// Heading, and which of the headings with the same name it is.
         case heading(String, index: Int)
     }

@@ -91,7 +91,7 @@ struct ChapterDetail<Corpus: PublishedCorpus>: View {
             ScrollView {
                 entries(of: text)
                     .statBlockStyle(edition: corpus.edition)
-                    .referencePopover()
+                    .referencePopover(in: text)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding()
             }
@@ -127,6 +127,7 @@ struct ChapterDetail<Corpus: PublishedCorpus>: View {
     /// - Returns: `nil` if the chapter doesn't have the place.
     private func indexPath(of place: ChapterLocation.Place?, in entry: Entry) -> IndexPath? {
         switch place {
+        case let .entry(id): entry.indexPath(ofEntryWithID: id)
         case let .heading(heading, index): entry.indexPath(ofSection: heading, index: index)
         case nil: []
         }
