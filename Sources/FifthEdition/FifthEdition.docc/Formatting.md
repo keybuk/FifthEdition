@@ -164,6 +164,21 @@ The properties of other types that hold an entry follow the same rule. Where a v
 entry for its special cases, its format style includes the entry when it is text, and otherwise leaves it out for a
 view to display.
 
+An ability formula isn't text either, because the books set each on a centered line of its own. `EntryView` displays
+them, with those for save DCs and attack modifiers in the format style set by `abilityFormulaStyle(_:)`. To make the
+line yourself, use the format styles of ``Entry/AbilityFormula`` and ``Entry/AbilityGeneric``. That of
+``Entry/AbilityFormula`` has an option for each difference between the books:
+
+```swift
+Entry.AbilityFormula(name: "Spell", attributes: [.charisma])
+    .formatted(.abilityDc())
+// "Spell save DC = 8 + Charisma modifier + Proficiency Bonus"
+
+Entry.AbilityFormula(name: "Spell", attributes: [.charisma])
+    .formatted(.abilityDc(case: .lowercased, order: .proficiencyFirst, possessive: .shown))
+// "Spell save DC = 8 + your proficiency bonus + your Charisma modifier"
+```
+
 ## Formatting Spellcasting
 
 ``Spellcasting`` prints as several paragraphs, so has no format style for the whole. What does have one is
