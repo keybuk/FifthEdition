@@ -11,6 +11,10 @@ import MemberwiseInit
 ///
 /// Subclasses may give features of one name, even in one book, so a feature is identified by its ``identifier`` rather
 /// than its ``uid``.
+///
+/// ## Parsing
+/// The collection of the features of subclasses in the 5etools data is obtained by parsing ``Classes`` and iterating
+/// the ``Classes/subclassFeatures`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct SubclassFeature: Equatable, Hashable, Sendable {
     // MARK: Name

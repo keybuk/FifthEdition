@@ -11,6 +11,10 @@ import MemberwiseInit
 ///
 /// A book may give a subclass of one name to several classes, or to both editions of a class, so a subclass is
 /// identified by its ``identifier`` rather than its ``uid``.
+///
+/// ## Parsing
+/// The collection of subclasses in the 5etools data is obtained by parsing ``Classes`` and iterating the
+/// ``Classes/subclasses`` collection.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Subclass: Equatable, Hashable, Sendable {
     // MARK: Name

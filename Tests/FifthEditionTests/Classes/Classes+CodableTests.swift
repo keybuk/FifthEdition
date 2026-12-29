@@ -1,0 +1,130 @@
+//
+//  Classes+CodableTests.swift
+//  FifthEditionTests
+//
+//  Created by Scott James Remnant on 12/29/26.
+//
+
+import Foundation
+import Testing
+@testable import FifthEdition
+
+struct ClassesCodableTests {
+    @Test
+    func `Classes with their subclasses and features`() throws {
+        try testCodable(
+            json: """
+            {
+                "class": [
+                    {
+                        "name": "Barbarian",
+                        "source": "XPHB",
+                        "classFeatures": [
+                            "Rage|Barbarian|XPHB|1"
+                        ]
+                    }
+                ],
+                "subclass": [
+                    {
+                        "name": "Path of the Berserker",
+                        "shortName": "Berserker",
+                        "source": "XPHB",
+                        "className": "Barbarian",
+                        "classSource": "XPHB",
+                        "subclassFeatures": [
+                            "Frenzy|Barbarian|XPHB|Berserker|XPHB|3"
+                        ]
+                    }
+                ],
+                "classFeature": [
+                    {
+                        "name": "Rage",
+                        "source": "XPHB",
+                        "className": "Barbarian",
+                        "classSource": "XPHB",
+                        "level": 1,
+                        "entries": []
+                    }
+                ],
+                "subclassFeature": [
+                    {
+                        "name": "Frenzy",
+                        "source": "XPHB",
+                        "className": "Barbarian",
+                        "classSource": "XPHB",
+                        "subclassShortName": "Berserker",
+                        "subclassSource": "XPHB",
+                        "level": 3,
+                        "entries": []
+                    }
+                ]
+            }
+            """,
+            value: Classes(
+                classes: [CharacterClass(name: "Barbarian", source: "XPHB", features: ["Rage|Barbarian|XPHB|1"])],
+                subclasses: [
+                    Subclass(
+                        name: "Path of the Berserker",
+                        shortName: "Berserker",
+                        source: "XPHB",
+                        characterClass: "Barbarian|XPHB",
+                        features: ["Frenzy|Barbarian|XPHB|Berserker|XPHB|3"],
+                    ),
+                ],
+                classFeatures: [
+                    ClassFeature(name: "Rage", source: "XPHB", characterClass: "Barbarian|XPHB", level: 1),
+                ],
+                subclassFeatures: [
+                    SubclassFeature(
+                        name: "Frenzy",
+                        source: "XPHB",
+                        subclass: "Berserker|Barbarian|XPHB|XPHB",
+                        level: 3,
+                    ),
+                ],
+            ),
+        )
+    }
+
+    @Test
+    func `Copies of subclasses that share a name start from their own parents`() throws {
+        let json = #"""
+        {
+            "subclass": [
+                {
+                    "name": "Path of the Berserker",
+                    "shortName": "Berserker",
+                    "source": "PHB",
+                    "className": "Barbarian",
+                    "classSource": "XPHB",
+                    "_copy": {
+                        "name": "Path of the Berserker",
+                        "shortName": "Berserker",
+                        "source": "PHB",
+                        "className": "Barbarian",
+                        "classSource": "PHB"
+                    }
+                }
+            ]
+        }
+        """#
+        let data = Data(json.utf8)
+        #expect(try JSONDecoder().decode(Classes.self, from: data).subclasses == [])
+        #expect(throws: UnresolvedCopiesError([.subclass: ["Berserker|PHB"]])) {
+            try JSONDecoder().decode(Classes.self, from: data, configuration: Classes.emptyConfiguration)
+        }
+
+        let parent = Subclass(
+            name: "Path of the Berserker",
+            shortName: "Berserker",
+            source: "PHB",
+            characterClass: "Barbarian|PHB",
+            features: ["Frenzy|Barbarian||Berserker||3"],
+        )
+        var configuration = Classes.emptyConfiguration
+        Classes(subclasses: [parent]).addParents(to: &configuration)
+        let classes = try JSONDecoder().decode(Classes.self, from: data, configuration: configuration)
+        #expect(classes.subclasses.map(\.characterClass) == ["Barbarian|XPHB"])
+        #expect(classes.subclasses.map(\.features) == [parent.features])
+    }
+}

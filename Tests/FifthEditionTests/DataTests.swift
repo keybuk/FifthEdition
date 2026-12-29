@@ -72,6 +72,19 @@ struct DataTests {
         return index.entries.values.sorted()
     }()
 
+    static let classIndexURL: URL? = directory?.appending(path: Classes.jsonIndexPath)
+
+    /// Class data files listed in the class index, relative to the index.
+    ///
+    /// Empty when the data is not available; the class index test fails in that case.
+    static let classPaths: [String] = {
+        guard let classIndexURL,
+              let data = try? Data(contentsOf: classIndexURL),
+              let index = try? JSONDecoder().decode(Index.self, from: data)
+        else { return [] }
+        return index.entries.values.sorted()
+    }()
+
     /// Container of content that can be decoded from its data files.
     ///
     /// The `@Test` macro can't expand a parameter with the type `any (ContentContainer & Decodable).Type`.
@@ -87,6 +100,7 @@ struct DataTests {
         Bestiary.self,
         Books.self,
         CharacterOptions.self,
+        Classes.self,
         ConditionsAndDiseases.self,
         CreatureTemplates.self,
         CultsAndBoons.self,
@@ -119,6 +133,7 @@ struct DataTests {
     static let copyableContainers: [any CopyableContentContainer.Type] = [
         Backgrounds.self,
         BastionFacilities.self,
+        Classes.self,
         CultsAndBoons.self,
         Decks.self,
         Deities.self,
@@ -491,6 +506,65 @@ struct DataTests {
             for: CreatureTemplate.CodingKeys.self,
         )
         #expect(unknownKeys == [])
+    }
+
+    @Test
+    func `Decode class index`() throws {
+        let classIndexURL = try #require(Self.classIndexURL)
+        let index = try Self.decode(Index.self, at: classIndexURL)
+        #expect(!index.entries.isEmpty)
+        #expect(Self.classPaths.count == index.entries.count)
+    }
+
+    @Test
+    func `Resolve copies in every class file`() throws {
+        let containers = try Self.decodeResolvingCopies(Classes.self)
+        #expect(containers.count == Self.classPaths.count)
+
+        // Everything is resolved, none left out.
+        for (url, classes) in containers {
+            let json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+            #expect(classes.classes.count == (json["class"] as? [Any])?.count ?? 0, "\(url.lastPathComponent)")
+            #expect(classes.subclasses.count == (json["subclass"] as? [Any])?.count ?? 0, "\(url.lastPathComponent)")
+        }
+
+        // Each has an identifier of its own.
+        let classes = containers.values.flatMap(\.classes)
+        let subclasses = containers.values.flatMap(\.subclasses)
+        let classFeatures = containers.values.flatMap(\.classFeatures)
+        let subclassFeatures = containers.values.flatMap(\.subclassFeatures)
+        let classUIDs = Set(classes.map(\.uid))
+        let classFeatureIdentifiers = Set(classFeatures.map(\.identifier))
+        let subclassFeatureIdentifiers = Set(subclassFeatures.map(\.identifier))
+        #expect(classUIDs.count == classes.count)
+        #expect(Set(subclasses.map(\.identifier)).count == subclasses.count)
+        #expect(classFeatureIdentifiers.count == classFeatures.count)
+        #expect(subclassFeatureIdentifiers.count == subclassFeatures.count)
+
+        // Every class and subclass gives features that exist, and every subclass is of a class that does.
+        for characterClass in classes {
+            #expect(
+                classFeatureIdentifiers.isSuperset(of: characterClass.features.map(\.identifier)),
+                "\(characterClass.name)",
+            )
+        }
+        for subclass in subclasses {
+            #expect(classUIDs.contains(subclass.characterClass), "\(subclass.name)")
+            #expect(subclassFeatureIdentifiers.isSuperset(of: subclass.features), "\(subclass.name)")
+        }
+    }
+
+    @Test(arguments: DataTests.classPaths)
+    func `Class keys are all known`(path: String) throws {
+        let classIndexURL = try #require(Self.classIndexURL)
+        let url = classIndexURL.deletingLastPathComponent().appending(path: path)
+        #expect(try Self.unknownKeys(in: "class", at: url, for: CharacterClass.CodingKeys.self) == [])
+        #expect(try Self.unknownKeys(in: "classFeature", at: url, for: ClassFeature.CodingKeys.self) == [])
+        #expect(try Self.unknownKeys(in: "subclassFeature", at: url, for: SubclassFeature.CodingKeys.self) == [])
+
+        // Some subclasses hold their own fluff, which isn't handled yet.
+        #expect(try Self.unknownKeys(in: "subclass", at: url, for: Subclass.CodingKeys.self)
+            .subtracting(["fluff"]) == [])
     }
 
     @Test
