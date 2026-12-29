@@ -224,6 +224,47 @@ struct AbilityGroupTests {
     }
 }
 
+struct AbilityListFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
+    @Test
+    func `abilities() lists abilities in order`() {
+        let abilities: Set<Ability> = [.wisdom, .intelligence]
+        let formatted = abilities.formatted(.abilities().locale(Self.locale))
+        #expect(formatted == "Intelligence and Wisdom")
+
+        let attributed = abilities.formatted(.abilities().attributed.locale(Self.locale))
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.runs.compactMap(\.ability) == [.intelligence, .wisdom])
+    }
+
+    @Test
+    func `abilities() of one ability is its name`() {
+        #expect([Ability.charisma].formatted(.abilities().locale(Self.locale)) == "Charisma")
+    }
+
+    @Test
+    func `abilities(type:) lists alternatives`() {
+        let abilities: Set<Ability> = [.dexterity, .strength, .constitution]
+        let formatted = abilities.formatted(.abilities(type: .or).locale(Self.locale))
+        #expect(formatted == "Strength, Dexterity, or Constitution")
+    }
+
+    @Test
+    func `abilities(width:) separates abilities with commas`() {
+        let abilities: Set<Ability> = [.wisdom, .intelligence]
+        let formatted = abilities.formatted(.abilities(width: .narrow).locale(Self.locale))
+        #expect(formatted == "Intelligence, Wisdom")
+    }
+
+    @Test
+    func `abilities(memberStyle:) formats abilities with style`() {
+        let abilities: Set<Ability> = [.wisdom, .intelligence]
+        let formatted = abilities.formatted(.abilities(memberStyle: .ability(width: .short)).locale(Self.locale))
+        #expect(formatted == "Int and Wis")
+    }
+}
+
 struct AbilityModifierCodableTests {
     @Test
     func `Ability modifier encodes as string with sign`() throws {
