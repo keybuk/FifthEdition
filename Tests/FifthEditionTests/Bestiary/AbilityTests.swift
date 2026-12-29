@@ -335,7 +335,7 @@ struct AbilityModifierDescriptionTests {
     @Test
     func `description returns negative modifier with sign`() {
         let abilityModifier = AbilityModifier.modifier(-5)
-        #expect(String(describing: abilityModifier) == "-5")
+        #expect(String(describing: abilityModifier) == (-5).formatted(.number))
     }
 
     @Test

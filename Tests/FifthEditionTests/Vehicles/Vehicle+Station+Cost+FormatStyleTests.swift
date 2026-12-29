@@ -5,10 +5,13 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
 struct VehicleStationCostFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
     @Test
     func `Cost`() {
         let formatted = Vehicle.Station.Cost(.copper(5000)).formatted()
@@ -24,7 +27,10 @@ struct VehicleStationCostFormatStyleTests {
     @Test
     func `Costs`() {
         let formatted = [Vehicle.Station.Cost(.copper(5000), note: "ballista"), .init(.copper(500), note: "bolt")]
-            .formatted(.vehicleStationCosts(memberStyle: .vehicleStationCost(cost: .cost(case: .lowercased))))
+            .formatted(
+                .vehicleStationCosts(memberStyle: .vehicleStationCost(cost: .cost(case: .lowercased)))
+                    .locale(Self.locale),
+            )
         #expect(formatted == "50 gp (ballista), 5 gp (bolt)")
     }
 }

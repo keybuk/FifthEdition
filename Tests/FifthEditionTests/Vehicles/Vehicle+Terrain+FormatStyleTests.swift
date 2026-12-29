@@ -5,10 +5,13 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
 struct VehicleTerrainFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
     @Test
     func `Terrain`() {
         let formatted = Vehicle.Terrain.sea.formatted()
@@ -24,7 +27,7 @@ struct VehicleTerrainFormatStyleTests {
     @Test
     func `Terrains`() {
         let formatted = ([.space, .sea] as Set<Vehicle.Terrain>)
-            .formatted(.vehicleTerrains(memberStyle: .vehicleTerrain(case: .lowercased)))
+            .formatted(.vehicleTerrains(memberStyle: .vehicleTerrain(case: .lowercased)).locale(Self.locale))
         #expect(formatted == "sea and space")
     }
 }

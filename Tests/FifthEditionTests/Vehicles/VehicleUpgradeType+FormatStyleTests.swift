@@ -5,10 +5,13 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
 struct VehicleUpgradeTypeFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
     @Test
     func `Type of upgrade`() {
         let formatted = VehicleUpgradeType.shipHull.formatted()
@@ -23,7 +26,8 @@ struct VehicleUpgradeTypeFormatStyleTests {
 
     @Test
     func `Types of upgrade`() {
-        let formatted = ([.shipWeapon, .shipHull] as Set<VehicleUpgradeType>).formatted(.vehicleUpgradeTypes())
+        let formatted = ([.shipWeapon, .shipHull] as Set<VehicleUpgradeType>)
+            .formatted(.vehicleUpgradeTypes().locale(Self.locale))
         #expect(formatted == "Ship Upgrade, Hull or Ship Upgrade, Weapon")
     }
 }

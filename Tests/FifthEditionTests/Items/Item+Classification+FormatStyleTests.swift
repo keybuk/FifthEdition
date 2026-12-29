@@ -5,10 +5,13 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
 struct ItemClassificationFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
     @Test
     func `Weapon`() {
         let formatted = Item.Classification(
@@ -64,7 +67,7 @@ struct ItemClassificationFormatStyleTests {
     @Test
     func `Poison`() {
         let formatted = Item.Classification(kinds: [.poison], poisonTypes: [.inhaled, .ingested])
-            .formatted(.itemClassification(case: .sentence))
+            .formatted(.itemClassification(case: .sentence).locale(Self.locale))
         #expect(formatted == "Poison (ingested or inhaled)")
     }
 

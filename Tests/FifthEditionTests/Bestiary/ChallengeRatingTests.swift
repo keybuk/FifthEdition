@@ -317,7 +317,7 @@ struct ExperiencePointsDescriptionTests {
     @Test
     func `description returns xp`() {
         let experiencePoints = ExperiencePoints.xp(13000)
-        #expect(String(describing: experiencePoints) == "13,000")
+        #expect(String(describing: experiencePoints) == 13000.formatted(.number))
     }
 }
 
@@ -536,7 +536,7 @@ struct ProficiencyBonusDescriptionTests {
     @Test
     func `description returns negative bonus with sign`() {
         let proficiencyBonus = ProficiencyBonus.bonus(-2)
-        #expect(String(describing: proficiencyBonus) == "-2")
+        #expect(String(describing: proficiencyBonus) == (-2).formatted(.number))
     }
 
     @Test

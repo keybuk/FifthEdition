@@ -123,7 +123,7 @@ struct DiceDescriptionTests {
     @Test
     func `description returns die of negative count only`() {
         let dice: Dice = -4 * .d6
-        #expect(String(describing: dice) == "-4d6")
+        #expect(String(describing: dice) == "\((-4).formatted(.number))d6")
     }
 
     @Test
@@ -135,7 +135,7 @@ struct DiceDescriptionTests {
     @Test
     func `description returns negative modifier only`() {
         let dice = Dice.fixed(-10)
-        #expect(String(describing: dice) == "-10")
+        #expect(String(describing: dice) == (-10).formatted(.number))
     }
 
     @Test
@@ -213,6 +213,7 @@ struct DiceDescriptionTests {
         let expected = description
             .replacing("1000", with: 1000.formatted(.number))
             .replacing("7.5", with: 7.5.formatted(.number))
+            .replacing("-2", with: (-2).formatted(.number))
         #expect(String(describing: dice) == expected)
     }
 
