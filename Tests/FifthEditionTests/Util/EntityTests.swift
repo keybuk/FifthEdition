@@ -136,6 +136,7 @@ struct EntityRawRepresentableTests {
         (.reward, "reward"),
         (.rewardFluff, "rewardFluff"),
         (.rule, "variantrule"),
+        (.script, "languageScript"),
         (.sense, "sense"),
         (.skill, "skill"),
         (.species, "race"),

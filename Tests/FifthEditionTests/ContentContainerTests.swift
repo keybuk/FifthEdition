@@ -17,6 +17,15 @@ struct ContentContainerTests {
     }
 
     @Test
+    func `Collections of languages include their scripts`() {
+        let languages = Languages(
+            [.init(name: "Dwarvish", source: "XPHB", script: Script("Dwarvish"))],
+            scripts: [.init(name: "Dwarvish", source: "PHB", fonts: [])],
+        )
+        #expect(Self.names(in: languages) == [.language: ["Dwarvish"], .script: ["Dwarvish"]])
+    }
+
+    @Test
     func `Collections of items tell groups from items`() {
         let items = Items(
             items: [Item(name: "Bag of Holding", source: "XDMG")],
