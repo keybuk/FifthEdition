@@ -9,7 +9,7 @@
 ///
 /// A container decodes an array of these with ``decodeCopies(_:forKey:configuration:)``, which finds the parent and
 /// templates of each copy, and has the content decode itself from them.
-protocol CopyResolvable: CopyableContent, Decodable, PublishedContent {
+protocol CopyResolvable: CopyableContent, PublishedContent {
     /// Identifier of the content, which a copy of it names.
     var identifier: Identifier { get }
 

@@ -274,6 +274,27 @@ for collection in Container.collections {
 Pass the ``ContentCollection/entity`` of the collection rather than that of the content, because ``Items`` holds groups
 of items apart from the rest, and each of both is an ``Item``.
 
+### Storing Content
+
+An app can store each piece of content by itself, because all ``DecodableContent`` can be encoded. Decode it again with
+the ``ContentCollection/type`` of the collection that it came from:
+
+```swift
+for collection in Container.collections {
+    for content in collection.content(of: container) {
+        let data = try JSONEncoder().encode(content)
+        // Store the data by collection.entity and content.uid.
+    }
+}
+
+// Later, with the data of content from the same collection.
+let content = try JSONDecoder().decode(collection.type, from: data)
+```
+
+Encoded content is complete, even when it was a copy, so decoding it needs no configuration.
+
+The text of a ``Book`` or an ``Adventure`` isn't encoded with it, so store its `entries` apart from it.
+
 ## Finding Versions
 
 Some content is printed once with several versions, such as the Magic Initiate feat for each spell list. A container
