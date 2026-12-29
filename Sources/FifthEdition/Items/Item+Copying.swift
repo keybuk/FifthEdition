@@ -183,27 +183,3 @@ extension Item: CopyDecodable {
         }
     }
 }
-
-private extension Item {
-    /// Takes one part of a value from the content that a copy starts from.
-    ///
-    /// A value may be coded with several keys, of which the copy may have some of its own.
-    ///
-    /// - Parameters:
-    ///   - part: Part of the value to take.
-    ///   - property: Property that holds the value.
-    ///   - parent: Content that the copy starts from.
-    ///   - empty: Value with no parts, for a copy that has none of its own.
-    mutating func inherit<Value: Equatable>(
-        _ part: WritableKeyPath<Value, some Any>,
-        of property: WritableKeyPath<Item, Value?>,
-        from parent: Item,
-        empty: Value,
-    ) {
-        guard let parentValue = parent[keyPath: property] else { return }
-
-        var value = self[keyPath: property] ?? empty
-        value[keyPath: part] = parentValue[keyPath: part]
-        self[keyPath: property] = value != empty ? value : nil
-    }
-}
