@@ -61,13 +61,13 @@ public struct RecipeEntries: View {
         VStack(alignment: .leading) {
             Group {
                 if !recipe.ingredients.isEmpty {
-                    VehicleSection("Ingredients") {
+                    StatSection("Ingredients") {
                         ingredients(recipe.ingredients)
                     }
                 }
 
                 if !recipe.equipment.isEmpty {
-                    VehicleSection("Equipment") {
+                    StatSection("Equipment") {
                         ingredients(recipe.equipment)
                     }
                 }
@@ -76,7 +76,7 @@ public struct RecipeEntries: View {
 
             Group {
                 if !recipe.cooksNotes.isEmpty {
-                    VehicleSection("Cook's Notes") {
+                    StatSection("Cook's Notes") {
                         EntryView(recipe.cooksNotes)
                             .italic()
                     }

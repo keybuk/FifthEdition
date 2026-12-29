@@ -1,5 +1,5 @@
 //
-//  VehicleSection.swift
+//  StatSection.swift
 //  FifthEditionUI
 //
 //  Created by Scott James Remnant on 12/24/26.
@@ -8,17 +8,17 @@
 import FifthEdition
 import SwiftUI
 
-/// View displaying a section of a vehicle, such as its hull or a weapon.
+/// View displaying a section of the stats of something, such as the hull of a vehicle.
 ///
 /// The section has a heading in the active ``tint(_:)`` color with a rule beneath it, and then its content.
-struct VehicleSection<Content: View>: View {
+struct StatSection<Content: View>: View {
     /// Content of the section.
     private let content: Content
 
     /// Title of the section.
     private let title: LocalizedStringKey
 
-    /// Creates a view displaying a section of a vehicle.
+    /// Creates a view displaying a section.
     /// - Parameters:
     ///   - title: Title of the section.
     ///   - content: Content of the section.
@@ -47,7 +47,7 @@ struct VehicleSection<Content: View>: View {
 
     ScrollView {
         VStack(alignment: .leading) {
-            VehicleSection("\(title)") {
+            StatSection("\(title)") {
                 Text(verbatim: text)
             }
         }

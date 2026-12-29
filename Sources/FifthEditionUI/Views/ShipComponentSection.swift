@@ -32,7 +32,7 @@ struct ShipComponentSection: View {
     }
 
     var body: some View {
-        VehicleSection(title) {
+        StatSection(title) {
             if let armorClass = component.armorClass {
                 Stat("Armor Class:", "\(armorClass)")
             }

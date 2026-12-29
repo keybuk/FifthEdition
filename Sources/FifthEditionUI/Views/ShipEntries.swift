@@ -40,7 +40,7 @@ public struct ShipEntries: View {
             CreatureSection("Actions", entries: ship.actions)
 
             if let hull = ship.hull {
-                VehicleSection("Hull") {
+                StatSection("Hull") {
                     Stat("Armor Class:", "\(hull.armorClass)")
                     Stat("Hit Points:", "\(hull.hitPoints, style: markupStyle, locale: locale)")
                 }
