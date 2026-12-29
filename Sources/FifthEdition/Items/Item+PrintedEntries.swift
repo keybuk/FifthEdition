@@ -19,6 +19,21 @@ public extension Item {
     /// // "Mastery: Sap. If you hit a creature with this weapon, ..."
     /// ```
     ///
+    /// An item may name text that it shares with others, which takes the place of its name here, with the properties of
+    /// the item filled in. The name of text that isn't in `baseItems` is left as it is.
+    ///
+    /// ```swift
+    /// let ring = Item(
+    ///     name: "Ring of Cold Resistance",
+    ///     damageResistances: [.damage(.cold)],
+    ///     entries: ["{#itemEntry Ring of Resistance|DMG}"],
+    ///     hasReferences: true,
+    ///     ...
+    /// )
+    /// ring.printedEntries(using: baseItems)
+    /// // "You have resistance to cold damage while wearing this ring..."
+    /// ```
+    ///
     /// - Parameters:
     ///   - baseItems: Rules for the types and properties of items, and text that items share, or `nil` to return only
     ///     what the item itself says.
@@ -30,8 +45,8 @@ public extension Item {
         edition: Edition? = nil,
         locale: Locale = .autoupdatingCurrent,
     ) -> [Entry] {
-        let described = resolvingEntries(using: baseItems?.entries ?? [])
-        let description = described.entries + armorEntries(edition: edition ?? self.edition, locale: locale)
+        let description = descriptionEntries(using: baseItems, locale: locale) +
+            armorEntries(edition: edition ?? self.edition, locale: locale)
         return description + rulesEntries(using: baseItems, locale: locale) + additionalEntries +
             itemEntries(locale: locale)
     }
@@ -72,6 +87,38 @@ private extension Item {
             )))
         }
         return entries
+    }
+
+    /// Returns the description of the item, with the text that it shares with others in place of its name.
+    /// - Parameters:
+    ///   - baseItems: Text that items share, or `nil` when it isn't known.
+    ///   - locale: Locale to use for the properties of the item in that text.
+    /// - Returns: Entries to display.
+    func descriptionEntries(using baseItems: BaseItems?, locale: Locale) -> [Entry] {
+        guard let baseItems, hasReferences else { return entries }
+
+        let resistances = damageResistances.sorted().formatted(
+            .list(memberStyle: .susceptible(case: .lowercased).locale(locale), type: .and).locale(locale),
+        )
+        return entries.flatMap { entry in
+            // {#itemEntry Ring of Resistance|DMG}
+            guard case let .string(string) = entry,
+                  let match = string.wholeMatch(of: /\{#itemEntry (?<name>[^|}]+)(?:\|(?<source>[^}]+))?\}/),
+                  let itemEntry = baseItems.entries.first(where: { itemEntry in
+                      itemEntry.uid == UID(String(match.name), source: match.source.map(String.init) ?? "DMG")
+                  })
+            else { return [entry] }
+
+            return itemEntry.entries.map { entry in
+                entry
+                    // {{item.resist}}, {{getFullImmRes item.resist}}
+                    .replacing("{{item.resist}}", with: resistances)
+                    .replacing("{{getFullImmRes item.resist}}", with: resistances)
+                    // {{item.detail1}}, {{item.detail2}}
+                    .replacing("{{item.detail1}}", with: primaryDetail ?? "")
+                    .replacing("{{item.detail2}}", with: secondaryDetail ?? "")
+            }
+        }
     }
 
     /// Returns the items that this one stands for, unless its text already names them.

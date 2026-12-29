@@ -41,7 +41,8 @@ not known. Optional arguments may be missing, and text beginning with a tag that
 
 Two other forms use braces. A variable such as `{=amount1/v}` is filled in with an amount when it appears in the text
 of an ``Entry/Ingredient``, and is otherwise kept as written. Either way it is marked with the `variable` attribute.
-Text beginning `{#`, such as `{#itemEntry ...}`, is a template expanded when items are loaded, and is left alone.
+Text beginning `{#`, such as `{#itemEntry ...}`, names text that items share, and is left alone.
+``Item/printedEntries(using:edition:locale:)`` puts that text in its place.
 
 ### Attributes
 

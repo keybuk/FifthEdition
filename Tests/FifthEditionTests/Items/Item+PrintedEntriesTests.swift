@@ -22,6 +22,18 @@ struct ItemPrintedEntriesTests {
             appliesTo: Sourced(.rangedWeapon, source: "XPHB"),
             entries: ["Take care."],
         )],
+        entries: [
+            .init(
+                name: "Ring of Resistance",
+                source: "DMG",
+                entries: ["You resist {{item.resist}}.", "{{item.detail1}}!"],
+            ),
+            .init(
+                name: "Ring of Resistance",
+                source: "XDMG",
+                entries: ["{{getFullImmRes item.resist}} {{item.detail2}}"],
+            ),
+        ],
         masteries: [.init(name: "Vex", source: "XPHB", entries: ["It vexes."])],
     )
 
@@ -76,5 +88,62 @@ struct ItemPrintedEntriesTests {
 
         item.hidesItems = true
         #expect(item.printedEntries(locale: Self.locale) == [])
+    }
+
+    @Test
+    func `Shared text takes the place of its name`() {
+        let item = Item(
+            name: "Ring",
+            source: "HB",
+            damageResistances: [.damage(.cold)],
+            entries: ["First.", "{#itemEntry Ring of Resistance}", "Last."],
+            hasReferences: true,
+            primaryDetail: "Blue",
+        )
+        #expect(item.printedEntries(using: Self.baseItems, locale: Self.locale) == [
+            "First.",
+            "You resist cold.",
+            "Blue!",
+            "Last.",
+        ])
+    }
+
+    @Test
+    func `Shared text from another source`() {
+        let item = Item(
+            name: "Ring",
+            source: "HB",
+            damageResistances: [.damage(.cold)],
+            entries: ["{#itemEntry Ring of Resistance|XDMG}"],
+            hasReferences: true,
+            secondaryDetail: "gem",
+        )
+        #expect(item.printedEntries(using: Self.baseItems, locale: Self.locale) == ["cold gem"])
+    }
+
+    @Test(arguments: [("en_US", "cold and fire"), ("sv_SE", "cold och fire"), ("de_DE", "cold und fire")])
+    func `Shared text in the locale of the reader`(identifier: String, resistances: String) {
+        let item = Item(
+            name: "Ring",
+            source: "HB",
+            damageResistances: [.damage(.cold), .damage(.fire)],
+            entries: ["{#itemEntry Ring of Resistance|XDMG}"],
+            hasReferences: true,
+            secondaryDetail: "gem",
+        )
+        let locale = Locale(identifier: identifier)
+        #expect(item.printedEntries(using: Self.baseItems, locale: locale) == [.string("\(resistances) gem")])
+    }
+
+    @Test
+    func `Shared text that isn't known is left as it is`() {
+        let item = Item(
+            name: "Ring",
+            source: "HB",
+            entries: ["{#itemEntry Ring of Doom|HB}"],
+            hasReferences: true,
+        )
+        #expect(item.printedEntries(using: Self.baseItems, locale: Self.locale) == item.entries)
+        #expect(item.printedEntries(locale: Self.locale) == item.entries)
     }
 }
