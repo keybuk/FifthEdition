@@ -598,6 +598,128 @@ struct HomebrewCodableTests {
     }
 
     @Test
+    func `Homebrew with classes, subclasses, and their features`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "class": [
+                    {
+                        "name": "Digger",
+                        "source": "SandsOfDoom",
+                        "hd": {
+                            "number": 1,
+                            "faces": 8
+                        },
+                        "classFeatures": [
+                            "Shovel|Digger|SandsOfDoom|1"
+                        ]
+                    }
+                ],
+                "subclass": [
+                    {
+                        "name": "Way of the Bucket",
+                        "shortName": "Bucket",
+                        "source": "SandsOfDoom",
+                        "className": "Digger",
+                        "classSource": "SandsOfDoom",
+                        "subclassFeatures": [
+                            "Pour|Digger|SandsOfDoom|Bucket|SandsOfDoom|3"
+                        ]
+                    }
+                ],
+                "classFeature": [
+                    {
+                        "name": "Shovel",
+                        "source": "SandsOfDoom",
+                        "className": "Digger",
+                        "classSource": "SandsOfDoom",
+                        "level": 1,
+                        "entries": [
+                            "You always have one."
+                        ]
+                    }
+                ],
+                "subclassFeature": [
+                    {
+                        "name": "Pour",
+                        "source": "SandsOfDoom",
+                        "className": "Digger",
+                        "classSource": "SandsOfDoom",
+                        "subclassShortName": "Bucket",
+                        "subclassSource": "SandsOfDoom",
+                        "level": 3,
+                        "entries": [
+                            "The sand has to go somewhere."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                classes: [
+                    CharacterClass(
+                        name: "Digger",
+                        source: "SandsOfDoom",
+                        hitDie: .d8,
+                        features: ["Shovel|Digger|SandsOfDoom|1"],
+                    ),
+                ],
+                subclasses: [
+                    Subclass(
+                        name: "Way of the Bucket",
+                        shortName: "Bucket",
+                        source: "SandsOfDoom",
+                        characterClass: "Digger|SandsOfDoom",
+                        features: ["Pour|Digger|SandsOfDoom|Bucket|SandsOfDoom|3"],
+                    ),
+                ],
+                classFeatures: [
+                    ClassFeature(
+                        name: "Shovel",
+                        source: "SandsOfDoom",
+                        characterClass: "Digger|SandsOfDoom",
+                        level: 1,
+                        entries: ["You always have one."],
+                    ),
+                ],
+                subclassFeatures: [
+                    SubclassFeature(
+                        name: "Pour",
+                        source: "SandsOfDoom",
+                        subclass: "Bucket|Digger|SandsOfDoom|SandsOfDoom",
+                        level: 3,
+                        entries: ["The sand has to go somewhere."],
+                    ),
+                ],
+            ),
+        )
+    }
+
+    @Test
     func `Homebrew with cults, boons, and deities`() throws {
         try testCodable(
             json: """

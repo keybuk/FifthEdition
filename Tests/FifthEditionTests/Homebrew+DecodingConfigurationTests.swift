@@ -96,6 +96,82 @@ struct HomebrewDecodingConfigurationTests {
     }
 
     @Test
+    func `Copies of classes, subclasses, and subclass features`() throws {
+        let data = Self.data(#"""
+        "class": [
+            {"name": "Bigger Barbarian", "source": "HB", "_copy": {"name": "Barbarian", "source": "XPHB"}}
+        ],
+        "subclass": [
+            {
+                "name": "Path of the Bigger Berserker",
+                "shortName": "Bigger Berserker",
+                "source": "HB",
+                "className": "Barbarian",
+                "classSource": "XPHB",
+                "_copy": {
+                    "name": "Path of the Berserker",
+                    "shortName": "Berserker",
+                    "source": "XPHB",
+                    "className": "Barbarian",
+                    "classSource": "XPHB"
+                }
+            }
+        ],
+        "subclassFeature": [
+            {
+                "name": "Bigger Frenzy",
+                "source": "HB",
+                "className": "Barbarian",
+                "classSource": "XPHB",
+                "subclassShortName": "Bigger Berserker",
+                "subclassSource": "HB",
+                "level": 3,
+                "_copy": {
+                    "name": "Frenzy",
+                    "source": "XPHB",
+                    "className": "Barbarian",
+                    "classSource": "XPHB",
+                    "subclassShortName": "Berserker",
+                    "subclassSource": "XPHB",
+                    "level": 3
+                }
+            }
+        ]
+        """#)
+        let barbarian = CharacterClass(name: "Barbarian", source: "XPHB", hitDie: .d12)
+        let berserker = Subclass(
+            name: "Path of the Berserker",
+            shortName: "Berserker",
+            source: "XPHB",
+            characterClass: "Barbarian|XPHB",
+            features: ["Frenzy|Barbarian|XPHB|Berserker|XPHB|3"],
+        )
+        let frenzy = SubclassFeature(
+            name: "Frenzy",
+            source: "XPHB",
+            subclass: "Berserker|Barbarian|XPHB|XPHB",
+            level: 3,
+            entries: ["You deal extra damage."],
+        )
+        #expect(throws: UnresolvedCopiesError.self) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        let homebrew = try JSONDecoder().decode(
+            Homebrew.self,
+            from: data,
+            configuration: Homebrew.DecodingConfiguration(classes: .init(
+                classes: CopyDecodingConfiguration([barbarian.uid: barbarian]),
+                subclasses: CopyDecodingConfiguration([berserker.identifier: berserker]),
+                subclassFeatures: CopyDecodingConfiguration([frenzy.identifier: frenzy]),
+            )),
+        )
+        #expect(homebrew.classes.map(\.hitDie) == [.d12])
+        #expect(homebrew.subclasses.map(\.features) == [berserker.features])
+        #expect(homebrew.subclassFeatures.map(\.entries) == [frenzy.entries])
+    }
+
+    @Test
     func `Copies of cults, boons, and deities`() throws {
         let data = Self.data(#"""
         "cult": [{"name": "Bigger Cult", "source": "HB", "_copy": {"name": "Cult", "source": "MTF"}}],

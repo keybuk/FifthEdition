@@ -14,6 +14,9 @@ public extension Homebrew {
         /// Creatures that may be copied, and templates that copies may apply, by their identifiers.
         public var creatures: CopyDecodingConfiguration<Creature> = .init()
 
+        /// Classes, subclasses, and the features of both, that may be copied, by their identifiers.
+        public var classes: Classes.DecodingConfiguration = .init()
+
         /// Spells that may be copied, by their identifiers.
         public var spells: CopyDecodingConfiguration<Spell> = .init()
 
