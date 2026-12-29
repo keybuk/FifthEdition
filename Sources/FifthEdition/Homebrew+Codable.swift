@@ -20,7 +20,12 @@ extension Homebrew: Encodable {
         // TODO: legendaryGroup.
         case books = "book"
         case bookEntries = "bookData"
-        // TODO: class, classFluff, subclass, subclassFluff, classFeature, subclassFeature.
+        case classes = "class"
+        // TODO: classFluff.
+        case subclasses = "subclass"
+        // TODO: subclassFluff.
+        case classFeatures = "classFeature"
+        case subclassFeatures = "subclassFeature"
         case spells = "spell"
         // TODO: spellFluff.
         case actions = "action"
@@ -69,6 +74,10 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!creatures.isEmpty ? creatures : nil, forKey: .creatures)
         try container.encodeIfPresent(!books.isEmpty ? books : nil, forKey: .books)
         try container.encodeText(of: books, forKey: .bookEntries)
+        try container.encodeIfPresent(!classes.isEmpty ? classes : nil, forKey: .classes)
+        try container.encodeIfPresent(!subclasses.isEmpty ? subclasses : nil, forKey: .subclasses)
+        try container.encodeIfPresent(!classFeatures.isEmpty ? classFeatures : nil, forKey: .classFeatures)
+        try container.encodeIfPresent(!subclassFeatures.isEmpty ? subclassFeatures : nil, forKey: .subclassFeatures)
         try container.encodeIfPresent(!spells.isEmpty ? spells : nil, forKey: .spells)
         try container.encodeIfPresent(!actions.isEmpty ? actions : nil, forKey: .actions)
         try container.encodeIfPresent(!conditions.isEmpty ? conditions : nil, forKey: .conditions)
@@ -120,6 +129,30 @@ extension Homebrew: CopyDecodableContainer {
         books = try container.decodeText(
             forKey: .bookEntries,
             of: container.decodeIfPresent([Book].self, forKey: .books) ?? [],
+        )
+        classes = try container.decodeCopiesAndVersions(
+            CharacterClass.self,
+            forKey: .classes,
+            configuration: configuration?.classes.classes,
+            unresolved: &unresolved,
+        )
+        subclasses = try container.decodeCopiesAndVersions(
+            Subclass.self,
+            forKey: .subclasses,
+            configuration: configuration?.classes.subclasses,
+            unresolved: &unresolved,
+        )
+        classFeatures = try container.decodeCopies(
+            ClassFeature.self,
+            forKey: .classFeatures,
+            configuration: configuration?.classes.classFeatures,
+            unresolved: &unresolved,
+        )
+        subclassFeatures = try container.decodeCopies(
+            SubclassFeature.self,
+            forKey: .subclassFeatures,
+            configuration: configuration?.classes.subclassFeatures,
+            unresolved: &unresolved,
         )
         spells = try container.decodeCopies(
             Spell.self,
