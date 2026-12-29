@@ -47,6 +47,33 @@ struct ItemCodableTests {
     }
 
     @Test
+    func `Item made by a magic variant`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "+1 Rope",
+                "source": "HB",
+                "baseItem": "rope|phb",
+                "entries": [
+                    "It is better rope."
+                ],
+                "_magicVariant": {
+                    "name": "+1 Gear",
+                    "source": "HB"
+                }
+            }
+            """,
+            value: Item(
+                name: "+1 Rope",
+                source: "HB",
+                magicVariant: "+1 Gear|HB",
+                classification: .init(baseItem: "Rope|PHB"),
+                entries: ["It is better rope."],
+            ),
+        )
+    }
+
+    @Test
     func `Item with all properties`() throws {
         try testCodable(
             json: """

@@ -74,6 +74,12 @@ public struct Item: Equatable, Hashable, Sendable {
     /// from the parent.
     public var copyOf: UID?
 
+    /// Magic variant that made this item from a mundane one, or `nil` when the item is printed in a source.
+    ///
+    /// ``MagicVariant/item(from:)`` sets this, and the identity of the mundane item as ``Classification/baseItem``. An
+    /// item in the data can have a ``Classification/baseItem`` too, but never this.
+    public var magicVariant: UID?
+
     // MARK: Stats
 
     /// How rare the item is, or `nil` when it isn't given.
