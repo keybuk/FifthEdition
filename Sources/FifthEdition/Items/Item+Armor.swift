@@ -16,7 +16,8 @@ public extension Item {
 
         /// Category of the armor, or `nil` when it isn't given.
         ///
-        /// Armor takes this from the type of the item, so it isn't encoded.
+        /// The type of an item gives this, except when a ``MagicVariant`` changes the type of armor, as it does for
+        /// barding.
         public var category: ArmorCategory?
 
         /// How much of the wearer's Dexterity modifier adds to ``armorClass``, or `nil` for the usual for

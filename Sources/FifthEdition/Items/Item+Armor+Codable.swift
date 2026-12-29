@@ -12,18 +12,18 @@ extension Item.Armor: Codable {
         case dexterityMaximum = "dexterityMax"
         case hasStealthDisadvantage = "stealth"
         case strength
+
+        /// Added by FifthEdition, and not part of the schema.
+        case category = "_armorCategory"
     }
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        // "HA", "HA|XPHB"
-        let type = try container.decodeIfPresent(Sourced<ItemType>.self, forKey: .type)
-        category = switch type?.value {
-        case .heavyArmor: .heavy
-        case .lightArmor: .light
-        case .mediumArmor: .medium
-        case .shield: .shield
-        default: nil
+        if let category = try container.decodeIfPresent(ArmorCategory.self, forKey: .category) {
+            self.category = category
+        } else if let type = try container.decodeIfPresent(Sourced<ItemType>.self, forKey: .type) {
+            // "HA", "HA|XPHB"
+            category = ArmorCategory(type.value)
         }
         armorClass = try container.decode(Int.self, forKey: .armorClass)
         if container.contains(.dexterityMaximum) {

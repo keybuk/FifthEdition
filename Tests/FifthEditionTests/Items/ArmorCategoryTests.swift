@@ -27,3 +27,16 @@ struct ArmorCategoryComparableTests {
         #expect(armorCategories.sorted() == [.light, .medium, .heavy, .shield])
     }
 }
+
+struct ArmorCategoryItemTypeTests {
+    @Test(arguments: [
+        (.heavyArmor, .heavy),
+        (.lightArmor, .light),
+        (.mediumArmor, .medium),
+        (.shield, .shield),
+        (.tackAndHarness, nil),
+    ] as [(ItemType, ArmorCategory?)])
+    func `Category that a type of item gives`(type: ItemType, category: ArmorCategory?) {
+        #expect(ArmorCategory(type) == category)
+    }
+}

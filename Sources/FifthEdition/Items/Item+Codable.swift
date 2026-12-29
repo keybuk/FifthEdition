@@ -329,7 +329,16 @@ extension Item: Codable {
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try classification?.encode(to: encoder)
-        try armor?.encode(to: encoder)
+        if let armor {
+            try armor.encode(to: encoder)
+
+            // Barding has a type of its own, which doesn't say how heavy the armor is.
+            let typeCategory = classification?.type.flatMap { ArmorCategory($0.value) }
+            if armor.category != typeCategory {
+                var armorContainer = encoder.container(keyedBy: Armor.CodingKeys.self)
+                try armorContainer.encodeIfPresent(armor.category, forKey: .category)
+            }
+        }
         try damage?.encode(to: encoder)
         try properties?.encode(to: encoder)
         try container.encodeIfPresent(!masteries.isEmpty ? masteries : nil, forKey: .masteries)
