@@ -37,6 +37,13 @@ struct UIDFormatStyleTests {
         let attributed = formatter.attributed.format(uid)
         #expect(attributed.reference == .content(.bastionFacility, name: "hall of emissaries", source: "HB"))
     }
+
+    @Test
+    func `uid() of class refers to it in the same way as its tag`() throws {
+        let formatter: UID.FormatStyle = .uid(.class).locale(Self.locale)
+        let attributed = formatter.attributed.format("Paladin|XPHB")
+        #expect(try attributed.reference == AttributedString(markup: "{@class Paladin|XPHB}").reference)
+    }
 }
 
 struct UIDListFormatStyleTests {
