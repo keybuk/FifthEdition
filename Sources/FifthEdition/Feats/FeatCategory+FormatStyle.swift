@@ -74,7 +74,8 @@ public extension FeatCategory.FormatStyle {
         /// Formats a value, using this style.
         public func format(_ value: FeatCategory) -> AttributedString {
             // Capitalization of English game term not localized.
-            let category = value.rawValue.capitalized
+            let isKnown = FeatCategory(option: value.rawValue) != nil
+            let category = if isKnown { value.rawValue.capitalized } else { value.rawValue }
             var attributed = switch (value, style.form) {
             case (.paladinFightingStyle, _), (.rangerFightingStyle, _): AttributedString(category)
             case (_, .singular): AttributedString(localized: "\(category) Feat", bundle: .module, locale: style.locale)
