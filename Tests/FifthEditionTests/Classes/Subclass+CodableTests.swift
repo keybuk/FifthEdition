@@ -53,6 +53,18 @@ struct SubclassCodableTests {
                     "Path of the Berserker|Barbarian||Berserker||3",
                     "Mindless Rage|Barbarian||Berserker||6"
                 ],
+                "subclassTableGroups": [
+                    {
+                        "colLabels": [
+                            "Fury"
+                        ],
+                        "rows": [
+                            [
+                                1
+                            ]
+                        ]
+                    }
+                ],
                 "otherSources": [
                     {
                         "source": "TCE",
@@ -90,6 +102,7 @@ struct SubclassCodableTests {
                     "Path of the Berserker|Barbarian||Berserker||3",
                     "Mindless Rage|Barbarian||Berserker||6",
                 ],
+                tableGroups: [ClassTableGroup(columns: ["Fury"], rows: .entries([[.integer(1)]]))],
                 hasFluff: true,
                 hasFluffImages: true,
             ),

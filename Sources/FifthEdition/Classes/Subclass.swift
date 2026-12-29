@@ -72,6 +72,9 @@ public struct Subclass: Equatable, Hashable, Sendable {
     /// Features that the subclass gives, in the order they are printed.
     public var features: [SubclassFeature.Identifier] = []
 
+    /// Columns that the subclass adds to its class's table.
+    public var tableGroups: [ClassTableGroup] = []
+
     // MARK: Media
 
     /// Whether there is lore about the subclass.

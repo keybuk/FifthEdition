@@ -66,6 +66,18 @@ struct CharacterClassCodableTests {
                     "str",
                     "dex"
                 ],
+                "classTableGroups": [
+                    {
+                        "colLabels": [
+                            "Focus Points"
+                        ],
+                        "rows": [
+                            [
+                                1
+                            ]
+                        ]
+                    }
+                ],
                 "primaryAbility": [
                     {
                         "dex": true,
@@ -116,6 +128,7 @@ struct CharacterClassCodableTests {
                     "Unarmored Defense|Monk||1",
                     .init("Monastic Tradition|Monk||3", subclassGain: .placeholder),
                 ],
+                tableGroups: [ClassTableGroup(columns: ["Focus Points"], rows: .entries([[.integer(1)]]))],
                 hasFluff: true,
                 hasFluffImages: true,
             ),
