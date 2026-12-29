@@ -64,6 +64,9 @@ public extension MagicVariant {
     /// Where and how the item was published is that of the variant, and its text is that of the variant followed by its
     /// own. ``Item/printedEntries(using:edition:locale:)`` fills in the values of the item that the text stands for.
     ///
+    /// The item has the identity of the variant as its ``Item/magicVariant``, and that of `baseItem` as its
+    /// ``Item/Classification/baseItem``.
+    ///
     /// The item isn't in the ``MagicVariants/lootTables`` that name it, unless it is made with
     /// ``MagicVariants/items(from:)``.
     ///
@@ -88,6 +91,7 @@ public extension MagicVariant {
         item.reprintedAs = inherited.reprintedAs
         item._edition = baseItem._edition ?? inherited._edition
         item.copyOf = nil
+        item.magicVariant = uid
         item.hasFluff = inherited.hasFluff
         item.hasFluffImages = inherited.hasFluffImages
 

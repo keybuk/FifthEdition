@@ -364,6 +364,10 @@ let magicItems = try load(MagicVariants.self).flatMap { $0.items(from: baseItems
 use ``MagicVariant/item(from:)``, which returns `nil` when the item can't have the magic. The variant alone doesn't know
 those tables, so the item isn't in them. ``MagicVariant/item`` is the magic as an item of its own, as the books list it.
 
+The ``Item/magicVariant`` property of each item that is made holds the identity of its variant, and is `nil` for an item
+that a source prints. The ``Item/Classification/baseItem`` holds that of the mundane item, so an app that stores the
+items it makes can find those to remove along with either. Encoding an item also encodes both.
+
 ## Combining Species
 
 A ``Subspecies`` holds only what it adds to its species, so ``Taxonomy`` keeps the two apart. Combine them with
