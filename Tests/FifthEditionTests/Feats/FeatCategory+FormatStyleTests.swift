@@ -42,6 +42,13 @@ struct FeatCategoryFormatStyleTests {
     }
 
     @Test
+    func `featCategory keeps the case of unknown category`() {
+        let formatted = FeatCategory(rawValue: "SpideySense")
+            .formatted(.featCategory().locale(Self.locale))
+        #expect(formatted == "SpideySense Feat")
+    }
+
+    @Test
     func `All cases have expected values`() {
         #expect(FeatCategory.allCases.count == Self.expectedValues.count)
     }

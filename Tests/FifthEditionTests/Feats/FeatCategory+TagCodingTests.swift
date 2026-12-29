@@ -36,4 +36,15 @@ struct FeatCategoryTagCodingTests {
             configuration: .tag,
         )
     }
+
+    @Test
+    func `Unknown tag is the name of a category of feats`() throws {
+        try testCodable(
+            json: """
+            "SpideySense"
+            """,
+            value: FeatCategory(rawValue: "SpideySense"),
+            configuration: .tag,
+        )
+    }
 }

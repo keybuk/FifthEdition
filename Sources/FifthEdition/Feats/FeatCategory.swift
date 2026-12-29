@@ -5,34 +5,37 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import RawRepresentableOptions
+
 /// Category of feats.
 ///
 /// A feat belongs to one category, and is chosen when something gives a character a feat of that category, such as a
 /// background giving an Origin feat.
-public enum FeatCategory: String, CaseIterable, Codable, Sendable {
+@RawRepresentableOptions
+public struct FeatCategory: CaseIterable, Codable, Equatable, Hashable, Sendable {
     /// Feats that come with a price, given by something sinister.
-    case darkGift = "dark gift"
+    @Option("dark gift") public static var darkGift: Self
 
     /// Feats of those who carry a dragonmark.
-    case dragonmark
+    public static var dragonmark: Self
 
     /// Feats for characters of level 19 or higher.
-    case epicBoon = "epic boon"
+    @Option("epic boon") public static var epicBoon: Self
 
     /// Feats for characters trained to fight.
-    case fightingStyle = "fighting style"
+    @Option("fighting style") public static var fightingStyle: Self
 
     /// Feats that replace a paladin's fighting style.
-    case paladinFightingStyle = "fighting style replacement (paladin)"
+    @Option("fighting style replacement (paladin)") public static var paladinFightingStyle: Self
 
     /// Feats that replace a ranger's fighting style.
-    case rangerFightingStyle = "fighting style replacement (ranger)"
+    @Option("fighting style replacement (ranger)") public static var rangerFightingStyle: Self
 
     /// Feats that have no other category.
-    case general
+    public static var general: Self
 
     /// Feats given by a character's background.
-    case origin
+    public static var origin: Self
 }
 
 extension FeatCategory: Comparable {
