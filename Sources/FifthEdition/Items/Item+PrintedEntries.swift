@@ -34,6 +34,9 @@ public extension Item {
     /// // "You have resistance to cold damage while wearing this ring..."
     /// ```
     ///
+    /// The text of an item made from a ``MagicVariant`` may stand for a value of the item, such as `{=bonusWeapon}` for
+    /// its bonus, which is filled in here too.
+    ///
     /// - Parameters:
     ///   - baseItems: Rules for the types and properties of items, and text that items share, or `nil` to return only
     ///     what the item itself says.
@@ -45,10 +48,12 @@ public extension Item {
         edition: Edition? = nil,
         locale: Locale = .autoupdatingCurrent,
     ) -> [Entry] {
-        let description = descriptionEntries(using: baseItems, locale: locale) +
-            armorEntries(edition: edition ?? self.edition, locale: locale)
-        return description + rulesEntries(using: baseItems, locale: locale) + additionalEntries +
-            itemEntries(locale: locale)
+        let description = variableValues(locale: locale)
+            .reduce(descriptionEntries(using: baseItems, locale: locale)) { entries, element in
+                entries.map { $0.replacing(element.key, with: element.value) }
+            }
+        return description + armorEntries(edition: edition ?? self.edition, locale: locale) +
+            rulesEntries(using: baseItems, locale: locale) + additionalEntries + itemEntries(locale: locale)
     }
 }
 
@@ -164,5 +169,32 @@ private extension Item {
             .filter { $0.appliesTo.uid == type?.uid }
             .flatMap(\.entries)
         return typeEntries + propertyEntries + masteryEntries + additions
+    }
+
+    /// Returns the values of the item that its text may stand for.
+    /// - Parameter locale: Locale of the values.
+    /// - Returns: Values, by the text that stands for each.
+    func variableValues(locale: Locale) -> [String: String] {
+        // {=bonusWeapon}
+        var values = bonuses.reduce(into: [:]) { values, element in
+            values["{=\(element.key.rawValue)}"] = element.value
+                .formatted(.number.sign(strategy: .always()).locale(locale))
+        }
+
+        if let baseItem = classification?.baseItem {
+            // {=baseName/a} {=baseName/l} is "an arrow", and {=baseName/at} begins a sentence with "An".
+            //
+            // Capitalization of English game term not localized.
+            let name = baseItem.name.lowercased()
+            let hasLeadingVowel = name.first.map { "aeiou".contains($0) } ?? false
+            values["{=baseName}"] = baseItem.name
+            values["{=baseName/l}"] = name
+            values["{=baseName/a}"] = hasLeadingVowel ? "an" : "a"
+            values["{=baseName/at}"] = hasLeadingVowel ? "An" : "A"
+        }
+
+        // {=dmgType}
+        values["{=dmgType}"] = damage?.type.map { $0.formatted(.damage(case: .lowercased).locale(locale)) }
+        return values
     }
 }
