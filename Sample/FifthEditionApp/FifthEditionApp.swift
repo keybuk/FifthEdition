@@ -19,6 +19,10 @@ struct FifthEditionApp: App {
                 // does.
                 .entryImage { LibraryImage($0) }
                 .entryStatblock { ReferencedContentView($0.reference) }
+                .entryClassFeature { ReferencedEntryView(.refClassFeature($0)) }
+                .entryFeat { ReferencedEntryView(.refFeat($0)) }
+                .entryOptionalFeature { ReferencedEntryView(.refOptionalFeature($0)) }
+                .entrySubclassFeature { ReferencedEntryView(.refSubclassFeature($0)) }
         }
         .commands {
             OpenCommands()

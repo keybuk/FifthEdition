@@ -24,6 +24,8 @@ struct ContentBrowser: View {
         .adventures,
         .creatures,
         .legendaryGroups,
+        .classes,
+        .subclasses,
         .species,
         .backgrounds,
         .feats,
@@ -148,6 +150,8 @@ struct ContentBrowser: View {
             ContentList(groups: library.characterOptions, selection: $navigation.selection[.characterOptions]) {
                 ContentRow($0)
             }
+        case .content(.classes):
+            ContentList(groups: library.characterClasses, selection: $navigation.selection[.classes]) { ContentRow($0) }
         case .content(.conditions):
             ContentList(groups: library.conditions, selection: $navigation.selection[.conditions]) { ContentRow($0) }
         case .content(.creatures):
@@ -210,6 +214,8 @@ struct ContentBrowser: View {
             ContentList(groups: library.spells, selection: $navigation.selection[.spells]) { ContentRow($0) }
         case .content(.statuses):
             ContentList(groups: library.statuses, selection: $navigation.selection[.statuses]) { ContentRow($0) }
+        case .content(.subclasses):
+            ContentList(groups: library.subclasses, selection: $navigation.selection[.subclasses]) { ContentRow($0) }
         case .content(.tables):
             ContentList(groups: library.tables, selection: $navigation.selection[.tables]) { ContentRow($0) }
         case .content(.traps):
@@ -313,6 +319,10 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.characterOptions, selection: location?.identity) {
                 CharacterOptionDetail(option: $0)
             }
+        case .classes:
+            ContentDetail(groups: library.characterClasses, selection: location?.identity) {
+                CharacterClassDetail(characterClass: $0)
+            }
         case .conditions:
             ContentDetail(groups: library.conditions, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
         case .creatures:
@@ -369,6 +379,8 @@ struct ContentBrowser: View {
             ContentDetail(groups: library.spells, selection: location?.identity) { SpellDetail(spell: $0) }
         case .statuses:
             ContentDetail(groups: library.statuses, selection: location?.identity) { RulesDetail(RulesEntry($0)) }
+        case .subclasses:
+            ContentDetail(groups: library.subclasses, selection: location?.identity) { SubclassDetail(subclass: $0) }
         case .tables:
             ContentDetail(groups: library.tables, selection: location?.identity) { TableDetail(table: $0) }
         case .traps:

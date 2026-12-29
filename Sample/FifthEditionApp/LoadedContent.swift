@@ -34,6 +34,15 @@ struct LoadedContent: Sendable {
         contents.merge(other.contents, uniquingKeysWith: +)
     }
 
+    /// Returns every feature of a class.
+    /// - Returns: Features, by their identifiers.
+    func classFeatures() -> [ClassFeature.Identifier: ClassFeature] {
+        Dictionary(
+            contents(of: ClassFeature.self).map { ($0.identifier, $0) },
+            uniquingKeysWith: { first, _ in first },
+        )
+    }
+
     /// Returns the content of a kind.
     /// - Parameters:
     ///   - type: Type of the content.
@@ -101,5 +110,14 @@ struct LoadedContent: Sendable {
         // A subspecies without a name of its own, such as that of the human, takes the place of its species.
         species.merge(mergedSpecies.map { ($0.uid, $0) }, uniquingKeysWith: { _, merged in merged })
         return species.values.groupedBySource(sources)
+    }
+
+    /// Returns every feature of a subclass.
+    /// - Returns: Features, by their identifiers.
+    func subclassFeatures() -> [SubclassFeature.Identifier: SubclassFeature] {
+        Dictionary(
+            contents(of: SubclassFeature.self).map { ($0.identifier, $0) },
+            uniquingKeysWith: { first, _ in first },
+        )
     }
 }

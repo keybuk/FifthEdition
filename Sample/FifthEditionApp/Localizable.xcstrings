@@ -4,6 +4,17 @@
     "“%@” can’t be read." : {
       "comment" : "Title of an alert. The argument is the path of a file."
     },
+    "%@ (%@)" : {
+      "comment" : "Choice of a subclass to display with a class. The first argument is the name of the subclass, and the second is the identifier of the source it comes from.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
     "Actions" : {
       "comment" : "Title of the list of actions, shown in the sidebar."
     },
@@ -30,6 +41,9 @@
     },
     "Character Options" : {
       "comment" : "Title of the list of character options, shown in the sidebar."
+    },
+    "Classes" : {
+      "comment" : "Title of the list of classes, shown in the sidebar."
     },
     "Conditions" : {
       "comment" : "Title of the list of conditions, shown in the sidebar."
@@ -115,6 +129,9 @@
     "No Text" : {
       "comment" : "Title shown in place of a chapter of a book or adventure whose text can’t be read."
     },
+    "None" : {
+      "comment" : "Choice of no subclass to display with a class."
+    },
     "Not in the library" : {
       "comment" : "Shown in place of a statblock within text when its content hasn't been read."
     },
@@ -171,6 +188,12 @@
     },
     "Statuses" : {
       "comment" : "Title of the list of statuses, shown in the sidebar."
+    },
+    "Subclass" : {
+      "comment" : "Title of the control that chooses which subclass to display with a class."
+    },
+    "Subclasses" : {
+      "comment" : "Title of the list of subclasses, shown in the sidebar."
     },
     "Tables" : {
       "comment" : "Title of the list of tables, shown in the sidebar."
