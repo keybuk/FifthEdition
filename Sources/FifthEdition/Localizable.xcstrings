@@ -45,6 +45,20 @@
     "{%@}" : {
       "comment" : "String formatted with group type of .braces"
     },
+    "*Choose %@:* %@" : {
+      "comment" : "Skills that the player chooses some of, as for a class in the 2024 books. The first argument is the formatted number of skills to choose. The second argument is the list of skills to choose from. The asterisks are Markdown that makes the text between them italic.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "*Choose %1$@:* %2$@"
+          }
+        }
+      }
+    },
+    "*Choose any ^[%lld skill](inflect: true)*" : {
+      "comment" : "Any skills that the player chooses, as for a class in the 2024 books. The argument is the number of skills. The word skill is inflected to agree with the number. The asterisks are Markdown that makes the text between them italic."
+    },
     "%@" : {
       "comment" : "A formatted value on its own. The argument is the formatted value."
     },
@@ -993,6 +1007,17 @@
     "Chapter %@" : {
       "comment" : "Heading of a chapter of a book or adventure. The argument is its number."
     },
+    "Choose %@ from %@" : {
+      "comment" : "Skills that the player chooses some of, as for a class in the 2014 books. The first argument is the number of skills to choose, spelled out. The second argument is the list of skills to choose from.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Choose %1$@ from %2$@"
+          }
+        }
+      }
+    },
     "Choose %@, to a maximum of %@." : {
       "comment" : "An increase to several ability scores of the player's choice. The first argument is a list of the scores to increase. The second argument is the formatted maximum score.",
       "localizations" : {
@@ -1003,6 +1028,9 @@
           }
         }
       }
+    },
+    "Choose any %@" : {
+      "comment" : "Any skills that the player chooses, as for a class in the 2014 books. The argument is the number of skills, spelled out."
     },
     "conc., %@ %@." : {
       "comment" : "How long a character can concentrate on a mode of a psionic discipline, abbreviated, in a unit from homebrew. The first argument is the formatted number, and the second is the unit.",
