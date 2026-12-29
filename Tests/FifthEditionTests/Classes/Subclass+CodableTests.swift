@@ -49,6 +49,10 @@ struct SubclassCodableTests {
                     "Berserker|Barbarian|XPHB|XPHB"
                 ],
                 "page": 49,
+                "subclassFeatures": [
+                    "Path of the Berserker|Barbarian||Berserker||3",
+                    "Mindless Rage|Barbarian||Berserker||6"
+                ],
                 "otherSources": [
                     {
                         "source": "TCE",
@@ -82,6 +86,10 @@ struct SubclassCodableTests {
                 hasReprint: true,
                 reprintedAs: ["Berserker|Barbarian|XPHB|XPHB"],
                 characterClass: "Barbarian|PHB",
+                features: [
+                    "Path of the Berserker|Barbarian||Berserker||3",
+                    "Mindless Rage|Barbarian||Berserker||6",
+                ],
                 hasFluff: true,
                 hasFluffImages: true,
             ),

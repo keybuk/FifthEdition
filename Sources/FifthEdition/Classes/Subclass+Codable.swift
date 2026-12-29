@@ -17,6 +17,7 @@ extension Subclass: Codable {
         case hasReprint = "isReprinted"
         case reprintedAs
         case page
+        case features = "subclassFeatures"
         case otherSources
         case referenceSources
         case hasFluff
@@ -42,6 +43,7 @@ extension Subclass: Codable {
         hasReprint = try container.decodeIfPresent(Bool.self, forKey: .hasReprint) ?? false
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         page = try container.decodeIfPresent(Page.self, forKey: .page)
+        features = try container.decodeIfPresent([SubclassFeature.Identifier].self, forKey: .features) ?? []
         otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
@@ -64,6 +66,7 @@ extension Subclass: Codable {
         try container.encodeIfPresent(hasReprint ? true : nil, forKey: .hasReprint)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try container.encodeIfPresent(page, forKey: .page)
+        try container.encodeIfPresent(!features.isEmpty ? features : nil, forKey: .features)
         try container.encodeIfPresent(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)
         try container.encodeIfPresent(!referenceSources.isEmpty ? referenceSources : nil, forKey: .referenceSources)
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)

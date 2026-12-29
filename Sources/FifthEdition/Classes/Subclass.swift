@@ -67,6 +67,11 @@ public struct Subclass: Equatable, Hashable, Sendable {
     /// Class that the subclass belongs to.
     public var characterClass: UID
 
+    // MARK: Entry
+
+    /// Features that the subclass gives, in the order they are printed.
+    public var features: [SubclassFeature.Identifier] = []
+
     // MARK: Media
 
     /// Whether there is lore about the subclass.
