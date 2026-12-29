@@ -37,7 +37,7 @@ struct VehicleStationSection: View {
     }
 
     var body: some View {
-        VehicleSection(title) {
+        StatSection(title) {
             if !station.sizes.sizes.isEmpty {
                 subtitle
                     .foregroundStyle(edition == .legacy ? Color.primary : Color.secondary)
