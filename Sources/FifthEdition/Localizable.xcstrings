@@ -1267,6 +1267,17 @@
         }
       }
     },
+    "Level %@: %@" : {
+      "comment" : "Name of a feature of a class or subclass in the 2024 books. The first argument is the level that a character gains the feature at. The second argument is the name of the feature.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Level %1$@: %2$@"
+          }
+        }
+      }
+    },
     "Level %@+" : {
       "comment" : "The lowest level that a prerequisite needs. The argument is the formatted number of the level."
     },
