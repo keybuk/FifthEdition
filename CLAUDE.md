@@ -371,7 +371,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   isn't among them: it goes first in the extension that conforms to `PublishedContent` or `DecodableContent`.
 - Every content type conforms to `PublishedContent` (entity, name, source, page, srd, srd52, basicRules, basicRules2024,
   reprintedAs), even where the schema omits some of them. Lookup data with no page (magicvariant, itemEntry, …) doesn't.
-  It refines `DecodableContent` (entity, name, source), which `Book` and `Adventure` conform to by itself.
+  It refines `DecodableContent` (entity, name, source, and `Codable`), which `Book` and `Adventure` conform to by
+  itself.
 - Every container found at a fixed place in the 5etools source conforms to `ContentContainer`, which lists the
   `collections` of `DecodableContent` it holds and gives the `location` of its files. A collection only says its
   `entity` when it differs from the type's (`.init(\.groups, entity: .itemGroup)`). Add new containers to

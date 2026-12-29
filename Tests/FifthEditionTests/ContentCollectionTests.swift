@@ -5,6 +5,7 @@
 //  Created by Scott James Remnant on 12/25/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
@@ -46,6 +47,21 @@ struct ContentCollectionTests {
         let content = ContentCollection(\ConditionsAndDiseases.conditions).content(of: conditions)
         #expect(content.map(\.name) == ["Prone", "Blinded"])
         #expect(content.allSatisfy { $0 is Condition.Rules })
+    }
+
+    @Test
+    func `content can be encoded, and decoded by the type of the collection`() throws {
+        let conditions = ConditionsAndDiseases(
+            conditions: [Condition.Rules(name: "Prone", source: "XPHB", entries: [])],
+            diseases: [],
+            statuses: [],
+        )
+        let collection = ContentCollection(\ConditionsAndDiseases.conditions)
+        let content = try #require(collection.content(of: conditions).first)
+        let data = try JSONEncoder().encode(content)
+
+        let decoded: any DecodableContent = try JSONDecoder().decode(collection.type, from: data)
+        #expect(decoded as? Condition.Rules == conditions.conditions.first)
     }
 
     @Test
