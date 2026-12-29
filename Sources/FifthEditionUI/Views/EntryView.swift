@@ -32,7 +32,24 @@ import SwiftUI
 /// The pictures of images are displayed by the view set by ``SwiftUICore/View/entryImage(content:)``, without which
 /// only their titles and credits are. The content of statblocks that refer to it is displayed by the
 /// view set by ``SwiftUICore/View/entryStatblock(content:)``, without which their names are.
+///
+/// The features and feats that entries refer to are displayed by the views set by
+/// ``SwiftUICore/View/entryClassFeature(content:)``, ``SwiftUICore/View/entryFeat(content:)``,
+/// ``SwiftUICore/View/entryOptionalFeature(content:)``, and ``SwiftUICore/View/entrySubclassFeature(content:)``,
+/// without which their names are.
 public struct EntryView: View {
+    /// Provider of the view displaying class features.
+    @Environment(\.entryClassFeature) private var entryClassFeature
+
+    /// Provider of the view displaying feats.
+    @Environment(\.entryFeat) private var entryFeat
+
+    /// Provider of the view displaying optional features.
+    @Environment(\.entryOptionalFeature) private var entryOptionalFeature
+
+    /// Provider of the view displaying subclass features.
+    @Environment(\.entrySubclassFeature) private var entrySubclassFeature
+
     /// Locale to format text in.
     @Environment(\.locale) private var locale
 
@@ -136,13 +153,29 @@ public struct EntryView: View {
             case let .wrapper(wrapper):
                 EntryView((wrapper.wrapped.map { [$0] } ?? []) + wrapper.wrappeds)
             case let .refClassFeature(feature):
-                EntryReference(feature.displayName, reference: feature.reference)
+                if let entryClassFeature {
+                    entryClassFeature(feature)
+                } else {
+                    EntryReference(feature.displayName, reference: feature.reference)
+                }
             case let .refFeat(feat):
-                EntryReference(feat.displayName, reference: feat.reference)
+                if let entryFeat {
+                    entryFeat(feat)
+                } else {
+                    EntryReference(feat.displayName, reference: feat.reference)
+                }
             case let .refOptionalFeature(feature):
-                EntryReference(feature.displayName, reference: feature.reference)
+                if let entryOptionalFeature {
+                    entryOptionalFeature(feature)
+                } else {
+                    EntryReference(feature.displayName, reference: feature.reference)
+                }
             case let .refSubclassFeature(feature):
-                EntryReference(feature.displayName, reference: feature.reference)
+                if let entrySubclassFeature {
+                    entrySubclassFeature(feature)
+                } else {
+                    EntryReference(feature.displayName, reference: feature.reference)
+                }
             case .hr:
                 Divider()
                     .background(.tint)
