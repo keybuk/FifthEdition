@@ -135,6 +135,14 @@ public struct EntryView: View {
                 EntryBlock(block, depth: .inline)
             case let .wrapper(wrapper):
                 EntryView((wrapper.wrapped.map { [$0] } ?? []) + wrapper.wrappeds)
+            case let .refClassFeature(feature):
+                EntryReference(feature.displayName, reference: feature.reference)
+            case let .refFeat(feat):
+                EntryReference(feat.displayName, reference: feat.reference)
+            case let .refOptionalFeature(feature):
+                EntryReference(feature.displayName, reference: feature.reference)
+            case let .refSubclassFeature(feature):
+                EntryReference(feature.displayName, reference: feature.reference)
             case .hr:
                 Divider()
                     .background(.tint)
