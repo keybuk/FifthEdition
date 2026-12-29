@@ -5,10 +5,13 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
 struct ThreatRatingFormatStyleTests {
+    static let locale = Locale(identifier: "en_US")
+
     @Test
     func `Rating`() {
         let formatted = ThreatRating(.deadly, levels: 5...10).formatted(.threatRating(danger: "Trap"))
@@ -43,7 +46,7 @@ struct ThreatRatingFormatStyleTests {
     @Test
     func `Ratings`() {
         let formatted = [ThreatRating(.nuisance, levels: 5...10), ThreatRating(.deadly, levels: 1...4)]
-            .formatted(.threatRatings(memberStyle: .threatRating(danger: "Trap")))
+            .formatted(.threatRatings(memberStyle: .threatRating(danger: "Trap")).locale(Self.locale))
         #expect(formatted == "Deadly Trap (Levels 1–4) or Nuisance Trap (Levels 5–10)")
     }
 }

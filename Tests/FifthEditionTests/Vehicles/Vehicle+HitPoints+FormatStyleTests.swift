@@ -24,7 +24,8 @@ struct VehicleHitPointsFormatStyleTests {
 
     @Test
     func `Hit points with thresholds`() {
-        let formatted = Vehicle.HitPoints(200, damageThreshold: 10, mishapThreshold: 20).formatted()
+        let formatted = Vehicle.HitPoints(200, damageThreshold: 10, mishapThreshold: 20)
+            .formatted(.vehicleHitPoints().locale(Locale(identifier: "en_US")))
         #expect(formatted == "200 (damage threshold 10, mishap threshold 20)")
     }
 

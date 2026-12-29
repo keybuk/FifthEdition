@@ -30,7 +30,8 @@ struct VehiclePaceFormatStyleTests {
 
     @Test
     func `Paces`() {
-        let formatted = ([.swim: 3, .fly: 4] as [Movement: Vehicle.Pace]).formatted(.vehiclePaces(case: .lowercased))
+        let formatted = ([.swim: 3, .fly: 4] as [Movement: Vehicle.Pace])
+            .formatted(.vehiclePaces(case: .lowercased).locale(Locale(identifier: "en_US")))
         #expect(formatted == "fly 4 mph, swim 3 mph")
     }
 }
