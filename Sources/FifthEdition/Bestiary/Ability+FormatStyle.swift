@@ -152,6 +152,122 @@ public extension FormatStyle where Self == Ability.FormatStyle {
     }
 }
 
+public extension Ability {
+    /// Converts between collections of ``Ability`` values and their textual representations.
+    ///
+    /// The abilities are listed in the order that stat blocks print them.
+    ///
+    /// For example:
+    /// ```swift
+    /// let savingThrows: Set<Ability> = [.wisdom, .intelligence]
+    ///
+    /// savingThrows
+    ///     .formatted(.abilities(width: .standard))
+    /// // "Intelligence and Wisdom"
+    ///
+    /// savingThrows
+    ///     .formatted(.abilities(width: .narrow))
+    /// // "Intelligence, Wisdom"
+    /// ```
+    struct ListFormatStyle<Base: Collection>: Foundation.FormatStyle, Sendable where Base.Element == Ability {
+        /// The type of the list.
+        public typealias ListType = AttributedListFormatStyle<Ability.FormatStyle.Attributed, [Ability]>.ListType
+
+        /// The size of the list.
+        public typealias Width = AttributedListFormatStyle<Ability.FormatStyle.Attributed, [Ability]>.Width
+
+        /// Format style to use for values.
+        public private(set) var memberStyle: Ability.FormatStyle
+
+        /// The type of the list.
+        public var listType: ListType
+
+        /// The size of the list.
+        public var width: Width
+
+        /// The locale of the format style.
+        public var locale: Locale
+
+        /// Creates a format style.
+        ///
+        /// - Parameters:
+        ///   - memberStyle: Format style to use for values.
+        ///   - type: The type of the list.
+        ///   - width: The size of the list.
+        ///   - locale: The locale of the format style.
+        public init(
+            memberStyle: Ability.FormatStyle = Ability.FormatStyle(),
+            type: ListType = .and,
+            width: Width = .standard,
+            locale: Locale = .autoupdatingCurrent,
+        ) {
+            self.memberStyle = memberStyle
+            listType = type
+            self.width = width
+            self.locale = locale
+        }
+
+        /// Modifies the format style to use the specified locale.
+        public func locale(_ locale: Locale) -> Self {
+            var new = self
+            new.locale = locale
+            return new
+        }
+    }
+}
+
+public extension Ability.ListFormatStyle {
+    /// Converts between collections of ``Ability`` values and their attributed textual representations.
+    struct Attributed: Foundation.FormatStyle, Sendable {
+        /// Format style to use.
+        public private(set) var style: Ability.ListFormatStyle<Base>
+
+        /// Formats a value, using this style.
+        public func format(_ value: Base) -> AttributedString {
+            value
+                .sorted()
+                .formatted(
+                    .list(memberStyle: style.memberStyle.attributed, type: style.listType, width: style.width)
+                        .locale(style.locale),
+                )
+        }
+
+        /// Modifies the format style to use the specified locale.
+        public func locale(_ locale: Locale) -> Self {
+            var new = self
+            new.style = style.locale(locale)
+            return new
+        }
+    }
+
+    /// Returns an equivalent attributed format style.
+    var attributed: Attributed {
+        Attributed(style: self)
+    }
+
+    /// Formats a value, using this style.
+    func format(_ value: Base) -> String {
+        String(attributed.format(value).characters)
+    }
+}
+
+public extension FormatStyle {
+    /// Returns a format style to format collections of abilities.
+    ///
+    /// - Parameters:
+    ///   - memberStyle: Format style to use for values.
+    ///   - type: The type of the list.
+    ///   - width: The size of the list.
+    /// - Returns: Format style.
+    static func abilities<Base>(
+        memberStyle: Ability.FormatStyle = Ability.FormatStyle(),
+        type: Self.ListType = .and,
+        width: Self.Width = .standard,
+    ) -> Self where Self == Ability.ListFormatStyle<Base> {
+        Self(memberStyle: memberStyle, type: type, width: width)
+    }
+}
+
 public extension AbilityModifier {
     /// Converts between ``AbilityModifier`` values and their textual representations.
     struct FormatStyle: Foundation.FormatStyle, Sendable {
