@@ -24,6 +24,16 @@ extension CharacterClass: Codable {
         case savingThrows = "proficiency"
         case tableGroups = "classTableGroups"
         case primaryAbility
+        case casterProgression
+        case spellcastingAbility
+        case cantripsKnown = "cantripProgression"
+        case preparedSpellsFormula = "preparedSpells"
+        case preparedSpells = "preparedSpellsProgression"
+        case preparedSpellsChange
+        case spellsKnown = "spellsKnownProgression"
+        case fixedSpellsKnown = "spellsKnownProgressionFixed"
+        case canFixedSpellsBeLowerLevel = "spellsKnownProgressionFixedAllowLowerLevel"
+        case fixedSpellsKnownByLevel = "spellsKnownProgressionFixedByLevel"
         case features = "classFeatures"
         case subclassTitle
         case page
@@ -91,6 +101,7 @@ extension CharacterClass: Codable {
         // [{"dex": true, "wis": true}] for both, or [{"str": true}, {"dex": true}] for either.
         let primaryAbility = try container.decodeIfPresent([[Ability: Bool]].self, forKey: .primaryAbility) ?? []
         self.primaryAbility = primaryAbility.map { abilities in Set(abilities.filter(\.value).keys) }
+        spellcasting = try decoder.decodeValue(Spellcasting.self, unless: Spellcasting())
         features = try container.decodeIfPresent([Feature].self, forKey: .features) ?? []
         subclassTitle = try container.decodeIfPresent(String.self, forKey: .subclassTitle)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
@@ -134,6 +145,7 @@ extension CharacterClass: Codable {
             }
             try container.encode(primaryAbility, forKey: .primaryAbility)
         }
+        try spellcasting?.encode(to: encoder)
         try container.encodeIfPresent(!features.isEmpty ? features : nil, forKey: .features)
         try container.encodeIfPresent(subclassTitle, forKey: .subclassTitle)
         try container.encodeIfPresent(page, forKey: .page)

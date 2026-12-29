@@ -17,6 +17,16 @@ extension Subclass: Codable {
         case hasReprint = "isReprinted"
         case reprintedAs
         case page
+        case casterProgression
+        case spellcastingAbility
+        case cantripsKnown = "cantripProgression"
+        case preparedSpellsFormula = "preparedSpells"
+        case preparedSpells = "preparedSpellsProgression"
+        case preparedSpellsChange
+        case spellsKnown = "spellsKnownProgression"
+        case fixedSpellsKnown = "spellsKnownProgressionFixed"
+        case canFixedSpellsBeLowerLevel = "spellsKnownProgressionFixedAllowLowerLevel"
+        case fixedSpellsKnownByLevel = "spellsKnownProgressionFixedByLevel"
         case features = "subclassFeatures"
         case tableGroups = "subclassTableGroups"
         case otherSources
@@ -44,6 +54,10 @@ extension Subclass: Codable {
         hasReprint = try container.decodeIfPresent(Bool.self, forKey: .hasReprint) ?? false
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         page = try container.decodeIfPresent(Page.self, forKey: .page)
+        spellcasting = try decoder.decodeValue(
+            CharacterClass.Spellcasting.self,
+            unless: CharacterClass.Spellcasting(),
+        )
         features = try container.decodeIfPresent([SubclassFeature.Identifier].self, forKey: .features) ?? []
         tableGroups = try container.decodeIfPresent([ClassTableGroup].self, forKey: .tableGroups) ?? []
         otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
@@ -68,6 +82,7 @@ extension Subclass: Codable {
         try container.encodeIfPresent(hasReprint ? true : nil, forKey: .hasReprint)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try container.encodeIfPresent(page, forKey: .page)
+        try spellcasting?.encode(to: encoder)
         try container.encodeIfPresent(!features.isEmpty ? features : nil, forKey: .features)
         try container.encodeIfPresent(!tableGroups.isEmpty ? tableGroups : nil, forKey: .tableGroups)
         try container.encodeIfPresent(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)

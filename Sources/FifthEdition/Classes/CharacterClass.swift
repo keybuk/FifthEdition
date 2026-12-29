@@ -74,6 +74,9 @@ public struct CharacterClass: Equatable, Hashable, Sendable {
     /// Saving throws that the class gives proficiency in.
     public var savingThrows: Set<Ability> = []
 
+    /// How the class casts spells, or `nil` when it doesn't.
+    public var spellcasting: Spellcasting?
+
     /// Groups of classes that this one is in.
     public var classGroups: Set<Prerequisite.ClassGroup> = []
 
