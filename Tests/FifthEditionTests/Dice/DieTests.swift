@@ -76,6 +76,16 @@ struct DieFormatStyleTests {
         #expect(String(attributed.characters) == formatted)
         #expect(attributed.die == die)
     }
+
+    @Test
+    func `die(case:) formats die name in uppercase`() {
+        let formatted = Die.d8.formatted(.die(case: .uppercased).locale(Self.locale))
+        #expect(formatted == "D8")
+
+        let attributed = Die.d8.formatted(.die(case: .uppercased).attributed.locale(Self.locale))
+        #expect(String(attributed.characters) == formatted)
+        #expect(attributed.die == .d8)
+    }
 }
 
 struct DieInitTests {

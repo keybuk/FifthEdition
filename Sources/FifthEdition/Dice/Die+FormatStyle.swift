@@ -10,13 +10,39 @@ import Foundation
 public extension Die {
     /// Converts between ``Die`` values and their textual representations.
     struct FormatStyle: Foundation.FormatStyle, Sendable {
+        /// How to capitalize the formatted value.
+        ///
+        /// For example:
+        /// ```swift
+        /// Die.d8
+        ///     .formatted(.die(case: .uppercased))
+        /// // "D8"
+        ///
+        /// Die.d8
+        ///     .formatted(.die(case: .lowercased))
+        /// // "d8"
+        /// ```
+        public enum Case: String, CaseIterable, Codable, Sendable {
+            /// Use uppercase, as for the hit point die of a class in 2024 books.
+            case uppercased
+
+            /// Use lowercase, as in dice notation, and throughout 2014 books.
+            case lowercased
+        }
+
+        /// How to capitalize the formatted value.
+        public var `case`: Case
+
         /// The locale of the format style.
         public var locale: Locale
 
         /// Creates a format style.
         ///
-        /// - Parameter locale: The locale of the format style.
-        public init(locale: Locale = .autoupdatingCurrent) {
+        /// - Parameters:
+        ///   - case: How to capitalize the formatted value.
+        ///   - locale: The locale of the format style.
+        public init(case: Case = .lowercased, locale: Locale = .autoupdatingCurrent) {
+            self.case = `case`
             self.locale = locale
         }
 
@@ -57,11 +83,20 @@ public extension Die.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Die) -> AttributedString {
-            var attributed = AttributedString(
-                localized: "d\(value.sides, format: .number.attributed)",
-                bundle: .module,
-                locale: style.locale,
-            )
+            var attributed = switch style.case {
+            case .uppercased:
+                AttributedString(
+                    localized: "D\(value.sides, format: .number.attributed)",
+                    bundle: .module,
+                    locale: style.locale,
+                )
+            case .lowercased:
+                AttributedString(
+                    localized: "d\(value.sides, format: .number.attributed)",
+                    bundle: .module,
+                    locale: style.locale,
+                )
+            }
             attributed.die = value
             return attributed
         }
@@ -79,5 +114,13 @@ public extension FormatStyle where Self == Die.FormatStyle {
     /// Returns a format style to format a die.
     static var die: Self {
         Self()
+    }
+
+    /// Returns a format style to format a die.
+    ///
+    /// - Parameter case: How to capitalize the formatted value.
+    /// - Returns: Format style.
+    static func die(case: Self.Case) -> Self {
+        Self(case: `case`)
     }
 }
