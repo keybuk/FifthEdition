@@ -83,12 +83,21 @@ struct CharacterClassCodableTests {
                         "one type of {@item artisan's tools|PHB}"
                     ]
                 },
+                "requirements": {
+                    "wis": 15
+                },
                 "primaryAbility": [
                     {
                         "dex": true,
                         "wis": true
                     }
                 ],
+                "multiclassing": {
+                    "requirements": {
+                        "dex": 13,
+                        "wis": 13
+                    }
+                },
                 "classFeatures": [
                     "Unarmored Defense|Monk||1",
                     {
@@ -124,6 +133,8 @@ struct CharacterClassCodableTests {
                 hitDie: .d8,
                 savingThrows: [.strength, .dexterity],
                 startingProficiencies: .init(tools: ["one type of {@item artisan's tools|PHB}"]),
+                requirements: .init(abilities: [.wisdom: 15]),
+                multiclassing: .init(requirements: .init(abilities: [.dexterity: 13, .wisdom: 13])),
                 classGroups: [.warrior],
                 isSidekick: true,
                 isHero: true,

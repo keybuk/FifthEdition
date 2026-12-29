@@ -77,6 +77,12 @@ public struct CharacterClass: Equatable, Hashable, Sendable {
     /// Proficiencies that the class gives to a new character.
     public var startingProficiencies: StartingProficiencies?
 
+    /// Requirements that a character must meet to take the class at all, or `nil` when there are none.
+    public var requirements: Requirements?
+
+    /// Rules for gaining the class in addition to another, or `nil` when a character can't.
+    public var multiclassing: Multiclassing?
+
     /// How the class casts spells, or `nil` when it doesn't.
     public var spellcasting: Spellcasting?
 

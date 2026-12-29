@@ -24,7 +24,9 @@ extension CharacterClass: Codable {
         case savingThrows = "proficiency"
         case tableGroups = "classTableGroups"
         case startingProficiencies
+        case requirements
         case primaryAbility
+        case multiclassing
         case casterProgression
         case spellcastingAbility
         case cantripsKnown = "cantripProgression"
@@ -102,10 +104,12 @@ extension CharacterClass: Codable {
             StartingProficiencies.self,
             forKey: .startingProficiencies,
         )
+        requirements = try container.decodeIfPresent(Requirements.self, forKey: .requirements)
 
         // [{"dex": true, "wis": true}] for both, or [{"str": true}, {"dex": true}] for either.
         let primaryAbility = try container.decodeIfPresent([[Ability: Bool]].self, forKey: .primaryAbility) ?? []
         self.primaryAbility = primaryAbility.map { abilities in Set(abilities.filter(\.value).keys) }
+        multiclassing = try container.decodeIfPresent(Multiclassing.self, forKey: .multiclassing)
         spellcasting = try decoder.decodeValue(Spellcasting.self, unless: Spellcasting())
         features = try container.decodeIfPresent([Feature].self, forKey: .features) ?? []
         subclassTitle = try container.decodeIfPresent(String.self, forKey: .subclassTitle)
@@ -145,12 +149,14 @@ extension CharacterClass: Codable {
         )
         try container.encodeIfPresent(!tableGroups.isEmpty ? tableGroups : nil, forKey: .tableGroups)
         try container.encodeIfPresent(startingProficiencies, forKey: .startingProficiencies)
+        try container.encodeIfPresent(requirements, forKey: .requirements)
         if !primaryAbility.isEmpty {
             let primaryAbility = primaryAbility.map { abilities in
                 Dictionary(uniqueKeysWithValues: abilities.map { ($0, true) })
             }
             try container.encode(primaryAbility, forKey: .primaryAbility)
         }
+        try container.encodeIfPresent(multiclassing, forKey: .multiclassing)
         try spellcasting?.encode(to: encoder)
         try container.encodeIfPresent(!features.isEmpty ? features : nil, forKey: .features)
         try container.encodeIfPresent(subclassTitle, forKey: .subclassTitle)
