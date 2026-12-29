@@ -13,6 +13,16 @@ import SwiftUI
 /// A ``CharacterClassStats`` view displays the part of a class before its features: the abilities that matter to it,
 /// its hit points and proficiencies, the equipment it starts with, and the rules for gaining it in addition to another.
 ///
+/// Together with ``CharacterClassTable`` and ``CharacterClassEntries`` it makes a complete class:
+/// ```swift
+/// VStack(alignment: .leading) {
+///     CharacterClassStats(characterClass: characterClass)
+///     CharacterClassTable(characterClass: characterClass, features: features)
+///     CharacterClassEntries(characterClass: characterClass, features: features)
+/// }
+/// .tint(.statBlock)
+/// ```
+///
 /// The class is displayed in the format of the books of its edition, by ``ModernCharacterClassStats`` or
 /// ``LegacyCharacterClassStats``.
 ///
