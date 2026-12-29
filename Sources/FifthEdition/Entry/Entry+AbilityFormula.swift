@@ -47,6 +47,14 @@ public extension Entry.AbilityFormula {
     /// Ability that a formula may use.
     ///
     /// Homebrew may describe the ability in its own words, such as "Leadership".
+    ///
+    /// ## Formatting
+    /// Format as a string with ``FormatStyle``, or as an attributed string with ``FormatStyle/Attributed``.
+    /// ```swift
+    /// Entry.AbilityFormula.Attribute.charisma
+    ///     .formatted(.formulaAttribute())
+    /// // "Charisma"
+    /// ```
     @RawRepresentableOptions
     struct Attribute: CaseIterable, Codable, Equatable, Hashable, Sendable {
         /// Strength.
@@ -69,5 +77,12 @@ public extension Entry.AbilityFormula {
 
         /// Spellcasting ability of whoever uses the formula.
         public static var spellcasting: Self
+    }
+}
+
+public extension Entry.AbilityFormula.Attribute {
+    /// Ability that the attribute is, or `nil` when it is the spellcasting ability or in homebrew's own words.
+    var ability: Ability? {
+        Ability(abbreviation: rawValue)
     }
 }
