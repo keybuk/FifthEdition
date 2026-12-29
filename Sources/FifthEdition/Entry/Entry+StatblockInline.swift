@@ -149,7 +149,7 @@ public extension Entry {
         /// Content that the statblock's is a copy of, or `nil` when it isn't a copy.
         ///
         /// The parent isn't available when an entry is decoded, so the content of a copy has only the properties that
-        /// it states for itself. This isn't encoded.
+        /// it states for itself.
         public var copyOf: UID?
 
         /// Sources the statblock depends on.

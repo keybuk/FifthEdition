@@ -28,6 +28,31 @@ struct BackgroundCodableTests {
     }
 
     @Test
+    func `Background that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Veteran",
+                "source": "HB",
+                "entries": [
+                    "You served in an army."
+                ],
+                "_copyOf": {
+                    "name": "Soldier",
+                    "source": "PHB"
+                }
+            }
+            """,
+            value: Background(
+                name: "Veteran",
+                source: "HB",
+                copyOf: "Soldier|PHB",
+                entries: ["You served in an army."],
+            ),
+        )
+    }
+
+    @Test
     func `Legacy background`() throws {
         try testCodable(
             json: """

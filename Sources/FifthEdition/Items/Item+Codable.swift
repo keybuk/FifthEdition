@@ -150,6 +150,9 @@ extension Item: Codable {
         case basicRules
         case basicRules2024
         case copy = "_copy"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case copyOf = "_copyOf"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -296,12 +299,14 @@ extension Item: Codable {
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
+        copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try encodeProperties(to: encoder)
+        try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
     }
 
     /// Encodes everything but the name of the item.

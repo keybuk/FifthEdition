@@ -53,6 +53,54 @@ struct SpellCodableTests {
     }
 
     @Test
+    func `Spell that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Base Splash",
+                "source": "HB",
+                "level": 0,
+                "school": "V",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [],
+                "_copyOf": {
+                    "name": "Acid Splash",
+                    "source": "XPHB"
+                }
+            }
+            """,
+            value: Spell(
+                name: "Base Splash",
+                source: "HB",
+                copyOf: "Acid Splash|XPHB",
+                level: 0,
+                school: .evocation,
+                castingTime: [ActivationTime(.action, number: 1)],
+                range: EffectRange(.point, distance: .feet(60)),
+                duration: [EffectDuration(.instant)],
+                entries: [],
+            ),
+        )
+    }
+
+    @Test
     func `Typical spell`() throws {
         try testCodable(
             json: """

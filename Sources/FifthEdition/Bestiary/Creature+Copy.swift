@@ -140,7 +140,7 @@ extension Creature {
     mutating func inherit(_ key: CodingKeys, from base: Creature) {
         switch key {
         // Identity is always stated by the copy.
-        case .name, .source, .copy:
+        case .name, .source, .copy, .copyOf:
             break
         case .shortNameForm: shortNameForm = base.shortNameForm
         case .alias: alias = base.alias

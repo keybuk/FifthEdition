@@ -41,6 +41,26 @@ struct SpeciesCodableTests {
     }
 
     @Test
+    func `Species that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "HB",
+                "entries": [
+                    "You are small."
+                ],
+                "_copyOf": {
+                    "name": "Goblin",
+                    "source": "MPMM"
+                }
+            }
+            """,
+            value: Species(name: "Gremlin", source: "HB", copyOf: "Goblin|MPMM", entries: ["You are small."]),
+        )
+    }
+
+    @Test
     func `Legacy species`() throws {
         try testCodable(
             json: """

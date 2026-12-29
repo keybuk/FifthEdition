@@ -261,6 +261,30 @@ struct EntryStatblockInlineCodableTests {
     }
 
     @Test
+    func `Inline statblock entry of a copy that was encoded`() throws {
+        try testCodable(
+            json: """
+            {
+                "type": "statblockInline",
+                "statblockType": "monster",
+                "statblockData": {
+                    "name": "Goblin Cook",
+                    "source": "HB"
+                },
+                "_copyOf": {
+                    "name": "Goblin",
+                    "source": "MM"
+                }
+            }
+            """,
+            value: Entry.statblockInline(.init(
+                .creature(Creature(name: "Goblin Cook", source: "HB")),
+                copyOf: "Goblin|MM",
+            )),
+        )
+    }
+
+    @Test
     func `Unknown inline statblock is not decoded`() {
         let json = """
         {

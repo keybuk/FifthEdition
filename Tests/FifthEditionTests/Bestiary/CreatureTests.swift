@@ -33,6 +33,33 @@ struct CreatureCodableTests {
     }
 
     @Test
+    func `Creature that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin Cook",
+                "source": "HB",
+                "size": [
+                    "S"
+                ],
+                "type": "monstrosity",
+                "_copyOf": {
+                    "name": "Gremlin",
+                    "source": "XMM"
+                }
+            }
+            """,
+            value: Creature(
+                name: "Gremlin Cook",
+                source: "HB",
+                copyOf: "Gremlin|XMM",
+                size: [.small],
+                type: [.monstrosity],
+            ),
+        )
+    }
+
+    @Test
     func `Creature with typical fields`() throws {
         try testCodable(
             json: """

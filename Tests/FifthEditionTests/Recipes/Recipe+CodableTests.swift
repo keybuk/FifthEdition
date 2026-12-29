@@ -35,6 +35,35 @@ struct RecipeCodableTests {
     }
 
     @Test
+    func `Recipe that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Steel Rations",
+                "source": "HB",
+                "ingredients": [
+                    "Hardtack"
+                ],
+                "instructions": [
+                    "Chew harder."
+                ],
+                "_copyOf": {
+                    "name": "Iron Rations",
+                    "source": "HF"
+                }
+            }
+            """,
+            value: Recipe(
+                name: "Steel Rations",
+                source: "HB",
+                copyOf: "Iron Rations|HF",
+                ingredients: ["Hardtack"],
+                instructions: ["Chew harder."],
+            ),
+        )
+    }
+
+    @Test
     func `Recipe with all properties`() throws {
         try testCodable(
             json: """

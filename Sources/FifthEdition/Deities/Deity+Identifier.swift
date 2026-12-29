@@ -23,7 +23,7 @@ public extension Deity {
     /// Deity.Identifier(string: "Tyr")            // Tyr of the Forgotten Realms, from PHB
     /// ```
     @MemberwiseInit(.public)
-    struct Identifier: Decodable, Sendable {
+    struct Identifier: Codable, Sendable {
         /// Name of the deity.
         @Init(label: "_")
         public var name: String

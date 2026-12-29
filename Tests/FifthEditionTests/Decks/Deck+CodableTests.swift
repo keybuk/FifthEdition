@@ -27,6 +27,31 @@ struct DeckCodableTests {
     }
 
     @Test
+    func `Deck that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Stacked Deck",
+                "source": "HB",
+                "cards": [
+                    "Abjurer|Tarokka Deck|CoS"
+                ],
+                "_copyOf": {
+                    "name": "Tarokka Deck",
+                    "source": "CoS"
+                }
+            }
+            """,
+            value: Deck(
+                name: "Stacked Deck",
+                source: "HB",
+                copyOf: "Tarokka Deck|CoS",
+                cards: ["Abjurer|Tarokka Deck|CoS"],
+            ),
+        )
+    }
+
+    @Test
     func `Deck with all properties`() throws {
         try testCodable(
             json: """

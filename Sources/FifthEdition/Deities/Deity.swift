@@ -71,8 +71,8 @@ public struct Deity: Equatable, Hashable, Sendable {
 
     /// Deity that this is a copy of.
     ///
-    /// Set when the deity is decoded as a ``Copy`` of its parent. It isn't encoded, because every property that was
-    /// taken from the parent is.
+    /// Set when the deity is decoded as a ``Copy`` of its parent. It is encoded along with every property that was
+    /// taken from the parent.
     public var copyOf: Identifier?
 
     /// Deity that this one adds to, with more about it from another source.

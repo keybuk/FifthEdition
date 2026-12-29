@@ -111,6 +111,30 @@ struct MagicVariantCodableTests {
     }
 
     @Test
+    func `Magic variant that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Weapon of Doom",
+                "requires": [],
+                "inherits": {
+                    "source": "HB"
+                },
+                "_copyOf": {
+                    "name": "Weapon of Warning",
+                    "source": "DMG"
+                }
+            }
+            """,
+            value: MagicVariant(
+                copyOf: "Weapon of Warning|DMG",
+                requirements: [],
+                inherited: Item(name: "Weapon of Doom", source: "HB"),
+            ),
+        )
+    }
+
+    @Test
     func `Magic variant with few properties`() throws {
         try testCodable(
             json: """

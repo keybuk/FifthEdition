@@ -24,6 +24,24 @@ struct PsionicCodableTests {
     }
 
     @Test
+    func `Psionic that is a copy`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Lighthouse",
+                "source": "HB",
+                "type": "T",
+                "_copyOf": {
+                    "name": "Beacon",
+                    "source": "UATheMysticClass"
+                }
+            }
+            """,
+            value: Psionic(name: "Lighthouse", source: "HB", copyOf: "Beacon|UATheMysticClass", type: .talent),
+        )
+    }
+
+    @Test
     func `Psionic with all properties`() throws {
         try testCodable(
             json: """

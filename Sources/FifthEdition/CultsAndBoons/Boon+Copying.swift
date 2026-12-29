@@ -37,7 +37,7 @@ extension Boon: CopyDecodable {
     ///   - parent: Content that the copy starts from.
     mutating func inherit(_ key: CodingKeys, from parent: Self) {
         switch key {
-        case .name, .source, .copy: break
+        case .name, .source, .copy, .copyOf: break
         case .page: page = parent.page
         case .otherSources: otherSources = parent.otherSources
         case .referenceSources: referenceSources = parent.referenceSources

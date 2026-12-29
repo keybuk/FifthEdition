@@ -121,6 +121,7 @@ extension Entry: Codable {
         // StatblockInline.
         case statblockType
         case statblockData
+        case copyOf = "_copyOf"
         case dependencies
         case collapsed
 
