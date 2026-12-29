@@ -67,6 +67,9 @@ public struct Subclass: Equatable, Hashable, Sendable {
     /// Class that the subclass belongs to.
     public var characterClass: UID
 
+    /// How the subclass casts spells, or `nil` when it doesn't give its characters spells of their own.
+    public var spellcasting: CharacterClass.Spellcasting?
+
     // MARK: Entry
 
     /// Features that the subclass gives, in the order they are printed.
