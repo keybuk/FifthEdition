@@ -27,12 +27,7 @@ extension HitPoints: Codable {
         } else {
             let formula = try container.decode(String.self, forKey: .formula)
             let average = try container.decode(Int.self, forKey: .average)
-
-            if let notation = Dice(string: formula) {
-                self = .hp(notation, given: average != notation.average ? average : nil, isTemporary: isTemporary)
-            } else {
-                self = .other(average, formula: formula, isTemporary: isTemporary)
-            }
+            self.init(average: average, formula: formula, isTemporary: isTemporary)
         }
     }
 

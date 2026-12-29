@@ -42,9 +42,10 @@ extension Creature: Changeable {
         for hitPointsChange in change.hitPoints {
             switch (hitPointsChange, creature.hitPoints) {
             case let (.multiplyAverage(scalar, roundingDown), .hp(dice, given, isTemporary)?):
-                let average = Double(given ?? dice.average) * scalar
+                let scaled = Double(given ?? dice.average) * scalar
+                let average = Int(scaled.rounded(roundingDown ? .down : .toNearestOrAwayFromZero))
                 creature.hitPoints = .hp(dice,
-                                         given: Int(average.rounded(roundingDown ? .down : .toNearestOrAwayFromZero)),
+                                         given: average != dice.average ? average : nil,
                                          isTemporary: isTemporary)
             case let (.multiplyAverage(scalar, roundingDown), .other(average, formula, isTemporary)?):
                 let average = Double(average) * scalar
@@ -57,11 +58,13 @@ extension Creature: Changeable {
             case (.removeAll, _):
                 creature.hitPoints = nil
             case let (.wrapFormula(prefix, suffix), .hp(dice, given, isTemporary)?):
-                creature.hitPoints = .other(given ?? dice.average,
-                                            formula: prefix + dice.string + suffix,
-                                            isTemporary: isTemporary)
+                creature.hitPoints = HitPoints(average: given ?? dice.average,
+                                               formula: prefix + dice.string + suffix,
+                                               isTemporary: isTemporary)
             case let (.wrapFormula(prefix, suffix), .other(average, formula, isTemporary)?):
-                creature.hitPoints = .other(average, formula: prefix + formula + suffix, isTemporary: isTemporary)
+                creature.hitPoints = HitPoints(average: average,
+                                               formula: prefix + formula + suffix,
+                                               isTemporary: isTemporary)
             case (.multiplyAverage, .special?), (.multiplyAverage, nil),
                  (.wrapFormula, .fixed?), (.wrapFormula, .special?), (.wrapFormula, nil):
                 // Special hit points have no average or formula to change, as in 5etools; fixed ones have no formula.

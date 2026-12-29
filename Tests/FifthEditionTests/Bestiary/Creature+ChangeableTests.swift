@@ -110,8 +110,29 @@ struct CreatureChangeableTests {
             .multiplyAverage(by: 0.5, roundingDown: true),
             .wrapFormula(prefix: "floor((", suffix: ") ÷ 2)"),
         ]))
-        #expect(changed.hitPoints == .other(3, formula: "floor((2d6) ÷ 2)"))
+        #expect(changed.hitPoints == .hp(.function(.floor, (2 * .d6) / 2)))
         #expect(try creature.applying(Creature.Change(hitPoints: [.removeAll])).hitPoints == nil)
+    }
+
+    @Test
+    func `applying(_:) changes the hit points in either order`() throws {
+        var creature = Self.goblin
+        creature.hitPoints = .hp(2 * .d6)
+        let changed = try creature.applying(Creature.Change(hitPoints: [
+            .wrapFormula(prefix: "floor((", suffix: ") ÷ 2)"),
+            .multiplyAverage(by: 0.5, roundingDown: true),
+        ]))
+        #expect(changed.hitPoints == .hp(.function(.floor, (2 * .d6) / 2)))
+    }
+
+    @Test
+    func `applying(_:) keeps a wrapped formula that isn't dice as text`() throws {
+        var creature = Self.goblin
+        creature.hitPoints = .hp(2 * .d6)
+        let changed = try creature.applying(Creature.Change(hitPoints: [
+            .wrapFormula(prefix: "half of ", suffix: ""),
+        ]))
+        #expect(changed.hitPoints == .other(7, formula: "half of 2d6"))
     }
 
     @Test
