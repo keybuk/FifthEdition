@@ -97,6 +97,9 @@ public struct CharacterClass: Equatable, Hashable, Sendable {
     /// Features that the class gives, in the order they are printed.
     public var features: [Feature] = []
 
+    /// Columns of the class's table, besides those that every class has.
+    public var tableGroups: [ClassTableGroup] = []
+
     // MARK: Media
 
     /// Whether there is lore about the class.
