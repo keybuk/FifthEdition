@@ -377,6 +377,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   `entity` when it differs from the type's (`.init(\.groups, entity: .itemGroup)`). Add new containers to
   `DataTests.containers`. `SpellSources` and `Homebrew` don't conform. One whose content may be a copy also conforms to
   `CopyableContentContainer`; add it to `DataTests.copyableContainers`, unless it needs templates.
+  `Books` and `Adventures`, which have the text of each in a file of its own, also conform to
+  `PublishedCorpusContainer`.
 - References to other content by `name|source` decode to the shared `UID` struct, not a string.
 - `Set` over `Array` when the order can be recomputed: make the element `Comparable` in print order and sort when
   encoding or formatting. Keep arrays where the author's order carries meaning (`[Entry]`, file containers, prose
