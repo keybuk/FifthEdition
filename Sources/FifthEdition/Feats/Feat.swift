@@ -72,8 +72,7 @@ public struct Feat: Equatable, Hashable, Sendable {
 
     /// Feat that this is a version of.
     ///
-    /// Set on each of the ``versions`` that ``Feats`` decodes. It isn't encoded: a version encodes complete, as a feat
-    /// of its own.
+    /// Set on each of the ``versions`` that ``Feats`` decodes. A version is complete, as a feat of its own.
     public var versionOf: UID?
 
     // MARK: Stats

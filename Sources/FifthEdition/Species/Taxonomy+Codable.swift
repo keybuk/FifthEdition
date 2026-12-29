@@ -45,7 +45,9 @@ extension Taxonomy: CopyDecodableContainer {
 
         // A version of a subspecies changes the traits of its species as well as its own, so it starts from both.
         let speciesByUID = species.reduce(into: configuration?.species.parents ?? [:]) { $0[$1.uid] = $1 }
-        for (subspecies, decoder) in copies.elements where !subspecies.versions.isEmpty {
+        for (subspecies, decoder) in copies.elements {
+            // A subspecies that FifthEdition encoded has its versions beside it already.
+            guard try !VersionElement.elements(from: decoder).isEmpty else { continue }
             guard let species = speciesByUID[subspecies.species] else {
                 unresolved.parents[.species, default: []].insert(subspecies.species)
                 continue

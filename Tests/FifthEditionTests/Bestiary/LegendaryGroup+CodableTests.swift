@@ -40,6 +40,54 @@ struct LegendaryGroupCodableTests {
     }
 
     @Test
+    func `Legendary group with versions`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Lich",
+                "source": "MM",
+                "_versionUIDs": [
+                    {
+                        "name": "Lich (Elder)",
+                        "source": "MM"
+                    },
+                    {
+                        "name": "Lich (Shadow)",
+                        "source": "MM"
+                    }
+                ]
+            }
+            """,
+            value: LegendaryGroup(
+                "Lich",
+                source: "MM",
+                versions: ["Lich (Elder)|MM", "Lich (Shadow)|MM"],
+            ),
+        )
+    }
+
+    @Test
+    func `Legendary group that is a version`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Lich (Elder)",
+                "source": "MM",
+                "_versionOf": {
+                    "name": "Lich",
+                    "source": "MM"
+                }
+            }
+            """,
+            value: LegendaryGroup(
+                "Lich (Elder)",
+                source: "MM",
+                versionOf: "Lich|MM",
+            ),
+        )
+    }
+
+    @Test
     func `Legendary group with all properties`() throws {
         try testCodable(
             json: """

@@ -60,6 +60,66 @@ struct CreatureCodableTests {
     }
 
     @Test
+    func `Creature with versions`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "XMM",
+                "size": [
+                    "S"
+                ],
+                "type": "monstrosity",
+                "_versionUIDs": [
+                    {
+                        "name": "Gremlin (Elder)",
+                        "source": "XMM"
+                    },
+                    {
+                        "name": "Gremlin (Shadow)",
+                        "source": "XMM"
+                    }
+                ]
+            }
+            """,
+            value: Creature(
+                name: "Gremlin",
+                source: "XMM",
+                versions: ["Gremlin (Elder)|XMM", "Gremlin (Shadow)|XMM"],
+                size: [.small],
+                type: [.monstrosity],
+            ),
+        )
+    }
+
+    @Test
+    func `Creature that is a version`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin (Elder)",
+                "source": "XMM",
+                "size": [
+                    "S"
+                ],
+                "type": "monstrosity",
+                "_versionOf": {
+                    "name": "Gremlin",
+                    "source": "XMM"
+                }
+            }
+            """,
+            value: Creature(
+                name: "Gremlin (Elder)",
+                source: "XMM",
+                versionOf: "Gremlin|XMM",
+                size: [.small],
+                type: [.monstrosity],
+            ),
+        )
+    }
+
+    @Test
     func `Creature with typical fields`() throws {
         try testCodable(
             json: """

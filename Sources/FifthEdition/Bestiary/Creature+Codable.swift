@@ -119,8 +119,10 @@ extension Creature: Codable {
         case versions = "_versions"
         case copy = "_copy"
 
-        /// Added by FifthEdition, and not part of the schema.
+        // Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case versionUIDs = "_versionUIDs"
+        case versionOf = "_versionOf"
     }
 
     enum TypeCodingKeys: String, CodingKey {
@@ -348,8 +350,10 @@ extension Creature: Codable {
                                                                    forKey: .summonedScaleByPlayerLevel) ?? false
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
-        versions = try VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
+        versions = try container.decodeIfPresent([UID].self, forKey: .versionUIDs)
+            ?? VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
         copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
+        versionOf = try container.decodeIfPresent(UID.self, forKey: .versionOf)
 
         // A copy takes each key it leaves out from its parent.
         if let parent, let copy = try container.decodeIfPresent(Copy<Creature>.self, forKey: .copy) {
@@ -543,6 +547,8 @@ extension Creature: Codable {
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
         try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
+        try container.encodeIfPresent(!versions.isEmpty ? versions : nil, forKey: .versionUIDs, configuration: .object)
+        try container.encodeIfPresent(versionOf, forKey: .versionOf, configuration: .object)
     }
 }
 

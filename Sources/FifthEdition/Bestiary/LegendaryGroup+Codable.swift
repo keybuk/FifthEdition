@@ -17,8 +17,10 @@ extension LegendaryGroup: Codable {
         case versions = "_versions"
         case copy = "_copy"
 
-        /// Added by FifthEdition, and not part of the schema.
+        // Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case versionUIDs = "_versionUIDs"
+        case versionOf = "_versionOf"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -30,8 +32,10 @@ extension LegendaryGroup: Codable {
         lairActions = try container.decodeIfPresent([Entry].self, forKey: .lairActions) ?? []
         regionalEffects = try container.decodeIfPresent([Entry].self, forKey: .regionalEffects) ?? []
         mythicEncounter = try container.decodeIfPresent([Entry].self, forKey: .mythicEncounter) ?? []
-        versions = try VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
+        versions = try container.decodeIfPresent([UID].self, forKey: .versionUIDs)
+            ?? VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
         copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
+        versionOf = try container.decodeIfPresent(UID.self, forKey: .versionOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -44,5 +48,7 @@ extension LegendaryGroup: Codable {
         try container.encodeIfPresent(!regionalEffects.isEmpty ? regionalEffects : nil, forKey: .regionalEffects)
         try container.encodeIfPresent(!mythicEncounter.isEmpty ? mythicEncounter : nil, forKey: .mythicEncounter)
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
+        try container.encodeIfPresent(!versions.isEmpty ? versions : nil, forKey: .versionUIDs, configuration: .object)
+        try container.encodeIfPresent(versionOf, forKey: .versionOf, configuration: .object)
     }
 }

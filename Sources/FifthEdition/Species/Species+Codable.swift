@@ -61,8 +61,10 @@ extension Species: Codable {
         case basicRules2024
         case copy = "_copy"
 
-        /// Added by FifthEdition, and not part of the schema.
+        // Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case versionUIDs = "_versionUIDs"
+        case versionOf = "_versionOf"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -142,12 +144,14 @@ extension Species: Codable {
         age = try container.decodeIfPresent(Age.self, forKey: .age)
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
-        versions = try VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
+        versions = try container.decodeIfPresent([UID].self, forKey: .versionUIDs)
+            ?? VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
+        versionOf = try container.decodeIfPresent(UID.self, forKey: .versionOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -231,6 +235,8 @@ extension Species: Codable {
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
+        try container.encodeIfPresent(!versions.isEmpty ? versions : nil, forKey: .versionUIDs, configuration: .object)
+        try container.encodeIfPresent(versionOf, forKey: .versionOf, configuration: .object)
     }
 }
 

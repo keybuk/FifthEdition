@@ -50,7 +50,7 @@ extension Subspecies: CopyDecodable {
     ///   - parent: Content that the copy starts from.
     mutating func inherit(_ key: CodingKeys, from parent: Self) {
         switch key {
-        case .name, .source, .copy, .copyOf: break
+        case .name, .source, .copy, .copyOf, .versionUIDs: break
         case .alias: alias = parent.alias
         case .page: page = parent.page
         case .otherSources: otherSources = parent.otherSources
