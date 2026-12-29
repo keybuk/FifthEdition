@@ -59,6 +59,8 @@ extension BaseItems: ContentContainer {
         .init(\.items, entity: .baseItem),
         .init(\.properties),
         .init(\.types),
+        .init(\.typeAdditions),
+        .init(\.entries),
         .init(\.masteries),
     ]
 

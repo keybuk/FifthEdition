@@ -23,9 +23,7 @@ public struct ItemEntry: Equatable, Hashable, Sendable {
     public var entries: [Entry] = []
 }
 
-public extension ItemEntry {
-    /// Identifier used to refer to this text.
-    var uid: UID {
-        UID(name, source: source)
-    }
+extension ItemEntry: CodableContent {
+    /// Kind of content that this is.
+    public static let entity: Entity = .itemEntry
 }

@@ -26,13 +26,19 @@ struct ContentContainerTests {
     }
 
     @Test
-    func `Collection of mundane items has a kind of its own`() {
-        let baseItems = BaseItems(items: [Item(name: "Longsword", source: "XPHB")])
+    func `Collections of mundane items include the text for them`() {
+        let baseItems = BaseItems(
+            items: [Item(name: "Longsword", source: "XPHB")],
+            typeAdditions: [.init(name: "Gaming Set", source: "XGE", appliesTo: Sourced(.gamingSet))],
+            entries: [.init(name: "Ring of Resistance", source: "DMG")],
+        )
         #expect(Self.names(in: baseItems) == [
             .baseItem: ["Longsword"],
+            .itemEntry: ["Ring of Resistance"],
             .itemMastery: [],
             .itemProperty: [],
             .itemType: [],
+            .itemTypeAdditionalEntries: ["Gaming Set"],
         ])
     }
 
