@@ -22,7 +22,7 @@ public extension Item.Properties {
         /// For example:
         /// ```swift
         /// Item.Properties(range: .init(20, long: 60), values: [Sourced(.thrown)])
-        ///     .formatted(.itemProperties(case: .capitalized))
+        ///     .formatted(.itemProperties(case: .titleCased))
         /// // "Thrown (Range 20/60)"
         ///
         /// Item.Properties(range: .init(20, long: 60), values: [Sourced(.thrown)])
@@ -30,8 +30,8 @@ public extension Item.Properties {
         /// // "thrown (range 20/60)"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
-            /// Capitalize each word, as in 2024 books.
-            case capitalized
+            /// Capitalize each word but the short ones such as "of", as in 2024 books.
+            case titleCased
 
             /// Use lowercase, as in 2014 books.
             case lowercased
@@ -73,7 +73,7 @@ public extension Item.Properties {
         ///   - ammunition: Whether to show the type of ammunition that a weapon shoots.
         ///   - locale: The locale of the format style.
         public init(
-            case: Case = .capitalized,
+            case: Case = .titleCased,
             ammunition: Ammunition = .shown,
             locale: Locale = .autoupdatingCurrent,
         ) {
@@ -156,7 +156,7 @@ public extension FormatStyle where Self == Item.Properties.FormatStyle {
     ///   - case: How to capitalize the formatted value.
     ///   - ammunition: Whether to show the type of ammunition that a weapon shoots.
     /// - Returns: Format style.
-    static func itemProperties(case: Self.Case = .capitalized, ammunition: Self.Ammunition = .shown) -> Self {
+    static func itemProperties(case: Self.Case = .titleCased, ammunition: Self.Ammunition = .shown) -> Self {
         Self(case: `case`, ammunition: ammunition)
     }
 }
@@ -170,7 +170,7 @@ private extension Item.Properties.FormatStyle {
     func format(_ property: Sourced<ItemProperty>, of value: Item.Properties) -> AttributedString {
         // Capitalization of English game term not localized.
         var attributed = switch `case` {
-        case .capitalized: AttributedString(property.value.printedName.capitalized)
+        case .titleCased: AttributedString(property.value.printedName).titleCased
         case .lowercased: AttributedString(property.value.printedName.lowercased())
         }
         attributed.reference = .content(.itemProperty, name: property.uid.name, source: property.source)
@@ -210,7 +210,7 @@ private extension Item.Properties.FormatStyle {
         attributed.reference = .content(.item, name: ammunition.name, source: ammunition.source)
         // Capitalization of English game term not localized.
         return switch `case` {
-        case .capitalized: attributed.titleCased
+        case .titleCased: attributed.titleCased
         case .lowercased: attributed.lowercased()
         }
     }
@@ -229,7 +229,7 @@ private extension Item.Properties.FormatStyle {
         let normal = range.normal.formatted(.number.locale(locale))
         let distances = range.long.map { "\(normal)/\($0.formatted(.number.locale(locale)))" } ?? normal
         return switch `case` {
-        case .capitalized: AttributedString(localized: "Range \(distances)", bundle: .module, locale: locale)
+        case .titleCased: AttributedString(localized: "Range \(distances)", bundle: .module, locale: locale)
         case .lowercased: AttributedString(localized: "range \(distances)", bundle: .module, locale: locale)
         }
     }
@@ -240,7 +240,7 @@ private extension Item.Properties.FormatStyle {
     func shots(_ count: Int) -> AttributedString {
         let count = count.formatted(.number.locale(locale))
         return switch `case` {
-        case .capitalized: AttributedString(localized: "\(count) Shots", bundle: .module, locale: locale)
+        case .titleCased: AttributedString(localized: "\(count) Shots", bundle: .module, locale: locale)
         case .lowercased: AttributedString(localized: "\(count) shots", bundle: .module, locale: locale)
         }
     }

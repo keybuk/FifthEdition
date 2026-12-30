@@ -22,7 +22,7 @@ public extension Item.Classification {
         /// For example:
         /// ```swift
         /// Item.Classification(kinds: [.wondrous])
-        ///     .formatted(.itemClassification(case: .capitalized))
+        ///     .formatted(.itemClassification(case: .titleCased))
         /// // "Wondrous Item"
         ///
         /// Item.Classification(kinds: [.wondrous])
@@ -30,8 +30,8 @@ public extension Item.Classification {
         /// // "Wondrous item"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
-            /// Capitalize each word, as in 2024 books.
-            case capitalized
+            /// Capitalize each word but the short ones such as "of", as in 2024 books.
+            case titleCased
 
             /// Capitalize only the first word, as in 2014 books.
             case sentence
@@ -72,7 +72,7 @@ public extension Item.Classification {
         ///   - case: How to capitalize the formatted value.
         ///   - part: Which part of the classification to format.
         ///   - locale: The locale of the format style.
-        public init(case: Case = .capitalized, part: Part = .type, locale: Locale = .autoupdatingCurrent) {
+        public init(case: Case = .titleCased, part: Part = .type, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.part = part
             self.locale = locale
@@ -150,7 +150,7 @@ public extension FormatStyle where Self == Item.Classification.FormatStyle {
     ///   - case: How to capitalize the formatted value.
     ///   - part: Which part of the classification to format.
     /// - Returns: Format style.
-    static func itemClassification(case: Self.Case = .capitalized, part: Self.Part = .type) -> Self {
+    static func itemClassification(case: Self.Case = .titleCased, part: Self.Part = .type) -> Self {
         Self(case: `case`, part: part)
     }
 }
@@ -238,7 +238,7 @@ private extension Item.Classification.FormatStyle {
 
         // Capitalization of English game term not localized.
         return switch `case` {
-        case .capitalized: attributed.titleCased
+        case .titleCased: attributed.titleCased
         case .sentence: attributed.lowercased()
         }
     }

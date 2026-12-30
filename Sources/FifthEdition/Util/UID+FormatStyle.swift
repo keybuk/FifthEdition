@@ -26,7 +26,7 @@ public extension UID {
         /// For example:
         /// ```swift
         /// UID("arcane study", source: "XDMG")
-        ///     .formatted(.uid(.bastionFacility, case: .capitalized))
+        ///     .formatted(.uid(.bastionFacility, case: .titleCased))
         /// // "Arcane Study"
         ///
         /// UID("arcane study", source: "XDMG")
@@ -35,7 +35,7 @@ public extension UID {
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
             /// Capitalize each word but the short ones such as "of", as in a list of facilities to read about.
-            case capitalized
+            case titleCased
 
             /// Leave the name as it is in the identifier, as in a list of actions to read about.
             case unmarked
@@ -86,7 +86,7 @@ public extension UID.FormatStyle {
         public func format(_ value: UID) -> AttributedString {
             // Capitalization of English game term not localized.
             var attributed = switch style.case {
-            case .capitalized: AttributedString(value.name).titleCased
+            case .titleCased: AttributedString(value.name).titleCased
             case .unmarked: AttributedString(value.name)
             }
             attributed.reference = .content(style.entity, name: value.name, source: value.source)

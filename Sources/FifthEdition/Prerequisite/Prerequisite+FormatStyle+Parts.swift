@@ -47,7 +47,7 @@ extension Prerequisite.FormatStyle {
 
         if let alignments = value.alignments {
             let attributed = switch `case` {
-            case .capitalized: alignments.formatted(.alignments(case: .capitalized).attributed.locale(locale))
+            case .titleCased: alignments.formatted(.alignments(case: .capitalized).attributed.locale(locale))
             case .lowercased: alignments.formatted(.alignments(case: .lowercased).attributed.locale(locale))
             }
             parts.append(attributed)
@@ -198,7 +198,7 @@ private extension Prerequisite.FormatStyle {
         var attributed = AttributedString(content.displayName ?? content.uid.name)
         attributed.reference = .content(entity, name: content.uid.name, source: content.uid.source)
         return switch `case` {
-        case .capitalized: attributed.titleCased
+        case .titleCased: attributed.titleCased
         case .lowercased: attributed
         }
     }
@@ -267,7 +267,7 @@ private extension Prerequisite.FormatStyle {
             text.formatted(.markup.attributed.locale(locale))
         } else {
             switch `case` {
-            case .capitalized: AttributedString(name).titleCased
+            case .titleCased: AttributedString(name).titleCased
             case .lowercased: AttributedString(name)
             }
         }
@@ -365,8 +365,12 @@ private extension Prerequisite.FormatStyle {
         return if let subspecies = species.subspecies {
             // Capitalization of English game term not localized.
             switch `case` {
-            case .capitalized:
-                AttributedString(localized: "\(name) (\(subspecies.capitalized))", bundle: .module, locale: locale)
+            case .titleCased:
+                AttributedString(
+                    localized: "\(name) (\(AttributedString(subspecies).titleCased))",
+                    bundle: .module,
+                    locale: locale,
+                )
             case .lowercased:
                 AttributedString(localized: "\(name) (\(subspecies))", bundle: .module, locale: locale)
             }
@@ -410,11 +414,11 @@ private extension Prerequisite.FormatStyle {
                 bundle: .module,
                 locale: locale,
             )
-        case (.feature, .capitalized):
+        case (.feature, .titleCased):
             AttributedString(localized: "Spellcasting Feature", bundle: .module, locale: locale)
         case (.feature, .lowercased):
             AttributedString(localized: "Spellcasting feature", bundle: .module, locale: locale)
-        case (.featureOrPactMagic, .capitalized):
+        case (.featureOrPactMagic, .titleCased):
             AttributedString(localized: "Spellcasting or Pact Magic Feature", bundle: .module, locale: locale)
         case (.featureOrPactMagic, .lowercased):
             AttributedString(localized: "Spellcasting or Pact Magic feature", bundle: .module, locale: locale)
@@ -434,7 +438,7 @@ private extension Prerequisite.FormatStyle {
         if spellcastingFocuses.isEmpty { return nil }
         if spellcastingFocuses.contains(.any) {
             return switch `case` {
-            case .capitalized:
+            case .titleCased:
                 AttributedString(localized: "Ability to use a Spellcasting Focus", bundle: .module, locale: locale)
             case .lowercased:
                 AttributedString(localized: "Ability to use a spellcasting focus", bundle: .module, locale: locale)
@@ -455,7 +459,7 @@ private extension Prerequisite.FormatStyle {
             }
             .formatted(.list(type: .or).locale(locale))
         return switch `case` {
-        case .capitalized:
+        case .titleCased:
             AttributedString(
                 localized: "Ability to use \(focuses) as a Spellcasting Focus",
                 bundle: .module,

@@ -25,7 +25,7 @@ struct UIDFormatStyleTests {
     }
 
     @Test(arguments: [
-        (.capitalized, "Hall of Emissaries"),
+        (.titleCased, "Hall of Emissaries"),
         (.unmarked, "hall of emissaries"),
     ] as [(UID.FormatStyle.Case, String)])
     func `uid() formats name in the case given`(case: UID.FormatStyle.Case, expected: String) {
@@ -66,7 +66,7 @@ struct UIDListFormatStyleTests {
 
     @Test
     func `uids() formats identifiers in the case given`() {
-        let formatter: UID.ListFormatStyle<[UID]> = .uids(.bastionFacility, case: .capitalized).locale(Self.locale)
+        let formatter: UID.ListFormatStyle<[UID]> = .uids(.bastionFacility, case: .titleCased).locale(Self.locale)
         #expect(formatter.format(["lighthouse|au", "arcane study|xdmg"]) == "Lighthouse, Arcane Study")
     }
 }

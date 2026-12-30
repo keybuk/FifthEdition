@@ -450,6 +450,8 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
   with a localized string ("%@ or Ritual").
 - Name option enums for what varies, with cases that read as the choice (`singular: .named/.counted`,
   `plural: .internal/.unmarked`, `case: .capitalized/.sentence/.lowercased`, `number: .cardinal/.ordinal`).
+- `.titleCased` leaves short words such as "of" in lowercase, and `.capitalized` doesn't. Use the one that says what the
+  style does, and `.titleCased` for any name that may have such a word.
 - Don't add wrapper format styles or new attribute scopes. Prefer a property on the existing model format style
   (`AbilityModifier.FormatStyle(roll:)`). Attribute keys are top-level in `FifthEditionAttributes`, laid out as the
   existing ones in `Formatting/AttributeScopes.swift` (key enum with `typealias Value` and `static let name` on adjacent
