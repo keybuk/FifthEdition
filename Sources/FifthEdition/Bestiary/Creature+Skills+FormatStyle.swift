@@ -31,7 +31,7 @@ public extension Creature.Skills {
         /// - Parameters:
         ///   - case: How to capitalize the formatted value.
         ///   - locale: The locale of the format style.
-        public init(case: Skill.FormatStyle.Case = .capitalized,
+        public init(case: Skill.FormatStyle.Case = .titleCased,
                     locale: Locale = .autoupdatingCurrent)
         {
             skill = Skill.FormatStyle(case: `case`)
@@ -132,7 +132,7 @@ public extension FormatStyle where Self == Creature.Skills.FormatStyle {
     /// - Parameters:
     ///   - case: How to capitalize the formatted skill.
     /// - Returns: Formatted value.
-    static func skills(case: Skill.FormatStyle.Case = .capitalized) -> Self {
+    static func skills(case: Skill.FormatStyle.Case = .titleCased) -> Self {
         Self(style: Skill.FormatStyle(case: `case`))
     }
 }

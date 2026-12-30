@@ -531,17 +531,17 @@ public extension Skill {
         ///
         /// For example:
         /// ```swift
-        /// Skill.deception
-        ///     .formatted(.skill(case: .capitalized))
-        /// // "Deception"
+        /// Skill.sleightOfHand
+        ///     .formatted(.skill(case: .titleCased))
+        /// // "Sleight of Hand"
         ///
-        /// Skill.deception
+        /// Skill.sleightOfHand
         ///     .formatted(.skill(case: .lowercased))
-        /// // "deception"
+        /// // "sleight of hand"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
-            /// Capitalize each word, as in 2024 stat blocks.
-            case capitalized
+            /// Capitalize each word but the short ones such as "of", as in 2024 stat blocks.
+            case titleCased
 
             /// Use lowercase, as in 2014 stat blocks.
             case lowercased
@@ -558,7 +558,7 @@ public extension Skill {
         /// - Parameters:
         ///   - case: How to capitalize the formatted value.
         ///   - locale: The locale of the format style.
-        public init(case: Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
+        public init(case: Case = .titleCased, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.locale = locale
         }
@@ -592,7 +592,7 @@ public extension Skill.FormatStyle {
         public func format(_ value: Skill) -> AttributedString {
             // Capitalization of English game term not localized.
             var attributed = switch style.case {
-            case .capitalized: AttributedString(value.rawValue.capitalized)
+            case .titleCased: AttributedString(value.rawValue).titleCased
             case .lowercased: AttributedString(value.rawValue.lowercased())
             }
 
@@ -625,7 +625,7 @@ public extension FormatStyle where Self == Skill.FormatStyle {
     /// - Parameters:
     ///   - case: How to capitalize the formatted value.
     /// - Returns: Formatted value.
-    static func skill(case: Self.Case = .capitalized) -> Self {
+    static func skill(case: Self.Case = .titleCased) -> Self {
         Self(case: `case`)
     }
 }
