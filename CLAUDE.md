@@ -326,6 +326,12 @@ indentation, `#if` not indented, 120 character max width, imports grouped by acc
 
 Ergonomic Swift over a literal transcription of the schema. `Creature` is the model for every other type.
 
+Content is self-contained. Material Plane saves a creature in a dungeon file, which may be opened on a computer without
+the source that the creature came from, and its complete stat block must still render. So resolve what a stat block
+prints while decoding, such as copies and the names that homebrew gives to its own tags, and never have a view or a
+format style ask for the container or its metadata. This doesn't extend to other content: a creature's lore may be
+missing without its source, and so may the spells and conditions that it refers to, whose links the app can hide.
+
 ### Decoding
 
 - Decoding must throw on anything unknown (entry type, statblock type, speed key, markup tag) so `DataTests` catches
