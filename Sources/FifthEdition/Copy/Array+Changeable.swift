@@ -70,6 +70,8 @@ extension Array: Changeable where Element: Changeable & Named & Hashable, Elemen
             } else {
                 throw target.missingError
             }
+        case let .replaceAll(items):
+            array = items
         }
         self = array
     }

@@ -14,6 +14,8 @@ extension ListChange: Codable where Element: Codable, Element.Change: Codable {
         case names
         case force
         case renames
+        case prop
+        case value
     }
 
     enum TargetCodingKeys: String, CodingKey {
@@ -101,6 +103,19 @@ extension ListChange: Codable where Element: Codable, Element.Change: Codable {
                 }
             }
             self = .replace(target, with: items, orAppend: mode == "replaceOrAppendArr")
+        case "setProp" where container.contains(.prop):
+            // {"mode": "setProp", "prop": "name", "value": "Bite"}
+            throw DecodingError.dataCorruptedError(forKey: .prop,
+                                                   in: container,
+                                                   debugDescription: "Property of a list cannot be set")
+        case "setProp":
+            // {"mode": "setProp", "value": [...]}
+            // {"mode": "setProp", "value": null}
+            self = if try container.decodeNil(forKey: .value) {
+                .removeAll
+            } else {
+                try .replaceAll(with: container.decode([Element].self, forKey: .value))
+            }
         case "replaceName", "replaceTxt", "scalarAddDc", "scalarAddHit":
             // {"mode": "replaceTxt", "replace": "wolf", "with": "dog"}
             self = try .each(Element.Change(from: decoder))
@@ -168,6 +183,10 @@ extension ListChange: Codable where Element: Codable, Element.Change: Codable {
                 try container.encode(name, forKey: .replace)
             }
             try container.encode(items, forKey: .items)
+        case let .replaceAll(items):
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode("setProp", forKey: .mode)
+            try container.encode(items, forKey: .value)
         }
     }
 }

@@ -30,6 +30,8 @@ extension ListChange: Changeable where Element: TextChangeable, Element.Change: 
             self
         case let .replace(target, items, orAppend):
             try .replace(target, with: items.applyingText(change), orAppend: orAppend)
+        case let .replaceAll(items):
+            try .replaceAll(with: items.applyingText(change))
         }
     }
 }

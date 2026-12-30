@@ -28,6 +28,12 @@ struct ListChangeChangeableTests {
     }
 
     @Test
+    func `applying(_:) changes the items that replace every item`() throws {
+        let change = ListChange<NamedItem>.replaceAll(with: ["{@hit 1}"])
+        #expect(try change.applying(.addToHit(1)) == .replaceAll(with: ["{@hit 2}"]))
+    }
+
+    @Test
     func `applying(_:) leaves names as they are`() throws {
         let change = ListChange<NamedItem>.removeNamed(["{@hit 1}"])
         #expect(try change.applying(.addToHit(1)) == change)

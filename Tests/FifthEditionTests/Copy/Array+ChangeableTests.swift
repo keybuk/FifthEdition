@@ -99,6 +99,11 @@ struct ArrayListChangeTests {
     }
 
     @Test
+    func `replaceAll(with:) replaces every item`() throws {
+        #expect(try Self.list.applying(.replaceAll(with: ["Gnaw"])) == ["Gnaw"])
+    }
+
+    @Test
     func `rename(_:) renames items`() throws {
         #expect(try Self.list.applying(.rename(["Claw": "Talon"])) == ["Bite", "Talon", "Tail"])
     }
