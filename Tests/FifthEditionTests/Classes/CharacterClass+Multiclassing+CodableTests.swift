@@ -25,11 +25,13 @@ struct CharacterClassMulticlassingCodableTests {
                 },
                 "entries": [
                     "You must find a master to teach you."
-                ]
+                ],
+                "requirementsSpecial": "{@disease Curse of Lycanthropy}"
             }
             """,
             value: CharacterClass.Multiclassing(
                 requirements: .init(abilities: [.dexterity: 13, .wisdom: 13]),
+                otherRequirements: "{@disease Curse of Lycanthropy}",
                 proficienciesGained: .init(weapons: [.category(.simple)]),
                 entries: ["You must find a master to teach you."],
             ),

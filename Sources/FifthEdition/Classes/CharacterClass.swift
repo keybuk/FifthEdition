@@ -104,6 +104,11 @@ public struct CharacterClass: Equatable, Hashable, Sendable {
     /// Requirements that a character must meet to take the class at all, or `nil` when there are none.
     public var requirements: Requirements?
 
+    /// Other requirements for the class that homebrew gives in words, or `nil` when there are none.
+    ///
+    /// May contain inline markup. See <doc:Markup>.
+    public var otherRequirements: String?
+
     /// Rules for gaining the class in addition to another, or `nil` when a character can't.
     public var multiclassing: Multiclassing?
 
