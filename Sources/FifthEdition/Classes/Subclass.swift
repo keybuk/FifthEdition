@@ -72,6 +72,17 @@ public struct Subclass: Equatable, Hashable, Sendable {
     /// was taken from the parent.
     public var copyOf: Identifier?
 
+    /// Versions of the subclass.
+    ///
+    /// Each is a complete subclass that ``Classes`` decodes right after this one, with ``versionOf`` set to its
+    /// ``identifier``. A subclass decoded on its own holds the identifiers of the versions it writes, without them.
+    public var versions: [Identifier] = []
+
+    /// Subclass that this is a version of.
+    ///
+    /// Set on each of the ``versions`` that ``Classes`` decodes. A version is complete, as a subclass of its own.
+    public var versionOf: Identifier?
+
     // MARK: Stats
 
     /// Class that the subclass belongs to.

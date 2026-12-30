@@ -14,8 +14,17 @@ extension Copy: Decodable {
 
     public init(from decoder: any Decoder) throws {
         // {"name": "Goblin", "source": "MM", "_templates": [{"name": "Zombie", "source": "MM"}], "_preserve": {...}}
+        try self.init(from: decoder, of: Content.Identifier(from: decoder))
+    }
+
+    /// Decodes everything but the identifier, which a version doesn't write because it follows from where it is.
+    /// - Parameters:
+    ///   - decoder: Decoder for the copy.
+    ///   - identifier: Identifier of the parent that the copy starts from.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, of identifier: Content.Identifier) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        identifier = try Content.Identifier(from: decoder)
+        self.identifier = identifier
         templates = try container.decodeIfPresent([UID].self, forKey: .templates) ?? []
 
         // {"page": true}, or {"*": true} for every property.

@@ -327,8 +327,11 @@ for feat in allFeats where feat.versionOf == nil {
 Encoding content also encodes these, along with the `copyOf` property of a copy, so an app can store the content it has
 loaded and decode it again without losing them.
 
-A ``Creature``, ``Feat``, ``LegendaryGroup`` and ``Species`` can all have versions. Two containers need more care:
+A ``CharacterClass``, ``Creature``, ``Feat``, ``LegendaryGroup``, ``Species`` and ``Subclass`` can all have versions.
+Three containers need more care:
 
+- The versions of a ``Subclass`` in ``Classes`` are found by its ``Subclass/identifier``, because its name and source may
+  be those of another subclass too.
 - The versions in ``LegendaryGroups`` apply templates, so are left out unless the configuration holds those of
   ``CreatureTemplates/legendaryGroupTemplates``.
 - The versions of a ``Subspecies`` change the traits of its species too, so each is a ``Species``. They are at the end

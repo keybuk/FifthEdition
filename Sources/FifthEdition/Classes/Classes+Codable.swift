@@ -30,13 +30,13 @@ extension Classes: CopyDecodableContainer {
 
         // List everything that is missing at once, whatever kind it is.
         var unresolved = UnresolvedCopiesError()
-        classes = try container.decodeCopies(
+        classes = try container.decodeCopiesAndVersions(
             CharacterClass.self,
             forKey: .classes,
             configuration: configuration?.classes,
             unresolved: &unresolved,
         )
-        subclasses = try container.decodeCopies(
+        subclasses = try container.decodeCopiesAndVersions(
             Subclass.self,
             forKey: .subclasses,
             configuration: configuration?.subclasses,

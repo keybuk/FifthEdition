@@ -39,7 +39,7 @@ extension CharacterClass: CopyDecodable {
     ///   - parent: Content that the copy starts from.
     mutating func inherit(_ key: CodingKeys, from parent: Self) {
         switch key {
-        case .name, .source, .copy, .copyOf: break
+        case .name, .source, .copy, .copyOf, .versionUIDs, .versionOf: break
         case .alias: alias = parent.alias
         case .otherSources: otherSources = parent.otherSources
         case .referenceSources: referenceSources = parent.referenceSources
@@ -80,6 +80,7 @@ extension CharacterClass: CopyDecodable {
         case .subclassTitle: subclassTitle = parent.subclassTitle
         case .page: page = parent.page
         case .additionalSpells: additionalSpells = parent.additionalSpells
+        case .versions: versions = parent.versions
         case .hasFluff: hasFluff = parent.hasFluff
         case .hasFluffImages: hasFluffImages = parent.hasFluffImages
         case .srd: srd = parent.srd
@@ -87,5 +88,14 @@ extension CharacterClass: CopyDecodable {
         case .basicRules: basicRules = parent.basicRules
         case .basicRules2024: basicRules2024 = parent.basicRules2024
         }
+    }
+}
+
+extension CharacterClass: VersionDecodable {
+    /// Removes a source from the others that the content comes from, and those that reference it.
+    /// - Parameter source: Source to remove.
+    mutating func removeSource(_ source: String) {
+        otherSources = otherSources.filter { $0.source != source }
+        referenceSources = referenceSources.filter { $0 != source }
     }
 }

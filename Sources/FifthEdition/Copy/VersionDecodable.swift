@@ -13,11 +13,11 @@ protocol VersionDecodable: CopyDecodable where PreservableProperty == PrintingPr
     /// Name of the content.
     var name: String { get set }
 
-    /// Identities of the versions of the content.
-    var versions: [UID] { get set }
+    /// Identifiers of the versions of the content.
+    var versions: [Identifier] { get set }
 
     /// Content that this is a version of, or `nil` when it is not a version.
-    var versionOf: UID? { get set }
+    var versionOf: Identifier? { get set }
 
     /// Removes a source from the others that the content comes from, and those that add to or reference it.
     /// - Parameter source: Source to remove.
@@ -40,7 +40,7 @@ extension VersionDecodable {
         // The keys of a copy are written beside those of the content.
         let copyContainer = try element.decoder.container(keyedBy: Copy<Self>.CodingKeys.self)
         let preserve: Set<PrintingProperty> = if copyContainer.contains(.preserve) {
-            try Copy<Self>(from: element.decoder).preserve
+            try Copy<Self>(from: element.decoder, of: parent.identifier).preserve
         } else {
             Set(PrintingProperty.allCases)
         }
@@ -54,7 +54,7 @@ extension VersionDecodable {
             changes: copyContainer,
             applying: templates,
         )
-        versionOf = parent.uid
+        versionOf = parent.identifier
     }
 
     /// Decodes the versions of the content, once it is complete.
@@ -71,7 +71,7 @@ extension VersionDecodable {
     ) throws -> [Self] {
         try VersionElement.elements(from: decoder).compactMap { element -> Self? in
             // {"name": "Elf; Drow Lineage", "source": "XPHB", "_mod": {...}, "_preserve": {...}, "_templates": [...]}
-            let copy = try Copy<Self>(from: element.decoder)
+            let copy = try Copy<Self>(from: element.decoder, of: identifier)
             let missingTemplates = copy.templates.filter { templates[$0] == nil }
             guard missingTemplates.isEmpty else {
                 unresolved.templates.formUnion(missingTemplates)

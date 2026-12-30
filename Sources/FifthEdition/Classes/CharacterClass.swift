@@ -69,6 +69,17 @@ public struct CharacterClass: Equatable, Hashable, Sendable {
     /// was taken from the parent.
     public var copyOf: UID?
 
+    /// Versions of the class.
+    ///
+    /// Each is a complete class that ``Classes`` decodes right after this one, with ``versionOf`` set to its ``uid``. A
+    /// class decoded on its own holds the identities of the versions it writes, without them.
+    public var versions: [UID] = []
+
+    /// Class that this is a version of.
+    ///
+    /// Set on each of the ``versions`` that ``Classes`` decodes. A version is complete, as a class of its own.
+    public var versionOf: UID?
+
     // MARK: Stats
 
     /// Abilities that matter most to the class.
