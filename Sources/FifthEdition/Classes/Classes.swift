@@ -40,6 +40,10 @@ import MemberwiseInit
 /// Decoding with a ``DecodingConfiguration`` resolves every copy, or throws ``UnresolvedCopiesError`` when neither the
 /// file nor the configuration holds its parent. Decoding without one leaves out any copy whose parent is not in the
 /// file. See <doc:Parsing#Resolving-Copies> for more.
+///
+/// ## Versions
+/// A class or subclass may have versions. Each is a complete class or subclass, and follows the one that it is a
+/// version of.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Classes: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the directory within the 5etools source archive containing the per-class data files.

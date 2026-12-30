@@ -34,7 +34,7 @@ extension Subclass: Codable {
         case otherSources
         case referenceSources
         case additionalSpells
-        // TODO: _versions.
+        case versions = "_versions"
         case hasFluff
         case hasFluffImages
         // TODO: fluff.
@@ -44,20 +44,34 @@ extension Subclass: Codable {
         case basicRules2024
         case copy = "_copy"
 
-        /// Added by FifthEdition, and not part of the schema.
+        // Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case versionIdentifiers = "_versionIdentifiers"
+        case versionOf = "_versionOf"
     }
 
     public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, startingFrom: nil)
+    }
+
+    /// Decodes what a subclass writes for itself.
+    /// - Parameters:
+    ///   - decoder: Decoder for the subclass.
+    ///   - parent: Subclass that a copy or version starts from, or `nil` when the subclass is neither. A version may
+    ///     leave out its class, which it takes from the parent, and its short name, which is then the same as its name.
+    /// - Throws: `DecodingError` when the data is not valid.
+    init(from decoder: any Decoder, startingFrom parent: Self?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        let identifier = if let parent {
+            try Identifier(from: decoder, inheriting: parent.characterClass)
+        } else {
+            try Identifier(from: decoder)
+        }
         name = try container.decode(String.self, forKey: .name)
-        shortName = try container.decode(String.self, forKey: .shortName)
+        shortName = identifier.shortName
         alias = try container.decodeIfPresent(Set<String>.self, forKey: .alias) ?? []
-        source = try container.decode(String.self, forKey: .source)
-        characterClass = try UID(
-            container.decode(String.self, forKey: .className),
-            source: container.decode(String.self, forKey: .classSource),
-        )
+        source = identifier.source
+        characterClass = identifier.characterClass
         _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
         hasReprint = try container.decodeIfPresent(Bool.self, forKey: .hasReprint) ?? false
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
@@ -76,6 +90,10 @@ extension Subclass: Codable {
         otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         additionalSpells = try container.decodeIfPresent([AdditionalSpells].self, forKey: .additionalSpells) ?? []
+        versions = try container.decodeIfPresent([Identifier].self, forKey: .versionIdentifiers)
+            ?? VersionElement.elements(from: decoder).map { element in
+                try Identifier(from: element.decoder, inheriting: identifier.characterClass)
+            }
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
@@ -83,6 +101,7 @@ extension Subclass: Codable {
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         copyOf = try container.decodeIfPresent(Identifier.self, forKey: .copyOf)
+        versionOf = try container.decodeIfPresent(Identifier.self, forKey: .versionOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -112,5 +131,28 @@ extension Subclass: Codable {
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
         try container.encodeIfPresent(copyOf, forKey: .copyOf)
+        try container.encodeIfPresent(!versions.isEmpty ? versions : nil, forKey: .versionIdentifiers)
+        try container.encodeIfPresent(versionOf, forKey: .versionOf)
+    }
+}
+
+private extension Subclass.Identifier {
+    /// Decodes the identifier of a subclass that may be a version of another.
+    /// - Parameters:
+    ///   - decoder: Decoder for the subclass.
+    ///   - characterClass: Class of the subclass that it starts from, for a version that states none.
+    /// - Throws: `DecodingError` when the subclass has no name or source.
+    init(from decoder: any Decoder, inheriting characterClass: UID) throws {
+        // {"name": "Path of the Berserker; Unarmed", "source": "HB"}
+        let container = try decoder.container(keyedBy: Subclass.CodingKeys.self)
+
+        // The short name of the parent would give both the same identifier.
+        shortName = try container.decodeIfPresent(String.self, forKey: .shortName)
+            ?? container.decode(String.self, forKey: .name)
+        self.characterClass = try UID(
+            container.decodeIfPresent(String.self, forKey: .className) ?? characterClass.name,
+            source: container.decodeIfPresent(String.self, forKey: .classSource) ?? characterClass.source,
+        )
+        source = try container.decode(String.self, forKey: .source)
     }
 }

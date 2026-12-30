@@ -47,7 +47,7 @@ extension CharacterClass: Codable {
         case page
         // TODO: fluff.
         case additionalSpells
-        // TODO: _versions.
+        case versions = "_versions"
         case hasFluff
         case hasFluffImages
         case srd
@@ -56,8 +56,10 @@ extension CharacterClass: Codable {
         case basicRules2024
         case copy = "_copy"
 
-        /// Added by FifthEdition, and not part of the schema.
+        // Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case versionUIDs = "_versionUIDs"
+        case versionOf = "_versionOf"
     }
 
     enum HitDieCodingKeys: String, CodingKey {
@@ -142,6 +144,8 @@ extension CharacterClass: Codable {
         subclassTitle = try container.decodeIfPresent(String.self, forKey: .subclassTitle)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         additionalSpells = try container.decodeIfPresent([AdditionalSpells].self, forKey: .additionalSpells) ?? []
+        versions = try container.decodeIfPresent([UID].self, forKey: .versionUIDs)
+            ?? VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
@@ -149,6 +153,7 @@ extension CharacterClass: Codable {
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
+        versionOf = try container.decodeIfPresent(UID.self, forKey: .versionOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -205,5 +210,7 @@ extension CharacterClass: Codable {
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
+        try container.encodeIfPresent(!versions.isEmpty ? versions : nil, forKey: .versionUIDs, configuration: .object)
+        try container.encodeIfPresent(versionOf, forKey: .versionOf, configuration: .object)
     }
 }

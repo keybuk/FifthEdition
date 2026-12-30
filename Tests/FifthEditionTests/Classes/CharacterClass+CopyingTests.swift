@@ -5,6 +5,7 @@
 //  Created by Scott James Remnant on 12/29/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
@@ -93,6 +94,97 @@ struct CharacterClassCopyingTests {
             }
             """,
             value: CharacterClass(name: "Death Knight", source: "WoW", copyOf: "Paladin|XPHB"),
+        )
+    }
+}
+
+struct CharacterClassVersionsTests {
+    @Test
+    func `Version follows its class and changes the labels of its columns`() throws {
+        let json = #"""
+        {
+            "class": [{
+                "name": "Paladin",
+                "source": "XPHB",
+                "page": 109,
+                "otherSources": [{"source": "HB"}],
+                "referenceSources": ["HB"],
+                "hd": {"number": 1, "faces": 10},
+                "casterProgression": "1/2",
+                "spellcastingAbility": "cha",
+                "classTableGroups": [
+                    {"colLabels": ["{@filter 1|spells|level=1|class=Paladin}"], "rows": [[2]]}
+                ],
+                "hasFluff": true,
+                "_versions": [{
+                    "name": "Paladin; Death Knight",
+                    "source": "HB",
+                    "spellcastingAbility": "con",
+                    "_mod": {
+                        "classTableGroups": {
+                            "mode": "replaceTxt",
+                            "replace": "class=Paladin",
+                            "with": "class=Death Knight",
+                            "props": ["colLabels"],
+                            "tagInsensitive": true
+                        }
+                    }
+                }]
+            }]
+        }
+        """#
+        let classes = try JSONDecoder().decode(Classes.self, from: Data(json.utf8)).classes
+        #expect(classes.map(\.name) == ["Paladin", "Paladin; Death Knight"])
+        #expect(classes[0].versions == [classes[1].uid])
+        #expect(classes[1] == CharacterClass(
+            name: "Paladin; Death Knight",
+            source: "HB",
+            page: 109,
+            versionOf: "Paladin|XPHB",
+            hitDie: .d10,
+            spellcasting: .init(progression: .half, ability: .constitution),
+            tableGroups: [
+                ClassTableGroup(
+                    columns: ["{@filter 1|spells|level=1|class=Death Knight}"],
+                    rows: .entries([[.integer(2)]]),
+                ),
+            ],
+        ))
+    }
+
+    @Test
+    func `Class is encoded with its versions`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Paladin",
+                "source": "XPHB",
+                "_versionUIDs": [
+                    {
+                        "name": "Paladin; Death Knight",
+                        "source": "HB"
+                    }
+                ]
+            }
+            """,
+            value: CharacterClass(name: "Paladin", source: "XPHB", versions: ["Paladin; Death Knight|HB"]),
+        )
+    }
+
+    @Test
+    func `Version is encoded with its class`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Paladin; Death Knight",
+                "source": "HB",
+                "_versionOf": {
+                    "name": "Paladin",
+                    "source": "XPHB"
+                }
+            }
+            """,
+            value: CharacterClass(name: "Paladin; Death Knight", source: "HB", versionOf: "Paladin|XPHB"),
         )
     }
 }
