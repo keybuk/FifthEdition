@@ -147,10 +147,10 @@ public struct Spell: Equatable, Hashable, Sendable {
 
     // MARK: Media
 
-    /// Whether flavor text is available for the spell.
+    /// Whether there is lore about the spell.
     public var hasFluff: Bool = false
 
-    /// Whether images are available for the spell.
+    /// Whether there are images of the spell.
     public var hasFluffImages: Bool = false
 }
 

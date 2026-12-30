@@ -61,10 +61,10 @@ public extension Condition {
 
         // MARK: Media
 
-        /// Whether additional descriptive content is available for the condition.
+        /// Whether there is lore about the condition.
         public var hasFluff: Bool = false
 
-        /// Whether images are available for the condition.
+        /// Whether there are images of the condition.
         public var hasFluffImages: Bool = false
     }
 }

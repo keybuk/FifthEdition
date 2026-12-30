@@ -63,10 +63,10 @@ public extension Status {
 
         // MARK: Media
 
-        /// Whether additional descriptive content is available for the status.
+        /// Whether there is lore about the status.
         public var hasFluff: Bool = false
 
-        /// Whether images are available for the status.
+        /// Whether there are images of the status.
         public var hasFluffImages: Bool = false
     }
 }
