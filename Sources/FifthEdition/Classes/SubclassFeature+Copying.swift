@@ -52,6 +52,17 @@ extension SubclassFeature: CopyDecodable {
         case .srd52: srd52 = parent.srd52
         case .basicRules: basicRules = parent.basicRules
         case .basicRules2024: basicRules2024 = parent.basicRules2024
+        case .languageProficiencies: languageProficiencies = parent.languageProficiencies
+        case .skillProficiencies: skillProficiencies = parent.skillProficiencies
+        case .weaponProficiencies: weaponProficiencies = parent.weaponProficiencies
+        case .armorProficiencies: armorProficiencies = parent.armorProficiencies
+        case .toolProficiencies: toolProficiencies = parent.toolProficiencies
+        case .savingThrowProficiencies: savingThrowProficiencies = parent.savingThrowProficiencies
+        case .expertise: expertise = parent.expertise
+        case .damageResistances: damageResistances = parent.damageResistances
+        case .damageImmunities: damageImmunities = parent.damageImmunities
+        case .damageVulnerabilities: damageVulnerabilities = parent.damageVulnerabilities
+        case .conditionImmunities: conditionImmunities = parent.conditionImmunities
         case .reprintedAs: reprintedAs = parent.reprintedAs
         }
     }
