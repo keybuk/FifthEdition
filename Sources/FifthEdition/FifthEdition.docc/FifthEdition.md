@@ -59,6 +59,7 @@ Swift support for 5etools schema.
 - ``CopyableContentContainer``
 - ``CopyDecodingConfiguration``
 - ``Entity``
+- ``Fluff``
 - ``FluffIdentifier``
 - ``FluffProviding``
 - ``Index``
