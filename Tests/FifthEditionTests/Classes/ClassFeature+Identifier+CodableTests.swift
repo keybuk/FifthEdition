@@ -21,6 +21,30 @@ struct ClassFeatureIdentifierCodableTests {
     }
 
     @Test
+    func `Identifier as an object`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Primal Knowledge",
+                "className": "Barbarian",
+                "classSource": "PHB",
+                "level": 3,
+                "source": "TCE"
+            }
+            """,
+            value: ClassFeature.Identifier(
+                "Primal Knowledge",
+                characterClass: "Barbarian|PHB",
+                level: 3,
+                source: "TCE",
+            ),
+            encodedJson: """
+            "Primal Knowledge|Barbarian||3|TCE"
+            """,
+        )
+    }
+
+    @Test
     func `Decoding an invalid identifier throws`() {
         #expect(throws: DecodingError.self) {
             try JSONDecoder().decode(ClassFeature.Identifier.self, from: Data(#""Rage|Barbarian""#.utf8))

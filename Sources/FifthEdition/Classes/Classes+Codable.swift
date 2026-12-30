@@ -42,7 +42,12 @@ extension Classes: CopyDecodableContainer {
             configuration: configuration?.subclasses,
             unresolved: &unresolved,
         )
-        classFeatures = try container.decodeIfPresent([ClassFeature].self, forKey: .classFeatures) ?? []
+        classFeatures = try container.decodeCopies(
+            ClassFeature.self,
+            forKey: .classFeatures,
+            configuration: configuration?.classFeatures,
+            unresolved: &unresolved,
+        )
         subclassFeatures = try container.decodeCopies(
             SubclassFeature.self,
             forKey: .subclassFeatures,
