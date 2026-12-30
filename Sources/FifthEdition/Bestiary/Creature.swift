@@ -834,3 +834,8 @@ extension Creature: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .creature
 }
+
+extension Creature: TokenProviding {
+    /// Relative path, within the 5etools image archive, of the directory with the tokens of creatures.
+    public static let tokenDirectory: String = "bestiary/tokens"
+}

@@ -124,3 +124,8 @@ extension Object: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .object
 }
+
+extension Object: TokenProviding {
+    /// Relative path, within the 5etools image archive, of the directory with the tokens of objects.
+    public static let tokenDirectory: String = "objects/tokens"
+}
