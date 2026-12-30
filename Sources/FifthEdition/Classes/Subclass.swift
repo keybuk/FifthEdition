@@ -110,6 +110,14 @@ public struct Subclass: Equatable, Hashable, Sendable {
     /// Optional features that the subclass lets the player choose.
     public var optionalFeatures: [FeatureProgression<OptionalFeatureType>] = []
 
+    /// Spells that homebrew adds to the character's spell list with the subclass.
+    ///
+    /// The spells of the subclasses in books are in ``additionalSpells`` instead.
+    public var spellList: Set<SpellListItem> = []
+
+    /// Spells that homebrew adds with each further choice within the subclass, keyed by the name of the choice.
+    public var subSubclassSpellLists: [String: Set<SpellListItem>] = [:]
+
     // MARK: Media
 
     /// Whether there is lore about the subclass.

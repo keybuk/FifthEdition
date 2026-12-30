@@ -75,6 +75,8 @@ extension Subclass: CopyDecodable {
         case .srd52: srd52 = parent.srd52
         case .basicRules: basicRules = parent.basicRules
         case .basicRules2024: basicRules2024 = parent.basicRules2024
+        case .spellList: spellList = parent.spellList
+        case .subSubclassSpellLists: subSubclassSpellLists = parent.subSubclassSpellLists
         }
     }
 }

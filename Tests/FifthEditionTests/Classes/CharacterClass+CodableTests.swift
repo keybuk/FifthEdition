@@ -229,6 +229,7 @@ struct CharacterClassCodableTests {
             {
                 "name": "Lycanthrope",
                 "source": "HB",
+                "classSpells": ["Moonbeam|PHB"],
                 "requirementsSpecial": "{@disease Curse of Lycanthropy}"
             }
             """,
@@ -236,6 +237,7 @@ struct CharacterClassCodableTests {
                 name: "Lycanthrope",
                 source: "HB",
                 otherRequirements: "{@disease Curse of Lycanthropy}",
+                spellList: [.spell("Moonbeam|PHB")],
             ),
         )
     }

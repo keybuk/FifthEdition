@@ -56,7 +56,8 @@ extension CharacterClass: Codable {
         case basicRules2024
         case copy = "_copy"
 
-        /// Used by homebrew.
+        // Used by homebrew.
+        case spellList = "classSpells"
         case otherRequirements = "requirementsSpecial"
 
         // Added by FifthEdition, and not part of the schema.
@@ -155,6 +156,7 @@ extension CharacterClass: Codable {
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
+        spellList = try container.decodeIfPresent(Set<SpellListItem>.self, forKey: .spellList) ?? []
         otherRequirements = try container.decodeIfPresent(String.self, forKey: .otherRequirements)
         copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
         versionOf = try container.decodeIfPresent(UID.self, forKey: .versionOf)
@@ -213,6 +215,7 @@ extension CharacterClass: Codable {
         try container.encodeIfPresent(srd52, forKey: .srd52)
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
+        try container.encodeIfPresent(!spellList.isEmpty ? spellList : nil, forKey: .spellList)
         try container.encodeIfPresent(otherRequirements, forKey: .otherRequirements)
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
         try container.encodeIfPresent(!versions.isEmpty ? versions : nil, forKey: .versionUIDs, configuration: .object)
