@@ -6,7 +6,7 @@
 //
 
 extension ClassFeature: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case source
         case className
@@ -27,6 +27,13 @@ extension ClassFeature: Codable {
 
         /// Not a property of features in the schema, but one that all published content has.
         case reprintedAs
+
+        /// Missing from the properties of class features in the schema, though it lists them as content that can be
+        /// copied.
+        case copy = "_copy"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case copyOf = "_copyOf"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -51,6 +58,7 @@ extension ClassFeature: Codable {
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
+        copyOf = try container.decodeIfPresent(Identifier.self, forKey: .copyOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -73,5 +81,6 @@ extension ClassFeature: Codable {
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
+        try container.encodeIfPresent(copyOf, forKey: .copyOf)
     }
 }

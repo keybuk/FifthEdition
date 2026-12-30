@@ -127,4 +127,48 @@ struct ClassesCodableTests {
         #expect(classes.subclasses.map(\.characterClass) == ["Barbarian|XPHB"])
         #expect(classes.subclasses.map(\.features) == [parent.features])
     }
+
+    @Test
+    func `Copy of a class feature starts from the feature of its level`() throws {
+        let json = #"""
+        {
+            "classFeature": [
+                {
+                    "name": "Ability Score Improvement",
+                    "source": "HB",
+                    "className": "Berserker",
+                    "classSource": "HB",
+                    "level": 4,
+                    "_copy": {
+                        "name": "Ability Score Improvement",
+                        "source": "XPHB",
+                        "className": "Barbarian",
+                        "classSource": "XPHB",
+                        "level": 8
+                    }
+                }
+            ]
+        }
+        """#
+        let data = Data(json.utf8)
+        #expect(try JSONDecoder().decode(Classes.self, from: data).classFeatures == [])
+        #expect(throws: UnresolvedCopiesError([.classFeature: ["Ability Score Improvement|XPHB"]])) {
+            try JSONDecoder().decode(Classes.self, from: data, configuration: Classes.emptyConfiguration)
+        }
+
+        let parents = [4, 8].map { level in
+            ClassFeature(
+                name: "Ability Score Improvement",
+                source: "XPHB",
+                characterClass: "Barbarian|XPHB",
+                level: level,
+                entries: [.integer(level)],
+            )
+        }
+        var configuration = Classes.emptyConfiguration
+        Classes(classFeatures: parents).addParents(to: &configuration)
+        let classes = try JSONDecoder().decode(Classes.self, from: data, configuration: configuration)
+        #expect(classes.classFeatures.map(\.level) == [4])
+        #expect(classes.classFeatures.map(\.entries) == [[.integer(8)]])
+    }
 }

@@ -36,7 +36,7 @@ import MemberwiseInit
 /// ```
 ///
 /// ## Copies
-/// A class, subclass, or subclass feature may be a ``Copy`` of another, its parent, which is often in another file.
+/// A class, subclass, or feature of either may be a ``Copy`` of another, its parent, which is often in another file.
 /// Decoding with a ``DecodingConfiguration`` resolves every copy, or throws ``UnresolvedCopiesError`` when neither the
 /// file nor the configuration holds its parent. Decoding without one leaves out any copy whose parent is not in the
 /// file. See <doc:Parsing#Resolving-Copies> for more.
@@ -88,7 +88,7 @@ extension Classes: CopyableContentContainer {
     /// Adds content to the parents that a configuration holds.
     ///
     /// The configuration keeps any parent that it already holds with the same identity. Content of a kind that the
-    /// container doesn't hold, or that is never copied, is ignored.
+    /// container doesn't hold is ignored.
     ///
     /// - Parameters:
     ///   - contents: Content that copies may start from.
@@ -102,6 +102,7 @@ extension Classes: CopyableContentContainer {
         switch entity {
         case .class: configuration.classes.addParents(contents)
         case .subclass: configuration.subclasses.addParents(contents)
+        case .classFeature: configuration.classFeatures.addParents(contents)
         case .subclassFeature: configuration.subclassFeatures.addParents(contents)
         default: break
         }
