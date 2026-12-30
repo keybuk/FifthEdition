@@ -699,6 +699,9 @@
     "Origin:" : {
       "comment" : "Title of the stat of a language giving where it originates."
     },
+    "Other Prerequisites:" : {
+      "comment" : "Title of the requirements for taking a class in addition to another that aren't ability scores."
+    },
     "Pantheon:" : {
       "comment" : "Title of a line in the stats of a deity, with the pantheon that it belongs to."
     },

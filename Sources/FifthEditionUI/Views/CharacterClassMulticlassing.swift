@@ -12,6 +12,12 @@ import SwiftUI
 ///
 /// There is no view for a class that doesn't have any.
 struct CharacterClassMulticlassing: View {
+    /// Locale to format text in.
+    @Environment(\.locale) private var locale
+
+    /// Style to display inline markup in.
+    @Environment(\.markupStyle) private var markupStyle
+
     /// Class to display the rules of.
     private let characterClass: CharacterClass
 
@@ -41,6 +47,10 @@ struct CharacterClassMulticlassing: View {
                     .padding(.bottom, 8)
                 } else if let requirements = multiclassing.requirements {
                     CharacterClassRequirements(requirements)
+                }
+
+                if let requirements = multiclassing.otherRequirements {
+                    Stat("Other Prerequisites:", "\(markup: requirements, style: markupStyle, locale: locale)")
                 }
 
                 if !multiclassing.entries.isEmpty {
@@ -114,6 +124,25 @@ struct CharacterClassMulticlassing: View {
                 armor: [.category(.shield)],
                 weapons: [.category(.simple), .category(.martial)],
             ),
+        ),
+    )
+
+    ScrollView {
+        VStack(alignment: .leading) {
+            CharacterClassMulticlassing(characterClass, edition: .legacy)
+        }
+        .tint(.statBlock)
+        .padding()
+    }
+}
+
+#Preview("Other Prerequisites") {
+    let characterClass = CharacterClass(
+        name: "Lycanthrope",
+        source: "HB",
+        multiclassing: .init(
+            requirements: .init(alternatives: [[.strength: 13, .dexterity: 13]]),
+            otherRequirements: "Curse of Lycanthropy",
         ),
     )
 
