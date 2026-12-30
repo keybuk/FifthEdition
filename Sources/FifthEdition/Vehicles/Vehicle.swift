@@ -55,7 +55,7 @@ extension Vehicle: PublishedContent {
     public static let entity: Entity = .vehicle
 
     /// Content of the case, whose properties are those of the vehicle.
-    private var content: any PublishedContent {
+    private var content: any PublishedContent & TokenProviding {
         get {
             switch self {
             case let .creature(creature, _): creature
@@ -141,5 +141,25 @@ extension Vehicle: PublishedContent {
     /// Edition of the rules this vehicle belongs to.
     public var edition: Edition {
         content.edition
+    }
+}
+
+extension Vehicle: TokenProviding {
+    /// Relative path, within the 5etools image archive, of the directory with the tokens of vehicles.
+    ///
+    /// This is also where the token of a vehicle that is described as a creature or an object is found, so use the
+    /// ``tokenPath`` of the vehicle rather than that of the creature or object.
+    public static let tokenDirectory: String = "vehicles/tokens"
+
+    /// Whether the vehicle has a token image.
+    public var hasToken: Bool {
+        get { content.hasToken }
+        set { content.hasToken = newValue }
+    }
+
+    /// Vehicle whose token image this vehicle uses.
+    public var token: CreatureToken? {
+        get { content.token }
+        set { content.token = newValue }
     }
 }

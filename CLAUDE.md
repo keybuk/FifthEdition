@@ -372,6 +372,7 @@ Ergonomic Swift over a literal transcription of the schema. `Creature` is the mo
 - Every content type conforms to `PublishedContent` (entity, name, source, page, srd, srd52, basicRules, basicRules2024,
   reprintedAs), even where the schema omits some of them. It refines `CodableContent` (entity, name, source, and
   `Codable`), which `Book`, `Adventure`, and lookup data with no page (`ItemEntry`) conform to by itself.
+  Content with `hasToken` also conforms to `TokenProviding`, which gives it a `tokenPath`.
 - Every container found at a fixed place in the 5etools source conforms to `ContentContainer`, which lists the
   `collections` of `CodableContent` it holds and gives the `location` of its files. A collection only says its
   `entity` when it differs from the type's (`.init(\.groups, entity: .itemGroup)`). Add new containers to

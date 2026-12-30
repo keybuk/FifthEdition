@@ -132,6 +132,11 @@ extension Vehicle.InfernalWarMachine: PublishedContent {
     public static let entity: Entity = .vehicle
 }
 
+extension Vehicle.InfernalWarMachine: TokenProviding {
+    /// Relative path, within the 5etools image archive, of the directory with the tokens of vehicles.
+    public static let tokenDirectory: String = Vehicle.tokenDirectory
+}
+
 public extension Vehicle.InfernalWarMachine {
     /// Returns how hard the war machine is to hit.
     ///
