@@ -28,4 +28,16 @@ struct ClassTableGroupChangeableTests {
         let replacement = Replacement("class=Paladin", replacement: "class=Death Knight", isTagInsensitive: true)
         #expect(try Self.group.applying(.replace(replacement)) == Self.group)
     }
+
+    @Test
+    func `Name is the title`() {
+        var group = Self.group
+        #expect(group.name == "Spell Slots per Spell Level")
+
+        group.name = "Spell Slots"
+        #expect(group.title == "Spell Slots")
+
+        group.title = nil
+        #expect(group.name == "")
+    }
 }

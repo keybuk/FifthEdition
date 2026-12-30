@@ -67,6 +67,35 @@ struct CharacterClassCopyingTests {
     }
 
     @Test
+    func `Copy changes the list of features and adds columns`() throws {
+        let json = #"""
+        {
+            "name": "Death Knight",
+            "source": "HB",
+            "_copy": {
+                "name": "Paladin",
+                "source": "XPHB",
+                "_mod": {
+                    "classFeatures": [
+                        {"mode": "replaceTxt", "replace": "Paladin", "with": "Death Knight"},
+                        {"mode": "appendArr", "items": "Death Coil|Death Knight|HB|2"}
+                    ],
+                    "classTableGroups": {
+                        "mode": "appendArr",
+                        "items": {"colLabels": ["Runes"], "rows": [[3]]}
+                    }
+                }
+            }
+        }
+        """#
+        let copy = try decodeCopy(json: json, of: Self.paladin)
+        #expect(copy.features == ["Lay On Hands|Death Knight|XPHB|1", "Death Coil|Death Knight|HB|2"])
+        #expect(copy.tableGroups == Self.paladin.tableGroups + [
+            ClassTableGroup(columns: ["Runes"], rows: .entries([[.integer(3)]])),
+        ])
+    }
+
+    @Test
     func `Copy takes the part of the spellcasting that it leaves out`() throws {
         let json = #"""
         {
