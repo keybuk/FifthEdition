@@ -15,6 +15,11 @@ public extension CharacterClass {
         /// of the class.
         public var requirements: Requirements?
 
+        /// Other requirements that homebrew gives in words, or `nil` when there are none.
+        ///
+        /// May contain inline markup. See <doc:Markup>.
+        public var otherRequirements: String?
+
         /// Proficiencies that the character gains with the class, in place of those that a new character has.
         public var proficienciesGained: StartingProficiencies?
 

@@ -90,6 +90,7 @@ extension CharacterClass: CopyDecodable {
         case .srd52: srd52 = parent.srd52
         case .basicRules: basicRules = parent.basicRules
         case .basicRules2024: basicRules2024 = parent.basicRules2024
+        case .otherRequirements: otherRequirements = parent.otherRequirements
         }
     }
 }

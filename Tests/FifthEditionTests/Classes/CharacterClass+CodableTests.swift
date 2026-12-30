@@ -223,6 +223,24 @@ struct CharacterClassCodableTests {
     }
 
     @Test
+    func `Class with properties used by homebrew`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Lycanthrope",
+                "source": "HB",
+                "requirementsSpecial": "{@disease Curse of Lycanthropy}"
+            }
+            """,
+            value: CharacterClass(
+                name: "Lycanthrope",
+                source: "HB",
+                otherRequirements: "{@disease Curse of Lycanthropy}",
+            ),
+        )
+    }
+
+    @Test
     func `More than one hit die throws`() {
         let json = """
         {
