@@ -96,7 +96,7 @@ struct ClassFeatureCodableTests {
     }
 
     @Test
-    func `Class feature with proficiencies and defenses`() throws {
+    func `Class feature with proficiencies, defenses and resources`() throws {
         try testCodable(
             json: """
             {
@@ -116,7 +116,8 @@ struct ClassFeatureCodableTests {
                 "resist": ["cold"],
                 "immune": ["fire"],
                 "vulnerable": ["thunder"],
-                "conditionImmune": ["poisoned"]
+                "conditionImmune": ["poisoned"],
+                "resources": [{"name": "Embers", "type": "pointPool", "count": 3}]
             }
             """,
             value: ClassFeature(
@@ -131,6 +132,7 @@ struct ClassFeatureCodableTests {
                 damageVulnerabilities: [.damage(.thunder)],
                 expertise: [Proficiencies(choices: [.init(from: [.group(.proficientSkill)])])],
                 languageProficiencies: [Proficiencies(choices: [.init(from: [.group(.any)])])],
+                resources: [ResourcePool("Embers", type: .points, count: .fixed(3))],
                 savingThrowProficiencies: [Proficiencies([.dexterity])],
                 skillProficiencies: [Proficiencies([.deception])],
                 toolProficiencies: [Proficiencies(choices: [.init(from: [.group(.artisansTools)])])],
