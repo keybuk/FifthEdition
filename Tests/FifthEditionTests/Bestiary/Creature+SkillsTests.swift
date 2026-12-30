@@ -122,7 +122,7 @@ struct CreatureSkillsFormatStyleTests {
 
         let formatter = Creature.Skills.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(skills)
-        #expect(formatted == "Persuasion +2, Sleight Of Hand +3")
+        #expect(formatted == "Persuasion +2, Sleight of Hand +3")
 
         let attributed = formatter.attributed.format(skills)
         #expect(String(attributed.characters) == formatted)
@@ -135,7 +135,7 @@ struct CreatureSkillsFormatStyleTests {
         #expect(attributed[range].abilityModifier == skills[.persuasion])
         #expect(attributed[range].roll == .skillCheck(skill: .persuasion, modifier: .modifier(2), name: nil))
 
-        range = try #require(attributed.range(of: "Sleight Of Hand"))
+        range = try #require(attributed.range(of: "Sleight of Hand"))
         #expect(attributed[range].skill == .sleightOfHand)
 
         range = try #require(attributed.range(of: "+3"))
@@ -182,7 +182,7 @@ struct CreatureSkillsFormatStyleTests {
 
         let formatter = Creature.Skills.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(skills)
-        #expect(formatted == "Persuasion +2, Sleight Of Hand +3, advantage against humans")
+        #expect(formatted == "Persuasion +2, Sleight of Hand +3, advantage against humans")
 
         let attributed = formatter.attributed.format(skills)
         #expect(String(attributed.characters) == formatted)
@@ -194,7 +194,7 @@ struct CreatureSkillsFormatStyleTests {
         range = try #require(attributed.range(of: "+2"))
         #expect(attributed[range].abilityModifier == skills[.persuasion])
 
-        range = try #require(attributed.range(of: "Sleight Of Hand"))
+        range = try #require(attributed.range(of: "Sleight of Hand"))
         #expect(attributed[range].skill == .sleightOfHand)
 
         range = try #require(attributed.range(of: "+3"))

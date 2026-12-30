@@ -1006,11 +1006,16 @@ struct SkillCodingKeyTests {
 struct SkillFormatStyleTests {
     static let locale = Locale(identifier: "en_US")
 
+    /// Returns the name of a skill as 2024 stat blocks print it.
+    static func titleCasedName(of skill: Skill) -> String {
+        if skill == .sleightOfHand { "Sleight of Hand" } else { skill.rawValue.capitalized }
+    }
+
     @Test(arguments: Skill.allCases)
-    func `skill() formats capitalized name`(skill: Skill) {
+    func `skill() formats title-cased name`(skill: Skill) {
         let formatter = Skill.FormatStyle().locale(Self.locale)
         let formatted = formatter.format(skill)
-        #expect(formatted == skill.rawValue.capitalized(with: Self.locale))
+        #expect(formatted == Self.titleCasedName(of: skill))
 
         let attributed = formatter.attributed.format(skill)
         #expect(String(attributed.characters) == formatted)
@@ -1018,10 +1023,10 @@ struct SkillFormatStyleTests {
     }
 
     @Test(arguments: Skill.allCases)
-    func `skill() capitalizes name in English for other locales`(skill: Skill) {
+    func `skill() title-cases name in English for other locales`(skill: Skill) {
         let formatter = Skill.FormatStyle().locale(Locale(identifier: "tr_TR"))
         let formatted = formatter.format(skill)
-        #expect(formatted == skill.rawValue.capitalized)
+        #expect(formatted == Self.titleCasedName(of: skill))
 
         let attributed = formatter.attributed.format(skill)
         #expect(String(attributed.characters) == formatted)

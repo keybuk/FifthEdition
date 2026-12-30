@@ -341,7 +341,7 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// ```swift
     /// Skills([.deception: 4, .sleightOfHand: 3])
     ///     .formatted()
-    /// // "Deception +4, Sleight Of Hand +3"
+    /// // "Deception +4, Sleight of Hand +3"
     /// ```
     public var skills: Skills = [:]
 
