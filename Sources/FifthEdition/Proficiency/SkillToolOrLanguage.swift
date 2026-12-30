@@ -56,7 +56,7 @@ extension SkillToolOrLanguage: ProficiencyValue {
         case tool = "anyTool"
     }
 
-    /// Initialize from the name of a known skill, tool, or language.
+    /// Initialize from the name of a known skill, tool, or language, or the name and source of any tool.
     /// - Parameter proficiencyName: Name of the skill, tool, or language.
     public init?(proficiencyName: String) {
         // Only the known names of tools and languages say which of them an unknown name would be.
@@ -66,6 +66,9 @@ extension SkillToolOrLanguage: ProficiencyValue {
             self = .tool(tool)
         } else if let language = Language(option: proficiencyName) {
             self = .language(language)
+        } else if proficiencyName.contains("|") {
+            // Tools are items, so only they are named with a source ("engineering kit|MH").
+            self = .tool(Tool(rawValue: proficiencyName))
         } else {
             return nil
         }

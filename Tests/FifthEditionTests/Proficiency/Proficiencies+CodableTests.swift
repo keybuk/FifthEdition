@@ -197,6 +197,18 @@ struct ProficienciesCodableTests {
     }
 
     @Test
+    func `Tool of homebrew among skills, tools and languages`() throws {
+        try testCodable(
+            json: """
+            {
+                "engineering kit|MH": true
+            }
+            """,
+            value: Proficiencies<SkillToolOrLanguage>([.tool(Tool(rawValue: "engineering kit|MH"))]),
+        )
+    }
+
+    @Test
     func `Unknown skill throws`() {
         #expect(throws: DecodingError.self) {
             try JSONDecoder().decode(Proficiencies<Skill>.self, from: Data(#"{"basketry": true}"#.utf8))
