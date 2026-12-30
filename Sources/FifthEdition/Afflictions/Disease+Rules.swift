@@ -66,10 +66,10 @@ public extension Disease {
 
         // MARK: Media
 
-        /// Whether additional descriptive content is available for the disease.
+        /// Whether there is lore about the disease.
         public var hasFluff: Bool = false
 
-        /// Whether images are available for the disease.
+        /// Whether there are images of the disease.
         public var hasFluffImages: Bool = false
     }
 }

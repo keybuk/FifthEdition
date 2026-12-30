@@ -88,10 +88,10 @@ public extension Language {
 
         // MARK: Media
 
-        /// Whether additional descriptive content is available for the language.
+        /// Whether there is lore about the language.
         public var hasFluff: Bool = false
 
-        /// Whether images are available for the language.
+        /// Whether there are images of the language.
         public var hasFluffImages: Bool = false
     }
 }

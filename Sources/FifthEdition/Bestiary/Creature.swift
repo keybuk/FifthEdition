@@ -823,16 +823,28 @@ public struct Creature: Equatable, Hashable, Sendable {
 
     // TODO: brew fluff.
 
-    /// Whether flavor text is available for the creature.
+    /// Whether there is lore about the creature.
     public var hasFluff: Bool = false
 
-    /// Whether images are available for the creature.
+    /// Whether there are images of the creature.
     public var hasFluffImages: Bool = false
 }
 
 extension Creature: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .creature
+}
+
+extension Creature: FluffProviding {
+    /// Kind of content that the fluff of a creature is.
+    public static let fluffEntity: Entity = .creatureFluff
+
+    /// Identifiers to find the fluff of the creature by, in order of preference.
+    ///
+    /// A version of a creature that has no fluff of its own uses that of the creature.
+    public var fluffIdentifiers: [FluffIdentifier] {
+        [uid, versionOf].compactMap(\.self).map { FluffIdentifier($0.name, source: $0.source) }
+    }
 }
 
 extension Creature: TokenProviding {
