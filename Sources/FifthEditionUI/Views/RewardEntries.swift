@@ -59,7 +59,7 @@ public struct RewardEntries: View {
 
             if !reward.seeAlsoFacilities.isEmpty {
                 Text(
-                    "See also: \(reward.seeAlsoFacilities, format: .uids(.bastionFacility, case: .capitalized), style: markupStyle, locale: locale).",
+                    "See also: \(reward.seeAlsoFacilities, format: .uids(.bastionFacility, case: .titleCased), style: markupStyle, locale: locale).",
                     bundle: .module,
                 )
                 .foregroundStyle(Color.secondary)

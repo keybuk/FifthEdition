@@ -22,7 +22,7 @@ public extension Item.Attunement {
         /// For example:
         /// ```swift
         /// Item.Attunement(requirement: .anyone)
-        ///     .formatted(.itemAttunement(case: .capitalized))
+        ///     .formatted(.itemAttunement(case: .titleCased))
         /// // "Requires Attunement"
         ///
         /// Item.Attunement(requirement: .anyone)
@@ -30,8 +30,8 @@ public extension Item.Attunement {
         /// // "requires attunement"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
-            /// Capitalize each word, as in 2024 books.
-            case capitalized
+            /// Capitalize each word but the short ones such as "of", as in 2024 books.
+            case titleCased
 
             /// Use lowercase, as in 2014 books.
             case lowercased
@@ -48,7 +48,7 @@ public extension Item.Attunement {
         /// - Parameters:
         ///   - case: How to capitalize the formatted value.
         ///   - locale: The locale of the format style.
-        public init(case: Case = .capitalized, locale: Locale = .autoupdatingCurrent) {
+        public init(case: Case = .titleCased, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
             self.locale = locale
         }
@@ -96,7 +96,7 @@ public extension Item.Attunement.FormatStyle {
 
             // Capitalization of English game term not localized.
             attributed = switch style.case {
-            case .capitalized: attributed.titleCased
+            case .titleCased: attributed.titleCased
             case .lowercased: attributed.lowercased()
             }
 
@@ -129,7 +129,7 @@ public extension FormatStyle where Self == Item.Attunement.FormatStyle {
     /// - Parameters:
     ///   - case: How to capitalize the formatted value.
     /// - Returns: Format style.
-    static func itemAttunement(case: Self.Case = .capitalized) -> Self {
+    static func itemAttunement(case: Self.Case = .titleCased) -> Self {
         Self(case: `case`)
     }
 }

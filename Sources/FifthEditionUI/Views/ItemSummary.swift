@@ -69,7 +69,7 @@ struct ItemSummary: View {
 
         let format: Item.Attunement.FormatStyle = switch edition {
         case .legacy: .itemAttunement(case: .lowercased)
-        case .modern: .itemAttunement(case: .capitalized)
+        case .modern: .itemAttunement(case: .titleCased)
         }
         return Text("\(attunement, format: format, style: markupStyle, locale: locale)", bundle: .module)
     }
@@ -93,7 +93,7 @@ struct ItemSummary: View {
 
         let format: Item.Classification.FormatStyle = switch edition {
         case .legacy: .itemClassification(case: .sentence, part: part)
-        case .modern: .itemClassification(case: .capitalized, part: part)
+        case .modern: .itemClassification(case: .titleCased, part: part)
         }
         guard !classification.formatted(format).isEmpty else { return nil }
 

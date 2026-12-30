@@ -22,7 +22,7 @@ public extension Prerequisite {
         /// For example:
         /// ```swift
         /// Prerequisite(feats: [.init("spellfire spark|FRHoF")])
-        ///     .formatted(.prerequisite(case: .capitalized))
+        ///     .formatted(.prerequisite(case: .titleCased))
         /// // "Spellfire Spark"
         ///
         /// Prerequisite(feats: [.init("spellfire spark|FRHoF")])
@@ -30,8 +30,8 @@ public extension Prerequisite {
         /// // "spellfire spark"
         /// ```
         public enum Case: String, CaseIterable, Codable, Sendable {
-            /// Capitalize each word, as in 2024 books.
-            case capitalized
+            /// Capitalize each word but the short ones such as "of", as in 2024 books.
+            case titleCased
 
             /// Write names as they are in the middle of a sentence, as in 2014 books.
             case lowercased
@@ -145,7 +145,7 @@ public extension Prerequisite {
         ///   - training: How to write the use of armor.
         ///   - locale: The locale of the format style.
         public init(
-            case: Case = .capitalized,
+            case: Case = .titleCased,
             kind: Kind = .shown,
             level: Level = .cardinal,
             minimum: Minimum = .abbreviated,
@@ -230,7 +230,7 @@ public extension FormatStyle where Self == Prerequisite.FormatStyle {
     ///   - training: How to write the use of armor.
     /// - Returns: Format style.
     static func prerequisite(
-        case: Self.Case = .capitalized,
+        case: Self.Case = .titleCased,
         kind: Self.Kind = .shown,
         level: Self.Level = .cardinal,
         minimum: Self.Minimum = .abbreviated,
