@@ -96,6 +96,50 @@ struct ClassFeatureCodableTests {
     }
 
     @Test
+    func `Class feature with proficiencies and defenses`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Forged in Fire",
+                "source": "HB",
+                "className": "Artificer",
+                "classSource": "TCE",
+                "level": 3,
+                "entries": [],
+                "languageProficiencies": [{"any": 1}],
+                "skillProficiencies": [{"deception": true}],
+                "weaponProficiencies": [{"firearms": true}],
+                "armorProficiencies": [{"heavy": true}],
+                "toolProficiencies": [{"anyArtisansTool": 1}],
+                "savingThrowProficiencies": [{"dex": true}],
+                "expertise": [{"anyProficientSkill": 1}],
+                "resist": ["cold"],
+                "immune": ["fire"],
+                "vulnerable": ["thunder"],
+                "conditionImmune": ["poisoned"]
+            }
+            """,
+            value: ClassFeature(
+                name: "Forged in Fire",
+                source: "HB",
+                characterClass: "Artificer|TCE",
+                level: 3,
+                armorProficiencies: [Proficiencies([.category(.heavy)])],
+                conditionImmunities: [.condition(.poisoned)],
+                damageImmunities: [.damage(.fire)],
+                damageResistances: [.damage(.cold)],
+                damageVulnerabilities: [.damage(.thunder)],
+                expertise: [Proficiencies(choices: [.init(from: [.group(.proficientSkill)])])],
+                languageProficiencies: [Proficiencies(choices: [.init(from: [.group(.any)])])],
+                savingThrowProficiencies: [Proficiencies([.dexterity])],
+                skillProficiencies: [Proficiencies([.deception])],
+                toolProficiencies: [Proficiencies(choices: [.init(from: [.group(.artisansTools)])])],
+                weaponProficiencies: [WeaponProficiencies([.firearms])],
+            ),
+        )
+    }
+
+    @Test
     func `Unknown form throws`() {
         let json = """
         {

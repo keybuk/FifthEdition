@@ -87,6 +87,41 @@ public struct SubclassFeature: Equatable, Hashable, Sendable {
     ///
     /// A feature with depth `2` is part of the one before it at the same level.
     public var headingDepth: Int?
+
+    // MARK: Tags
+
+    /// Proficiencies with armor that the feature gives, with a set for each choice that the player has.
+    public var armorProficiencies: [Proficiencies<ArmorProficiency>] = []
+
+    /// Conditions that the feature gives immunity to.
+    public var conditionImmunities: Set<Susceptible> = []
+
+    /// Types of damage that the feature gives immunity to.
+    public var damageImmunities: Set<Susceptible> = []
+
+    /// Types of damage that the feature gives resistance to.
+    public var damageResistances: Set<Susceptible> = []
+
+    /// Types of damage that the feature gives vulnerability to.
+    public var damageVulnerabilities: Set<Susceptible> = []
+
+    /// Expertise that the feature gives, with a set for each choice that the player has.
+    public var expertise: [Proficiencies<SkillToolOrLanguage>] = []
+
+    /// Languages that the feature gives, with a set for each choice that the player has.
+    public var languageProficiencies: [Proficiencies<Language>] = []
+
+    /// Proficiencies in saving throws that the feature gives, with a set for each choice that the player has.
+    public var savingThrowProficiencies: [Proficiencies<Ability>] = []
+
+    /// Proficiencies in skills that the feature gives, with a set for each choice that the player has.
+    public var skillProficiencies: [Proficiencies<Skill>] = []
+
+    /// Proficiencies with tools that the feature gives, with a set for each choice that the player has.
+    public var toolProficiencies: [Proficiencies<Tool>] = []
+
+    /// Proficiencies with weapons that the feature gives, with a set for each choice that the player has.
+    public var weaponProficiencies: [WeaponProficiencies] = []
 }
 
 extension SubclassFeature: PublishedContent {

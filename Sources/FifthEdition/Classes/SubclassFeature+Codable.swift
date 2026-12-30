@@ -29,6 +29,21 @@ extension SubclassFeature: Codable {
         case basicRules2024
         case copy = "_copy"
 
+        // Used by homebrew.
+        case languageProficiencies
+        case skillProficiencies
+        case weaponProficiencies
+        // TODO: itemMasteries.
+        // TODO: itemMasteriesProgression.
+        case armorProficiencies
+        case toolProficiencies
+        case savingThrowProficiencies
+        case expertise
+        case damageResistances = "resist"
+        case damageImmunities = "immune"
+        case damageVulnerabilities = "vulnerable"
+        case conditionImmunities = "conditionImmune"
+
         /// Not a property of features in the schema, but one that all published content has.
         case reprintedAs
 
@@ -63,6 +78,54 @@ extension SubclassFeature: Codable {
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
+        languageProficiencies = try container.decodeIfPresent(
+            [Proficiencies<Language>].self,
+            forKey: .languageProficiencies,
+        ) ?? []
+        skillProficiencies = try container.decodeIfPresent(
+            [Proficiencies<Skill>].self,
+            forKey: .skillProficiencies,
+        ) ?? []
+        weaponProficiencies = try container.decodeIfPresent(
+            [WeaponProficiencies].self,
+            forKey: .weaponProficiencies,
+        ) ?? []
+        armorProficiencies = try container.decodeIfPresent(
+            [Proficiencies<ArmorProficiency>].self,
+            forKey: .armorProficiencies,
+        ) ?? []
+        toolProficiencies = try container.decodeIfPresent(
+            [Proficiencies<Tool>].self,
+            forKey: .toolProficiencies,
+        ) ?? []
+        savingThrowProficiencies = try container.decodeIfPresent(
+            [Proficiencies<Ability>].self,
+            forKey: .savingThrowProficiencies,
+        ) ?? []
+        expertise = try container.decodeIfPresent(
+            [Proficiencies<SkillToolOrLanguage>].self,
+            forKey: .expertise,
+        ) ?? []
+        damageResistances = try container.decodeIfPresent(
+            Set<Susceptible>.self,
+            forKey: .damageResistances,
+            configuration: .damageResistance,
+        ) ?? []
+        damageImmunities = try container.decodeIfPresent(
+            Set<Susceptible>.self,
+            forKey: .damageImmunities,
+            configuration: .damageImmunity,
+        ) ?? []
+        damageVulnerabilities = try container.decodeIfPresent(
+            Set<Susceptible>.self,
+            forKey: .damageVulnerabilities,
+            configuration: .damageVulnerability,
+        ) ?? []
+        conditionImmunities = try container.decodeIfPresent(
+            Set<Susceptible>.self,
+            forKey: .conditionImmunities,
+            configuration: .conditionImmunity,
+        ) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         copyOf = try container.decodeIfPresent(Identifier.self, forKey: .copyOf)
     }
@@ -89,6 +152,54 @@ extension SubclassFeature: Codable {
         try container.encodeIfPresent(srd52, forKey: .srd52)
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
+        try container.encodeIfPresent(
+            !languageProficiencies.isEmpty ? languageProficiencies : nil,
+            forKey: .languageProficiencies,
+        )
+        try container.encodeIfPresent(
+            !skillProficiencies.isEmpty ? skillProficiencies : nil,
+            forKey: .skillProficiencies,
+        )
+        try container.encodeIfPresent(
+            !weaponProficiencies.isEmpty ? weaponProficiencies : nil,
+            forKey: .weaponProficiencies,
+        )
+        try container.encodeIfPresent(
+            !armorProficiencies.isEmpty ? armorProficiencies : nil,
+            forKey: .armorProficiencies,
+        )
+        try container.encodeIfPresent(
+            !toolProficiencies.isEmpty ? toolProficiencies : nil,
+            forKey: .toolProficiencies,
+        )
+        try container.encodeIfPresent(
+            !savingThrowProficiencies.isEmpty ? savingThrowProficiencies : nil,
+            forKey: .savingThrowProficiencies,
+        )
+        try container.encodeIfPresent(
+            !expertise.isEmpty ? expertise : nil,
+            forKey: .expertise,
+        )
+        try container.encodeIfPresent(
+            !damageResistances.isEmpty ? damageResistances : nil,
+            forKey: .damageResistances,
+            configuration: .damageResistance,
+        )
+        try container.encodeIfPresent(
+            !damageImmunities.isEmpty ? damageImmunities : nil,
+            forKey: .damageImmunities,
+            configuration: .damageImmunity,
+        )
+        try container.encodeIfPresent(
+            !damageVulnerabilities.isEmpty ? damageVulnerabilities : nil,
+            forKey: .damageVulnerabilities,
+            configuration: .damageVulnerability,
+        )
+        try container.encodeIfPresent(
+            !conditionImmunities.isEmpty ? conditionImmunities : nil,
+            forKey: .conditionImmunities,
+            configuration: .conditionImmunity,
+        )
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try container.encodeIfPresent(copyOf, forKey: .copyOf)
     }
