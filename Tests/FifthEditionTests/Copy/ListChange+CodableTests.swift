@@ -137,6 +137,19 @@ struct ListChangeCodableTests {
     }
 
     @Test
+    func `setProp codes replaceAll(with:)`() throws {
+        try testCodable(
+            json: #"{"mode": "setProp", "value": ["Bite", "Claw"]}"#,
+            value: ListChange<NamedItem>.replaceAll(with: ["Bite", "Claw"]),
+        )
+    }
+
+    @Test
+    func `setProp decodes a null value as removeAll`() throws {
+        #expect(try Self.decode(#"{"mode": "setProp", "value": null}"#) == .removeAll)
+    }
+
+    @Test
     func `encoding throws on change(_:_:)`() {
         #expect(throws: EncodingError.self) {
             try JSONEncoder().encode(ListChange<NamedItem>.change(.named("Bite"), .addToHit(2)))
@@ -146,6 +159,8 @@ struct ListChangeCodableTests {
     @Test(arguments: [
         #""clear""#,
         #"{"mode": "scalarMultXp", "scalar": 2}"#,
+        #"{"mode": "setProp"}"#,
+        #"{"mode": "setProp", "prop": "name", "value": ["Bite"]}"#,
         #"{"mode": "replaceArr", "replace": {"regex": "(Bite"}, "items": ["Gnaw"]}"#,
     ])
     func `decoding throws on an unknown change or an invalid pattern`(json: String) {

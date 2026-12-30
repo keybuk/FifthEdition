@@ -44,6 +44,9 @@ public enum ListChange<Element: Changeable & Named & Hashable>: Equatable, Hasha
     /// Replaces the item that a target finds with other items, or adds them to the end of the list when the target
     /// finds nothing and `orAppend` is `true`.
     case replace(_ target: Target, with: [Element], orAppend: Bool = false)
+
+    /// Replaces every item with other items.
+    case replaceAll(with: [Element])
 }
 
 extension ListChange: Sendable where Element: Sendable, Element.Change: Sendable {}
