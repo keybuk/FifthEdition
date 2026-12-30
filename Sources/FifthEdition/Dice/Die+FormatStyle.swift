@@ -36,13 +36,18 @@ public extension Die {
         /// The locale of the format style.
         public var locale: Locale
 
+        /// Roll made with the die, set as the `roll` attribute of the attributed text.
+        public var roll: MarkupRoll?
+
         /// Creates a format style.
         ///
         /// - Parameters:
         ///   - case: How to capitalize the formatted value.
+        ///   - roll: Roll made with the die, set as the `roll` attribute of the attributed text.
         ///   - locale: The locale of the format style.
-        public init(case: Case = .lowercased, locale: Locale = .autoupdatingCurrent) {
+        public init(case: Case = .lowercased, roll: MarkupRoll? = nil, locale: Locale = .autoupdatingCurrent) {
             self.case = `case`
+            self.roll = roll
             self.locale = locale
         }
 
@@ -98,6 +103,11 @@ public extension Die.FormatStyle {
                 )
             }
             attributed.die = value
+
+            if let roll = style.roll {
+                attributed.roll = roll
+            }
+
             return attributed
         }
 
@@ -118,9 +128,11 @@ public extension FormatStyle where Self == Die.FormatStyle {
 
     /// Returns a format style to format a die.
     ///
-    /// - Parameter case: How to capitalize the formatted value.
+    /// - Parameters:
+    ///   - case: How to capitalize the formatted value.
+    ///   - roll: Roll made with the die, set as the `roll` attribute of the attributed text.
     /// - Returns: Format style.
-    static func die(case: Self.Case) -> Self {
-        Self(case: `case`)
+    static func die(case: Self.Case, roll: MarkupRoll? = nil) -> Self {
+        Self(case: `case`, roll: roll)
     }
 }

@@ -85,6 +85,15 @@ struct DieFormatStyleTests {
         let attributed = Die.d8.formatted(.die(case: .uppercased).attributed.locale(Self.locale))
         #expect(String(attributed.characters) == formatted)
         #expect(attributed.die == .d8)
+        #expect(attributed.roll == nil)
+    }
+
+    @Test
+    func `die(case:roll:) sets roll`() {
+        let roll: MarkupRoll = .dice(.dice(.dice(.d8)), name: nil)
+        let attributed = Die.d8.formatted(.die(case: .uppercased, roll: roll).attributed.locale(Self.locale))
+        #expect(String(attributed.characters) == "D8")
+        #expect(attributed.roll == roll)
     }
 }
 
