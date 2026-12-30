@@ -152,6 +152,11 @@ public struct CharacterClass: Equatable, Hashable, Sendable {
     /// Optional features that the class lets the player choose.
     public var optionalFeatures: [FeatureProgression<OptionalFeatureType>] = []
 
+    /// Spells that homebrew puts on the spell list of the class.
+    ///
+    /// The spells of the classes in books are found with ``SpellSources`` instead.
+    public var spellList: Set<SpellListItem> = []
+
     /// Number of kinds of weapon whose mastery properties a character can use, from each level that changes it.
     public var weaponMasteries: [Int: Int] = [:]
 

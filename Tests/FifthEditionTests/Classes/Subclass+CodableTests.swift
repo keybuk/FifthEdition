@@ -144,4 +144,35 @@ struct SubclassCodableTests {
             ),
         )
     }
+
+    @Test
+    func `Subclass with spell lists of homebrew`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Circle of the Beast",
+                "shortName": "Beast",
+                "source": "HB",
+                "className": "Druid",
+                "classSource": "PHB",
+                "subclassSpells": ["Beast Sense|PHB"],
+                "subSubclassSpells": {
+                    "Bear": ["Resistance|PHB"],
+                    "Wolf": ["Jump|PHB"]
+                }
+            }
+            """,
+            value: Subclass(
+                name: "Circle of the Beast",
+                shortName: "Beast",
+                source: "HB",
+                characterClass: "Druid|PHB",
+                spellList: [.spell("Beast Sense|PHB")],
+                subSubclassSpellLists: [
+                    "Bear": [.spell("Resistance|PHB")],
+                    "Wolf": [.spell("Jump|PHB")],
+                ],
+            ),
+        )
+    }
 }

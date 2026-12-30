@@ -44,6 +44,10 @@ extension Subclass: Codable {
         case basicRules2024
         case copy = "_copy"
 
+        // Used by homebrew.
+        case spellList = "subclassSpells"
+        case subSubclassSpellLists = "subSubclassSpells"
+
         // Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
         case versionIdentifiers = "_versionIdentifiers"
@@ -100,6 +104,11 @@ extension Subclass: Codable {
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
+        spellList = try container.decodeIfPresent(Set<SpellListItem>.self, forKey: .spellList) ?? []
+        subSubclassSpellLists = try container.decodeIfPresent(
+            [String: Set<SpellListItem>].self,
+            forKey: .subSubclassSpellLists,
+        ) ?? [:]
         copyOf = try container.decodeIfPresent(Identifier.self, forKey: .copyOf)
         versionOf = try container.decodeIfPresent(Identifier.self, forKey: .versionOf)
     }
@@ -130,6 +139,11 @@ extension Subclass: Codable {
         try container.encodeIfPresent(srd52, forKey: .srd52)
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
+        try container.encodeIfPresent(!spellList.isEmpty ? spellList : nil, forKey: .spellList)
+        try container.encodeIfPresent(
+            !subSubclassSpellLists.isEmpty ? subSubclassSpellLists : nil,
+            forKey: .subSubclassSpellLists,
+        )
         try container.encodeIfPresent(copyOf, forKey: .copyOf)
         try container.encodeIfPresent(!versions.isEmpty ? versions : nil, forKey: .versionIdentifiers)
         try container.encodeIfPresent(versionOf, forKey: .versionOf)
