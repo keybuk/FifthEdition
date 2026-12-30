@@ -22,11 +22,14 @@ extension CharacterClass: CopyDecodable {
     mutating func change(_ key: CodingKeys, from container: KeyedDecodingContainer<CodingKeys>) throws {
         switch key {
         case .tableGroups:
-            let changes: [TextChange] = try container.decodeChanges(forKey: key)
+            let changes: [ListChange<ClassTableGroup>] = try container.decodeChanges(forKey: key)
             for change in changes {
-                for index in tableGroups.indices {
-                    try tableGroups[index].apply(change)
-                }
+                try tableGroups.apply(change)
+            }
+        case .features:
+            let changes: [ListChange<Feature>] = try container.decodeChanges(forKey: key)
+            for change in changes {
+                try features.apply(change)
             }
         default:
             throw container.unsupportedChange(forKey: key)

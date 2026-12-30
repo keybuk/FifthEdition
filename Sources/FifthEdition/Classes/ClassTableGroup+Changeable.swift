@@ -5,6 +5,14 @@
 //  Created by Scott James Remnant on 12/29/26.
 //
 
+extension ClassTableGroup: Named {
+    /// Title of the columns, which is empty when they have none.
+    public var name: String {
+        get { title ?? "" }
+        set { title = newValue }
+    }
+}
+
 extension ClassTableGroup: Changeable {
     /// Returns the value with a change made.
     /// - Parameter change: Change to make.

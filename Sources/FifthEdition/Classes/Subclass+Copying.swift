@@ -20,7 +20,20 @@ extension Subclass: CopyDecodable {
     /// - Throws: `DecodingError` when the changes aren't valid or the property has none, and ``CopyError`` when a
     ///   change can't be made.
     mutating func change(_ key: CodingKeys, from container: KeyedDecodingContainer<CodingKeys>) throws {
-        throw container.unsupportedChange(forKey: key)
+        switch key {
+        case .features:
+            let changes: [ListChange<SubclassFeature.Identifier>] = try container.decodeChanges(forKey: key)
+            for change in changes {
+                try features.apply(change)
+            }
+        case .tableGroups:
+            let changes: [ListChange<ClassTableGroup>] = try container.decodeChanges(forKey: key)
+            for change in changes {
+                try tableGroups.apply(change)
+            }
+        default:
+            throw container.unsupportedChange(forKey: key)
+        }
     }
 
     /// Takes the value of a key that a copy leaves out from the content it copies.

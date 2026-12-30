@@ -55,6 +55,38 @@ struct SubclassCopyingTests {
     }
 
     @Test
+    func `Copy changes the list of features and adds columns`() throws {
+        let json = #"""
+        {
+            "name": "Path of the Berserker",
+            "shortName": "Berserker",
+            "source": "HB",
+            "className": "Barbarian",
+            "classSource": "XPHB",
+            "_copy": {
+                "name": "Path of the Berserker",
+                "shortName": "Berserker",
+                "source": "PHB",
+                "className": "Barbarian",
+                "classSource": "PHB",
+                "_mod": {
+                    "subclassFeatures": {"mode": "appendArr", "items": ["Frenzy|Barbarian||Berserker||3"]},
+                    "subclassTableGroups": {
+                        "mode": "appendArr",
+                        "items": {"colLabels": ["Frenzy Damage"], "rows": [[2]]}
+                    }
+                }
+            }
+        }
+        """#
+        let copy = try decodeCopy(json: json, of: Self.berserker)
+        #expect(copy.features == Self.berserker.features + ["Frenzy|Barbarian||Berserker||3"])
+        #expect(copy.tableGroups == [
+            ClassTableGroup(columns: ["Frenzy Damage"], rows: .entries([[.integer(2)]])),
+        ])
+    }
+
+    @Test
     func `Copy is encoded with its parent`() throws {
         try testCodable(
             json: """
