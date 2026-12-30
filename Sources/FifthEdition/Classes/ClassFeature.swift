@@ -107,6 +107,9 @@ public struct ClassFeature: Equatable, Hashable, Sendable {
     /// Languages that the feature gives, with a set for each choice that the player has.
     public var languageProficiencies: [Proficiencies<Language>] = []
 
+    /// Points or dice that the feature gives the character to spend.
+    public var resources: [ResourcePool] = []
+
     /// Proficiencies in saving throws that the feature gives, with a set for each choice that the player has.
     public var savingThrowProficiencies: [Proficiencies<Ability>] = []
 

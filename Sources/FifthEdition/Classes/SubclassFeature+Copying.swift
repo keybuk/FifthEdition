@@ -63,6 +63,7 @@ extension SubclassFeature: CopyDecodable {
         case .damageImmunities: damageImmunities = parent.damageImmunities
         case .damageVulnerabilities: damageVulnerabilities = parent.damageVulnerabilities
         case .conditionImmunities: conditionImmunities = parent.conditionImmunities
+        case .resources: resources = parent.resources
         case .reprintedAs: reprintedAs = parent.reprintedAs
         }
     }

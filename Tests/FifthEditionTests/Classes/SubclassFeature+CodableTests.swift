@@ -102,7 +102,7 @@ struct SubclassFeatureCodableTests {
     }
 
     @Test
-    func `Subclass feature with proficiencies and defenses`() throws {
+    func `Subclass feature with proficiencies, defenses and resources`() throws {
         try testCodable(
             json: """
             {
@@ -124,7 +124,8 @@ struct SubclassFeatureCodableTests {
                 "resist": ["cold"],
                 "immune": ["fire"],
                 "vulnerable": ["thunder"],
-                "conditionImmune": ["poisoned"]
+                "conditionImmune": ["poisoned"],
+                "resources": [{"name": "Embers", "type": "pointPool", "count": 3}]
             }
             """,
             value: SubclassFeature(
@@ -139,6 +140,7 @@ struct SubclassFeatureCodableTests {
                 damageVulnerabilities: [.damage(.thunder)],
                 expertise: [Proficiencies(choices: [.init(from: [.group(.proficientSkill)])])],
                 languageProficiencies: [Proficiencies(choices: [.init(from: [.group(.any)])])],
+                resources: [ResourcePool("Embers", type: .points, count: .fixed(3))],
                 savingThrowProficiencies: [Proficiencies([.dexterity])],
                 skillProficiencies: [Proficiencies([.deception])],
                 toolProficiencies: [Proficiencies(choices: [.init(from: [.group(.artisansTools)])])],

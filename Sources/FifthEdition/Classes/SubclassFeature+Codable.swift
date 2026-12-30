@@ -43,6 +43,7 @@ extension SubclassFeature: Codable {
         case damageImmunities = "immune"
         case damageVulnerabilities = "vulnerable"
         case conditionImmunities = "conditionImmune"
+        case resources
 
         /// Not a property of features in the schema, but one that all published content has.
         case reprintedAs
@@ -126,6 +127,7 @@ extension SubclassFeature: Codable {
             forKey: .conditionImmunities,
             configuration: .conditionImmunity,
         ) ?? []
+        resources = try container.decodeIfPresent([ResourcePool].self, forKey: .resources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         copyOf = try container.decodeIfPresent(Identifier.self, forKey: .copyOf)
     }
@@ -200,6 +202,7 @@ extension SubclassFeature: Codable {
             forKey: .conditionImmunities,
             configuration: .conditionImmunity,
         )
+        try container.encodeIfPresent(!resources.isEmpty ? resources : nil, forKey: .resources)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try container.encodeIfPresent(copyOf, forKey: .copyOf)
     }
