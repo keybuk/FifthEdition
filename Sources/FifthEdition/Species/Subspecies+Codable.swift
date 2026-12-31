@@ -216,7 +216,7 @@ extension Subspecies: Codable {
                 replacedProperties.insert(property)
             }
         }
-        copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
+        copyOf = try container.decodeIfPresent(Identifier.self, forKey: .copyOf)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -311,7 +311,7 @@ extension Subspecies: Codable {
             }
         }
         try container.encodeIfPresent(!overwrites.isEmpty ? overwrites : nil, forKey: .replacedProperties)
-        try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
+        try container.encodeIfPresent(copyOf, forKey: .copyOf)
         try container.encodeIfPresent(!versions.isEmpty ? versions : nil, forKey: .versionUIDs, configuration: .object)
     }
 }

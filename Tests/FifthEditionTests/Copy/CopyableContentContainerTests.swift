@@ -114,7 +114,7 @@ struct CopyableContentContainerTests {
         var configuration = Taxonomy.emptyConfiguration
         Taxonomy(species: [species], subspecies: [subspecies]).addParents(to: &configuration)
         #expect(configuration.species.parents == [species.uid: species])
-        #expect(configuration.subspecies.parents == [subspecies.uid: subspecies])
+        #expect(configuration.subspecies.parents == [subspecies.identifier: subspecies])
     }
 
     @Test

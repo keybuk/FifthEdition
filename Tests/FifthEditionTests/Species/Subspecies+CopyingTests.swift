@@ -52,9 +52,85 @@ struct SubspeciesCopyingTests {
             name: "Amonkhet",
             species: "Human|PHB",
             source: "PSA",
-            copyOf: "Variant|PHB",
+            copyOf: "Variant|Human|PHB|PHB",
             entries: [.entries(.init(name: "Feat", entries: ["You gain a feat."]))],
             replacedTraits: ["Feat": "Age"],
+        ))
+    }
+
+    @Test
+    func `Copy without a name is named for the species of its parent`() throws {
+        let json = #"""
+        {
+            "subrace": [
+                {
+                    "name": "Variant",
+                    "source": "PHB",
+                    "raceName": "Human",
+                    "raceSource": "PHB",
+                    "speed": 30
+                },
+                {
+                    "source": "PSA",
+                    "_copy": {
+                        "name": "Variant",
+                        "source": "PHB",
+                        "raceName": "Human",
+                        "raceSource": "PHB"
+                    }
+                }
+            ]
+        }
+        """#
+        let taxonomy = try JSONDecoder().decode(Taxonomy.self, from: Data(json.utf8))
+        #expect(taxonomy.subspecies.last == Subspecies(
+            name: "Human",
+            species: "Human|PHB",
+            source: "PSA",
+            copyOf: "Variant|Human|PHB|PHB",
+            speeds: 30,
+        ))
+    }
+
+    @Test
+    func `Copy has the parent of its species when subspecies share a name`() throws {
+        let json = #"""
+        {
+            "subrace": [
+                {
+                    "name": "Mark of Finding",
+                    "source": "ERLW",
+                    "raceName": "Half-Orc",
+                    "raceSource": "PHB",
+                    "speed": 30
+                },
+                {
+                    "name": "Mark of Finding",
+                    "source": "ERLW",
+                    "raceName": "Human",
+                    "raceSource": "PHB",
+                    "speed": 35
+                },
+                {
+                    "name": "Mark of Seeking",
+                    "source": "HB",
+                    "_copy": {
+                        "name": "Mark of Finding",
+                        "source": "ERLW",
+                        "raceName": "Half-Orc",
+                        "raceSource": "PHB"
+                    }
+                }
+            ]
+        }
+        """#
+        let taxonomy = try JSONDecoder().decode(Taxonomy.self, from: Data(json.utf8))
+        #expect(taxonomy.subspecies.last == Subspecies(
+            name: "Mark of Seeking",
+            species: "Half-Orc|PHB",
+            source: "HB",
+            copyOf: "Mark of Finding|Half-Orc|PHB|ERLW",
+            speeds: 30,
         ))
     }
 }

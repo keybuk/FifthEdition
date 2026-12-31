@@ -42,7 +42,7 @@ public extension Species {
             referenceSources: subspecies.referenceSources,
             reprintedAs: subspecies.reprintedAs,
             edition: subspecies.edition,
-            copyOf: subspecies.copyOf,
+            copyOf: subspecies.copyOf?.uid,
             versions: subspecies.versions,
             types: subspecies.types ?? types,
             sizes: subspecies.sizes ?? sizes,
