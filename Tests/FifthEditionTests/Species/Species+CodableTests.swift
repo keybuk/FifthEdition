@@ -117,6 +117,28 @@ struct SpeciesCodableTests {
     }
 
     @Test
+    func `Species with a subspecies`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Elf (High)",
+                "source": "PHB",
+                "entries": [
+                    "You are graceful."
+                ],
+                "_subspecies": "High|Elf|PHB|PHB"
+            }
+            """,
+            value: Species(
+                name: "Elf (High)",
+                source: "PHB",
+                subspecies: "High|Elf|PHB|PHB",
+                entries: ["You are graceful."],
+            ),
+        )
+    }
+
+    @Test
     func `Legacy species`() throws {
         try testCodable(
             json: """

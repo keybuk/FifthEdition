@@ -83,6 +83,12 @@ public struct Species: Equatable, Hashable, Sendable {
     /// complete, as a species of its own.
     public var versionOf: UID?
 
+    /// Subspecies that the species includes, or `nil` for a species by itself.
+    ///
+    /// Set on the species that ``merging(_:)`` returns, and on the versions of a ``Subspecies`` that ``Taxonomy``
+    /// decodes.
+    public var subspecies: Subspecies.Identifier?
+
     // MARK: Stats
 
     /// Creature type of the species, or `nil` for the usual ``CreatureType/humanoid``.

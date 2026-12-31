@@ -44,6 +44,7 @@ public extension Species {
             edition: subspecies.edition,
             copyOf: subspecies.copyOf?.uid,
             versions: subspecies.versions,
+            subspecies: subspecies.identifier,
             types: subspecies.types ?? types,
             sizes: subspecies.sizes ?? sizes,
             // Text that describes the size of the species would be wrong beside another size.

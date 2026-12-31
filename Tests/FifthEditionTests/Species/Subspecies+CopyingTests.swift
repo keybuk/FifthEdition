@@ -176,6 +176,7 @@ struct SubspeciesVersionsTests {
         name: "Dragonborn (Ravenite; Black)",
         source: "EGW",
         versionOf: "Ravenite|EGW",
+        subspecies: "Ravenite|Dragonborn|PHB|EGW",
         speeds: 30,
         entries: [
             .entries(.init(name: "Breath Weapon", entries: ["You breathe acid."])),

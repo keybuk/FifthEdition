@@ -41,6 +41,7 @@ struct SpeciesMergingTests {
             traits: [.weaponProficiency],
         ))
         #expect(species.name == "Elf (High)")
+        #expect(species.subspecies == "High|Elf|PHB|HB")
         #expect(species.source == "HB")
         #expect(species.page == nil)
         #expect(species.reprintedAs == [])
