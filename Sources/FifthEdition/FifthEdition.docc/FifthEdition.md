@@ -65,6 +65,7 @@ Swift support for 5etools schema.
 - ``Index``
 - ``Meta``
 - ``PublishedContent``
+- ``PublishedContentContainer``
 - ``PublishedCorpus``
 - ``PublishedCorpusContainer``
 - ``SourceEditions``

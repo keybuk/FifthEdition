@@ -21,13 +21,14 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = TrapsAndHazards.location {
 ///     let trapsAndHazardsData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let trapsAndHazards = try decoder.decode(TrapsAndHazards.self, from: trapsAndHazardsData)
+///     let trapsAndHazards = try decoder.decode(TrapsAndHazards.self, from: trapsAndHazardsData, configuration:
+/// editions)
 ///
 ///     // ...
 /// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct TrapsAndHazards: Codable, Equatable, Hashable, Sendable {
+public struct TrapsAndHazards: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/trapshazards.json"
 
@@ -41,7 +42,7 @@ public struct TrapsAndHazards: Codable, Equatable, Hashable, Sendable {
     public var meta: Meta?
 }
 
-extension TrapsAndHazards: ContentContainer {
+extension TrapsAndHazards: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
         .init(\.traps),

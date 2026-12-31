@@ -22,7 +22,7 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = CreatureTemplates.location {
 ///     let templatesData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let templates = try decoder.decode(CreatureTemplates.self, from: templatesData)
+///     let templates = try decoder.decode(CreatureTemplates.self, from: templatesData, configuration: editions)
 ///
 ///     let configuration = CopyDecodingConfiguration<Creature>(
 ///         templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },
@@ -55,7 +55,7 @@ extension CreatureTemplates: ExpressibleByArrayLiteral {
     }
 }
 
-extension CreatureTemplates: ContentContainer {
+extension CreatureTemplates: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
         .init(\.templates),

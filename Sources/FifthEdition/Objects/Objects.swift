@@ -20,13 +20,13 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = Objects.location {
 ///     let objectsData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let objects = try decoder.decode(Objects.self, from: objectsData)
+///     let objects = try decoder.decode(Objects.self, from: objectsData, configuration: editions)
 ///
 ///     // ...
 /// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Objects: Codable, Equatable, Hashable, Sendable {
+public struct Objects: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/objects.json"
 
@@ -45,7 +45,7 @@ extension Objects: ExpressibleByArrayLiteral {
     }
 }
 
-extension Objects: ContentContainer {
+extension Objects: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [.init(\.objects)]
 

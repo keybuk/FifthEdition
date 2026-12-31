@@ -7,6 +7,7 @@
 
 import Foundation
 import Testing
+@testable import FifthEdition
 
 func testCodable<Value: Equatable & Codable>(json: String,
                                              value expectedValue: Value,
@@ -56,6 +57,46 @@ func testCodable<Value: Equatable & CodableWithConfiguration>(json: String,
     let decodedValue = try JSONDecoder().decode(Value.self,
                                                 from: encodedJson.data(using: .utf8)!,
                                                 configuration: configuration)
+    #expect(decodedValue == expectedValue, sourceLocation: sourceLocation)
+}
+
+/// Tests decoding and encoding a container, whose content is left without the edition of its source.
+func testCodable(
+    json: String,
+    value expectedValue: some PublishedContentContainer & Equatable & Encodable,
+    encodedJson expectedJson: String? = nil,
+    sourceLocation: SourceLocation = #_sourceLocation,
+) throws {
+    try testCodable(
+        json: json,
+        value: expectedValue,
+        encodedJson: expectedJson,
+        decodingConfiguration: [:],
+        sourceLocation: sourceLocation,
+    )
+}
+
+/// Tests decoding a value with a configuration, and encoding it without one.
+func testCodable<Value: DecodableWithConfiguration & Equatable & Encodable>(
+    json: String,
+    value expectedValue: Value,
+    encodedJson expectedJson: String? = nil,
+    decodingConfiguration: Value.DecodingConfiguration,
+    sourceLocation: SourceLocation = #_sourceLocation,
+) throws {
+    let value = try JSONDecoder().decode(Value.self, from: Data(json.utf8), configuration: decodingConfiguration)
+    #expect(value == expectedValue, sourceLocation: sourceLocation)
+
+    let encoded = try JSONEncoder().encode(expectedValue)
+    let encodedJson = String(decoding: encoded, as: UTF8.self)
+    Attachment.record(encodedJson, named: "Encoded JSON")
+    #expect(
+        try normalizedJSON(encodedJson) == normalizedJSON(expectedJson ?? json),
+        sourceLocation: sourceLocation,
+    )
+
+    // The normalized comparison ignores the order of arrays, so also decode the encoded value.
+    let decodedValue = try JSONDecoder().decode(Value.self, from: encoded, configuration: decodingConfiguration)
     #expect(decodedValue == expectedValue, sourceLocation: sourceLocation)
 }
 

@@ -20,13 +20,13 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = Rules.location {
 ///     let rulesData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let rules = try decoder.decode(Rules.self, from: rulesData)
+///     let rules = try decoder.decode(Rules.self, from: rulesData, configuration: editions)
 ///
 ///     // ...
 /// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Rules: Codable, Equatable, Hashable, Sendable {
+public struct Rules: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/variantrules.json"
 
@@ -45,7 +45,7 @@ extension Rules: ExpressibleByArrayLiteral {
     }
 }
 
-extension Rules: ContentContainer {
+extension Rules: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [.init(\.rules)]
 

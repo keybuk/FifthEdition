@@ -20,13 +20,13 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = Senses.location {
 ///     let sensesData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let senses = try decoder.decode(Senses.self, from: sensesData)
+///     let senses = try decoder.decode(Senses.self, from: sensesData, configuration: editions)
 ///
 ///     // ...
 /// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Senses: Codable, Equatable, Hashable, Sendable {
+public struct Senses: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/senses.json"
 
@@ -45,7 +45,7 @@ extension Senses: ExpressibleByArrayLiteral {
     }
 }
 
-extension Senses: ContentContainer {
+extension Senses: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [.init(\.senses)]
 

@@ -22,13 +22,13 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = ConditionsAndDiseases.location {
 ///     let conditionsData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let conditions = try decoder.decode(ConditionsAndDiseases.self, from: conditionsData)
+///     let conditions = try decoder.decode(ConditionsAndDiseases.self, from: conditionsData, configuration: editions)
 ///
 ///     // ...
 /// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct ConditionsAndDiseases: Codable, Equatable, Hashable, Sendable {
+public struct ConditionsAndDiseases: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/conditionsdiseases.json"
 
@@ -42,7 +42,7 @@ public struct ConditionsAndDiseases: Codable, Equatable, Hashable, Sendable {
     public var statuses: [Status.Rules]
 }
 
-extension ConditionsAndDiseases: ContentContainer {
+extension ConditionsAndDiseases: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
         .init(\.conditions),

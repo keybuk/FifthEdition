@@ -47,12 +47,23 @@ To load only some sources from an index, look them up by the keys of ``Index/ent
 
 ## Decoding a Container
 
-With the files found, any container that is also `Decodable` can be loaded in the same way:
+Little of the content says whether it is for the 2014 or the 2024 rules, but its source does. ``Books`` and
+``Adventures`` hold when each was published, so decode those first, and make the ``SourceEditions`` from them. They hold
+the edition of every book and adventure, and of each of the ``UnlistedSources``:
 
 ```swift
-func load<Container: ContentContainer & Decodable>(_: Container.Type) throws -> [Container] {
+let books = try decoder.decode(Books.self, from: Data(contentsOf: fileURLs(at: Books.location)[0]))
+let adventures = try decoder.decode(Adventures.self, from: Data(contentsOf: fileURLs(at: Adventures.location)[0]))
+let editions = SourceEditions(books: books, adventures: adventures)
+```
+
+Every other container needs these to decode, and gives its content the ``PublishedContent/edition`` of its source. Any
+``PublishedContentContainer`` can be loaded in the same way:
+
+```swift
+func load<Container: PublishedContentContainer>(_: Container.Type) throws -> [Container] {
     try fileURLs(at: Container.location).map { url in
-        try decoder.decode(Container.self, from: Data(contentsOf: url))
+        try decoder.decode(Container.self, from: Data(contentsOf: url), configuration: editions)
     }
 }
 
@@ -110,8 +121,6 @@ its text. That is large, and in a file for each, so read it only when it is need
 already loaded as the configuration, and the result is a collection of the one book with its ``Book/entries``:
 
 ```swift
-let books = try load(Books.self)[0]
-
 func text(of book: Book) throws -> Book? {
     let url = sourceURL.appending(path: Books.entriesPath(for: book))
     return try decoder.decode(Books.self, from: Data(contentsOf: url), configuration: books).books.first
@@ -141,16 +150,6 @@ func loadText<Container: PublishedCorpusContainer>(
 
 ``Homebrew`` keeps the text in the same file, so its books and adventures already have their entries.
 
-## Knowing the Edition
-
-Little of the content says whether it is for the 2014 or the 2024 rules, but its source does. ``SourceEditions`` holds
-the edition of every book and adventure, and of each of the ``UnlistedSources``. Make it first, because the containers
-with copies use it to set the ``PublishedContent/edition`` of their content:
-
-```swift
-let editions = try SourceEditions(books: load(Books.self)[0], adventures: load(Adventures.self)[0])
-```
-
 ## Resolving Copies
 
 The books often describe content by how it differs from something else, and so does the data. Content like this is a
@@ -160,8 +159,7 @@ so that it is as complete as any other content. Its `copyOf` property holds the 
 The parent may be in the same file or in another, and a decoder sees only one file at a time. There are two ways to
 decode a container with copies:
 
-- Without a configuration, as in `load(_:)` above, copies with a parent in the same file are resolved, and any others
-  are left out.
+- Without a configuration, copies with a parent in the same file are resolved, and any others are left out.
 - With a configuration that holds parents from other files, every copy is resolved, or decoding throws an
   ``UnresolvedCopiesError`` that lists the parents that are missing.
 
@@ -235,9 +233,6 @@ func loadResolvingCopies<Container: CopyableContentContainer>(
 
 let feats = try loadResolvingCopies(Feats.self, configuration: Feats.emptyConfiguration(editions: editions))
 ```
-
-> Warning: Don't give this function the same name as `load(_:)` above. Swift would choose that one for a container that
-> both accept, and leave out copies without an error.
 
 ### Supplying Templates
 
@@ -385,7 +380,10 @@ item with the magic, so make them from the mundane ones in ``BaseItems``:
 
 ```swift
 let baseItems = try load(BaseItems.self).flatMap(\.items)
-let magicItems = try load(MagicVariants.self).flatMap { $0.items(from: baseItems) }
+let magicItems = try loadResolvingCopies(
+    MagicVariants.self,
+    configuration: MagicVariants.emptyConfiguration(editions: editions),
+).flatMap { $0.items(from: baseItems) }
 // Includes "+1 Longsword", "+1 Shortsword", and so on.
 ```
 
@@ -403,7 +401,11 @@ A ``Subspecies`` holds only what it adds to its species, so ``Taxonomy`` keeps t
 ``Species/merging(_:)`` for the complete traits of a character:
 
 ```swift
-for taxonomy in try load(Taxonomy.self) {
+let taxonomies = try loadResolvingCopies(
+    Taxonomy.self,
+    configuration: Taxonomy.emptyConfiguration(editions: editions),
+)
+for taxonomy in taxonomies {
     for subspecies in taxonomy.subspecies {
         guard let species = taxonomy.species.first(where: { $0.uid == subspecies.species }) else { continue }
         let combined = species.merging(subspecies)

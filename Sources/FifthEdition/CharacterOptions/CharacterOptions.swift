@@ -20,13 +20,14 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = CharacterOptions.location {
 ///     let characterOptionsData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let characterOptions = try decoder.decode(CharacterOptions.self, from: characterOptionsData)
+///     let characterOptions = try decoder.decode(CharacterOptions.self, from: characterOptionsData, configuration:
+/// editions)
 ///
 ///     // ...
 /// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct CharacterOptions: Codable, Equatable, Hashable, Sendable {
+public struct CharacterOptions: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/charcreationoptions.json"
 
@@ -45,7 +46,7 @@ extension CharacterOptions: ExpressibleByArrayLiteral {
     }
 }
 
-extension CharacterOptions: ContentContainer {
+extension CharacterOptions: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [.init(\.characterOptions)]
 

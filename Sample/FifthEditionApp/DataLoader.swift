@@ -14,11 +14,9 @@ struct DataLoader {
     let directory: URL
 
     /// Containers whose files can each be decoded by itself.
-    private static let containers: [any (ContentContainer & Decodable).Type] = [
+    private static let publishedContainers: [any PublishedContentContainer.Type] = [
         Actions.self,
-        Adventures.self,
         BaseItems.self,
-        Books.self,
         CharacterOptions.self,
         ConditionsAndDiseases.self,
         EncounterTables.self,
@@ -58,22 +56,32 @@ struct DataLoader {
     /// - Returns: Items and rules.
     /// - Throws: ``LoadError`` if the file can't be read.
     func baseItems() async throws -> BaseItems {
-        try decode(BaseItems.self, at: paths(at: BaseItems.location)[0])
+        try decode(
+            BaseItems.self,
+            at: paths(at: BaseItems.location)[0],
+            configuration: SourceEditions(
+                books: decode(Books.self, at: Books.jsonPath),
+                adventures: decode(Adventures.self, at: Adventures.jsonPath),
+            ),
+        )
     }
 
     /// Reads the content of every container.
     /// - Returns: Content of all of them.
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func content() async throws -> LoadedContent {
-        let templates = try await load(CreatureTemplates.self)
-        let editions = try SourceEditions(
-            books: decode(Books.self, at: Books.jsonPath),
-            adventures: decode(Adventures.self, at: Adventures.jsonPath),
-        )
+        let books = try decode(Books.self, at: Books.jsonPath)
+        let adventures = try decode(Adventures.self, at: Adventures.jsonPath)
+        let editions = SourceEditions(books: books, adventures: adventures)
+        let templates = try await load(CreatureTemplates.self, editions: editions)
+
+        var corpora = LoadedContent()
+        corpora.add(books)
+        corpora.add(adventures)
 
         return try await withThrowingTaskGroup(of: LoadedContent.self) { group in
-            for container in Self.containers {
-                group.addTask { try await load(container) }
+            for container in Self.publishedContainers {
+                group.addTask { try await load(container, editions: editions) }
             }
             for container in Self.copyableContainers {
                 group.addTask { try await loadResolvingCopies(container, editions: editions) }
@@ -95,7 +103,7 @@ struct DataLoader {
                 ))
             }
 
-            return try await group.reduce(into: LoadedContent()) { $0.add($1) }
+            return try await group.reduce(into: corpora) { $0.add($1) }
         }
     }
 
@@ -173,12 +181,17 @@ struct DataLoader {
     }
 
     /// Reads the content of a container from each of its files.
-    /// - Parameter type: Type of the container.
+    /// - Parameters:
+    ///   - type: Type of the container.
+    ///   - editions: Edition of each source.
     /// - Returns: Content of every file.
     /// - Throws: ``LoadError`` for the first file that can't be read.
-    private func load<Container: ContentContainer & Decodable>(_: Container.Type) async throws -> LoadedContent {
+    private func load<Container: PublishedContentContainer>(
+        _: Container.Type,
+        editions: SourceEditions,
+    ) async throws -> LoadedContent {
         let containers = try await concurrentMap(paths(at: Container.location)) { path in
-            try decode(Container.self, at: path)
+            try decode(Container.self, at: path, configuration: editions)
         }
         return containers.values.reduce(into: LoadedContent()) { $0.add($1) }
     }

@@ -15,7 +15,7 @@ struct CreatureTemplatesCodableTests {
     /// - Returns: The decoded collection.
     /// - Throws: Any error from decoding.
     static func decode(_ json: String) throws -> CreatureTemplates {
-        try JSONDecoder().decode(CreatureTemplates.self, from: Data(json.utf8))
+        try JSONDecoder().decode(CreatureTemplates.self, from: Data(json.utf8), configuration: [:])
     }
 
     @Test

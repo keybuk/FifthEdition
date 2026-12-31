@@ -21,13 +21,13 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = Vehicles.location {
 ///     let vehiclesData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let vehicles = try decoder.decode(Vehicles.self, from: vehiclesData)
+///     let vehicles = try decoder.decode(Vehicles.self, from: vehiclesData, configuration: editions)
 ///
 ///     // ...
 /// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct Vehicles: Codable, Equatable, Hashable, Sendable {
+public struct Vehicles: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/vehicles.json"
 
@@ -41,7 +41,7 @@ public struct Vehicles: Codable, Equatable, Hashable, Sendable {
     public var meta: Meta?
 }
 
-extension Vehicles: ContentContainer {
+extension Vehicles: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
         .init(\.vehicles),

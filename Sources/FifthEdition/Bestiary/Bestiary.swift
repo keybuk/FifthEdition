@@ -49,7 +49,11 @@ import MemberwiseInit
 /// ```swift
 /// if case let .shared(path) = CreatureTemplates.location {
 ///     let templatesData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let templates = try decoder.decode(CreatureTemplates.self, from: templatesData)
+///     let templates = try decoder.decode(
+///         CreatureTemplates.self,
+///         from: templatesData,
+///         configuration: editions,
+///     )
 ///
 ///     configuration = CopyDecodingConfiguration<Creature>(
 ///         templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },

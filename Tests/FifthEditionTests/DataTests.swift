@@ -88,46 +88,23 @@ struct DataTests {
         return index.entries.values.sorted()
     }()
 
-    /// Container of content that can be decoded from its data files.
-    ///
-    /// The `@Test` macro can't expand a parameter with the type `any (ContentContainer & Decodable).Type`.
-    typealias DecodableContainer = ContentContainer & Decodable
-
-    /// Containers that are found at a location in the data.
-    static let containers: [any DecodableContainer.Type] = [
+    /// Containers that are decoded with the edition of each source.
+    static let publishedContainers: [any PublishedContentContainer.Type] = [
         Actions.self,
-        Adventures.self,
-        Backgrounds.self,
         BaseItems.self,
-        BastionFacilities.self,
-        Bestiary.self,
-        Books.self,
         CharacterOptions.self,
-        Classes.self,
         ConditionsAndDiseases.self,
         CreatureTemplates.self,
-        CultsAndBoons.self,
-        Decks.self,
-        Deities.self,
         EncounterTables.self,
-        Feats.self,
-        Items.self,
         Languages.self,
-        LegendaryGroups.self,
         LootTables.self,
-        MagicVariants.self,
         NameTables.self,
         Objects.self,
         OptionalFeatures.self,
-        Psionics.self,
-        Recipes.self,
-        Rewards.self,
         Rules.self,
         Senses.self,
         Skills.self,
-        Spells.self,
         Tables.self,
-        Taxonomy.self,
         TrapsAndHazards.self,
         Vehicles.self,
     ]
@@ -156,6 +133,75 @@ struct DataTests {
     static func decode<T: Decodable>(_ type: T.Type, at url: URL) throws -> T {
         let data = try Data(contentsOf: url)
         return try JSONDecoder().decode(type, from: data)
+    }
+
+    static func decode<Container: PublishedContentContainer>(_ type: Container.Type, at url: URL) throws -> Container {
+        try JSONDecoder().decode(type, from: Data(contentsOf: url), configuration: editions)
+    }
+
+    /// Decodes the creature templates, which some containers with copies need.
+    static func creatureTemplates() throws -> CreatureTemplates {
+        try decode(CreatureTemplates.self, at: urls(at: CreatureTemplates.location)[0])
+    }
+
+    /// Decodes every bestiary, resolving copies.
+    static func bestiaries() throws -> [URL: Bestiary] {
+        let templates = try creatureTemplates().templates.map { ($0.uid, $0) }
+        return try decodeResolvingCopies(Bestiary.self, configuration: CopyDecodingConfiguration(
+            templates: Dictionary(templates, uniquingKeysWith: { first, _ in first }),
+            editions: editions,
+        ))
+    }
+
+    /// Decodes the legendary groups, resolving copies.
+    static func legendaryGroups() throws -> [URL: LegendaryGroups] {
+        let templates = try creatureTemplates().legendaryGroupTemplates.map { ($0.uid, $0) }
+        return try decodeResolvingCopies(LegendaryGroups.self, configuration: CopyDecodingConfiguration(
+            templates: Dictionary(templates, uniquingKeysWith: { first, _ in first }),
+            editions: editions,
+        ))
+    }
+
+    /// Checks the content of a container that was decoded from each of its data files.
+    ///
+    /// Every collection has to be found in the files, and all of its published content has to know its edition, and
+    /// keep it when encoded.
+    /// - Parameter containers: Container decoded from each file.
+    static func checkCollections<Container: ContentContainer>(of containers: [URL: Container]) throws {
+        let keys = try containers.keys.reduce(into: Set<String>()) { keys, url in
+            let json = try JSONSerialization.jsonObject(with: Data(contentsOf: url))
+            try keys.formUnion(#require(json as? [String: Any]).keys)
+        }
+
+        // The kind of each collection is the key that the data has it under.
+        #expect(Set(Container.collections.map(\.entity.rawValue)).subtracting(keys) == [])
+
+        for collection in Container.collections {
+            let contents = containers.values.flatMap { collection.content(of: $0) }
+            #expect(!contents.isEmpty, "\(collection.entity)")
+
+            // Every source in the data is known, but for the one that marks content that wasn't published in any.
+            let published = contents.compactMap { $0 as? any EditionStoring }
+            for content in published where content.source != "Generic" {
+                #expect(content._edition != nil, "\(collection.entity) \(content.uid)")
+            }
+
+            // Encoding one of each kind is enough, because each has a single implementation.
+            if let content = published.first {
+                try checkEditionIsKept(by: content)
+            }
+        }
+    }
+
+    /// Checks that content keeps either edition when it is encoded.
+    /// - Parameter content: Content to encode.
+    static func checkEditionIsKept(by content: some PublishedContent) throws {
+        for edition in Edition.allCases {
+            var content = content
+            content.edition = edition
+            let decoded = try JSONDecoder().decode(type(of: content), from: JSONEncoder().encode(content))
+            #expect(decoded.edition == edition, "\(content.uid)")
+        }
     }
 
     /// Returns the URLs of the data files at the location.
@@ -286,71 +332,32 @@ struct DataTests {
         }
     }
 
-    @Test(arguments: DataTests.containers)
-    func `Every collection is found at the location of its container`(
-        container: any DecodableContainer.Type,
-    ) throws {
-        func check<Container: DecodableContainer>(_: Container.Type) throws {
+    @Test(arguments: DataTests.publishedContainers)
+    func `Every collection of published content is decoded`(container: any PublishedContentContainer.Type) throws {
+        func check<Container: PublishedContentContainer>(_: Container.Type) throws {
             let urls = try Self.urls(at: Container.location)
-            let containers = try urls.map { try Self.decode(Container.self, at: $0) }
-            let keys = try urls.reduce(into: Set<String>()) { keys, url in
-                let json = try JSONSerialization.jsonObject(with: Data(contentsOf: url))
-                try keys.formUnion(#require(json as? [String: Any]).keys)
-            }
-
-            // The kind of each collection is the key that the data has it under.
-            #expect(Set(Container.collections.map(\.entity.rawValue)).subtracting(keys) == [])
-            for collection in Container.collections {
-                #expect(containers.contains { !collection.content(of: $0).isEmpty }, "\(collection.entity)")
-            }
-        }
-
-        try check(container)
-    }
-
-    @Test(arguments: DataTests.containers)
-    func `Edition of every published content is encoded and decoded`(
-        container: any DecodableContainer.Type,
-    ) throws {
-        func editions(of content: some PublishedContent) throws -> [Edition] {
-            try [Edition.legacy, .modern].map { edition in
-                var content = content
-                content.edition = edition
-                return try JSONDecoder().decode(type(of: content), from: JSONEncoder().encode(content)).edition
-            }
-        }
-
-        func check<Container: DecodableContainer>(_: Container.Type) throws {
-            let containers = try Self.urls(at: Container.location).map { try Self.decode(Container.self, at: $0) }
-
-            // One of each kind is enough, because each has a single implementation.
-            for collection in Container.collections {
-                let content = containers.lazy.compactMap { collection.content(of: $0).first }.first
-                if let content = content as? any PublishedContent {
-                    #expect(try editions(of: content) == [.legacy, .modern], "\(collection.entity)")
-                }
-            }
+            let containers = try urls.map { try ($0, Self.decode(Container.self, at: $0)) }
+            try Self.checkCollections(of: Dictionary(uniqueKeysWithValues: containers))
         }
 
         try check(container)
     }
 
     @Test(arguments: DataTests.copyableContainers)
-    func `Every copy is resolved`(container: any CopyableContentContainer.Type) throws {
+    func `Every collection of copyable content is decoded`(container: any CopyableContentContainer.Type) throws {
         func check<Container: CopyableContentContainer>(_: Container.Type) throws {
             let containers = try Self.decodeResolvingCopies(Container.self)
             #expect(try containers.count == Self.urls(at: Container.location).count)
-
-            // Every source in the data is known, so all of the content knows its edition.
-            for collection in Container.collections {
-                let contents = containers.values.flatMap { collection.content(of: $0) }
-                for content in contents.compactMap({ $0 as? any EditionStoring }) {
-                    #expect(content._edition != nil, "\(content.uid)")
-                }
-            }
+            try Self.checkCollections(of: containers)
         }
 
         try check(container)
+    }
+
+    @Test
+    func `Every collection of content that applies templates is decoded`() throws {
+        try Self.checkCollections(of: Self.bestiaries())
+        try Self.checkCollections(of: Self.legendaryGroups())
     }
 
     @Test
@@ -484,15 +491,7 @@ struct DataTests {
 
     @Test
     func `Resolve copies in every bestiary`() throws {
-        let directory = try #require(Self.directory)
-        let templates = try Self.decode(
-            CreatureTemplates.self,
-            at: directory.appending(path: CreatureTemplates.jsonPath),
-        )
-        let bestiaries = try Self.decodeResolvingCopies(Bestiary.self, configuration: CopyDecodingConfiguration(
-            templates: Dictionary(templates.templates.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
-            editions: Self.editions,
-        ))
+        let bestiaries = try Self.bestiaries()
         #expect(bestiaries.count == Self.bestiaryPaths.count)
 
         // Creatures don't state an edition, so each has that of its source.
@@ -538,7 +537,7 @@ struct DataTests {
         let url = directory.appending(path: CreatureTemplates.jsonPath)
         let templates = try Self.decode(CreatureTemplates.self, at: url)
         let data = try JSONEncoder().encode(templates)
-        #expect(try JSONDecoder().decode(CreatureTemplates.self, from: data) == templates)
+        #expect(try JSONDecoder().decode(CreatureTemplates.self, from: data, configuration: [:]) == templates)
     }
 
     @Test
@@ -746,20 +745,7 @@ struct DataTests {
 
     @Test
     func `Decode legendary groups`() throws {
-        let directory = try #require(Self.directory)
-        let url = directory.appending(path: LegendaryGroups.jsonPath)
-        let templates = try Self.decode(
-            CreatureTemplates.self,
-            at: directory.appending(path: CreatureTemplates.jsonPath),
-        )
-        let legendaryGroups = try JSONDecoder().decode(
-            LegendaryGroups.self,
-            from: Data(contentsOf: url),
-            configuration: CopyDecodingConfiguration(
-                templates: templates.legendaryGroupTemplates.reduce(into: [:]) { $0[$1.uid] = $1 },
-                editions: Self.editions,
-            ),
-        ).legendaryGroups
+        let legendaryGroups = try Self.legendaryGroups().values.flatMap(\.legendaryGroups)
         #expect(!legendaryGroups.isEmpty)
         // Every version that a legendary group writes follows it.
         #expect(legendaryGroups.compactMap(\.versionOf).count
