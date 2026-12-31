@@ -159,6 +159,11 @@ extension Spell: PublishedContent {
     public static let entity: Entity = .spell
 }
 
+extension Spell: FluffProviding {
+    /// Kind of content that the fluff of a spell is.
+    public static let fluffEntity: Entity = .spellFluff
+}
+
 public extension Spell {
     /// Dice that scale with character level, e.g. for cantrips.
     @MemberwiseInit(.public, optionalsDefaultNil: true)

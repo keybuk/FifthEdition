@@ -41,4 +41,20 @@ struct FluffProvidingTests {
         let characterClass = CharacterClass(name: "Bard (Variant)", source: "HB", versionOf: "Bard|HB")
         #expect(characterClass.fluffIdentifiers == ["Bard (Variant)|HB", "Bard|HB"])
     }
+
+    @Test
+    func `Fluff of a spell is found by its name and source`() {
+        let spell = Spell(
+            name: "Fireball",
+            source: "XPHB",
+            level: 3,
+            school: .evocation,
+            castingTime: [ActivationTime(.action, number: 1)],
+            range: EffectRange(.point, distance: .feet(150)),
+            duration: [EffectDuration(.instant)],
+            entries: [],
+        )
+        #expect(Spell.fluffEntity == .spellFluff)
+        #expect(spell.fluffIdentifiers == ["Fireball|XPHB"])
+    }
 }
