@@ -9,6 +9,25 @@ import Testing
 @testable import FifthEdition
 
 struct FluffIdentifierTests {
+    @Test(arguments: [
+        ("Goblin|MM", FluffIdentifier("Goblin", source: "MM")),
+        ("Berserker|Barbarian|PHB|XPHB", FluffIdentifier("Berserker", parent: "Barbarian|PHB", source: "XPHB")),
+    ])
+    func `Identifier converts to and from a string`(string: String, identifier: FluffIdentifier) {
+        #expect(FluffIdentifier(string: string) == identifier)
+        #expect(identifier.string == string)
+    }
+
+    @Test(arguments: ["", "Goblin", "|MM", "Goblin|", "Berserker|Barbarian|XPHB", "Berserker||XPHB|XPHB", "A|B|C|D|E"])
+    func `init(string:) returns nil when it isn't valid`(string: String) {
+        #expect(FluffIdentifier(string: string) == nil)
+    }
+
+    @Test
+    func `Identifier from string literal`() {
+        #expect("Goblin|MM" as FluffIdentifier == FluffIdentifier("Goblin", source: "MM"))
+    }
+
     @Test
     func `Case is not significant`() {
         let identifier = FluffIdentifier("Berserker", parent: "Barbarian|XPHB", source: "XPHB")
