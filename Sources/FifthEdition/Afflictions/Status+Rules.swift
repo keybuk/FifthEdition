@@ -75,3 +75,8 @@ extension Status.Rules: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .status
 }
+
+extension Status.Rules: FluffProviding {
+    /// Kind of content that the fluff of a status is.
+    public static let fluffEntity: Entity = .statusFluff
+}

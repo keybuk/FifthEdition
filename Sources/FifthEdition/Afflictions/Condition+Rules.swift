@@ -73,3 +73,8 @@ extension Condition.Rules: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .condition
 }
+
+extension Condition.Rules: FluffProviding {
+    /// Kind of content that the fluff of a condition is.
+    public static let fluffEntity: Entity = .conditionFluff
+}

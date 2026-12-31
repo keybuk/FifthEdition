@@ -101,6 +101,11 @@ extension Language.Rules: PublishedContent {
     public static let entity: Entity = .language
 }
 
+extension Language.Rules: FluffProviding {
+    /// Kind of content that the fluff of a language is.
+    public static let fluffEntity: Entity = .languageFluff
+}
+
 public extension Language.Rules {
     /// Names of the dialects of the language, in the order that they are displayed.
     ///
