@@ -67,6 +67,7 @@ Swift support for 5etools schema.
 - ``PublishedContent``
 - ``PublishedCorpus``
 - ``PublishedCorpusContainer``
+- ``SourceEditions``
 - ``TokenProviding``
 - ``UnresolvedCopiesError``
 

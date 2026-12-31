@@ -30,15 +30,9 @@ public protocol PublishedCorpus: CodableContent {
     var entries: [Entry] { get set }
 }
 
-/// Date of publication of the 2024 (5.5e) Players Handbook.
-private let modernEditionStartDate = DateComponents(calendar: Calendar(identifier: .iso8601),
-                                                    year: 2024,
-                                                    month: 9,
-                                                    day: 17).date!
-
 public extension PublishedCorpus {
     /// 5th edition ruleset content applies to.
     var edition: Edition {
-        if published < modernEditionStartDate { .legacy } else { .modern }
+        Edition(published: published)
     }
 }

@@ -28,4 +28,13 @@ struct UnlistedSourcesTests {
     func `Every source is listed once`() {
         #expect(Set(Self.sources.map(\.source)).count == Self.sources.count)
     }
+
+    @Test
+    func `edition follows from the publication date`() {
+        #expect(UnlistedSource(name: "Vecna Dossier", source: "VD", published: Date(year: 2022, month: 6, day: 9))
+            .edition == .legacy)
+        #expect(UnlistedSource(name: "Dragon Delves", source: "DrDe", published: Date(year: 2025, month: 7, day: 8))
+            .edition == .modern)
+        #expect(UnlistedSource(name: "Homebrew", source: "HB").edition == nil)
+    }
 }

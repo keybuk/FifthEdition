@@ -23,3 +23,10 @@ public struct UnlistedSource: Equatable, Hashable, Sendable {
     /// Date of publication, where known.
     public var published: Date?
 }
+
+public extension UnlistedSource {
+    /// Edition of the rules that the source is for, or `nil` when its date of publication isn't known.
+    var edition: Edition? {
+        if let published { Edition(published: published) } else { nil }
+    }
+}
