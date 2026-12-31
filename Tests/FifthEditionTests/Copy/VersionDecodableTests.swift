@@ -76,7 +76,7 @@ struct VersionDecodableTests {
         #expect(notes[1].page == 4)
         #expect(notes[1].author == "Volo")
         #expect(notes[1].entries == ["One.", "Two."])
-        #expect(!notes[1].hasFluff)
+        #expect(notes[1].hasFluff)
     }
 
     @Test
@@ -112,6 +112,7 @@ struct VersionDecodableTests {
         #expect(notes[1].page == nil)
         #expect(notes[1].otherSources == ["MM", "XGE"])
         #expect(notes[1].author == "Volo")
+        #expect(notes[1].hasFluff)
     }
 
     @Test

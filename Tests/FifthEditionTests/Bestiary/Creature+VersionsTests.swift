@@ -60,7 +60,8 @@ struct CreatureVersionsTests {
         #expect(version.page == 220)
         #expect(version.otherSources == ["MTF"])
         #expect(version.hasToken == false)
-        #expect(version.hasFluff == false)
+        #expect(version.hasFluff)
+        #expect(!version.hasFluffImages)
     }
 
     @Test
@@ -265,6 +266,7 @@ struct CreatureVersionsTests {
                 "source": "MM",
                 "otherSources": [{"source": "MPMM"}],
                 "hasToken": true,
+                "hasFluffImages": true,
                 "action": [{"name": "Claws", "entries": ["Slash."]}],
                 "_versions": [{"name": "Arcanaloth (Elder)", "source": "MM", "variant": null}],
                 "variant": [{
@@ -292,6 +294,7 @@ struct CreatureVersionsTests {
         #expect(summoner.variants == [])
         #expect(summoner.otherSources == [])
         #expect(summoner.hasToken == false)
+        #expect(summoner.hasFluffImages)
         #expect(summoner.action.map(\.name) == ["Claws", "Summon Yugoloth (1/Day)"])
 
         // The versions and stat blocks of variants aren't made a second time when these are encoded and decoded.

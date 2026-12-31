@@ -14,9 +14,13 @@ public protocol FluffProviding: CodableContent {
     static var fluffEntity: Entity { get }
 
     /// Whether there is lore about the content.
+    ///
+    /// That may be lore about what it is a version of, so look for it by each of the ``fluffIdentifiers``.
     var hasFluff: Bool { get set }
 
     /// Whether there are images of the content.
+    ///
+    /// Those may be images of what it is a version of, so look for them by each of the ``fluffIdentifiers``.
     var hasFluffImages: Bool { get set }
 
     /// Identifiers to find the fluff of the content by, in order of preference.

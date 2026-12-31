@@ -178,6 +178,7 @@ struct CharacterClassVersionsTests {
                     rows: .entries([[.integer(2)]]),
                 ),
             ],
+            hasFluff: true,
         ))
     }
 
