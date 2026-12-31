@@ -119,6 +119,11 @@ extension Recipe: PublishedContent {
     public static let entity: Entity = .recipe
 }
 
+extension Recipe: FluffProviding {
+    /// Kind of content that the fluff of a recipe is.
+    public static let fluffEntity: Entity = .recipeFluff
+}
+
 public extension Recipe {
     /// Allergen that food must be labeled with.
     enum AllergenGroup: String, CaseIterable, Codable, Sendable {

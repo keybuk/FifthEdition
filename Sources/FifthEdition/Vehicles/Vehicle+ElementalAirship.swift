@@ -106,6 +106,11 @@ extension Vehicle.ElementalAirship: PublishedContent {
     public static let entity: Entity = .vehicle
 }
 
+extension Vehicle.ElementalAirship: FluffProviding {
+    /// Kind of content that the fluff of a vehicle is.
+    public static let fluffEntity: Entity = .vehicleFluff
+}
+
 extension Vehicle.ElementalAirship: TokenProviding {
     /// Relative path, within the 5etools image archive, of the directory with the tokens of vehicles.
     public static let tokenDirectory: String = Vehicle.tokenDirectory

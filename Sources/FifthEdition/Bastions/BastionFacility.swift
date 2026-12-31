@@ -102,6 +102,11 @@ extension BastionFacility: PublishedContent {
     public static let entity: Entity = .bastionFacility
 }
 
+extension BastionFacility: FluffProviding {
+    /// Kind of content that the fluff of a bastion facility is.
+    public static let fluffEntity: Entity = .bastionFacilityFluff
+}
+
 public extension BastionFacility {
     /// Type of a facility.
     @RawRepresentableOptions

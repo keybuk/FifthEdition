@@ -34,6 +34,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Bastion facility.
     @Option("facility") public static var bastionFacility: Self
 
+    /// Descriptive text and images for a bastion facility.
+    @Option("facilityFluff") public static var bastionFacilityFluff: Self
+
     /// Book.
     public static var book: Self
 
