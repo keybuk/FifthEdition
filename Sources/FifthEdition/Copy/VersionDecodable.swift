@@ -28,8 +28,8 @@ extension VersionDecodable {
     /// Decodes a version of other content.
     ///
     /// The version takes each property it leaves out from `parent`, including every property of ``PrintingProperty``
-    /// unless it preserves only some, then makes its changes. It takes none of the parent's versions or fluff flags,
-    /// nor the other sources that are its own source.
+    /// unless it preserves only some, then makes its changes. It takes none of the parent's versions, nor the other
+    /// sources that are its own source. It has fluff when the parent does, because that is about the version too.
     ///
     /// - Parameters:
     ///   - element: Version to decode.
@@ -50,7 +50,7 @@ extension VersionDecodable {
         try self.init(
             from: element.decoder,
             copying: base,
-            preserving: preserve.subtracting([.hasFluff, .hasFluffImages, .versions]),
+            preserving: preserve.union([.hasFluff, .hasFluffImages]).subtracting([.versions]),
             changes: copyContainer,
             applying: templates,
         )

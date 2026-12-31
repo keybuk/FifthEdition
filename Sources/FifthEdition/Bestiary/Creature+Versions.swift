@@ -21,7 +21,8 @@ extension Creature {
     ///
     /// The version takes each property it leaves out from `parent`, including every property of
     /// ``PreservableProperty`` unless it preserves only some, then makes its changes. It takes none of the parent's
-    /// versions, token or fluff flags, nor the other sources that are its own source.
+    /// versions or token, nor the other sources that are its own source. It has fluff when the parent does, because
+    /// that is about the version too.
     ///
     /// - Parameters:
     ///   - element: Version to decode.
@@ -44,8 +45,8 @@ extension Creature {
         var base = parent.copy(name: name, source: source, preserving: preserve, replacing: [])
         base.versions = []
         base.hasToken = false
-        base.hasFluff = false
-        base.hasFluffImages = false
+        base.hasFluff = parent.hasFluff
+        base.hasFluffImages = parent.hasFluffImages
         base.otherSources = base.otherSources.filter { $0.source != source }
         base.additionalSources = base.additionalSources.filter { $0.source != source }
         base.referenceSources = base.referenceSources.filter { $0 != source }
@@ -70,9 +71,9 @@ extension Creature {
     /// Makes the stat blocks of the creature's variants that have a ``Variant/version``.
     ///
     /// Each is a version of the complete creature, named for the variant's version or the variant, without its
-    /// versions, variants, token or fluff flags, nor the other sources that are its own source. The variant is added
-    /// to it as the version says: whole, as one item named after the variant, or as one item for each named entry
-    /// that has entries of its own. ``Bestiary`` adds these after the creature's other ``versions``.
+    /// versions, variants or token, nor the other sources that are its own source. The variant is added to it as the
+    /// version says: whole, as one item named after the variant, or as one item for each named entry that has entries
+    /// of its own. ``Bestiary`` adds these after the creature's other ``versions``.
     ///
     /// - Returns: The stat blocks, in the order of the variants.
     /// - Throws: ``CopyError`` when a variant can't be added.
@@ -92,8 +93,6 @@ extension Creature {
             creature.versions = []
             creature.variants = []
             creature.hasToken = false
-            creature.hasFluff = false
-            creature.hasFluffImages = false
             creature.otherSources = otherSources.filter { $0.source != creature.source }
             creature.additionalSources = additionalSources.filter { $0.source != creature.source }
             creature.referenceSources = referenceSources.filter { $0 != creature.source }
