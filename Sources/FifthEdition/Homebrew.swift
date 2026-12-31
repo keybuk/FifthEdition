@@ -34,6 +34,10 @@ import MemberwiseInit
 /// ```
 ///
 /// See <doc:Parsing#Resolving-Copies> for how to find and load the parents of content from the books.
+///
+/// ## Edition
+/// Content from any of the ``Meta/sources`` of the homebrew takes its edition from ``Meta/edition``, unless it has its
+/// own.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Homebrew: Equatable, Hashable, Sendable {
     /// Metadata.
