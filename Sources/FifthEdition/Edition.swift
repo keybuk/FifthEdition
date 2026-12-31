@@ -24,3 +24,14 @@ public enum Edition: String, CaseIterable, Codable, Sendable {
     /// Alias for the ``modern`` 5.5e (2024) edition, as used in the 5etools schema.
     public static let one = Edition.modern
 }
+
+extension Edition {
+    /// Date of publication of the 2024 (5.5e) Player's Handbook.
+    private static let modernStartDate = Date(year: 2024, month: 9, day: 17)
+
+    /// Creates the edition that a source published on a date is for.
+    /// - Parameter published: Date of publication.
+    init(published: Date) {
+        self = if published < Self.modernStartDate { .legacy } else { .modern }
+    }
+}
