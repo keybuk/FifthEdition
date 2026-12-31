@@ -63,10 +63,12 @@ public struct Item: Equatable, Hashable, Sendable {
     public var reprintedAs: Set<Reprint> = []
 
     /// Edition that ``edition`` was set to, or `nil` when it is inferred.
-    ///
-    /// An item without one can have the magic of either edition.
     @Init(.public, label: "edition")
     var _edition: Edition?
+
+    /// Whether the edition was inferred from the source, because the item doesn't say which it is for.
+    @Init(.ignore)
+    var isEditionInferred: Bool = false
 
     /// Item that this is a copy of.
     ///
@@ -258,5 +260,14 @@ extension Item: FluffProviding {
     /// An item made from a magic variant that has no fluff of its own uses that of the variant.
     public var fluffIdentifiers: [FluffIdentifier] {
         [uid, magicVariant].compactMap(\.self).map { FluffIdentifier($0.name, source: $0.source) }
+    }
+}
+
+extension Item: EditionInferring {}
+
+extension Item {
+    /// Edition that the item itself says it is for, or `nil` when it can have the magic of either edition.
+    var statedEdition: Edition? {
+        if isEditionInferred { nil } else { _edition }
     }
 }

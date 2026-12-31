@@ -44,7 +44,7 @@ struct CardCopyingTests {
             ]
         }
         """
-        var configuration = Decks.emptyConfiguration
+        var configuration = Decks.emptyConfiguration(editions: [:])
         Decks(cards: [tarot, sun]).addParents(to: &configuration)
         return try JSONDecoder().decode(Decks.self, from: Data(json.utf8), configuration: configuration).cards
     }
@@ -86,7 +86,7 @@ struct CardCopyingTests {
         #expect(try JSONDecoder().decode(Decks.self, from: data).cards == [])
 
         // The card of another set is not the parent.
-        var configuration = Decks.emptyConfiguration
+        var configuration = Decks.emptyConfiguration(editions: [:])
         Decks(cards: [Self.sun]).addParents(to: &configuration)
         #expect(throws: UnresolvedCopiesError([.card: ["Sun|DMG"]])) {
             try JSONDecoder().decode(Decks.self, from: data, configuration: configuration)

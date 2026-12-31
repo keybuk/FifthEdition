@@ -21,7 +21,11 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = Items.location {
 ///     let itemsData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let items = try decoder.decode(Items.self, from: itemsData, configuration: Items.emptyConfiguration)
+///     let items = try decoder.decode(
+///         Items.self,
+///         from: itemsData,
+///         configuration: Items.emptyConfiguration(editions: editions),
+///     )
 ///
 ///     // ...
 /// }
@@ -59,8 +63,12 @@ extension Items: ContentContainer {
 }
 
 extension Items: CopyableContentContainer {
-    /// Configuration that holds no parents or templates.
-    public static let emptyConfiguration = DecodingConfiguration()
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    public static func emptyConfiguration(editions: SourceEditions) -> DecodingConfiguration {
+        DecodingConfiguration(editions: editions)
+    }
 
     /// Adds content to the parents that a configuration holds.
     ///

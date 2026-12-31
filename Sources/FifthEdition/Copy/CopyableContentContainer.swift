@@ -15,7 +15,7 @@ import Foundation
 ///
 /// ```swift
 /// func decode<Container: CopyableContentContainer>(_: Container.Type, from data: Data) throws -> Container {
-///     var configuration = Container.emptyConfiguration
+///     var configuration = Container.emptyConfiguration(editions: editions)
 ///     var previousError: UnresolvedCopiesError?
 ///     while true {
 ///         do {
@@ -41,8 +41,10 @@ import Foundation
 public protocol CopyableContentContainer: ContentContainer, DecodableWithConfiguration
     where DecodingConfiguration: Sendable
 {
-    /// Configuration that holds no parents or templates.
-    static var emptyConfiguration: DecodingConfiguration { get }
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    static func emptyConfiguration(editions: SourceEditions) -> DecodingConfiguration
 
     /// Adds content to the parents that a configuration holds.
     ///

@@ -85,8 +85,8 @@ struct HomebrewDecodingConfigurationTests {
             Homebrew.self,
             from: Self.data,
             configuration: Homebrew.DecodingConfiguration(
-                creatures: CopyDecodingConfiguration([Self.goblin.uid: Self.goblin]),
-                spells: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball]),
+                creatures: CopyDecodingConfiguration([Self.goblin.uid: Self.goblin], editions: [:]),
+                spells: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball], editions: [:]),
             ),
         )
         #expect(homebrew.creatures.map(\.name) == ["Bigger Goblin", "Biggest Goblin"])
@@ -161,9 +161,10 @@ struct HomebrewDecodingConfigurationTests {
             Homebrew.self,
             from: data,
             configuration: Homebrew.DecodingConfiguration(classes: .init(
-                classes: CopyDecodingConfiguration([barbarian.uid: barbarian]),
-                subclasses: CopyDecodingConfiguration([berserker.identifier: berserker]),
-                subclassFeatures: CopyDecodingConfiguration([frenzy.identifier: frenzy]),
+                classes: CopyDecodingConfiguration([barbarian.uid: barbarian], editions: [:]),
+                subclasses: CopyDecodingConfiguration([berserker.identifier: berserker], editions: [:]),
+                classFeatures: CopyDecodingConfiguration(editions: [:]),
+                subclassFeatures: CopyDecodingConfiguration([frenzy.identifier: frenzy], editions: [:]),
             )),
         )
         #expect(homebrew.classes.map(\.hitDie) == [.d12])
@@ -197,10 +198,10 @@ struct HomebrewDecodingConfigurationTests {
             from: data,
             configuration: Homebrew.DecodingConfiguration(
                 cultsAndBoons: .init(
-                    cults: CopyDecodingConfiguration(["Cult|MTF": cult]),
-                    boons: CopyDecodingConfiguration(["Boon|MTF": boon]),
+                    cults: CopyDecodingConfiguration(["Cult|MTF": cult], editions: [:]),
+                    boons: CopyDecodingConfiguration(["Boon|MTF": boon], editions: [:]),
                 ),
-                deities: CopyDecodingConfiguration([deity.identifier: deity]),
+                deities: CopyDecodingConfiguration([deity.identifier: deity], editions: [:]),
             ),
         )
         #expect(homebrew.cults.map(\.entries) == [cult.entries])
@@ -239,8 +240,8 @@ struct HomebrewDecodingConfigurationTests {
             Homebrew.self,
             from: data,
             configuration: Homebrew.DecodingConfiguration(
-                psionics: CopyDecodingConfiguration([beacon.uid: beacon]),
-                facilities: CopyDecodingConfiguration([bedroom.uid: bedroom]),
+                psionics: CopyDecodingConfiguration([beacon.uid: beacon], editions: [:]),
+                facilities: CopyDecodingConfiguration([bedroom.uid: bedroom], editions: [:]),
             ),
         )
         #expect(homebrew.psionics.map(\.type) == [.talent])
@@ -278,8 +279,8 @@ struct HomebrewDecodingConfigurationTests {
             Homebrew.self,
             from: data,
             configuration: Homebrew.DecodingConfiguration(
-                recipes: CopyDecodingConfiguration([rations.uid: rations]),
-                rewards: CopyDecodingConfiguration([charm.uid: charm]),
+                recipes: CopyDecodingConfiguration([rations.uid: rations], editions: [:]),
+                rewards: CopyDecodingConfiguration([charm.uid: charm], editions: [:]),
             ),
         )
         #expect(homebrew.recipes.map(\.instructions) == [rations.instructions])
@@ -310,8 +311,8 @@ struct HomebrewDecodingConfigurationTests {
             from: data,
             configuration: Homebrew.DecodingConfiguration(
                 decks: .init(
-                    decks: CopyDecodingConfiguration([deck.uid: deck]),
-                    cards: CopyDecodingConfiguration([card.identifier: card]),
+                    decks: CopyDecodingConfiguration([deck.uid: deck], editions: [:]),
+                    cards: CopyDecodingConfiguration([card.identifier: card], editions: [:]),
                 ),
             ),
         )

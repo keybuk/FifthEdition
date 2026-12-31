@@ -25,7 +25,8 @@ extension KeyedDecodingContainer {
         if configuration != nil, unresolved != UnresolvedCopiesError() {
             throw unresolved
         }
-        return elements.map(\.content)
+        guard let configuration else { return elements.map(\.content) }
+        return elements.map { $0.content.inferringEdition(from: configuration.editions) }
     }
 
     /// Decodes an array of content, in which some may be copies of others, and leaves out those that are missing a
@@ -52,7 +53,8 @@ extension KeyedDecodingContainer {
             configuration: configuration,
         )
         unresolved.formUnion(copies.unresolved)
-        return copies.elements.map(\.content)
+        guard let configuration else { return copies.elements.map(\.content) }
+        return copies.elements.map { $0.content.inferringEdition(from: configuration.editions) }
     }
 
     /// Decodes an array of content, in which some may be copies of others, each followed by its versions.
@@ -100,13 +102,17 @@ extension KeyedDecodingContainer {
     ) throws -> [Content] {
         let copies = try decodeCopyElements(Content.self, forKey: key, configuration: configuration)
         unresolved.formUnion(copies.unresolved)
-        return try copies.elements.flatMap { content, decoder in
+        let contents = try copies.elements.flatMap { content, decoder in
             try [content] + content.decodeVersions(
                 from: decoder,
                 templates: configuration?.templates ?? [:],
                 unresolved: &unresolved,
             )
         }
+
+        // A version may be from another source than the content it is a version of.
+        guard let configuration else { return contents }
+        return contents.map { $0.inferringEdition(from: configuration.editions) }
     }
 
     /// Decodes an array of content, in which some may be copies of others, keeping the decoder of each.
@@ -135,7 +141,7 @@ extension KeyedDecodingContainer {
         var resolver = CopyResolver(
             elements: elements,
             entity: entity,
-            configuration: configuration ?? CopyDecodingConfiguration(),
+            configuration: configuration ?? CopyDecodingConfiguration(editions: [:]),
         )
         let copies: [(content: Content, decoder: any Decoder)] = try elements.indices.compactMap { index in
             guard let content = try resolver.content(at: index) else { return nil }

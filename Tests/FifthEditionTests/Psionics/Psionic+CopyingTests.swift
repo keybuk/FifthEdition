@@ -76,11 +76,15 @@ struct PsionicCopyingTests {
         let data = Data(json.utf8)
         #expect(try JSONDecoder().decode(Psionics.self, from: data).psionics == [])
         #expect(throws: UnresolvedCopiesError([.psionic: ["Light Step|UATheMysticClass"]])) {
-            try JSONDecoder().decode(Psionics.self, from: data, configuration: Psionics.emptyConfiguration)
+            try JSONDecoder().decode(
+                Psionics.self,
+                from: data,
+                configuration: Psionics.emptyConfiguration(editions: [:]),
+            )
         }
 
         let parent = Psionic(name: "Light Step", source: "UATheMysticClass", type: .talent)
-        var configuration = Psionics.emptyConfiguration
+        var configuration = Psionics.emptyConfiguration(editions: [:])
         Psionics(psionics: [parent]).addParents(to: &configuration)
         let psionics = try JSONDecoder().decode(Psionics.self, from: data, configuration: configuration).psionics
         #expect(psionics.map(\.type) == [parent.type])

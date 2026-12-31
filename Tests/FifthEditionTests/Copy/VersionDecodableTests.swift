@@ -43,7 +43,7 @@ struct VersionDecodableTests {
         return try JSONDecoder().decode(
             Notes.self,
             from: data,
-            configuration: CopyDecodingConfiguration(templates: templates),
+            configuration: CopyDecodingConfiguration(templates: templates, editions: [:]),
         ).note
     }
 

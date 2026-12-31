@@ -29,7 +29,7 @@ import MemberwiseInit
 ///         let spells = try decoder.decode(
 ///             Spells.self,
 ///             from: spellsData,
-///             configuration: Spells.emptyConfiguration,
+///             configuration: Spells.emptyConfiguration(editions: editions),
 ///         )
 ///
 ///         // ...
@@ -78,8 +78,12 @@ extension Spells: ContentContainer {
 }
 
 extension Spells: CopyableContentContainer {
-    /// Configuration that holds no parents or templates.
-    public static let emptyConfiguration = CopyDecodingConfiguration<Spell>()
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    public static func emptyConfiguration(editions: SourceEditions) -> CopyDecodingConfiguration<Spell> {
+        CopyDecodingConfiguration<Spell>(editions: editions)
+    }
 
     /// Adds content to the parents that a configuration holds.
     ///

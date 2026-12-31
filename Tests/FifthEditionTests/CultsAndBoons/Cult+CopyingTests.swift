@@ -73,12 +73,12 @@ struct CultCopyingTests {
             try JSONDecoder().decode(
                 CultsAndBoons.self,
                 from: data,
-                configuration: CultsAndBoons.emptyConfiguration,
+                configuration: CultsAndBoons.emptyConfiguration(editions: [:]),
             )
         }
 
         let parent = Cult(name: "Cult of Orcus", source: "MPMM", type: .demonic, entries: ["The dead rise."])
-        var configuration = CultsAndBoons.emptyConfiguration
+        var configuration = CultsAndBoons.emptyConfiguration(editions: [:])
         CultsAndBoons(cults: [parent]).addParents(to: &configuration)
         let cults = try JSONDecoder()
             .decode(CultsAndBoons.self, from: data, configuration: configuration)

@@ -23,7 +23,7 @@ import MemberwiseInit
 ///     let recipes = try decoder.decode(
 ///         Recipes.self,
 ///         from: recipesData,
-///         configuration: Recipes.emptyConfiguration,
+///         configuration: Recipes.emptyConfiguration(editions: editions),
 ///     )
 ///
 ///     // ...
@@ -58,8 +58,12 @@ extension Recipes: ContentContainer {
 }
 
 extension Recipes: CopyableContentContainer {
-    /// Configuration that holds no parents or templates.
-    public static let emptyConfiguration = CopyDecodingConfiguration<Recipe>()
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    public static func emptyConfiguration(editions: SourceEditions) -> CopyDecodingConfiguration<Recipe> {
+        CopyDecodingConfiguration<Recipe>(editions: editions)
+    }
 
     /// Adds content to the parents that a configuration holds.
     ///

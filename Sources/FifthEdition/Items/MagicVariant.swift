@@ -163,3 +163,11 @@ extension MagicVariant: FluffProviding {
         set { inherited.hasFluffImages = newValue }
     }
 }
+
+extension MagicVariant: EditionInferring {
+    /// Whether the edition was inferred from the source, because the variant doesn't say which it is for.
+    var isEditionInferred: Bool {
+        get { inherited.isEditionInferred }
+        set { inherited.isEditionInferred = newValue }
+    }
+}

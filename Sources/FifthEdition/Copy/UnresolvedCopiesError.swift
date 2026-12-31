@@ -15,7 +15,11 @@ import MemberwiseInit
 ///
 /// ```swift
 /// do {
-///     items = try decoder.decode(Items.self, from: itemsData, configuration: Items.emptyConfiguration)
+///     items = try decoder.decode(
+///         Items.self,
+///         from: itemsData,
+///         configuration: Items.emptyConfiguration(editions: editions),
+///     )
 /// } catch let error as UnresolvedCopiesError {
 ///     let missingItems = error.parents[.item, default: []]
 ///     let missingGroups = error.parents[.itemGroup, default: []]

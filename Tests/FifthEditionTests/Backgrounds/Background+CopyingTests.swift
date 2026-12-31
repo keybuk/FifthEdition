@@ -61,14 +61,18 @@ struct BackgroundCopyingTests {
         let data = Data(json.utf8)
         #expect(try JSONDecoder().decode(Backgrounds.self, from: data).backgrounds == [])
         #expect(throws: UnresolvedCopiesError.self) {
-            try JSONDecoder().decode(Backgrounds.self, from: data, configuration: CopyDecodingConfiguration())
+            try JSONDecoder().decode(
+                Backgrounds.self,
+                from: data,
+                configuration: CopyDecodingConfiguration(editions: [:]),
+            )
         }
 
         let parent = Background(name: "Criminal", source: "PHB", entries: ["You broke the law."])
         let backgrounds = try JSONDecoder().decode(
             Backgrounds.self,
             from: data,
-            configuration: CopyDecodingConfiguration([parent.uid: parent]),
+            configuration: CopyDecodingConfiguration([parent.uid: parent], editions: [:]),
         )
         #expect(backgrounds.backgrounds.first?.entries == parent.entries)
         #expect(backgrounds.backgrounds.first?.copyOf == parent.uid)

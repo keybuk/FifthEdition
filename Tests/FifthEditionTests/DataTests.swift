@@ -46,6 +46,9 @@ struct DataTests {
         return books.books
     }()
 
+    /// Edition of each source in the data.
+    static let editions = SourceEditions(books: Books(books), adventures: Adventures(adventures))
+
     static let bestiaryIndexURL: URL? = directory?.appending(path: Bestiary.jsonIndexPath)
 
     /// Bestiary data files listed in the bestiary index, relative to the index.
@@ -173,7 +176,7 @@ struct DataTests {
     /// more.
     static func decodeResolvingCopies<Container: CopyableContentContainer>(
         _: Container.Type,
-        configuration: Container.DecodingConfiguration = Container.emptyConfiguration,
+        configuration: Container.DecodingConfiguration = Container.emptyConfiguration(editions: editions),
     ) throws -> [URL: Container] {
         var configuration = configuration
         var containers: [URL: Container] = [:]
@@ -337,6 +340,14 @@ struct DataTests {
         func check<Container: CopyableContentContainer>(_: Container.Type) throws {
             let containers = try Self.decodeResolvingCopies(Container.self)
             #expect(try containers.count == Self.urls(at: Container.location).count)
+
+            // Every source in the data is known, so all of the content knows its edition.
+            for collection in Container.collections {
+                let contents = containers.values.flatMap { collection.content(of: $0) }
+                for content in contents.compactMap({ $0 as? any EditionStoring }) {
+                    #expect(content._edition != nil, "\(content.uid)")
+                }
+            }
         }
 
         try check(container)
@@ -408,7 +419,7 @@ struct DataTests {
         let backgrounds = try JSONDecoder().decode(
             Backgrounds.self,
             from: Data(contentsOf: url),
-            configuration: CopyDecodingConfiguration(),
+            configuration: CopyDecodingConfiguration(editions: Self.editions),
         )
         #expect(!backgrounds.backgrounds.isEmpty)
     }
@@ -480,8 +491,14 @@ struct DataTests {
         )
         let bestiaries = try Self.decodeResolvingCopies(Bestiary.self, configuration: CopyDecodingConfiguration(
             templates: Dictionary(templates.templates.map { ($0.uid, $0) }, uniquingKeysWith: { first, _ in first }),
+            editions: Self.editions,
         ))
         #expect(bestiaries.count == Self.bestiaryPaths.count)
+
+        // Creatures don't state an edition, so each has that of its source.
+        for creature in bestiaries.values.flatMap(\.creatures) {
+            #expect(creature._edition == Self.editions[creature.source], "\(creature.uid)")
+        }
 
         // Every creature is resolved, none left out, and followed by its versions, each with an identity of its own.
         for (url, bestiary) in bestiaries {
@@ -631,7 +648,7 @@ struct DataTests {
         let decks = try JSONDecoder().decode(
             Decks.self,
             from: Data(contentsOf: directory.appending(path: Decks.jsonPath)),
-            configuration: Decks.emptyConfiguration,
+            configuration: Decks.emptyConfiguration(editions: Self.editions),
         )
         #expect(!decks.decks.isEmpty)
         #expect(decks.decks.contains { $0.copyOf != nil })
@@ -678,7 +695,7 @@ struct DataTests {
         let deities = try JSONDecoder().decode(
             Deities.self,
             from: Data(contentsOf: url),
-            configuration: CopyDecodingConfiguration(),
+            configuration: CopyDecodingConfiguration(editions: Self.editions),
         ).deities
         #expect(!deities.isEmpty)
         #expect(Set(deities.map(\.identifier)).count == deities.count)
@@ -740,6 +757,7 @@ struct DataTests {
             from: Data(contentsOf: url),
             configuration: CopyDecodingConfiguration(
                 templates: templates.legendaryGroupTemplates.reduce(into: [:]) { $0[$1.uid] = $1 },
+                editions: Self.editions,
             ),
         ).legendaryGroups
         #expect(!legendaryGroups.isEmpty)
@@ -870,7 +888,7 @@ struct DataTests {
         let items = try JSONDecoder().decode(
             Items.self,
             from: Data(contentsOf: url),
-            configuration: Items.DecodingConfiguration(),
+            configuration: Items.DecodingConfiguration(editions: Self.editions),
         )
         #expect(!items.items.isEmpty)
         #expect(!items.groups.isEmpty)
@@ -998,7 +1016,7 @@ struct DataTests {
         let magicVariants = try JSONDecoder().decode(
             MagicVariants.self,
             from: Data(contentsOf: url),
-            configuration: CopyDecodingConfiguration(),
+            configuration: CopyDecodingConfiguration(editions: Self.editions),
         )
         #expect(!magicVariants.variants.isEmpty)
     }
@@ -1136,7 +1154,7 @@ struct DataTests {
         let taxonomy = try JSONDecoder().decode(
             Taxonomy.self,
             from: Data(contentsOf: url),
-            configuration: Taxonomy.DecodingConfiguration(),
+            configuration: Taxonomy.DecodingConfiguration(editions: Self.editions),
         )
         #expect(!taxonomy.species.isEmpty)
         // Every version that a species or subspecies writes is there.

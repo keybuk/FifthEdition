@@ -23,7 +23,7 @@ import MemberwiseInit
 ///     let rewards = try decoder.decode(
 ///         Rewards.self,
 ///         from: rewardsData,
-///         configuration: Rewards.emptyConfiguration,
+///         configuration: Rewards.emptyConfiguration(editions: editions),
 ///     )
 ///
 ///     // ...
@@ -58,8 +58,12 @@ extension Rewards: ContentContainer {
 }
 
 extension Rewards: CopyableContentContainer {
-    /// Configuration that holds no parents or templates.
-    public static let emptyConfiguration = CopyDecodingConfiguration<Reward>()
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    public static func emptyConfiguration(editions: SourceEditions) -> CopyDecodingConfiguration<Reward> {
+        CopyDecodingConfiguration<Reward>(editions: editions)
+    }
 
     /// Adds content to the parents that a configuration holds.
     ///

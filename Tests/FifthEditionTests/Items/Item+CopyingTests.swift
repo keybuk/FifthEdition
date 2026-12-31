@@ -108,14 +108,17 @@ struct ItemCopyingTests {
         let data = Data(json.utf8)
         #expect(try JSONDecoder().decode(Items.self, from: data).items == [])
         #expect(throws: UnresolvedCopiesError([.item: ["Dagger|PHB"]])) {
-            try JSONDecoder().decode(Items.self, from: data, configuration: Items.DecodingConfiguration())
+            try JSONDecoder().decode(Items.self, from: data, configuration: Items.DecodingConfiguration(editions: [:]))
         }
 
         let parent = Item(name: "Dagger", source: "PHB", weight: .pounds(1))
         let items = try JSONDecoder().decode(
             Items.self,
             from: data,
-            configuration: Items.DecodingConfiguration(items: .init([parent.uid: parent])),
+            configuration: Items.DecodingConfiguration(
+                items: .init([parent.uid: parent], editions: [:]),
+                groups: .init(editions: [:]),
+            ),
         )
         #expect(items.items.first?.weight == parent.weight)
         #expect(items.items.first?.copyOf == parent.uid)
@@ -133,7 +136,7 @@ struct ItemCopyingTests {
             try JSONDecoder().decode(
                 Items.self,
                 from: Data(json.utf8),
-                configuration: Items.DecodingConfiguration(),
+                configuration: Items.DecodingConfiguration(editions: [:]),
             )
         }
     }

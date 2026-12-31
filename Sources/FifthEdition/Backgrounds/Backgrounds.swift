@@ -23,7 +23,7 @@ import MemberwiseInit
 ///     let backgrounds = try decoder.decode(
 ///         Backgrounds.self,
 ///         from: backgroundsData,
-///         configuration: Backgrounds.emptyConfiguration,
+///         configuration: Backgrounds.emptyConfiguration(editions: editions),
 ///     )
 ///
 ///     // ...
@@ -64,8 +64,12 @@ extension Backgrounds: ContentContainer {
 }
 
 extension Backgrounds: CopyableContentContainer {
-    /// Configuration that holds no parents or templates.
-    public static let emptyConfiguration = CopyDecodingConfiguration<Background>()
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    public static func emptyConfiguration(editions: SourceEditions) -> CopyDecodingConfiguration<Background> {
+        CopyDecodingConfiguration<Background>(editions: editions)
+    }
 
     /// Adds content to the parents that a configuration holds.
     ///

@@ -24,7 +24,7 @@ import MemberwiseInit
 ///     let deities = try decoder.decode(
 ///         Deities.self,
 ///         from: deitiesData,
-///         configuration: Deities.emptyConfiguration,
+///         configuration: Deities.emptyConfiguration(editions: editions),
 ///     )
 ///
 ///     // ...
@@ -65,8 +65,12 @@ extension Deities: ContentContainer {
 }
 
 extension Deities: CopyableContentContainer {
-    /// Configuration that holds no parents or templates.
-    public static let emptyConfiguration = CopyDecodingConfiguration<Deity>()
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    public static func emptyConfiguration(editions: SourceEditions) -> CopyDecodingConfiguration<Deity> {
+        CopyDecodingConfiguration<Deity>(editions: editions)
+    }
 
     /// Adds content to the parents that a configuration holds.
     ///

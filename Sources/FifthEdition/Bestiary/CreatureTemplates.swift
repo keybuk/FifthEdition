@@ -26,6 +26,7 @@ import MemberwiseInit
 ///
 ///     let configuration = CopyDecodingConfiguration<Creature>(
 ///         templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },
+///         editions: editions,
 ///     )
 ///
 ///     // ...

@@ -23,7 +23,7 @@ import MemberwiseInit
 ///     let facilities = try decoder.decode(
 ///         BastionFacilities.self,
 ///         from: facilitiesData,
-///         configuration: BastionFacilities.emptyConfiguration,
+///         configuration: BastionFacilities.emptyConfiguration(editions: editions),
 ///     )
 ///
 ///     // ...
@@ -58,8 +58,12 @@ extension BastionFacilities: ContentContainer {
 }
 
 extension BastionFacilities: CopyableContentContainer {
-    /// Configuration that holds no parents or templates.
-    public static let emptyConfiguration = CopyDecodingConfiguration<BastionFacility>()
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    public static func emptyConfiguration(editions: SourceEditions) -> CopyDecodingConfiguration<BastionFacility> {
+        CopyDecodingConfiguration<BastionFacility>(editions: editions)
+    }
 
     /// Adds content to the parents that a configuration holds.
     ///

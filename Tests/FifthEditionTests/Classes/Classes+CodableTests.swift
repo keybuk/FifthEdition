@@ -111,7 +111,7 @@ struct ClassesCodableTests {
         let data = Data(json.utf8)
         #expect(try JSONDecoder().decode(Classes.self, from: data).subclasses == [])
         #expect(throws: UnresolvedCopiesError([.subclass: ["Berserker|PHB"]])) {
-            try JSONDecoder().decode(Classes.self, from: data, configuration: Classes.emptyConfiguration)
+            try JSONDecoder().decode(Classes.self, from: data, configuration: Classes.emptyConfiguration(editions: [:]))
         }
 
         let parent = Subclass(
@@ -121,7 +121,7 @@ struct ClassesCodableTests {
             characterClass: "Barbarian|PHB",
             features: ["Frenzy|Barbarian||Berserker||3"],
         )
-        var configuration = Classes.emptyConfiguration
+        var configuration = Classes.emptyConfiguration(editions: [:])
         Classes(subclasses: [parent]).addParents(to: &configuration)
         let classes = try JSONDecoder().decode(Classes.self, from: data, configuration: configuration)
         #expect(classes.subclasses.map(\.characterClass) == ["Barbarian|XPHB"])
@@ -153,7 +153,7 @@ struct ClassesCodableTests {
         let data = Data(json.utf8)
         #expect(try JSONDecoder().decode(Classes.self, from: data).classFeatures == [])
         #expect(throws: UnresolvedCopiesError([.classFeature: ["Ability Score Improvement|XPHB"]])) {
-            try JSONDecoder().decode(Classes.self, from: data, configuration: Classes.emptyConfiguration)
+            try JSONDecoder().decode(Classes.self, from: data, configuration: Classes.emptyConfiguration(editions: [:]))
         }
 
         let parents = [4, 8].map { level in
@@ -165,7 +165,7 @@ struct ClassesCodableTests {
                 entries: [.integer(level)],
             )
         }
-        var configuration = Classes.emptyConfiguration
+        var configuration = Classes.emptyConfiguration(editions: [:])
         Classes(classFeatures: parents).addParents(to: &configuration)
         let classes = try JSONDecoder().decode(Classes.self, from: data, configuration: configuration)
         #expect(classes.classFeatures.map(\.level) == [4])

@@ -72,7 +72,7 @@ struct BestiaryCopyTests {
                     {"name": "Goblin Chief", "source": "XMM", "_copy": {"name": "Goblin Boss", "source": "XMM"}}
                 ]
             }
-            """, configuration: CopyDecodingConfiguration())
+            """, configuration: CopyDecodingConfiguration(editions: [:]))
         }
         #expect(error.parents == [.creature: [UID("Goblin", source: "MM"), UID("Hobgoblin", source: "MM")]])
     }
@@ -86,9 +86,28 @@ struct BestiaryCopyTests {
                 {"name": "Goblin Chief", "source": "XMM", "_copy": {"name": "Goblin Boss", "source": "XMM"}}
             ]
         }
-        """, configuration: CopyDecodingConfiguration([Self.goblin.uid: Self.goblin]))
+        """, configuration: CopyDecodingConfiguration([Self.goblin.uid: Self.goblin], editions: [:]))
         #expect(bestiary.creatures.map(\.name) == ["Goblin Boss", "Goblin Chief"])
         #expect(bestiary.creatures.map { $0.abilities[.strength] } == [8, 8])
+    }
+
+    @Test
+    func `Creatures and copies are given the edition of their source`() throws {
+        var goblin = Self.goblin
+        goblin.edition = .legacy
+        let bestiary = try Self.decode("""
+        {
+            "monster": [
+                {"name": "Froghemoth", "source": "VGM"},
+                {"name": "Goblin Boss", "source": "XMM", "_copy": {"name": "Goblin", "source": "MM"}},
+                {"name": "Goblin Chief", "source": "HB", "_copy": {"name": "Goblin", "source": "MM"}}
+            ]
+        }
+        """, configuration: CopyDecodingConfiguration(
+            [goblin.uid: goblin],
+            editions: ["MM": .legacy, "VGM": .legacy, "XMM": .modern],
+        ))
+        #expect(bestiary.creatures.map(\._edition) == [.legacy, .modern, nil])
     }
 
     @Test
@@ -123,7 +142,7 @@ struct BestiaryCopyTests {
                     }
                 ]
             }
-            """, configuration: CopyDecodingConfiguration())
+            """, configuration: CopyDecodingConfiguration(editions: [:]))
         }
         #expect(error.parents == [:])
         #expect(error.templates == [UID("Zombie", source: "HB")])
@@ -142,7 +161,7 @@ struct BestiaryCopyTests {
                 }
             ]
         }
-        """, configuration: CopyDecodingConfiguration(templates: [Self.zombie.uid: Self.zombie]))
+        """, configuration: CopyDecodingConfiguration(templates: [Self.zombie.uid: Self.zombie], editions: [:]))
         #expect(bestiary.creatures.map(\.name) == ["Goblin", "Goblin Zombie"])
         #expect(bestiary.creatures[1].type == [.undead])
         #expect(bestiary.creatures[1].abilities[.strength] == 8)

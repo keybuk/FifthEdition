@@ -140,6 +140,7 @@ struct KeyedDecodingContainerCopiesTests {
             configuration: CopyDecodingConfiguration(
                 Dictionary(uniqueKeysWithValues: parents.map { ($0.uid, $0) }),
                 templates: templates,
+                editions: [:],
             ),
         ).note
     }

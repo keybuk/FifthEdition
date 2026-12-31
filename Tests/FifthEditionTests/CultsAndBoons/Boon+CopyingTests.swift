@@ -73,12 +73,12 @@ struct BoonCopyingTests {
             try JSONDecoder().decode(
                 CultsAndBoons.self,
                 from: data,
-                configuration: CultsAndBoons.emptyConfiguration,
+                configuration: CultsAndBoons.emptyConfiguration(editions: [:]),
             )
         }
 
         let parent = Boon(name: "Demonic Boon of Orcus", source: "MTF", type: .demonic, entries: ["The dead rise."])
-        var configuration = CultsAndBoons.emptyConfiguration
+        var configuration = CultsAndBoons.emptyConfiguration(editions: [:])
         CultsAndBoons(boons: [parent]).addParents(to: &configuration)
         let boons = try JSONDecoder()
             .decode(CultsAndBoons.self, from: data, configuration: configuration)

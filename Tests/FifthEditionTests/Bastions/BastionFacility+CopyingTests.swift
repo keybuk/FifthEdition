@@ -89,7 +89,7 @@ struct BastionFacilityCopyingTests {
             ]
         }
         """#
-        var configuration = BastionFacilities.emptyConfiguration
+        var configuration = BastionFacilities.emptyConfiguration(editions: [:])
         BastionFacilities(facilities: [
             BastionFacility(
                 name: "Garden",
@@ -131,12 +131,12 @@ struct BastionFacilityCopyingTests {
             try JSONDecoder().decode(
                 BastionFacilities.self,
                 from: data,
-                configuration: BastionFacilities.emptyConfiguration,
+                configuration: BastionFacilities.emptyConfiguration(editions: [:]),
             )
         }
 
         let parent = BastionFacility(name: "Garden", source: "XDMG", type: .special, level: 5)
-        var configuration = BastionFacilities.emptyConfiguration
+        var configuration = BastionFacilities.emptyConfiguration(editions: [:])
         BastionFacilities(facilities: [parent]).addParents(to: &configuration)
         let facilities = try JSONDecoder().decode(BastionFacilities.self, from: data, configuration: configuration)
             .facilities

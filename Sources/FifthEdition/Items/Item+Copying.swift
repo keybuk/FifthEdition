@@ -85,10 +85,14 @@ extension Item: CopyDecodable {
     ///   - parent: Content that the copy starts from.
     mutating func inherit(_ key: CodingKeys, from parent: Self) {
         switch key {
-        case .name, .source, .copy, .copyOf, .magicVariant: break
+        case .name, .source, .copy, .copyOf, .isEditionInferred, .magicVariant: break
         case .alias: alias = parent.alias
         case .groups: groups = parent.groups
-        case .edition: if source == parent.source { _edition = parent._edition }
+        case .edition:
+            if source == parent.source {
+                _edition = parent._edition
+                isEditionInferred = parent.isEditionInferred
+            }
         case .rarity: rarity = parent.rarity
         case .otherSources: otherSources = parent.otherSources
         case .referenceSources: referenceSources = parent.referenceSources

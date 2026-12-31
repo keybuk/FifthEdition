@@ -66,13 +66,17 @@ struct DataLoader {
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func content() async throws -> LoadedContent {
         let templates = try await load(CreatureTemplates.self)
+        let editions = try SourceEditions(
+            books: decode(Books.self, at: Books.jsonPath),
+            adventures: decode(Adventures.self, at: Adventures.jsonPath),
+        )
 
         return try await withThrowingTaskGroup(of: LoadedContent.self) { group in
             for container in Self.containers {
                 group.addTask { try await load(container) }
             }
             for container in Self.copyableContainers {
-                group.addTask { try await loadResolvingCopies(container) }
+                group.addTask { try await loadResolvingCopies(container, editions: editions) }
             }
 
             // Creatures and legendary groups may apply templates, which are in a file of their own.
@@ -80,12 +84,14 @@ struct DataLoader {
                 let templates = templates.contents(of: CreatureTemplate.self).map { ($0.uid, $0) }
                 return try await loadResolvingCopies(Bestiary.self, configuration: CopyDecodingConfiguration(
                     templates: Dictionary(templates, uniquingKeysWith: { first, _ in first }),
+                    editions: editions,
                 ))
             }
             group.addTask {
                 let templates = templates.contents(of: LegendaryGroupTemplate.self).map { ($0.uid, $0) }
                 return try await loadResolvingCopies(LegendaryGroups.self, configuration: CopyDecodingConfiguration(
                     templates: Dictionary(templates, uniquingKeysWith: { first, _ in first }),
+                    editions: editions,
                 ))
             }
 
@@ -178,13 +184,16 @@ struct DataLoader {
     }
 
     /// Reads the content of a container from each of its files, resolving copies.
-    /// - Parameter type: Type of the container.
+    /// - Parameters:
+    ///   - type: Type of the container.
+    ///   - editions: Edition of each source.
     /// - Returns: Content of every file.
     /// - Throws: ``LoadError`` for the first file that can't be read.
     private func loadResolvingCopies<Container: CopyableContentContainer>(
         _ type: Container.Type,
+        editions: SourceEditions,
     ) async throws -> LoadedContent {
-        try await loadResolvingCopies(type, configuration: Container.emptyConfiguration)
+        try await loadResolvingCopies(type, configuration: Container.emptyConfiguration(editions: editions))
     }
 
     /// Reads the content of a container from each of its files, resolving copies.

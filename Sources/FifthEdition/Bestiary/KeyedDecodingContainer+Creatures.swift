@@ -40,6 +40,7 @@ extension KeyedDecodingContainer {
             creature.versions += variantVersions.map(\.uid)
             return [creature] + versions + variantVersions
         }
-        return (creatures, copies.unresolved)
+        guard let configuration else { return (creatures, copies.unresolved) }
+        return (creatures.map { $0.inferringEdition(from: configuration.editions) }, copies.unresolved)
     }
 }
