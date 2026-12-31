@@ -5,6 +5,8 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
+
 extension BaseItems {
     enum CodingKeys: String, CodingKey {
         case items = "baseitem"
@@ -17,18 +19,35 @@ extension BaseItems {
     }
 }
 
-extension BaseItems: Decodable {
-    public init(from decoder: any Decoder) throws {
+extension BaseItems: DecodableWithConfiguration {
+    /// Decodes the container, giving its content the edition of its source.
+    /// - Parameters:
+    ///   - decoder: Decoder to read data from.
+    ///   - configuration: Edition of each source, for the content that doesn't say which it is for.
+    /// - Throws: `DecodingError` when the data is not valid.
+    public init(from decoder: any Decoder, configuration: SourceEditions) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        items = try container.decodeIfPresent([Item].self, forKey: .items) ?? []
-        properties = try container.decodeIfPresent([ItemProperty.Rules].self, forKey: .properties) ?? []
-        typeAdditions = try container.decodeIfPresent([ItemType.AdditionalRules].self, forKey: .typeAdditions) ?? []
-        entries = try container.decodeIfPresent([ItemEntry].self, forKey: .entries) ?? []
-        masteries = try container.decodeIfPresent([ItemMastery.Rules].self, forKey: .masteries) ?? []
+        items = try container.decodeContentsIfPresent(Item.self, forKey: .items, editions: configuration)
+        properties = try container.decodeContentsIfPresent(
+            ItemProperty.Rules.self,
+            forKey: .properties,
+            editions: configuration,
+        )
+        typeAdditions = try container.decodeContentsIfPresent(
+            ItemType.AdditionalRules.self,
+            forKey: .typeAdditions,
+            editions: configuration,
+        )
+        entries = try container.decodeContentsIfPresent(ItemEntry.self, forKey: .entries, editions: configuration)
+        masteries = try container.decodeContentsIfPresent(
+            ItemMastery.Rules.self,
+            forKey: .masteries,
+            editions: configuration,
+        )
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
 
         // Give each type that shares the text of another that text.
-        let types = try container.decodeIfPresent([ItemType.Rules].self, forKey: .types) ?? []
+        let types = try container.decodeContentsIfPresent(ItemType.Rules.self, forKey: .types, editions: configuration)
         self.types = try types.map { rules in
             guard let copyOf = rules.copyOf else { return rules }
 

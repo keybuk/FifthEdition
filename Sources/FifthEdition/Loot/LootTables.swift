@@ -26,7 +26,7 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = LootTables.location {
 ///     let tablesData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let tables = try decoder.decode(LootTables.self, from: tablesData)
+///     let tables = try decoder.decode(LootTables.self, from: tablesData, configuration: editions)
 ///
 ///     // ...
 /// }
@@ -61,7 +61,7 @@ public struct LootTables: Equatable, Hashable, Sendable {
     public var meta: Meta?
 }
 
-extension LootTables: ContentContainer {
+extension LootTables: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
         .init(\.individualTreasures),

@@ -78,7 +78,7 @@ struct ConditionsAndDiseasesCodableTests {
                 "condition": [],
                 "disease": []
             }
-            """.utf8))
+            """.utf8), configuration: [:])
         }
     }
 }

@@ -21,7 +21,7 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = Languages.location {
 ///     let languagesData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let languages = try decoder.decode(Languages.self, from: languagesData)
+///     let languages = try decoder.decode(Languages.self, from: languagesData, configuration: editions)
 ///
 ///     // ...
 /// }
@@ -49,7 +49,7 @@ extension Languages: ExpressibleByArrayLiteral {
     }
 }
 
-extension Languages: ContentContainer {
+extension Languages: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
         .init(\.languages),

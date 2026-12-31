@@ -21,7 +21,7 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = BaseItems.location {
 ///     let baseItemsData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let baseItems = try decoder.decode(BaseItems.self, from: baseItemsData)
+///     let baseItems = try decoder.decode(BaseItems.self, from: baseItemsData, configuration: editions)
 ///
 ///     // ...
 /// }
@@ -53,7 +53,7 @@ public struct BaseItems: Encodable, Equatable, Hashable, Sendable {
     public var meta: Meta?
 }
 
-extension BaseItems: ContentContainer {
+extension BaseItems: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
         .init(\.items, entity: .baseItem),

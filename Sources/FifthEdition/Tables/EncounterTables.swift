@@ -20,13 +20,13 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = EncounterTables.location {
 ///     let tablesData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let tables = try decoder.decode(EncounterTables.self, from: tablesData)
+///     let tables = try decoder.decode(EncounterTables.self, from: tablesData, configuration: editions)
 ///
 ///     // ...
 /// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct EncounterTables: Codable, Equatable, Hashable, Sendable {
+public struct EncounterTables: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/encounters.json"
 
@@ -45,7 +45,7 @@ extension EncounterTables: ExpressibleByArrayLiteral {
     }
 }
 
-extension EncounterTables: ContentContainer {
+extension EncounterTables: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [.init(\.groups)]
 

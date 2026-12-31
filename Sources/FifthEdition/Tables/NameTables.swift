@@ -20,13 +20,13 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = NameTables.location {
 ///     let tablesData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let tables = try decoder.decode(NameTables.self, from: tablesData)
+///     let tables = try decoder.decode(NameTables.self, from: tablesData, configuration: editions)
 ///
 ///     // ...
 /// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct NameTables: Codable, Equatable, Hashable, Sendable {
+public struct NameTables: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/names.json"
 
@@ -45,7 +45,7 @@ extension NameTables: ExpressibleByArrayLiteral {
     }
 }
 
-extension NameTables: ContentContainer {
+extension NameTables: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [.init(\.groups)]
 

@@ -95,7 +95,7 @@ struct BaseItemsCodableTests {
             ]
         }
         """#
-        let baseItems = try JSONDecoder().decode(BaseItems.self, from: Data(json.utf8))
+        let baseItems = try JSONDecoder().decode(BaseItems.self, from: Data(json.utf8), configuration: [:])
 
         #expect(baseItems.types.first?.name == "Vehicle (Air)")
         #expect(baseItems.types.first?.entries == ["It goes."])
@@ -117,7 +117,7 @@ struct BaseItemsCodableTests {
         """#
 
         #expect(throws: DecodingError.self) {
-            try JSONDecoder().decode(BaseItems.self, from: Data(json.utf8))
+            try JSONDecoder().decode(BaseItems.self, from: Data(json.utf8), configuration: [:])
         }
     }
 }

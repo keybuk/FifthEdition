@@ -5,6 +5,8 @@
 //  Created by Scott James Remnant on 12/22/26.
 //
 
+import Foundation
+
 extension CreatureTemplates {
     enum CodingKeys: String, CodingKey {
         case templates = "monsterTemplate"
@@ -13,19 +15,33 @@ extension CreatureTemplates {
     }
 }
 
-extension CreatureTemplates: Codable {
+extension CreatureTemplates: Encodable {
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(meta, forKey: .meta)
+        try container.encode(templates, forKey: .templates)
+        try container.encodeIfPresent(
+            !legendaryGroupTemplates.isEmpty ? legendaryGroupTemplates : nil,
+            forKey: .legendaryGroupTemplates,
+        )
+    }
+}
+
+extension CreatureTemplates: DecodableWithConfiguration {
     /// Decodes a collection of templates, resolving the templates that copy others.
-    ///
-    /// - Parameter decoder: Decoder to read data from.
+    /// - Parameters:
+    ///   - decoder: Decoder to read data from.
+    ///   - configuration: Edition of each source, for the templates that don't say which it is for.
     /// - Throws: `DecodingError` when the data is not valid, a template copies one that the collection doesn't hold,
     ///   or a copy leads back to itself.
-    public init(from decoder: any Decoder) throws {
+    public init(from decoder: any Decoder, configuration: SourceEditions) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
-        legendaryGroupTemplates = try container.decodeIfPresent(
-            [LegendaryGroupTemplate].self,
+        legendaryGroupTemplates = try container.decodeContentsIfPresent(
+            LegendaryGroupTemplate.self,
             forKey: .legendaryGroupTemplates,
-        ) ?? []
+            editions: configuration,
+        )
 
         // Read each template's identity and parent first, keeping its decoder to decode it once its parent is known.
         var elements: [TemplateElement] = []
@@ -38,17 +54,9 @@ extension CreatureTemplates: Codable {
         }
 
         var resolver = TemplateResolver(elements: elements)
-        templates = try elements.indices.map { try resolver.template(at: $0) }
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(meta, forKey: .meta)
-        try container.encode(templates, forKey: .templates)
-        try container.encodeIfPresent(
-            !legendaryGroupTemplates.isEmpty ? legendaryGroupTemplates : nil,
-            forKey: .legendaryGroupTemplates,
-        )
+        templates = try elements.indices.map { index in
+            try resolver.template(at: index).inferringEdition(from: configuration)
+        }
     }
 }
 

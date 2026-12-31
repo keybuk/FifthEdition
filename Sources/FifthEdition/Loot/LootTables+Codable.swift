@@ -5,7 +5,9 @@
 //  Created by Scott James Remnant on 12/27/26.
 //
 
-extension LootTables: Codable {
+import Foundation
+
+extension LootTables: Encodable {
     enum CodingKeys: String, CodingKey {
         case individualTreasures = "individual"
         case hoards = "hoard"
@@ -15,18 +17,6 @@ extension LootTables: Codable {
         case dragonMundaneItems
         case dragonHoards = "dragon"
         case meta = "_meta"
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        individualTreasures = try container.decode([IndividualTreasure].self, forKey: .individualTreasures)
-        hoards = try container.decode([TreasureHoard].self, forKey: .hoards)
-        gemstones = try container.decode([ValuablesTable].self, forKey: .gemstones)
-        artObjects = try container.decode([ValuablesTable].self, forKey: .artObjects)
-        magicItems = try container.decode([MagicItemTable].self, forKey: .magicItems)
-        dragonMundaneItems = try container.decode([LootItem].self, forKey: .dragonMundaneItems)
-        dragonHoards = try container.decodeIfPresent([DragonHoard].self, forKey: .dragonHoards) ?? []
-        meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -39,5 +29,32 @@ extension LootTables: Codable {
         try container.encode(dragonMundaneItems, forKey: .dragonMundaneItems)
         try container.encodeIfPresent(!dragonHoards.isEmpty ? dragonHoards : nil, forKey: .dragonHoards)
         try container.encodeIfPresent(meta, forKey: .meta)
+    }
+}
+
+extension LootTables: DecodableWithConfiguration {
+    /// Decodes the container, giving its content the edition of its source.
+    /// - Parameters:
+    ///   - decoder: Decoder to read data from.
+    ///   - configuration: Edition of each source, for the content that doesn't say which it is for.
+    /// - Throws: `DecodingError` when the data is not valid.
+    public init(from decoder: any Decoder, configuration: SourceEditions) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        individualTreasures = try container.decodeContents(
+            IndividualTreasure.self,
+            forKey: .individualTreasures,
+            editions: configuration,
+        )
+        hoards = try container.decodeContents(TreasureHoard.self, forKey: .hoards, editions: configuration)
+        gemstones = try container.decodeContents(ValuablesTable.self, forKey: .gemstones, editions: configuration)
+        artObjects = try container.decodeContents(ValuablesTable.self, forKey: .artObjects, editions: configuration)
+        magicItems = try container.decodeContents(MagicItemTable.self, forKey: .magicItems, editions: configuration)
+        dragonMundaneItems = try container.decode([LootItem].self, forKey: .dragonMundaneItems)
+        dragonHoards = try container.decodeContentsIfPresent(
+            DragonHoard.self,
+            forKey: .dragonHoards,
+            editions: configuration,
+        )
+        meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
     }
 }

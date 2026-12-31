@@ -21,13 +21,14 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = OptionalFeatures.location {
 ///     let optionalFeaturesData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let optionalFeatures = try decoder.decode(OptionalFeatures.self, from: optionalFeaturesData)
+///     let optionalFeatures = try decoder.decode(OptionalFeatures.self, from: optionalFeaturesData, configuration:
+/// editions)
 ///
 ///     // ...
 /// }
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct OptionalFeatures: Codable, Equatable, Hashable, Sendable {
+public struct OptionalFeatures: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.
     public static let jsonPath: String = "data/optionalfeatures.json"
 
@@ -46,7 +47,7 @@ extension OptionalFeatures: ExpressibleByArrayLiteral {
     }
 }
 
-extension OptionalFeatures: ContentContainer {
+extension OptionalFeatures: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [.init(\.optionalFeatures)]
 
