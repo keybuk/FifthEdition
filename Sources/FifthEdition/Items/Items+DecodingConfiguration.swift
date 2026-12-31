@@ -12,9 +12,20 @@ public extension Items {
     @MemberwiseInit(.public)
     struct DecodingConfiguration: Equatable, Hashable, Sendable {
         /// Items that may be copied, by their identifiers.
-        public var items: CopyDecodingConfiguration<Item> = .init()
+        public var items: CopyDecodingConfiguration<Item>
 
         /// Groups of items that may be copied, by their identifiers.
-        public var groups: CopyDecodingConfiguration<Item> = .init()
+        public var groups: CopyDecodingConfiguration<Item>
+    }
+}
+
+public extension Items.DecodingConfiguration {
+    /// Creates a configuration that holds no parents.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    init(editions: SourceEditions) {
+        self.init(
+            items: CopyDecodingConfiguration(editions: editions),
+            groups: CopyDecodingConfiguration(editions: editions),
+        )
     }
 }

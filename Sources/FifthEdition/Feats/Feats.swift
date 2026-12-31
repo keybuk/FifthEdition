@@ -20,7 +20,11 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = Feats.location {
 ///     let featsData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let feats = try decoder.decode(Feats.self, from: featsData, configuration: Feats.emptyConfiguration)
+///     let feats = try decoder.decode(
+///         Feats.self,
+///         from: featsData,
+///         configuration: Feats.emptyConfiguration(editions: editions),
+///     )
 ///
 ///     // ...
 /// }
@@ -64,8 +68,12 @@ extension Feats: ContentContainer {
 }
 
 extension Feats: CopyableContentContainer {
-    /// Configuration that holds no parents or templates.
-    public static let emptyConfiguration = CopyDecodingConfiguration<Feat>()
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    public static func emptyConfiguration(editions: SourceEditions) -> CopyDecodingConfiguration<Feat> {
+        CopyDecodingConfiguration<Feat>(editions: editions)
+    }
 
     /// Adds content to the parents that a configuration holds.
     ///

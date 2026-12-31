@@ -25,7 +25,7 @@ import MemberwiseInit
 ///     let decks = try decoder.decode(
 ///         Decks.self,
 ///         from: decksData,
-///         configuration: Decks.emptyConfiguration,
+///         configuration: Decks.emptyConfiguration(editions: editions),
 ///     )
 ///
 ///     // ...
@@ -64,8 +64,12 @@ extension Decks: ContentContainer {
 }
 
 extension Decks: CopyableContentContainer {
-    /// Configuration that holds no parents or templates.
-    public static let emptyConfiguration = DecodingConfiguration()
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    public static func emptyConfiguration(editions: SourceEditions) -> DecodingConfiguration {
+        DecodingConfiguration(editions: editions)
+    }
 
     /// Adds content to the parents that a configuration holds.
     ///

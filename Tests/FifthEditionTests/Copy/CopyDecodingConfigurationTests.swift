@@ -15,7 +15,7 @@ struct CopyDecodingConfigurationTests {
         let goblin = Creature(name: "Goblin", source: "MM", passivePerception: .passive(10))
         let orc = Creature(name: "Orc", source: "MM", passivePerception: .passive(10))
 
-        var configuration = CopyDecodingConfiguration([held.uid: held])
+        var configuration = CopyDecodingConfiguration([held.uid: held], editions: [:])
         configuration.addParents([goblin, orc])
         #expect(configuration.parents == [held.uid: held, orc.uid: orc])
     }

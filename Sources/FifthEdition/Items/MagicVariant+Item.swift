@@ -41,7 +41,7 @@ public extension MagicVariant {
         // A bundle such as "Arrows (20)" isn't an item that can have magic; the arrow is.
         guard baseItem.contents.isEmpty else { return false }
 
-        let isEditionMatched = switch (baseItem._edition, inherited._edition) {
+        let isEditionMatched = switch (baseItem.statedEdition, inherited.statedEdition) {
         case (.legacy, .legacy), (nil, _), (.modern, .modern), (.modern, nil): true
         case (.legacy, _), (.modern, .legacy): false
         }
@@ -89,7 +89,8 @@ public extension MagicVariant {
         item.additionalSources = inherited.additionalSources
         item.referenceSources = inherited.referenceSources
         item.reprintedAs = inherited.reprintedAs
-        item._edition = baseItem._edition ?? inherited._edition
+        item._edition = baseItem.statedEdition ?? inherited._edition
+        item.isEditionInferred = baseItem.statedEdition == nil && inherited.isEditionInferred
         item.copyOf = nil
         item.magicVariant = uid
         item.hasFluff = inherited.hasFluff

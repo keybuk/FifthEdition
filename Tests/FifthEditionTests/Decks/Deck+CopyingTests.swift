@@ -32,7 +32,7 @@ struct DeckCopyingTests {
             ]
         }
         """
-        var configuration = Decks.emptyConfiguration
+        var configuration = Decks.emptyConfiguration(editions: [:])
         Decks(decks: [deck]).addParents(to: &configuration)
         return try JSONDecoder().decode(Decks.self, from: Data(json.utf8), configuration: configuration).decks
     }
@@ -78,7 +78,7 @@ struct DeckCopyingTests {
         let data = Data(json.utf8)
         #expect(try JSONDecoder().decode(Decks.self, from: data).decks == [])
         #expect(throws: UnresolvedCopiesError([.deck: ["Deck of Many Things|DMG"]])) {
-            try JSONDecoder().decode(Decks.self, from: data, configuration: Decks.emptyConfiguration)
+            try JSONDecoder().decode(Decks.self, from: data, configuration: Decks.emptyConfiguration(editions: [:]))
         }
     }
 }

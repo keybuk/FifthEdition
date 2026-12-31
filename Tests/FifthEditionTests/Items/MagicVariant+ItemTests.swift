@@ -159,6 +159,21 @@ struct MagicVariantItemTests {
     }
 
     @Test
+    func `Edition inferred from the source doesn't change which items the magic applies to`() {
+        let editions: SourceEditions = ["PHB": .legacy, "XPHB": .modern, "XGE": .legacy]
+        let variant = MagicVariant(requirements: [.init()], inherited: Item(name: "Magic", source: "XGE"))
+            .inferringEdition(from: editions)
+        #expect(variant.edition == .legacy)
+
+        let modern = Item(name: "Rock", source: "XPHB", edition: .modern)
+        #expect(variant.item(from: modern)?.edition == .modern)
+        let legacy = Item(name: "Rock", source: "PHB", edition: .legacy)
+        #expect(variant.item(from: legacy) == nil)
+        let inferred = Item(name: "Rock", source: "XPHB").inferringEdition(from: editions)
+        #expect(variant.item(from: inferred)?.edition == .legacy)
+    }
+
+    @Test
     func `Magic as an item of its own`() {
         var variant = MagicVariant(
             type: Sourced(.genericVariant, source: "DMG"),

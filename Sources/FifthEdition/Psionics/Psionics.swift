@@ -23,7 +23,7 @@ import MemberwiseInit
 ///     let psionics = try decoder.decode(
 ///         Psionics.self,
 ///         from: psionicsData,
-///         configuration: Psionics.emptyConfiguration,
+///         configuration: Psionics.emptyConfiguration(editions: editions),
 ///     )
 ///
 ///     // ...
@@ -58,8 +58,12 @@ extension Psionics: ContentContainer {
 }
 
 extension Psionics: CopyableContentContainer {
-    /// Configuration that holds no parents or templates.
-    public static let emptyConfiguration = CopyDecodingConfiguration<Psionic>()
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    public static func emptyConfiguration(editions: SourceEditions) -> CopyDecodingConfiguration<Psionic> {
+        CopyDecodingConfiguration<Psionic>(editions: editions)
+    }
 
     /// Adds content to the parents that a configuration holds.
     ///

@@ -53,6 +53,7 @@ import MemberwiseInit
 ///
 ///     configuration = CopyDecodingConfiguration<Creature>(
 ///         templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },
+///         editions: editions,
 ///     )
 /// }
 /// ```
@@ -108,8 +109,12 @@ extension Bestiary: ContentContainer {
 }
 
 extension Bestiary: CopyableContentContainer {
-    /// Configuration that holds no parents or templates.
-    public static let emptyConfiguration = CopyDecodingConfiguration<Creature>()
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    public static func emptyConfiguration(editions: SourceEditions) -> CopyDecodingConfiguration<Creature> {
+        CopyDecodingConfiguration<Creature>(editions: editions)
+    }
 
     /// Adds content to the parents that a configuration holds.
     ///

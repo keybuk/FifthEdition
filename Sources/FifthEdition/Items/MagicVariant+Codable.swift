@@ -24,6 +24,7 @@ extension MagicVariant: Codable {
 
         /// Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case isEditionInferred = "_isEditionInferred"
 
         // Copies change what an item gets by the path of its key.
         case inheritedEntries = "inherits.entries"
@@ -71,6 +72,7 @@ extension MagicVariant: Codable {
         guard container.contains(.inherited) else {
             inherited = try Item(name: name, source: container.decode(String.self, forKey: .source))
             inherited._edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
+            inherited.isEditionInferred = try container.decodeIfPresent(Bool.self, forKey: .isEditionInferred) ?? false
             inherited.hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
             inherited.hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
             return
@@ -80,6 +82,7 @@ extension MagicVariant: Codable {
         inherited = try Item(from: inheritedDecoder, name: name)
         inherited.referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         inherited._edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
+        inherited.isEditionInferred = try container.decodeIfPresent(Bool.self, forKey: .isEditionInferred) ?? false
         inherited.hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         inherited.hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
 
@@ -127,6 +130,7 @@ extension MagicVariant: Codable {
         var item = inherited
         item.referenceSources = []
         item._edition = nil
+        item.isEditionInferred = false
         item.hasFluff = false
         item.hasFluffImages = false
         let inheritedEncoder = container.superEncoder(forKey: .inherited)
@@ -148,6 +152,7 @@ extension MagicVariant: Codable {
             try inheritedContainer.encodeNil(forKey: .strength)
         }
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
+        try container.encodeIfPresent(isEditionInferred ? true : nil, forKey: .isEditionInferred)
     }
 }
 

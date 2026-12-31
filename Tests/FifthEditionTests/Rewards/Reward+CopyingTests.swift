@@ -72,11 +72,11 @@ struct RewardCopyingTests {
         let data = Data(json.utf8)
         #expect(try JSONDecoder().decode(Rewards.self, from: data).rewards == [])
         #expect(throws: UnresolvedCopiesError([.reward: ["Charm of Vitality|DMG"]])) {
-            try JSONDecoder().decode(Rewards.self, from: data, configuration: Rewards.emptyConfiguration)
+            try JSONDecoder().decode(Rewards.self, from: data, configuration: Rewards.emptyConfiguration(editions: [:]))
         }
 
         let parent = Reward(name: "Charm of Vitality", source: "DMG", type: .charm, entries: [])
-        var configuration = Rewards.emptyConfiguration
+        var configuration = Rewards.emptyConfiguration(editions: [:])
         Rewards(rewards: [parent]).addParents(to: &configuration)
         let rewards = try JSONDecoder().decode(Rewards.self, from: data, configuration: configuration).rewards
         #expect(rewards.map(\.type) == [parent.type])

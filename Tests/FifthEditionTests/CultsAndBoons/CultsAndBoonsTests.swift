@@ -55,7 +55,7 @@ struct CultsAndBoonsCodableTests {
             try JSONDecoder().decode(
                 CultsAndBoons.self,
                 from: Data(json.utf8),
-                configuration: CultsAndBoons.emptyConfiguration,
+                configuration: CultsAndBoons.emptyConfiguration(editions: [:]),
             )
         }
     }

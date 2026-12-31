@@ -211,7 +211,7 @@ struct SubspeciesVersionsTests {
             try JSONDecoder().decode(
                 Taxonomy.self,
                 from: data,
-                configuration: Taxonomy.DecodingConfiguration(),
+                configuration: Taxonomy.DecodingConfiguration(editions: [:]),
             )
         }
 
@@ -219,7 +219,8 @@ struct SubspeciesVersionsTests {
             Taxonomy.self,
             from: data,
             configuration: Taxonomy.DecodingConfiguration(
-                species: CopyDecodingConfiguration([Self.species.uid: Self.species]),
+                species: CopyDecodingConfiguration([Self.species.uid: Self.species], editions: [:]),
+                subspecies: CopyDecodingConfiguration(editions: [:]),
             ),
         )
         #expect(taxonomy.species == [Self.version])
@@ -228,7 +229,7 @@ struct SubspeciesVersionsTests {
         #expect(try JSONDecoder().decode(
             Taxonomy.self,
             from: JSONEncoder().encode(taxonomy),
-            configuration: Taxonomy.DecodingConfiguration(),
+            configuration: Taxonomy.DecodingConfiguration(editions: [:]),
         ) == taxonomy)
     }
 
@@ -254,7 +255,7 @@ struct SubspeciesVersionsTests {
             try JSONDecoder().decode(
                 Taxonomy.self,
                 from: Data(json.utf8),
-                configuration: Taxonomy.DecodingConfiguration(),
+                configuration: Taxonomy.DecodingConfiguration(editions: [:]),
             )
         }
     }

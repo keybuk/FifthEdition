@@ -51,7 +51,11 @@ struct DecksCodableTests {
         }
         """#
         #expect(throws: UnresolvedCopiesError([.deck: ["Tarokka Deck|CoS"], .card: ["Abjurer|CoS"]])) {
-            try JSONDecoder().decode(Decks.self, from: Data(json.utf8), configuration: Decks.emptyConfiguration)
+            try JSONDecoder().decode(
+                Decks.self,
+                from: Data(json.utf8),
+                configuration: Decks.emptyConfiguration(editions: [:]),
+            )
         }
     }
 }

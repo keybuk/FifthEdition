@@ -82,13 +82,13 @@ struct SpellCopyingTests {
         let data = Data(json.utf8)
         #expect(try JSONDecoder().decode(Spells.self, from: data).spells == [])
         #expect(throws: UnresolvedCopiesError([.spell: ["Fireball|PHB"]])) {
-            try JSONDecoder().decode(Spells.self, from: data, configuration: CopyDecodingConfiguration())
+            try JSONDecoder().decode(Spells.self, from: data, configuration: CopyDecodingConfiguration(editions: [:]))
         }
 
         let spells = try JSONDecoder().decode(
             Spells.self,
             from: data,
-            configuration: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball]),
+            configuration: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball], editions: [:]),
         )
         #expect(spells.spells.first?.level == 3)
         #expect(spells.spells.first?.entries == Self.fireball.entries)

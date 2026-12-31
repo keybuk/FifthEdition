@@ -96,7 +96,7 @@ struct LegendaryGroupVersionsTests {
         #expect(try JSONDecoder().decode(
             LegendaryGroups.self,
             from: data,
-            configuration: CopyDecodingConfiguration(templates: [template.uid: template]),
+            configuration: CopyDecodingConfiguration(templates: [template.uid: template], editions: [:]),
         ).legendaryGroups == [
             parent,
             LegendaryGroup(
@@ -112,7 +112,11 @@ struct LegendaryGroupVersionsTests {
         // Without the template, there is no version.
         #expect(try JSONDecoder().decode(LegendaryGroups.self, from: data).legendaryGroups == [parent])
         #expect(throws: UnresolvedCopiesError(templates: [template.uid])) {
-            try JSONDecoder().decode(LegendaryGroups.self, from: data, configuration: CopyDecodingConfiguration())
+            try JSONDecoder().decode(
+                LegendaryGroups.self,
+                from: data,
+                configuration: CopyDecodingConfiguration(editions: [:]),
+            )
         }
     }
 }

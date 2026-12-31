@@ -19,6 +19,9 @@ public struct CopyDecodingConfiguration<Content: CopyableContent & Sendable>: Se
 
     /// Templates that copies may apply, by identity.
     public var templates: [UID: Content.Template] = [:]
+
+    /// Edition of each source, for the content that doesn't say which it is for.
+    public var editions: SourceEditions
 }
 
 extension CopyDecodingConfiguration: Equatable where Content: Equatable {}

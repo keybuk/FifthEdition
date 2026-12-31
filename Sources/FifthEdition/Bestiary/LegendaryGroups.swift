@@ -52,6 +52,7 @@ import MemberwiseInit
 ///
 ///     configuration = CopyDecodingConfiguration<LegendaryGroup>(
 ///         templates: templates.legendaryGroupTemplates.reduce(into: [:]) { $0[$1.uid] = $1 },
+///         editions: editions,
 ///     )
 /// }
 /// ```
@@ -84,8 +85,12 @@ extension LegendaryGroups: ContentContainer {
 }
 
 extension LegendaryGroups: CopyableContentContainer {
-    /// Configuration that holds no parents or templates.
-    public static let emptyConfiguration = CopyDecodingConfiguration<LegendaryGroup>()
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
+    /// - Returns: The configuration.
+    public static func emptyConfiguration(editions: SourceEditions) -> CopyDecodingConfiguration<LegendaryGroup> {
+        CopyDecodingConfiguration<LegendaryGroup>(editions: editions)
+    }
 
     /// Adds content to the parents that a configuration holds.
     ///

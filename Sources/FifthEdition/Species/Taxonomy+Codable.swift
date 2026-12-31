@@ -40,7 +40,8 @@ extension Taxonomy: CopyDecodableContainer {
             configuration: configuration?.subspecies,
         )
         unresolved.formUnion(copies.unresolved)
-        subspecies = copies.elements.map(\.content)
+        let editions = configuration?.subspecies.editions ?? [:]
+        subspecies = copies.elements.map { $0.content.inferringEdition(from: editions) }
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
 
         // A version of a subspecies changes the traits of its species as well as its own, so it starts from both.
@@ -62,7 +63,7 @@ extension Taxonomy: CopyDecodableContainer {
                 var version = version
                 version.versionOf = subspecies.uid
                 version.subspecies = subspecies.identifier
-                return version
+                return version.inferringEdition(from: editions)
             }
         }
         if configuration != nil, unresolved != UnresolvedCopiesError() {

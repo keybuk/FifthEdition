@@ -22,7 +22,7 @@ struct CopyableContentContainerTests {
         from json: String,
         others: [String: Container],
     ) throws -> Container {
-        var configuration = Container.emptyConfiguration
+        var configuration = Container.emptyConfiguration(editions: [:])
         var previousError: UnresolvedCopiesError?
         while true {
             do {
@@ -67,7 +67,7 @@ struct CopyableContentContainerTests {
         let goblin = Creature(name: "Goblin", source: "MM", passivePerception: .passive(9))
         let orc = Creature(name: "Orc", source: "MM", passivePerception: .passive(10))
 
-        var configuration = Bestiary.emptyConfiguration
+        var configuration = Bestiary.emptyConfiguration(editions: [:])
         Bestiary([goblin, orc]).addParents(to: &configuration)
         #expect(configuration.parents == [goblin.uid: goblin, orc.uid: orc])
     }
@@ -77,7 +77,7 @@ struct CopyableContentContainerTests {
         let cult = Cult(name: "Orcus", source: "MTF", entries: [])
         let boon = Boon(name: "Orcus", source: "MTF", type: .demonic, entries: [])
 
-        var configuration = CultsAndBoons.emptyConfiguration
+        var configuration = CultsAndBoons.emptyConfiguration(editions: [:])
         CultsAndBoons(cults: [cult], boons: [boon]).addParents(to: &configuration)
         #expect(configuration.cults.parents == [cult.uid: cult])
         #expect(configuration.boons.parents == [boon.uid: boon])
@@ -89,7 +89,7 @@ struct CopyableContentContainerTests {
         let card = Card(name: "Sun", source: "HB", set: "Sun")
         let tarot = Card(name: "Sun", source: "HB", set: "Tarot Deck")
 
-        var configuration = Decks.emptyConfiguration
+        var configuration = Decks.emptyConfiguration(editions: [:])
         Decks(decks: [deck], cards: [card, tarot]).addParents(to: &configuration)
         #expect(configuration.decks.parents == [deck.uid: deck])
         #expect(configuration.cards.parents == [card.identifier: card, tarot.identifier: tarot])
@@ -100,7 +100,7 @@ struct CopyableContentContainerTests {
         let item = Item(name: "Dagger", source: "PHB")
         let group = Item(name: "Daggers", source: "DMG")
 
-        var configuration = Items.emptyConfiguration
+        var configuration = Items.emptyConfiguration(editions: [:])
         Items(items: [item], groups: [group]).addParents(to: &configuration)
         #expect(configuration.items.parents == [item.uid: item])
         #expect(configuration.groups.parents == [group.uid: group])
@@ -111,7 +111,7 @@ struct CopyableContentContainerTests {
         let species = Species(name: "Elf", source: "PHB")
         let subspecies = Subspecies(name: "High", species: "Elf|PHB", source: "PHB")
 
-        var configuration = Taxonomy.emptyConfiguration
+        var configuration = Taxonomy.emptyConfiguration(editions: [:])
         Taxonomy(species: [species], subspecies: [subspecies]).addParents(to: &configuration)
         #expect(configuration.species.parents == [species.uid: species])
         #expect(configuration.subspecies.parents == [subspecies.identifier: subspecies])
@@ -121,7 +121,7 @@ struct CopyableContentContainerTests {
     func `Adding stored content adds it to the parents of its kind`() {
         let group = Item(name: "Daggers", source: "DMG")
 
-        var configuration = Items.emptyConfiguration
+        var configuration = Items.emptyConfiguration(editions: [:])
         Items.addParents([group], of: .itemGroup, to: &configuration)
         #expect(configuration.items.parents.isEmpty)
         #expect(configuration.groups.parents == [group.uid: group])
@@ -132,17 +132,17 @@ struct CopyableContentContainerTests {
         let baseItem = Item(name: "Dagger", source: "PHB")
         let goblin = Creature(name: "Goblin", source: "MM", passivePerception: .passive(9))
 
-        var configuration = Items.emptyConfiguration
+        var configuration = Items.emptyConfiguration(editions: [:])
         Items.addParents([baseItem], of: .baseItem, to: &configuration)
         Items.addParents([goblin], of: .creature, to: &configuration)
-        #expect(configuration == Items.emptyConfiguration)
+        #expect(configuration == Items.emptyConfiguration(editions: [:]))
     }
 
     @Test
     func `Adding stored content of another type is ignored`() {
         let cult = Cult(name: "Orcus", source: "MTF", entries: [])
 
-        var configuration = Bestiary.emptyConfiguration
+        var configuration = Bestiary.emptyConfiguration(editions: [:])
         Bestiary.addParents([cult], of: .creature, to: &configuration)
         #expect(configuration.parents.isEmpty)
     }

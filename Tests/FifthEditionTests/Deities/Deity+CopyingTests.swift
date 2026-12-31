@@ -94,7 +94,7 @@ struct DeityCopyingTests {
         #expect(try JSONDecoder().decode(Deities.self, from: data).deities == [])
 
         // The deity of another pantheon is not the parent.
-        var configuration = Deities.emptyConfiguration
+        var configuration = Deities.emptyConfiguration(editions: [:])
         Deities([Self.forgottenRealms]).addParents(to: &configuration)
         #expect(throws: UnresolvedCopiesError([.deity: ["Tyr|PHB"]])) {
             try JSONDecoder().decode(Deities.self, from: data, configuration: configuration)

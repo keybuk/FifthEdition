@@ -153,6 +153,7 @@ extension Item: Codable {
 
         /// Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case isEditionInferred = "_isEditionInferred"
         case magicVariant = "_magicVariant"
     }
 
@@ -302,6 +303,7 @@ extension Item: Codable {
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
+        isEditionInferred = try container.decodeIfPresent(Bool.self, forKey: .isEditionInferred) ?? false
         magicVariant = try container.decodeIfPresent(UID.self, forKey: .magicVariant)
     }
 
@@ -310,6 +312,7 @@ extension Item: Codable {
         try container.encode(name, forKey: .name)
         try encodeProperties(to: encoder)
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
+        try container.encodeIfPresent(isEditionInferred ? true : nil, forKey: .isEditionInferred)
         try container.encodeIfPresent(magicVariant, forKey: .magicVariant, configuration: .object)
     }
 

@@ -141,6 +141,16 @@ func loadText<Container: PublishedCorpusContainer>(
 
 ``Homebrew`` keeps the text in the same file, so its books and adventures already have their entries.
 
+## Knowing the Edition
+
+Little of the content says whether it is for the 2014 or the 2024 rules, but its source does. ``SourceEditions`` holds
+the edition of every book and adventure, and of each of the ``UnlistedSources``. Make it first, because the containers
+with copies use it to set the ``PublishedContent/edition`` of their content:
+
+```swift
+let editions = try SourceEditions(books: load(Books.self)[0], adventures: load(Adventures.self)[0])
+```
+
 ## Resolving Copies
 
 The books often describe content by how it differs from something else, and so does the data. Content like this is a
@@ -185,13 +195,13 @@ of them.
 
 ### Loading Every File
 
-Start from the ``CopyableContentContainer/emptyConfiguration`` of the container. Add the content of each file to it as
-it decodes, and try the files that needed more again once the rest are done:
+Start from the ``CopyableContentContainer/emptyConfiguration(editions:)`` of the container. Add the content of each file
+to it as it decodes, and try the files that needed more again once the rest are done:
 
 ```swift
 func loadResolvingCopies<Container: CopyableContentContainer>(
     _: Container.Type,
-    configuration: Container.DecodingConfiguration = Container.emptyConfiguration,
+    configuration: Container.DecodingConfiguration,
 ) throws -> [Container] {
     var configuration = configuration
     var containers: [Container] = []
@@ -223,7 +233,7 @@ func loadResolvingCopies<Container: CopyableContentContainer>(
     return containers
 }
 
-let feats = try loadResolvingCopies(Feats.self)
+let feats = try loadResolvingCopies(Feats.self, configuration: Feats.emptyConfiguration(editions: editions))
 ```
 
 > Warning: Don't give this function the same name as `load(_:)` above. Swift would choose that one for a container that
@@ -238,6 +248,7 @@ A creature may also apply templates from ``CreatureTemplates``, such as the one 
 let templates = try load(CreatureTemplates.self)[0]
 let configuration = CopyDecodingConfiguration<Creature>(
     templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },
+    editions: editions,
 )
 let bestiaries = try loadResolvingCopies(Bestiary.self, configuration: configuration)
 ```
@@ -342,6 +353,7 @@ Three containers need more care:
 ```swift
 let configuration = CopyDecodingConfiguration<LegendaryGroup>(
     templates: templates.legendaryGroupTemplates.reduce(into: [:]) { $0[$1.uid] = $1 },
+    editions: editions,
 )
 let legendaryGroups = try loadResolvingCopies(LegendaryGroups.self, configuration: configuration)
 ```

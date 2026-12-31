@@ -72,9 +72,13 @@ extension MagicVariant: CopyDecodable {
     ///   - parent: Content that the copy starts from.
     mutating func inherit(_ key: CodingKeys, from parent: Self) {
         switch key {
-        case .name, .source, .copy, .copyOf: break
+        case .name, .source, .copy, .copyOf, .isEditionInferred: break
         case .referenceSources: inherited.referenceSources = parent.inherited.referenceSources
-        case .edition: if source == parent.source { _edition = parent._edition }
+        case .edition:
+            if source == parent.source {
+                _edition = parent._edition
+                isEditionInferred = parent.isEditionInferred
+            }
         case .type: type = parent.type
         case .requirements: requirements = parent.requirements
         case .exclusions: exclusions = parent.exclusions
@@ -95,6 +99,7 @@ extension MagicVariant: CopyDecodable {
             inherited.source = own.source
             inherited.referenceSources = own.referenceSources
             inherited._edition = own._edition
+            inherited.isEditionInferred = own.isEditionInferred
             inherited.hasFluff = own.hasFluff
             inherited.hasFluffImages = own.hasFluffImages
             inherited.page = own.page
