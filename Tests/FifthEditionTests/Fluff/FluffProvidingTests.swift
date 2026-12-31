@@ -57,4 +57,24 @@ struct FluffProvidingTests {
         #expect(Spell.fluffEntity == .spellFluff)
         #expect(spell.fluffIdentifiers == ["Fireball|XPHB"])
     }
+
+    @Test
+    func `Fluff of a magic item is also found by its variant`() {
+        let item = Item(name: "Vicious Longsword", source: "XDMG", magicVariant: "Vicious Weapon|XDMG")
+        #expect(item.fluffIdentifiers == ["Vicious Longsword|XDMG", "Vicious Weapon|XDMG"])
+    }
+
+    @Test
+    func `Magic variant has the fluff of what it gives to items`() {
+        var variant = MagicVariant(
+            requirements: [],
+            inherited: Item(name: "Vicious Weapon", source: "XDMG", hasFluffImages: true),
+        )
+        #expect(MagicVariant.fluffEntity == .itemFluff)
+        #expect(variant.fluffIdentifiers == ["Vicious Weapon|XDMG"])
+        #expect(variant.hasFluffImages)
+
+        variant.hasFluff = true
+        #expect(variant.inherited.hasFluff)
+    }
 }

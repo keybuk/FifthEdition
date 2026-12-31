@@ -144,3 +144,20 @@ extension MagicVariant: PublishedContent {
         set { inherited.reprintedAs = newValue }
     }
 }
+
+extension MagicVariant: FluffProviding {
+    /// Kind of content that the fluff of a magic variant is, which is that of an item.
+    public static let fluffEntity: Entity = .itemFluff
+
+    /// Whether there is lore about the variant.
+    public var hasFluff: Bool {
+        get { inherited.hasFluff }
+        set { inherited.hasFluff = newValue }
+    }
+
+    /// Whether there are images of the variant.
+    public var hasFluffImages: Bool {
+        get { inherited.hasFluffImages }
+        set { inherited.hasFluffImages = newValue }
+    }
+}
