@@ -47,7 +47,11 @@ struct DeityCopyingTests {
             ]
         }
         """#
-        let deities = try JSONDecoder().decode(Deities.self, from: Data(json.utf8))
+        let deities = try JSONDecoder().decode(
+            Deities.self,
+            from: Data(json.utf8),
+            configuration: Deities.emptyConfiguration(editions: [:]),
+        )
         #expect(deities.deities == [
             Deity(
                 name: "Tyr",
@@ -75,7 +79,11 @@ struct DeityCopyingTests {
             ]
         }
         """#
-        let deities = try JSONDecoder().decode(Deities.self, from: Data(json.utf8)).deities
+        let deities = try JSONDecoder().decode(
+            Deities.self,
+            from: Data(json.utf8),
+            configuration: Deities.emptyConfiguration(editions: [:]),
+        ).deities
         #expect(deities.last?.entries == parent.entries)
         #expect(deities.last?.pantheon == parent.pantheon)
         #expect(deities.last?.copyOf == parent.identifier)
@@ -91,7 +99,6 @@ struct DeityCopyingTests {
         }
         """#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(Deities.self, from: data).deities == [])
 
         // The deity of another pantheon is not the parent.
         var configuration = Deities.emptyConfiguration(editions: [:])

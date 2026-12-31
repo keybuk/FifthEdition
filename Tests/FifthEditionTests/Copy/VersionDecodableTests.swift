@@ -21,8 +21,9 @@ struct VersionDecodableTests {
         var note: [Note]
 
         init(from decoder: any Decoder) throws {
+            var unresolved = UnresolvedCopiesError()
             note = try decoder.container(keyedBy: CodingKeys.self)
-                .decodeCopiesAndVersions(Note.self, forKey: .note, configuration: nil)
+                .decodeCopiesAndVersions(Note.self, forKey: .note, configuration: nil, unresolved: &unresolved)
         }
 
         init(from decoder: any Decoder, configuration: CopyDecodingConfiguration<Note>) throws {

@@ -40,8 +40,8 @@ import MemberwiseInit
 /// ## Copies
 /// A spell may be a ``Copy`` of another, its parent. Decoding with a ``CopyDecodingConfiguration`` resolves every copy,
 /// or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. No copy in the
-/// 5etools data has a parent in another file, so an empty configuration is enough. Decoding without one leaves out any
-/// copy whose parent is not in the file. See <doc:Parsing#Resolving-Copies> for more.
+/// 5etools data has a parent in another file, so an empty configuration is enough. See <doc:Parsing#Resolving-Copies>
+/// for more.
 ///
 /// ## Classes
 /// The classes that can learn each spell are not part of the spell itself, and are instead parsed using

@@ -161,7 +161,11 @@ struct CharacterClassVersionsTests {
             }]
         }
         """#
-        let classes = try JSONDecoder().decode(Classes.self, from: Data(json.utf8)).classes
+        let classes = try JSONDecoder().decode(
+            Classes.self,
+            from: Data(json.utf8),
+            configuration: Classes.emptyConfiguration(editions: [:]),
+        ).classes
         #expect(classes.map(\.name) == ["Paladin", "Paladin; Death Knight"])
         #expect(classes[0].versions == [classes[1].uid])
         #expect(classes[1] == CharacterClass(

@@ -76,6 +76,22 @@ func testCodable(
     )
 }
 
+/// Tests decoding and encoding a container whose copies all have their parents in it.
+func testCodable<Container: CopyableContentContainer & Equatable & Encodable>(
+    json: String,
+    value expectedValue: Container,
+    encodedJson expectedJson: String? = nil,
+    sourceLocation: SourceLocation = #_sourceLocation,
+) throws {
+    try testCodable(
+        json: json,
+        value: expectedValue,
+        encodedJson: expectedJson,
+        decodingConfiguration: Container.emptyConfiguration(editions: [:]),
+        sourceLocation: sourceLocation,
+    )
+}
+
 /// Tests decoding a value with a configuration, and encoding it without one.
 func testCodable<Value: DecodableWithConfiguration & Equatable & Encodable>(
     json: String,

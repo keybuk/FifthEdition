@@ -37,7 +37,11 @@ struct BoonCopyingTests {
             ]
         }
         """#
-        let boons = try JSONDecoder().decode(CultsAndBoons.self, from: Data(json.utf8)).boons
+        let boons = try JSONDecoder().decode(
+            CultsAndBoons.self,
+            from: Data(json.utf8),
+            configuration: CultsAndBoons.emptyConfiguration(editions: [:]),
+        ).boons
         #expect(boons == [
             Boon(
                 name: "Boon of Paperwork",
@@ -68,7 +72,6 @@ struct BoonCopyingTests {
         }
         """#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(CultsAndBoons.self, from: data).boons == [])
         #expect(throws: UnresolvedCopiesError([.boon: ["Demonic Boon of Orcus|MTF"]])) {
             try JSONDecoder().decode(
                 CultsAndBoons.self,

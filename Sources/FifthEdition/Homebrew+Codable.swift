@@ -105,12 +105,33 @@ extension Homebrew: Encodable {
     }
 }
 
-extension Homebrew: CopyDecodableContainer {
-    /// Decodes a container, resolving copies with parents from the container and the configuration.
+extension Homebrew: Decodable {
+    /// Decodes homebrew, resolving the copies whose parents it holds and leaving out the rest.
+    /// - Parameter decoder: Decoder to read data from.
+    /// - Throws: `DecodingError` when the data is not valid, or a copy leads back to itself.
+    public init(from decoder: any Decoder) throws {
+        try self.init(from: decoder, resolvingWith: nil)
+    }
+}
+
+extension Homebrew: DecodableWithConfiguration {
+    /// Decodes homebrew, resolving every copy with parents from the homebrew or the configuration.
+    /// - Parameters:
+    ///   - decoder: Decoder to read data from.
+    ///   - configuration: Content from other files that may be copied.
+    /// - Throws: ``UnresolvedCopiesError`` when neither the homebrew nor the configuration holds a parent or template,
+    ///   and `DecodingError` when the data is not valid, or a copy leads back to itself.
+    public init(from decoder: any Decoder, configuration: DecodingConfiguration) throws {
+        try self.init(from: decoder, resolvingWith: configuration)
+    }
+}
+
+private extension Homebrew {
+    /// Decodes homebrew, resolving copies with parents from the homebrew and the configuration.
     /// - Parameters:
     ///   - decoder: Decoder to read data from.
     ///   - configuration: Content from other files that may be copied, or `nil` to leave out the copies whose parents
-    ///     aren't in the container.
+    ///     aren't in the homebrew.
     /// - Throws: ``UnresolvedCopiesError`` when `configuration` is not `nil` and lacks a parent or template, and
     ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
     init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {

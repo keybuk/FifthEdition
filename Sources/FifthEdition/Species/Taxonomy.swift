@@ -34,8 +34,7 @@ import MemberwiseInit
 /// ## Copies
 /// A species or subspecies may be a ``Copy`` of another, its parent. Decoding with a ``DecodingConfiguration`` resolves
 /// every copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. No
-/// copy in the 5etools data has a parent in another file, so an empty configuration is enough. Decoding without one
-/// leaves out any copy whose parent is not in the file, and the versions of any subspecies whose species is not. See
+/// copy in the 5etools data has a parent in another file, so an empty configuration is enough. See
 /// <doc:Parsing#Resolving-Copies> for more.
 ///
 /// ## Versions

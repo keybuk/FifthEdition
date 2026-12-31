@@ -37,7 +37,11 @@ struct CultCopyingTests {
             ]
         }
         """#
-        let cults = try JSONDecoder().decode(CultsAndBoons.self, from: Data(json.utf8)).cults
+        let cults = try JSONDecoder().decode(
+            CultsAndBoons.self,
+            from: Data(json.utf8),
+            configuration: CultsAndBoons.emptyConfiguration(editions: [:]),
+        ).cults
         #expect(cults == [
             Cult(
                 name: "Cult of Paperwork",
@@ -68,7 +72,6 @@ struct CultCopyingTests {
         }
         """#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(CultsAndBoons.self, from: data).cults == [])
         #expect(throws: UnresolvedCopiesError([.cult: ["Cult of Orcus|MPMM"]])) {
             try JSONDecoder().decode(
                 CultsAndBoons.self,

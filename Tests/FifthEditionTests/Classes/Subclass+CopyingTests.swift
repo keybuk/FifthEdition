@@ -130,7 +130,11 @@ struct SubclassVersionsTests {
             }]
         }
         """#
-        return try JSONDecoder().decode(Classes.self, from: Data(json.utf8)).subclasses
+        return try JSONDecoder().decode(
+            Classes.self,
+            from: Data(json.utf8),
+            configuration: Classes.emptyConfiguration(editions: [:]),
+        ).subclasses
     }
 
     @Test

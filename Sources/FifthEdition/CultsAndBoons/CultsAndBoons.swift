@@ -34,8 +34,7 @@ import MemberwiseInit
 /// ## Copies
 /// A cult or boon may be a ``Copy`` of another, its parent. Decoding with a ``DecodingConfiguration`` resolves every
 /// copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. Nothing in
-/// the 5etools data is a copy, so an empty configuration is enough. Decoding without one leaves out any copy whose
-/// parent is not in the file. See <doc:Parsing#Resolving-Copies> for more.
+/// the 5etools data is a copy, so an empty configuration is enough. See <doc:Parsing#Resolving-Copies> for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct CultsAndBoons: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.

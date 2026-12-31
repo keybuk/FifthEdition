@@ -47,7 +47,11 @@ struct SubspeciesCopyingTests {
             ]
         }
         """#
-        let taxonomy = try JSONDecoder().decode(Taxonomy.self, from: Data(json.utf8))
+        let taxonomy = try JSONDecoder().decode(
+            Taxonomy.self,
+            from: Data(json.utf8),
+            configuration: Taxonomy.emptyConfiguration(editions: [:]),
+        )
         #expect(taxonomy.subspecies.last == Subspecies(
             name: "Amonkhet",
             species: "Human|PHB",
@@ -82,7 +86,11 @@ struct SubspeciesCopyingTests {
             ]
         }
         """#
-        let taxonomy = try JSONDecoder().decode(Taxonomy.self, from: Data(json.utf8))
+        let taxonomy = try JSONDecoder().decode(
+            Taxonomy.self,
+            from: Data(json.utf8),
+            configuration: Taxonomy.emptyConfiguration(editions: [:]),
+        )
         #expect(taxonomy.subspecies.last == Subspecies(
             name: "Human",
             species: "Human|PHB",
@@ -124,7 +132,11 @@ struct SubspeciesCopyingTests {
             ]
         }
         """#
-        let taxonomy = try JSONDecoder().decode(Taxonomy.self, from: Data(json.utf8))
+        let taxonomy = try JSONDecoder().decode(
+            Taxonomy.self,
+            from: Data(json.utf8),
+            configuration: Taxonomy.emptyConfiguration(editions: [:]),
+        )
         #expect(taxonomy.subspecies.last == Subspecies(
             name: "Mark of Seeking",
             species: "Half-Orc|PHB",
@@ -198,7 +210,11 @@ struct SubspeciesVersionsTests {
             "subrace": [\(Self.subspeciesJson)]
         }
         """
-        let taxonomy = try JSONDecoder().decode(Taxonomy.self, from: Data(json.utf8))
+        let taxonomy = try JSONDecoder().decode(
+            Taxonomy.self,
+            from: Data(json.utf8),
+            configuration: Taxonomy.emptyConfiguration(editions: [:]),
+        )
         #expect(taxonomy.species == [Self.species, Self.version])
         #expect(taxonomy.subspecies.map(\.versions) == [[Self.version.uid]])
     }
@@ -206,7 +222,6 @@ struct SubspeciesVersionsTests {
     @Test
     func `Version of a subspecies needs the species`() throws {
         let data = Data(#"{"subrace": [\#(Self.subspeciesJson)]}"#.utf8)
-        #expect(try JSONDecoder().decode(Taxonomy.self, from: data).species.isEmpty)
         #expect(throws: UnresolvedCopiesError([.species: [Self.species.uid]])) {
             try JSONDecoder().decode(
                 Taxonomy.self,

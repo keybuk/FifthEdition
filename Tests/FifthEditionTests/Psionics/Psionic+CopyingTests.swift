@@ -39,7 +39,11 @@ struct PsionicCopyingTests {
             ]
         }
         """#
-        let psionics = try JSONDecoder().decode(Psionics.self, from: Data(json.utf8)).psionics
+        let psionics = try JSONDecoder().decode(
+            Psionics.self,
+            from: Data(json.utf8),
+            configuration: Psionics.emptyConfiguration(editions: [:]),
+        ).psionics
         #expect(psionics == [
             Psionic(
                 name: "Blade Meld",
@@ -74,7 +78,6 @@ struct PsionicCopyingTests {
         }
         """#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(Psionics.self, from: data).psionics == [])
         #expect(throws: UnresolvedCopiesError([.psionic: ["Light Step|UATheMysticClass"]])) {
             try JSONDecoder().decode(
                 Psionics.self,
