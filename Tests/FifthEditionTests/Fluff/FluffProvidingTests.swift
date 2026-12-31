@@ -23,4 +23,22 @@ struct FluffProvidingTests {
             FluffIdentifier("Shadow Mastiff", source: "MPMM"),
         ])
     }
+
+    @Test
+    func `Fluff of a subclass is found by its short name and class`() {
+        let subclass = Subclass(
+            name: "Path of the Berserker",
+            shortName: "Berserker",
+            source: "XPHB",
+            versionOf: "Berserker|Barbarian|PHB|XPHB",
+            characterClass: "Barbarian|XPHB",
+        )
+        #expect(subclass.fluffIdentifiers == ["Berserker|Barbarian|XPHB|XPHB", "Berserker|Barbarian|PHB|XPHB"])
+    }
+
+    @Test
+    func `Fluff of a version of a class is also found by the class`() {
+        let characterClass = CharacterClass(name: "Bard (Variant)", source: "HB", versionOf: "Bard|HB")
+        #expect(characterClass.fluffIdentifiers == ["Bard (Variant)|HB", "Bard|HB"])
+    }
 }

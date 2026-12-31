@@ -132,6 +132,20 @@ extension Subclass: PublishedContent {
     public static let entity: Entity = .subclass
 }
 
+extension Subclass: FluffProviding {
+    /// Kind of content that the fluff of a subclass is.
+    public static let fluffEntity: Entity = .subclassFluff
+
+    /// Identifiers to find the fluff of the subclass by, in order of preference.
+    ///
+    /// A version of a subclass that has no fluff of its own uses that of the subclass.
+    public var fluffIdentifiers: [FluffIdentifier] {
+        [identifier, versionOf].compactMap(\.self).map {
+            FluffIdentifier($0.shortName, parent: $0.characterClass, source: $0.source)
+        }
+    }
+}
+
 public extension Subclass {
     /// Edition of the rules that the subclass is for.
     ///
