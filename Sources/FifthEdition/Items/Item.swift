@@ -255,3 +255,15 @@ extension Item: PublishedContent {
         set { _edition = newValue }
     }
 }
+
+extension Item: FluffProviding {
+    /// Kind of content that the fluff of an item is.
+    public static let fluffEntity: Entity = .itemFluff
+
+    /// Identifiers to find the fluff of the item by, in order of preference.
+    ///
+    /// An item made from a magic variant that has no fluff of its own uses that of the variant.
+    public var fluffIdentifiers: [FluffIdentifier] {
+        [uid, magicVariant].compactMap(\.self).map { FluffIdentifier($0.name, source: $0.source) }
+    }
+}
