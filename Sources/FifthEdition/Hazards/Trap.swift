@@ -113,3 +113,8 @@ extension Trap: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .trap
 }
+
+extension Trap: FluffProviding {
+    /// Kind of content that the fluff of a trap is.
+    public static let fluffEntity: Entity = .trapFluff
+}

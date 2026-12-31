@@ -98,6 +98,11 @@ extension Reward: PublishedContent {
     public static let entity: Entity = .reward
 }
 
+extension Reward: FluffProviding {
+    /// Kind of content that the fluff of a reward is.
+    public static let fluffEntity: Entity = .rewardFluff
+}
+
 public extension Reward {
     /// Type of a reward.
     @RawRepresentableOptions

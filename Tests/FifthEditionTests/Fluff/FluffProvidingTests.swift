@@ -124,4 +124,16 @@ struct FluffProvidingTests {
         let feat = Feat(name: "Magic Initiate (Cleric)", source: "XPHB", versionOf: "Magic Initiate|XPHB")
         #expect(feat.fluffIdentifiers == ["Magic Initiate (Cleric)|XPHB", "Magic Initiate|XPHB"])
     }
+
+    @Test
+    func `Vehicle has the fluff of a vehicle, whatever describes it`() {
+        var vehicle = Vehicle.creature(Creature(name: "Demon Grinder", source: "BGDIA", hasFluff: true))
+        #expect(Vehicle.fluffEntity == .vehicleFluff)
+        #expect(vehicle.fluffIdentifiers == ["Demon Grinder|BGDIA"])
+        #expect(vehicle.hasFluff)
+        #expect(!vehicle.hasFluffImages)
+
+        vehicle.hasFluffImages = true
+        #expect(vehicle.hasFluffImages)
+    }
 }

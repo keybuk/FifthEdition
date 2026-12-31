@@ -125,6 +125,11 @@ extension Object: PublishedContent {
     public static let entity: Entity = .object
 }
 
+extension Object: FluffProviding {
+    /// Kind of content that the fluff of an object is.
+    public static let fluffEntity: Entity = .objectFluff
+}
+
 extension Object: TokenProviding {
     /// Relative path, within the 5etools image archive, of the directory with the tokens of objects.
     public static let tokenDirectory: String = "objects/tokens"

@@ -55,7 +55,7 @@ extension Vehicle: PublishedContent {
     public static let entity: Entity = .vehicle
 
     /// Content of the case, whose properties are those of the vehicle.
-    private var content: any PublishedContent & TokenProviding {
+    private var content: any FluffProviding & PublishedContent & TokenProviding {
         get {
             switch self {
             case let .creature(creature, _): creature
@@ -141,6 +141,23 @@ extension Vehicle: PublishedContent {
     /// Edition of the rules this vehicle belongs to.
     public var edition: Edition {
         content.edition
+    }
+}
+
+extension Vehicle: FluffProviding {
+    /// Kind of content that the fluff of a vehicle is, even when it is described as a creature or an object.
+    public static let fluffEntity: Entity = .vehicleFluff
+
+    /// Whether there is lore about the vehicle.
+    public var hasFluff: Bool {
+        get { content.hasFluff }
+        set { content.hasFluff = newValue }
+    }
+
+    /// Whether there are images of the vehicle.
+    public var hasFluffImages: Bool {
+        get { content.hasFluffImages }
+        set { content.hasFluffImages = newValue }
     }
 }
 

@@ -82,6 +82,7 @@ struct EntityRawRepresentableTests {
         (.backgroundFluff, "backgroundFluff"),
         (.baseItem, "baseitem"),
         (.bastionFacility, "facility"),
+        (.bastionFacilityFluff, "facilityFluff"),
         (.book, "book"),
         (.bookData, "bookData"),
         (.boon, "boon"),
