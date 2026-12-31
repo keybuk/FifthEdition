@@ -55,7 +55,7 @@ extension Vehicle: PublishedContent {
     public static let entity: Entity = .vehicle
 
     /// Content of the case, whose properties are those of the vehicle.
-    private var content: any FluffProviding & PublishedContent & TokenProviding {
+    private var content: any EditionStoring & FluffProviding & TokenProviding {
         get {
             switch self {
             case let .creature(creature, _): creature
@@ -137,10 +137,13 @@ extension Vehicle: PublishedContent {
         get { content.reprintedAs }
         set { content.reprintedAs = newValue }
     }
+}
 
-    /// Edition of the rules this vehicle belongs to.
-    public var edition: Edition {
-        content.edition
+extension Vehicle: EditionStoring {
+    /// Edition that the vehicle's edition was set to, or `nil` when it is inferred.
+    var _edition: Edition? {
+        get { content._edition }
+        set { content._edition = newValue }
     }
 }
 

@@ -13,6 +13,9 @@ extension IndividualTreasure: Codable {
         case minimumChallengeRating = "crMin"
         case maximumChallengeRating = "crMax"
         case rows = "table"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -25,6 +28,7 @@ extension IndividualTreasure: Codable {
             to: .maximumChallengeRating,
         )
         rows = try container.decode([Row].self, forKey: .rows)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -38,6 +42,7 @@ extension IndividualTreasure: Codable {
             to: .maximumChallengeRating,
         )
         try container.encode(rows, forKey: .rows)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }
 

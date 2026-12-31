@@ -51,6 +51,10 @@ public struct SubclassFeature: Equatable, Hashable, Sendable {
     /// Where the feature is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Feature that this is a copy of.
     ///
     /// Set when the feature is decoded as a ``Copy`` of its parent. It is encoded along with every property that
@@ -131,3 +135,5 @@ extension SubclassFeature: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .subclassFeature
 }
+
+extension SubclassFeature: EditionStoring {}

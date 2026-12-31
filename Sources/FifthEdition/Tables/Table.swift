@@ -54,6 +54,10 @@ public struct Table: Equatable, Hashable, Sendable {
     /// Where the table is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Chapter of ``source`` that the table is found in.
     public var chapter: Chapter?
 
@@ -67,6 +71,8 @@ extension Table: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .table
 }
+
+extension Table: EditionStoring {}
 
 public extension Table {
     /// Content of a table.

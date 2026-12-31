@@ -74,7 +74,7 @@ extension MagicVariant: CopyDecodable {
         switch key {
         case .name, .source, .copy, .copyOf: break
         case .referenceSources: inherited.referenceSources = parent.inherited.referenceSources
-        case .edition: inherited._edition = parent.inherited._edition
+        case .edition: if source == parent.source { _edition = parent._edition }
         case .type: type = parent.type
         case .requirements: requirements = parent.requirements
         case .exclusions: exclusions = parent.exclusions

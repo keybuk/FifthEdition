@@ -15,6 +15,9 @@ extension DragonHoard: Codable {
         case artObjects
         case magicItems
         case mundaneItems = "dragonMundaneItems"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case edition = "_edition"
     }
 
     /// Keys of the mundane items.
@@ -38,6 +41,7 @@ extension DragonHoard: Codable {
             forKey: .mundaneItems,
         )
         mundaneItems = try mundaneItemsContainer.decode(Dice.self, forKey: .amount)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -55,5 +59,6 @@ extension DragonHoard: Codable {
             forKey: .mundaneItems,
         )
         try mundaneItemsContainer.encode(mundaneItems, forKey: .amount)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

@@ -53,6 +53,20 @@ struct SpeciesCopyingTests {
             entries: ["You are small.", "You are a boggart."],
         ))
     }
+
+    @Test(arguments: [("MM", Edition.legacy), ("XMM", nil)])
+    func `Copy takes the edition of a parent from the same source only`(source: String, edition: Edition?) throws {
+        let json = #"""
+        {
+            "race": [
+                {"name": "Goblin", "source": "MM", "edition": "classic", "entries": []},
+                {"name": "Boggart", "source": "\#(source)", "_copy": {"name": "Goblin", "source": "MM"}}
+            ]
+        }
+        """#
+        let taxonomy = try JSONDecoder().decode(Taxonomy.self, from: Data(json.utf8))
+        #expect(taxonomy.species.last?._edition == edition)
+    }
 }
 
 struct SpeciesVersionsTests {

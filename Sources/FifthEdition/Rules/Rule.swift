@@ -57,6 +57,10 @@ public struct Rule: Equatable, Hashable, Sendable {
     /// Where the rule is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Stats
 
     /// Type of rule.
@@ -75,6 +79,8 @@ extension Rule: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .rule
 }
+
+extension Rule: EditionStoring {}
 
 public extension Rule {
     /// Type of rule.

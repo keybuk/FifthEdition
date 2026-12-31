@@ -12,6 +12,9 @@ extension NameTableGroup: Codable {
         case page
         case isLegacy = "legacy"
         case tables
+
+        /// Added by FifthEdition, and not part of the schema.
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -21,6 +24,7 @@ extension NameTableGroup: Codable {
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
         tables = try container.decode([NameTable].self, forKey: .tables)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -30,5 +34,6 @@ extension NameTableGroup: Codable {
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(isLegacy ? true : nil, forKey: .isLegacy)
         try container.encode(tables, forKey: .tables)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

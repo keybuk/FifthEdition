@@ -54,6 +54,10 @@ public struct Card: Equatable, Hashable, Sendable {
     /// Where the card is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Card that this is a copy of.
     ///
     /// Set when the card is decoded as a ``Copy`` of its parent. It is encoded along with every property that was taken
@@ -89,3 +93,5 @@ extension Card: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .card
 }
+
+extension Card: EditionStoring {}

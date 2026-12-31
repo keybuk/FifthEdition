@@ -45,7 +45,7 @@ extension Subclass: CopyDecodable {
         case .name, .shortName, .source, .className, .classSource,
              .copy, .copyOf, .versionIdentifiers, .versionOf: break
         case .alias: alias = parent.alias
-        case .edition: _edition = parent._edition
+        case .edition: if source == parent.source { _edition = parent._edition }
         case .hasReprint: hasReprint = parent.hasReprint
         case .reprintedAs: reprintedAs = parent.reprintedAs
         case .page: page = parent.page

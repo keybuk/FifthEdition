@@ -54,6 +54,10 @@ public struct OptionalFeature: Equatable, Hashable, Sendable {
     /// Where the optional feature is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Stats
 
     /// Types of the feature, any of which a class or subclass may let a player choose from.
@@ -135,6 +139,8 @@ extension OptionalFeature: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .optionalFeature
 }
+
+extension OptionalFeature: EditionStoring {}
 
 extension OptionalFeature: FluffProviding {
     /// Kind of content that the fluff of an optional feature is.

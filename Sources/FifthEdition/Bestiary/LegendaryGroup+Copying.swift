@@ -57,7 +57,7 @@ extension LegendaryGroup: CopyDecodable {
     ///   - parent: Content that the copy starts from.
     mutating func inherit(_ key: CodingKeys, from parent: Self) {
         switch key {
-        case .name, .source, .copy, .copyOf, .versionUIDs, .versionOf: break
+        case .name, .source, .copy, .copyOf, .versionUIDs, .versionOf, .edition: break
         case .page: page = parent.page
         case .additionalSources: additionalSources = parent.additionalSources
         case .lairActions: lairActions = parent.lairActions

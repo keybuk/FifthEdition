@@ -71,7 +71,6 @@ struct MagicVariantCopyingTests {
                 name: "Studious Blade",
                 source: "HB",
                 page: 132,
-                edition: .legacy,
                 rarity: .rare,
                 attunement: .init(requirement: .anyone),
                 damageResistances: [.damage(.fire)],

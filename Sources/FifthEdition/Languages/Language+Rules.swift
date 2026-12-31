@@ -55,6 +55,10 @@ public extension Language {
         /// Where the rules are reprinted.
         public var reprintedAs: Set<Reprint> = []
 
+        /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+        @Init(.public, label: "edition")
+        var _edition: Edition?
+
         // MARK: Stats
 
         /// Those who typically speak the language.
@@ -100,6 +104,8 @@ extension Language.Rules: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .language
 }
+
+extension Language.Rules: EditionStoring {}
 
 extension Language.Rules: FluffProviding {
     /// Kind of content that the fluff of a language is.

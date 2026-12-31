@@ -21,6 +21,7 @@ extension LegendaryGroup: Codable {
         case copyOf = "_copyOf"
         case versionUIDs = "_versionUIDs"
         case versionOf = "_versionOf"
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -36,6 +37,7 @@ extension LegendaryGroup: Codable {
             ?? VersionElement.elements(from: decoder).map { try $0.uid(in: source) }
         copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
         versionOf = try container.decodeIfPresent(UID.self, forKey: .versionOf)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -50,5 +52,6 @@ extension LegendaryGroup: Codable {
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
         try container.encodeIfPresent(!versions.isEmpty ? versions : nil, forKey: .versionUIDs, configuration: .object)
         try container.encodeIfPresent(versionOf, forKey: .versionOf, configuration: .object)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

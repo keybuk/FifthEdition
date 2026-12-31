@@ -41,6 +41,7 @@ extension Deity: Codable {
 
         /// Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -101,6 +102,7 @@ extension Deity: Codable {
 
         hasPiety = try container.decodeIfPresent(Bool.self, forKey: .hasPiety) ?? false
         copyOf = try container.decodeIfPresent(Identifier.self, forKey: .copyOf)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -134,5 +136,6 @@ extension Deity: Codable {
         try container.encodeIfPresent(extensionOf?.string, forKey: .extensionOf)
         try container.encodeIfPresent(hasPiety ? true : nil, forKey: .hasPiety)
         try container.encodeIfPresent(copyOf, forKey: .copyOf)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

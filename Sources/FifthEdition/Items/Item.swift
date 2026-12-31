@@ -245,16 +245,9 @@ public struct Item: Equatable, Hashable, Sendable {
 extension Item: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .item
-
-    /// Edition of the rules the item belongs to.
-    ///
-    /// Unless it is set, the edition is inferred. An item that has been reprinted belongs to the ``Edition/legacy``
-    /// rules, and one that has not to the ``Edition/modern`` rules.
-    public var edition: Edition {
-        get { _edition ?? (reprintedAs.isEmpty ? .modern : .legacy) }
-        set { _edition = newValue }
-    }
 }
+
+extension Item: EditionStoring {}
 
 extension Item: FluffProviding {
     /// Kind of content that the fluff of an item is.

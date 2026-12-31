@@ -48,6 +48,10 @@ public extension Vehicle {
         /// Where the airship is reprinted.
         public var reprintedAs: Set<Reprint> = []
 
+        /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+        @Init(.public, label: "edition")
+        var _edition: Edition?
+
         // MARK: Stats
 
         /// Where the airship travels.
@@ -105,6 +109,8 @@ extension Vehicle.ElementalAirship: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .vehicle
 }
+
+extension Vehicle.ElementalAirship: EditionStoring {}
 
 extension Vehicle.ElementalAirship: FluffProviding {
     /// Kind of content that the fluff of a vehicle is.

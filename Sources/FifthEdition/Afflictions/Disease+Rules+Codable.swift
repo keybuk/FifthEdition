@@ -22,6 +22,9 @@ extension Disease.Rules: Codable {
         case basicRules
         case basicRules2024
         case type
+
+        /// Added by FifthEdition, and not part of the schema.
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -41,6 +44,7 @@ extension Disease.Rules: Codable {
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         type = try container.decodeIfPresent(Disease.DiseaseType.self, forKey: .type)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -60,5 +64,6 @@ extension Disease.Rules: Codable {
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
         try container.encodeIfPresent(type, forKey: .type)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

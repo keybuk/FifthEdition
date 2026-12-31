@@ -90,12 +90,6 @@ extension MagicVariant: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .magicVariant
 
-    /// Edition of the rules the variant belongs to.
-    public var edition: Edition {
-        get { inherited.edition }
-        set { inherited.edition = newValue }
-    }
-
     /// Name of the variant.
     public var name: String {
         get { inherited.name }
@@ -142,6 +136,14 @@ extension MagicVariant: PublishedContent {
     public var reprintedAs: Set<Reprint> {
         get { inherited.reprintedAs }
         set { inherited.reprintedAs = newValue }
+    }
+}
+
+extension MagicVariant: EditionStoring {
+    /// Edition that the variant's edition was set to, or `nil` when it is inferred.
+    var _edition: Edition? {
+        get { inherited._edition }
+        set { inherited._edition = newValue }
     }
 }
 

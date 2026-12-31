@@ -52,6 +52,10 @@ public struct Cult: Equatable, Hashable, Sendable {
     /// Where the cult is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Cult that this is a copy of.
     ///
     /// Set when the cult is decoded as a ``Copy`` of its parent. It is encoded along with every property that was taken
@@ -82,6 +86,8 @@ extension Cult: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .cult
 }
+
+extension Cult: EditionStoring {}
 
 public extension Cult {
     /// Type of a cult, for the kind of being that its members follow.

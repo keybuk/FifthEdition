@@ -42,6 +42,10 @@ public struct DragonHoard: Equatable, Hashable, Sendable {
     /// Where the hoard is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Stats
 
     /// Dice to roll for the number of each coin.
@@ -64,3 +68,5 @@ extension DragonHoard: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .dragonHoard
 }
+
+extension DragonHoard: EditionStoring {}

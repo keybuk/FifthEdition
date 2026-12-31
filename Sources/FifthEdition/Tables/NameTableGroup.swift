@@ -45,6 +45,10 @@ public struct NameTableGroup: Equatable, Hashable, Sendable {
     /// Where the group is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Entry
 
     /// Tables of the group.
@@ -55,3 +59,5 @@ extension NameTableGroup: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .nameTableGroup
 }
+
+extension NameTableGroup: EditionStoring {}

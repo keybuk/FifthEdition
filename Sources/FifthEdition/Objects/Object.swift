@@ -47,6 +47,10 @@ public struct Object: Equatable, Hashable, Sendable {
     /// Where the object is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Stats
 
     /// What kind of object it is.
@@ -124,6 +128,8 @@ extension Object: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .object
 }
+
+extension Object: EditionStoring {}
 
 extension Object: FluffProviding {
     /// Kind of content that the fluff of an object is.

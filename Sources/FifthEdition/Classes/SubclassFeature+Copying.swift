@@ -38,7 +38,7 @@ extension SubclassFeature: CopyDecodable {
     mutating func inherit(_ key: CodingKeys, from parent: Self) {
         switch key {
         case .name, .source, .className, .classSource, .subclassShortName, .subclassSource,
-             .level, .copy, .copyOf: break
+             .level, .copy, .copyOf, .edition: break
         case .headingDepth: headingDepth = parent.headingDepth
         case .page: page = parent.page
         case .form: form = parent.form

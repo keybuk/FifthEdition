@@ -46,6 +46,10 @@ public struct Psionic: Equatable, Hashable, Sendable {
     /// Where the psionic is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Psionic that this is a copy of.
     ///
     /// Set when the psionic is decoded as a ``Copy`` of its parent. It is encoded along with every property that was
@@ -78,6 +82,8 @@ extension Psionic: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .psionic
 }
+
+extension Psionic: EditionStoring {}
 
 public extension Psionic {
     /// Order of mystics, who each study psionics to their own end.

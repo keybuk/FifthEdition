@@ -48,7 +48,7 @@ extension Background: Codable {
         source = try container.decode(String.self, forKey: .source)
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
-        edition = try container.decodeIfPresent(Edition.self, forKey: .edition) ?? .legacy
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
         prerequisites = try container.decodeIfPresent([Prerequisite].self, forKey: .prerequisites) ?? []
         skillProficiencies = try container
             .decodeIfPresent([Proficiencies<Skill>].self, forKey: .skillProficiencies) ?? []
@@ -108,7 +108,7 @@ extension Background: Codable {
         try container.encode(source, forKey: .source)
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
-        try container.encodeIfPresent(edition != .legacy ? edition : nil, forKey: .edition)
+        try container.encodeIfPresent(_edition, forKey: .edition)
         try container.encodeIfPresent(!prerequisites.isEmpty ? prerequisites : nil, forKey: .prerequisites)
         try container.encodeIfPresent(
             !skillProficiencies.isEmpty ? skillProficiencies : nil,

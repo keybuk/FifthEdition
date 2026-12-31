@@ -44,6 +44,10 @@ public struct TreasureHoard: Equatable, Hashable, Sendable {
     /// Where the hoard is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Stats
 
     /// Challenge ratings of the creatures that have the treasure.
@@ -60,6 +64,8 @@ extension TreasureHoard: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .treasureHoard
 }
+
+extension TreasureHoard: EditionStoring {}
 
 public extension TreasureHoard {
     /// Row of a table of treasure hoards.

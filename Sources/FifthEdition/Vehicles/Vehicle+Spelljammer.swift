@@ -50,6 +50,10 @@ public extension Vehicle {
         /// Where the spelljammer is reprinted.
         public var reprintedAs: Set<Reprint> = []
 
+        /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+        @Init(.public, label: "edition")
+        var _edition: Edition?
+
         // MARK: Stats
 
         /// How long and wide the spelljammer is.
@@ -107,6 +111,8 @@ extension Vehicle.Spelljammer: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .vehicle
 }
+
+extension Vehicle.Spelljammer: EditionStoring {}
 
 extension Vehicle.Spelljammer: FluffProviding {
     /// Kind of content that the fluff of a vehicle is.

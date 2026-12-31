@@ -12,6 +12,9 @@ extension MagicItemTable: Codable {
         case page
         case type
         case rows = "table"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -21,6 +24,7 @@ extension MagicItemTable: Codable {
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         type = try container.decode(TableType.self, forKey: .type)
         rows = try container.decode([LootItem].self, forKey: .rows)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -30,5 +34,6 @@ extension MagicItemTable: Codable {
         try container.encodeIfPresent(page, forKey: .page)
         try container.encode(type, forKey: .type)
         try container.encode(rows, forKey: .rows)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

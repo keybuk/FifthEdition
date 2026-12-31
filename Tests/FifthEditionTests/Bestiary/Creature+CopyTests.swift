@@ -46,6 +46,14 @@ struct CreatureCopyTests {
     }
 
     @Test
+    func `copy(name:source:preserving:applying:) keeps the edition for the same source only`() throws {
+        var goblin = Self.goblin
+        goblin.edition = .legacy
+        #expect(try goblin.copy(name: "Goblin Archer", source: "MM")._edition == .legacy)
+        #expect(try goblin.copy(name: "Goblin Archer", source: "XMM")._edition == nil)
+    }
+
+    @Test
     func `copy(name:source:preserving:applying:) sets the replacements of templates`() throws {
         let template = CreatureTemplate("Awakened",
                                         source: "PHB",

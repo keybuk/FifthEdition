@@ -54,6 +54,10 @@ public extension Condition {
         /// Where the rules are reprinted.
         public var reprintedAs: Set<Reprint> = []
 
+        /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+        @Init(.public, label: "edition")
+        var _edition: Edition?
+
         // MARK: Entry
 
         /// Rules text.
@@ -73,6 +77,8 @@ extension Condition.Rules: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .condition
 }
+
+extension Condition.Rules: EditionStoring {}
 
 extension Condition.Rules: FluffProviding {
     /// Kind of content that the fluff of a condition is.

@@ -18,6 +18,9 @@ extension ItemProperty.Rules: Codable {
         case template
         case entries
         case name
+
+        /// Added by FifthEdition, and not part of the schema.
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -36,6 +39,7 @@ extension ItemProperty.Rules: Codable {
             property: property,
             entries: entries,
         )
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -54,6 +58,7 @@ extension ItemProperty.Rules: Codable {
             name != Self.defaultName(property: property, entries: entries) ? name : nil,
             forKey: .name,
         )
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }
 

@@ -27,6 +27,7 @@ extension Deck: Codable {
 
         /// Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -60,6 +61,7 @@ extension Deck: Codable {
         back = try container.decodeImageIfPresent(forKey: .back)
         hasCardArt = try container.decodeIfPresent(Bool.self, forKey: .hasCardArt) ?? false
         copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -81,5 +83,6 @@ extension Deck: Codable {
         try container.encodeImageIfPresent(back, forKey: .back)
         try container.encodeIfPresent(hasCardArt ? true : nil, forKey: .hasCardArt)
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

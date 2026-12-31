@@ -35,6 +35,9 @@ extension Table: Codable {
         case rowStyles
         case rows
         case footnotes
+
+        /// Added by FifthEdition, and not part of the schema.
+        case edition = "_edition"
     }
 
     /// Values of the `type` key of a table.
@@ -77,6 +80,7 @@ extension Table: Codable {
         case .tableGroup:
             content = try .tableGroup(container.decode([Entry.Table].self, forKey: .tables))
         }
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -103,5 +107,6 @@ extension Table: Codable {
             try container.encode(TypeCodingValues.tableGroup, forKey: .type)
             try container.encode(tables.map(Entry.table), forKey: .tables)
         }
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

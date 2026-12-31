@@ -58,6 +58,10 @@ public struct Feat: Equatable, Hashable, Sendable {
     /// Where the feat is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Feat that this is a copy of.
     ///
     /// Set when the feat is decoded as a ``Copy`` of its parent. It is encoded along with every property that was taken
@@ -167,6 +171,8 @@ extension Feat: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .feat
 }
+
+extension Feat: EditionStoring {}
 
 extension Feat: FluffProviding {
     /// Kind of content that the fluff of a feat is.

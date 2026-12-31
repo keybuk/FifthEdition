@@ -174,6 +174,8 @@ extension CharacterClass: PublishedContent {
     public static let entity: Entity = .class
 }
 
+extension CharacterClass: EditionStoring {}
+
 extension CharacterClass: FluffProviding {
     /// Kind of content that the fluff of a class is.
     public static let fluffEntity: Entity = .classFluff

@@ -12,6 +12,9 @@ extension LegendaryGroupTemplate: Codable {
         case page
         case origin = "ref"
         case changes = "apply"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case edition = "_edition"
     }
 
     enum ApplyCodingKeys: String, CodingKey {
@@ -28,6 +31,7 @@ extension LegendaryGroupTemplate: Codable {
         // apply holds the changes in _mod.
         let applyContainer = try container.nestedContainer(keyedBy: ApplyCodingKeys.self, forKey: .changes)
         changes = try applyContainer.decodeIfPresent(LegendaryGroup.Change.self, forKey: .changes) ?? .init()
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -39,5 +43,6 @@ extension LegendaryGroupTemplate: Codable {
 
         var applyContainer = container.nestedContainer(keyedBy: ApplyCodingKeys.self, forKey: .changes)
         try applyContainer.encode(changes, forKey: .changes)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

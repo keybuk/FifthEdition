@@ -52,6 +52,10 @@ public struct Recipe: Equatable, Hashable, Sendable {
     /// Where the recipe is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Recipe that this is a copy of.
     ///
     /// Set when the recipe is decoded as a ``Copy`` of its parent. It is encoded along with every property that was
@@ -118,6 +122,8 @@ extension Recipe: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .recipe
 }
+
+extension Recipe: EditionStoring {}
 
 extension Recipe: FluffProviding {
     /// Kind of content that the fluff of a recipe is.

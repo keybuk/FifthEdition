@@ -53,6 +53,10 @@ public struct Hazard: Equatable, Hashable, Sendable {
     /// Where the hazard is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Stats
 
     /// Type of the hazard.
@@ -79,6 +83,8 @@ extension Hazard: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .hazard
 }
+
+extension Hazard: EditionStoring {}
 
 extension Hazard: FluffProviding {
     /// Kind of content that the fluff of a hazard is.

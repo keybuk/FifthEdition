@@ -37,7 +37,7 @@ extension ClassFeature: CopyDecodable {
     ///   - parent: Content that the copy starts from.
     mutating func inherit(_ key: CodingKeys, from parent: Self) {
         switch key {
-        case .name, .source, .className, .classSource, .level, .copy, .copyOf: break
+        case .name, .source, .className, .classSource, .level, .copy, .copyOf, .edition: break
         case .headingDepth: headingDepth = parent.headingDepth
         case .page: page = parent.page
         case .form: form = parent.form
