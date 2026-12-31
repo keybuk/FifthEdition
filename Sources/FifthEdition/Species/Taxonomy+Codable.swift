@@ -61,6 +61,7 @@ extension Taxonomy: CopyDecodableContainer {
             self.species += versions.map { version in
                 var version = version
                 version.versionOf = subspecies.uid
+                version.subspecies = subspecies.identifier
                 return version
             }
         }

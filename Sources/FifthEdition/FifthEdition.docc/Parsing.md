@@ -335,8 +335,9 @@ Three containers need more care:
 - The versions in ``LegendaryGroups`` apply templates, so are left out unless the configuration holds those of
   ``CreatureTemplates/legendaryGroupTemplates``.
 - The versions of a ``Subspecies`` change the traits of its species too, so each is a ``Species``. They are at the end
-  of ``Taxonomy/species``, with the identity of the subspecies in ``Species/versionOf``. A subspecies without a name of
-  its own, such as that of the dragonborn, has the same identity as its species.
+  of ``Taxonomy/species``, with the ``Subspecies/identifier`` of the subspecies in ``Species/subspecies``. Find them by
+  that rather than by ``Species/versionOf``, because the name and source of a subspecies may be those of another, or of
+  its species, as for the dragonborn.
 
 ```swift
 let configuration = CopyDecodingConfiguration<LegendaryGroup>(

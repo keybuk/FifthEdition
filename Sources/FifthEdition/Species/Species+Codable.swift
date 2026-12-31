@@ -65,6 +65,7 @@ extension Species: Codable {
         case copyOf = "_copyOf"
         case versionUIDs = "_versionUIDs"
         case versionOf = "_versionOf"
+        case subspecies = "_subspecies"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -152,6 +153,7 @@ extension Species: Codable {
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
         versionOf = try container.decodeIfPresent(UID.self, forKey: .versionOf)
+        subspecies = try container.decodeIfPresent(Subspecies.Identifier.self, forKey: .subspecies)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -237,6 +239,7 @@ extension Species: Codable {
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
         try container.encodeIfPresent(!versions.isEmpty ? versions : nil, forKey: .versionUIDs, configuration: .object)
         try container.encodeIfPresent(versionOf, forKey: .versionOf, configuration: .object)
+        try container.encodeIfPresent(subspecies, forKey: .subspecies)
     }
 }
 
