@@ -40,17 +40,14 @@ struct SubspeciesCodableTests {
                 "entries": [
                     "You are wise."
                 ],
-                "_copyOf": {
-                    "name": "Hill",
-                    "source": "PHB"
-                }
+                "_copyOf": "Hill|Dwarf|PHB|PHB"
             }
             """,
             value: Subspecies(
                 name: "Dale",
                 species: "Dwarf|PHB",
                 source: "HB",
-                copyOf: "Hill|PHB",
+                copyOf: "Hill|Dwarf|PHB|PHB",
                 entries: ["You are wise."],
             ),
         )

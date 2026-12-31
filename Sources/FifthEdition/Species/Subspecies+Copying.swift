@@ -13,15 +13,25 @@ extension Subspecies: CopyableContent {
 }
 
 extension Subspecies: CopyDecodable {
-    /// Decodes only the identifier of the content, which has an empty name when the subspecies has none of its own.
+    /// Decodes only the identifier of the content.
+    ///
+    /// A copy that leaves out its species has that of its parent.
+    ///
     /// - Parameter decoder: Decoder to read data from.
     /// - Returns: The identifier.
-    /// - Throws: `DecodingError` when the source is missing.
-    static func decodeIdentifier(from decoder: any Decoder) throws -> UID {
-        // {"name": "High", "source": "PHB"}, or {"source": "PHB"}, which nothing copies.
+    /// - Throws: `DecodingError` when the source is missing, or the species of content that isn't a copy.
+    static func decodeIdentifier(from decoder: any Decoder) throws -> Identifier {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        return try UID(
-            container.decodeIfPresent(String.self, forKey: .name) ?? "",
+        guard container.contains(.copy), !container.contains(.speciesName) else {
+            // {"name": "High", "source": "PHB", "raceName": "Elf", "raceSource": "PHB"}
+            return try Identifier(from: decoder)
+        }
+
+        // {"name": "Amonkhet", "source": "PSA", "_copy": {"name": "Variant", "raceName": "Human", ...}}
+        let parent = try container.decode(Identifier.self, forKey: .copy)
+        return try Identifier(
+            container.decodeIfPresent(String.self, forKey: .name) ?? parent.species.name,
+            species: parent.species,
             source: container.decode(String.self, forKey: .source),
         )
     }
@@ -50,7 +60,9 @@ extension Subspecies: CopyDecodable {
     ///   - parent: Content that the copy starts from.
     mutating func inherit(_ key: CodingKeys, from parent: Self) {
         switch key {
-        case .name, .source, .copy, .copyOf, .versionUIDs: break
+        case .source, .copy, .copyOf, .versionUIDs: break
+        // A copy with neither a name nor a species of its own is named for the species of its parent.
+        case .name: if name.isEmpty { name = parent.species.name }
         case .alias: alias = parent.alias
         case .page: page = parent.page
         case .otherSources: otherSources = parent.otherSources

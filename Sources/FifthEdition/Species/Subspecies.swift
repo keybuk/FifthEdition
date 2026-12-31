@@ -74,7 +74,7 @@ public struct Subspecies: Equatable, Hashable, Sendable {
     ///
     /// Set when the subspecies is decoded as a ``Copy`` of its parent. It is encoded along with every property that was
     /// taken from the parent.
-    public var copyOf: UID?
+    public var copyOf: Identifier?
 
     /// Versions of the subspecies: one for each ancestry or trait that the player chooses from.
     ///
