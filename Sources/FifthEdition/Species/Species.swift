@@ -185,6 +185,26 @@ extension Species: PublishedContent {
     public static let entity: Entity = .species
 }
 
+extension Species: FluffProviding {
+    /// Kind of content that the fluff of a species is.
+    public static let fluffEntity: Entity = .speciesFluff
+
+    /// Identifiers to find the fluff of the species by, in order of preference.
+    ///
+    /// A species with a subspecies uses the fluff of the subspecies. A version that has no fluff of its own uses that
+    /// of the species or subspecies that it is a version of.
+    public var fluffIdentifiers: [FluffIdentifier] {
+        let own = FluffIdentifier(name, source: source)
+        return if let subspecies {
+            [own] + subspecies.fluffIdentifiers.filter { $0 != own }
+        } else if let versionOf {
+            [own, FluffIdentifier(versionOf.name, source: versionOf.source)]
+        } else {
+            [own]
+        }
+    }
+}
+
 public extension Species {
     /// How long members of a species live, in years.
     @MemberwiseInit(.public, optionalsDefaultNil: true)

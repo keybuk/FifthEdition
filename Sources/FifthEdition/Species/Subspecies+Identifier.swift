@@ -42,6 +42,30 @@ public extension Subspecies {
     }
 }
 
+extension Subspecies.Identifier {
+    /// Name of the species with the subspecies, such as "Elf (High)", or that of the species when the subspecies has no
+    /// name of its own.
+    var mergedName: String {
+        guard name != species.name else { return name }
+
+        // The name of the species may have parentheses already, as in "Elf (Zendikar)".
+        return if species.name.hasSuffix(")") {
+            "\(species.name.dropLast()); \(name))"
+        } else {
+            "\(species.name) (\(name))"
+        }
+    }
+
+    /// Identifiers to find the fluff of the subspecies by, in order of preference.
+    ///
+    /// The books' fluff is under the name of the species with the subspecies, and some homebrew's under that of the
+    /// subspecies alone.
+    var fluffIdentifiers: [FluffIdentifier] {
+        let names = if name != species.name { [mergedName, name] } else { [name] }
+        return names.map { FluffIdentifier($0, source: source) }
+    }
+}
+
 public extension Subspecies.Identifier {
     /// Initialize from a string in the format of an identifier.
     /// - Parameter string: Name, species name, species source, and source separated by `|`.
