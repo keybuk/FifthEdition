@@ -168,6 +168,18 @@ extension Feat: PublishedContent {
     public static let entity: Entity = .feat
 }
 
+extension Feat: FluffProviding {
+    /// Kind of content that the fluff of a feat is.
+    public static let fluffEntity: Entity = .featFluff
+
+    /// Identifiers to find the fluff of the feat by, in order of preference.
+    ///
+    /// A version of a feat that has no fluff of its own uses that of the feat.
+    public var fluffIdentifiers: [FluffIdentifier] {
+        [uid, versionOf].compactMap(\.self).map { FluffIdentifier($0.name, source: $0.source) }
+    }
+}
+
 public extension Feat {
     /// Whether a character can choose a feat more than once.
     @MemberwiseInit(.public, optionalsDefaultNil: true)

@@ -49,6 +49,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Other character creation option.
     @Option("charoption") public static var characterOption: Self
 
+    /// Descriptive text and images for a character creation option.
+    @Option("charoptionFluff") public static var characterOptionFluff: Self
+
     /// Citation of a source.
     public static var citation: Self
 
@@ -177,6 +180,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
 
     /// Optional feature, such as an eldritch invocation or fighting style.
     @Option("optionalfeature") public static var optionalFeature: Self
+
+    /// Descriptive text and images for an optional feature.
+    @Option("optionalfeatureFluff") public static var optionalFeatureFluff: Self
 
     /// Psionic talent or discipline.
     public static var psionic: Self
