@@ -43,6 +43,10 @@ public extension Action {
         /// Where the rules are reprinted.
         public var reprintedAs: Set<Reprint> = []
 
+        /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+        @Init(.public, label: "edition")
+        var _edition: Edition?
+
         // MARK: Stats
 
         /// Optional rule that adds the action to the game, or `nil` when it is always part of it.
@@ -65,3 +69,5 @@ extension Action.Rules: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .action
 }
+
+extension Action.Rules: EditionStoring {}

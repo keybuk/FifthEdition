@@ -62,8 +62,9 @@ public struct Species: Equatable, Hashable, Sendable {
     /// Where the species is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
-    /// Edition of the rules that the species is for.
-    public var edition: Edition = .legacy
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
 
     /// Species that this is a copy of.
     ///
@@ -183,7 +184,17 @@ public struct Species: Equatable, Hashable, Sendable {
 extension Species: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .species
+
+    /// Edition of the rules that the species is for.
+    ///
+    /// Unless it is set, the species belongs to the ``Edition/legacy`` rules.
+    public var edition: Edition {
+        get { _edition ?? .legacy }
+        set { _edition = newValue }
+    }
 }
+
+extension Species: EditionStoring {}
 
 extension Species: FluffProviding {
     /// Kind of content that the fluff of a species is.

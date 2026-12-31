@@ -69,7 +69,7 @@ extension Subspecies: CopyDecodable {
         case .referenceSources: referenceSources = parent.referenceSources
         case .additionalSources: additionalSources = parent.additionalSources
         case .reprintedAs: reprintedAs = parent.reprintedAs
-        case .edition: edition = parent.edition
+        case .edition: if source == parent.source { _edition = parent._edition }
         case .abilityScoreIncreases: abilityScoreIncreases = parent.abilityScoreIncreases
         case .sizes: sizes = parent.sizes
         case .speeds: speeds = parent.speeds

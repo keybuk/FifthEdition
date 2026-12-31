@@ -49,6 +49,7 @@ extension Spell: Codable {
 
         /// Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case edition = "_edition"
     }
 
     enum ComponentCodingKeys: String, CodingKey {
@@ -175,6 +176,7 @@ extension Spell: Codable {
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -259,6 +261,7 @@ extension Spell: Codable {
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }
 

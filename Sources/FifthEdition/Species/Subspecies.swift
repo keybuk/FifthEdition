@@ -67,8 +67,9 @@ public struct Subspecies: Equatable, Hashable, Sendable {
     /// Where the subspecies is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
-    /// Edition of the rules that the subspecies is for.
-    public var edition: Edition = .legacy
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
 
     /// Subspecies that this is a copy of.
     ///
@@ -188,7 +189,17 @@ public struct Subspecies: Equatable, Hashable, Sendable {
 extension Subspecies: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .subspecies
+
+    /// Edition of the rules that the subspecies is for.
+    ///
+    /// Unless it is set, the subspecies belongs to the ``Edition/legacy`` rules.
+    public var edition: Edition {
+        get { _edition ?? .legacy }
+        set { _edition = newValue }
+    }
 }
+
+extension Subspecies: EditionStoring {}
 
 extension Subspecies: FluffProviding {
     /// Kind of content that the fluff of a subspecies is, which is that of a species.

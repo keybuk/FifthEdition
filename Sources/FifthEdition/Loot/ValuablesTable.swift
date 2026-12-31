@@ -44,6 +44,10 @@ public struct ValuablesTable: Equatable, Hashable, Sendable {
     /// Where the table is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Stats
 
     /// Value of each gemstone or art object, in gold pieces.
@@ -59,3 +63,5 @@ extension ValuablesTable: PublishedContent {
     /// The collection of ``LootTables/artObjects`` has a kind of its own.
     public static let entity: Entity = .gemstoneTable
 }
+
+extension ValuablesTable: EditionStoring {}

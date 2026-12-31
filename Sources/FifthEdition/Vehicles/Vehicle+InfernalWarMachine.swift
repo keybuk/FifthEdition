@@ -51,6 +51,10 @@ public extension Vehicle {
         /// Where the war machine is reprinted.
         public var reprintedAs: Set<Reprint> = []
 
+        /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+        @Init(.public, label: "edition")
+        var _edition: Edition?
+
         // MARK: Stats
 
         /// Size of the war machine.
@@ -131,6 +135,8 @@ extension Vehicle.InfernalWarMachine: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .vehicle
 }
+
+extension Vehicle.InfernalWarMachine: EditionStoring {}
 
 extension Vehicle.InfernalWarMachine: FluffProviding {
     /// Kind of content that the fluff of a vehicle is.

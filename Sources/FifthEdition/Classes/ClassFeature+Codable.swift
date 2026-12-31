@@ -50,6 +50,7 @@ extension ClassFeature: Codable {
 
         /// Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -124,6 +125,7 @@ extension ClassFeature: Codable {
         resources = try container.decodeIfPresent([ResourcePool].self, forKey: .resources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         copyOf = try container.decodeIfPresent(Identifier.self, forKey: .copyOf)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -196,5 +198,6 @@ extension ClassFeature: Codable {
         try container.encodeIfPresent(!resources.isEmpty ? resources : nil, forKey: .resources)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try container.encodeIfPresent(copyOf, forKey: .copyOf)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

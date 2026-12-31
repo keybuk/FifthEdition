@@ -14,6 +14,9 @@ extension TreasureHoard: Codable {
         case maximumChallengeRating = "crMax"
         case coins
         case rows = "table"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -27,6 +30,7 @@ extension TreasureHoard: Codable {
         )
         coins = try container.decode([Coin: Dice].self, forKey: .coins)
         rows = try container.decode([Row].self, forKey: .rows)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -41,6 +45,7 @@ extension TreasureHoard: Codable {
         )
         try container.encode(coins, forKey: .coins)
         try container.encode(rows, forKey: .rows)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }
 

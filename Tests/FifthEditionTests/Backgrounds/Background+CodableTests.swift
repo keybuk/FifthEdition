@@ -64,7 +64,7 @@ struct BackgroundCodableTests {
                 ]
             }
             """,
-            value: Background(name: "Acolyte", source: "PHB", edition: .legacy, entries: ["You served in a temple."]),
+            value: Background(name: "Acolyte", source: "PHB", entries: ["You served in a temple."]),
         )
     }
 

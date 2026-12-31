@@ -150,7 +150,7 @@ struct SpeciesCodableTests {
                 ]
             }
             """,
-            value: Species(name: "Orc", source: "VGM", edition: .legacy, entries: ["You are strong."]),
+            value: Species(name: "Orc", source: "VGM", entries: ["You are strong."]),
         )
     }
 

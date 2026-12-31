@@ -41,7 +41,7 @@ public extension Species {
             additionalSources: subspecies.additionalSources,
             referenceSources: subspecies.referenceSources,
             reprintedAs: subspecies.reprintedAs,
-            edition: subspecies.edition,
+            edition: subspecies._edition,
             copyOf: subspecies.copyOf?.uid,
             versions: subspecies.versions,
             subspecies: subspecies.identifier,

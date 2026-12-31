@@ -19,6 +19,9 @@ extension CreatureTemplate {
         case prerequisite
         case apply
         case copy = "_copy"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case edition = "_edition"
     }
 
     enum ApplyCodingKeys: String, CodingKey {
@@ -74,6 +77,7 @@ extension CreatureTemplate: Codable {
         var applyContainer = container.nestedContainer(keyedBy: ApplyCodingKeys.self, forKey: .apply)
         try applyContainer.encodeIfPresent(replacements != Replacements() ? replacements : nil, forKey: .replacements)
         try applyContainer.encodeIfPresent(changes != Creature.Change() ? changes : nil, forKey: .changes)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }
 
@@ -129,6 +133,8 @@ extension CreatureTemplate {
                 ?? Replacements()
             changes = try applyContainer.decodeIfPresent(Creature.Change.self, forKey: .changes) ?? Creature.Change()
         }
+
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
 
         // A copy takes each key it leaves out from its parent.
         if let parent, let copy = try container.decodeIfPresent(Copy<CreatureTemplate>.self, forKey: .copy) {
@@ -229,7 +235,7 @@ private extension CreatureTemplate {
     ) {
         switch key {
         // Identity is always stated by the copy.
-        case .name, .source, .copy:
+        case .name, .source, .copy, .edition:
             break
         case .alias: alias = parent.alias
         case .page where preserve.contains(.page): page = parent.page

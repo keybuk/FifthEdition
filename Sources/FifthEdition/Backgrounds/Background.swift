@@ -53,8 +53,9 @@ public struct Background: Equatable, Hashable, Sendable {
     /// Where the background is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
-    /// Edition of the rules that the background is for.
-    public var edition: Edition = .legacy
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
 
     /// Background that this is a copy of.
     ///
@@ -121,7 +122,17 @@ public struct Background: Equatable, Hashable, Sendable {
 extension Background: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .background
+
+    /// Edition of the rules that the background is for.
+    ///
+    /// Unless it is set, the background belongs to the ``Edition/legacy`` rules.
+    public var edition: Edition {
+        get { _edition ?? .legacy }
+        set { _edition = newValue }
+    }
 }
+
+extension Background: EditionStoring {}
 
 extension Background: FluffProviding {
     /// Kind of content that the fluff of a background is.

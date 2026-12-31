@@ -305,6 +305,33 @@ struct DataTests {
         try check(container)
     }
 
+    @Test(arguments: DataTests.containers)
+    func `Edition of every published content is encoded and decoded`(
+        container: any DecodableContainer.Type,
+    ) throws {
+        func editions(of content: some PublishedContent) throws -> [Edition] {
+            try [Edition.legacy, .modern].map { edition in
+                var content = content
+                content.edition = edition
+                return try JSONDecoder().decode(type(of: content), from: JSONEncoder().encode(content)).edition
+            }
+        }
+
+        func check<Container: DecodableContainer>(_: Container.Type) throws {
+            let containers = try Self.urls(at: Container.location).map { try Self.decode(Container.self, at: $0) }
+
+            // One of each kind is enough, because each has a single implementation.
+            for collection in Container.collections {
+                let content = containers.lazy.compactMap { collection.content(of: $0).first }.first
+                if let content = content as? any PublishedContent {
+                    #expect(try editions(of: content) == [.legacy, .modern], "\(collection.entity)")
+                }
+            }
+        }
+
+        try check(container)
+    }
+
     @Test(arguments: DataTests.copyableContainers)
     func `Every copy is resolved`(container: any CopyableContentContainer.Type) throws {
         func check<Container: CopyableContentContainer>(_: Container.Type) throws {

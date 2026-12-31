@@ -60,6 +60,10 @@ public struct Trap: Equatable, Hashable, Sendable {
     /// Where the trap is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Stats
 
     /// Type of the trap.
@@ -113,6 +117,8 @@ extension Trap: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .trap
 }
+
+extension Trap: EditionStoring {}
 
 extension Trap: FluffProviding {
     /// Kind of content that the fluff of a trap is.

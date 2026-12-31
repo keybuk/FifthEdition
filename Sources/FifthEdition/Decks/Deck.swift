@@ -53,6 +53,10 @@ public struct Deck: Equatable, Hashable, Sendable {
     /// Where the deck is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Deck that this is a copy of.
     ///
     /// Set when the deck is decoded as a ``Copy`` of its parent. It is encoded along with every property that was taken
@@ -87,3 +91,5 @@ extension Deck: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .deck
 }
+
+extension Deck: EditionStoring {}

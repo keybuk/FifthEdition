@@ -22,23 +22,25 @@ struct PublishedContentTests {
     }
 
     @Test
-    func `edition of the type is used through the protocol`() {
-        let content: any PublishedContent = DatedContent(name: "Sage", source: "SCAG", edition: .legacy)
+    func `edition can be set through the protocol`() {
+        var content: any PublishedContent = Creature(name: "Froghemoth", source: "VGM")
+        content.edition = .legacy
         #expect(content.edition == .legacy)
     }
-}
 
-/// Content that knows which edition it belongs to.
-private struct DatedContent: PublishedContent {
-    static let entity: Entity = .background
-
-    var name: String
-    var source: String
-    var page: Page?
-    var srd: Reference?
-    var srd52: Reference?
-    var basicRules: Reference?
-    var basicRules2024: Reference?
-    var reprintedAs: Set<Reprint> = []
-    var edition: Edition
+    @Test
+    func `edition that is set is encoded`() throws {
+        let json = #"""
+        {
+            "name": "Blinded",
+            "source": "PHB",
+            "entries": [],
+            "_edition": "classic"
+        }
+        """#
+        try testCodable(
+            json: json,
+            value: Condition.Rules(name: "Blinded", source: "PHB", edition: .legacy, entries: []),
+        )
+    }
 }

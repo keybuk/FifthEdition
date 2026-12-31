@@ -32,16 +32,12 @@ public protocol PublishedContent: CodableContent {
     var reprintedAs: Set<Reprint> { get set }
 
     /// Edition of the rules this content belongs to.
-    var edition: Edition { get }
-}
-
-public extension PublishedContent {
-    /// Edition of the rules this content belongs to.
     ///
-    /// The edition is inferred for content that doesn't say. Content that has been reprinted belongs to the
+    /// Unless it is set, the edition is inferred. Content that has been reprinted belongs to the
     /// ``Edition/legacy`` rules, and content that has not, including the content that reprints it, to the
     /// ``Edition/modern`` rules.
-    var edition: Edition {
-        if reprintedAs.isEmpty { .modern } else { .legacy }
-    }
+    ///
+    /// An edition that is set is encoded with the content, and is part of whether two pieces of content are equal. A
+    /// copy has the edition set for its parent only when both are from the same source.
+    var edition: Edition { get set }
 }

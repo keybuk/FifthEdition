@@ -16,6 +16,9 @@ extension ItemMastery.Rules: Codable {
         case basicRules2024
         case reprintedAs
         case entries
+
+        /// Added by FifthEdition, and not part of the schema.
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -29,6 +32,7 @@ extension ItemMastery.Rules: Codable {
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -42,5 +46,6 @@ extension ItemMastery.Rules: Codable {
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

@@ -66,6 +66,10 @@ public struct Deity: Equatable, Hashable, Sendable {
     /// Where the deity is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Name that other printings of the deity have, when it differs from ``name``.
     public var reprintAlias: String?
 
@@ -147,3 +151,5 @@ extension Deity: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .deity
 }
+
+extension Deity: EditionStoring {}

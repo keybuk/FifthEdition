@@ -88,7 +88,7 @@ extension Item: CopyDecodable {
         case .name, .source, .copy, .copyOf, .magicVariant: break
         case .alias: alias = parent.alias
         case .groups: groups = parent.groups
-        case .edition: _edition = parent._edition
+        case .edition: if source == parent.source { _edition = parent._edition }
         case .rarity: rarity = parent.rarity
         case .otherSources: otherSources = parent.otherSources
         case .referenceSources: referenceSources = parent.referenceSources

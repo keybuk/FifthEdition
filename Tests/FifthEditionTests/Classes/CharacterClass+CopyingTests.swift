@@ -52,7 +52,6 @@ struct CharacterClassCopyingTests {
         #expect(try decodeCopy(json: json, of: Self.paladin) == CharacterClass(
             name: "Death Knight",
             source: "WoW",
-            edition: .modern,
             copyOf: "Paladin|XPHB",
             primaryAbility: [[.strength, .charisma]],
             hitDie: .d10,

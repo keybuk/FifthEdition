@@ -51,6 +51,10 @@ public extension Vehicle {
         /// Where the ship is reprinted.
         public var reprintedAs: Set<Reprint> = []
 
+        /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+        @Init(.public, label: "edition")
+        var _edition: Edition?
+
         // MARK: Stats
 
         /// Size of the ship.
@@ -138,6 +142,8 @@ extension Vehicle.Ship: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .vehicle
 }
+
+extension Vehicle.Ship: EditionStoring {}
 
 extension Vehicle.Ship: FluffProviding {
     /// Kind of content that the fluff of a vehicle is.

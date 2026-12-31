@@ -75,6 +75,9 @@ extension Creature {
         copy.name = name
         copy.source = source
         copy.copyOf = uid
+        if source != self.source {
+            copy._edition = nil
+        }
 
         for property in PreservableProperty.allCases where !preserve.contains(property) {
             switch property {
@@ -140,7 +143,7 @@ extension Creature {
     mutating func inherit(_ key: CodingKeys, from base: Creature) {
         switch key {
         // Identity is always stated by the copy.
-        case .name, .source, .copy, .copyOf, .versionUIDs, .versionOf:
+        case .name, .source, .copy, .copyOf, .versionUIDs, .versionOf, .edition:
             break
         case .shortNameForm: shortNameForm = base.shortNameForm
         case .alias: alias = base.alias

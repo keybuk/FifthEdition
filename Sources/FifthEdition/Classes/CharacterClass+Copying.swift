@@ -46,7 +46,7 @@ extension CharacterClass: CopyDecodable {
         case .alias: alias = parent.alias
         case .otherSources: otherSources = parent.otherSources
         case .referenceSources: referenceSources = parent.referenceSources
-        case .edition: _edition = parent._edition
+        case .edition: if source == parent.source { _edition = parent._edition }
         case .hasReprint: hasReprint = parent.hasReprint
         case .reprintedAs: reprintedAs = parent.reprintedAs
         case .reskinOf: reskinOf = parent.reskinOf

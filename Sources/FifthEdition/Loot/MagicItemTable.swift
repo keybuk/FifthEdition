@@ -44,6 +44,10 @@ public struct MagicItemTable: Equatable, Hashable, Sendable {
     /// Where the table is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Stats
 
     /// Type of the table, which hoards refer to it by.
@@ -57,6 +61,8 @@ extension MagicItemTable: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .magicItemTable
 }
+
+extension MagicItemTable: EditionStoring {}
 
 public extension MagicItemTable {
     /// Letter of a table in the 2014 Dungeon Master's Guide.

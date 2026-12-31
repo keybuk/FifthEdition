@@ -46,6 +46,10 @@ public struct LegendaryGroupTemplate: Equatable, Hashable, Sendable {
     /// Where the template is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Reference to the legendary group that the template comes from, as inline markup, see <doc:Markup>.
     public var origin: String?
 
@@ -59,3 +63,5 @@ extension LegendaryGroupTemplate: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .legendaryGroupTemplate
 }
+
+extension LegendaryGroupTemplate: EditionStoring {}

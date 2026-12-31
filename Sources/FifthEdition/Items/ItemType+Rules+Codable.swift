@@ -18,6 +18,9 @@ extension ItemType.Rules: Codable {
         case reprintedAs
         case copy = "_copy"
         case entries
+
+        /// Added by FifthEdition, and not part of the schema.
+        case edition = "_edition"
     }
 
     enum CopyCodingKeys: String, CodingKey {
@@ -45,6 +48,7 @@ extension ItemType.Rules: Codable {
             )
         }
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -64,5 +68,6 @@ extension ItemType.Rules: Codable {
             try copyContainer.encode(copyOf.source, forKey: .source)
         }
         try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

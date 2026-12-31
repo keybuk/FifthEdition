@@ -54,6 +54,10 @@ public extension Disease {
         /// Where the rules are reprinted.
         public var reprintedAs: Set<Reprint> = []
 
+        /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+        @Init(.public, label: "edition")
+        var _edition: Edition?
+
         // MARK: Stats
 
         /// Type of disease.
@@ -78,6 +82,8 @@ extension Disease.Rules: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .disease
 }
+
+extension Disease.Rules: EditionStoring {}
 
 extension Disease.Rules: FluffProviding {
     /// Kind of content that the fluff of a disease is.

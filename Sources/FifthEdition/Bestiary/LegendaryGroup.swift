@@ -49,6 +49,10 @@ public struct LegendaryGroup: Equatable, Hashable, Sendable {
     /// Where the legendary group is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Legendary group that this is a copy of.
     ///
     /// Set when the legendary group is decoded as a ``Copy`` of its parent. It is encoded along with every property
@@ -84,3 +88,5 @@ extension LegendaryGroup: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .legendaryGroup
 }
+
+extension LegendaryGroup: EditionStoring {}

@@ -82,6 +82,10 @@ public struct Creature: Equatable, Hashable, Sendable {
     /// Where the creature is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Whether the creature has been reprinted.
     public var hasReprint: Bool = false
 
@@ -834,6 +838,8 @@ extension Creature: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .creature
 }
+
+extension Creature: EditionStoring {}
 
 extension Creature: FluffProviding {
     /// Kind of content that the fluff of a creature is.

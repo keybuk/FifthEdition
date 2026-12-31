@@ -42,6 +42,10 @@ public struct EncounterTableGroup: Equatable, Hashable, Sendable {
     /// Where the group is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Entry
 
     /// Tables of the group.
@@ -52,3 +56,5 @@ extension EncounterTableGroup: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .encounterTableGroup
 }
+
+extension EncounterTableGroup: EditionStoring {}

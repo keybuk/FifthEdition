@@ -43,6 +43,10 @@ public extension ItemProperty {
         /// Where the rules are reprinted.
         public var reprintedAs: Set<Reprint> = []
 
+        /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+        @Init(.public, label: "edition")
+        var _edition: Edition?
+
         // MARK: Stats
 
         /// Property that the rules are for.
@@ -62,3 +66,5 @@ extension ItemProperty.Rules: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .itemProperty
 }
+
+extension ItemProperty.Rules: EditionStoring {}

@@ -56,6 +56,10 @@ public extension Status {
         /// Where the rules are reprinted.
         public var reprintedAs: Set<Reprint> = []
 
+        /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+        @Init(.public, label: "edition")
+        var _edition: Edition?
+
         // MARK: Entry
 
         /// Rules text.
@@ -75,6 +79,8 @@ extension Status.Rules: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .status
 }
+
+extension Status.Rules: EditionStoring {}
 
 extension Status.Rules: FluffProviding {
     /// Kind of content that the fluff of a status is.

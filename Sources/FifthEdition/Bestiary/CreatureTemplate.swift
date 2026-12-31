@@ -47,6 +47,10 @@ public struct CreatureTemplate: Equatable, Hashable, Sendable {
     /// Where the template is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Species or spell that the template comes from, such as ``MarkupReference/content(_:name:source:)`` of
     /// ``Entity/species``.
     public var origin: MarkupReference?
@@ -67,3 +71,5 @@ extension CreatureTemplate: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .creatureTemplate
 }
+
+extension CreatureTemplate: EditionStoring {}

@@ -89,6 +89,9 @@ extension Creature {
             creature.name = version.name ?? variant.name
             creature.source = version.source ?? variant.source ?? source
             creature.copyOf = nil
+            if creature.source != source {
+                creature._edition = nil
+            }
             creature.versionOf = uid
             creature.versions = []
             creature.variants = []

@@ -70,6 +70,7 @@ extension MagicVariant: Codable {
         // A copy has only a source, and takes the rest from its parent.
         guard container.contains(.inherited) else {
             inherited = try Item(name: name, source: container.decode(String.self, forKey: .source))
+            inherited._edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
             inherited.hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
             inherited.hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
             return

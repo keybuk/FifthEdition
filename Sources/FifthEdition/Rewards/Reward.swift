@@ -54,6 +54,10 @@ public struct Reward: Equatable, Hashable, Sendable {
     /// Where the reward is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     /// Reward that this is a copy of.
     ///
     /// Set when the reward is decoded as a ``Copy`` of its parent. It is encoded along with every property that was
@@ -97,6 +101,8 @@ extension Reward: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .reward
 }
+
+extension Reward: EditionStoring {}
 
 extension Reward: FluffProviding {
     /// Kind of content that the fluff of a reward is.

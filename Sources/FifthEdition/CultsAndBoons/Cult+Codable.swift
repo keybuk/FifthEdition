@@ -25,6 +25,7 @@ extension Cult: Codable {
 
         /// Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -54,6 +55,7 @@ extension Cult: Codable {
             ?? parent?.entries
             ?? container.decode([Entry].self, forKey: .entries)
         copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -71,5 +73,6 @@ extension Cult: Codable {
         try container.encodeNestedEntryIfPresent(signatureSpells, forKey: .signatureSpells)
         try container.encode(entries, forKey: .entries)
         try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

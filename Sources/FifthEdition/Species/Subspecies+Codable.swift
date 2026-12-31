@@ -93,7 +93,7 @@ extension Subspecies: Codable {
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         additionalSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .additionalSources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
-        edition = try container.decodeIfPresent(Edition.self, forKey: .edition) ?? .legacy
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
         abilityScoreIncreases = try container.decodeIfPresent(
             [AbilityScoreIncrease].self,
             forKey: .abilityScoreIncreases,
@@ -229,7 +229,7 @@ extension Subspecies: Codable {
         try container.encodeIfPresent(!referenceSources.isEmpty ? referenceSources : nil, forKey: .referenceSources)
         try container.encodeIfPresent(!additionalSources.isEmpty ? additionalSources : nil, forKey: .additionalSources)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
-        try container.encodeIfPresent(edition != .legacy ? edition : nil, forKey: .edition)
+        try container.encodeIfPresent(_edition, forKey: .edition)
         try container.encodeIfPresent(
             !abilityScoreIncreases.isEmpty ? abilityScoreIncreases : nil,
             forKey: .abilityScoreIncreases,

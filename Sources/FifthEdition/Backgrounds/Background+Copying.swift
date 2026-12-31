@@ -40,7 +40,7 @@ extension Background: CopyDecodable {
         case .name, .source, .copy, .copyOf: break
         case .page: page = parent.page
         case .reprintedAs: reprintedAs = parent.reprintedAs
-        case .edition: edition = parent.edition
+        case .edition: if source == parent.source { _edition = parent._edition }
         case .prerequisites: prerequisites = parent.prerequisites
         case .skillProficiencies: skillProficiencies = parent.skillProficiencies
         case .toolProficiencies: toolProficiencies = parent.toolProficiencies

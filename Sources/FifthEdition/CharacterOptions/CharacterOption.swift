@@ -50,6 +50,10 @@ public struct CharacterOption: Equatable, Hashable, Sendable {
     /// Where the character option is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Stats
 
     /// Types of the option.
@@ -78,6 +82,8 @@ extension CharacterOption: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .characterOption
 }
+
+extension CharacterOption: EditionStoring {}
 
 extension CharacterOption: FluffProviding {
     /// Kind of content that the fluff of a character creation option is.

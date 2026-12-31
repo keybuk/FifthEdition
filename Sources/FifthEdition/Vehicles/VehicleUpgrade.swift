@@ -47,6 +47,10 @@ public struct VehicleUpgrade: Equatable, Hashable, Sendable {
     /// Where the upgrade is reprinted.
     public var reprintedAs: Set<Reprint> = []
 
+    /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+    @Init(.public, label: "edition")
+    var _edition: Edition?
+
     // MARK: Stats
 
     /// What the upgrade is for.
@@ -73,3 +77,5 @@ extension VehicleUpgrade: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .vehicleUpgrade
 }
+
+extension VehicleUpgrade: EditionStoring {}

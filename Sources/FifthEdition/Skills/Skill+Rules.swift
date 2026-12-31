@@ -43,6 +43,10 @@ public extension Skill {
         /// Where the rules are reprinted.
         public var reprintedAs: Set<Reprint> = []
 
+        /// Edition that ``edition`` was set to, or `nil` when it is inferred.
+        @Init(.public, label: "edition")
+        var _edition: Edition?
+
         // MARK: Stats
 
         /// Ability the skill most often applies to.
@@ -59,3 +63,5 @@ extension Skill.Rules: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .skill
 }
+
+extension Skill.Rules: EditionStoring {}

@@ -29,6 +29,7 @@ extension Card: Codable {
 
         /// Added by FifthEdition, and not part of the schema.
         case copyOf = "_copyOf"
+        case edition = "_edition"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -76,6 +77,7 @@ extension Card: Codable {
             )
         }
         copyOf = try container.decodeIfPresent(Identifier.self, forKey: .copyOf)
+        _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -99,5 +101,6 @@ extension Card: Codable {
         try container.encodeIfPresent(value?.number, forKey: .value)
         try container.encodeIfPresent(value?.name, forKey: .valueName)
         try container.encodeIfPresent(copyOf, forKey: .copyOf)
+        try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

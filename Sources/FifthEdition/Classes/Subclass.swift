@@ -132,6 +132,8 @@ extension Subclass: PublishedContent {
     public static let entity: Entity = .subclass
 }
 
+extension Subclass: EditionStoring {}
+
 extension Subclass: FluffProviding {
     /// Kind of content that the fluff of a subclass is.
     public static let fluffEntity: Entity = .subclassFluff
