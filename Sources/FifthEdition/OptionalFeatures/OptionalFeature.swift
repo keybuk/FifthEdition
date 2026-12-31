@@ -135,3 +135,8 @@ extension OptionalFeature: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .optionalFeature
 }
+
+extension OptionalFeature: FluffProviding {
+    /// Kind of content that the fluff of an optional feature is.
+    public static let fluffEntity: Entity = .optionalFeatureFluff
+}

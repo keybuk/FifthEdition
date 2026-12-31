@@ -78,3 +78,8 @@ extension CharacterOption: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .characterOption
 }
+
+extension CharacterOption: FluffProviding {
+    /// Kind of content that the fluff of a character creation option is.
+    public static let fluffEntity: Entity = .characterOptionFluff
+}

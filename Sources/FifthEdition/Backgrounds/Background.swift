@@ -123,6 +123,11 @@ extension Background: PublishedContent {
     public static let entity: Entity = .background
 }
 
+extension Background: FluffProviding {
+    /// Kind of content that the fluff of a background is.
+    public static let fluffEntity: Entity = .backgroundFluff
+}
+
 public extension Background {
     /// Property of a background that may come from its feature.
     enum FeatureProperty: String, CaseIterable, Codable, Sendable {

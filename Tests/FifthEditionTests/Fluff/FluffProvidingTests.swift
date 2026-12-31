@@ -118,4 +118,10 @@ struct FluffProvidingTests {
         let species = Species(name: "Elf (Drow)", source: "HB", versionOf: "Elf|HB")
         #expect(species.fluffIdentifiers == ["Elf (Drow)|HB", "Elf|HB"])
     }
+
+    @Test
+    func `Fluff of a version of a feat is also found by the feat`() {
+        let feat = Feat(name: "Magic Initiate (Cleric)", source: "XPHB", versionOf: "Magic Initiate|XPHB")
+        #expect(feat.fluffIdentifiers == ["Magic Initiate (Cleric)|XPHB", "Magic Initiate|XPHB"])
+    }
 }
