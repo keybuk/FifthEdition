@@ -83,7 +83,6 @@ struct CardCopyingTests {
         }
         """#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(Decks.self, from: data).cards == [])
 
         // The card of another set is not the parent.
         var configuration = Decks.emptyConfiguration(editions: [:])

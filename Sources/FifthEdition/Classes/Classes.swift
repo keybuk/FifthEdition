@@ -28,7 +28,11 @@ import MemberwiseInit
 ///     for path in index.entries.values {
 ///         let classesURL = sourceURL.appending(path: basePath).appending(path: path)
 ///         let classesData = try Data(contentsOf: classesURL)
-///         let classes = try decoder.decode(Classes.self, from: classesData)
+///         let classes = try decoder.decode(
+///             Classes.self,
+///             from: classesData,
+///             configuration: configuration,
+///         )
 ///
 ///         // ...
 ///     }
@@ -38,8 +42,7 @@ import MemberwiseInit
 /// ## Copies
 /// A class, subclass, or feature of either may be a ``Copy`` of another, its parent, which is often in another file.
 /// Decoding with a ``DecodingConfiguration`` resolves every copy, or throws ``UnresolvedCopiesError`` when neither the
-/// file nor the configuration holds its parent. Decoding without one leaves out any copy whose parent is not in the
-/// file. See <doc:Parsing#Resolving-Copies> for more.
+/// file nor the configuration holds its parent. See <doc:Parsing#Resolving-Copies> for more.
 ///
 /// ## Versions
 /// A class or subclass may have versions. Each is a complete class or subclass, and follows the one that it is a

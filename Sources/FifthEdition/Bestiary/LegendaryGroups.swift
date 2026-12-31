@@ -34,16 +34,14 @@ import MemberwiseInit
 ///
 /// ## Copies
 /// A legendary group may be a ``Copy`` of another, its parent. Decoding with a ``CopyDecodingConfiguration`` resolves
-/// every copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent.
-/// Decoding without a configuration leaves out any copy whose parent is not in the file. See
+/// every copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. See
 /// <doc:Parsing#Resolving-Copies> for more.
 ///
 /// ## Versions
 /// A legendary group may have versions, such as the lair of each kind of dragon once it is a shadow dragon. Each is a
 /// complete legendary group, and follows the one that it is a version of.
 ///
-/// The versions in the 5etools data apply templates from ``CreatureTemplates``, which the configuration has to hold.
-/// Decoding without a configuration leaves the versions out:
+/// The versions in the 5etools data apply templates from ``CreatureTemplates``, which the configuration has to hold:
 ///
 /// ```swift
 /// if case let .shared(path) = CreatureTemplates.location {

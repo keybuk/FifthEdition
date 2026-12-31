@@ -79,8 +79,7 @@ import MemberwiseInit
 /// }
 /// ```
 ///
-/// Decoding without a configuration leaves out any creature whose parent is not in the same bestiary, or that applies a
-/// template, along with anything that copies it. See <doc:Parsing#Resolving-Copies> for how to load every bestiary.
+/// See <doc:Parsing#Resolving-Copies> for how to load every bestiary.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Bestiary: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the directory within the 5etools source archive containing the per-source data files.

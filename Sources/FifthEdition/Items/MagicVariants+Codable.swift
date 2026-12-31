@@ -15,18 +15,17 @@ extension MagicVariants {
     }
 }
 
-extension MagicVariants: CopyDecodableContainer {
+extension MagicVariants: DecodableWithConfiguration {
     /// Content from other files that may be copied.
     public typealias DecodingConfiguration = CopyDecodingConfiguration<MagicVariant>
 
     /// Decodes a container, resolving copies with parents from the container and the configuration.
     /// - Parameters:
     ///   - decoder: Decoder to read data from.
-    ///   - configuration: Content from other files that may be copied, or `nil` to leave out the copies whose parents
-    ///     aren't in the container.
-    /// - Throws: ``UnresolvedCopiesError`` when `configuration` is not `nil` and lacks a parent, and `DecodingError`
-    ///   when the data is not valid, or a copy leads back to itself.
-    init(from decoder: any Decoder, resolvingWith configuration: CopyDecodingConfiguration<MagicVariant>?) throws {
+    ///   - configuration: Content from other files that may be copied.
+    /// - Throws: ``UnresolvedCopiesError`` when neither the container nor the configuration holds a parent,
+    ///   and `DecodingError` when the data is not valid, or a copy leads back to itself.
+    public init(from decoder: any Decoder, configuration: CopyDecodingConfiguration<MagicVariant>) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         variants = try container.decodeCopies(MagicVariant.self, forKey: .variants, configuration: configuration)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)

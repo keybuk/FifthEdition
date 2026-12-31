@@ -72,11 +72,13 @@ struct ParseTool: ParsableCommand {
     func parseDataDirectory() -> Int {
         let decoder = JSONDecoder()
         var failures = 0
+        var adventures: Adventures = []
+        var books: Books = []
 
         do {
             let adventuresURL = dataDirectory.appending(path: Adventures.jsonPath)
             let adventuresData = try Data(contentsOf: adventuresURL)
-            let adventures = try decoder.decode(Adventures.self, from: adventuresData)
+            adventures = try decoder.decode(Adventures.self, from: adventuresData)
 
             for adventure in adventures.adventures {
                 checkAdventure(adventure)
@@ -89,7 +91,7 @@ struct ParseTool: ParsableCommand {
         do {
             let booksURL = dataDirectory.appending(path: Books.jsonPath)
             let booksData = try Data(contentsOf: booksURL)
-            let books = try decoder.decode(Books.self, from: booksData)
+            books = try decoder.decode(Books.self, from: booksData)
 
             for book in books.books {
                 checkBook(book)
@@ -104,22 +106,52 @@ struct ParseTool: ParsableCommand {
             let bestiaryIndexData = try Data(contentsOf: bestiaryIndexURL)
             let bestiaryIndex = try decoder.decode(Index.self, from: bestiaryIndexData)
 
-            for (source, path) in bestiaryIndex.entries {
-                print()
-                print("🦍 \(source)")
+            let editions = SourceEditions(books: books, adventures: adventures)
+            let templatesData = try Data(contentsOf: dataDirectory.appending(path: CreatureTemplates.jsonPath))
+            let templates = try decoder.decode(CreatureTemplates.self, from: templatesData, configuration: editions)
+            var configuration = CopyDecodingConfiguration<Creature>(
+                templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },
+                editions: editions,
+            )
 
-                do {
-                    let bestiaryURL = bestiaryIndexURL.deletingLastPathComponent().appending(path: path)
-                    let bestiaryData = try Data(contentsOf: bestiaryURL)
-                    let bestiary = try decoder.decode(Bestiary.self, from: bestiaryData)
+            // Copies may need the creatures of other bestiaries, so try those again once the others are decoded.
+            var pending = Array(bestiaryIndex.entries)
+            while !pending.isEmpty {
+                var unresolved: [(source: String, path: String)] = []
+                var unresolvedError: UnresolvedCopiesError?
+                for (source, path) in pending {
+                    do {
+                        let bestiaryURL = bestiaryIndexURL.deletingLastPathComponent().appending(path: path)
+                        let bestiaryData = try Data(contentsOf: bestiaryURL)
+                        let bestiary = try decoder.decode(
+                            Bestiary.self,
+                            from: bestiaryData,
+                            configuration: configuration,
+                        )
+                        bestiary.addParents(to: &configuration)
 
-                    for creature in bestiary.creatures {
-                        checkCreature(creature)
+                        print()
+                        print("🦍 \(source)")
+                        for creature in bestiary.creatures {
+                            checkCreature(creature)
+                        }
+                    } catch let error as UnresolvedCopiesError {
+                        unresolved.append((source, path))
+                        unresolvedError = error
+                    } catch {
+                        fputs("\(path): \(error)\n", stderr)
+                        failures += 1
                     }
-                } catch {
-                    fputs("\(path): \(error)\n", stderr)
-                    failures += 1
                 }
+
+                // Trying again only helps when something new was decoded.
+                if unresolved.count == pending.count, let unresolvedError {
+                    let paths = unresolved.map(\.path).joined(separator: ", ")
+                    fputs("\(paths): \(unresolvedError)\n", stderr)
+                    failures += unresolved.count
+                    break
+                }
+                pending = unresolved.map { (key: $0.source, value: $0.path) }
             }
         } catch {
             fputs("\(Bestiary.jsonIndexPath) \(error)\n", stderr)

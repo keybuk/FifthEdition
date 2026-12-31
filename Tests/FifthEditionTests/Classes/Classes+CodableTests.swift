@@ -109,7 +109,6 @@ struct ClassesCodableTests {
         }
         """#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(Classes.self, from: data).subclasses == [])
         #expect(throws: UnresolvedCopiesError([.subclass: ["Berserker|PHB"]])) {
             try JSONDecoder().decode(Classes.self, from: data, configuration: Classes.emptyConfiguration(editions: [:]))
         }
@@ -151,7 +150,6 @@ struct ClassesCodableTests {
         }
         """#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(Classes.self, from: data).classFeatures == [])
         #expect(throws: UnresolvedCopiesError([.classFeature: ["Ability Score Improvement|XPHB"]])) {
             try JSONDecoder().decode(Classes.self, from: data, configuration: Classes.emptyConfiguration(editions: [:]))
         }

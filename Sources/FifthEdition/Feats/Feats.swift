@@ -33,8 +33,8 @@ import MemberwiseInit
 /// ## Copies
 /// A feat may be a ``Copy`` of another, its parent. Decoding with a ``CopyDecodingConfiguration`` resolves every copy,
 /// or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. No copy in the
-/// 5etools data has a parent in another file, so an empty configuration is enough. Decoding without one leaves out any
-/// copy whose parent is not in the file. See <doc:Parsing#Resolving-Copies> for more.
+/// 5etools data has a parent in another file, so an empty configuration is enough. See <doc:Parsing#Resolving-Copies>
+/// for more.
 ///
 /// ## Versions
 /// A feat may have versions, such as Magic Initiate for each spell list. Each is a complete feat, and follows the feat

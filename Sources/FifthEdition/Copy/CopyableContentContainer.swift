@@ -10,8 +10,8 @@ import Foundation
 /// Container of content that may be copies of content in other files.
 ///
 /// Decoding one with a configuration resolves every ``Copy``, or throws ``UnresolvedCopiesError`` when a parent is
-/// missing. Start from ``emptyConfiguration``, add the content of the files that the error asks for, and try again. The
-/// same code does this for every container:
+/// missing. Start from ``emptyConfiguration(editions:)``, add the content of the files that the error asks for, and try
+/// again. The same code does this for every container:
 ///
 /// ```swift
 /// func decode<Container: CopyableContentContainer>(_: Container.Type, from data: Data) throws -> Container {
@@ -33,11 +33,6 @@ import Foundation
 /// The same error twice in a row means that the parents can't be found. ``Bestiary`` and ``LegendaryGroups`` also apply
 /// templates, so need to start from a configuration that holds those of ``CreatureTemplates``. See
 /// <doc:Parsing#Resolving-Copies> for more.
-///
-/// > Warning: These containers can be decoded without a configuration too, which leaves out the copies whose parents
-/// > are in other files. Don't overload a function for both `ContentContainer & Decodable` and
-/// > `CopyableContentContainer`: Swift chooses the first for a container that is both, and copies go missing without an
-/// > error. Give the two functions different names.
 public protocol CopyableContentContainer: ContentContainer, DecodableWithConfiguration
     where DecodingConfiguration: Sendable
 {

@@ -62,7 +62,11 @@ struct SpellCopyingTests {
             ]
         }
         """#
-        let spells = try JSONDecoder().decode(Spells.self, from: Data(json.utf8))
+        let spells = try JSONDecoder().decode(
+            Spells.self,
+            from: Data(json.utf8),
+            configuration: Spells.emptyConfiguration(editions: [:]),
+        )
 
         var frostball = Self.fireball
         frostball.name = "Frostball"
@@ -80,7 +84,6 @@ struct SpellCopyingTests {
     func `Copy of a spell in another file needs its parent`() throws {
         let json = #"{"spell": [{"name": "Boom", "source": "HB", "_copy": {"name": "Fireball", "source": "PHB"}}]}"#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(Spells.self, from: data).spells == [])
         #expect(throws: UnresolvedCopiesError([.spell: ["Fireball|PHB"]])) {
             try JSONDecoder().decode(Spells.self, from: data, configuration: CopyDecodingConfiguration(editions: [:]))
         }

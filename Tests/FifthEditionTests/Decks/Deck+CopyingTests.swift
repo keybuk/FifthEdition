@@ -71,12 +71,11 @@ struct DeckCopyingTests {
     }
 
     @Test
-    func `Copy of a deck in another file needs its parent`() throws {
+    func `Copy of a deck in another file needs its parent`() {
         let json = #"""
         {"deck": [{"name": "Deck", "source": "HB", "_copy": {"name": "Deck of Many Things", "source": "DMG"}}]}
         """#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(Decks.self, from: data).decks == [])
         #expect(throws: UnresolvedCopiesError([.deck: ["Deck of Many Things|DMG"]])) {
             try JSONDecoder().decode(Decks.self, from: data, configuration: Decks.emptyConfiguration(editions: [:]))
         }

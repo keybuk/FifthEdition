@@ -34,8 +34,8 @@ import MemberwiseInit
 /// ## Copies
 /// A deity may be a ``Copy`` of another, its parent. Decoding with a ``CopyDecodingConfiguration`` resolves every copy,
 /// or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. No copy in the
-/// 5etools data has a parent in another file, so an empty configuration is enough. Decoding without one leaves out any
-/// copy whose parent is not in the file. See <doc:Parsing#Resolving-Copies> for more.
+/// 5etools data has a parent in another file, so an empty configuration is enough. See <doc:Parsing#Resolving-Copies>
+/// for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Deities: Encodable, Equatable, Hashable, Sendable {
     /// Relative path of the data file within the 5etools source archive.

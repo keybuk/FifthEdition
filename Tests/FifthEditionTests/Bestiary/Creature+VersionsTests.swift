@@ -15,7 +15,11 @@ struct CreatureVersionsTests {
     /// - Returns: The decoded bestiary.
     /// - Throws: Any error from decoding.
     static func decode(_ json: String) throws -> Bestiary {
-        try JSONDecoder().decode(Bestiary.self, from: Data(json.utf8))
+        try JSONDecoder().decode(
+            Bestiary.self,
+            from: Data(json.utf8),
+            configuration: Bestiary.emptyConfiguration(editions: [:]),
+        )
     }
 
     @Test
@@ -298,7 +302,11 @@ struct CreatureVersionsTests {
         #expect(summoner.action.map(\.name) == ["Claws", "Summon Yugoloth (1/Day)"])
 
         // The versions and stat blocks of variants aren't made a second time when these are encoded and decoded.
-        #expect(try JSONDecoder().decode(Bestiary.self, from: JSONEncoder().encode(bestiary)) == bestiary)
+        #expect(try JSONDecoder().decode(
+            Bestiary.self,
+            from: JSONEncoder().encode(bestiary),
+            configuration: Bestiary.emptyConfiguration(editions: [:]),
+        ) == bestiary)
     }
 
     @Test

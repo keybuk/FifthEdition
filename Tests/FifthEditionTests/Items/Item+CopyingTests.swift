@@ -54,7 +54,11 @@ struct ItemCopyingTests {
             ]
         }
         """#
-        let items = try JSONDecoder().decode(Items.self, from: Data(json.utf8))
+        let items = try JSONDecoder().decode(
+            Items.self,
+            from: Data(json.utf8),
+            configuration: Items.emptyConfiguration(editions: [:]),
+        )
 
         #expect(items.items.first == Item(
             name: "Doombringer (True State)",
@@ -97,7 +101,11 @@ struct ItemCopyingTests {
             ]
         }
         """#
-        let items = try JSONDecoder().decode(Items.self, from: Data(json.utf8))
+        let items = try JSONDecoder().decode(
+            Items.self,
+            from: Data(json.utf8),
+            configuration: Items.emptyConfiguration(editions: [:]),
+        )
 
         #expect(items.items.first?.charges == Item.Charges(maximum: 7))
     }
@@ -106,7 +114,6 @@ struct ItemCopyingTests {
     func `Copy of an item in another file needs its parent`() throws {
         let json = #"{"item": [{"name": "Shiv", "source": "HB", "_copy": {"name": "Dagger", "source": "PHB"}}]}"#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(Items.self, from: data).items == [])
         #expect(throws: UnresolvedCopiesError([.item: ["Dagger|PHB"]])) {
             try JSONDecoder().decode(Items.self, from: data, configuration: Items.DecodingConfiguration(editions: [:]))
         }

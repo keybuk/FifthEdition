@@ -38,7 +38,11 @@ struct FeatCopyingTests {
             ]
         }
         """#
-        let feats = try JSONDecoder().decode(Feats.self, from: Data(json.utf8))
+        let feats = try JSONDecoder().decode(
+            Feats.self,
+            from: Data(json.utf8),
+            configuration: Feats.emptyConfiguration(editions: [:]),
+        )
         let repeatable = Feat.Repeatable(note: "Choose another time.")
         #expect(feats.feats == [
             Feat(
@@ -70,7 +74,11 @@ struct FeatCopyingTests {
             ]
         }
         """#
-        let feats = try JSONDecoder().decode(Feats.self, from: Data(json.utf8))
+        let feats = try JSONDecoder().decode(
+            Feats.self,
+            from: Data(json.utf8),
+            configuration: Feats.emptyConfiguration(editions: [:]),
+        )
         #expect(feats.feats.map(\.repeatable) == [nil, Feat.Repeatable(note: "Again.")])
     }
 }
@@ -103,7 +111,11 @@ struct FeatVersionsTests {
             }]
         }
         """#
-        let feats = try JSONDecoder().decode(Feats.self, from: Data(json.utf8)).feats
+        let feats = try JSONDecoder().decode(
+            Feats.self,
+            from: Data(json.utf8),
+            configuration: Feats.emptyConfiguration(editions: [:]),
+        ).feats
         #expect(feats.map(\.name) == ["Strike of the Giants", "Strike of the Giants; Cloud"])
         #expect(feats[0].versions == [feats[1].uid])
         #expect(feats[1] == Feat(
@@ -134,7 +146,11 @@ struct FeatVersionsTests {
             }]
         }
         """#
-        let feats = try JSONDecoder().decode(Feats.self, from: Data(json.utf8)).feats
+        let feats = try JSONDecoder().decode(
+            Feats.self,
+            from: Data(json.utf8),
+            configuration: Feats.emptyConfiguration(editions: [:]),
+        ).feats
         #expect(feats[1].otherSources == [])
         #expect(feats[1].additionalSources == ["XGE"])
         #expect(feats[1].referenceSources == [])

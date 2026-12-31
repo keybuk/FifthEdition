@@ -41,7 +41,11 @@ struct BastionFacilityCopyingTests {
             ]
         }
         """#
-        let facilities = try JSONDecoder().decode(BastionFacilities.self, from: Data(json.utf8)).facilities
+        let facilities = try JSONDecoder().decode(
+            BastionFacilities.self,
+            from: Data(json.utf8),
+            configuration: BastionFacilities.emptyConfiguration(editions: [:]),
+        ).facilities
         #expect(facilities == [
             BastionFacility(
                 name: "Orchard",
@@ -126,7 +130,6 @@ struct BastionFacilityCopyingTests {
         }
         """#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(BastionFacilities.self, from: data).facilities == [])
         #expect(throws: UnresolvedCopiesError([.bastionFacility: ["Garden|XDMG"]])) {
             try JSONDecoder().decode(
                 BastionFacilities.self,

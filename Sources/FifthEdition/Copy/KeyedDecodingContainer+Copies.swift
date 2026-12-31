@@ -10,22 +10,20 @@ extension KeyedDecodingContainer {
     /// - Parameters:
     ///   - type: Type of the content.
     ///   - key: Key of the array.
-    ///   - configuration: Configuration that holds templates, and the parents from other files, or `nil` to leave out
-    ///     the copies whose parents aren't in the array, and those that apply templates.
+    ///   - configuration: Configuration that holds templates, and the parents from other files.
     /// - Returns: The content in order, or an empty array when the key is absent.
-    /// - Throws: ``UnresolvedCopiesError`` when there is a configuration, and a parent is in neither it nor the array,
-    ///   or a template isn't in it; and `DecodingError` when the data is not valid, a copy leads back to itself, or
+    /// - Throws: ``UnresolvedCopiesError`` when a parent is in neither the configuration nor the array, or a template
+    ///   isn't in the configuration; and `DecodingError` when the data is not valid, a copy leads back to itself, or
     ///   can't make a change.
     func decodeCopies<Content: CopyResolvable>(
         _: Content.Type,
         forKey key: Key,
-        configuration: CopyDecodingConfiguration<Content>?,
+        configuration: CopyDecodingConfiguration<Content>,
     ) throws -> [Content] {
         let (elements, unresolved) = try decodeCopyElements(Content.self, forKey: key, configuration: configuration)
-        if configuration != nil, unresolved != UnresolvedCopiesError() {
+        if unresolved != UnresolvedCopiesError() {
             throw unresolved
         }
-        guard let configuration else { return elements.map(\.content) }
         return elements.map { $0.content.inferringEdition(from: configuration.editions) }
     }
 
@@ -35,7 +33,7 @@ extension KeyedDecodingContainer {
     ///   - type: Type of the content.
     ///   - key: Key of the array.
     ///   - entity: Kind of the content, when it differs from the kind of its type.
-    ///   - configuration: Configuration that holds templates, and the parents from other files.
+    ///   - configuration: Configuration that holds templates, and the parents from other files, if there are any.
     ///   - unresolved: Error to which the parents and templates that are missing are added.
     /// - Returns: The content in order, or an empty array when the key is absent.
     /// - Throws: `DecodingError` when the data is not valid, a copy leads back to itself, or can't make a change.
@@ -61,16 +59,15 @@ extension KeyedDecodingContainer {
     /// - Parameters:
     ///   - type: Type of the content.
     ///   - key: Key of the array.
-    ///   - configuration: Configuration that holds templates, and the parents from other files, or `nil` to leave out
-    ///     the copies whose parents aren't in the array, and the copies and versions that apply templates.
+    ///   - configuration: Configuration that holds templates, and the parents from other files.
     /// - Returns: The content in order, or an empty array when the key is absent.
-    /// - Throws: ``UnresolvedCopiesError`` when there is a configuration, and a parent is in neither it nor the array,
-    ///   or a template isn't in it; and `DecodingError` when the data is not valid, a copy leads back to itself, or
+    /// - Throws: ``UnresolvedCopiesError`` when a parent is in neither the configuration nor the array, or a template
+    ///   isn't in the configuration; and `DecodingError` when the data is not valid, a copy leads back to itself, or
     ///   can't make a change.
     func decodeCopiesAndVersions<Content: VersionDecodable>(
         _: Content.Type,
         forKey key: Key,
-        configuration: CopyDecodingConfiguration<Content>?,
+        configuration: CopyDecodingConfiguration<Content>,
     ) throws -> [Content] {
         var unresolved = UnresolvedCopiesError()
         let contents = try decodeCopiesAndVersions(
@@ -79,7 +76,7 @@ extension KeyedDecodingContainer {
             configuration: configuration,
             unresolved: &unresolved,
         )
-        if configuration != nil, unresolved != UnresolvedCopiesError() {
+        if unresolved != UnresolvedCopiesError() {
             throw unresolved
         }
         return contents
@@ -90,7 +87,7 @@ extension KeyedDecodingContainer {
     /// - Parameters:
     ///   - type: Type of the content.
     ///   - key: Key of the array.
-    ///   - configuration: Configuration that holds templates, and the parents from other files.
+    ///   - configuration: Configuration that holds templates, and the parents from other files, if there are any.
     ///   - unresolved: Error to which the parents and templates that are missing are added.
     /// - Returns: The content in order, or an empty array when the key is absent.
     /// - Throws: `DecodingError` when the data is not valid, a copy leads back to itself, or can't make a change.

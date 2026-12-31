@@ -21,15 +21,14 @@ struct BestiaryCopyTests {
     /// Decodes a bestiary.
     /// - Parameters:
     ///   - json: Data of the bestiary.
-    ///   - configuration: Configuration to decode with, or `nil` to decode without one.
+    ///   - configuration: Configuration to decode with.
     /// - Returns: The decoded bestiary.
     /// - Throws: Any error from decoding.
-    static func decode(_ json: String, configuration: CopyDecodingConfiguration<Creature>? = nil) throws -> Bestiary {
-        if let configuration {
-            try JSONDecoder().decode(Bestiary.self, from: Data(json.utf8), configuration: configuration)
-        } else {
-            try JSONDecoder().decode(Bestiary.self, from: Data(json.utf8))
-        }
+    static func decode(
+        _ json: String,
+        configuration: CopyDecodingConfiguration<Creature> = CopyDecodingConfiguration(editions: [:]),
+    ) throws -> Bestiary {
+        try JSONDecoder().decode(Bestiary.self, from: Data(json.utf8), configuration: configuration)
     }
 
     @Test
@@ -48,21 +47,7 @@ struct BestiaryCopyTests {
     }
 
     @Test
-    func `Copy of a creature in another bestiary is left out`() throws {
-        let bestiary = try Self.decode("""
-        {
-            "monster": [
-                {"name": "Goblin Boss", "source": "XMM", "_copy": {"name": "Goblin", "source": "MM"}},
-                {"name": "Goblin Chief", "source": "XMM", "_copy": {"name": "Goblin Boss", "source": "XMM"}},
-                {"name": "Bugbear", "source": "XMM"}
-            ]
-        }
-        """)
-        #expect(bestiary.creatures.map(\.name) == ["Bugbear"])
-    }
-
-    @Test
-    func `Copy of a missing creature throws with the configuration`() throws {
+    func `Copy of a missing creature throws`() throws {
         let error = try #require(throws: UnresolvedCopiesError.self) {
             try Self.decode("""
             {
@@ -72,7 +57,7 @@ struct BestiaryCopyTests {
                     {"name": "Goblin Chief", "source": "XMM", "_copy": {"name": "Goblin Boss", "source": "XMM"}}
                 ]
             }
-            """, configuration: CopyDecodingConfiguration(editions: [:]))
+            """)
         }
         #expect(error.parents == [.creature: [UID("Goblin", source: "MM"), UID("Hobgoblin", source: "MM")]])
     }
@@ -111,25 +96,7 @@ struct BestiaryCopyTests {
     }
 
     @Test
-    func `Copy that applies a template is left out`() throws {
-        let bestiary = try Self.decode("""
-        {
-            "monster": [
-                {"name": "Goblin", "source": "MM", "str": 8},
-                {
-                    "name": "Goblin Zombie",
-                    "source": "HB",
-                    "_copy": {"name": "Goblin", "source": "MM", "_templates": [{"name": "Zombie", "source": "HB"}]}
-                },
-                {"name": "Goblin Zombie Boss", "source": "HB", "_copy": {"name": "Goblin Zombie", "source": "HB"}}
-            ]
-        }
-        """)
-        #expect(bestiary.creatures.map(\.name) == ["Goblin"])
-    }
-
-    @Test
-    func `Copy of a missing template throws with the configuration`() throws {
+    func `Copy of a missing template throws`() throws {
         let error = try #require(throws: UnresolvedCopiesError.self) {
             try Self.decode("""
             {
@@ -142,7 +109,7 @@ struct BestiaryCopyTests {
                     }
                 ]
             }
-            """, configuration: CopyDecodingConfiguration(editions: [:]))
+            """)
         }
         #expect(error.parents == [:])
         #expect(error.templates == [UID("Zombie", source: "HB")])

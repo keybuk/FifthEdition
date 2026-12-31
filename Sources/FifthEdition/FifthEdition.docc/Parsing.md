@@ -156,15 +156,9 @@ The books often describe content by how it differs from something else, and so d
 ``Copy`` of its parent. Decoding resolves it: the copy takes what it leaves out from the parent, and makes its changes,
 so that it is as complete as any other content. Its `copyOf` property holds the identity of the parent.
 
-The parent may be in the same file or in another, and a decoder sees only one file at a time. There are two ways to
-decode a container with copies:
-
-- Without a configuration, copies with a parent in the same file are resolved, and any others are left out.
-- With a configuration that holds parents from other files, every copy is resolved, or decoding throws an
-  ``UnresolvedCopiesError`` that lists the parents that are missing.
-
-> Important: Decoding without a configuration doesn't report the copies it leaves out. Use one whenever the content has
-> to be complete.
+The parent may be in the same file or in another, and a decoder sees only one file at a time. So these containers decode
+with a configuration that holds parents from other files, along with the editions. Every copy is resolved, or decoding
+throws an ``UnresolvedCopiesError`` that lists the parents that are missing.
 
 These containers have copies:
 
@@ -189,7 +183,8 @@ These containers have copies:
 | ``Taxonomy`` | ``Taxonomy/DecodingConfiguration``, for species and subspecies |
 
 Every one but ``Homebrew`` conforms to ``CopyableContentContainer``, so that the same code can resolve the copies in any
-of them.
+of them. ``Homebrew`` can also be decoded without a configuration, which leaves out the copies whose parents are in other
+files.
 
 ### Loading Every File
 
@@ -338,7 +333,7 @@ Three containers need more care:
 
 - The versions of a ``Subclass`` in ``Classes`` are found by its ``Subclass/identifier``, because its name and source may
   be those of another subclass too.
-- The versions in ``LegendaryGroups`` apply templates, so are left out unless the configuration holds those of
+- The versions in ``LegendaryGroups`` apply templates, so the configuration has to hold those of
   ``CreatureTemplates/legendaryGroupTemplates``.
 - The versions of a ``Subspecies`` change the traits of its species too, so each is a ``Species``. They are at the end
   of ``Taxonomy/species``, with the ``Subspecies/identifier`` of the subspecies in ``Species/subspecies``. Find them by

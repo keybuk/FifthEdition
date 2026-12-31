@@ -41,7 +41,11 @@ struct RecipeCopyingTests {
             ]
         }
         """#
-        let recipes = try JSONDecoder().decode(Recipes.self, from: Data(json.utf8)).recipes
+        let recipes = try JSONDecoder().decode(
+            Recipes.self,
+            from: Data(json.utf8),
+            configuration: Recipes.emptyConfiguration(editions: [:]),
+        ).recipes
         #expect(recipes == [
             Recipe(
                 name: "Vegan Iron Rations",
@@ -76,7 +80,6 @@ struct RecipeCopyingTests {
         }
         """#
         let data = Data(json.utf8)
-        #expect(try JSONDecoder().decode(Recipes.self, from: data).recipes == [])
         #expect(throws: UnresolvedCopiesError([.recipe: ["Iron Rations|HF"]])) {
             try JSONDecoder().decode(Recipes.self, from: data, configuration: Recipes.emptyConfiguration(editions: [:]))
         }

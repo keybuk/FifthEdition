@@ -42,7 +42,11 @@ struct SpeciesCopyingTests {
             ]
         }
         """#
-        let taxonomy = try JSONDecoder().decode(Taxonomy.self, from: Data(json.utf8))
+        let taxonomy = try JSONDecoder().decode(
+            Taxonomy.self,
+            from: Data(json.utf8),
+            configuration: Taxonomy.emptyConfiguration(editions: [:]),
+        )
         #expect(taxonomy.species.first == Species(
             name: "Boggart",
             source: "LFL",
@@ -64,7 +68,11 @@ struct SpeciesCopyingTests {
             ]
         }
         """#
-        let taxonomy = try JSONDecoder().decode(Taxonomy.self, from: Data(json.utf8))
+        let taxonomy = try JSONDecoder().decode(
+            Taxonomy.self,
+            from: Data(json.utf8),
+            configuration: Taxonomy.emptyConfiguration(editions: [:]),
+        )
         #expect(taxonomy.species.last?._edition == edition)
     }
 }
@@ -111,7 +119,11 @@ struct SpeciesVersionsTests {
             }]
         }
         """#
-        let species = try JSONDecoder().decode(Taxonomy.self, from: Data(json.utf8)).species
+        let species = try JSONDecoder().decode(
+            Taxonomy.self,
+            from: Data(json.utf8),
+            configuration: Taxonomy.emptyConfiguration(editions: [:]),
+        ).species
         #expect(species.map(\.name) == ["Dragonborn", "Dragonborn (Black)", "Dragonborn (Blue)"])
         #expect(species[0].versions == [species[1].uid, species[2].uid])
         #expect(species[1] == Species(
@@ -144,7 +156,11 @@ struct SpeciesVersionsTests {
             }]
         }
         """#
-        let species = try JSONDecoder().decode(Taxonomy.self, from: Data(json.utf8)).species
+        let species = try JSONDecoder().decode(
+            Taxonomy.self,
+            from: Data(json.utf8),
+            configuration: Taxonomy.emptyConfiguration(editions: [:]),
+        ).species
         #expect(species.map(\.senses) == [[.darkvision: 60], [.darkvision: 60], [:]])
         #expect(species.map(\.skillProficiencies.count) == [1, 0, 1])
     }

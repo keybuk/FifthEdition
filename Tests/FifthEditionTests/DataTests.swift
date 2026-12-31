@@ -139,6 +139,14 @@ struct DataTests {
         try JSONDecoder().decode(type, from: Data(contentsOf: url), configuration: editions)
     }
 
+    static func decode<Container: CopyableContentContainer>(_ type: Container.Type, at url: URL) throws -> Container {
+        try JSONDecoder().decode(
+            type,
+            from: Data(contentsOf: url),
+            configuration: Container.emptyConfiguration(editions: editions),
+        )
+    }
+
     /// Decodes the creature templates, which some containers with copies need.
     static func creatureTemplates() throws -> CreatureTemplates {
         try decode(CreatureTemplates.self, at: urls(at: CreatureTemplates.location)[0])
@@ -479,14 +487,6 @@ struct DataTests {
         let index = try Self.decode(Index.self, at: bestiaryIndexURL)
         #expect(!index.entries.isEmpty)
         #expect(Self.bestiaryPaths.count == index.entries.count)
-    }
-
-    @Test(arguments: DataTests.bestiaryPaths)
-    func `Decode bestiary`(path: String) throws {
-        let bestiaryIndexURL = try #require(Self.bestiaryIndexURL)
-        let url = bestiaryIndexURL.deletingLastPathComponent().appending(path: path)
-        // Some sources have an empty bestiary, so success is simply decoding without error.
-        _ = try Self.decode(Bestiary.self, at: url)
     }
 
     @Test

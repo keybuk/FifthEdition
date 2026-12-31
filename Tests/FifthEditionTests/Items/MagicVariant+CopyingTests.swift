@@ -57,7 +57,11 @@ struct MagicVariantCopyingTests {
             ]
         }
         """#
-        let variants = try JSONDecoder().decode(MagicVariants.self, from: Data(json.utf8))
+        let variants = try JSONDecoder().decode(
+            MagicVariants.self,
+            from: Data(json.utf8),
+            configuration: MagicVariants.emptyConfiguration(editions: [:]),
+        )
 
         #expect(variants.variants.first == MagicVariant(
             copyOf: "Weapon of Warning|DMG",
@@ -95,7 +99,11 @@ struct MagicVariantCopyingTests {
         }
         """#
         #expect(throws: DecodingError.self) {
-            try JSONDecoder().decode(MagicVariants.self, from: Data(json.utf8))
+            try JSONDecoder().decode(
+                MagicVariants.self,
+                from: Data(json.utf8),
+                configuration: MagicVariants.emptyConfiguration(editions: [:]),
+            )
         }
     }
 }
