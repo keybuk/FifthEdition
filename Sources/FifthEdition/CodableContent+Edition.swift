@@ -23,3 +23,12 @@ extension CodableContent {
         return content as? Self ?? self
     }
 }
+
+extension Array where Element: CodableContent {
+    /// Returns the contents, each with the edition of its source, unless it already has one.
+    /// - Parameter editions: Edition of each source.
+    /// - Returns: The contents in order.
+    func inferringEditions(from editions: SourceEditions) -> Self {
+        map { $0.inferringEdition(from: editions) }
+    }
+}

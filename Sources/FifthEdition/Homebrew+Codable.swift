@@ -140,12 +140,16 @@ private extension Homebrew {
         // List everything that is missing at once, whatever kind it is.
         var unresolved = UnresolvedCopiesError()
         meta = try container.decode(Meta.self, forKey: .meta)
+
+        // {"sources": [{"json": "SandsOfDoom"}], "edition": "one"}
+        let editions = meta.sources.reduce(into: SourceEditions([:])) { $0[$1.source] = meta.edition }
+
         adventures = try container.decodeText(
             forKey: .adventureEntries,
             of: container.decodeIfPresent([Adventure].self, forKey: .adventures) ?? [],
         )
         let creatures = try container.decodeCreatures(forKey: .creatures, configuration: configuration?.creatures)
-        self.creatures = creatures.creatures
+        self.creatures = creatures.creatures.inferringEditions(from: editions)
         unresolved.formUnion(creatures.unresolved)
         books = try container.decodeText(
             forKey: .bookEntries,
@@ -156,99 +160,108 @@ private extension Homebrew {
             forKey: .classes,
             configuration: configuration?.classes.classes,
             unresolved: &unresolved,
-        )
+        ).inferringEditions(from: editions)
         subclasses = try container.decodeCopiesAndVersions(
             Subclass.self,
             forKey: .subclasses,
             configuration: configuration?.classes.subclasses,
             unresolved: &unresolved,
-        )
+        ).inferringEditions(from: editions)
         classFeatures = try container.decodeCopies(
             ClassFeature.self,
             forKey: .classFeatures,
             configuration: configuration?.classes.classFeatures,
             unresolved: &unresolved,
-        )
+        ).inferringEditions(from: editions)
         subclassFeatures = try container.decodeCopies(
             SubclassFeature.self,
             forKey: .subclassFeatures,
             configuration: configuration?.classes.subclassFeatures,
             unresolved: &unresolved,
-        )
+        ).inferringEditions(from: editions)
         spells = try container.decodeCopies(
             Spell.self,
             forKey: .spells,
             configuration: configuration?.spells,
             unresolved: &unresolved,
+        ).inferringEditions(from: editions)
+        actions = try container.decodeContentsIfPresent(Action.Rules.self, forKey: .actions, editions: editions)
+        conditions = try container.decodeContentsIfPresent(
+            Condition.Rules.self,
+            forKey: .conditions,
+            editions: editions,
         )
-        actions = try container.decodeIfPresent([Action.Rules].self, forKey: .actions) ?? []
-        conditions = try container.decodeIfPresent([Condition.Rules].self, forKey: .conditions) ?? []
-        diseases = try container.decodeIfPresent([Disease.Rules].self, forKey: .diseases) ?? []
-        statuses = try container.decodeIfPresent([Status.Rules].self, forKey: .statuses) ?? []
+        diseases = try container.decodeContentsIfPresent(Disease.Rules.self, forKey: .diseases, editions: editions)
+        statuses = try container.decodeContentsIfPresent(Status.Rules.self, forKey: .statuses, editions: editions)
         cults = try container.decodeCopies(
             Cult.self,
             forKey: .cults,
             configuration: configuration?.cultsAndBoons.cults,
             unresolved: &unresolved,
-        )
+        ).inferringEditions(from: editions)
         boons = try container.decodeCopies(
             Boon.self,
             forKey: .boons,
             configuration: configuration?.cultsAndBoons.boons,
             unresolved: &unresolved,
-        )
+        ).inferringEditions(from: editions)
         deities = try container.decodeCopies(
             Deity.self,
             forKey: .deities,
             configuration: configuration?.deities,
             unresolved: &unresolved,
-        )
-        encounterTableGroups = try container.decodeIfPresent(
-            [EncounterTableGroup].self,
+        ).inferringEditions(from: editions)
+        encounterTableGroups = try container.decodeContentsIfPresent(
+            EncounterTableGroup.self,
             forKey: .encounterTableGroups,
-        ) ?? []
-        languages = try container.decodeIfPresent([Language.Rules].self, forKey: .languages) ?? []
-        nameTableGroups = try container.decodeIfPresent([NameTableGroup].self, forKey: .nameTableGroups) ?? []
+            editions: editions,
+        )
+        languages = try container.decodeContentsIfPresent(Language.Rules.self, forKey: .languages, editions: editions)
+        nameTableGroups = try container.decodeContentsIfPresent(
+            NameTableGroup.self,
+            forKey: .nameTableGroups,
+            editions: editions,
+        )
         psionics = try container.decodeCopies(
             Psionic.self,
             forKey: .psionics,
             configuration: configuration?.psionics,
             unresolved: &unresolved,
-        )
+        ).inferringEditions(from: editions)
         recipes = try container.decodeCopies(
             Recipe.self,
             forKey: .recipes,
             configuration: configuration?.recipes,
             unresolved: &unresolved,
-        )
+        ).inferringEditions(from: editions)
         rewards = try container.decodeCopies(
             Reward.self,
             forKey: .rewards,
             configuration: configuration?.rewards,
             unresolved: &unresolved,
-        )
-        tables = try container.decodeIfPresent([Table].self, forKey: .tables) ?? []
-        rules = try container.decodeIfPresent([Rule].self, forKey: .rules) ?? []
-        skills = try container.decodeIfPresent([Skill.Rules].self, forKey: .skills) ?? []
-        senses = try container.decodeIfPresent([Sense.Rules].self, forKey: .senses) ?? []
+        ).inferringEditions(from: editions)
+        tables = try container.decodeContentsIfPresent(Table.self, forKey: .tables, editions: editions)
+        rules = try container.decodeContentsIfPresent(Rule.self, forKey: .rules, editions: editions)
+        skills = try container.decodeContentsIfPresent(Skill.Rules.self, forKey: .skills, editions: editions)
+        senses = try container.decodeContentsIfPresent(Sense.Rules.self, forKey: .senses, editions: editions)
         decks = try container.decodeCopies(
             Deck.self,
             forKey: .decks,
             configuration: configuration?.decks.decks,
             unresolved: &unresolved,
-        )
+        ).inferringEditions(from: editions)
         cards = try container.decodeCopies(
             Card.self,
             forKey: .cards,
             configuration: configuration?.decks.cards,
             unresolved: &unresolved,
-        )
+        ).inferringEditions(from: editions)
         facilities = try container.decodeCopies(
             BastionFacility.self,
             forKey: .facilities,
             configuration: configuration?.facilities,
             unresolved: &unresolved,
-        )
+        ).inferringEditions(from: editions)
 
         if configuration != nil, unresolved != UnresolvedCopiesError() {
             throw unresolved

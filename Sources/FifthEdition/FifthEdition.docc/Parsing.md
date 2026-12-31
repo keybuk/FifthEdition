@@ -70,6 +70,8 @@ func load<Container: PublishedContentContainer>(_: Container.Type) throws -> [Co
 let vehicles = try load(Vehicles.self)
 ```
 
+``Homebrew`` says which edition its own sources are for, so doesn't need these.
+
 ### Reading the Content
 
 Each ``ContentCollection`` pairs a property of the container with the kind of content in it. Use them to handle content

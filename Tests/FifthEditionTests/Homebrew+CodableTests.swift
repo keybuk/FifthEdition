@@ -226,7 +226,8 @@ struct HomebrewCodableTests {
                             "M"
                         ],
                         "type": "humanoid",
-                        "source": "SandsOfDoom"
+                        "source": "SandsOfDoom",
+                        "_edition": "one"
                     }
                 ]
             }
@@ -243,10 +244,37 @@ struct HomebrewCodableTests {
                             creatures: [
                                 Creature(name: "Anubian Footman",
                                          source: "SandsOfDoom",
+                                         edition: .modern,
                                          size: [.medium],
                                          type: [.humanoid]),
                             ]),
         )
+    }
+
+    @Test
+    func `Content of another source has no edition`() throws {
+        let homebrew = try JSONDecoder().decode(Homebrew.self, from: Data("""
+        {
+            "_meta": {
+                "sources": [
+                    {
+                        "json": "SandsOfDoom14",
+                        "abbreviation": "SoD",
+                        "full": "Sands of Doom",
+                        "version": "1.0"
+                    }
+                ],
+                "dateAdded": 1763070112,
+                "dateLastModified": 1773323977,
+                "edition": "classic"
+            },
+            "monster": [
+                {"name": "Anubian Footman", "source": "SandsOfDoom14"},
+                {"name": "Goblin", "source": "MM"}
+            ]
+        }
+        """.utf8))
+        #expect(homebrew.creatures.map(\._edition) == [.legacy, nil])
     }
 
     @Test
@@ -326,6 +354,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Dust Devil",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "level": 2,
                         "school": "V",
                         "time": [
@@ -369,6 +398,7 @@ struct HomebrewCodableTests {
                     Spell(
                         name: "Dust Devil",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         level: 2,
                         school: .evocation,
                         castingTime: [ActivationTime(.action, number: 1)],
@@ -403,6 +433,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Bury",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "entries": [
                             "You cover a creature or an object with sand."
                         ]
@@ -412,6 +443,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Parched",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "entries": [
                             "A parched creature gains no benefit from a rest."
                         ]
@@ -421,6 +453,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Sand Lung",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "entries": [
                             "Grit fills the lungs of the infected creature."
                         ]
@@ -430,6 +463,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Half-Buried",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "entries": [
                             "A half-buried creature can't move."
                         ]
@@ -453,6 +487,7 @@ struct HomebrewCodableTests {
                     Action.Rules(
                         name: "Bury",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         entries: ["You cover a creature or an object with sand."],
                     ),
                 ],
@@ -460,6 +495,7 @@ struct HomebrewCodableTests {
                     Condition.Rules(
                         name: "Parched",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         entries: ["A parched creature gains no benefit from a rest."],
                     ),
                 ],
@@ -467,6 +503,7 @@ struct HomebrewCodableTests {
                     Disease.Rules(
                         name: "Sand Lung",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         entries: ["Grit fills the lungs of the infected creature."],
                     ),
                 ],
@@ -474,6 +511,7 @@ struct HomebrewCodableTests {
                     Status.Rules(
                         name: "Half-Buried",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         entries: ["A half-buried creature can't move."],
                     ),
                 ],
@@ -503,6 +541,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Dunespeech",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "script": "Draconic"
                     }
                 ],
@@ -510,6 +549,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Desert Finds",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "rows": [
                             [
                                 "A buried coin"
@@ -521,6 +561,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Heatstroke",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "entries": [
                             "Travel by day costs a creature its strength."
                         ]
@@ -530,6 +571,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Sandcraft",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "entries": [
                             "Your Wisdom (Sandcraft) check tells firm ground from quicksand."
                         ]
@@ -539,6 +581,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Sandsight",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "entries": [
                             "A creature with sandsight sees through blowing sand."
                         ]
@@ -562,6 +605,7 @@ struct HomebrewCodableTests {
                     Language.Rules(
                         name: "Dunespeech",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         script: Script("Draconic"),
                     ),
                 ],
@@ -569,6 +613,7 @@ struct HomebrewCodableTests {
                     Table(
                         name: "Desert Finds",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         content: .table(Entry.Table(rows: [.cells(["A buried coin"])])),
                     ),
                 ],
@@ -576,6 +621,7 @@ struct HomebrewCodableTests {
                     Rule(
                         name: "Heatstroke",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         entries: ["Travel by day costs a creature its strength."],
                     ),
                 ],
@@ -583,6 +629,7 @@ struct HomebrewCodableTests {
                     Skill.Rules(
                         name: "Sandcraft",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         entries: ["Your Wisdom (Sandcraft) check tells firm ground from quicksand."],
                     ),
                 ],
@@ -590,6 +637,7 @@ struct HomebrewCodableTests {
                     Sense.Rules(
                         name: "Sandsight",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         entries: ["A creature with sandsight sees through blowing sand."],
                     ),
                 ],
@@ -619,6 +667,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Digger",
                         "source": "SandsOfDoom",
+                        "edition": "one",
                         "hd": {
                             "number": 1,
                             "faces": 8
@@ -633,6 +682,7 @@ struct HomebrewCodableTests {
                         "name": "Way of the Bucket",
                         "shortName": "Bucket",
                         "source": "SandsOfDoom",
+                        "edition": "one",
                         "className": "Digger",
                         "classSource": "SandsOfDoom",
                         "subclassFeatures": [
@@ -644,6 +694,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Shovel",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "className": "Digger",
                         "classSource": "SandsOfDoom",
                         "level": 1,
@@ -656,6 +707,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Pour",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "className": "Digger",
                         "classSource": "SandsOfDoom",
                         "subclassShortName": "Bucket",
@@ -684,6 +736,7 @@ struct HomebrewCodableTests {
                     CharacterClass(
                         name: "Digger",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         hitDie: .d8,
                         features: ["Shovel|Digger|SandsOfDoom|1"],
                     ),
@@ -693,6 +746,7 @@ struct HomebrewCodableTests {
                         name: "Way of the Bucket",
                         shortName: "Bucket",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         characterClass: "Digger|SandsOfDoom",
                         features: ["Pour|Digger|SandsOfDoom|Bucket|SandsOfDoom|3"],
                     ),
@@ -701,6 +755,7 @@ struct HomebrewCodableTests {
                     ClassFeature(
                         name: "Shovel",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         characterClass: "Digger|SandsOfDoom",
                         level: 1,
                         entries: ["You always have one."],
@@ -710,6 +765,7 @@ struct HomebrewCodableTests {
                     SubclassFeature(
                         name: "Pour",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         subclass: "Bucket|Digger|SandsOfDoom|SandsOfDoom",
                         level: 3,
                         entries: ["The sand has to go somewhere."],
@@ -741,6 +797,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Cult of the Buried Sun",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "entries": [
                             "They keep digging."
                         ]
@@ -750,6 +807,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Boon of the Dunes",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "type": "Demonic",
                         "entries": [
                             "Sand no longer gets everywhere."
@@ -760,7 +818,8 @@ struct HomebrewCodableTests {
                     {
                         "name": "Sahra",
                         "pantheon": "Desert",
-                        "source": "SandsOfDoom"
+                        "source": "SandsOfDoom",
+                        "_edition": "one"
                     }
                 ]
             }
@@ -778,18 +837,29 @@ struct HomebrewCodableTests {
                     edition: .one,
                 ),
                 cults: [
-                    Cult(name: "Cult of the Buried Sun", source: "SandsOfDoom", entries: ["They keep digging."]),
+                    Cult(
+                        name: "Cult of the Buried Sun",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        entries: ["They keep digging."],
+                    ),
                 ],
                 boons: [
                     Boon(
                         name: "Boon of the Dunes",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         type: .demonic,
                         entries: ["Sand no longer gets everywhere."],
                     ),
                 ],
                 deities: [
-                    Deity(name: "Sahra", source: "SandsOfDoom", pantheon: Pantheon(rawValue: "Desert")),
+                    Deity(
+                        name: "Sahra",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        pantheon: Pantheon(rawValue: "Desert"),
+                    ),
                 ],
             ),
         )
@@ -817,6 +887,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Dunes",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "tables": [
                             {
                                 "diceExpression": "1d6",
@@ -835,6 +906,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Nomad",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "tables": [
                             {
                                 "option": "Clan",
@@ -867,6 +939,7 @@ struct HomebrewCodableTests {
                     EncounterTableGroup(
                         name: "Dunes",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         tables: [.init(dice: .dice(.d6), rows: [.init(rolls: 1...6, encounter: "A mirage")])],
                     ),
                 ],
@@ -874,6 +947,7 @@ struct HomebrewCodableTests {
                     NameTableGroup(
                         name: "Nomad",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         tables: [.init(option: "Clan", rows: [.init(rolls: 1...6, name: "Dunewalker")])],
                     ),
                 ],
@@ -903,6 +977,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Sandstep",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "type": "T"
                     }
                 ],
@@ -910,6 +985,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Sandpit",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "facilityType": "basic",
                         "entries": [
                             "Somewhere to sink."
@@ -931,12 +1007,13 @@ struct HomebrewCodableTests {
                     edition: .one,
                 ),
                 psionics: [
-                    Psionic(name: "Sandstep", source: "SandsOfDoom", type: .talent),
+                    Psionic(name: "Sandstep", source: "SandsOfDoom", edition: .modern, type: .talent),
                 ],
                 facilities: [
                     BastionFacility(
                         name: "Sandpit",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         type: .basic,
                         entries: ["Somewhere to sink."],
                     ),
@@ -967,6 +1044,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Sand Tea",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "ingredients": [
                             "Sand",
                             "Tea"
@@ -980,6 +1058,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Charm of Shade",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "type": "Charm",
                         "entries": [
                             "It is always a little cooler where you are."
@@ -1004,6 +1083,7 @@ struct HomebrewCodableTests {
                     Recipe(
                         name: "Sand Tea",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         ingredients: ["Sand", "Tea"],
                         instructions: ["Strain."],
                     ),
@@ -1012,6 +1092,7 @@ struct HomebrewCodableTests {
                     Reward(
                         name: "Charm of Shade",
                         source: "SandsOfDoom",
+                        edition: .modern,
                         type: .charm,
                         entries: ["It is always a little cooler where you are."],
                     ),
@@ -1042,6 +1123,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Deck of Dunes",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "cards": [
                             "Mirage|Deck of Dunes|SandsOfDoom"
                         ]
@@ -1051,6 +1133,7 @@ struct HomebrewCodableTests {
                     {
                         "name": "Mirage",
                         "source": "SandsOfDoom",
+                        "_edition": "one",
                         "set": "Deck of Dunes"
                     }
                 ]
@@ -1069,10 +1152,15 @@ struct HomebrewCodableTests {
                     edition: .one,
                 ),
                 decks: [
-                    Deck(name: "Deck of Dunes", source: "SandsOfDoom", cards: ["Mirage|Deck of Dunes|SandsOfDoom"]),
+                    Deck(
+                        name: "Deck of Dunes",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        cards: ["Mirage|Deck of Dunes|SandsOfDoom"],
+                    ),
                 ],
                 cards: [
-                    Card(name: "Mirage", source: "SandsOfDoom", set: "Deck of Dunes"),
+                    Card(name: "Mirage", source: "SandsOfDoom", edition: .modern, set: "Deck of Dunes"),
                 ],
             ),
         )
