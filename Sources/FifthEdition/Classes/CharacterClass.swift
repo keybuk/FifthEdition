@@ -174,6 +174,18 @@ extension CharacterClass: PublishedContent {
     public static let entity: Entity = .class
 }
 
+extension CharacterClass: FluffProviding {
+    /// Kind of content that the fluff of a class is.
+    public static let fluffEntity: Entity = .classFluff
+
+    /// Identifiers to find the fluff of the class by, in order of preference.
+    ///
+    /// A version of a class that has no fluff of its own uses that of the class.
+    public var fluffIdentifiers: [FluffIdentifier] {
+        [uid, versionOf].compactMap(\.self).map { FluffIdentifier($0.name, source: $0.source) }
+    }
+}
+
 public extension CharacterClass {
     /// Edition of the rules that the class is for.
     ///
