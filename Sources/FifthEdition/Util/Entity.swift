@@ -67,6 +67,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
     /// Condition.
     public static var condition: Self
 
+    /// Descriptive text and images for a condition.
+    public static var conditionFluff: Self
+
     /// Creature.
     @Option("monster") public static var creature: Self
 
@@ -230,6 +233,9 @@ public struct Entity: CaseIterable, Codable, CodingKeyRepresentable, Equatable, 
 
     /// Status.
     public static var status: Self
+
+    /// Descriptive text and images for a status.
+    public static var statusFluff: Self
 
     /// Subclass.
     public static var subclass: Self

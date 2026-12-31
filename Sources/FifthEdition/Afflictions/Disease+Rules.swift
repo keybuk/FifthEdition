@@ -78,3 +78,8 @@ extension Disease.Rules: PublishedContent {
     /// Kind of content that this is.
     public static let entity: Entity = .disease
 }
+
+extension Disease.Rules: FluffProviding {
+    /// Kind of content that the fluff of a disease is.
+    public static let fluffEntity: Entity = .diseaseFluff
+}
