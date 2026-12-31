@@ -40,6 +40,15 @@ struct SubspeciesIdentifierTests {
         #expect(identifier.uid == UID("Mark of Warding", source: "ERLW"))
     }
 
+    @Test(arguments: [
+        ("High|Elf|PHB|PHB", "Elf (High)"),
+        ("Joraga Nation|Elf (Zendikar)|PSZ|PSZ", "Elf (Zendikar; Joraga Nation)"),
+        ("Dragonborn|Dragonborn|PHB|PHB", "Dragonborn"),
+    ] as [(Subspecies.Identifier, String)])
+    func `mergedName has the name of the species`(identifier: Subspecies.Identifier, expected: String) {
+        #expect(identifier.mergedName == expected)
+    }
+
     @Test
     func `Identifier from string literal`() {
         #expect("Hill|Dwarf|PHB|PHB" as Subspecies.Identifier ==

@@ -190,6 +190,18 @@ extension Subspecies: PublishedContent {
     public static let entity: Entity = .subspecies
 }
 
+extension Subspecies: FluffProviding {
+    /// Kind of content that the fluff of a subspecies is, which is that of a species.
+    public static let fluffEntity: Entity = .speciesFluff
+
+    /// Identifiers to find the fluff of the subspecies by, in order of preference.
+    ///
+    /// The fluff is about the species with the subspecies, so has a name such as "Elf (High)".
+    public var fluffIdentifiers: [FluffIdentifier] {
+        identifier.fluffIdentifiers
+    }
+}
+
 public extension Subspecies {
     /// Property of a subspecies that may take the place of that of its species.
     enum ReplaceableProperty: String, CaseIterable, Codable, Sendable {

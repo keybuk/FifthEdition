@@ -77,4 +77,45 @@ struct FluffProvidingTests {
         variant.hasFluff = true
         #expect(variant.inherited.hasFluff)
     }
+
+    @Test(arguments: [
+        ("High|Elf|PHB|PHB", ["Elf (High)|PHB", "High|PHB"]),
+        ("Joraga Nation|Elf (Zendikar)|PSZ|PSZ", ["Elf (Zendikar; Joraga Nation)|PSZ", "Joraga Nation|PSZ"]),
+        ("Dragonborn|Dragonborn|PHB|PHB", ["Dragonborn|PHB"]),
+    ] as [(Subspecies.Identifier, [FluffIdentifier])])
+    func `Fluff of a subspecies is found by its name with that of the species`(
+        identifier: Subspecies.Identifier,
+        expected: [FluffIdentifier],
+    ) {
+        let subspecies = Subspecies(name: identifier.name, species: identifier.species, source: identifier.source)
+        #expect(subspecies.fluffIdentifiers == expected)
+    }
+
+    @Test
+    func `Fluff of a species with a subspecies is that of the subspecies`() {
+        let species = Species(name: "Elf", source: "PHB")
+        let merged = species.merging(Subspecies(name: "High", species: "Elf|PHB", source: "PHB"))
+        #expect(merged.fluffIdentifiers == ["Elf (High)|PHB", "High|PHB"])
+    }
+
+    @Test
+    func `Fluff of a version of a subspecies is also found by the subspecies`() {
+        let species = Species(
+            name: "Dragonborn (Ravenite; Black)",
+            source: "EGW",
+            versionOf: "Ravenite|EGW",
+            subspecies: "Ravenite|Dragonborn|PHB|EGW",
+        )
+        #expect(species.fluffIdentifiers == [
+            "Dragonborn (Ravenite; Black)|EGW",
+            "Dragonborn (Ravenite)|EGW",
+            "Ravenite|EGW",
+        ])
+    }
+
+    @Test
+    func `Fluff of a version of a species is also found by the species`() {
+        let species = Species(name: "Elf (Drow)", source: "HB", versionOf: "Elf|HB")
+        #expect(species.fluffIdentifiers == ["Elf (Drow)|HB", "Elf|HB"])
+    }
 }

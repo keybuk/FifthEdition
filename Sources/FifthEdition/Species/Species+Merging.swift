@@ -28,7 +28,7 @@ public extension Species {
     /// - Returns: The species with the subspecies.
     func merging(_ subspecies: Subspecies) -> Self {
         Self(
-            name: name(merging: subspecies),
+            name: Subspecies.Identifier(subspecies.name, species: uid, source: subspecies.source).mergedName,
             alias: subspecies.alias,
             source: subspecies.source,
             page: subspecies.page,
@@ -120,20 +120,6 @@ private extension Species {
             } else {
                 entries.append(entry)
             }
-        }
-    }
-
-    /// Returns the name of the species with a subspecies.
-    /// - Parameter subspecies: Subspecies to name.
-    /// - Returns: Name such as "Elf (High)", or that of the species when the subspecies has no name of its own.
-    func name(merging subspecies: Subspecies) -> String {
-        guard subspecies.name != name else { return name }
-
-        // The name of the species may have parentheses already, as in "Elf (Zendikar)".
-        return if name.hasSuffix(")") {
-            "\(name.dropLast()); \(subspecies.name))"
-        } else {
-            "\(name) (\(subspecies.name))"
         }
     }
 }
