@@ -10,7 +10,7 @@ import Testing
 
 struct FeatsCodableTests {
     @Test
-    func `Feats with feats`() throws {
+    func `Feats with feats and fluff`() throws {
         try testCodable(
             json: """
             {
@@ -22,10 +22,22 @@ struct FeatsCodableTests {
                             "You gain the following benefits."
                         ]
                     }
+                ],
+                "featFluff": [
+                    {
+                        "name": "Alert",
+                        "source": "XPHB",
+                        "entries": [
+                            "Did you hear that?"
+                        ]
+                    }
                 ]
             }
             """,
-            value: [Feat(name: "Alert", source: "XPHB", entries: ["You gain the following benefits."])] as Feats,
+            value: Feats(
+                [Feat(name: "Alert", source: "XPHB", entries: ["You gain the following benefits."])],
+                fluff: [Fluff(name: "Alert", source: "XPHB", entries: ["Did you hear that?"])],
+            ),
         )
     }
 }
