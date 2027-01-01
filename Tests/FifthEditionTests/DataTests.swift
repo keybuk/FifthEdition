@@ -224,6 +224,11 @@ struct DataTests {
         }
     }
 
+    /// Returns the URLs of the data files that hold the collections of a container.
+    static func urls<Container: ContentContainer>(of _: Container.Type) throws -> [URL] {
+        try Set(Container.collections.map(\.location)).flatMap(urls(at:))
+    }
+
     /// Decodes a container from each of its data files, resolving copies with the content of the others.
     ///
     /// Each file is decoded with the content of those decoded so far, and tried again after the rest when it needs
@@ -234,7 +239,7 @@ struct DataTests {
     ) throws -> [URL: Container] {
         var configuration = configuration
         var containers: [URL: Container] = [:]
-        var pending = try urls(at: Container.location)
+        var pending = try urls(of: Container.self)
         while !pending.isEmpty {
             var unresolved: [URL] = []
             for url in pending {
@@ -343,7 +348,7 @@ struct DataTests {
     @Test(arguments: DataTests.publishedContainers)
     func `Every collection of published content is decoded`(container: any PublishedContentContainer.Type) throws {
         func check<Container: PublishedContentContainer>(_: Container.Type) throws {
-            let urls = try Self.urls(at: Container.location)
+            let urls = try Self.urls(of: Container.self)
             let containers = try urls.map { try ($0, Self.decode(Container.self, at: $0)) }
             try Self.checkCollections(of: Dictionary(uniqueKeysWithValues: containers))
         }
@@ -355,7 +360,7 @@ struct DataTests {
     func `Every collection of copyable content is decoded`(container: any CopyableContentContainer.Type) throws {
         func check<Container: CopyableContentContainer>(_: Container.Type) throws {
             let containers = try Self.decodeResolvingCopies(Container.self)
-            #expect(try containers.count == Self.urls(at: Container.location).count)
+            #expect(try containers.count == Self.urls(of: Container.self).count)
             try Self.checkCollections(of: containers)
         }
 

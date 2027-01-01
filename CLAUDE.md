@@ -384,7 +384,8 @@ missing without its source, and so may the spells and conditions that it refers 
   Content with `hasToken` also conforms to `TokenProviding`, which gives it a `tokenPath`.
 - Every container found at a fixed place in the 5etools source conforms to `ContentContainer`, which lists the
   `collections` of `CodableContent` it holds and gives the `location` of its files. A collection only says its
-  `entity` when it differs from the type's (`.init(\.groups, entity: .itemGroup)`). Add new containers to
+  `entity` when it differs from the type's (`.init(\.groups, entity: .itemGroup)`), and its `location` when it is in
+  files of its own, as fluff is (`.init(\.fluff, location: fluffLocation)`). Add new containers to
   `DataTests.containers`. `SpellSources` and `Homebrew` don't conform. One whose content may be a copy also conforms to
   `CopyableContentContainer`; add it to `DataTests.copyableContainers`, unless it needs templates.
   `Books` and `Adventures`, which have the text of each in a file of its own, also conform to

@@ -29,5 +29,8 @@ public protocol ContentContainer: Sendable {
     static var collections: [ContentCollection<Self>] { get }
 
     /// Where the data files of the container are found.
+    ///
+    /// Some of the ``collections`` may be in other files, so use the ``ContentCollection/location`` of each to find all
+    /// of them.
     static var location: ContentLocation { get }
 }

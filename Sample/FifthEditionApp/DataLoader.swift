@@ -190,7 +190,7 @@ struct DataLoader {
         _: Container.Type,
         editions: SourceEditions,
     ) async throws -> LoadedContent {
-        let containers = try await concurrentMap(paths(at: Container.location)) { path in
+        let containers = try await concurrentMap(paths(of: Container.self)) { path in
             try decode(Container.self, at: path, configuration: editions)
         }
         return containers.values.reduce(into: LoadedContent()) { $0.add($1) }
@@ -224,7 +224,7 @@ struct DataLoader {
 
         // Content may be a copy of that in another file, so each file that needs more is retried once those that can be
         // decoded have been.
-        var pending = try paths(at: Container.location)
+        var pending = try paths(of: Container.self)
         while !pending.isEmpty {
             let containers = try await concurrentMap(pending) { [configuration] path in
                 do {
@@ -250,7 +250,7 @@ struct DataLoader {
         return content
     }
 
-    /// Returns the files of a container.
+    /// Returns the files at a location.
     /// - Parameter location: Where the files are found.
     /// - Returns: Paths of the files within the 5etools source.
     /// - Throws: ``LoadError`` if the index of the files can't be read.
@@ -261,5 +261,13 @@ struct DataLoader {
         case let .shared(path):
             [path]
         }
+    }
+
+    /// Returns the files that hold the collections of a container.
+    /// - Parameter type: Type of the container.
+    /// - Returns: Paths of the files within the 5etools source.
+    /// - Throws: ``LoadError`` if the index of the files can't be read.
+    private func paths<Container: ContentContainer>(of _: Container.Type) throws -> [String] {
+        try Set(Container.collections.map(\.location)).flatMap(paths(at:))
     }
 }
