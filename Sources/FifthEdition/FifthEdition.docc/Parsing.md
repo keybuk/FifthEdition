@@ -195,6 +195,9 @@ Every one but ``Homebrew`` conforms to ``CopyableContentContainer``, so that the
 of them. ``Homebrew`` can also be decoded without a configuration, which leaves out the copies whose parents are in other
 files.
 
+The fluff in some other containers, such as ``OptionalFeatures``, may be a copy too. All of it is in one file, so those
+need no parents, and decode with only the editions.
+
 ### Loading Every File
 
 Start from the ``CopyableContentContainer/emptyConfiguration(editions:)`` of the container. Add the content of each file

@@ -1319,6 +1319,12 @@ struct DataTests {
     }
 
     @Test
+    func `Every optional feature that has fluff finds it`() throws {
+        let containers = try Self.urls(of: OptionalFeatures.self).map { try Self.decode(OptionalFeatures.self, at: $0) }
+        Self.checkFluff(of: containers.flatMap(\.optionalFeatures), in: containers.flatMap(\.fluff))
+    }
+
+    @Test
     func `Optional feature keys are all known`() throws {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
