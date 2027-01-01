@@ -175,7 +175,7 @@ These containers have copies:
 | --- | --- |
 | ``Backgrounds`` | ``CopyDecodingConfiguration`` of ``Background`` |
 | ``BastionFacilities`` | ``CopyDecodingConfiguration`` of ``BastionFacility`` |
-| ``Bestiary`` | ``CopyDecodingConfiguration`` of ``Creature`` |
+| ``Bestiary`` | ``Bestiary/DecodingConfiguration``, for creatures and their fluff |
 | ``Classes`` | ``Classes/DecodingConfiguration``, for classes, subclasses, and the features of both |
 | ``CultsAndBoons`` | ``CultsAndBoons/DecodingConfiguration``, for cults and boons |
 | ``Decks`` | ``Decks/DecodingConfiguration``, for decks and cards |
@@ -245,10 +245,8 @@ A creature may also apply templates from ``CreatureTemplates``, such as the one 
 
 ```swift
 let templates = try load(CreatureTemplates.self)[0]
-let configuration = CopyDecodingConfiguration<Creature>(
-    templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },
-    editions: editions,
-)
+var configuration = Bestiary.emptyConfiguration(editions: editions)
+configuration.creatures.templates = templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 }
 let bestiaries = try loadResolvingCopies(Bestiary.self, configuration: configuration)
 ```
 

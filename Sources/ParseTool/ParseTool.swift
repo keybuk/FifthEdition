@@ -109,10 +109,8 @@ struct ParseTool: ParsableCommand {
             let editions = SourceEditions(books: books, adventures: adventures)
             let templatesData = try Data(contentsOf: dataDirectory.appending(path: CreatureTemplates.location.path))
             let templates = try decoder.decode(CreatureTemplates.self, from: templatesData, configuration: editions)
-            var configuration = CopyDecodingConfiguration<Creature>(
-                templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },
-                editions: editions,
-            )
+            var configuration = Bestiary.emptyConfiguration(editions: editions)
+            configuration.creatures.templates = templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 }
 
             // Copies may need the creatures of other bestiaries, so try those again once the others are decoded.
             var pending = Array(bestiaryIndex.entries)

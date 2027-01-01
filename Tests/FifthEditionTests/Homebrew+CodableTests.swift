@@ -284,7 +284,7 @@ struct HomebrewCodableTests {
     @Test
     func `Edition of another source in the configuration is used`() throws {
         var configuration = Homebrew.DecodingConfiguration()
-        configuration.creatures.editions["XMM"] = .modern
+        configuration.creatures.creatures.editions["XMM"] = .modern
         let homebrew = try JSONDecoder().decode(Homebrew.self, from: Data("""
         {
             "_meta": {

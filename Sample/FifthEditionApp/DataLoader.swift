@@ -90,10 +90,9 @@ struct DataLoader {
             // Creatures and legendary groups may apply templates, which are in a file of their own.
             group.addTask {
                 let templates = templates.contents(of: CreatureTemplate.self).map { ($0.uid, $0) }
-                return try await loadResolvingCopies(Bestiary.self, configuration: CopyDecodingConfiguration(
-                    templates: Dictionary(templates, uniquingKeysWith: { first, _ in first }),
-                    editions: editions,
-                ))
+                var configuration = Bestiary.emptyConfiguration(editions: editions)
+                configuration.creatures.templates = Dictionary(templates, uniquingKeysWith: { first, _ in first })
+                return try await loadResolvingCopies(Bestiary.self, configuration: configuration)
             }
             group.addTask {
                 let templates = templates.contents(of: LegendaryGroupTemplate.self).map { ($0.uid, $0) }

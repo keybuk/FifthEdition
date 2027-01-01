@@ -14,7 +14,7 @@ public extension Homebrew {
     @MemberwiseInit(.public)
     struct DecodingConfiguration: Equatable, Hashable, Sendable {
         /// Creatures that may be copied, and templates that copies may apply, by their identifiers.
-        public var creatures: CopyDecodingConfiguration<Creature> = .init(editions: [:])
+        public var creatures: Bestiary.DecodingConfiguration = .init(editions: [:])
 
         /// Classes, subclasses, and the features of both, that may be copied, by their identifiers.
         public var classes: Classes.DecodingConfiguration = .init(editions: [:])

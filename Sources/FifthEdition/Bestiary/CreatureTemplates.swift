@@ -24,10 +24,8 @@ import MemberwiseInit
 ///     let templatesData = try Data(contentsOf: sourceURL.appending(path: path))
 ///     let templates = try decoder.decode(CreatureTemplates.self, from: templatesData, configuration: editions)
 ///
-///     let configuration = CopyDecodingConfiguration<Creature>(
-///         templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },
-///         editions: editions,
-///     )
+///     var configuration = Bestiary.emptyConfiguration(editions: editions)
+///     configuration.creatures.templates = templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 }
 ///
 ///     // ...
 /// }

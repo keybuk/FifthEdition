@@ -10,7 +10,7 @@ import Testing
 
 struct BestiaryCodableTests {
     @Test
-    func `Bestiary with creatures`() throws {
+    func `Bestiary with creatures and fluff`() throws {
         try testCodable(
             json: """
             {
@@ -28,6 +28,15 @@ struct BestiaryCodableTests {
                         "page": 93,
                         "isNpc": true,
                         "isNamedCreature": true,
+                    }
+                ],
+                "monsterFluff": [
+                    {
+                        "name": "Amber Golem",
+                        "source": "CoS",
+                        "entries": [
+                            "It doesn't like visitors."
+                        ]
                     }
                 ]
             }
@@ -49,6 +58,7 @@ struct BestiaryCodableTests {
                         type: [.undead],
                     ),
                 ],
+                fluff: [Fluff(name: "Amber Golem", source: "CoS", entries: ["It doesn't like visitors."])],
             ),
         )
     }
@@ -79,7 +89,8 @@ struct BestiaryCodableTests {
                         "type": "construct",
                         "page": 186,
                     }
-                ]
+                ],
+                "monsterFluff": []
             }
             """,
             value: Bestiary(
