@@ -75,6 +75,17 @@ struct CopyableContentContainerTests {
     }
 
     @Test
+    func `Adding parents of backgrounds keeps them and fluff apart`() {
+        let background = Background(name: "Acolyte", source: "PHB")
+        let fluff = Fluff<Background>(name: "Acolyte", source: "PHB")
+
+        var configuration = Backgrounds.emptyConfiguration(editions: [:])
+        Backgrounds([background], fluff: [fluff]).addParents(to: &configuration)
+        #expect(configuration.backgrounds.parents == [background.uid: background])
+        #expect(configuration.fluff.parents == [fluff.identifier: fluff])
+    }
+
+    @Test
     func `Adding parents of cults and boons keeps them apart`() {
         let cult = Cult(name: "Orcus", source: "MTF", entries: [])
         let boon = Boon(name: "Orcus", source: "MTF", type: .demonic, entries: [])

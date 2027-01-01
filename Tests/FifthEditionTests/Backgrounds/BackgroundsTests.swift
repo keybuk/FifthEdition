@@ -10,7 +10,7 @@ import Testing
 
 struct BackgroundsCodableTests {
     @Test
-    func `Backgrounds with backgrounds`() throws {
+    func `Backgrounds with backgrounds and fluff`() throws {
         try testCodable(
             json: """
             {
@@ -22,10 +22,22 @@ struct BackgroundsCodableTests {
                             "You served in a temple."
                         ]
                     }
+                ],
+                "backgroundFluff": [
+                    {
+                        "name": "Acolyte",
+                        "source": "PHB",
+                        "entries": [
+                            "The gods noticed, mostly."
+                        ]
+                    }
                 ]
             }
             """,
-            value: [Background(name: "Acolyte", source: "PHB", entries: ["You served in a temple."])] as Backgrounds,
+            value: Backgrounds(
+                [Background(name: "Acolyte", source: "PHB", entries: ["You served in a temple."])],
+                fluff: [Fluff(name: "Acolyte", source: "PHB", entries: ["The gods noticed, mostly."])],
+            ),
         )
     }
 }
