@@ -1474,6 +1474,12 @@ struct DataTests {
     }
 
     @Test
+    func `Every feat that has fluff finds it`() throws {
+        let containers = try Self.decodeResolvingCopies(Feats.self)
+        Self.checkFluff(of: containers.values.flatMap(\.feats), in: containers.values.flatMap(\.fluff))
+    }
+
+    @Test
     func `Feat keys are all known`() throws {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(

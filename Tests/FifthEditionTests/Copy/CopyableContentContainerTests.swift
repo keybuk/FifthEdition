@@ -109,6 +109,17 @@ struct CopyableContentContainerTests {
     }
 
     @Test
+    func `Adding parents of feats keeps them and fluff apart`() {
+        let feat = Feat(name: "Alert", source: "PHB")
+        let fluff = Fluff<Feat>(name: "Alert", source: "PHB")
+
+        var configuration = Feats.emptyConfiguration(editions: [:])
+        Feats([feat], fluff: [fluff]).addParents(to: &configuration)
+        #expect(configuration.feats.parents == [feat.uid: feat])
+        #expect(configuration.fluff.parents == [fluff.identifier: fluff])
+    }
+
+    @Test
     func `Adding parents of items keeps items and groups apart`() {
         let item = Item(name: "Dagger", source: "PHB")
         let group = Item(name: "Daggers", source: "DMG")

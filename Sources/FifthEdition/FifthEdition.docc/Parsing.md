@@ -180,7 +180,7 @@ These containers have copies:
 | ``CultsAndBoons`` | ``CultsAndBoons/DecodingConfiguration``, for cults and boons |
 | ``Decks`` | ``Decks/DecodingConfiguration``, for decks and cards |
 | ``Deities`` | ``CopyDecodingConfiguration`` of ``Deity`` |
-| ``Feats`` | ``CopyDecodingConfiguration`` of ``Feat`` |
+| ``Feats`` | ``Feats/DecodingConfiguration``, for feats and their fluff |
 | ``Homebrew`` | ``Homebrew/DecodingConfiguration``, for each kind of content that may be a copy |
 | ``Items`` | ``Items/DecodingConfiguration``, for items, groups of items, and the fluff of both |
 | ``LegendaryGroups`` | ``CopyDecodingConfiguration`` of ``LegendaryGroup`` |
