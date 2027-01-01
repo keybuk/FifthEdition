@@ -85,7 +85,9 @@ struct HomebrewDecodingConfigurationTests {
             Homebrew.self,
             from: Self.data,
             configuration: Homebrew.DecodingConfiguration(
-                creatures: CopyDecodingConfiguration([Self.goblin.uid: Self.goblin], editions: [:]),
+                creatures: .init(
+                    creatures: CopyDecodingConfiguration([Self.goblin.uid: Self.goblin], editions: [:]),
+                ),
                 spells: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball], editions: [:]),
             ),
         )

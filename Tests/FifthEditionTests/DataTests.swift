@@ -155,10 +155,9 @@ struct DataTests {
     /// Decodes every bestiary, resolving copies.
     static func bestiaries() throws -> [URL: Bestiary] {
         let templates = try creatureTemplates().templates.map { ($0.uid, $0) }
-        return try decodeResolvingCopies(Bestiary.self, configuration: CopyDecodingConfiguration(
-            templates: Dictionary(templates, uniquingKeysWith: { first, _ in first }),
-            editions: editions,
-        ))
+        var configuration = Bestiary.emptyConfiguration(editions: editions)
+        configuration.creatures.templates = Dictionary(templates, uniquingKeysWith: { first, _ in first })
+        return try decodeResolvingCopies(Bestiary.self, configuration: configuration)
     }
 
     /// Decodes the legendary groups, resolving copies.
@@ -184,6 +183,18 @@ struct DataTests {
         // The kind of each collection is the key that the data has it under.
         #expect(Set(Container.collections.map(\.entity.rawValue)).subtracting(keys) == [])
 
+        // Fluff has the same keys whatever kind of content it is about.
+        for collection in Container.collections where collection.entity.isFluff {
+            for url in containers.keys {
+                let unknownKeys = try Self.unknownKeys(
+                    in: collection.entity.rawValue,
+                    at: url,
+                    for: Fluff<Creature>.CodingKeys.self,
+                )
+                #expect(unknownKeys == [], "\(url.lastPathComponent)")
+            }
+        }
+
         for collection in Container.collections {
             let contents = containers.values.flatMap { collection.content(of: $0) }
             #expect(!contents.isEmpty, "\(collection.entity)")
@@ -198,6 +209,21 @@ struct DataTests {
             if let content = published.first {
                 try checkEditionIsKept(by: content)
             }
+        }
+    }
+
+    /// Checks that all of the content that says it has fluff finds some.
+    /// - Parameters:
+    ///   - contents: Content of every data file.
+    ///   - fluff: Fluff of every data file, which may be about content that the content makes.
+    static func checkFluff(of contents: [some FluffProviding], in fluff: [Fluff<some FluffProviding>]) {
+        let identifiers = Set(fluff.map(\.identifier))
+        #expect(identifiers.count == fluff.count)
+
+        let describedContents = contents.filter { $0.hasFluff || $0.hasFluffImages }
+        #expect(!describedContents.isEmpty)
+        for content in describedContents {
+            #expect(!identifiers.isDisjoint(with: content.fluffIdentifiers), "\(content.uid)")
         }
     }
 
@@ -497,7 +523,7 @@ struct DataTests {
     @Test
     func `Resolve copies in every bestiary`() throws {
         let bestiaries = try Self.bestiaries()
-        #expect(bestiaries.count == Self.bestiaryPaths.count)
+        #expect(try bestiaries.count == Self.urls(of: Bestiary.self).count)
 
         // Creatures don't state an edition, so each has that of its source.
         for creature in bestiaries.values.flatMap(\.creatures) {
@@ -517,6 +543,8 @@ struct DataTests {
             #expect(bestiary.creatures.count == objects.count + versionCount, "\(url.lastPathComponent)")
             #expect(Set(bestiary.creatures.map(\.uid)).count == bestiary.creatures.count, "\(url.lastPathComponent)")
         }
+
+        Self.checkFluff(of: bestiaries.values.flatMap(\.creatures), in: bestiaries.values.flatMap(\.fluff))
     }
 
     @Test(arguments: DataTests.bestiaryPaths)

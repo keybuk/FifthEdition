@@ -148,7 +148,10 @@ private extension Homebrew {
             forKey: .adventureEntries,
             of: container.decodeIfPresent([Adventure].self, forKey: .adventures) ?? [],
         )
-        let creatures = try container.decodeCreatures(forKey: .creatures, configuration: configuration?.creatures)
+        let creatures = try container.decodeCreatures(
+            forKey: .creatures,
+            configuration: configuration?.creatures.creatures,
+        )
         self.creatures = creatures.creatures.inferringEditions(from: editions)
         unresolved.formUnion(creatures.unresolved)
         books = try container.decodeText(

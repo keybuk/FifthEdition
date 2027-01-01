@@ -57,6 +57,14 @@ struct ContentContainerTests {
     }
 
     @Test
+    func `Location of fluff with a file for each source is an index of its own`() {
+        #expect(Bestiary.collections.map(\.location) == [
+            .indexed(indexPath: "data/bestiary/index.json", basePath: "data/bestiary"),
+            .indexed(indexPath: "data/bestiary/fluff-index.json", basePath: "data/bestiary"),
+        ])
+    }
+
+    @Test
     func `Location of a container with one file is its path`() {
         #expect(Items.location == .shared(path: "data/items.json"))
     }

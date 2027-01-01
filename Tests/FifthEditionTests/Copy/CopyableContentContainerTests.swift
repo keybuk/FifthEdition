@@ -63,13 +63,15 @@ struct CopyableContentContainerTests {
     }
 
     @Test
-    func `Adding parents of a bestiary adds its creatures`() {
+    func `Adding parents of a bestiary keeps creatures and fluff apart`() {
         let goblin = Creature(name: "Goblin", source: "MM", passivePerception: .passive(9))
         let orc = Creature(name: "Orc", source: "MM", passivePerception: .passive(10))
+        let fluff = Fluff<Creature>(name: "Goblin", source: "MM")
 
         var configuration = Bestiary.emptyConfiguration(editions: [:])
-        Bestiary([goblin, orc]).addParents(to: &configuration)
-        #expect(configuration.parents == [goblin.uid: goblin, orc.uid: orc])
+        Bestiary([goblin, orc], fluff: [fluff]).addParents(to: &configuration)
+        #expect(configuration.creatures.parents == [goblin.uid: goblin, orc.uid: orc])
+        #expect(configuration.fluff.parents == [fluff.identifier: fluff])
     }
 
     @Test
@@ -144,6 +146,6 @@ struct CopyableContentContainerTests {
 
         var configuration = Bestiary.emptyConfiguration(editions: [:])
         Bestiary.addParents([cult], of: .creature, to: &configuration)
-        #expect(configuration.parents.isEmpty)
+        #expect(configuration.creatures.parents.isEmpty)
     }
 }
