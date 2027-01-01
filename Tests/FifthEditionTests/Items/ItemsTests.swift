@@ -10,7 +10,7 @@ import Testing
 
 struct ItemsCodableTests {
     @Test
-    func `Items and groups`() throws {
+    func `Items, groups and fluff`() throws {
         try testCodable(
             json: """
             {
@@ -25,10 +25,23 @@ struct ItemsCodableTests {
                         "name": "Ropes",
                         "source": "PHB"
                     }
+                ],
+                "itemFluff": [
+                    {
+                        "name": "Rope",
+                        "source": "PHB",
+                        "entries": [
+                            "Never leave home without it."
+                        ]
+                    }
                 ]
             }
             """,
-            value: Items(items: [Item(name: "Rope", source: "PHB")], groups: [Item(name: "Ropes", source: "PHB")]),
+            value: Items(
+                items: [Item(name: "Rope", source: "PHB")],
+                groups: [Item(name: "Ropes", source: "PHB")],
+                fluff: [Fluff(name: "Rope", source: "PHB", entries: ["Never leave home without it."])],
+            ),
         )
     }
 }

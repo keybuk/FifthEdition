@@ -182,7 +182,7 @@ These containers have copies:
 | ``Deities`` | ``CopyDecodingConfiguration`` of ``Deity`` |
 | ``Feats`` | ``CopyDecodingConfiguration`` of ``Feat`` |
 | ``Homebrew`` | ``Homebrew/DecodingConfiguration``, for each kind of content that may be a copy |
-| ``Items`` | ``Items/DecodingConfiguration``, for items and groups of items |
+| ``Items`` | ``Items/DecodingConfiguration``, for items, groups of items, and the fluff of both |
 | ``LegendaryGroups`` | ``CopyDecodingConfiguration`` of ``LegendaryGroup`` |
 | ``MagicVariants`` | ``CopyDecodingConfiguration`` of ``MagicVariant`` |
 | ``Psionics`` | ``CopyDecodingConfiguration`` of ``Psionic`` |

@@ -10,7 +10,8 @@ import MemberwiseInit
 /// Items, such as weapons, potions and wagons.
 ///
 /// Each item is parsed as an ``Item`` and available through the ``items`` property. Groups of items are in the
-/// ``groups`` property.
+/// ``groups`` property. The lore and images of both, and of mundane items and magic variants, are in the ``fluff``
+/// property.
 ///
 /// ## Parsing
 /// The collection of items in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
@@ -31,11 +32,13 @@ import MemberwiseInit
 /// }
 /// ```
 ///
+/// The fluff is in another file, at ``fluffLocation``, which also decodes to this container.
+///
 /// ## Copies
-/// An item may be a ``Copy`` of another, its parent. Decoding with a ``DecodingConfiguration`` resolves every copy, or
-/// throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. No copy in the
-/// 5etools data has a parent in another file, so an empty configuration is enough. See <doc:Parsing#Resolving-Copies>
-/// for more.
+/// An item may be a ``Copy`` of another, its parent, and so may fluff. Decoding with a ``DecodingConfiguration``
+/// resolves every copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its
+/// parent. No copy in the 5etools data has a parent in another file, so an empty configuration is enough. See
+/// <doc:Parsing#Resolving-Copies> for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Items: Encodable, Equatable, Hashable, Sendable {
     /// Collection of items.
@@ -43,6 +46,9 @@ public struct Items: Encodable, Equatable, Hashable, Sendable {
 
     /// Collection of groups of items, such as the kinds of ioun stone.
     public var groups: [Item] = []
+
+    /// Lore about items, and images of them.
+    public var fluff: [Fluff<Item>] = []
 
     /// Metadata.
     public var meta: Meta?
@@ -53,7 +59,11 @@ extension Items: ContentContainer {
     public static let collections: [ContentCollection<Self>] = [
         .init(\.items),
         .init(\.groups, entity: .itemGroup),
+        .init(\.fluff, location: fluffLocation),
     ]
+
+    /// Where the data file of the ``fluff`` is found.
+    public static let fluffLocation: ContentLocation = .shared(path: "data/fluff-items.json")
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/items.json")
@@ -84,6 +94,7 @@ extension Items: CopyableContentContainer {
         switch entity {
         case .item: configuration.items.addParents(contents)
         case .itemGroup: configuration.groups.addParents(contents)
+        case .itemFluff: configuration.fluff.addParents(contents)
         default: break
         }
     }

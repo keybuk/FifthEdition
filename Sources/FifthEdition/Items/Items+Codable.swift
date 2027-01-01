@@ -11,6 +11,7 @@ extension Items {
     enum CodingKeys: String, CodingKey {
         case items = "item"
         case groups = "itemGroup"
+        case fluff = "itemFluff"
         case meta = "_meta"
     }
 }
@@ -38,6 +39,12 @@ extension Items: DecodableWithConfiguration {
             forKey: .groups,
             entity: .itemGroup,
             configuration: configuration.groups,
+            unresolved: &unresolved,
+        )
+        fluff = try container.decodeCopies(
+            Fluff<Item>.self,
+            forKey: .fluff,
+            configuration: configuration.fluff,
             unresolved: &unresolved,
         )
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)

@@ -31,7 +31,11 @@ struct ContentContainerTests {
             items: [Item(name: "Bag of Holding", source: "XDMG")],
             groups: [Item(name: "Spell Scroll", source: "XDMG")],
         )
-        #expect(Self.names(in: items) == [.item: ["Bag of Holding"], .itemGroup: ["Spell Scroll"]])
+        #expect(Self.names(in: items) == [
+            .item: ["Bag of Holding"],
+            .itemFluff: [],
+            .itemGroup: ["Spell Scroll"],
+        ])
     }
 
     @Test
