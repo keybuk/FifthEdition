@@ -127,6 +127,9 @@ struct DataTests {
         Taxonomy.self,
     ]
 
+    /// Kinds of content that the schema has, but the data has none of.
+    static let unusedEntities: Set<Entity> = [.diseaseFluff, .statusFluff]
+
     /// Creature keys present in the data that ``Creature`` is known not to handle yet.
     ///
     /// Remove a key from here when implementing it.
@@ -181,7 +184,8 @@ struct DataTests {
         }
 
         // The kind of each collection is the key that the data has it under.
-        #expect(Set(Container.collections.map(\.entity.rawValue)).subtracting(keys) == [])
+        let missingEntities = Container.collections.map(\.entity).filter { !keys.contains($0.rawValue) }
+        #expect(Set(missingEntities) == unusedEntities.intersection(Container.collections.map(\.entity)))
 
         // Fluff has the same keys whatever kind of content it is about.
         for collection in Container.collections where collection.entity.isFluff {
@@ -195,7 +199,7 @@ struct DataTests {
             }
         }
 
-        for collection in Container.collections {
+        for collection in Container.collections where !unusedEntities.contains(collection.entity) {
             let contents = containers.values.flatMap { collection.content(of: $0) }
             #expect(!contents.isEmpty, "\(collection.entity)")
 
@@ -898,6 +902,14 @@ struct DataTests {
         #expect(!conditionsAndDiseases.conditions.isEmpty)
         #expect(!conditionsAndDiseases.diseases.isEmpty)
         #expect(!conditionsAndDiseases.statuses.isEmpty)
+    }
+
+    @Test
+    func `Every condition that has fluff finds it`() throws {
+        let containers = try Self.urls(of: ConditionsAndDiseases.self).map {
+            try Self.decode(ConditionsAndDiseases.self, at: $0)
+        }
+        Self.checkFluff(of: containers.flatMap(\.conditions), in: containers.flatMap(\.conditionFluff))
     }
 
     @Test

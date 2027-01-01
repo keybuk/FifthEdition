@@ -11,7 +11,8 @@ import MemberwiseInit
 ///
 /// Rules for conditions are parsed as ``Condition/Rules`` and available through the ``conditions`` property, rules
 /// for diseases as ``Disease/Rules`` through the ``diseases`` property, and rules for statuses as ``Status/Rules``
-/// through the ``statuses`` property.
+/// through the ``statuses`` property. The lore and images of each are in the ``conditionFluff``, ``diseaseFluff`` and
+/// ``statusFluff`` properties.
 ///
 /// ## Parsing
 /// The collection of rules for conditions, diseases, and statuses in the 5etools data can be obtained by parsing the
@@ -27,16 +28,31 @@ import MemberwiseInit
 ///     // ...
 /// }
 /// ```
+///
+/// The fluff is in another file, at ``fluffLocation``, which also decodes to this container. Some of it may be a
+/// ``Copy`` of other fluff in the same file.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct ConditionsAndDiseases: Encodable, Equatable, Hashable, Sendable {
     /// Collection of rules for conditions.
-    public var conditions: [Condition.Rules]
+    public var conditions: [Condition.Rules] = []
 
     /// Collection of rules for diseases.
-    public var diseases: [Disease.Rules]
+    public var diseases: [Disease.Rules] = []
 
     /// Collection of rules for statuses.
-    public var statuses: [Status.Rules]
+    public var statuses: [Status.Rules] = []
+
+    /// Lore about conditions, and images of them.
+    public var conditionFluff: [Fluff<Condition.Rules>] = []
+
+    /// Lore about diseases, and images of them.
+    public var diseaseFluff: [Fluff<Disease.Rules>] = []
+
+    /// Lore about statuses, and images of them.
+    public var statusFluff: [Fluff<Status.Rules>] = []
+
+    /// Metadata.
+    public var meta: Meta?
 }
 
 extension ConditionsAndDiseases: PublishedContentContainer {
@@ -45,7 +61,13 @@ extension ConditionsAndDiseases: PublishedContentContainer {
         .init(\.conditions),
         .init(\.diseases),
         .init(\.statuses),
+        .init(\.conditionFluff, location: fluffLocation),
+        .init(\.diseaseFluff, location: fluffLocation),
+        .init(\.statusFluff, location: fluffLocation),
     ]
+
+    /// Where the data file of the ``conditionFluff``, ``diseaseFluff`` and ``statusFluff`` is found.
+    public static let fluffLocation: ContentLocation = .shared(path: "data/fluff-conditionsdiseases.json")
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/conditionsdiseases.json")
