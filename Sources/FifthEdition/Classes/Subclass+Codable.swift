@@ -37,7 +37,6 @@ extension Subclass: Codable {
         case versions = "_versions"
         case hasFluff
         case hasFluffImages
-        // TODO: fluff.
         case srd
         case srd52
         case basicRules

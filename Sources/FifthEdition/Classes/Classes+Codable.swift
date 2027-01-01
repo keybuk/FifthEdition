@@ -67,6 +67,13 @@ extension Classes: DecodableWithConfiguration {
             configuration: configuration.subclassFluff,
             unresolved: &unresolved,
         )
+        try container.decodeInlineFluff(
+            forKey: .subclasses,
+            contents: &subclasses,
+            fluff: &subclassFluff,
+            configuration: configuration.subclassFluff,
+            unresolved: &unresolved,
+        )
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
         if unresolved != UnresolvedCopiesError() {
             throw unresolved
