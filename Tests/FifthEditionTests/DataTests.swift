@@ -1420,6 +1420,12 @@ struct DataTests {
     }
 
     @Test
+    func `Every character option that has fluff finds it`() throws {
+        let containers = try Self.urls(of: CharacterOptions.self).map { try Self.decode(CharacterOptions.self, at: $0) }
+        Self.checkFluff(of: containers.flatMap(\.characterOptions), in: containers.flatMap(\.fluff))
+    }
+
+    @Test
     func `Character option keys are all known`() throws {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(

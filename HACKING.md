@@ -34,6 +34,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/entry.json`: 1.12.3
  * `schema-template/feats.json`: 1.7.15
  * `schema-template/fluff-backgrounds.json`: 1.3.0
+ * `schema-template/fluff-charcreationoptions.json`: 1.1.0
  * `schema-template/fluff-feats.json`: 1.0.0
  * `schema-template/fluff-items.json`: 1.2.0
  * `schema-template/fluff-optionalfeatures.json`: 1.0.0

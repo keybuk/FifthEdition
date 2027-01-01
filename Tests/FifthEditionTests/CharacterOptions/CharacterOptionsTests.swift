@@ -10,7 +10,7 @@ import Testing
 
 struct CharacterOptionsCodableTests {
     @Test
-    func `Character options with options`() throws {
+    func `Character options with options and fluff`() throws {
         try testCodable(
             json: """
             {
@@ -25,17 +25,29 @@ struct CharacterOptionsCodableTests {
                             "I am not who I seem."
                         ]
                     }
+                ],
+                "charoptionFluff": [
+                    {
+                        "name": "Echo Knight",
+                        "source": "IDRotF",
+                        "entries": [
+                            "Nor am I, said the echo."
+                        ]
+                    }
                 ]
             }
             """,
-            value: [
-                CharacterOption(
-                    name: "Echo Knight",
-                    source: "IDRotF",
-                    types: [.characterSecret],
-                    entries: ["I am not who I seem."],
-                ),
-            ] as CharacterOptions,
+            value: CharacterOptions(
+                [
+                    CharacterOption(
+                        name: "Echo Knight",
+                        source: "IDRotF",
+                        types: [.characterSecret],
+                        entries: ["I am not who I seem."],
+                    ),
+                ],
+                fluff: [Fluff(name: "Echo Knight", source: "IDRotF", entries: ["Nor am I, said the echo."])],
+            ),
         )
     }
 }
