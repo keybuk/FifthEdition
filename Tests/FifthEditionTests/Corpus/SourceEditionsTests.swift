@@ -54,4 +54,12 @@ struct SourceEditionsTests {
         let editions = ["MM": Edition.legacy]
         #expect(SourceEditions(editions) == ["MM": .legacy])
     }
+
+    @Test
+    func `Default edition is that of any source without its own`() {
+        var editions = SourceEditions(default: .legacy)
+        editions["XMM"] = .modern
+        #expect(editions["GreatDale"] == .legacy)
+        #expect(editions["XMM"] == .modern)
+    }
 }

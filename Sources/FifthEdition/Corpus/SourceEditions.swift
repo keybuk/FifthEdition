@@ -17,6 +17,9 @@
 /// editions["HB"]   // nil
 /// ```
 public struct SourceEditions: Equatable, Hashable, Sendable {
+    /// Edition of any source that isn't in ``editions``, or `nil` when theirs isn't known.
+    private var defaultEdition: Edition?
+
     /// Editions by source identifier.
     private var editions: [String: Edition]
 
@@ -36,10 +39,17 @@ public struct SourceEditions: Equatable, Hashable, Sendable {
         editions = adventures.adventures.reduce(into: editions) { $0[$1.source] = $1.edition }
     }
 
+    /// Creates a collection in which every source is for the same edition.
+    /// - Parameter defaultEdition: Edition of every source.
+    init(default defaultEdition: Edition) {
+        self.defaultEdition = defaultEdition
+        editions = [:]
+    }
+
     /// Edition of the rules that a source is for, or `nil` when it isn't known.
     /// - Parameter source: Source identifier.
     public subscript(source: String) -> Edition? {
-        get { editions[source] }
+        get { editions[source] ?? defaultEdition }
         set { editions[source] = newValue }
     }
 }

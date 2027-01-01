@@ -70,7 +70,7 @@ func load<Container: PublishedContentContainer>(_: Container.Type) throws -> [Co
 let vehicles = try load(Vehicles.self)
 ```
 
-``Homebrew`` says which edition its own sources are for, so doesn't need these.
+``Homebrew`` says which edition its content is for, so doesn't need these.
 
 ### Reading the Content
 

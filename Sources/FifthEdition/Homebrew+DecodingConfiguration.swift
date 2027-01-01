@@ -10,7 +10,7 @@ import MemberwiseInit
 public extension Homebrew {
     /// Content from other files that may be copied, for decoding ``Homebrew``.
     ///
-    /// Homebrew says which edition its own sources are for, so the configurations don't need the edition of any.
+    /// Homebrew says which edition its content is for, so the configurations don't need the edition of any source.
     @MemberwiseInit(.public)
     struct DecodingConfiguration: Equatable, Hashable, Sendable {
         /// Creatures that may be copied, and templates that copies may apply, by their identifiers.
