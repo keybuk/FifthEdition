@@ -67,7 +67,7 @@ struct BackgroundCopyingTests {
             try JSONDecoder().decode(
                 Backgrounds.self,
                 from: data,
-                configuration: CopyDecodingConfiguration(editions: [:]),
+                configuration: Backgrounds.emptyConfiguration(editions: [:]),
             )
         }
 
@@ -75,7 +75,9 @@ struct BackgroundCopyingTests {
         let backgrounds = try JSONDecoder().decode(
             Backgrounds.self,
             from: data,
-            configuration: CopyDecodingConfiguration([parent.uid: parent], editions: [:]),
+            configuration: Backgrounds.DecodingConfiguration(
+                backgrounds: CopyDecodingConfiguration([parent.uid: parent], editions: [:]),
+            ),
         )
         #expect(backgrounds.backgrounds.first?.entries == parent.entries)
         #expect(backgrounds.backgrounds.first?.copyOf == parent.uid)

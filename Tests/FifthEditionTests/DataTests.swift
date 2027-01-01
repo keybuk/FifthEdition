@@ -462,12 +462,14 @@ struct DataTests {
     func `Decode backgrounds`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Backgrounds.location.path)
-        let backgrounds = try JSONDecoder().decode(
-            Backgrounds.self,
-            from: Data(contentsOf: url),
-            configuration: CopyDecodingConfiguration(editions: Self.editions),
-        )
+        let backgrounds = try Self.decode(Backgrounds.self, at: url)
         #expect(!backgrounds.backgrounds.isEmpty)
+    }
+
+    @Test
+    func `Every background that has fluff finds it`() throws {
+        let containers = try Self.decodeResolvingCopies(Backgrounds.self)
+        Self.checkFluff(of: containers.values.flatMap(\.backgrounds), in: containers.values.flatMap(\.fluff))
     }
 
     @Test

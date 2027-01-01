@@ -33,6 +33,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/encounters.json`: 1.3.4
  * `schema-template/entry.json`: 1.12.3
  * `schema-template/feats.json`: 1.7.15
+ * `schema-template/fluff-backgrounds.json`: 1.3.0
  * `schema-template/fluff-items.json`: 1.2.0
  * `schema-template/fluff-races.json`: 2.4.0
  * `schema-template/homebrew.json`: 1.12.0
