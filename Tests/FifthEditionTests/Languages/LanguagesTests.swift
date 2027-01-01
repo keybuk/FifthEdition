@@ -80,6 +80,37 @@ struct LanguagesCodableTests {
     }
 
     @Test
+    func `Languages with fluff`() throws {
+        try testCodable(
+            json: """
+            {
+                "language": [
+                    {
+                        "name": "Draconic",
+                        "source": "PHB"
+                    }
+                ],
+                "languageFluff": [
+                    {
+                        "name": "Draconic",
+                        "source": "PHB",
+                        "entries": [
+                            "It sounds harsh, but the dragons don't mind."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Languages(
+                [Language.Rules(name: "Draconic", source: "PHB")],
+                fluff: [
+                    Fluff(name: "Draconic", source: "PHB", entries: ["It sounds harsh, but the dragons don't mind."]),
+                ],
+            ),
+        )
+    }
+
+    @Test
     func `Languages with meta block`() throws {
         try testCodable(
             json: """

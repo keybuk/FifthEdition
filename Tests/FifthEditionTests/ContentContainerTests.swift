@@ -22,7 +22,7 @@ struct ContentContainerTests {
             [.init(name: "Dwarvish", source: "XPHB", script: Script("Dwarvish"))],
             scripts: [.init(name: "Dwarvish", source: "PHB", fonts: [])],
         )
-        #expect(Self.names(in: languages) == [.language: ["Dwarvish"], .script: ["Dwarvish"]])
+        #expect(Self.names(in: languages) == [.language: ["Dwarvish"], .languageFluff: [], .script: ["Dwarvish"]])
     }
 
     @Test

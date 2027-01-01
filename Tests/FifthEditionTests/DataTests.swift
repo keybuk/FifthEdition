@@ -1265,6 +1265,12 @@ struct DataTests {
     }
 
     @Test
+    func `Every language that has fluff finds it`() throws {
+        let containers = try Self.urls(of: Languages.self).map { try Self.decode(Languages.self, at: $0) }
+        Self.checkFluff(of: containers.flatMap(\.languages), in: containers.flatMap(\.fluff))
+    }
+
+    @Test
     func `Language rules and script keys are all known`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Languages.location.path)
