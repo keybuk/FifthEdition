@@ -41,7 +41,8 @@ import MemberwiseInit
 /// ```
 ///
 /// The fluff of each class is in another file, which also decodes to this container. The index of those is at
-/// ``fluffLocation``.
+/// ``fluffLocation``. A subclass may use the fluff of another, usually that of the legacy edition. Decoding it then
+/// needs that fluff in the configuration, and gives the subclass fluff of its own in ``subclassFluff``.
 ///
 /// ## Copies
 /// A class, subclass, feature of either, or fluff may be a ``Copy`` of another, its parent, which is often in another

@@ -620,6 +620,10 @@ struct DataTests {
         Self.checkFluff(of: classes, in: containers.values.flatMap(\.classFluff))
         Self.checkFluff(of: subclasses, in: containers.values.flatMap(\.subclassFluff))
 
+        // Many modern subclasses use the fluff of the legacy ones.
+        #expect(subclasses
+            .contains { $0.name == "College of Swords" && $0.characterClass.source == "XPHB" && $0.hasFluffImages })
+
         // Every class and subclass gives features that exist, and every subclass is of a class that does.
         for characterClass in classes {
             #expect(
@@ -641,7 +645,7 @@ struct DataTests {
         #expect(try Self.unknownKeys(in: "classFeature", at: url, for: ClassFeature.CodingKeys.self) == [])
         #expect(try Self.unknownKeys(in: "subclassFeature", at: url, for: SubclassFeature.CodingKeys.self) == [])
 
-        // Some subclasses hold their own fluff, which isn't handled yet.
+        // Some subclasses hold their own fluff, which the container decodes.
         #expect(try Self.unknownKeys(in: "subclass", at: url, for: Subclass.CodingKeys.self)
             .subtracting(["fluff"]) == [])
     }

@@ -202,6 +202,60 @@ struct ClassesCodableTests {
     }
 
     @Test
+    func `Subclass that uses the fluff of another has fluff of its own`() throws {
+        let json = #"""
+        {
+            "subclass": [
+                {
+                    "name": "Path of the Berserker",
+                    "shortName": "Berserker",
+                    "source": "XPHB",
+                    "className": "Barbarian",
+                    "classSource": "XPHB",
+                    "fluff": {
+                        "_subclassFluff": {
+                            "name": "Path of the Berserker",
+                            "shortName": "Berserker",
+                            "source": "PHB",
+                            "className": "Barbarian",
+                            "classSource": "PHB"
+                        }
+                    }
+                }
+            ]
+        }
+        """#
+        let data = Data(json.utf8)
+        #expect(throws: UnresolvedCopiesError([.subclassFluff: ["Berserker|PHB"]])) {
+            try JSONDecoder().decode(Classes.self, from: data, configuration: Classes.emptyConfiguration(editions: [:]))
+        }
+
+        var configuration = Classes.emptyConfiguration(editions: [:])
+        Classes(subclassFluff: [
+            Fluff(
+                name: "Path of the Berserker",
+                shortName: "Berserker",
+                source: "PHB",
+                parent: "Barbarian|PHB",
+                entries: ["Berserkers are angrier."],
+            ),
+        ]).addParents(to: &configuration)
+        let classes = try JSONDecoder().decode(Classes.self, from: data, configuration: configuration)
+        #expect(classes.subclasses.map(\.hasFluff) == [true])
+        #expect(classes.subclasses.map(\.hasFluffImages) == [false])
+        #expect(classes.subclassFluff == [
+            Fluff(
+                name: "Path of the Berserker",
+                shortName: "Berserker",
+                source: "XPHB",
+                copyOf: "Berserker|Barbarian|PHB|PHB",
+                parent: "Barbarian|XPHB",
+                entries: ["Berserkers are angrier."],
+            ),
+        ])
+    }
+
+    @Test
     func `Copy of a class feature starts from the feature of its level`() throws {
         let json = #"""
         {
