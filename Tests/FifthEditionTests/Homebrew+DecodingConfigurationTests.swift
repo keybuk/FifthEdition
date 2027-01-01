@@ -88,7 +88,7 @@ struct HomebrewDecodingConfigurationTests {
                 creatures: .init(
                     creatures: CopyDecodingConfiguration([Self.goblin.uid: Self.goblin], editions: [:]),
                 ),
-                spells: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball], editions: [:]),
+                spells: .init(spells: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball], editions: [:])),
             ),
         )
         #expect(homebrew.creatures.map(\.name) == ["Bigger Goblin", "Biggest Goblin"])

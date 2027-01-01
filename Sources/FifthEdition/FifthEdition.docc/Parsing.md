@@ -188,7 +188,7 @@ These containers have copies:
 | ``Psionics`` | ``CopyDecodingConfiguration`` of ``Psionic`` |
 | ``Recipes`` | ``CopyDecodingConfiguration`` of ``Recipe`` |
 | ``Rewards`` | ``CopyDecodingConfiguration`` of ``Reward`` |
-| ``Spells`` | ``CopyDecodingConfiguration`` of ``Spell`` |
+| ``Spells`` | ``Spells/DecodingConfiguration``, for spells and their fluff |
 | ``Taxonomy`` | ``Taxonomy/DecodingConfiguration``, for species and subspecies |
 
 Every one but ``Homebrew`` conforms to ``CopyableContentContainer``, so that the same code can resolve the copies in any

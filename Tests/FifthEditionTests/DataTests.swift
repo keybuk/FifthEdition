@@ -1422,6 +1422,12 @@ struct DataTests {
     }
 
     @Test
+    func `Every spell that has fluff finds it`() throws {
+        let containers = try Self.decodeResolvingCopies(Spells.self)
+        Self.checkFluff(of: containers.values.flatMap(\.spells), in: containers.values.flatMap(\.fluff))
+    }
+
+    @Test
     func `Decode spell sources`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: SpellSources.location.path)

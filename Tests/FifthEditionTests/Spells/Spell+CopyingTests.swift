@@ -85,13 +85,15 @@ struct SpellCopyingTests {
         let json = #"{"spell": [{"name": "Boom", "source": "HB", "_copy": {"name": "Fireball", "source": "PHB"}}]}"#
         let data = Data(json.utf8)
         #expect(throws: UnresolvedCopiesError([.spell: ["Fireball|PHB"]])) {
-            try JSONDecoder().decode(Spells.self, from: data, configuration: CopyDecodingConfiguration(editions: [:]))
+            try JSONDecoder().decode(Spells.self, from: data, configuration: Spells.emptyConfiguration(editions: [:]))
         }
 
         let spells = try JSONDecoder().decode(
             Spells.self,
             from: data,
-            configuration: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball], editions: [:]),
+            configuration: Spells.DecodingConfiguration(
+                spells: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball], editions: [:]),
+            ),
         )
         #expect(spells.spells.first?.level == 3)
         #expect(spells.spells.first?.entries == Self.fireball.entries)

@@ -185,7 +185,7 @@ private extension Homebrew {
         spells = try container.decodeCopies(
             Spell.self,
             forKey: .spells,
-            configuration: configuration?.spells,
+            configuration: configuration?.spells.spells,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         actions = try container.decodeContentsIfPresent(Action.Rules.self, forKey: .actions, editions: editions)
