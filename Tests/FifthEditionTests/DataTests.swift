@@ -917,6 +917,19 @@ struct DataTests {
     }
 
     @Test
+    func `Every item that has fluff finds it`() throws {
+        let containers = try Self.decodeResolvingCopies(Items.self)
+        let fluff = containers.values.flatMap(\.fluff)
+        Self.checkFluff(of: containers.values.flatMap { $0.items + $0.groups }, in: fluff)
+
+        let baseItems = try Self.urls(of: BaseItems.self).map { try Self.decode(BaseItems.self, at: $0) }
+        Self.checkFluff(of: baseItems.flatMap(\.items), in: fluff)
+
+        let magicVariants = try Self.decodeResolvingCopies(MagicVariants.self)
+        Self.checkFluff(of: magicVariants.values.flatMap(\.variants), in: fluff)
+    }
+
+    @Test
     func `Shared item text is all known`() throws {
         let directory = try #require(Self.directory)
         let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.location.path))

@@ -8,7 +8,7 @@
 import MemberwiseInit
 
 public extension Items {
-    /// Items from other files that may be copied, for decoding ``Items``.
+    /// Items, and fluff about them, from other files that may be copied, for decoding ``Items``.
     @MemberwiseInit(.public)
     struct DecodingConfiguration: Equatable, Hashable, Sendable {
         /// Items that may be copied, by their identifiers.
@@ -16,6 +16,11 @@ public extension Items {
 
         /// Groups of items that may be copied, by their identifiers.
         public var groups: CopyDecodingConfiguration<Item>
+
+        /// Fluff that may be copied, by its identifiers.
+        ///
+        /// Fluff has no edition, so this doesn't need the edition of any source.
+        public var fluff: CopyDecodingConfiguration<Fluff<Item>> = .init(editions: [:])
     }
 }
 
