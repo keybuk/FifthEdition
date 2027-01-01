@@ -31,7 +31,7 @@ struct ParseTool: ParsableCommand {
             throw ValidationError("\(dataDirectory.path(percentEncoded: false)) does not exist")
         }
 
-        let bestiaryURL = dataDirectory.appending(path: Bestiary.jsonIndexPath)
+        let bestiaryURL = dataDirectory.appending(path: Bestiary.location.path)
         guard FileManager.default.fileExists(atPath: bestiaryURL.path(percentEncoded: false)) else {
             throw ValidationError("\(dataDirectory.path(percentEncoded: false)) is not 5etools source")
         }
@@ -76,7 +76,7 @@ struct ParseTool: ParsableCommand {
         var books: Books = []
 
         do {
-            let adventuresURL = dataDirectory.appending(path: Adventures.jsonPath)
+            let adventuresURL = dataDirectory.appending(path: Adventures.location.path)
             let adventuresData = try Data(contentsOf: adventuresURL)
             adventures = try decoder.decode(Adventures.self, from: adventuresData)
 
@@ -84,12 +84,12 @@ struct ParseTool: ParsableCommand {
                 checkAdventure(adventure)
             }
         } catch {
-            fputs("\(Adventures.jsonPath): \(error)\n", stderr)
+            fputs("\(Adventures.location.path): \(error)\n", stderr)
             failures += 1
         }
 
         do {
-            let booksURL = dataDirectory.appending(path: Books.jsonPath)
+            let booksURL = dataDirectory.appending(path: Books.location.path)
             let booksData = try Data(contentsOf: booksURL)
             books = try decoder.decode(Books.self, from: booksData)
 
@@ -97,17 +97,17 @@ struct ParseTool: ParsableCommand {
                 checkBook(book)
             }
         } catch {
-            fputs("\(Books.jsonPath): \(error)\n", stderr)
+            fputs("\(Books.location.path): \(error)\n", stderr)
             failures += 1
         }
 
         do {
-            let bestiaryIndexURL = dataDirectory.appending(path: Bestiary.jsonIndexPath)
+            let bestiaryIndexURL = dataDirectory.appending(path: Bestiary.location.path)
             let bestiaryIndexData = try Data(contentsOf: bestiaryIndexURL)
             let bestiaryIndex = try decoder.decode(Index.self, from: bestiaryIndexData)
 
             let editions = SourceEditions(books: books, adventures: adventures)
-            let templatesData = try Data(contentsOf: dataDirectory.appending(path: CreatureTemplates.jsonPath))
+            let templatesData = try Data(contentsOf: dataDirectory.appending(path: CreatureTemplates.location.path))
             let templates = try decoder.decode(CreatureTemplates.self, from: templatesData, configuration: editions)
             var configuration = CopyDecodingConfiguration<Creature>(
                 templates: templates.templates.reduce(into: [:]) { $0[$1.uid] = $1 },
@@ -154,7 +154,7 @@ struct ParseTool: ParsableCommand {
                 pending = unresolved.map { (key: $0.source, value: $0.path) }
             }
         } catch {
-            fputs("\(Bestiary.jsonIndexPath) \(error)\n", stderr)
+            fputs("\(Bestiary.location.path) \(error)\n", stderr)
             failures += 1
         }
 

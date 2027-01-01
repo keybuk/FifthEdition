@@ -38,9 +38,6 @@ import MemberwiseInit
 /// for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Items: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/items.json"
-
     /// Collection of items.
     public var items: [Item] = []
 
@@ -59,7 +56,7 @@ extension Items: ContentContainer {
     ]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/items.json")
 }
 
 extension Items: CopyableContentContainer {

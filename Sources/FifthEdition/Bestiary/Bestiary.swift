@@ -82,12 +82,6 @@ import MemberwiseInit
 /// See <doc:Parsing#Resolving-Copies> for how to load every bestiary.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Bestiary: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the directory within the 5etools source archive containing the per-source data files.
-    public static let jsonBasePath: String = "data/bestiary"
-
-    /// Relative path of the index data file within the 5etools source archive.
-    public static let jsonIndexPath: String = "\(jsonBasePath)/index.json"
-
     /// Collection of creatures.
     @Init(label: "_")
     public var creatures: [Creature]
@@ -108,7 +102,10 @@ extension Bestiary: ContentContainer {
     public static let collections: [ContentCollection<Self>] = [.init(\.creatures)]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .indexed(indexPath: jsonIndexPath, basePath: jsonBasePath)
+    public static let location: ContentLocation = .indexed(
+        indexPath: "data/bestiary/index.json",
+        basePath: "data/bestiary",
+    )
 }
 
 extension Bestiary: CopyableContentContainer {

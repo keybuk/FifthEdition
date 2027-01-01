@@ -42,9 +42,6 @@ import MemberwiseInit
 /// that it is a version of. The versions of a subspecies are complete species too, which come after all of the others.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Taxonomy: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/races.json"
-
     /// Collection of species.
     public var species: [Species] = []
 
@@ -63,7 +60,7 @@ extension Taxonomy: ContentContainer {
     ]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/races.json")
 }
 
 extension Taxonomy: CopyableContentContainer {

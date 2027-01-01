@@ -48,12 +48,6 @@ import MemberwiseInit
 /// ``SpellSources``.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Spells: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the directory within the 5etools source archive containing the per-source data files.
-    public static let jsonBasePath: String = "data/spells"
-
-    /// Relative path of the index data file within the 5etools source archive.
-    public static let jsonIndexPath: String = "\(jsonBasePath)/index.json"
-
     /// Collection of spells.
     @Init(label: "_")
     public var spells: [Spell]
@@ -74,7 +68,7 @@ extension Spells: ContentContainer {
     public static let collections: [ContentCollection<Self>] = [.init(\.spells)]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .indexed(indexPath: jsonIndexPath, basePath: jsonBasePath)
+    public static let location: ContentLocation = .indexed(indexPath: "data/spells/index.json", basePath: "data/spells")
 }
 
 extension Spells: CopyableContentContainer {

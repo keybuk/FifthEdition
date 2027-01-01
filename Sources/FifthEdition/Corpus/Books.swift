@@ -36,9 +36,6 @@ import MemberwiseInit
 /// ```
 @MemberwiseInit(.public)
 public struct Books: Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/books.json"
-
     /// Collection of source books.
     @Init(label: "_")
     public var books: [Book] = []
@@ -56,7 +53,7 @@ extension Books: ContentContainer {
     public static let collections: [ContentCollection<Self>] = [.init(\.books)]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/books.json")
 }
 
 extension Books: PublishedCorpusContainer {

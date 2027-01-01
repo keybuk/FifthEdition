@@ -27,9 +27,6 @@ import MemberwiseInit
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Rules: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/variantrules.json"
-
     /// Collection of rules.
     @Init(label: "_")
     public var rules: [Rule]
@@ -50,5 +47,5 @@ extension Rules: PublishedContentContainer {
     public static let collections: [ContentCollection<Self>] = [.init(\.rules)]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/variantrules.json")
 }

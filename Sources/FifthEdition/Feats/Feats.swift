@@ -41,9 +41,6 @@ import MemberwiseInit
 /// that it is a version of.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Feats: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/feats.json"
-
     /// Collection of feats.
     @Init(label: "_")
     public var feats: [Feat]
@@ -64,7 +61,7 @@ extension Feats: ContentContainer {
     public static let collections: [ContentCollection<Self>] = [.init(\.feats)]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/feats.json")
 }
 
 extension Feats: CopyableContentContainer {

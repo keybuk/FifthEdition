@@ -39,3 +39,13 @@ public enum ContentLocation: Equatable, Hashable, Sendable {
     ///   - path: Path of the data file.
     case shared(path: String)
 }
+
+public extension ContentLocation {
+    /// Path of the first file to read: the index when there is one, otherwise the data file.
+    var path: String {
+        switch self {
+        case let .indexed(indexPath, _): indexPath
+        case let .shared(path): path
+        }
+    }
+}

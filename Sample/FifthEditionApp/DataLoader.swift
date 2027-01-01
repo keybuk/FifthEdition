@@ -60,8 +60,8 @@ struct DataLoader {
             BaseItems.self,
             at: paths(at: BaseItems.location)[0],
             configuration: SourceEditions(
-                books: decode(Books.self, at: Books.jsonPath),
-                adventures: decode(Adventures.self, at: Adventures.jsonPath),
+                books: decode(Books.self, at: Books.location.path),
+                adventures: decode(Adventures.self, at: Adventures.location.path),
             ),
         )
     }
@@ -70,8 +70,8 @@ struct DataLoader {
     /// - Returns: Content of all of them.
     /// - Throws: ``LoadError`` for the first file that can't be read.
     func content() async throws -> LoadedContent {
-        let books = try decode(Books.self, at: Books.jsonPath)
-        let adventures = try decode(Adventures.self, at: Adventures.jsonPath)
+        let books = try decode(Books.self, at: Books.location.path)
+        let adventures = try decode(Adventures.self, at: Adventures.location.path)
         let editions = SourceEditions(books: books, adventures: adventures)
         let templates = try await load(CreatureTemplates.self, editions: editions)
 

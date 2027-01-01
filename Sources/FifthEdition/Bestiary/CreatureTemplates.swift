@@ -34,9 +34,6 @@ import MemberwiseInit
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct CreatureTemplates: Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/bestiary/template.json"
-
     /// Collection of templates.
     @Init(label: "_")
     public var templates: [CreatureTemplate]
@@ -63,5 +60,5 @@ extension CreatureTemplates: PublishedContentContainer {
     ]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/bestiary/template.json")
 }

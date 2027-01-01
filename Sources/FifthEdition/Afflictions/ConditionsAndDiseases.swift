@@ -29,9 +29,6 @@ import MemberwiseInit
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct ConditionsAndDiseases: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/conditionsdiseases.json"
-
     /// Collection of rules for conditions.
     public var conditions: [Condition.Rules]
 
@@ -51,5 +48,5 @@ extension ConditionsAndDiseases: PublishedContentContainer {
     ]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/conditionsdiseases.json")
 }

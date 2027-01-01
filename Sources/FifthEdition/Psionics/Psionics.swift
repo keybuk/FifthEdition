@@ -36,9 +36,6 @@ import MemberwiseInit
 /// the 5etools data is a copy, so an empty configuration is enough. See <doc:Parsing#Resolving-Copies> for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Psionics: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/psionics.json"
-
     /// Collection of psionics.
     public var psionics: [Psionic]
 
@@ -53,7 +50,7 @@ extension Psionics: ContentContainer {
     ]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/psionics.json")
 }
 
 extension Psionics: CopyableContentContainer {

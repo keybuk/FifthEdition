@@ -36,9 +36,6 @@ import MemberwiseInit
 /// ```
 @MemberwiseInit(.public)
 public struct Adventures: Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/adventures.json"
-
     /// Collection of adventures.
     @Init(label: "_")
     public var adventures: [Adventure] = []
@@ -56,7 +53,7 @@ extension Adventures: ContentContainer {
     public static let collections: [ContentCollection<Self>] = [.init(\.adventures)]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/adventures.json")
 }
 
 extension Adventures: PublishedCorpusContainer {

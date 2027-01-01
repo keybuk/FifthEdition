@@ -36,9 +36,6 @@ import MemberwiseInit
 /// the 5etools data is a copy, so an empty configuration is enough. See <doc:Parsing#Resolving-Copies> for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct BastionFacilities: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/bastions.json"
-
     /// Collection of facilities.
     public var facilities: [BastionFacility]
 
@@ -53,7 +50,7 @@ extension BastionFacilities: ContentContainer {
     ]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/bastions.json")
 }
 
 extension BastionFacilities: CopyableContentContainer {
