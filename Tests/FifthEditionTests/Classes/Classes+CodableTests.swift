@@ -11,7 +11,7 @@ import Testing
 
 struct ClassesCodableTests {
     @Test
-    func `Classes with their subclasses and features`() throws {
+    func `Classes with their subclasses, features and fluff`() throws {
         try testCodable(
             json: """
             {
@@ -57,6 +57,27 @@ struct ClassesCodableTests {
                         "level": 3,
                         "entries": []
                     }
+                ],
+                "classFluff": [
+                    {
+                        "name": "Barbarian",
+                        "source": "XPHB",
+                        "entries": [
+                            "Barbarians are angry."
+                        ]
+                    }
+                ],
+                "subclassFluff": [
+                    {
+                        "name": "Path of the Berserker",
+                        "shortName": "Berserker",
+                        "source": "XPHB",
+                        "className": "Barbarian",
+                        "classSource": "XPHB",
+                        "entries": [
+                            "Berserkers are angrier."
+                        ]
+                    }
                 ]
             }
             """,
@@ -80,6 +101,16 @@ struct ClassesCodableTests {
                         source: "XPHB",
                         subclass: "Berserker|Barbarian|XPHB|XPHB",
                         level: 3,
+                    ),
+                ],
+                classFluff: [Fluff(name: "Barbarian", source: "XPHB", entries: ["Barbarians are angry."])],
+                subclassFluff: [
+                    Fluff(
+                        name: "Path of the Berserker",
+                        shortName: "Berserker",
+                        source: "XPHB",
+                        parent: "Barbarian|XPHB",
+                        entries: ["Berserkers are angrier."],
                     ),
                 ],
             ),
@@ -125,6 +156,49 @@ struct ClassesCodableTests {
         let classes = try JSONDecoder().decode(Classes.self, from: data, configuration: configuration)
         #expect(classes.subclasses.map(\.characterClass) == ["Barbarian|XPHB"])
         #expect(classes.subclasses.map(\.features) == [parent.features])
+    }
+
+    @Test
+    func `Copy of fluff about a subclass starts from that of the same class`() throws {
+        let json = #"""
+        {
+            "subclassFluff": [
+                {
+                    "name": "Path of the Berserker",
+                    "shortName": "Berserker",
+                    "source": "XPHB",
+                    "className": "Barbarian",
+                    "classSource": "XPHB",
+                    "_copy": {
+                        "name": "Path of the Berserker",
+                        "shortName": "Berserker",
+                        "source": "PHB",
+                        "className": "Barbarian",
+                        "classSource": "PHB"
+                    }
+                }
+            ]
+        }
+        """#
+        let data = Data(json.utf8)
+        #expect(throws: UnresolvedCopiesError([.subclassFluff: ["Berserker|PHB"]])) {
+            try JSONDecoder().decode(Classes.self, from: data, configuration: Classes.emptyConfiguration(editions: [:]))
+        }
+
+        let parents: [Fluff<Subclass>] = ["Bard", "Barbarian"].map { name in
+            Fluff(
+                name: "Berserker",
+                shortName: "Berserker",
+                source: "PHB",
+                parent: UID(name, source: "PHB"),
+                entries: [.string(name)],
+            )
+        }
+        var configuration = Classes.emptyConfiguration(editions: [:])
+        Classes(subclassFluff: parents).addParents(to: &configuration)
+        let classes = try JSONDecoder().decode(Classes.self, from: data, configuration: configuration)
+        #expect(classes.subclassFluff.map(\.parent) == ["Barbarian|XPHB"])
+        #expect(classes.subclassFluff.map(\.entries) == [["Barbarian"]])
     }
 
     @Test

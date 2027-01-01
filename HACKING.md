@@ -22,6 +22,8 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/books.json`: 1.2.21
  * `schema-template/charcreationoptions.json`: 1.3.1
  * `schema-template/class/class.json`: 2.13.5
+ * `schema-template/class/fluff-class.json`: 1.0.2
+ * `schema-template/class/fluff-index.json`: 1.0.0
  * `schema-template/class/index.json`: 1.0.0
  * `schema-template/conditionsdiseases.json`: 1.2.13
  * `schema-template/corpus-shared.json`: 1.0.5

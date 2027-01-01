@@ -8,8 +8,8 @@
 import MemberwiseInit
 
 public extension Classes {
-    /// Configuration for decoding classes, subclasses, and the features of both, that may be copies of those in
-    /// another file.
+    /// Configuration for decoding classes, subclasses, and the features and fluff of both, that may be copies of those
+    /// in another file.
     @MemberwiseInit(.public)
     struct DecodingConfiguration: Equatable, Hashable, Sendable {
         /// Classes from other files that copies may start from.
@@ -23,6 +23,16 @@ public extension Classes {
 
         /// Subclass features from other files that copies may start from.
         public var subclassFeatures: CopyDecodingConfiguration<SubclassFeature>
+
+        /// Fluff about classes from other files that copies may start from.
+        ///
+        /// Fluff has no edition, so this doesn't need the edition of any source.
+        public var classFluff: CopyDecodingConfiguration<Fluff<CharacterClass>> = .init(editions: [:])
+
+        /// Fluff about subclasses from other files that copies may start from.
+        ///
+        /// Fluff has no edition, so this doesn't need the edition of any source.
+        public var subclassFluff: CopyDecodingConfiguration<Fluff<Subclass>> = .init(editions: [:])
     }
 }
 
