@@ -10,7 +10,8 @@ import MemberwiseInit
 /// Rules for languages and their scripts.
 ///
 /// Rules for languages are parsed as ``Language/Rules`` and available through the ``languages`` property, and rules
-/// for scripts as ``Script/Rules`` through the ``scripts`` property.
+/// for scripts as ``Script/Rules`` through the ``scripts`` property. The lore and images of languages are in the
+/// ``fluff`` property.
 ///
 /// ## Parsing
 /// The collection of rules for languages in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -26,14 +27,20 @@ import MemberwiseInit
 ///     // ...
 /// }
 /// ```
+///
+/// The fluff is in another file, at ``fluffLocation``, which also decodes to this container. Some of it may be a
+/// ``Copy`` of other fluff in the same file.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Languages: Equatable, Hashable, Sendable {
     /// Collection of rules for languages.
     @Init(label: "_")
-    public var languages: [Language.Rules]
+    public var languages: [Language.Rules] = []
 
     /// Collection of rules for scripts that languages are written in.
     public var scripts: [Script.Rules] = []
+
+    /// Lore about languages, and images of them.
+    public var fluff: [Fluff<Language.Rules>] = []
 
     /// Metadata.
     public var meta: Meta?
@@ -51,7 +58,11 @@ extension Languages: PublishedContentContainer {
     public static let collections: [ContentCollection<Self>] = [
         .init(\.languages),
         .init(\.scripts),
+        .init(\.fluff, location: fluffLocation),
     ]
+
+    /// Where the data file of the ``fluff`` is found.
+    public static let fluffLocation: ContentLocation = .shared(path: "data/fluff-languages.json")
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/languages.json")
