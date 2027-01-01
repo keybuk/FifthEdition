@@ -252,15 +252,15 @@ struct HomebrewCodableTests {
     }
 
     @Test
-    func `Content of another source has no edition`() throws {
+    func `Version of another source takes the edition of the homebrew`() throws {
         let homebrew = try JSONDecoder().decode(Homebrew.self, from: Data("""
         {
             "_meta": {
                 "sources": [
                     {
-                        "json": "SandsOfDoom14",
-                        "abbreviation": "SoD",
-                        "full": "Sands of Doom",
+                        "json": "GreatDale",
+                        "abbreviation": "GD",
+                        "full": "The Great Dale",
                         "version": "1.0"
                     }
                 ],
@@ -269,12 +269,44 @@ struct HomebrewCodableTests {
                 "edition": "classic"
             },
             "monster": [
-                {"name": "Anubian Footman", "source": "SandsOfDoom14"},
-                {"name": "Goblin", "source": "MM"}
+                {
+                    "name": "Vosthor",
+                    "source": "GreatDale",
+                    "_versions": [{"name": "Vosthor (Archer)", "source": "MTF"}]
+                }
             ]
         }
         """.utf8))
-        #expect(homebrew.creatures.map(\._edition) == [.legacy, nil])
+        #expect(homebrew.creatures.map(\.source) == ["GreatDale", "MTF"])
+        #expect(homebrew.creatures.map(\._edition) == [.legacy, .legacy])
+    }
+
+    @Test
+    func `Edition of another source in the configuration is used`() throws {
+        var configuration = Homebrew.DecodingConfiguration()
+        configuration.creatures.editions["XMM"] = .modern
+        let homebrew = try JSONDecoder().decode(Homebrew.self, from: Data("""
+        {
+            "_meta": {
+                "sources": [
+                    {
+                        "json": "GreatDale",
+                        "abbreviation": "GD",
+                        "full": "The Great Dale",
+                        "version": "1.0"
+                    }
+                ],
+                "dateAdded": 1763070112,
+                "dateLastModified": 1773323977,
+                "edition": "classic"
+            },
+            "monster": [
+                {"name": "Vosthor", "source": "GreatDale"},
+                {"name": "Goblin Warrior", "source": "XMM"}
+            ]
+        }
+        """.utf8), configuration: configuration)
+        #expect(homebrew.creatures.map(\._edition) == [.legacy, .modern])
     }
 
     @Test

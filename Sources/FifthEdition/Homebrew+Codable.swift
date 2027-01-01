@@ -141,8 +141,8 @@ private extension Homebrew {
         var unresolved = UnresolvedCopiesError()
         meta = try container.decode(Meta.self, forKey: .meta)
 
-        // {"sources": [{"json": "SandsOfDoom"}], "edition": "one"}
-        let editions = meta.sources.reduce(into: SourceEditions([:])) { $0[$1.source] = meta.edition }
+        // A version may be from a source that the homebrew doesn't list, such as a book, but is still for its edition.
+        let editions = SourceEditions(default: meta.edition)
 
         adventures = try container.decodeText(
             forKey: .adventureEntries,
