@@ -9,7 +9,8 @@ import MemberwiseInit
 
 /// Options for creating characters.
 ///
-/// Each option is parsed as a ``CharacterOption`` and available through the ``characterOptions`` property.
+/// Each option is parsed as a ``CharacterOption`` and available through the ``characterOptions`` property. The lore
+/// and images of them are in the ``fluff`` property.
 ///
 /// ## Parsing
 /// The collection of character options in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -20,17 +21,26 @@ import MemberwiseInit
 ///
 /// if case let .shared(path) = CharacterOptions.location {
 ///     let characterOptionsData = try Data(contentsOf: sourceURL.appending(path: path))
-///     let characterOptions = try decoder.decode(CharacterOptions.self, from: characterOptionsData, configuration:
-/// editions)
+///     let characterOptions = try decoder.decode(
+///         CharacterOptions.self,
+///         from: characterOptionsData,
+///         configuration: editions,
+///     )
 ///
 ///     // ...
 /// }
 /// ```
+///
+/// The fluff is in another file, at ``fluffLocation``, which also decodes to this container. Some of it may be a
+/// ``Copy`` of other fluff in the same file.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct CharacterOptions: Encodable, Equatable, Hashable, Sendable {
     /// Collection of character options.
     @Init(label: "_")
-    public var characterOptions: [CharacterOption]
+    public var characterOptions: [CharacterOption] = []
+
+    /// Lore about character options, and images of them.
+    public var fluff: [Fluff<CharacterOption>] = []
 
     /// Metadata.
     public var meta: Meta?
@@ -45,7 +55,13 @@ extension CharacterOptions: ExpressibleByArrayLiteral {
 
 extension CharacterOptions: PublishedContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.characterOptions)]
+    public static let collections: [ContentCollection<Self>] = [
+        .init(\.characterOptions),
+        .init(\.fluff, location: fluffLocation),
+    ]
+
+    /// Where the data file of the ``fluff`` is found.
+    public static let fluffLocation: ContentLocation = .shared(path: "data/fluff-charcreationoptions.json")
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/charcreationoptions.json")
