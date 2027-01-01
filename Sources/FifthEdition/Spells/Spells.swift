@@ -9,7 +9,8 @@ import MemberwiseInit
 
 /// Spells published in an adventure or source book.
 ///
-/// Each spell is parsed as a ``Spell`` and available through the ``spells`` property.
+/// Each spell is parsed as a ``Spell`` and available through the ``spells`` property. The lore and images of spells
+/// are in the ``fluff`` property.
 ///
 /// ## Parsing
 /// The collection of spell files in the 5etools data can be iterated by parsing the index at ``location`` using
@@ -37,11 +38,14 @@ import MemberwiseInit
 /// }
 /// ```
 ///
+/// The fluff of each source is in another file, which also decodes to this container. The index of those is at
+/// ``fluffLocation``.
+///
 /// ## Copies
-/// A spell may be a ``Copy`` of another, its parent. Decoding with a ``CopyDecodingConfiguration`` resolves every copy,
-/// or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. No copy in the
-/// 5etools data has a parent in another file, so an empty configuration is enough. See <doc:Parsing#Resolving-Copies>
-/// for more.
+/// A spell may be a ``Copy`` of another, its parent, and so may fluff. Decoding with a ``DecodingConfiguration``
+/// resolves every copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its
+/// parent. No copy in the 5etools data has a parent in another file, so an empty configuration is enough. See
+/// <doc:Parsing#Resolving-Copies> for more.
 ///
 /// ## Classes
 /// The classes that can learn each spell are not part of the spell itself, and are instead parsed using
@@ -50,7 +54,10 @@ import MemberwiseInit
 public struct Spells: Encodable, Equatable, Hashable, Sendable {
     /// Collection of spells.
     @Init(label: "_")
-    public var spells: [Spell]
+    public var spells: [Spell] = []
+
+    /// Lore about spells, and images of them.
+    public var fluff: [Fluff<Spell>] = []
 
     /// Metadata.
     public var meta: Meta?
@@ -65,7 +72,16 @@ extension Spells: ExpressibleByArrayLiteral {
 
 extension Spells: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.spells)]
+    public static let collections: [ContentCollection<Self>] = [
+        .init(\.spells),
+        .init(\.fluff, location: fluffLocation),
+    ]
+
+    /// Where the data files of the ``fluff`` are found.
+    public static let fluffLocation: ContentLocation = .indexed(
+        indexPath: "data/spells/fluff-index.json",
+        basePath: "data/spells",
+    )
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .indexed(indexPath: "data/spells/index.json", basePath: "data/spells")
@@ -75,8 +91,8 @@ extension Spells: CopyableContentContainer {
     /// Returns a configuration that holds no parents or templates.
     /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
     /// - Returns: The configuration.
-    public static func emptyConfiguration(editions: SourceEditions) -> CopyDecodingConfiguration<Spell> {
-        CopyDecodingConfiguration<Spell>(editions: editions)
+    public static func emptyConfiguration(editions: SourceEditions) -> DecodingConfiguration {
+        DecodingConfiguration(editions: editions)
     }
 
     /// Adds content to the parents that a configuration holds.
@@ -91,9 +107,12 @@ extension Spells: CopyableContentContainer {
     public static func addParents(
         _ contents: [any CodableContent],
         of entity: Entity,
-        to configuration: inout CopyDecodingConfiguration<Spell>,
+        to configuration: inout DecodingConfiguration,
     ) {
-        guard entity == .spell else { return }
-        configuration.addParents(contents)
+        switch entity {
+        case .spell: configuration.spells.addParents(contents)
+        case .spellFluff: configuration.fluff.addParents(contents)
+        default: break
+        }
     }
 }

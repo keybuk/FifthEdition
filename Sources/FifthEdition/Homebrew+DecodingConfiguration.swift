@@ -20,7 +20,7 @@ public extension Homebrew {
         public var classes: Classes.DecodingConfiguration = .init(editions: [:])
 
         /// Spells that may be copied, by their identifiers.
-        public var spells: CopyDecodingConfiguration<Spell> = .init(editions: [:])
+        public var spells: Spells.DecodingConfiguration = .init(editions: [:])
 
         /// Cults and boons that may be copied, by their identifiers.
         public var cultsAndBoons: CultsAndBoons.DecodingConfiguration = .init(editions: [:])

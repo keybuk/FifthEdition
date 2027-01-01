@@ -10,7 +10,7 @@ import Testing
 
 struct SpellsCodableTests {
     @Test
-    func `Spells with list`() throws {
+    func `Spells and fluff`() throws {
         try testCodable(
             json: """
             {
@@ -34,6 +34,15 @@ struct SpellsCodableTests {
                         "range": { "type": "point", "distance": { "type": "feet", "amount": 150 } },
                         "duration": [ { "type": "instant" } ],
                         "entries": []
+                    }
+                ],
+                "spellFluff": [
+                    {
+                        "name": "Fireball",
+                        "source": "XPHB",
+                        "entries": [
+                            "It starts as a streak."
+                        ]
                     }
                 ]
             }
@@ -61,6 +70,7 @@ struct SpellsCodableTests {
                         entries: [],
                     ),
                 ],
+                fluff: [Fluff(name: "Fireball", source: "XPHB", entries: ["It starts as a streak."])],
             ),
         )
     }

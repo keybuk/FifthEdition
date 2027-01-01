@@ -47,6 +47,8 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/rewards.json`: 1.4.0
  * `schema-template/senses.json`: 1.1.0
  * `schema-template/skills.json`: 1.1.0
+ * `schema-template/spells/fluff-index.json`: 1.0.0
+ * `schema-template/spells/fluff-spells.json`: 1.0.0
  * `schema-template/spells/index.json`: 1.0.0
  * `schema-template/spells/sources.json`: 1.0.2
  * `schema-template/spells/spells.json`: 1.9.29
