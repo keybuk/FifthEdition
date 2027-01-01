@@ -13,6 +13,8 @@ extension Classes {
         case subclasses = "subclass"
         case classFeatures = "classFeature"
         case subclassFeatures = "subclassFeature"
+        case classFluff
+        case subclassFluff
         case meta = "_meta"
     }
 }
@@ -51,6 +53,18 @@ extension Classes: DecodableWithConfiguration {
             SubclassFeature.self,
             forKey: .subclassFeatures,
             configuration: configuration.subclassFeatures,
+            unresolved: &unresolved,
+        )
+        classFluff = try container.decodeCopies(
+            Fluff<CharacterClass>.self,
+            forKey: .classFluff,
+            configuration: configuration.classFluff,
+            unresolved: &unresolved,
+        )
+        subclassFluff = try container.decodeCopies(
+            Fluff<Subclass>.self,
+            forKey: .subclassFluff,
+            configuration: configuration.subclassFluff,
             unresolved: &unresolved,
         )
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)

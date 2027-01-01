@@ -12,7 +12,8 @@ import MemberwiseInit
 /// Each class is parsed as a ``CharacterClass`` and available through the ``classes`` property, and each subclass as a
 /// ``Subclass`` through the ``subclasses`` property. Both hold the identifiers of the features they give, which are
 /// parsed as a ``ClassFeature`` through the ``classFeatures`` property, and a ``SubclassFeature`` through the
-/// ``subclassFeatures`` property.
+/// ``subclassFeatures`` property. The lore and images of classes are in the ``classFluff`` property, and those of
+/// subclasses in the ``subclassFluff`` property.
 ///
 /// ## Parsing
 /// The collection of classes in the 5etools data can be obtained by parsing the files at ``location``. See
@@ -39,10 +40,13 @@ import MemberwiseInit
 /// }
 /// ```
 ///
+/// The fluff of each class is in another file, which also decodes to this container. The index of those is at
+/// ``fluffLocation``.
+///
 /// ## Copies
-/// A class, subclass, or feature of either may be a ``Copy`` of another, its parent, which is often in another file.
-/// Decoding with a ``DecodingConfiguration`` resolves every copy, or throws ``UnresolvedCopiesError`` when neither the
-/// file nor the configuration holds its parent. See <doc:Parsing#Resolving-Copies> for more.
+/// A class, subclass, feature of either, or fluff may be a ``Copy`` of another, its parent, which is often in another
+/// file. Decoding with a ``DecodingConfiguration`` resolves every copy, or throws ``UnresolvedCopiesError`` when
+/// neither the file nor the configuration holds its parent. See <doc:Parsing#Resolving-Copies> for more.
 ///
 /// ## Versions
 /// A class or subclass may have versions. Each is a complete class or subclass, and follows the one that it is a
@@ -61,6 +65,12 @@ public struct Classes: Encodable, Equatable, Hashable, Sendable {
     /// Collection of the features of subclasses.
     public var subclassFeatures: [SubclassFeature] = []
 
+    /// Lore about classes, and images of them.
+    public var classFluff: [Fluff<CharacterClass>] = []
+
+    /// Lore about subclasses, and images of them.
+    public var subclassFluff: [Fluff<Subclass>] = []
+
     /// Metadata.
     public var meta: Meta?
 }
@@ -72,7 +82,15 @@ extension Classes: ContentContainer {
         .init(\.subclasses),
         .init(\.classFeatures),
         .init(\.subclassFeatures),
+        .init(\.classFluff, location: fluffLocation),
+        .init(\.subclassFluff, location: fluffLocation),
     ]
+
+    /// Where the data files of the ``classFluff`` and ``subclassFluff`` are found.
+    public static let fluffLocation: ContentLocation = .indexed(
+        indexPath: "data/class/fluff-index.json",
+        basePath: "data/class",
+    )
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .indexed(indexPath: "data/class/index.json", basePath: "data/class")
@@ -105,6 +123,8 @@ extension Classes: CopyableContentContainer {
         case .subclass: configuration.subclasses.addParents(contents)
         case .classFeature: configuration.classFeatures.addParents(contents)
         case .subclassFeature: configuration.subclassFeatures.addParents(contents)
+        case .classFluff: configuration.classFluff.addParents(contents)
+        case .subclassFluff: configuration.subclassFluff.addParents(contents)
         default: break
         }
     }

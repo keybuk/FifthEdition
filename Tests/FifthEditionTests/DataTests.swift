@@ -595,7 +595,7 @@ struct DataTests {
     @Test
     func `Resolve copies in every class file`() throws {
         let containers = try Self.decodeResolvingCopies(Classes.self)
-        #expect(containers.count == Self.classPaths.count)
+        #expect(try containers.count == Self.urls(of: Classes.self).count)
 
         // Everything is resolved, none left out.
         for (url, classes) in containers {
@@ -616,6 +616,9 @@ struct DataTests {
         #expect(Set(subclasses.map(\.identifier)).count == subclasses.count)
         #expect(classFeatureIdentifiers.count == classFeatures.count)
         #expect(subclassFeatureIdentifiers.count == subclassFeatures.count)
+
+        Self.checkFluff(of: classes, in: containers.values.flatMap(\.classFluff))
+        Self.checkFluff(of: subclasses, in: containers.values.flatMap(\.subclassFluff))
 
         // Every class and subclass gives features that exist, and every subclass is of a class that does.
         for characterClass in classes {
