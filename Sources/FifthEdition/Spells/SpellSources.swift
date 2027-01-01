@@ -12,10 +12,11 @@ import MemberwiseInit
 /// Maps the ``UID`` of each spell to the classes, and class variants, whose spell lists include it.
 ///
 /// ## Parsing
-/// The classes that can learn each spell are not part of ``Spell``, and are instead parsed from ``jsonPath``.
+/// The classes that can learn each spell are not part of ``Spell``, and are instead parsed from the file at
+/// ``location``.
 ///
 /// ```swift
-/// let sourcesURL = sourceURL.appending(path: SpellSources.jsonPath)
+/// let sourcesURL = sourceURL.appending(path: SpellSources.location.path)
 /// let sourcesData = try Data(contentsOf: sourcesURL)
 /// let sources = try JSONDecoder().decode(SpellSources.self, from: sourcesData)
 ///
@@ -23,8 +24,8 @@ import MemberwiseInit
 /// ```
 @MemberwiseInit(.public)
 public struct SpellSources: Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "\(Spells.jsonBasePath)/sources.json"
+    /// Where the data file is found.
+    public static let location: ContentLocation = .shared(path: "data/spells/sources.json")
 
     /// Classes for each spell.
     @Init(label: "_")

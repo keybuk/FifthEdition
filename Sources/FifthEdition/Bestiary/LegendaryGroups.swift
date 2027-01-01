@@ -60,9 +60,6 @@ import MemberwiseInit
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct LegendaryGroups: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/bestiary/legendarygroups.json"
-
     /// Collection of legendary groups.
     @Init(label: "_")
     public var legendaryGroups: [LegendaryGroup]
@@ -83,7 +80,7 @@ extension LegendaryGroups: ContentContainer {
     public static let collections: [ContentCollection<Self>] = [.init(\.legendaryGroups)]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/bestiary/legendarygroups.json")
 }
 
 extension LegendaryGroups: CopyableContentContainer {

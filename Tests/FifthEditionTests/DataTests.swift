@@ -32,7 +32,7 @@ struct DataTests {
     /// Empty when the data is not available; the test that decodes the adventures fails in that case.
     static let adventures: [Adventure] = {
         guard let directory,
-              let adventures = try? decode(Adventures.self, at: directory.appending(path: Adventures.jsonPath))
+              let adventures = try? decode(Adventures.self, at: directory.appending(path: Adventures.location.path))
         else { return [] }
         return adventures.adventures
     }()
@@ -41,7 +41,7 @@ struct DataTests {
     ///
     /// Empty when the data is not available; the test that decodes the books fails in that case.
     static let books: [Book] = {
-        guard let directory, let books = try? decode(Books.self, at: directory.appending(path: Books.jsonPath))
+        guard let directory, let books = try? decode(Books.self, at: directory.appending(path: Books.location.path))
         else { return [] }
         return books.books
     }()
@@ -49,7 +49,7 @@ struct DataTests {
     /// Edition of each source in the data.
     static let editions = SourceEditions(books: Books(books), adventures: Adventures(adventures))
 
-    static let bestiaryIndexURL: URL? = directory?.appending(path: Bestiary.jsonIndexPath)
+    static let bestiaryIndexURL: URL? = directory?.appending(path: Bestiary.location.path)
 
     /// Bestiary data files listed in the bestiary index, relative to the index.
     ///
@@ -62,7 +62,7 @@ struct DataTests {
         return index.entries.values.sorted()
     }()
 
-    static let spellIndexURL: URL? = directory?.appending(path: Spells.jsonIndexPath)
+    static let spellIndexURL: URL? = directory?.appending(path: Spells.location.path)
 
     /// Spell data files listed in the spell index, relative to the index.
     ///
@@ -75,7 +75,7 @@ struct DataTests {
         return index.entries.values.sorted()
     }()
 
-    static let classIndexURL: URL? = directory?.appending(path: Classes.jsonIndexPath)
+    static let classIndexURL: URL? = directory?.appending(path: Classes.location.path)
 
     /// Class data files listed in the class index, relative to the index.
     ///
@@ -290,8 +290,8 @@ struct DataTests {
 
     /// Returns the source identifiers of the books and adventures in the data.
     static func listedSources(in directory: URL) throws -> Set<String> {
-        let books = try decode(Books.self, at: directory.appending(path: Books.jsonPath))
-        let adventures = try decode(Adventures.self, at: directory.appending(path: Adventures.jsonPath))
+        let books = try decode(Books.self, at: directory.appending(path: Books.location.path))
+        let adventures = try decode(Adventures.self, at: directory.appending(path: Adventures.location.path))
         return Set(books.books.map(\.source) + adventures.adventures.map(\.source))
     }
 
@@ -371,7 +371,7 @@ struct DataTests {
     @Test
     func `Decode actions`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Actions.jsonPath)
+        let url = directory.appending(path: Actions.location.path)
         let actions = try Self.decode(Actions.self, at: url)
         #expect(!actions.actions.isEmpty)
     }
@@ -379,7 +379,7 @@ struct DataTests {
     @Test
     func `Every action in the Player's Handbook is known`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Actions.jsonPath)
+        let url = directory.appending(path: Actions.location.path)
         let actions = try Self.decode(Actions.self, at: url)
         let names = Set(actions.actions.filter { ["PHB", "XPHB"].contains($0.source) }.map(\.name))
         #expect(names.filter { Action(option: $0) == nil } == [])
@@ -390,7 +390,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "action",
-            at: directory.appending(path: Actions.jsonPath),
+            at: directory.appending(path: Actions.location.path),
             for: Action.Rules.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -399,7 +399,7 @@ struct DataTests {
     @Test
     func `Decode adventures`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Adventures.jsonPath)
+        let url = directory.appending(path: Adventures.location.path)
         let adventures = try Self.decode(Adventures.self, at: url)
         #expect(!adventures.adventures.isEmpty)
     }
@@ -421,7 +421,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "adventure",
-            at: directory.appending(path: Adventures.jsonPath),
+            at: directory.appending(path: Adventures.location.path),
             for: Adventure.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -430,7 +430,7 @@ struct DataTests {
     @Test
     func `Decode backgrounds`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Backgrounds.jsonPath)
+        let url = directory.appending(path: Backgrounds.location.path)
         let backgrounds = try JSONDecoder().decode(
             Backgrounds.self,
             from: Data(contentsOf: url),
@@ -444,7 +444,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "background",
-            at: directory.appending(path: Backgrounds.jsonPath),
+            at: directory.appending(path: Backgrounds.location.path),
             for: Background.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -453,7 +453,7 @@ struct DataTests {
     @Test
     func `Decode books`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Books.jsonPath)
+        let url = directory.appending(path: Books.location.path)
         let books = try Self.decode(Books.self, at: url)
         #expect(!books.books.isEmpty)
     }
@@ -475,7 +475,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "book",
-            at: directory.appending(path: Books.jsonPath),
+            at: directory.appending(path: Books.location.path),
             for: Book.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -525,7 +525,7 @@ struct DataTests {
     @Test
     func `Decode creature templates`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: CreatureTemplates.jsonPath)
+        let url = directory.appending(path: CreatureTemplates.location.path)
         let templates = try Self.decode(CreatureTemplates.self, at: url)
         #expect(!templates.templates.isEmpty)
         #expect(!templates.legendaryGroupTemplates.isEmpty)
@@ -534,7 +534,7 @@ struct DataTests {
     @Test
     func `Encode creature templates`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: CreatureTemplates.jsonPath)
+        let url = directory.appending(path: CreatureTemplates.location.path)
         let templates = try Self.decode(CreatureTemplates.self, at: url)
         let data = try JSONEncoder().encode(templates)
         #expect(try JSONDecoder().decode(CreatureTemplates.self, from: data, configuration: [:]) == templates)
@@ -545,7 +545,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "monsterTemplate",
-            at: directory.appending(path: CreatureTemplates.jsonPath),
+            at: directory.appending(path: CreatureTemplates.location.path),
             for: CreatureTemplate.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -613,7 +613,7 @@ struct DataTests {
     @Test
     func `Decode cults and boons`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: CultsAndBoons.jsonPath)
+        let url = directory.appending(path: CultsAndBoons.location.path)
         let cultsAndBoons = try Self.decode(CultsAndBoons.self, at: url)
         #expect(!cultsAndBoons.cults.isEmpty)
         #expect(!cultsAndBoons.boons.isEmpty)
@@ -624,7 +624,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "cult",
-            at: directory.appending(path: CultsAndBoons.jsonPath),
+            at: directory.appending(path: CultsAndBoons.location.path),
             for: Cult.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -635,7 +635,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "boon",
-            at: directory.appending(path: CultsAndBoons.jsonPath),
+            at: directory.appending(path: CultsAndBoons.location.path),
             for: Boon.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -646,7 +646,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let decks = try JSONDecoder().decode(
             Decks.self,
-            from: Data(contentsOf: directory.appending(path: Decks.jsonPath)),
+            from: Data(contentsOf: directory.appending(path: Decks.location.path)),
             configuration: Decks.emptyConfiguration(editions: Self.editions),
         )
         #expect(!decks.decks.isEmpty)
@@ -670,7 +670,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "deck",
-            at: directory.appending(path: Decks.jsonPath),
+            at: directory.appending(path: Decks.location.path),
             for: Deck.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -681,7 +681,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "card",
-            at: directory.appending(path: Decks.jsonPath),
+            at: directory.appending(path: Decks.location.path),
             for: Card.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -690,7 +690,7 @@ struct DataTests {
     @Test
     func `Decode deities`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Deities.jsonPath)
+        let url = directory.appending(path: Deities.location.path)
         let deities = try JSONDecoder().decode(
             Deities.self,
             from: Data(contentsOf: url),
@@ -710,7 +710,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "deity",
-            at: directory.appending(path: Deities.jsonPath),
+            at: directory.appending(path: Deities.location.path),
             for: Deity.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -719,7 +719,7 @@ struct DataTests {
     @Test
     func `Decode encounter tables`() throws {
         let directory = try #require(Self.directory)
-        let groups = try Self.decode(EncounterTables.self, at: directory.appending(path: EncounterTables.jsonPath))
+        let groups = try Self.decode(EncounterTables.self, at: directory.appending(path: EncounterTables.location.path))
             .groups
         #expect(!groups.isEmpty)
 
@@ -737,7 +737,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "encounter",
-            at: directory.appending(path: EncounterTables.jsonPath),
+            at: directory.appending(path: EncounterTables.location.path),
             for: EncounterTableGroup.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -758,7 +758,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "legendaryGroup",
-            at: directory.appending(path: LegendaryGroups.jsonPath),
+            at: directory.appending(path: LegendaryGroups.location.path),
             for: LegendaryGroup.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -767,7 +767,7 @@ struct DataTests {
     @Test
     func `Decode loot tables`() throws {
         let directory = try #require(Self.directory)
-        let loot = try Self.decode(LootTables.self, at: directory.appending(path: LootTables.jsonPath))
+        let loot = try Self.decode(LootTables.self, at: directory.appending(path: LootTables.location.path))
         #expect(!loot.individualTreasures.isEmpty)
         #expect(!loot.hoards.isEmpty)
         #expect(!loot.dragonHoards.isEmpty)
@@ -785,7 +785,7 @@ struct DataTests {
     @Test
     func `Hoards refer to tables that exist`() throws {
         let directory = try #require(Self.directory)
-        let loot = try Self.decode(LootTables.self, at: directory.appending(path: LootTables.jsonPath))
+        let loot = try Self.decode(LootTables.self, at: directory.appending(path: LootTables.location.path))
         let gemstones = Set(loot.gemstones.map(\.value))
         let artObjects = Set(loot.artObjects.map(\.value))
         let magicItems = Set(loot.magicItems.map(\.type))
@@ -819,7 +819,7 @@ struct DataTests {
     @Test
     func `Loot table keys are all known`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: LootTables.jsonPath)
+        let url = directory.appending(path: LootTables.location.path)
         #expect(try Self.unknownKeys(in: "individual", at: url, for: IndividualTreasure.CodingKeys.self) == [])
         #expect(try Self.unknownKeys(in: "hoard", at: url, for: TreasureHoard.CodingKeys.self) == [])
         #expect(try Self.unknownKeys(in: "gems", at: url, for: ValuablesTable.CodingKeys.self) == [])
@@ -832,7 +832,7 @@ struct DataTests {
     @Test
     func `Decode skills`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Skills.jsonPath)
+        let url = directory.appending(path: Skills.location.path)
         let skills = try Self.decode(Skills.self, at: url)
         #expect(!skills.skills.isEmpty)
     }
@@ -842,7 +842,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "skill",
-            at: directory.appending(path: Skills.jsonPath),
+            at: directory.appending(path: Skills.location.path),
             for: Skill.Rules.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -851,7 +851,7 @@ struct DataTests {
     @Test
     func `Decode conditions and diseases`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: ConditionsAndDiseases.jsonPath)
+        let url = directory.appending(path: ConditionsAndDiseases.location.path)
         let conditionsAndDiseases = try Self.decode(ConditionsAndDiseases.self, at: url)
         #expect(!conditionsAndDiseases.conditions.isEmpty)
         #expect(!conditionsAndDiseases.diseases.isEmpty)
@@ -861,7 +861,7 @@ struct DataTests {
     @Test
     func `Condition, disease, and status keys are all known`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: ConditionsAndDiseases.jsonPath)
+        let url = directory.appending(path: ConditionsAndDiseases.location.path)
         #expect(try Self.unknownKeys(in: "condition", at: url, for: Condition.Rules.CodingKeys.self) == [])
         #expect(try Self.unknownKeys(in: "disease", at: url, for: Disease.Rules.CodingKeys.self) == [])
         #expect(try Self.unknownKeys(in: "status", at: url, for: Status.Rules.CodingKeys.self) == [])
@@ -870,7 +870,7 @@ struct DataTests {
     @Test
     func `Decode items`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Items.jsonPath)
+        let url = directory.appending(path: Items.location.path)
         let items = try JSONDecoder().decode(
             Items.self,
             from: Data(contentsOf: url),
@@ -883,8 +883,8 @@ struct DataTests {
     @Test
     func `Shared item text is all known`() throws {
         let directory = try #require(Self.directory)
-        let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.jsonPath))
-        let items = try Self.decode(Items.self, at: directory.appending(path: Items.jsonPath))
+        let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.location.path))
+        let items = try Self.decode(Items.self, at: directory.appending(path: Items.location.path))
         for item in items.items + items.groups {
             let entries = item.printedEntries(using: baseItems)
             #expect(!entries.contains { entry in
@@ -899,7 +899,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "item",
-            at: directory.appending(path: Items.jsonPath),
+            at: directory.appending(path: Items.location.path),
             for: Item.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -910,7 +910,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "itemGroup",
-            at: directory.appending(path: Items.jsonPath),
+            at: directory.appending(path: Items.location.path),
             for: Item.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -919,7 +919,7 @@ struct DataTests {
     @Test
     func `Decode base items`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: BaseItems.jsonPath)
+        let url = directory.appending(path: BaseItems.location.path)
         let baseItems = try Self.decode(BaseItems.self, at: url)
         #expect(!baseItems.items.isEmpty)
         #expect(!baseItems.properties.isEmpty)
@@ -934,7 +934,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "baseitem",
-            at: directory.appending(path: BaseItems.jsonPath),
+            at: directory.appending(path: BaseItems.location.path),
             for: Item.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -945,7 +945,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "itemProperty",
-            at: directory.appending(path: BaseItems.jsonPath),
+            at: directory.appending(path: BaseItems.location.path),
             for: ItemProperty.Rules.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -956,7 +956,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "itemType",
-            at: directory.appending(path: BaseItems.jsonPath),
+            at: directory.appending(path: BaseItems.location.path),
             for: ItemType.Rules.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -967,7 +967,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "itemTypeAdditionalEntries",
-            at: directory.appending(path: BaseItems.jsonPath),
+            at: directory.appending(path: BaseItems.location.path),
             for: ItemType.AdditionalRules.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -978,7 +978,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "itemEntry",
-            at: directory.appending(path: BaseItems.jsonPath),
+            at: directory.appending(path: BaseItems.location.path),
             for: ItemEntry.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -989,7 +989,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "itemMastery",
-            at: directory.appending(path: BaseItems.jsonPath),
+            at: directory.appending(path: BaseItems.location.path),
             for: ItemMastery.Rules.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -998,7 +998,7 @@ struct DataTests {
     @Test
     func `Decode magic variants`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: MagicVariants.jsonPath)
+        let url = directory.appending(path: MagicVariants.location.path)
         let magicVariants = try JSONDecoder().decode(
             MagicVariants.self,
             from: Data(contentsOf: url),
@@ -1010,8 +1010,11 @@ struct DataTests {
     @Test
     func `Magic variants apply to base items`() throws {
         let directory = try #require(Self.directory)
-        let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.jsonPath))
-        let magicVariants = try Self.decode(MagicVariants.self, at: directory.appending(path: MagicVariants.jsonPath))
+        let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.location.path))
+        let magicVariants = try Self.decode(
+            MagicVariants.self,
+            at: directory.appending(path: MagicVariants.location.path),
+        )
         let unusedVariants = magicVariants.variants.filter { variant in
             !baseItems.items.contains { variant.applies(to: $0) }
         }
@@ -1028,8 +1031,11 @@ struct DataTests {
     @Test
     func `Magic variant values are all filled in`() throws {
         let directory = try #require(Self.directory)
-        let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.jsonPath))
-        let magicVariants = try Self.decode(MagicVariants.self, at: directory.appending(path: MagicVariants.jsonPath))
+        let baseItems = try Self.decode(BaseItems.self, at: directory.appending(path: BaseItems.location.path))
+        let magicVariants = try Self.decode(
+            MagicVariants.self,
+            at: directory.appending(path: MagicVariants.location.path),
+        )
         for variant in magicVariants.variants {
             // Every item gets the same text, so one of them is enough.
             guard let item = baseItems.items.lazy.compactMap({ variant.item(from: $0) }).first else { continue }
@@ -1044,7 +1050,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "magicvariant",
-            at: directory.appending(path: MagicVariants.jsonPath),
+            at: directory.appending(path: MagicVariants.location.path),
             for: MagicVariant.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1053,7 +1059,7 @@ struct DataTests {
     @Test
     func `Decode name tables`() throws {
         let directory = try #require(Self.directory)
-        let groups = try Self.decode(NameTables.self, at: directory.appending(path: NameTables.jsonPath)).groups
+        let groups = try Self.decode(NameTables.self, at: directory.appending(path: NameTables.location.path)).groups
         #expect(!groups.isEmpty)
 
         // Every table has a row for each roll, up to the highest result of its dice.
@@ -1070,7 +1076,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "name",
-            at: directory.appending(path: NameTables.jsonPath),
+            at: directory.appending(path: NameTables.location.path),
             for: NameTableGroup.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1079,7 +1085,7 @@ struct DataTests {
     @Test
     func `Decode senses`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Senses.jsonPath)
+        let url = directory.appending(path: Senses.location.path)
         let senses = try Self.decode(Senses.self, at: url)
         #expect(!senses.senses.isEmpty)
     }
@@ -1089,7 +1095,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "sense",
-            at: directory.appending(path: Senses.jsonPath),
+            at: directory.appending(path: Senses.location.path),
             for: Sense.Rules.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1098,7 +1104,7 @@ struct DataTests {
     @Test
     func `Decode objects`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Objects.jsonPath)
+        let url = directory.appending(path: Objects.location.path)
         let objects = try Self.decode(Objects.self, at: url)
         #expect(!objects.objects.isEmpty)
     }
@@ -1108,7 +1114,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "object",
-            at: directory.appending(path: Objects.jsonPath),
+            at: directory.appending(path: Objects.location.path),
             for: Object.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1117,7 +1123,7 @@ struct DataTests {
     @Test
     func `Decode rules`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Rules.jsonPath)
+        let url = directory.appending(path: Rules.location.path)
         let rules = try Self.decode(Rules.self, at: url)
         #expect(!rules.rules.isEmpty)
     }
@@ -1127,7 +1133,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "variantrule",
-            at: directory.appending(path: Rules.jsonPath),
+            at: directory.appending(path: Rules.location.path),
             for: Rule.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1136,7 +1142,7 @@ struct DataTests {
     @Test
     func `Decode species`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Taxonomy.jsonPath)
+        let url = directory.appending(path: Taxonomy.location.path)
         let taxonomy = try JSONDecoder().decode(
             Taxonomy.self,
             from: Data(contentsOf: url),
@@ -1155,7 +1161,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "race",
-            at: directory.appending(path: Taxonomy.jsonPath),
+            at: directory.appending(path: Taxonomy.location.path),
             for: Species.CodingKeys.self,
         )
         // Sounds aren't decoded.
@@ -1167,7 +1173,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "subrace",
-            at: directory.appending(path: Taxonomy.jsonPath),
+            at: directory.appending(path: Taxonomy.location.path),
             for: Subspecies.CodingKeys.self,
         )
         // Sounds aren't decoded.
@@ -1177,7 +1183,7 @@ struct DataTests {
     @Test
     func `Decode languages`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Languages.jsonPath)
+        let url = directory.appending(path: Languages.location.path)
         let languages = try Self.decode(Languages.self, at: url)
         #expect(!languages.languages.isEmpty)
         #expect(!languages.scripts.isEmpty)
@@ -1186,7 +1192,7 @@ struct DataTests {
     @Test
     func `Language rules and script keys are all known`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Languages.jsonPath)
+        let url = directory.appending(path: Languages.location.path)
         #expect(try Self.unknownKeys(in: "language", at: url, for: Language.Rules.CodingKeys.self) == [])
         #expect(try Self.unknownKeys(in: "languageScript", at: url, for: Script.Rules.CodingKeys.self) == [])
     }
@@ -1194,7 +1200,7 @@ struct DataTests {
     @Test
     func `Decode traps and hazards`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: TrapsAndHazards.jsonPath)
+        let url = directory.appending(path: TrapsAndHazards.location.path)
         let trapsAndHazards = try Self.decode(TrapsAndHazards.self, at: url)
         #expect(!trapsAndHazards.traps.isEmpty)
         #expect(!trapsAndHazards.hazards.isEmpty)
@@ -1205,7 +1211,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "trap",
-            at: directory.appending(path: TrapsAndHazards.jsonPath),
+            at: directory.appending(path: TrapsAndHazards.location.path),
             for: Trap.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1216,7 +1222,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "hazard",
-            at: directory.appending(path: TrapsAndHazards.jsonPath),
+            at: directory.appending(path: TrapsAndHazards.location.path),
             for: Hazard.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1225,7 +1231,7 @@ struct DataTests {
     @Test
     func `Decode tables`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Tables.jsonPath)
+        let url = directory.appending(path: Tables.location.path)
         let tables = try Self.decode(Tables.self, at: url)
         #expect(!tables.tables.isEmpty)
     }
@@ -1235,7 +1241,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "table",
-            at: directory.appending(path: Tables.jsonPath),
+            at: directory.appending(path: Tables.location.path),
             for: Table.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1244,7 +1250,7 @@ struct DataTests {
     @Test
     func `Decode optional features`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: OptionalFeatures.jsonPath)
+        let url = directory.appending(path: OptionalFeatures.location.path)
         let optionalFeatures = try Self.decode(OptionalFeatures.self, at: url)
         #expect(!optionalFeatures.optionalFeatures.isEmpty)
     }
@@ -1254,7 +1260,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "optionalfeature",
-            at: directory.appending(path: OptionalFeatures.jsonPath),
+            at: directory.appending(path: OptionalFeatures.location.path),
             for: OptionalFeature.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1263,7 +1269,7 @@ struct DataTests {
     @Test
     func `Decode psionics`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Psionics.jsonPath)
+        let url = directory.appending(path: Psionics.location.path)
         let psionics = try Self.decode(Psionics.self, at: url)
         #expect(!psionics.psionics.isEmpty)
     }
@@ -1273,7 +1279,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "psionic",
-            at: directory.appending(path: Psionics.jsonPath),
+            at: directory.appending(path: Psionics.location.path),
             for: Psionic.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1282,7 +1288,7 @@ struct DataTests {
     @Test
     func `Decode recipes`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Recipes.jsonPath)
+        let url = directory.appending(path: Recipes.location.path)
         let recipes = try Self.decode(Recipes.self, at: url)
         #expect(!recipes.recipes.isEmpty)
     }
@@ -1292,7 +1298,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "recipe",
-            at: directory.appending(path: Recipes.jsonPath),
+            at: directory.appending(path: Recipes.location.path),
             for: Recipe.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1301,7 +1307,7 @@ struct DataTests {
     @Test
     func `Decode rewards`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Rewards.jsonPath)
+        let url = directory.appending(path: Rewards.location.path)
         let rewards = try Self.decode(Rewards.self, at: url)
         #expect(!rewards.rewards.isEmpty)
     }
@@ -1311,7 +1317,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "reward",
-            at: directory.appending(path: Rewards.jsonPath),
+            at: directory.appending(path: Rewards.location.path),
             for: Reward.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1320,7 +1326,7 @@ struct DataTests {
     @Test
     func `Decode bastion facilities`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: BastionFacilities.jsonPath)
+        let url = directory.appending(path: BastionFacilities.location.path)
         let facilities = try Self.decode(BastionFacilities.self, at: url)
         #expect(!facilities.facilities.isEmpty)
     }
@@ -1330,7 +1336,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "facility",
-            at: directory.appending(path: BastionFacilities.jsonPath),
+            at: directory.appending(path: BastionFacilities.location.path),
             for: BastionFacility.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1339,7 +1345,7 @@ struct DataTests {
     @Test
     func `Decode character options`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: CharacterOptions.jsonPath)
+        let url = directory.appending(path: CharacterOptions.location.path)
         let characterOptions = try Self.decode(CharacterOptions.self, at: url)
         #expect(!characterOptions.characterOptions.isEmpty)
     }
@@ -1349,7 +1355,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "charoption",
-            at: directory.appending(path: CharacterOptions.jsonPath),
+            at: directory.appending(path: CharacterOptions.location.path),
             for: CharacterOption.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1382,7 +1388,7 @@ struct DataTests {
     @Test
     func `Decode spell sources`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: SpellSources.jsonPath)
+        let url = directory.appending(path: SpellSources.location.path)
         let sources = try Self.decode(SpellSources.self, at: url)
         #expect(!sources.spells.isEmpty)
     }
@@ -1390,7 +1396,7 @@ struct DataTests {
     @Test
     func `Decode feats`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Feats.jsonPath)
+        let url = directory.appending(path: Feats.location.path)
         let feats = try Self.decode(Feats.self, at: url)
         #expect(!feats.feats.isEmpty)
         // Every version that a feat writes follows it.
@@ -1403,7 +1409,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "feat",
-            at: directory.appending(path: Feats.jsonPath),
+            at: directory.appending(path: Feats.location.path),
             for: Feat.CodingKeys.self,
         )
         #expect(unknownKeys == [])
@@ -1432,7 +1438,7 @@ struct DataTests {
     @Test
     func `Decode vehicles`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Vehicles.jsonPath)
+        let url = directory.appending(path: Vehicles.location.path)
         let vehicles = try Self.decode(Vehicles.self, at: url)
         #expect(!vehicles.vehicles.isEmpty)
         #expect(!vehicles.upgrades.isEmpty)
@@ -1441,7 +1447,7 @@ struct DataTests {
     @Test
     func `Vehicle keys are all known`() throws {
         let directory = try #require(Self.directory)
-        let url = directory.appending(path: Vehicles.jsonPath)
+        let url = directory.appending(path: Vehicles.location.path)
 
         // Each kind of vehicle has the keys of the type that describes it, besides those of any vehicle.
         func unknownKeys(of type: String, for key: (some CodingKey).Type) throws -> Set<String> {
@@ -1461,7 +1467,7 @@ struct DataTests {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
             in: "vehicleUpgrade",
-            at: directory.appending(path: Vehicles.jsonPath),
+            at: directory.appending(path: Vehicles.location.path),
             for: VehicleUpgrade.CodingKeys.self,
         )
         #expect(unknownKeys == [])

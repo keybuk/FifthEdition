@@ -27,9 +27,6 @@ import MemberwiseInit
 /// ```
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Actions: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/actions.json"
-
     /// Collection of rules for actions.
     @Init(label: "_")
     public var actions: [Action.Rules]
@@ -50,5 +47,5 @@ extension Actions: PublishedContentContainer {
     public static let collections: [ContentCollection<Self>] = [.init(\.actions)]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/actions.json")
 }

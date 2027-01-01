@@ -49,12 +49,6 @@ import MemberwiseInit
 /// version of.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Classes: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the directory within the 5etools source archive containing the per-class data files.
-    public static let jsonBasePath: String = "data/class"
-
-    /// Relative path of the index data file within the 5etools source archive.
-    public static let jsonIndexPath: String = "\(jsonBasePath)/index.json"
-
     /// Collection of classes.
     public var classes: [CharacterClass] = []
 
@@ -81,7 +75,7 @@ extension Classes: ContentContainer {
     ]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .indexed(indexPath: jsonIndexPath, basePath: jsonBasePath)
+    public static let location: ContentLocation = .indexed(indexPath: "data/class/index.json", basePath: "data/class")
 }
 
 extension Classes: CopyableContentContainer {

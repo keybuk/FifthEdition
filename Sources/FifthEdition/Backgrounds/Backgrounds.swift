@@ -37,9 +37,6 @@ import MemberwiseInit
 /// <doc:Parsing#Resolving-Copies> for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Backgrounds: Encodable, Equatable, Hashable, Sendable {
-    /// Relative path of the data file within the 5etools source archive.
-    public static let jsonPath: String = "data/backgrounds.json"
-
     /// Collection of backgrounds.
     @Init(label: "_")
     public var backgrounds: [Background]
@@ -60,7 +57,7 @@ extension Backgrounds: ContentContainer {
     public static let collections: [ContentCollection<Self>] = [.init(\.backgrounds)]
 
     /// Where the data files of the container are found.
-    public static let location: ContentLocation = .shared(path: jsonPath)
+    public static let location: ContentLocation = .shared(path: "data/backgrounds.json")
 }
 
 extension Backgrounds: CopyableContentContainer {
