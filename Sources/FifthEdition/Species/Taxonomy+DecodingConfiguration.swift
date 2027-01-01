@@ -8,7 +8,7 @@
 import MemberwiseInit
 
 public extension Taxonomy {
-    /// Configuration for decoding species and subspecies that may be copies of those in another file.
+    /// Configuration for decoding species, subspecies, and their fluff, that may be copies of those in another file.
     @MemberwiseInit(.public)
     struct DecodingConfiguration: Equatable, Hashable, Sendable {
         /// Species from other files that copies may start from, and that subspecies may belong to.
@@ -16,6 +16,11 @@ public extension Taxonomy {
 
         /// Subspecies from other files that copies may start from.
         public var subspecies: CopyDecodingConfiguration<Subspecies>
+
+        /// Fluff from other files that copies may start from.
+        ///
+        /// Fluff has no edition, so this doesn't need the edition of any source.
+        public var fluff: CopyDecodingConfiguration<Fluff<Species>> = .init(editions: [:])
     }
 }
 

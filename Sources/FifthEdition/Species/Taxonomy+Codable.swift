@@ -11,6 +11,7 @@ extension Taxonomy {
     enum CodingKeys: String, CodingKey {
         case species = "race"
         case subspecies = "subrace"
+        case fluff = "raceFluff"
         case meta = "_meta"
     }
 }
@@ -40,6 +41,12 @@ extension Taxonomy: DecodableWithConfiguration {
         unresolved.formUnion(copies.unresolved)
         let editions = configuration.subspecies.editions
         subspecies = copies.elements.map { $0.content.inferringEdition(from: editions) }
+        fluff = try container.decodeCopies(
+            Fluff<Species>.self,
+            forKey: .fluff,
+            configuration: configuration.fluff,
+            unresolved: &unresolved,
+        )
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
 
         // A version of a subspecies changes the traits of its species as well as its own, so it starts from both.

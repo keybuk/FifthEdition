@@ -189,7 +189,7 @@ These containers have copies:
 | ``Recipes`` | ``CopyDecodingConfiguration`` of ``Recipe`` |
 | ``Rewards`` | ``CopyDecodingConfiguration`` of ``Reward`` |
 | ``Spells`` | ``Spells/DecodingConfiguration``, for spells and their fluff |
-| ``Taxonomy`` | ``Taxonomy/DecodingConfiguration``, for species and subspecies |
+| ``Taxonomy`` | ``Taxonomy/DecodingConfiguration``, for species, subspecies, and their fluff |
 
 Every one but ``Homebrew`` conforms to ``CopyableContentContainer``, so that the same code can resolve the copies in any
 of them. ``Homebrew`` can also be decoded without a configuration, which leaves out the copies whose parents are in other

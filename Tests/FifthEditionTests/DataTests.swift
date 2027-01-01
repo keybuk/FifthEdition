@@ -1218,6 +1218,14 @@ struct DataTests {
     }
 
     @Test
+    func `Every species and subspecies that has fluff finds it`() throws {
+        let containers = try Self.decodeResolvingCopies(Taxonomy.self)
+        let fluff = containers.values.flatMap(\.fluff)
+        Self.checkFluff(of: containers.values.flatMap(\.species), in: fluff)
+        Self.checkFluff(of: containers.values.flatMap(\.subspecies), in: fluff)
+    }
+
+    @Test
     func `Subspecies keys are all known`() throws {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(

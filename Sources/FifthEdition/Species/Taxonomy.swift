@@ -10,7 +10,7 @@ import MemberwiseInit
 /// Species of characters, and their subspecies.
 ///
 /// Each species is parsed as a ``Species`` and available through the ``species`` property, and each subspecies as a
-/// ``Subspecies`` through the ``subspecies`` property.
+/// ``Subspecies`` through the ``subspecies`` property. The lore and images of both are in the ``fluff`` property.
 ///
 /// ## Parsing
 /// The collection of species in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
@@ -31,11 +31,13 @@ import MemberwiseInit
 /// }
 /// ```
 ///
+/// The fluff is in another file, at ``fluffLocation``, which also decodes to this container.
+///
 /// ## Copies
-/// A species or subspecies may be a ``Copy`` of another, its parent. Decoding with a ``DecodingConfiguration`` resolves
-/// every copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. No
-/// copy in the 5etools data has a parent in another file, so an empty configuration is enough. See
-/// <doc:Parsing#Resolving-Copies> for more.
+/// A species or subspecies may be a ``Copy`` of another, its parent, and so may fluff. Decoding with a
+/// ``DecodingConfiguration`` resolves every copy, or throws ``UnresolvedCopiesError`` when neither the file nor the
+/// configuration holds its parent. No copy in the 5etools data has a parent in another file, so an empty configuration
+/// is enough. See <doc:Parsing#Resolving-Copies> for more.
 ///
 /// ## Versions
 /// A species may have versions, such as a dragonborn of each color. Each is a complete species, and follows the species
@@ -48,6 +50,11 @@ public struct Taxonomy: Encodable, Equatable, Hashable, Sendable {
     /// Collection of subspecies.
     public var subspecies: [Subspecies] = []
 
+    /// Lore about species and subspecies, and images of them.
+    ///
+    /// That of a subspecies has the name of the species that the subspecies makes, such as "Dwarf (Hill)".
+    public var fluff: [Fluff<Species>] = []
+
     /// Metadata.
     public var meta: Meta?
 }
@@ -57,7 +64,11 @@ extension Taxonomy: ContentContainer {
     public static let collections: [ContentCollection<Self>] = [
         .init(\.species),
         .init(\.subspecies),
+        .init(\.fluff, location: fluffLocation),
     ]
+
+    /// Where the data file of the ``fluff`` is found.
+    public static let fluffLocation: ContentLocation = .shared(path: "data/fluff-races.json")
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/races.json")
@@ -88,6 +99,7 @@ extension Taxonomy: CopyableContentContainer {
         switch entity {
         case .species: configuration.species.addParents(contents)
         case .subspecies: configuration.subspecies.addParents(contents)
+        case .speciesFluff: configuration.fluff.addParents(contents)
         default: break
         }
     }
