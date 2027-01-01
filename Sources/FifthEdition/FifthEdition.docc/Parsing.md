@@ -8,7 +8,7 @@ The 5etools data is a directory of files, each of which decodes to a container s
 container that conforms to ``ContentContainer`` says where its files are found, and what kinds of content they hold, so
 that the same code can load any of them. Loading one takes up to four steps:
 
-1. Find the files from the ``ContentContainer/location`` of the container.
+1. Find the files from the ``ContentCollection/location`` of each of the ``ContentContainer/collections``.
 2. Decode each file, supplying any content from other files that it copies.
 3. Read the content from each of the ``ContentContainer/collections``.
 4. Make the content that comes from combining two others, such as a +1 Longsword.
@@ -26,7 +26,7 @@ doesn't conform. Nor does ``SpellSources``, which holds no content of its own.
 ## Finding Files
 
 A ``ContentLocation`` is either a single file shared by every source, or an ``Index`` that lists a file for each of
-them. This function returns the files for both:
+them. These functions return the files for both:
 
 ```swift
 func fileURLs(at location: ContentLocation) throws -> [URL] {
@@ -41,7 +41,14 @@ func fileURLs(at location: ContentLocation) throws -> [URL] {
         return [sourceURL.appending(path: path)]
     }
 }
+
+func fileURLs<Container: ContentContainer>(of _: Container.Type) throws -> [URL] {
+    try Set(Container.collections.map(\.location)).flatMap(fileURLs(at:))
+}
 ```
+
+Most collections are in the files at the ``ContentContainer/location`` of the container, but some have files of their
+own. Each file decodes to the container, with only the collections that are in the file.
 
 To load only some sources from an index, look them up by the keys of ``Index/entries`` instead.
 
@@ -62,7 +69,7 @@ Every other container needs these to decode, and gives its content the ``Publish
 
 ```swift
 func load<Container: PublishedContentContainer>(_: Container.Type) throws -> [Container] {
-    try fileURLs(at: Container.location).map { url in
+    try fileURLs(of: Container.self).map { url in
         try decoder.decode(Container.self, from: Data(contentsOf: url), configuration: editions)
     }
 }
@@ -200,7 +207,7 @@ func loadResolvingCopies<Container: CopyableContentContainer>(
 ) throws -> [Container] {
     var configuration = configuration
     var containers: [Container] = []
-    var pending = try fileURLs(at: Container.location)
+    var pending = try fileURLs(of: Container.self)
     while !pending.isEmpty {
         var unresolved: [URL] = []
         var unresolvedError: UnresolvedCopiesError?
@@ -271,6 +278,20 @@ Those bestiaries may hold copies too, so decode them in the same way.
 ```swift
 bestiary.addParents(to: &configuration.creatures)
 spells.addParents(to: &configuration.spells)
+```
+
+Keep the ``ContentCollection/location`` of every collection by its kind, to know which files those are:
+
+```swift
+func locations<Container: ContentContainer>(of _: Container.Type) -> [Entity: ContentLocation] {
+    Container.collections.reduce(into: [:]) { $0[$1.entity] = $1.location }
+}
+
+let knownLocations = locations(of: Bestiary.self).merging(locations(of: Spells.self)) { $1 }
+for (entity, sources) in error.sources {
+    guard let location = knownLocations[entity] else { continue }
+    // Decode the files of the sources at the location.
+}
 ```
 
 ### Supplying Stored Content

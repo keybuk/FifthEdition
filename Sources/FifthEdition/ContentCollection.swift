@@ -23,6 +23,9 @@ public struct ContentCollection<Container>: Sendable {
     /// such as the groups of items in ``Items/groups``.
     public let entity: Entity
 
+    /// Where the data files of the collection are found, or `nil` when they are those of the container.
+    private let _location: ContentLocation?
+
     /// Closure that returns the content of a container, with its type erased.
     private let erasedContent: @Sendable (Container) -> [any CodableContent]
 
@@ -37,11 +40,14 @@ public struct ContentCollection<Container>: Sendable {
     /// - Parameters:
     ///   - keyPath: Key path of the property of the container that holds the content.
     ///   - entity: Kind of the content, when it differs from the kind of its type.
+    ///   - location: Where the data files of the collection are found, or `nil` when they are those of the container.
     public init<Content: CodableContent>(
         _ keyPath: KeyPath<Container, [Content]> & Sendable,
         entity: Entity = Content.entity,
+        location: ContentLocation? = nil,
     ) {
         self.entity = entity
+        _location = location
         erasedContent = { $0[keyPath: keyPath] }
         self.keyPath = keyPath
         type = Content.self
@@ -58,10 +64,20 @@ public struct ContentCollection<Container>: Sendable {
     }
 }
 
+public extension ContentCollection where Container: ContentContainer {
+    /// Where the data files of the collection are found.
+    ///
+    /// This differs from the ``ContentContainer/location`` of the container when the content is in files of its own.
+    /// Each of those also decodes to the container.
+    var location: ContentLocation {
+        _location ?? Container.location
+    }
+}
+
 extension ContentCollection: Equatable {
     public static func == (lhs: Self, rhs: Self) -> Bool {
         // The type of the content and the closure follow from the key path, so they are not compared.
-        lhs.keyPath == rhs.keyPath && lhs.entity == rhs.entity
+        lhs.keyPath == rhs.keyPath && lhs.entity == rhs.entity && lhs._location == rhs._location
     }
 }
 
@@ -69,5 +85,6 @@ extension ContentCollection: Hashable {
     public func hash(into hasher: inout Hasher) {
         hasher.combine(keyPath)
         hasher.combine(entity)
+        hasher.combine(_location)
     }
 }

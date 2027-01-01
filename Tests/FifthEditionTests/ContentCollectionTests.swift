@@ -65,11 +65,27 @@ struct ContentCollectionTests {
     }
 
     @Test
-    func `Collections are equal when their property and entity are`() {
+    func `location is that of the container by default`() {
+        #expect(ContentCollection(\Items.items).location == Items.location)
+    }
+
+    @Test
+    func `location can differ from that of the container`() {
+        let location = ContentLocation.shared(path: "data/magicvariants.json")
+        #expect(ContentCollection(\Items.items, location: location).location == location)
+    }
+
+    @Test
+    func `Collections are equal when their property, entity and location are`() {
         let collection = ContentCollection(\Items.groups, entity: .itemGroup)
         #expect(collection == ContentCollection(\Items.groups, entity: .itemGroup))
         #expect(collection != ContentCollection(\Items.groups))
         #expect(collection != ContentCollection(\Items.items, entity: .itemGroup))
+        #expect(collection != ContentCollection(
+            \Items.groups,
+            entity: .itemGroup,
+            location: .shared(path: "data/magicvariants.json"),
+        ))
     }
 
     @Test
