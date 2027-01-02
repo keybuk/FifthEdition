@@ -1045,6 +1045,83 @@ struct HomebrewCodableTests {
     }
 
     @Test
+    func `Homebrew with objects, traps, and hazards`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "object": [
+                    {
+                        "name": "Sand Barrel",
+                        "source": "SandsOfDoom",
+                        "_edition": "one",
+                        "size": [
+                            "M"
+                        ],
+                        "objectType": "U",
+                        "hp": 18
+                    }
+                ],
+                "trap": [
+                    {
+                        "name": "Sandfall",
+                        "source": "SandsOfDoom",
+                        "_edition": "one",
+                        "trapHazType": "MECH",
+                        "entries": []
+                    }
+                ],
+                "hazard": [
+                    {
+                        "name": "Sand",
+                        "source": "SandsOfDoom",
+                        "_edition": "one",
+                        "entries": []
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                objects: [
+                    Object(
+                        name: "Sand Barrel",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        type: .unknown,
+                        size: [.medium],
+                        hitPoints: .fixed(18),
+                    ),
+                ],
+                traps: [Trap(name: "Sandfall", source: "SandsOfDoom", edition: .modern, type: .mechanical)],
+                hazards: [Hazard(name: "Sand", source: "SandsOfDoom", edition: .modern)],
+            ),
+        )
+    }
+
+    @Test
     func `Homebrew with classes, subclasses, and their features`() throws {
         try testCodable(
             json: """

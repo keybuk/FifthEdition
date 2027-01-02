@@ -144,6 +144,9 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of groups of name tables.
     public var nameTableGroups: [NameTableGroup] = []
 
+    /// List of objects.
+    public var objects: [Object] = []
+
     /// List of optional features.
     public var optionalFeatures: [OptionalFeature] = []
 
@@ -164,6 +167,12 @@ public struct Homebrew: Equatable, Hashable, Sendable {
 
     /// List of tables.
     public var tables: [Table] = []
+
+    /// List of traps.
+    public var traps: [Trap] = []
+
+    /// List of hazards.
+    public var hazards: [Hazard] = []
 
     /// List of rules.
     public var rules: [Rule] = []
@@ -220,6 +229,7 @@ extension Homebrew: ContentContainer {
         .init(\.feats),
         .init(\.languages),
         .init(\.nameTableGroups),
+        .init(\.objects),
         .init(\.optionalFeatures),
         .init(\.psionics),
         .init(\.species),
@@ -227,6 +237,8 @@ extension Homebrew: ContentContainer {
         .init(\.recipes),
         .init(\.rewards),
         .init(\.tables),
+        .init(\.traps),
+        .init(\.hazards),
         .init(\.rules),
         .init(\.skills),
         .init(\.senses),
