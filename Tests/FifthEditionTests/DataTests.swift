@@ -1563,6 +1563,12 @@ struct DataTests {
     }
 
     @Test
+    func `Every vehicle that has fluff finds it`() throws {
+        let containers = try Self.urls(of: Vehicles.self).map { try Self.decode(Vehicles.self, at: $0) }
+        Self.checkFluff(of: containers.flatMap(\.vehicles), in: containers.flatMap(\.fluff))
+    }
+
+    @Test
     func `Vehicle keys are all known`() throws {
         let directory = try #require(Self.directory)
         let url = directory.appending(path: Vehicles.location.path)
