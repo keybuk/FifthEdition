@@ -843,6 +843,82 @@ struct HomebrewCodableTests {
     }
 
     @Test
+    func `Homebrew with backgrounds and character options`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "background": [
+                    {
+                        "name": "Sand Sweeper",
+                        "source": "SandsOfDoom",
+                        "edition": "one",
+                        "entries": [
+                            "The work is never done."
+                        ]
+                    }
+                ],
+                "charoption": [
+                    {
+                        "name": "Sunstroke",
+                        "source": "SandsOfDoom",
+                        "_edition": "one",
+                        "optionType": [
+                            "CS"
+                        ],
+                        "entries": [
+                            "You saw a lake, and told everybody."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                backgrounds: [
+                    Background(
+                        name: "Sand Sweeper",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        entries: ["The work is never done."],
+                    ),
+                ],
+                characterOptions: [
+                    CharacterOption(
+                        name: "Sunstroke",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        types: [.characterSecret],
+                        entries: ["You saw a lake, and told everybody."],
+                    ),
+                ],
+            ),
+        )
+    }
+
+    @Test
     func `Homebrew with languages, tables, and rules`() throws {
         try testCodable(
             json: """

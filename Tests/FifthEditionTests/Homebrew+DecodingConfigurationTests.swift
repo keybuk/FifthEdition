@@ -444,4 +444,20 @@ struct HomebrewDecodingConfigurationTests {
         #expect(homebrew.magicVariants.map(\.requirements) == [shield.requirements])
         #expect(homebrew.magicVariants.map(\.inherited.rarity) == [.veryRare])
     }
+
+    @Test
+    func `Copies of backgrounds`() throws {
+        let data = Self.data(#"""
+        "background": [{"name": "Bigger Acolyte", "source": "HB", "_copy": {"name": "Acolyte", "source": "PHB"}}]
+        """#)
+        let acolyte = Background(name: "Acolyte", source: "PHB", entries: ["You served in a temple."])
+        #expect(throws: UnresolvedCopiesError([.background: ["Acolyte|PHB"]])) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        var configuration = Homebrew.emptyConfiguration()
+        Homebrew.addParents([acolyte], of: .background, to: &configuration)
+        let homebrew = try JSONDecoder().decode(Homebrew.self, from: data, configuration: configuration)
+        #expect(homebrew.backgrounds.map(\.entries) == [acolyte.entries])
+    }
 }
