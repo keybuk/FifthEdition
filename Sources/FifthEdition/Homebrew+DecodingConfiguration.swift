@@ -62,6 +62,9 @@ public extension Homebrew {
         /// Rewards that may be copied, by their identifiers.
         public var rewards: Rewards.DecodingConfiguration = .init(editions: [:])
 
+        /// Upgrades to vehicles that may be copied, by their identifiers.
+        public var vehicles: Vehicles.DecodingConfiguration = .init(editions: [:])
+
         /// Decks and cards that may be copied, by their identifiers.
         public var decks: Decks.DecodingConfiguration = .init(editions: [:])
 
@@ -91,6 +94,7 @@ public extension Homebrew.DecodingConfiguration {
             species: .init(editions: editions),
             recipes: .init(editions: editions),
             rewards: .init(editions: editions),
+            vehicles: .init(editions: editions),
             decks: .init(editions: editions),
             facilities: .init(editions: editions),
         )
@@ -138,6 +142,7 @@ extension Homebrew: CopyableContentContainer {
         Taxonomy.addParents(contents, of: entity, to: &configuration.species)
         Recipes.addParents(contents, of: entity, to: &configuration.recipes)
         Rewards.addParents(contents, of: entity, to: &configuration.rewards)
+        Vehicles.addParents(contents, of: entity, to: &configuration.vehicles)
         Decks.addParents(contents, of: entity, to: &configuration.decks)
         BastionFacilities.addParents(contents, of: entity, to: &configuration.facilities)
     }

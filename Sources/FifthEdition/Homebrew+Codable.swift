@@ -358,11 +358,12 @@ extension Homebrew: DecodableWithConfiguration {
         hazards = try container.decodeContentsIfPresent(Hazard.self, forKey: .hazards, editions: editions)
         rules = try container.decodeContentsIfPresent(Rule.self, forKey: .rules, editions: editions)
         vehicles = try container.decodeContentsIfPresent(Vehicle.self, forKey: .vehicles, editions: editions)
-        vehicleUpgrades = try container.decodeContentsIfPresent(
+        vehicleUpgrades = try container.decodeCopies(
             VehicleUpgrade.self,
             forKey: .vehicleUpgrades,
-            editions: editions,
-        )
+            configuration: configuration.vehicles.upgrades,
+            unresolved: &unresolved,
+        ).inferringEditions(from: editions)
         skills = try container.decodeContentsIfPresent(Skill.Rules.self, forKey: .skills, editions: editions)
         senses = try container.decodeContentsIfPresent(Sense.Rules.self, forKey: .senses, editions: editions)
         decks = try container.decodeCopies(

@@ -28,7 +28,6 @@ struct DataLoader {
         Skills.self,
         Tables.self,
         TrapsAndHazards.self,
-        Vehicles.self,
     ]
 
     /// Containers whose content may be copies of that in other files, and that need no templates.
@@ -48,6 +47,7 @@ struct DataLoader {
         Rewards.self,
         Spells.self,
         Taxonomy.self,
+        Vehicles.self,
     ]
 
     /// Reads the mundane items and the rules that items refer to.

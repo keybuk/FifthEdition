@@ -75,7 +75,7 @@ func load<Container: PublishedContentContainer>(_: Container.Type) throws -> [Co
     }
 }
 
-let vehicles = try load(Vehicles.self)
+let trapsAndHazards = try load(TrapsAndHazards.self)
 ```
 
 ``Homebrew`` says which edition its content is for, so doesn't need these.
@@ -117,8 +117,8 @@ if let published = content as? any PublishedContent {
 When the type of the container is known, its properties are simpler, and keep the type of the content:
 
 ```swift
-for vehicles in try load(Vehicles.self) {
-    for vehicle in vehicles.vehicles {
+for trapsAndHazards in try load(TrapsAndHazards.self) {
+    for trap in trapsAndHazards.traps {
         // ...
     }
 }
@@ -192,6 +192,7 @@ These containers have copies:
 | ``Rewards`` | ``Rewards/DecodingConfiguration``, for rewards and their fluff |
 | ``Spells`` | ``Spells/DecodingConfiguration``, for spells and their fluff |
 | ``Taxonomy`` | ``Taxonomy/DecodingConfiguration``, for species, subspecies, and their fluff |
+| ``Vehicles`` | ``Vehicles/DecodingConfiguration``, for upgrades to vehicles, and the fluff of vehicles |
 
 Every one conforms to ``CopyableContentContainer``, so that the same code can resolve the copies in any of them.
 

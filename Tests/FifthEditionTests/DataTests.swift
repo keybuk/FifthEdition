@@ -105,7 +105,6 @@ struct DataTests {
         Skills.self,
         Tables.self,
         TrapsAndHazards.self,
-        Vehicles.self,
     ]
 
     /// Containers that hold copies, and need no templates to resolve them.
@@ -125,6 +124,7 @@ struct DataTests {
         Rewards.self,
         Spells.self,
         Taxonomy.self,
+        Vehicles.self,
     ]
 
     /// Kinds of content that the schema has, but the data has none of.
@@ -1575,8 +1575,8 @@ struct DataTests {
 
     @Test
     func `Every vehicle that has fluff finds it`() throws {
-        let containers = try Self.urls(of: Vehicles.self).map { try Self.decode(Vehicles.self, at: $0) }
-        Self.checkFluff(of: containers.flatMap(\.vehicles), in: containers.flatMap(\.fluff))
+        let containers = try Self.decodeResolvingCopies(Vehicles.self)
+        Self.checkFluff(of: containers.values.flatMap(\.vehicles), in: containers.values.flatMap(\.fluff))
     }
 
     @Test

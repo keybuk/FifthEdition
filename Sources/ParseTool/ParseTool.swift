@@ -29,6 +29,7 @@ struct ParseTool: ParsableCommand {
         Rewards.self,
         Spells.self,
         Taxonomy.self,
+        Vehicles.self,
     ]
 
     /// Directory of the 5etools source.
