@@ -243,7 +243,9 @@ struct HomebrewDecodingConfigurationTests {
             from: data,
             configuration: Homebrew.DecodingConfiguration(
                 psionics: CopyDecodingConfiguration([beacon.uid: beacon], editions: [:]),
-                facilities: CopyDecodingConfiguration([bedroom.uid: bedroom], editions: [:]),
+                facilities: .init(
+                    facilities: CopyDecodingConfiguration([bedroom.uid: bedroom], editions: [:]),
+                ),
             ),
         )
         #expect(homebrew.psionics.map(\.type) == [.talent])
@@ -281,8 +283,8 @@ struct HomebrewDecodingConfigurationTests {
             Homebrew.self,
             from: data,
             configuration: Homebrew.DecodingConfiguration(
-                recipes: CopyDecodingConfiguration([rations.uid: rations], editions: [:]),
-                rewards: CopyDecodingConfiguration([charm.uid: charm], editions: [:]),
+                recipes: .init(recipes: CopyDecodingConfiguration([rations.uid: rations], editions: [:])),
+                rewards: .init(rewards: CopyDecodingConfiguration([charm.uid: charm], editions: [:])),
             ),
         )
         #expect(homebrew.recipes.map(\.instructions) == [rations.instructions])
@@ -320,5 +322,19 @@ struct HomebrewDecodingConfigurationTests {
         )
         #expect(homebrew.decks.map(\.cards) == [deck.cards])
         #expect(homebrew.cards.map(\.entries) == [card.entries])
+    }
+
+    @Test
+    func `Containers add their content to the configuration of its kind`() {
+        let bedroom = BastionFacility(name: "Bedroom", source: "XDMG", type: .basic, entries: ["Somewhere to sleep."])
+        let rations = Recipe(name: "Iron Rations", source: "HF", ingredients: ["Hardtack"], instructions: ["Chew."])
+        let charm = Reward(name: "Charm of Feather Falling", source: "DMG", type: .charm, entries: ["You fall."])
+        var configuration = Homebrew.DecodingConfiguration()
+        BastionFacilities(facilities: [bedroom]).addParents(to: &configuration.facilities)
+        Recipes(recipes: [rations]).addParents(to: &configuration.recipes)
+        Rewards(rewards: [charm]).addParents(to: &configuration.rewards)
+        #expect(configuration.facilities.facilities.parents == [bedroom.uid: bedroom])
+        #expect(configuration.recipes.recipes.parents == [rations.uid: rations])
+        #expect(configuration.rewards.rewards.parents == [charm.uid: charm])
     }
 }
