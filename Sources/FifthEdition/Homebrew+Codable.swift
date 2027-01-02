@@ -32,7 +32,11 @@ extension Homebrew: Encodable {
         case items = "item"
         case itemGroups = "itemGroup"
         case baseItems = "baseitem"
-        // TODO: itemProperty, itemType, itemEntry, itemTypeAdditionalEntries, itemMastery.
+        case itemProperties = "itemProperty"
+        case itemTypes = "itemType"
+        case itemEntries = "itemEntry"
+        case itemTypeAdditions = "itemTypeAdditionalEntries"
+        case itemMasteries = "itemMastery"
         case magicVariants = "magicvariant"
         case linkedLootTables
         // TODO: itemFluff, background, backgroundFluff, charoption, charoptionFluff.
@@ -89,6 +93,11 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!items.isEmpty ? items : nil, forKey: .items)
         try container.encodeIfPresent(!itemGroups.isEmpty ? itemGroups : nil, forKey: .itemGroups)
         try container.encodeIfPresent(!baseItems.isEmpty ? baseItems : nil, forKey: .baseItems)
+        try container.encodeIfPresent(!itemProperties.isEmpty ? itemProperties : nil, forKey: .itemProperties)
+        try container.encodeIfPresent(!itemTypes.isEmpty ? itemTypes : nil, forKey: .itemTypes)
+        try container.encodeIfPresent(!itemEntries.isEmpty ? itemEntries : nil, forKey: .itemEntries)
+        try container.encodeIfPresent(!itemTypeAdditions.isEmpty ? itemTypeAdditions : nil, forKey: .itemTypeAdditions)
+        try container.encodeIfPresent(!itemMasteries.isEmpty ? itemMasteries : nil, forKey: .itemMasteries)
         try container.encodeIfPresent(!magicVariants.isEmpty ? magicVariants : nil, forKey: .magicVariants)
         try container.encodeLootTables(linkedLootTables, forKey: .linkedLootTables)
         try container.encodeIfPresent(!conditions.isEmpty ? conditions : nil, forKey: .conditions)
@@ -204,6 +213,23 @@ extension Homebrew: DecodableWithConfiguration {
             configuration: configuration.baseItems,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
+        itemProperties = try container.decodeContentsIfPresent(
+            ItemProperty.Rules.self,
+            forKey: .itemProperties,
+            editions: editions,
+        )
+        itemTypes = try container.decodeItemTypes(forKey: .itemTypes, editions: editions)
+        itemEntries = try container.decodeContentsIfPresent(ItemEntry.self, forKey: .itemEntries, editions: editions)
+        itemTypeAdditions = try container.decodeContentsIfPresent(
+            ItemType.AdditionalRules.self,
+            forKey: .itemTypeAdditions,
+            editions: editions,
+        )
+        itemMasteries = try container.decodeContentsIfPresent(
+            ItemMastery.Rules.self,
+            forKey: .itemMasteries,
+            editions: editions,
+        )
         magicVariants = try container.decodeCopies(
             MagicVariant.self,
             forKey: .magicVariants,

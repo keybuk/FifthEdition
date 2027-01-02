@@ -85,6 +85,21 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of mundane items.
     public var baseItems: [Item] = []
 
+    /// List of rules for properties of items.
+    public var itemProperties: [ItemProperty.Rules] = []
+
+    /// List of rules for types of item.
+    public var itemTypes: [ItemType.Rules] = []
+
+    /// List of text that several items share.
+    public var itemEntries: [ItemEntry] = []
+
+    /// List of text to add to the items of a type.
+    public var itemTypeAdditions: [ItemType.AdditionalRules] = []
+
+    /// List of rules for mastery properties.
+    public var itemMasteries: [ItemMastery.Rules] = []
+
     /// List of magic that mundane items may have.
     ///
     /// Use ``MagicVariants/items(from:)`` to make the items, which also needs ``linkedLootTables``.
@@ -169,6 +184,11 @@ extension Homebrew: ContentContainer {
         .init(\.items),
         .init(\.itemGroups, entity: .itemGroup),
         .init(\.baseItems, entity: .baseItem),
+        .init(\.itemProperties),
+        .init(\.itemTypes),
+        .init(\.itemEntries),
+        .init(\.itemTypeAdditions),
+        .init(\.itemMasteries),
         .init(\.magicVariants),
         .init(\.conditions),
         .init(\.diseases),

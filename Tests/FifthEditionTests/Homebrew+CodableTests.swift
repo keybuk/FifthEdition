@@ -666,6 +666,113 @@ struct HomebrewCodableTests {
     }
 
     @Test
+    func `Homebrew with rules and text for items`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "itemProperty": [
+                    {
+                        "abbreviation": "Gritty",
+                        "source": "SandsOfDoom",
+                        "_edition": "one",
+                        "entries": [
+                            "It gets everywhere."
+                        ]
+                    }
+                ],
+                "itemType": [
+                    {
+                        "name": "Sand",
+                        "abbreviation": "Sandy",
+                        "source": "SandsOfDoom",
+                        "_edition": "one"
+                    }
+                ],
+                "itemEntry": [
+                    {
+                        "name": "Grain",
+                        "source": "SandsOfDoom",
+                        "entriesTemplate": [
+                            "It is small."
+                        ]
+                    }
+                ],
+                "itemTypeAdditionalEntries": [
+                    {
+                        "name": "Tool",
+                        "source": "SandsOfDoom",
+                        "appliesTo": "T",
+                        "entries": [
+                            "Shake it out first."
+                        ]
+                    }
+                ],
+                "itemMastery": [
+                    {
+                        "name": "Scour",
+                        "source": "SandsOfDoom",
+                        "_edition": "one",
+                        "entries": [
+                            "It stings."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                itemProperties: [
+                    .init(
+                        name: "Gritty",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        property: ItemProperty(rawValue: "Gritty"),
+                        entries: ["It gets everywhere."],
+                    ),
+                ],
+                itemTypes: [
+                    .init(name: "Sand", source: "SandsOfDoom", edition: .modern, type: ItemType(rawValue: "Sandy")),
+                ],
+                itemEntries: [ItemEntry(name: "Grain", source: "SandsOfDoom", entries: ["It is small."])],
+                itemTypeAdditions: [
+                    .init(
+                        name: "Tool",
+                        source: "SandsOfDoom",
+                        appliesTo: Sourced(.tool),
+                        entries: ["Shake it out first."],
+                    ),
+                ],
+                itemMasteries: [
+                    .init(name: "Scour", source: "SandsOfDoom", edition: .modern, entries: ["It stings."]),
+                ],
+            ),
+        )
+    }
+
+    @Test
     func `Homebrew with magic variants, and the tables of treasure they are in`() throws {
         try testCodable(
             json: """
