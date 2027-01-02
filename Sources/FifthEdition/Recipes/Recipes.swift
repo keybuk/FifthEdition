@@ -9,7 +9,8 @@ import MemberwiseInit
 
 /// Recipes for the dishes and drinks of the D&D worlds.
 ///
-/// Each is parsed as a ``Recipe`` and available through the ``recipes`` property.
+/// Each is parsed as a ``Recipe`` and available through the ``recipes`` property. The lore and images of recipes
+/// are in the ``fluff`` property.
 ///
 /// ## Parsing
 /// The collection of recipes in the 5etools data can be obtained by parsing the file at ``location``. See
@@ -30,14 +31,20 @@ import MemberwiseInit
 /// }
 /// ```
 ///
+/// The fluff is in another file, at ``fluffLocation``, which also decodes to this container.
+///
 /// ## Copies
-/// A recipe may be a ``Copy`` of another, its parent. Decoding with a ``CopyDecodingConfiguration`` resolves every
-/// copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its parent. Nothing in
-/// the 5etools data is a copy, so an empty configuration is enough. See <doc:Parsing#Resolving-Copies> for more.
+/// A recipe may be a ``Copy`` of another, its parent, and so may fluff. Decoding with a ``DecodingConfiguration``
+/// resolves every copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its
+/// parent. No copy in the 5etools data has a parent in another file, so an empty configuration is enough. See
+/// <doc:Parsing#Resolving-Copies> for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Recipes: Encodable, Equatable, Hashable, Sendable {
     /// Collection of recipes.
-    public var recipes: [Recipe]
+    public var recipes: [Recipe] = []
+
+    /// Lore about recipes, and images of them.
+    public var fluff: [Fluff<Recipe>] = []
 
     /// Metadata.
     public var meta: Meta?
@@ -47,7 +54,11 @@ extension Recipes: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
         .init(\.recipes),
+        .init(\.fluff, location: fluffLocation),
     ]
+
+    /// Where the data file of the ``fluff`` is found.
+    public static let fluffLocation: ContentLocation = .shared(path: "data/fluff-recipes.json")
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/recipes.json")
@@ -57,8 +68,8 @@ extension Recipes: CopyableContentContainer {
     /// Returns a configuration that holds no parents or templates.
     /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
     /// - Returns: The configuration.
-    public static func emptyConfiguration(editions: SourceEditions) -> CopyDecodingConfiguration<Recipe> {
-        CopyDecodingConfiguration<Recipe>(editions: editions)
+    public static func emptyConfiguration(editions: SourceEditions) -> DecodingConfiguration {
+        DecodingConfiguration(editions: editions)
     }
 
     /// Adds content to the parents that a configuration holds.
@@ -73,9 +84,12 @@ extension Recipes: CopyableContentContainer {
     public static func addParents(
         _ contents: [any CodableContent],
         of entity: Entity,
-        to configuration: inout CopyDecodingConfiguration<Recipe>,
+        to configuration: inout DecodingConfiguration,
     ) {
-        guard entity == .recipe else { return }
-        configuration.addParents(contents)
+        switch entity {
+        case .recipe: configuration.recipes.addParents(contents)
+        case .recipeFluff: configuration.fluff.addParents(contents)
+        default: break
+        }
     }
 }
