@@ -15,11 +15,11 @@ import MemberwiseInit
 /// ## Copies
 /// Content of many kinds, such as a creature or spell, may be a ``Copy`` of another, its parent, which may come from a
 /// book or from other homebrew. Content that has versions, such as a creature or a class, is followed by them, as it
-/// is in the container of its kind. Decoding resolves each copy whose parent is in the same file, and leaves out any
-/// whose parent is not, or that applies a template.
+/// is in the container of its kind.
 ///
-/// To resolve those too, decode with a ``DecodingConfiguration`` that holds the parents and templates. Decoding then
-/// throws ``UnresolvedCopiesError`` when some are missing, which lists every one that the file needs:
+/// Decode with a ``DecodingConfiguration``, which holds templates, and the parents that are in other files. Decoding
+/// resolves every copy, or throws ``UnresolvedCopiesError`` when some are missing, which lists every one that the
+/// file needs:
 ///
 /// ```swift
 /// var configuration = Homebrew.DecodingConfiguration()

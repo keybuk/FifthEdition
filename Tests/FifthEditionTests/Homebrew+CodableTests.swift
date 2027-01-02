@@ -330,7 +330,7 @@ struct HomebrewCodableTests {
                 }
             ]
         }
-        """.utf8))
+        """.utf8), configuration: Homebrew.emptyConfiguration())
         #expect(homebrew.creatures.map(\.source) == ["GreatDale", "MTF"])
         #expect(homebrew.creatures.map(\._edition) == [.legacy, .legacy])
     }

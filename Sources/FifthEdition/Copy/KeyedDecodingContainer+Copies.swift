@@ -33,7 +33,7 @@ extension KeyedDecodingContainer {
     ///   - type: Type of the content.
     ///   - key: Key of the array.
     ///   - entity: Kind of the content, when it differs from the kind of its type.
-    ///   - configuration: Configuration that holds templates, and the parents from other files, if there are any.
+    ///   - configuration: Configuration that holds templates, and the parents from other files.
     ///   - unresolved: Error to which the parents and templates that are missing are added.
     /// - Returns: The content in order, or an empty array when the key is absent.
     /// - Throws: `DecodingError` when the data is not valid, a copy leads back to itself, or can't make a change.
@@ -41,7 +41,7 @@ extension KeyedDecodingContainer {
         _: Content.Type,
         forKey key: Key,
         entity: Entity = Content.entity,
-        configuration: CopyDecodingConfiguration<Content>?,
+        configuration: CopyDecodingConfiguration<Content>,
         unresolved: inout UnresolvedCopiesError,
     ) throws -> [Content] {
         let copies = try decodeCopyElements(
@@ -51,7 +51,6 @@ extension KeyedDecodingContainer {
             configuration: configuration,
         )
         unresolved.formUnion(copies.unresolved)
-        guard let configuration else { return copies.elements.map(\.content) }
         return copies.elements.map { $0.content.inferringEdition(from: configuration.editions) }
     }
 
@@ -87,14 +86,14 @@ extension KeyedDecodingContainer {
     /// - Parameters:
     ///   - type: Type of the content.
     ///   - key: Key of the array.
-    ///   - configuration: Configuration that holds templates, and the parents from other files, if there are any.
+    ///   - configuration: Configuration that holds templates, and the parents from other files.
     ///   - unresolved: Error to which the parents and templates that are missing are added.
     /// - Returns: The content in order, or an empty array when the key is absent.
     /// - Throws: `DecodingError` when the data is not valid, a copy leads back to itself, or can't make a change.
     func decodeCopiesAndVersions<Content: VersionDecodable>(
         _: Content.Type,
         forKey key: Key,
-        configuration: CopyDecodingConfiguration<Content>?,
+        configuration: CopyDecodingConfiguration<Content>,
         unresolved: inout UnresolvedCopiesError,
     ) throws -> [Content] {
         let copies = try decodeCopyElements(Content.self, forKey: key, configuration: configuration)
@@ -102,13 +101,12 @@ extension KeyedDecodingContainer {
         let contents = try copies.elements.flatMap { content, decoder in
             try [content] + content.decodeVersions(
                 from: decoder,
-                templates: configuration?.templates ?? [:],
+                templates: configuration.templates,
                 unresolved: &unresolved,
             )
         }
 
         // A version may be from another source than the content it is a version of.
-        guard let configuration else { return contents }
         return contents.map { $0.inferringEdition(from: configuration.editions) }
     }
 
@@ -124,7 +122,7 @@ extension KeyedDecodingContainer {
         _: Content.Type,
         forKey key: Key,
         entity: Entity = Content.entity,
-        configuration: CopyDecodingConfiguration<Content>?,
+        configuration: CopyDecodingConfiguration<Content>,
     ) throws -> (elements: [(content: Content, decoder: any Decoder)], unresolved: UnresolvedCopiesError) {
         guard contains(key) else { return ([], UnresolvedCopiesError()) }
 
@@ -135,11 +133,7 @@ extension KeyedDecodingContainer {
             try elements.append(CopyElement(decoder: container.superDecoder()))
         }
 
-        var resolver = CopyResolver(
-            elements: elements,
-            entity: entity,
-            configuration: configuration ?? CopyDecodingConfiguration(editions: [:]),
-        )
+        var resolver = CopyResolver(elements: elements, entity: entity, configuration: configuration)
         let copies: [(content: Content, decoder: any Decoder)] = try elements.indices.compactMap { index in
             guard let content = try resolver.content(at: index) else { return nil }
             return (content, elements[index].decoder)

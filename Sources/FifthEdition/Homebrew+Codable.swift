@@ -116,15 +116,6 @@ extension Homebrew: Encodable {
     }
 }
 
-extension Homebrew: Decodable {
-    /// Decodes homebrew, resolving the copies whose parents it holds and leaving out the rest.
-    /// - Parameter decoder: Decoder to read data from.
-    /// - Throws: `DecodingError` when the data is not valid, or a copy leads back to itself.
-    public init(from decoder: any Decoder) throws {
-        try self.init(from: decoder, resolvingWith: nil)
-    }
-}
-
 extension Homebrew: DecodableWithConfiguration {
     /// Decodes homebrew, resolving every copy with parents from the homebrew or the configuration.
     /// - Parameters:
@@ -133,19 +124,6 @@ extension Homebrew: DecodableWithConfiguration {
     /// - Throws: ``UnresolvedCopiesError`` when neither the homebrew nor the configuration holds a parent or template,
     ///   and `DecodingError` when the data is not valid, or a copy leads back to itself.
     public init(from decoder: any Decoder, configuration: DecodingConfiguration) throws {
-        try self.init(from: decoder, resolvingWith: configuration)
-    }
-}
-
-private extension Homebrew {
-    /// Decodes homebrew, resolving copies with parents from the homebrew and the configuration.
-    /// - Parameters:
-    ///   - decoder: Decoder to read data from.
-    ///   - configuration: Content from other files that may be copied, or `nil` to leave out the copies whose parents
-    ///     aren't in the homebrew.
-    /// - Throws: ``UnresolvedCopiesError`` when `configuration` is not `nil` and lacks a parent or template, and
-    ///   `DecodingError` when the data is not valid, or a copy leads back to itself.
-    init(from decoder: any Decoder, resolvingWith configuration: DecodingConfiguration?) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
         // List everything that is missing at once, whatever kind it is.
@@ -161,14 +139,14 @@ private extension Homebrew {
         )
         let creatures = try container.decodeCreatures(
             forKey: .creatures,
-            configuration: configuration?.creatures.creatures,
+            configuration: configuration.creatures.creatures,
         )
         self.creatures = creatures.creatures.inferringEditions(from: editions)
         unresolved.formUnion(creatures.unresolved)
         legendaryGroups = try container.decodeCopiesAndVersions(
             LegendaryGroup.self,
             forKey: .legendaryGroups,
-            configuration: configuration?.legendaryGroups,
+            configuration: configuration.legendaryGroups,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         books = try container.decodeText(
@@ -178,58 +156,58 @@ private extension Homebrew {
         classes = try container.decodeCopiesAndVersions(
             CharacterClass.self,
             forKey: .classes,
-            configuration: configuration?.classes.classes,
+            configuration: configuration.classes.classes,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         subclasses = try container.decodeCopiesAndVersions(
             Subclass.self,
             forKey: .subclasses,
-            configuration: configuration?.classes.subclasses,
+            configuration: configuration.classes.subclasses,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         classFeatures = try container.decodeCopies(
             ClassFeature.self,
             forKey: .classFeatures,
-            configuration: configuration?.classes.classFeatures,
+            configuration: configuration.classes.classFeatures,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         subclassFeatures = try container.decodeCopies(
             SubclassFeature.self,
             forKey: .subclassFeatures,
-            configuration: configuration?.classes.subclassFeatures,
+            configuration: configuration.classes.subclassFeatures,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         spells = try container.decodeCopies(
             Spell.self,
             forKey: .spells,
-            configuration: configuration?.spells.spells,
+            configuration: configuration.spells.spells,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         actions = try container.decodeContentsIfPresent(Action.Rules.self, forKey: .actions, editions: editions)
         items = try container.decodeCopies(
             Item.self,
             forKey: .items,
-            configuration: configuration?.items.items,
+            configuration: configuration.items.items,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         itemGroups = try container.decodeCopies(
             Item.self,
             forKey: .itemGroups,
             entity: .itemGroup,
-            configuration: configuration?.items.groups,
+            configuration: configuration.items.groups,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         baseItems = try container.decodeCopies(
             Item.self,
             forKey: .baseItems,
             entity: .baseItem,
-            configuration: configuration?.baseItems,
+            configuration: configuration.baseItems,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         magicVariants = try container.decodeCopies(
             MagicVariant.self,
             forKey: .magicVariants,
-            configuration: configuration?.magicVariants,
+            configuration: configuration.magicVariants,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         linkedLootTables = try container.decodeLootTables(forKey: .linkedLootTables)
@@ -243,19 +221,19 @@ private extension Homebrew {
         cults = try container.decodeCopies(
             Cult.self,
             forKey: .cults,
-            configuration: configuration?.cultsAndBoons.cults,
+            configuration: configuration.cultsAndBoons.cults,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         boons = try container.decodeCopies(
             Boon.self,
             forKey: .boons,
-            configuration: configuration?.cultsAndBoons.boons,
+            configuration: configuration.cultsAndBoons.boons,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         deities = try container.decodeCopies(
             Deity.self,
             forKey: .deities,
-            configuration: configuration?.deities,
+            configuration: configuration.deities,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         encounterTableGroups = try container.decodeContentsIfPresent(
@@ -272,19 +250,19 @@ private extension Homebrew {
         psionics = try container.decodeCopies(
             Psionic.self,
             forKey: .psionics,
-            configuration: configuration?.psionics,
+            configuration: configuration.psionics,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         recipes = try container.decodeCopies(
             Recipe.self,
             forKey: .recipes,
-            configuration: configuration?.recipes.recipes,
+            configuration: configuration.recipes.recipes,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         rewards = try container.decodeCopies(
             Reward.self,
             forKey: .rewards,
-            configuration: configuration?.rewards.rewards,
+            configuration: configuration.rewards.rewards,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         tables = try container.decodeContentsIfPresent(Table.self, forKey: .tables, editions: editions)
@@ -294,23 +272,23 @@ private extension Homebrew {
         decks = try container.decodeCopies(
             Deck.self,
             forKey: .decks,
-            configuration: configuration?.decks.decks,
+            configuration: configuration.decks.decks,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         cards = try container.decodeCopies(
             Card.self,
             forKey: .cards,
-            configuration: configuration?.decks.cards,
+            configuration: configuration.decks.cards,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         facilities = try container.decodeCopies(
             BastionFacility.self,
             forKey: .facilities,
-            configuration: configuration?.facilities.facilities,
+            configuration: configuration.facilities.facilities,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
 
-        if configuration != nil, unresolved != UnresolvedCopiesError() {
+        if unresolved != UnresolvedCopiesError() {
             throw unresolved
         }
     }

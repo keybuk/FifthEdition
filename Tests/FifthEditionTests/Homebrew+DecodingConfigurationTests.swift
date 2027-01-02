@@ -62,13 +62,6 @@ struct HomebrewDecodingConfigurationTests {
     }
 
     @Test
-    func `Copies of content in other files are left out`() throws {
-        let homebrew = try JSONDecoder().decode(Homebrew.self, from: Self.data)
-        #expect(homebrew.creatures == [])
-        #expect(homebrew.spells == [])
-    }
-
-    @Test
     func `Missing parents are listed by kind`() {
         #expect(throws: UnresolvedCopiesError([.creature: ["Goblin|MM"], .spell: ["Fireball|PHB"]])) {
             try JSONDecoder().decode(
@@ -366,7 +359,7 @@ struct HomebrewDecodingConfigurationTests {
                 "entries": ["Everything explodes."]
             }
         ]
-        """#))
+        """#), configuration: Homebrew.emptyConfiguration())
         var configuration = Homebrew.emptyConfiguration()
         other.addParents(to: &configuration)
         let homebrew = try JSONDecoder().decode(Homebrew.self, from: Self.data, configuration: configuration)

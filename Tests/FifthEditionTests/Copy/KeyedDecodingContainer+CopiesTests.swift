@@ -106,18 +106,12 @@ struct KeyedDecodingContainerCopiesTests {
     }
 
     /// Notes of a file.
-    struct Notes: Decodable, DecodableWithConfiguration {
+    struct Notes: DecodableWithConfiguration {
         enum CodingKeys: String, CodingKey {
             case note
         }
 
         var note: [Note]
-
-        init(from decoder: any Decoder) throws {
-            var unresolved = UnresolvedCopiesError()
-            note = try decoder.container(keyedBy: CodingKeys.self)
-                .decodeCopies(Note.self, forKey: .note, configuration: nil, unresolved: &unresolved)
-        }
 
         init(from decoder: any Decoder, configuration: CopyDecodingConfiguration<Note>) throws {
             note = try decoder.container(keyedBy: CodingKeys.self)
@@ -128,13 +122,12 @@ struct KeyedDecodingContainerCopiesTests {
     /// Decodes the notes of a file.
     /// - Parameters:
     ///   - json: JSON of the notes, separated by commas.
-    ///   - parents: Notes from other files, or `nil` to decode without a configuration.
+    ///   - parents: Notes from other files.
     ///   - templates: Templates that copies may apply, by identity.
     /// - Returns: The decoded notes.
     /// - Throws: Any error from decoding.
-    static func decode(_ json: String, parents: [Note]? = nil, templates: [UID: Note.Template] = [:]) throws -> [Note] {
+    static func decode(_ json: String, parents: [Note] = [], templates: [UID: Note.Template] = [:]) throws -> [Note] {
         let data = Data(#"{"note": [\#(json)]}"#.utf8)
-        guard let parents else { return try JSONDecoder().decode(Notes.self, from: data).note }
         return try JSONDecoder().decode(
             Notes.self,
             from: data,
@@ -222,11 +215,10 @@ struct KeyedDecodingContainerCopiesTests {
     }
 
     @Test
-    func `Copy without its parent is left out`() throws {
+    func `Copy without its parent throws`() {
         let json = #"{"name": "Second", "source": "HB", "_copy": {"name": "First", "source": "HB"}}"#
-        #expect(try Self.decode(json).isEmpty)
         #expect(throws: UnresolvedCopiesError([Note.entity: [Self.parent.uid]])) {
-            try Self.decode(json, parents: [])
+            try Self.decode(json)
         }
     }
 
@@ -254,11 +246,10 @@ struct KeyedDecodingContainerCopiesTests {
     }
 
     @Test
-    func `Copy without its template is left out`() throws {
+    func `Copy without its template throws`() {
         let json = "\(Self.parentJson), \(Self.templateJson)"
-        #expect(try Self.decode(json) == [Self.parent])
         #expect(throws: UnresolvedCopiesError(templates: [UID("Signed", source: "HB")])) {
-            try Self.decode(json, parents: [])
+            try Self.decode(json)
         }
     }
 

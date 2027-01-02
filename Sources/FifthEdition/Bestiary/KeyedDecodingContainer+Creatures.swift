@@ -9,13 +9,13 @@ extension KeyedDecodingContainer {
     /// Decodes an array of creatures, each followed by its versions and the stat blocks of its variants.
     /// - Parameters:
     ///   - key: Key of the array.
-    ///   - configuration: Configuration that holds templates, and the parents from other files, or `nil` to leave out
-    ///     the copies whose parents aren't in the array, and those that apply templates.
-    /// - Returns: The creatures in order, and an error that lists what is missing.
+    ///   - configuration: Configuration that holds templates, and the parents from other files.
+    /// - Returns: The creatures in order, without those that are missing a parent or template, and an error that lists
+    ///   what is missing.
     /// - Throws: `DecodingError` when the data is not valid, a copy leads back to itself, or can't make a change.
     func decodeCreatures(
         forKey key: Key,
-        configuration: CopyDecodingConfiguration<Creature>?,
+        configuration: CopyDecodingConfiguration<Creature>,
     ) throws -> (creatures: [Creature], unresolved: UnresolvedCopiesError) {
         let copies = try decodeCopyElements(Creature.self, forKey: key, configuration: configuration)
 
@@ -40,7 +40,6 @@ extension KeyedDecodingContainer {
             creature.versions += variantVersions.map(\.uid)
             return [creature] + versions + variantVersions
         }
-        guard let configuration else { return (creatures, copies.unresolved) }
         return (creatures.map { $0.inferringEdition(from: configuration.editions) }, copies.unresolved)
     }
 }

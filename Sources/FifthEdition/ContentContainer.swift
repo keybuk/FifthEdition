@@ -11,8 +11,7 @@
 /// can be loaded in the same way.
 ///
 /// ```swift
-/// func load<Container: ContentContainer & Decodable>(_: Container.Type, from data: Data) throws {
-///     let container = try decoder.decode(Container.self, from: data)
+/// func store<Container: ContentContainer>(_ container: Container) {
 ///     for collection in Container.collections {
 ///         for content in collection.content(of: container) {
 ///             // Store the content by collection.entity and content.uid.
@@ -21,9 +20,9 @@
 /// }
 /// ```
 ///
-/// This leaves out some copies from containers of content that may be a ``Copy``, such as ``Bestiary``. Those conform
-/// to ``CopyableContentContainer``, which can resolve them. See <doc:Parsing> for more, including the versions and
-/// variants of content.
+/// Most conform to ``PublishedContentContainer`` as well, or to ``CopyableContentContainer`` when their content may be
+/// a ``Copy``, which say how to decode them. See <doc:Parsing> for more, including the versions and variants of
+/// content.
 public protocol ContentContainer: Sendable {
     /// Collections of content in the container.
     ///
