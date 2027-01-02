@@ -10,7 +10,7 @@ import Testing
 
 struct VehiclesCodableTests {
     @Test
-    func `Vehicles and upgrades`() throws {
+    func `Vehicles, upgrades, and fluff`() throws {
         try testCodable(
             json: """
             {
@@ -32,6 +32,15 @@ struct VehiclesCodableTests {
                             "SHP:M"
                         ]
                     }
+                ],
+                "vehicleFluff": [
+                    {
+                        "name": "Galley",
+                        "source": "HB",
+                        "entries": [
+                            "Also where the cook works."
+                        ]
+                    }
                 ]
             }
             """,
@@ -40,6 +49,7 @@ struct VehiclesCodableTests {
                 upgrades: [
                     VehicleUpgrade(name: "Smooth Sails", source: "HB", types: [.shipMovement], entries: ["Faster."]),
                 ],
+                fluff: [Fluff(name: "Galley", source: "HB", entries: ["Also where the cook works."])],
             ),
         )
     }
