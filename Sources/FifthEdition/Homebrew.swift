@@ -135,11 +135,17 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of groups of encounter tables.
     public var encounterTableGroups: [EncounterTableGroup] = []
 
+    /// List of feats.
+    public var feats: [Feat] = []
+
     /// List of rules for languages.
     public var languages: [Language.Rules] = []
 
     /// List of groups of name tables.
     public var nameTableGroups: [NameTableGroup] = []
+
+    /// List of optional features.
+    public var optionalFeatures: [OptionalFeature] = []
 
     /// List of psionics.
     public var psionics: [Psionic] = []
@@ -205,8 +211,10 @@ extension Homebrew: ContentContainer {
         .init(\.boons),
         .init(\.deities),
         .init(\.encounterTableGroups),
+        .init(\.feats),
         .init(\.languages),
         .init(\.nameTableGroups),
+        .init(\.optionalFeatures),
         .init(\.psionics),
         .init(\.recipes),
         .init(\.rewards),
