@@ -57,7 +57,7 @@ public struct ModernItemStats: View {
                 Stat("Weight:", "\(weight, style: markupStyle, locale: locale)")
             }
 
-            if let armor = item.armor {
+            if let armor = item.armor, armor.givesArmorClass {
                 Stat("Armor Class:", "\(armor, style: markupStyle, locale: locale)")
             }
 

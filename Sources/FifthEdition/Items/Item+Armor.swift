@@ -11,8 +11,8 @@ public extension Item {
     /// How armor or a shield protects its wearer.
     @MemberwiseInit(.public, optionalsDefaultNil: true)
     struct Armor: Equatable, Hashable, Sendable {
-        /// Armor Class that the armor gives, or for a shield, the bonus to it.
-        public var armorClass: Int
+        /// Armor Class that the armor gives, or for a shield, the bonus to it, or `nil` when no number says it.
+        public var armorClass: Int?
 
         /// Category of the armor, or `nil` when it isn't given.
         ///
@@ -34,6 +34,13 @@ public extension Item {
 }
 
 public extension Item.Armor {
+    /// Whether anything says what Armor Class the armor gives.
+    ///
+    /// Homebrew may say only what an item needs of its wearer.
+    var givesArmorClass: Bool {
+        armorClass != nil
+    }
+
     /// How much of the wearer's Dexterity modifier adds to an Armor Class.
     enum DexterityBonus: Equatable, Hashable, Sendable {
         /// None of it.

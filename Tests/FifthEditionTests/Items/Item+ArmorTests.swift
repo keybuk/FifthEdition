@@ -96,6 +96,44 @@ struct ItemArmorCodableTests {
     }
 
     @Test
+    func `Weapon that needs Strength`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Big Smashy",
+                "source": "HB",
+                "type": "M",
+                "strength": "18"
+            }
+            """,
+            value: Item(
+                name: "Big Smashy",
+                source: "HB",
+                classification: .init(type: Sourced(.meleeWeapon)),
+                armor: .init(strength: 18),
+            ),
+        )
+    }
+
+    @Test
+    func `Armor that nothing is said about`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Plate",
+                "source": "HB",
+                "type": "HA"
+            }
+            """,
+            value: Item(
+                name: "Plate",
+                source: "HB",
+                classification: .init(type: Sourced(.heavyArmor)),
+            ),
+        )
+    }
+
+    @Test
     func `Strength that isn't a number`() {
         let json = """
         {
@@ -128,5 +166,17 @@ struct ItemArmorDexterityBonusTests {
         let armor = Item.Armor(armorClass: 14, category: .medium, dexterity: .unlimited)
 
         #expect(armor.dexterityBonus == .unlimited)
+    }
+}
+
+struct ItemArmorGivesArmorClassTests {
+    @Test
+    func `Number`() {
+        #expect(Item.Armor(armorClass: 12).givesArmorClass)
+    }
+
+    @Test
+    func `Neither`() {
+        #expect(!Item.Armor(strength: 18).givesArmorClass)
     }
 }

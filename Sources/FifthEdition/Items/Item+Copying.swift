@@ -114,8 +114,10 @@ extension Item: CopyDecodable {
                 classification.kinds.insert(kind)
                 self.classification = classification
             }
-        case .armorClass: armor = parent.armor
-        case .dexterityMaximum, .strength, .stealth: break // Part of ``armor``.
+        case .armorClass: inheritArmor(\.armorClass, from: parent)
+        case .dexterityMaximum: inheritArmor(\.dexterity, from: parent)
+        case .strength: inheritArmor(\.strength, from: parent)
+        case .stealth: inheritArmor(\.hasStealthDisadvantage, from: parent)
         case .damageRoll: inherit(\.roll, of: \.damage, from: parent, empty: WeaponDamage())
         case .damageType: inherit(\.type, of: \.damage, from: parent, empty: WeaponDamage())
         case .propertyValues: inherit(\.values, of: \.properties, from: parent, empty: Properties())
@@ -185,5 +187,22 @@ extension Item: CopyDecodable {
         case .basicRules: basicRules = parent.basicRules
         case .basicRules2024: basicRules2024 = parent.basicRules2024
         }
+    }
+}
+
+private extension Item {
+    /// Takes one part of how armor protects its wearer from the content that a copy starts from.
+    /// - Parameters:
+    ///   - part: Part to take.
+    ///   - parent: Content that the copy starts from.
+    mutating func inheritArmor(_ part: WritableKeyPath<Armor, some Any>, from parent: Self) {
+        guard let parentArmor = parent.armor else { return }
+
+        // The copy may have a type of its own, and barding has one that doesn't say how heavy it is.
+        var armor = armor ?? Armor()
+        let typeCategory = classification?.type.flatMap { ArmorCategory($0.value) }
+        armor.category = armor.category ?? typeCategory ?? parentArmor.category
+        armor[keyPath: part] = parentArmor[keyPath: part]
+        self.armor = armor
     }
 }

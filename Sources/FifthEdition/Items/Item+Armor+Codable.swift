@@ -25,7 +25,7 @@ extension Item.Armor: Codable {
             // "HA", "HA|XPHB"
             category = ArmorCategory(type.value)
         }
-        armorClass = try container.decode(Int.self, forKey: .armorClass)
+        armorClass = try container.decodeIfPresent(Int.self, forKey: .armorClass)
         if container.contains(.dexterityMaximum) {
             // A number, or null for no maximum.
             dexterity = if let maximum = try container.decodeIfPresent(Int.self, forKey: .dexterityMaximum) {
@@ -50,7 +50,7 @@ extension Item.Armor: Codable {
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(armorClass, forKey: .armorClass)
+        try container.encodeIfPresent(armorClass, forKey: .armorClass)
         switch dexterity {
         case let .maximum(maximum): try container.encode(maximum, forKey: .dexterityMaximum)
         case .unlimited: try container.encodeNil(forKey: .dexterityMaximum)

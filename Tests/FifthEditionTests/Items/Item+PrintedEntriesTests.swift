@@ -79,6 +79,12 @@ struct ItemPrintedEntriesTests {
     }
 
     @Test
+    func `Strength slows only the wearer of heavy armor`() {
+        let item = Item(name: "Big Smashy", source: "HB", armor: .init(strength: 18))
+        #expect(item.printedEntries(locale: Self.locale) == [])
+    }
+
+    @Test
     func `Group of items`() {
         var item = Item(name: "Ring", source: "DMG", items: ["Ring of Cold|DMG"])
         #expect(item.printedEntries(locale: Self.locale) == [

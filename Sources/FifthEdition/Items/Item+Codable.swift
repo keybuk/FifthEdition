@@ -182,7 +182,9 @@ extension Item: Codable {
         page = try container.decodeIfPresent(Page.self, forKey: .page)
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         classification = try decoder.decodeValue(Classification.self, unless: Classification())
-        armor = try container.contains(.armorClass) ? Armor(from: decoder) : nil
+        // The type says the category of armor, even for an item that says nothing else about it.
+        let armor = try Armor(from: decoder)
+        self.armor = armor != Armor(category: armor.category) ? armor : nil
         damage = try decoder.decodeValue(WeaponDamage.self, unless: WeaponDamage())
         properties = try decoder.decodeValue(Properties.self, unless: Properties())
         masteries = try container.decodeIfPresent(Set<Sourced<ItemMastery>>.self, forKey: .masteries) ?? []

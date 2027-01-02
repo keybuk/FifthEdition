@@ -84,7 +84,7 @@ private extension Item {
             }
             entries.append(.string(disadvantage))
         }
-        if let strength = armor.strength?.formatted(.number.locale(locale)) {
+        if armor.category == .heavy, let strength = armor.strength?.formatted(.number.locale(locale)) {
             entries.append(.string(String(
                 localized: "If the wearer has a Strength score lower than \(strength), their speed is reduced by 10 feet.",
                 bundle: .module,

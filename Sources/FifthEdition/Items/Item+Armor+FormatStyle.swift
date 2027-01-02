@@ -55,28 +55,41 @@ public extension Item.Armor.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Item.Armor) -> AttributedString {
-            let armorClass = switch value.category {
-            case .shield:
-                // A shield adds to the Armor Class of the armor that is worn with it.
-                value.armorClass.formatted(.number.sign(strategy: .always()).locale(style.locale))
-            case .light, .medium, .heavy, nil:
-                value.armorClass.formatted(.number.locale(style.locale))
-            }
-            var attributed = switch value.dexterityBonus {
-            case .nothing:
-                AttributedString(armorClass)
-            case let .maximum(maximum):
-                AttributedString(
-                    localized: "\(armorClass) + Dex modifier (max \(maximum.formatted(.number.locale(style.locale))))",
-                    bundle: .module,
-                    locale: style.locale,
-                )
-            case .unlimited:
-                AttributedString(localized: "\(armorClass) + Dex modifier", bundle: .module, locale: style.locale)
+            var attributed = if let armorClass = value.armorClass {
+                format(armorClass, of: value)
+            } else {
+                AttributedString()
             }
 
             attributed.itemArmor = value
             return attributed
+        }
+
+        /// Formats an Armor Class, with the part of the wearer's Dexterity modifier that adds to it.
+        /// - Parameters:
+        ///   - armorClass: Armor Class to format.
+        ///   - armor: Armor that gives it.
+        /// - Returns: The formatted Armor Class.
+        private func format(_ armorClass: Int, of armor: Item.Armor) -> AttributedString {
+            let number = switch armor.category {
+            case .shield:
+                // A shield adds to the Armor Class of the armor that is worn with it.
+                armorClass.formatted(.number.sign(strategy: .always()).locale(style.locale))
+            case .light, .medium, .heavy, nil:
+                armorClass.formatted(.number.locale(style.locale))
+            }
+            return switch armor.dexterityBonus {
+            case .nothing:
+                AttributedString(number)
+            case let .maximum(maximum):
+                AttributedString(
+                    localized: "\(number) + Dex modifier (max \(maximum.formatted(.number.locale(style.locale))))",
+                    bundle: .module,
+                    locale: style.locale,
+                )
+            case .unlimited:
+                AttributedString(localized: "\(number) + Dex modifier", bundle: .module, locale: style.locale)
+            }
         }
 
         /// Modifies the format style to use the specified locale.
