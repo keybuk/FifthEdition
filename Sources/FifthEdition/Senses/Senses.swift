@@ -44,7 +44,7 @@ extension Senses: ExpressibleByArrayLiteral {
 
 extension Senses: PublishedContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.senses)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.senses, location: location)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/senses.json")

@@ -44,7 +44,7 @@ extension Rules: ExpressibleByArrayLiteral {
 
 extension Rules: PublishedContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.rules)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.rules, location: location)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/variantrules.json")

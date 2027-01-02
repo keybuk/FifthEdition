@@ -46,7 +46,7 @@ public struct Psionics: Encodable, Equatable, Hashable, Sendable {
 extension Psionics: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.psionics),
+        .init(\.psionics, location: location),
     ]
 
     /// Where the data files of the container are found.

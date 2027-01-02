@@ -50,7 +50,7 @@ extension Books: ExpressibleByArrayLiteral {
 
 extension Books: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.books)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.books, location: location)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/books.json")

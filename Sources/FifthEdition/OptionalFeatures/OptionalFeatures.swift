@@ -56,7 +56,7 @@ extension OptionalFeatures: ExpressibleByArrayLiteral {
 extension OptionalFeatures: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.optionalFeatures),
+        .init(\.optionalFeatures, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

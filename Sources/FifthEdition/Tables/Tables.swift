@@ -44,7 +44,7 @@ extension Tables: ExpressibleByArrayLiteral {
 
 extension Tables: PublishedContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.tables)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.tables, location: location)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/tables.json")

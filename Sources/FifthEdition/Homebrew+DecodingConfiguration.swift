@@ -77,11 +77,11 @@ public extension Homebrew.DecodingConfiguration {
     }
 }
 
-public extension Homebrew {
+extension Homebrew: CopyableContentContainer {
     /// Returns a configuration that holds no parents or templates.
     /// - Parameter editions: Edition of each source, for content that is from another source than the homebrew.
     /// - Returns: The configuration.
-    static func emptyConfiguration(editions: SourceEditions = [:]) -> DecodingConfiguration {
+    public static func emptyConfiguration(editions: SourceEditions = [:]) -> DecodingConfiguration {
         DecodingConfiguration(editions: editions)
     }
 
@@ -94,7 +94,7 @@ public extension Homebrew {
     ///   - contents: Content that copies may start from.
     ///   - entity: Kind of the content, as given by one of the ``collections``.
     ///   - configuration: Configuration to add to.
-    static func addParents(
+    public static func addParents(
         _ contents: [any CodableContent],
         of entity: Entity,
         to configuration: inout DecodingConfiguration,
@@ -115,16 +115,5 @@ public extension Homebrew {
         Rewards.addParents(contents, of: entity, to: &configuration.rewards)
         Decks.addParents(contents, of: entity, to: &configuration.decks)
         BastionFacilities.addParents(contents, of: entity, to: &configuration.facilities)
-    }
-
-    /// Adds the content of the homebrew, including versions, to the parents that a configuration holds.
-    ///
-    /// The configuration keeps any parent that it already holds with the same identity.
-    ///
-    /// - Parameter configuration: Configuration to add to.
-    func addParents(to configuration: inout DecodingConfiguration) {
-        for collection in Self.collections {
-            Self.addParents(collection.content(of: self), of: collection.entity, to: &configuration)
-        }
     }
 }

@@ -257,7 +257,7 @@ struct DataTests {
 
     /// Returns the URLs of the data files that hold the collections of a container.
     static func urls<Container: ContentContainer>(of _: Container.Type) throws -> [URL] {
-        try Set(Container.collections.map(\.location)).flatMap(urls(at:))
+        try Set(Container.collections.compactMap(\.location)).flatMap(urls(at:))
     }
 
     /// Decodes a container from each of its data files, resolving copies with the content of the others.

@@ -44,7 +44,7 @@ extension Actions: ExpressibleByArrayLiteral {
 
 extension Actions: PublishedContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.actions)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.actions, location: location)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/actions.json")

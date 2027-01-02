@@ -9,6 +9,14 @@ import Testing
 @testable import FifthEdition
 
 struct ContentContainerTests {
+    /// Containers that are found at a fixed place in the data, which is every one but ``Homebrew``.
+    static let fixedContainers: [any ContentContainer.Type] = [
+        Adventures.self,
+        Bestiary.self,
+        Books.self,
+        LegendaryGroups.self,
+    ] + DataTests.publishedContainers + DataTests.copyableContainers
+
     /// Returns the names of the content in each collection of a container, by kind.
     static func names<Container: ContentContainer>(in container: Container) -> [Entity: [String]] {
         Container.collections.reduce(into: [:]) { names, collection in
@@ -71,5 +79,20 @@ struct ContentContainerTests {
     @Test
     func `Location of a container with one file is its path`() {
         #expect(Items.location == .shared(path: "data/items.json"))
+    }
+
+    @Test
+    func `Homebrew has no fixed location`() {
+        #expect(Homebrew.collections.allSatisfy { $0.location == nil })
+    }
+
+    @Test(arguments: fixedContainers)
+    func `Every collection of a container other than homebrew has a location`(container: any ContentContainer.Type) {
+        func check<Container: ContentContainer>(_: Container.Type) {
+            for collection in Container.collections {
+                #expect(collection.location != nil, "\(Container.self) \(collection.entity)")
+            }
+        }
+        check(container)
     }
 }

@@ -61,7 +61,7 @@ extension Backgrounds: ExpressibleByArrayLiteral {
 extension Backgrounds: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.backgrounds),
+        .init(\.backgrounds, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

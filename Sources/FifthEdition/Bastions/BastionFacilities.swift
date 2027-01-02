@@ -53,7 +53,7 @@ public struct BastionFacilities: Encodable, Equatable, Hashable, Sendable {
 extension BastionFacilities: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.facilities),
+        .init(\.facilities, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

@@ -57,7 +57,7 @@ extension MagicVariants: ExpressibleByArrayLiteral {
 
 extension MagicVariants: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.variants)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.variants, location: location)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/magicvariants.json")

@@ -55,8 +55,8 @@ public struct TrapsAndHazards: Encodable, Equatable, Hashable, Sendable {
 extension TrapsAndHazards: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.traps),
-        .init(\.hazards),
+        .init(\.traps, location: location),
+        .init(\.hazards, location: location),
         .init(\.trapFluff, location: fluffLocation),
         .init(\.hazardFluff, location: fluffLocation),
     ]

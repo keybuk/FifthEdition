@@ -56,8 +56,8 @@ extension Languages: ExpressibleByArrayLiteral {
 extension Languages: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.languages),
-        .init(\.scripts),
+        .init(\.languages, location: location),
+        .init(\.scripts, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

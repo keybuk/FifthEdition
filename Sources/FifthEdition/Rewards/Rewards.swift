@@ -53,7 +53,7 @@ public struct Rewards: Encodable, Equatable, Hashable, Sendable {
 extension Rewards: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.rewards),
+        .init(\.rewards, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

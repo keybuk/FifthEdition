@@ -77,7 +77,7 @@ extension LegendaryGroups: ExpressibleByArrayLiteral {
 
 extension LegendaryGroups: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.legendaryGroups)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.legendaryGroups, location: location)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/bestiary/legendarygroups.json")

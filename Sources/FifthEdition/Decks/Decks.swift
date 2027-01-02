@@ -52,8 +52,8 @@ public struct Decks: Encodable, Equatable, Hashable, Sendable {
 extension Decks: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.decks),
-        .init(\.cards),
+        .init(\.decks, location: location),
+        .init(\.cards, location: location),
     ]
 
     /// Where the data files of the container are found.

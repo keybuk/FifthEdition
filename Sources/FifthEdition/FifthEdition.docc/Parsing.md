@@ -5,7 +5,7 @@ Find the data files of a container, decode them, and handle copies, versions, an
 ## Overview
 
 The 5etools data is a directory of files, each of which decodes to a container such as ``Bestiary`` or ``Feats``. A
-container that conforms to ``ContentContainer`` says where its files are found, and what kinds of content they hold, so
+container that conforms to ``ContentContainer`` says what kinds of content it holds, and where the files of each are, so
 that the same code can load any of them. Loading one takes up to four steps:
 
 1. Find the files from the ``ContentCollection/location`` of each of the ``ContentContainer/collections``.
@@ -21,8 +21,8 @@ let sourceURL = URL(filePath: "5etools-src", directoryHint: .isDirectory)
 ```
 
 ``Homebrew`` holds content of many kinds that is published together, and isn't found at a fixed place in the data, so
-doesn't conform, but it has the same ``Homebrew/collections``. Nor does ``SpellSources``, which holds no content of
-its own.
+its collections have no location. Find its files yourself, and then handle it like any other container. ``SpellSources``
+doesn't conform, because it holds no content of its own.
 
 ## Finding Files
 
@@ -44,12 +44,12 @@ func fileURLs(at location: ContentLocation) throws -> [URL] {
 }
 
 func fileURLs<Container: ContentContainer>(of _: Container.Type) throws -> [URL] {
-    try Set(Container.collections.map(\.location)).flatMap(fileURLs(at:))
+    try Set(Container.collections.compactMap(\.location)).flatMap(fileURLs(at:))
 }
 ```
 
-Most collections are in the files at the ``ContentContainer/location`` of the container, but some have files of their
-own. Each file decodes to the container, with only the collections that are in the file.
+Most collections of a container are in the same files, but some, such as fluff, have files of their own. Each file
+decodes to the container, with only the collections that are in the file.
 
 To load only some sources from an index, look them up by the keys of ``Index/entries`` instead.
 
@@ -192,9 +192,8 @@ These containers have copies:
 | ``Spells`` | ``Spells/DecodingConfiguration``, for spells and their fluff |
 | ``Taxonomy`` | ``Taxonomy/DecodingConfiguration``, for species, subspecies, and their fluff |
 
-Every one but ``Homebrew`` conforms to ``CopyableContentContainer``, so that the same code can resolve the copies in any
-of them. ``Homebrew`` can also be decoded without a configuration, which leaves out the copies whose parents are in other
-files.
+Every one conforms to ``CopyableContentContainer``, so that the same code can resolve the copies in any of them.
+``Homebrew`` can also be decoded without a configuration, which leaves out the copies whose parents are in other files.
 
 The fluff in some other containers, such as ``OptionalFeatures``, may be a copy too. All of it is in one file, so those
 need no parents, and decode with only the editions.
