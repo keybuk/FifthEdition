@@ -86,6 +86,17 @@ struct CopyableContentContainerTests {
     }
 
     @Test
+    func `Adding parents of facilities keeps them and fluff apart`() {
+        let facility = BastionFacility(name: "Bedroom", source: "XDMG", type: .basic, entries: [])
+        let fluff = Fluff<BastionFacility>(name: facility.name, source: facility.source)
+
+        var configuration = BastionFacilities.emptyConfiguration(editions: [:])
+        BastionFacilities(facilities: [facility], fluff: [fluff]).addParents(to: &configuration)
+        #expect(configuration.facilities.parents == [facility.uid: facility])
+        #expect(configuration.fluff.parents == [fluff.identifier: fluff])
+    }
+
+    @Test
     func `Adding parents of cults and boons keeps them apart`() {
         let cult = Cult(name: "Orcus", source: "MTF", entries: [])
         let boon = Boon(name: "Orcus", source: "MTF", type: .demonic, entries: [])

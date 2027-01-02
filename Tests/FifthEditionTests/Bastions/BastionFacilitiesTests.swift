@@ -10,7 +10,7 @@ import Testing
 
 struct BastionFacilitiesCodableTests {
     @Test
-    func `Facilities with facilities`() throws {
+    func `Facilities with facilities and fluff`() throws {
         try testCodable(
             json: """
             {
@@ -23,12 +23,24 @@ struct BastionFacilitiesCodableTests {
                             "Somewhere to sleep."
                         ]
                     }
+                ],
+                "facilityFluff": [
+                    {
+                        "name": "Bedroom",
+                        "source": "XDMG",
+                        "entries": [
+                            "Do not disturb."
+                        ]
+                    }
                 ]
             }
             """,
-            value: BastionFacilities(facilities: [
-                BastionFacility(name: "Bedroom", source: "XDMG", type: .basic, entries: ["Somewhere to sleep."]),
-            ]),
+            value: BastionFacilities(
+                facilities: [
+                    BastionFacility(name: "Bedroom", source: "XDMG", type: .basic, entries: ["Somewhere to sleep."]),
+                ],
+                fluff: [Fluff(name: "Bedroom", source: "XDMG", entries: ["Do not disturb."])],
+            ),
         )
     }
 }

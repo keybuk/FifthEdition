@@ -174,7 +174,7 @@ These containers have copies:
 | Container | Configuration |
 | --- | --- |
 | ``Backgrounds`` | ``Backgrounds/DecodingConfiguration``, for backgrounds and their fluff |
-| ``BastionFacilities`` | ``CopyDecodingConfiguration`` of ``BastionFacility`` |
+| ``BastionFacilities`` | ``BastionFacilities/DecodingConfiguration``, for facilities and their fluff |
 | ``Bestiary`` | ``Bestiary/DecodingConfiguration``, for creatures and their fluff |
 | ``Classes`` | ``Classes/DecodingConfiguration``, for classes, subclasses, and the features and fluff of both |
 | ``CultsAndBoons`` | ``CultsAndBoons/DecodingConfiguration``, for cults and boons |

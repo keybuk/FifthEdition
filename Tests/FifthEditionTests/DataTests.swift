@@ -1439,6 +1439,12 @@ struct DataTests {
     }
 
     @Test
+    func `Every bastion facility that has fluff finds it`() throws {
+        let containers = try Self.decodeResolvingCopies(BastionFacilities.self)
+        Self.checkFluff(of: containers.values.flatMap(\.facilities), in: containers.values.flatMap(\.fluff))
+    }
+
+    @Test
     func `Bastion facility keys are all known`() throws {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
