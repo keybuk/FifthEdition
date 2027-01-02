@@ -61,6 +61,7 @@ extension Item: Codable {
         case dexterityMaximum = "dexterityMax"
         case strength
         case stealth
+        case armorSpecial = "acSpecial"
         case damageRoll = "dmg1"
         case damageType = "dmgType"
         case propertyValues = "property"

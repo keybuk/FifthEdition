@@ -32,4 +32,16 @@ struct ItemArmorFormatStyleTests {
         let formatted = Item.Armor(armorClass: 2, category: .shield).formatted()
         #expect(formatted == "+2")
     }
+
+    @Test
+    func `Armor described in text`() {
+        let formatted = Item.Armor(special: "11 + DEX + WIS if not wearing armor", category: .light).formatted()
+        #expect(formatted == "11 + DEX + WIS if not wearing armor")
+    }
+
+    @Test
+    func `Armor with more text`() {
+        let formatted = Item.Armor(armorClass: 2, special: "or +3 against arrows", category: .shield).formatted()
+        #expect(formatted == "+2, or +3 against arrows")
+    }
 }

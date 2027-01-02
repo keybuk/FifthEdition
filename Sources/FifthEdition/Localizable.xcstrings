@@ -589,7 +589,7 @@
       "comment" : "Challenge rating or experience points of a creature that is part of a coven. The argument is the formatted challenge rating or experience points."
     },
     "%@, %@" : {
-      "comment" : "A value followed by a condition, such as a reaction and what triggers it. The first argument is the formatted value. The second argument is the formatted condition.",
+      "comment" : "A value followed by a condition or more text about it, such as a reaction and what triggers it, or the Armor Class that armor gives and what else it does. The first argument is the formatted value. The second argument is the formatted condition or text.",
       "localizations" : {
         "en" : {
           "stringUnit" : {

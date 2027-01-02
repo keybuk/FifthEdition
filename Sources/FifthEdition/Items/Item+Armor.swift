@@ -14,6 +14,11 @@ public extension Item {
         /// Armor Class that the armor gives, or for a shield, the bonus to it, or `nil` when no number says it.
         public var armorClass: Int?
 
+        /// What the armor gives besides ``armorClass``, or in place of it when no number says it.
+        ///
+        /// For homebrew use only.
+        public var special: String?
+
         /// Category of the armor, or `nil` when it isn't given.
         ///
         /// The type of an item gives this, except when a ``MagicVariant`` changes the type of armor, as it does for
@@ -38,7 +43,7 @@ public extension Item.Armor {
     ///
     /// Homebrew may say only what an item needs of its wearer.
     var givesArmorClass: Bool {
-        armorClass != nil
+        armorClass != nil || special != nil
     }
 
     /// How much of the wearer's Dexterity modifier adds to an Armor Class.

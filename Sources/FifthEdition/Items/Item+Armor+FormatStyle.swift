@@ -15,6 +15,10 @@ public extension Item.Armor {
     /// Item.Armor(armorClass: 14, category: .medium)
     ///     .formatted(.itemArmor)
     /// // "14 + Dex modifier (max 2)"
+    ///
+    /// Item.Armor(special: "11 + your Dexterity and Wisdom modifiers")
+    ///     .formatted(.itemArmor)
+    /// // "11 + your Dexterity and Wisdom modifiers"
     /// ```
     struct FormatStyle: Foundation.FormatStyle, Sendable {
         /// The locale of the format style.
@@ -55,10 +59,16 @@ public extension Item.Armor.FormatStyle {
 
         /// Formats a value, using this style.
         public func format(_ value: Item.Armor) -> AttributedString {
-            var attributed = if let armorClass = value.armorClass {
-                format(armorClass, of: value)
-            } else {
-                AttributedString()
+            var attributed = switch (value.armorClass, value.special) {
+            case let (armorClass?, special?):
+                AttributedString(
+                    localized: "\(format(armorClass, of: value)), \(special)",
+                    bundle: .module,
+                    locale: style.locale,
+                )
+            case let (armorClass?, nil): format(armorClass, of: value)
+            case let (nil, special?): AttributedString(special)
+            case (nil, nil): AttributedString()
             }
 
             attributed.itemArmor = value

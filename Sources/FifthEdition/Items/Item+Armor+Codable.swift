@@ -12,6 +12,7 @@ extension Item.Armor: Codable {
         case dexterityMaximum = "dexterityMax"
         case hasStealthDisadvantage = "stealth"
         case strength
+        case special = "acSpecial"
 
         /// Added by FifthEdition, and not part of the schema.
         case category = "_armorCategory"
@@ -46,6 +47,7 @@ extension Item.Armor: Codable {
             }
             self.strength = strength
         }
+        special = try container.decodeIfPresent(String.self, forKey: .special)
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -58,5 +60,6 @@ extension Item.Armor: Codable {
         }
         try container.encodeIfPresent(hasStealthDisadvantage ? true : nil, forKey: .hasStealthDisadvantage)
         try container.encodeIfPresent(strength.map(String.init), forKey: .strength)
+        try container.encodeIfPresent(special, forKey: .special)
     }
 }

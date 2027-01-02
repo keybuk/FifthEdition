@@ -118,6 +118,7 @@ extension Item: CopyDecodable {
         case .dexterityMaximum: inheritArmor(\.dexterity, from: parent)
         case .strength: inheritArmor(\.strength, from: parent)
         case .stealth: inheritArmor(\.hasStealthDisadvantage, from: parent)
+        case .armorSpecial: inheritArmor(\.special, from: parent)
         case .damageRoll: inherit(\.roll, of: \.damage, from: parent, empty: WeaponDamage())
         case .damageType: inherit(\.type, of: \.damage, from: parent, empty: WeaponDamage())
         case .propertyValues: inherit(\.values, of: \.properties, from: parent, empty: Properties())

@@ -96,6 +96,27 @@ struct ItemArmorCodableTests {
     }
 
     @Test
+    func `Armor described in text`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Banded Mail",
+                "source": "HB",
+                "type": "HA",
+                "strength": "13",
+                "acSpecial": "Half of the damage"
+            }
+            """,
+            value: Item(
+                name: "Banded Mail",
+                source: "HB",
+                classification: .init(type: Sourced(.heavyArmor)),
+                armor: .init(special: "Half of the damage", category: .heavy, strength: 13),
+            ),
+        )
+    }
+
+    @Test
     func `Weapon that needs Strength`() throws {
         try testCodable(
             json: """
@@ -173,6 +194,11 @@ struct ItemArmorGivesArmorClassTests {
     @Test
     func `Number`() {
         #expect(Item.Armor(armorClass: 12).givesArmorClass)
+    }
+
+    @Test
+    func `Text`() {
+        #expect(Item.Armor(special: "Half of the damage").givesArmorClass)
     }
 
     @Test
