@@ -1122,6 +1122,73 @@ struct HomebrewCodableTests {
     }
 
     @Test
+    func `Homebrew with vehicles and upgrades for them`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "vehicle": [
+                    {
+                        "vehicleType": "SHIP",
+                        "name": "Sand Skiff",
+                        "source": "SandsOfDoom",
+                        "_edition": "one"
+                    }
+                ],
+                "vehicleUpgrade": [
+                    {
+                        "name": "Sand Sails",
+                        "source": "SandsOfDoom",
+                        "_edition": "one",
+                        "upgradeType": [
+                            "SHP:M"
+                        ],
+                        "entries": [
+                            "Faster, and scratchier."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                vehicles: [.ship(.init(name: "Sand Skiff", source: "SandsOfDoom", edition: .modern))],
+                vehicleUpgrades: [
+                    VehicleUpgrade(
+                        name: "Sand Sails",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        types: [.shipMovement],
+                        entries: ["Faster, and scratchier."],
+                    ),
+                ],
+            ),
+        )
+    }
+
+    @Test
     func `Homebrew with classes, subclasses, and their features`() throws {
         try testCodable(
             json: """
