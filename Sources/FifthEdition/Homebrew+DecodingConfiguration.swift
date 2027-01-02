@@ -10,7 +10,8 @@ import MemberwiseInit
 public extension Homebrew {
     /// Content from other files that may be copied, for decoding ``Homebrew``.
     ///
-    /// Homebrew says which edition its content is for, so the configurations don't need the edition of any source.
+    /// Homebrew says which edition its content is for, so the configurations need the edition of a source only for the
+    /// content that the homebrew has from it.
     @MemberwiseInit(.public)
     struct DecodingConfiguration: Equatable, Hashable, Sendable {
         /// Creatures that may be copied, and templates that copies may apply, by their identifiers.
@@ -42,5 +43,71 @@ public extension Homebrew {
 
         /// Bastion facilities that may be copied, by their identifiers.
         public var facilities: BastionFacilities.DecodingConfiguration = .init(editions: [:])
+    }
+}
+
+public extension Homebrew.DecodingConfiguration {
+    /// Creates a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for content that is from another source than the homebrew.
+    init(editions: SourceEditions) {
+        self.init(
+            creatures: .init(editions: editions),
+            classes: .init(editions: editions),
+            spells: .init(editions: editions),
+            cultsAndBoons: .init(editions: editions),
+            deities: .init(editions: editions),
+            psionics: .init(editions: editions),
+            recipes: .init(editions: editions),
+            rewards: .init(editions: editions),
+            decks: .init(editions: editions),
+            facilities: .init(editions: editions),
+        )
+    }
+}
+
+public extension Homebrew {
+    /// Returns a configuration that holds no parents or templates.
+    /// - Parameter editions: Edition of each source, for content that is from another source than the homebrew.
+    /// - Returns: The configuration.
+    static func emptyConfiguration(editions: SourceEditions = [:]) -> DecodingConfiguration {
+        DecodingConfiguration(editions: editions)
+    }
+
+    /// Adds content to the parents that a configuration holds.
+    ///
+    /// The content can come from any container, or from other homebrew. The configuration keeps any parent that it
+    /// already holds with the same identity. Content of a kind that can't be copied is ignored.
+    ///
+    /// - Parameters:
+    ///   - contents: Content that copies may start from.
+    ///   - entity: Kind of the content, as given by one of the ``collections``.
+    ///   - configuration: Configuration to add to.
+    static func addParents(
+        _ contents: [any CodableContent],
+        of entity: Entity,
+        to configuration: inout DecodingConfiguration,
+    ) {
+        // Each container ignores the kinds of content that it doesn't hold.
+        Bestiary.addParents(contents, of: entity, to: &configuration.creatures)
+        Classes.addParents(contents, of: entity, to: &configuration.classes)
+        Spells.addParents(contents, of: entity, to: &configuration.spells)
+        CultsAndBoons.addParents(contents, of: entity, to: &configuration.cultsAndBoons)
+        Deities.addParents(contents, of: entity, to: &configuration.deities)
+        Psionics.addParents(contents, of: entity, to: &configuration.psionics)
+        Recipes.addParents(contents, of: entity, to: &configuration.recipes)
+        Rewards.addParents(contents, of: entity, to: &configuration.rewards)
+        Decks.addParents(contents, of: entity, to: &configuration.decks)
+        BastionFacilities.addParents(contents, of: entity, to: &configuration.facilities)
+    }
+
+    /// Adds the content of the homebrew, including versions, to the parents that a configuration holds.
+    ///
+    /// The configuration keeps any parent that it already holds with the same identity.
+    ///
+    /// - Parameter configuration: Configuration to add to.
+    func addParents(to configuration: inout DecodingConfiguration) {
+        for collection in Self.collections {
+            Self.addParents(collection.content(of: self), of: collection.entity, to: &configuration)
+        }
     }
 }

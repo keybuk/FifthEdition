@@ -33,6 +33,9 @@ import MemberwiseInit
 /// }
 /// ```
 ///
+/// ``addParents(_:of:to:)`` adds content of any kind to the part of the configuration for it, and ``addParents(to:)``
+/// adds the content of other homebrew.
+///
 /// See <doc:Parsing#Resolving-Copies> for how to find and load the parents of content from the books.
 ///
 /// ## Edition
@@ -126,6 +129,43 @@ public struct Homebrew: Equatable, Hashable, Sendable {
 
     /// List of bastion facilities.
     public var facilities: [BastionFacility] = []
+}
+
+public extension Homebrew {
+    /// Collections of content in the homebrew.
+    ///
+    /// Homebrew isn't a ``ContentContainer``, because it isn't found at a fixed place, but its content can be handled
+    /// in the same way.
+    static let collections: [ContentCollection<Self>] = [
+        .init(\.adventures),
+        .init(\.creatures),
+        .init(\.books),
+        .init(\.classes),
+        .init(\.subclasses),
+        .init(\.classFeatures),
+        .init(\.subclassFeatures),
+        .init(\.spells),
+        .init(\.actions),
+        .init(\.conditions),
+        .init(\.diseases),
+        .init(\.statuses),
+        .init(\.cults),
+        .init(\.boons),
+        .init(\.deities),
+        .init(\.encounterTableGroups),
+        .init(\.languages),
+        .init(\.nameTableGroups),
+        .init(\.psionics),
+        .init(\.recipes),
+        .init(\.rewards),
+        .init(\.tables),
+        .init(\.rules),
+        .init(\.skills),
+        .init(\.senses),
+        .init(\.decks),
+        .init(\.cards),
+        .init(\.facilities),
+    ]
 }
 
 public extension Homebrew {
