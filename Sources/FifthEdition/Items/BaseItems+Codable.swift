@@ -33,6 +33,7 @@ extension BaseItems: DecodableWithConfiguration {
             forKey: .properties,
             editions: configuration,
         )
+        types = try container.decodeItemTypes(forKey: .types, editions: configuration)
         typeAdditions = try container.decodeContentsIfPresent(
             ItemType.AdditionalRules.self,
             forKey: .typeAdditions,
@@ -45,22 +46,5 @@ extension BaseItems: DecodableWithConfiguration {
             editions: configuration,
         )
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
-
-        // Give each type that shares the text of another that text.
-        let types = try container.decodeContentsIfPresent(ItemType.Rules.self, forKey: .types, editions: configuration)
-        self.types = try types.map { rules in
-            guard let copyOf = rules.copyOf else { return rules }
-
-            guard let parent = types.first(where: { $0.type == copyOf.value && $0.source == copyOf.source }) else {
-                throw DecodingError.dataCorruptedError(
-                    forKey: .types,
-                    in: container,
-                    debugDescription: "Copy of unknown type: \(copyOf.uid.string)",
-                )
-            }
-            var rules = rules
-            rules.entries = parent.entries
-            return rules
-        }
     }
 }
