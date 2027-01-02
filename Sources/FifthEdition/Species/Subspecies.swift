@@ -194,6 +194,9 @@ public struct Subspecies: Equatable, Hashable, Sendable {
     /// Tags of the creature type, for features and effects that apply only to some of that type.
     public var typeTags: Set<Tag> = []
 
+    /// Kinds of weapon whose mastery properties the subspecies lets a character use, or `nil` when it gives none.
+    public var weaponMasteries: WeaponMasteries?
+
     /// Proficiencies with weapons that the subspecies gives, with a set for each choice that the player has.
     public var weaponProficiencies: [WeaponProficiencies] = []
 

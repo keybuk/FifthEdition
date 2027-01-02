@@ -33,8 +33,8 @@ extension SubclassFeature: Codable {
         case languageProficiencies
         case skillProficiencies
         case weaponProficiencies
-        // TODO: itemMasteries.
-        // TODO: itemMasteriesProgression.
+        case weaponMasteries = "itemMasteries"
+        case weaponMasteriesProgression = "itemMasteriesProgression"
         case armorProficiencies
         case toolProficiencies
         case savingThrowProficiencies
@@ -92,6 +92,9 @@ extension SubclassFeature: Codable {
             [WeaponProficiencies].self,
             forKey: .weaponProficiencies,
         ) ?? []
+        weaponMasteries = try container.contains(.weaponMasteries) || container.contains(.weaponMasteriesProgression)
+            ? WeaponMasteries(from: decoder)
+            : nil
         armorProficiencies = try container.decodeIfPresent(
             [Proficiencies<ArmorProficiency>].self,
             forKey: .armorProficiencies,
@@ -168,6 +171,7 @@ extension SubclassFeature: Codable {
             !weaponProficiencies.isEmpty ? weaponProficiencies : nil,
             forKey: .weaponProficiencies,
         )
+        try weaponMasteries?.encode(to: encoder)
         try container.encodeIfPresent(
             !armorProficiencies.isEmpty ? armorProficiencies : nil,
             forKey: .armorProficiencies,

@@ -107,6 +107,7 @@ public extension Species {
             traits: subspecies.replacedProperties.contains(.traits) ? subspecies.traits : traits
                 .union(subspecies.traits),
             typeTags: typeTags.replaced(by: subspecies.typeTags),
+            weaponMasteries: subspecies.weaponMasteries ?? weaponMasteries,
             weaponProficiencies: weaponProficiencies.replaced(by: subspecies.weaponProficiencies),
             soundClip: subspecies.soundClip ?? soundClip,
             hasFluff: subspecies.hasFluff,

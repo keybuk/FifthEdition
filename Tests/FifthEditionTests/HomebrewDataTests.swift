@@ -267,7 +267,6 @@ struct HomebrewDataTests {
         "baseitem": ["currencyConversion"],
         "condition": ["color"],
         "disease": ["color"],
-        "feat": ["itemMasteries"],
         "item": ["currencyConversion"],
         "itemGroup": ["currencyConversion"],
         // A variant's rarity is that of the item it makes, so one beside it does nothing.

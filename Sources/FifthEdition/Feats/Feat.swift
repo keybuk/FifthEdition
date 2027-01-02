@@ -155,6 +155,9 @@ public struct Feat: Equatable, Hashable, Sendable {
     /// Traits that the feat gives.
     public var traits: Set<CharacterTrait> = []
 
+    /// Kinds of weapon whose mastery properties the feat lets a character use, or `nil` when it gives none.
+    public var weaponMasteries: WeaponMasteries?
+
     /// Proficiencies with weapons that the feat gives, with a set for each choice that the player has.
     public var weaponProficiencies: [WeaponProficiencies] = []
 

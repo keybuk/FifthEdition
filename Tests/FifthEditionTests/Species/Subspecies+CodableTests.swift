@@ -269,6 +269,10 @@ struct SubspeciesCodableTests {
                         "firearms": true
                     }
                 ],
+                "itemMasteries": true,
+                "itemMasteriesProgression": {
+                    "1": 2
+                },
                 "armorProficiencies": [
                     {
                         "heavy": true
@@ -391,6 +395,7 @@ struct SubspeciesCodableTests {
                 toolProficiencies: [Proficiencies(choices: [.init(from: [.group(.artisansTools)])])],
                 traits: [.improvedResting],
                 typeTags: ["elf"],
+                weaponMasteries: .init(progression: [1: 2]),
                 weaponProficiencies: [WeaponProficiencies([.firearms])],
                 soundClip: .path("races/elf.opus"),
                 hasFluff: true,

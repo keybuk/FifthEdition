@@ -120,6 +120,10 @@ struct BackgroundCodableTests {
                         "firearms": true
                     }
                 ],
+                "itemMasteries": true,
+                "itemMasteriesProgression": {
+                    "1": 2
+                },
                 "armorProficiencies": [
                     {
                         "heavy": true
@@ -214,6 +218,7 @@ struct BackgroundCodableTests {
                 ],
                 startingEquipment: [.choice(["A": [.init(.item("robe|xphb"))], "B": [.init(.coins(5000))]])],
                 toolProficiencies: [Proficiencies(choices: [.init(from: [.group(.artisansTools)])])],
+                weaponMasteries: .init(progression: [1: 2]),
                 weaponProficiencies: [WeaponProficiencies([.firearms])],
                 hasFluff: true,
                 hasFluffImages: true,

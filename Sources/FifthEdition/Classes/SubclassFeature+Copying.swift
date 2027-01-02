@@ -55,6 +55,9 @@ extension SubclassFeature: CopyDecodable {
         case .languageProficiencies: languageProficiencies = parent.languageProficiencies
         case .skillProficiencies: skillProficiencies = parent.skillProficiencies
         case .weaponProficiencies: weaponProficiencies = parent.weaponProficiencies
+        case .weaponMasteries, .weaponMasteriesProgression:
+            // A copy has either the whole of its own or that of its parent.
+            weaponMasteries = weaponMasteries ?? parent.weaponMasteries
         case .armorProficiencies: armorProficiencies = parent.armorProficiencies
         case .toolProficiencies: toolProficiencies = parent.toolProficiencies
         case .savingThrowProficiencies: savingThrowProficiencies = parent.savingThrowProficiencies

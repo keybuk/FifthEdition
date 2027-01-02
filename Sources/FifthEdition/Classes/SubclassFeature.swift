@@ -127,6 +127,9 @@ public struct SubclassFeature: Equatable, Hashable, Sendable {
     /// Proficiencies with tools that the feature gives, with a set for each choice that the player has.
     public var toolProficiencies: [Proficiencies<Tool>] = []
 
+    /// Kinds of weapon whose mastery properties the feature lets a character use, or `nil` when it gives none.
+    public var weaponMasteries: WeaponMasteries?
+
     /// Proficiencies with weapons that the feature gives, with a set for each choice that the player has.
     public var weaponProficiencies: [WeaponProficiencies] = []
 }

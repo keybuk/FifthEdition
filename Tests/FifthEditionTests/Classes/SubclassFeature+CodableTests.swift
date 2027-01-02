@@ -117,6 +117,8 @@ struct SubclassFeatureCodableTests {
                 "languageProficiencies": [{"any": 1}],
                 "skillProficiencies": [{"deception": true}],
                 "weaponProficiencies": [{"firearms": true}],
+                "itemMasteries": true,
+                "itemMasteriesProgression": {"1": 2},
                 "armorProficiencies": [{"heavy": true}],
                 "toolProficiencies": [{"anyArtisansTool": 1}],
                 "savingThrowProficiencies": [{"dex": true}],
@@ -144,6 +146,7 @@ struct SubclassFeatureCodableTests {
                 savingThrowProficiencies: [Proficiencies([.dexterity])],
                 skillProficiencies: [Proficiencies([.deception])],
                 toolProficiencies: [Proficiencies(choices: [.init(from: [.group(.artisansTools)])])],
+                weaponMasteries: .init(progression: [1: 2]),
                 weaponProficiencies: [WeaponProficiencies([.firearms])],
             ),
         )

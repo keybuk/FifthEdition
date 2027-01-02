@@ -90,6 +90,10 @@ struct OptionalFeatureCodableTests {
                         "firearms": true
                     }
                 ],
+                "itemMasteries": true,
+                "itemMasteriesProgression": {
+                    "1": 2
+                },
                 "armorProficiencies": [
                     {
                         "heavy": true
@@ -208,6 +212,7 @@ struct OptionalFeatureCodableTests {
                     Proficiencies(choices: [.init(from: [.group(.skill), .group(.tool)], count: 3)]),
                 ],
                 toolProficiencies: [Proficiencies(choices: [.init(from: [.group(.artisansTools)])])],
+                weaponMasteries: .init(progression: [1: 2]),
                 weaponProficiencies: [WeaponProficiencies([.firearms])],
                 hasFluff: true,
                 hasFluffImages: true,

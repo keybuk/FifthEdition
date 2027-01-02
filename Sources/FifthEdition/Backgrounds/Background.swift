@@ -107,6 +107,9 @@ public struct Background: Equatable, Hashable, Sendable {
     /// Proficiencies with tools that the background gives, with a set for each choice that the player has.
     public var toolProficiencies: [Proficiencies<Tool>] = []
 
+    /// Kinds of weapon whose mastery properties the background lets a character use, or `nil` when it gives none.
+    public var weaponMasteries: WeaponMasteries?
+
     /// Proficiencies with weapons that the background gives, with a set for each choice that the player has.
     public var weaponProficiencies: [WeaponProficiencies] = []
 

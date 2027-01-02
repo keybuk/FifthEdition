@@ -37,8 +37,8 @@ extension Species: Codable {
         case skillToolLanguageProficiencies
         case expertise
         case weaponProficiencies
-        // TODO: itemMasteries.
-        // TODO: itemMasteriesProgression.
+        case weaponMasteries = "itemMasteries"
+        case weaponMasteriesProgression = "itemMasteriesProgression"
         case armorProficiencies
         case isLegacy = "legacy"
         case lineage
@@ -111,6 +111,9 @@ extension Species: Codable {
         expertise = try container.decodeIfPresent([Proficiencies<SkillToolOrLanguage>].self, forKey: .expertise) ?? []
         weaponProficiencies = try container
             .decodeIfPresent([WeaponProficiencies].self, forKey: .weaponProficiencies) ?? []
+        weaponMasteries = try container.contains(.weaponMasteries) || container.contains(.weaponMasteriesProgression)
+            ? WeaponMasteries(from: decoder)
+            : nil
         armorProficiencies = try container.decodeIfPresent(
             [Proficiencies<ArmorProficiency>].self,
             forKey: .armorProficiencies,
@@ -207,6 +210,7 @@ extension Species: Codable {
             !weaponProficiencies.isEmpty ? weaponProficiencies : nil,
             forKey: .weaponProficiencies,
         )
+        try weaponMasteries?.encode(to: encoder)
         try container.encodeIfPresent(
             !armorProficiencies.isEmpty ? armorProficiencies : nil,
             forKey: .armorProficiencies,

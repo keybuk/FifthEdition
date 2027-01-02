@@ -91,6 +91,9 @@ extension Subspecies: CopyDecodable {
         case .skillToolLanguageProficiencies: skillToolLanguageProficiencies = parent.skillToolLanguageProficiencies
         case .expertise: expertise = parent.expertise
         case .weaponProficiencies: weaponProficiencies = parent.weaponProficiencies
+        case .weaponMasteries, .weaponMasteriesProgression:
+            // A copy has either the whole of its own or that of its parent.
+            weaponMasteries = weaponMasteries ?? parent.weaponMasteries
         case .armorProficiencies: armorProficiencies = parent.armorProficiencies
         case .isLegacy: isLegacy = parent.isLegacy
         case .lineage: lineage = parent.lineage
