@@ -65,14 +65,13 @@ struct ContentCollectionTests {
     }
 
     @Test
-    func `location is that of the container by default`() {
-        #expect(ContentCollection(\Items.items).location == Items.location)
+    func `location is nil by default`() {
+        #expect(ContentCollection(\Items.items).location == nil)
     }
 
     @Test
-    func `location can differ from that of the container`() {
-        let location = ContentLocation.shared(path: "data/magicvariants.json")
-        #expect(ContentCollection(\Items.items, location: location).location == location)
+    func `location is that of the files`() {
+        #expect(ContentCollection(\Items.items, location: Items.location).location == Items.location)
     }
 
     @Test

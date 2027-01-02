@@ -58,9 +58,9 @@ public struct ConditionsAndDiseases: Encodable, Equatable, Hashable, Sendable {
 extension ConditionsAndDiseases: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.conditions),
-        .init(\.diseases),
-        .init(\.statuses),
+        .init(\.conditions, location: location),
+        .init(\.diseases, location: location),
+        .init(\.statuses, location: location),
         .init(\.conditionFluff, location: fluffLocation),
         .init(\.diseaseFluff, location: fluffLocation),
         .init(\.statusFluff, location: fluffLocation),

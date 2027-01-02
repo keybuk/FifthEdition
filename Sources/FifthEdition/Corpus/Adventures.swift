@@ -50,7 +50,7 @@ extension Adventures: ExpressibleByArrayLiteral {
 
 extension Adventures: ContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.adventures)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.adventures, location: location)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/adventures.json")

@@ -61,12 +61,12 @@ public struct LootTables: Equatable, Hashable, Sendable {
 extension LootTables: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.individualTreasures),
-        .init(\.hoards),
-        .init(\.gemstones),
-        .init(\.artObjects, entity: .artObjectTable),
-        .init(\.magicItems),
-        .init(\.dragonHoards),
+        .init(\.individualTreasures, location: location),
+        .init(\.hoards, location: location),
+        .init(\.gemstones, location: location),
+        .init(\.artObjects, entity: .artObjectTable, location: location),
+        .init(\.magicItems, location: location),
+        .init(\.dragonHoards, location: location),
     ]
 
     /// Where the data files of the container are found.

@@ -79,10 +79,10 @@ public struct Classes: Encodable, Equatable, Hashable, Sendable {
 extension Classes: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.classes),
-        .init(\.subclasses),
-        .init(\.classFeatures),
-        .init(\.subclassFeatures),
+        .init(\.classes, location: location),
+        .init(\.subclasses, location: location),
+        .init(\.classFeatures, location: location),
+        .init(\.subclassFeatures, location: location),
         .init(\.classFluff, location: fluffLocation),
         .init(\.subclassFluff, location: fluffLocation),
     ]

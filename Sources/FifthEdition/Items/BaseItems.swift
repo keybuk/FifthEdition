@@ -53,12 +53,12 @@ public struct BaseItems: Encodable, Equatable, Hashable, Sendable {
 extension BaseItems: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.items, entity: .baseItem),
-        .init(\.properties),
-        .init(\.types),
-        .init(\.typeAdditions),
-        .init(\.entries),
-        .init(\.masteries),
+        .init(\.items, entity: .baseItem, location: location),
+        .init(\.properties, location: location),
+        .init(\.types, location: location),
+        .init(\.typeAdditions, location: location),
+        .init(\.entries, location: location),
+        .init(\.masteries, location: location),
     ]
 
     /// Where the data files of the container are found.

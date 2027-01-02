@@ -267,6 +267,6 @@ struct DataLoader {
     /// - Returns: Paths of the files within the 5etools source.
     /// - Throws: ``LoadError`` if the index of the files can't be read.
     private func paths<Container: ContentContainer>(of _: Container.Type) throws -> [String] {
-        try Set(Container.collections.map(\.location)).flatMap(paths(at:))
+        try Set(Container.collections.compactMap(\.location)).flatMap(paths(at:))
     }
 }

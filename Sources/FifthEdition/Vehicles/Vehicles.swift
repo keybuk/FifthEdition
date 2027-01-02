@@ -47,8 +47,8 @@ public struct Vehicles: Encodable, Equatable, Hashable, Sendable {
 extension Vehicles: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.vehicles),
-        .init(\.upgrades),
+        .init(\.vehicles, location: location),
+        .init(\.upgrades, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

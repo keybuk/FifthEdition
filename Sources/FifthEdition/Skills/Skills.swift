@@ -44,7 +44,7 @@ extension Skills: ExpressibleByArrayLiteral {
 
 extension Skills: PublishedContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.skills)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.skills, location: location)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/skills.json")

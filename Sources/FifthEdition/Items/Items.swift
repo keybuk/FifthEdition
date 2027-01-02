@@ -57,8 +57,8 @@ public struct Items: Encodable, Equatable, Hashable, Sendable {
 extension Items: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.items),
-        .init(\.groups, entity: .itemGroup),
+        .init(\.items, location: location),
+        .init(\.groups, entity: .itemGroup, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

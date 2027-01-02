@@ -62,8 +62,8 @@ public struct Taxonomy: Encodable, Equatable, Hashable, Sendable {
 extension Taxonomy: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.species),
-        .init(\.subspecies),
+        .init(\.species, location: location),
+        .init(\.subspecies, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

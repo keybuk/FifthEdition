@@ -7,8 +7,8 @@
 
 /// Container of content, decoded from a data file.
 ///
-/// Each container says where its data files are found, and what kinds of content they hold, so that all of them can be
-/// loaded in the same way.
+/// Each container says what kinds of content it holds, and where the data files of each are found, so that all of them
+/// can be loaded in the same way.
 ///
 /// ```swift
 /// func load<Container: ContentContainer & Decodable>(_: Container.Type, from data: Data) throws {
@@ -26,11 +26,7 @@
 /// variants of content.
 public protocol ContentContainer: Sendable {
     /// Collections of content in the container.
-    static var collections: [ContentCollection<Self>] { get }
-
-    /// Where the data files of the container are found.
     ///
-    /// Some of the ``collections`` may be in other files, so use the ``ContentCollection/location`` of each to find all
-    /// of them.
-    static var location: ContentLocation { get }
+    /// Use the ``ContentCollection/location`` of each to find all of the data files of the container.
+    static var collections: [ContentCollection<Self>] { get }
 }

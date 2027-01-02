@@ -56,7 +56,7 @@ extension CharacterOptions: ExpressibleByArrayLiteral {
 extension CharacterOptions: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.characterOptions),
+        .init(\.characterOptions, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

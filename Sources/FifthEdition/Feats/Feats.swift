@@ -65,7 +65,7 @@ extension Feats: ExpressibleByArrayLiteral {
 extension Feats: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.feats),
+        .init(\.feats, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

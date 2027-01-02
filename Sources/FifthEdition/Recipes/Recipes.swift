@@ -53,7 +53,7 @@ public struct Recipes: Encodable, Equatable, Hashable, Sendable {
 extension Recipes: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.recipes),
+        .init(\.recipes, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

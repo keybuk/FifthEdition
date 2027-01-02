@@ -143,12 +143,11 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     public var facilities: [BastionFacility] = []
 }
 
-public extension Homebrew {
+extension Homebrew: ContentContainer {
     /// Collections of content in the homebrew.
     ///
-    /// Homebrew isn't a ``ContentContainer``, because it isn't found at a fixed place, but its content can be handled
-    /// in the same way.
-    static let collections: [ContentCollection<Self>] = [
+    /// None has a ``ContentCollection/location``, because homebrew isn't found at a fixed place.
+    public static let collections: [ContentCollection<Self>] = [
         .init(\.adventures),
         .init(\.creatures),
         .init(\.legendaryGroups),

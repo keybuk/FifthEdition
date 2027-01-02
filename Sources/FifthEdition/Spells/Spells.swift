@@ -73,7 +73,7 @@ extension Spells: ExpressibleByArrayLiteral {
 extension Spells: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.spells),
+        .init(\.spells, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

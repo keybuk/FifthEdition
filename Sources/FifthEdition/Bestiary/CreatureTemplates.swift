@@ -53,8 +53,8 @@ extension CreatureTemplates: ExpressibleByArrayLiteral {
 extension CreatureTemplates: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.templates),
-        .init(\.legendaryGroupTemplates),
+        .init(\.templates, location: location),
+        .init(\.legendaryGroupTemplates, location: location),
     ]
 
     /// Where the data files of the container are found.

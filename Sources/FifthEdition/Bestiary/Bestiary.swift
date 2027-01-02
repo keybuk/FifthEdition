@@ -106,7 +106,7 @@ extension Bestiary: ExpressibleByArrayLiteral {
 extension Bestiary: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.creatures),
+        .init(\.creatures, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 

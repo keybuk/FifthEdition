@@ -50,8 +50,8 @@ public struct CultsAndBoons: Encodable, Equatable, Hashable, Sendable {
 extension CultsAndBoons: ContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.cults),
-        .init(\.boons),
+        .init(\.cults, location: location),
+        .init(\.boons, location: location),
     ]
 
     /// Where the data files of the container are found.

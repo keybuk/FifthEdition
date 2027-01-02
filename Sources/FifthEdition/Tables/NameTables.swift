@@ -44,7 +44,7 @@ extension NameTables: ExpressibleByArrayLiteral {
 
 extension NameTables: PublishedContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.groups)]
+    public static let collections: [ContentCollection<Self>] = [.init(\.groups, location: location)]
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/names.json")

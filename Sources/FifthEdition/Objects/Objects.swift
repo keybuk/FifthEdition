@@ -52,7 +52,7 @@ extension Objects: ExpressibleByArrayLiteral {
 extension Objects: PublishedContentContainer {
     /// Collections of content in the container.
     public static let collections: [ContentCollection<Self>] = [
-        .init(\.objects),
+        .init(\.objects, location: location),
         .init(\.fluff, location: fluffLocation),
     ]
 
