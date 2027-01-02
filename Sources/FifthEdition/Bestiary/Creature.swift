@@ -794,7 +794,6 @@ public struct Creature: Equatable, Hashable, Sendable {
     // TODO: brew foundryAdvice.
     // TODO: brew foundryPrototypeToken.
 
-    // TODO: brew tokenUrl.
     // TODO: brew tokenHref3d.
     // TODO: brew foundryTokenSubjectHref.
     // TODO: brew foundryTokenSubjectScale.

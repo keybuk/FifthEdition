@@ -877,4 +877,31 @@ struct CreatureCodableTests {
                             tokenHref: .url(url)),
         )
     }
+
+    @Test
+    func `Creature with token URL by itself`() throws {
+        let url = try #require(URL(string: "https://example.com/gremlin.webp"))
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "Homebrew",
+                "tokenUrl": "https://example.com/gremlin.webp"
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "Homebrew",
+                            tokenHref: .url(url)),
+            encodedJson: """
+            {
+                "name": "Gremlin",
+                "source": "Homebrew",
+                "tokenHref": {
+                    "type": "external",
+                    "url": "https://example.com/gremlin.webp"
+                }
+            }
+            """,
+        )
+    }
 }

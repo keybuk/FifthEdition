@@ -274,12 +274,11 @@ struct HomebrewDataTests {
         "itemType": ["entriesTemplate"],
         // A variant's rarity is that of the item it makes, so one beside it does nothing.
         "magicvariant": ["rarity"],
-        "monster": ["_isCopy", "tokenHref3d", "tokenUrl"],
+        "monster": ["_isCopy", "tokenHref3d"],
         "race": ["creatureTypesEntry", "soundClip", "speedEntry", "startingEquipment"],
         "spell": ["backgrounds", "classes", "feats", "groups", "optionalfeatures", "races", "roll20Spell"],
         "subrace": ["soundClip", "speedEntry", "startingEquipment"],
         "table": ["parentEntity"],
-        "vehicle": ["tokenUrl"],
     ]
 
     /// Returns the homebrew files, by their paths in the repository.

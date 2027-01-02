@@ -43,6 +43,7 @@ extension Vehicle.Ship: Codable {
         case otherComponents = "other"
         case traits = "trait"
         case token
+        case tokenUrl
         case tokenHref
         case tokenCredit
         case isTokenCustom = "tokenCustom"
@@ -109,7 +110,7 @@ extension Vehicle.Ship: Codable {
         otherComponents = try container.decodeIfPresent([Vehicle.Ship.Component].self, forKey: .otherComponents) ?? []
         traits = try container.decodeIfPresent([Creature.Trait].self, forKey: .traits) ?? []
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
-        tokenHref = try container.decodeIfPresent(MediaHref.self, forKey: .tokenHref)
+        tokenHref = try container.decodeTokenHrefIfPresent(forKey: .tokenHref, orURLForKey: .tokenUrl)
         tokenCredit = try container.decodeIfPresent(String.self, forKey: .tokenCredit)
         isTokenCustom = try container.decodeIfPresent(Bool.self, forKey: .isTokenCustom) ?? false
         hasToken = try container.decodeIfPresent(Bool.self, forKey: .hasToken) ?? false

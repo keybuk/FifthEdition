@@ -80,6 +80,7 @@ extension Creature: Codable {
         case externalSources
         case resources = "resource"
         case token
+        case tokenUrl
         case tokenHref
         case isNamedCreature
         case isNPC = "isNpc"
@@ -275,7 +276,7 @@ extension Creature: Codable {
             .map(\.entry) ?? []
         resources = try container.decodeIfPresent(Resources.self, forKey: .resources) ?? [:]
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
-        tokenHref = try container.decodeIfPresent(MediaHref.self, forKey: .tokenHref)
+        tokenHref = try container.decodeTokenHrefIfPresent(forKey: .tokenHref, orURLForKey: .tokenUrl)
         isNamedCreature = try container.decodeIfPresent(Bool.self, forKey: .isNamedCreature) ?? false
         isNPC = try container.decodeIfPresent(Bool.self, forKey: .isNPC) ?? false
         habitat = try container.decodeIfPresent(Set<Habitat>.self, forKey: .habitat) ?? []

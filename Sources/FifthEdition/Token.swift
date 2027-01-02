@@ -12,7 +12,7 @@ import MemberwiseInit
 /// The artwork is the token of the content with the same ``name`` and ``source``. Homebrew may give it as the
 /// ``token`` of a creature or as an image in ``tokenHref`` instead, and then need not name it.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
-public struct ArtItem: Codable, Equatable, Hashable, Sendable {
+public struct ArtItem: Equatable, Hashable, Sendable {
     /// Tag describing the artwork of a token.
     public enum TokenTag: String, Codable, Equatable, Hashable, Sendable {
         /// Token shows the creature from above.
@@ -36,8 +36,6 @@ public struct ArtItem: Codable, Equatable, Hashable, Sendable {
 
     /// Tags describing the artwork of the token.
     public var tokenTags: Set<TokenTag>?
-
-    // TODO: brew tokenUrl.
 
     /// Creature whose token image is used.
     ///

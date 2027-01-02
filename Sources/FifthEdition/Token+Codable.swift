@@ -7,7 +7,7 @@
 //  Derived from schema/site/util-token.json
 //  Version: 1.0.3
 
-extension ArtItem {
+extension ArtItem: Codable {
     enum CodingKeys: String, CodingKey {
         case name
         case source
@@ -16,6 +16,7 @@ extension ArtItem {
         case isTokenCustom = "tokenCustom"
         case tokenTags
         case token
+        case tokenUrl
         case tokenHref
         case foundryTokenScale
     }
@@ -29,7 +30,7 @@ extension ArtItem {
         isTokenCustom = try container.decodeIfPresent(Bool.self, forKey: .isTokenCustom)
         tokenTags = try container.decodeIfPresent(Set<TokenTag>.self, forKey: .tokenTags)
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
-        tokenHref = try container.decodeIfPresent(MediaHref.self, forKey: .tokenHref)
+        tokenHref = try container.decodeTokenHrefIfPresent(forKey: .tokenHref, orURLForKey: .tokenUrl)
         foundryTokenScale = try container.decodeIfPresent(Float.self, forKey: .foundryTokenScale)
 
         // {"name": "Goblin", "source": "MM"}, {"token": {"name": "Goblin", "source": "MM"}} or {"tokenHref": {...}}.
@@ -39,5 +40,18 @@ extension ArtItem {
                 debugDescription: "Artwork without an image",
             ))
         }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(name, forKey: .name)
+        try container.encodeIfPresent(source, forKey: .source)
+        try container.encodeIfPresent(page, forKey: .page)
+        try container.encodeIfPresent(tokenCredit, forKey: .tokenCredit)
+        try container.encodeIfPresent(isTokenCustom, forKey: .isTokenCustom)
+        try container.encodeIfPresent(tokenTags, forKey: .tokenTags)
+        try container.encodeIfPresent(token, forKey: .token)
+        try container.encodeIfPresent(tokenHref, forKey: .tokenHref)
+        try container.encodeIfPresent(foundryTokenScale, forKey: .foundryTokenScale)
     }
 }

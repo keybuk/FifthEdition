@@ -26,6 +26,7 @@ extension Vehicle.Spelljammer: Codable {
         case cost
         case weapons = "weapon"
         case token
+        case tokenUrl
         case tokenHref
         case tokenCredit
         case isTokenCustom = "tokenCustom"
@@ -61,7 +62,7 @@ extension Vehicle.Spelljammer: Codable {
         cost = try container.decodeIfPresent(Double.self, forKey: .cost).map(Cost.copper)
         weapons = try container.decodeIfPresent([Vehicle.Station].self, forKey: .weapons) ?? []
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
-        tokenHref = try container.decodeIfPresent(MediaHref.self, forKey: .tokenHref)
+        tokenHref = try container.decodeTokenHrefIfPresent(forKey: .tokenHref, orURLForKey: .tokenUrl)
         tokenCredit = try container.decodeIfPresent(String.self, forKey: .tokenCredit)
         isTokenCustom = try container.decodeIfPresent(Bool.self, forKey: .isTokenCustom) ?? false
         hasToken = try container.decodeIfPresent(Bool.self, forKey: .hasToken) ?? false

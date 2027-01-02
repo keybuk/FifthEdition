@@ -108,6 +108,26 @@ struct ArtItemCodableTests {
     }
 
     @Test
+    func `Art item from homebrew with the URL of an image`() throws {
+        try testCodable(
+            json: """
+            {
+                "tokenUrl": "https://example.com/goblin.webp"
+            }
+            """,
+            value: ArtItem(tokenHref: .url(#require(URL(string: "https://example.com/goblin.webp")))),
+            encodedJson: """
+            {
+                "tokenHref": {
+                    "type": "external",
+                    "url": "https://example.com/goblin.webp"
+                }
+            }
+            """,
+        )
+    }
+
+    @Test
     func `Art item from homebrew with the token of a creature`() throws {
         try testCodable(
             json: """

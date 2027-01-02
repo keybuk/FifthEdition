@@ -155,6 +155,26 @@ struct CreatureCopyDecodingTests {
     }
 
     @Test
+    func `Copy keeps its own token URL over the image of its parent`() throws {
+        let json = """
+        {
+            "name": "Goblin Boss",
+            "source": "MM",
+            "_copy": {"name": "Goblin", "source": "MM"},
+            "tokenUrl": "https://example.com/boss.webp"
+        }
+        """
+        var parent = try JSONDecoder().decode(Creature.self, from: Data(Self.parent.utf8))
+        parent.tokenHref = .path("bestiary/tokens/MM/Goblin.webp")
+        let creature = try JSONDecoder().decode(
+            Creature.self,
+            from: Data(json.utf8),
+            configuration: Creature.DecodingConfiguration(parent: parent),
+        )
+        #expect(try creature.tokenHref == .url(#require(URL(string: "https://example.com/boss.webp"))))
+    }
+
+    @Test
     func `Copy clears a key stated as null`() throws {
         let creature = try Self.decode("""
         {"name": "Goblin Mute", "source": "MM", "_copy": {"name": "Goblin", "source": "MM"}, "languages": null}

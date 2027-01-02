@@ -247,7 +247,8 @@ extension Creature {
         case .externalSources: externalSources = base.externalSources
         case .resources: resources = base.resources
         case .token: token = base.token
-        case .tokenHref: tokenHref = base.tokenHref
+        // Keep the image of a copy that states its URL.
+        case .tokenUrl, .tokenHref: tokenHref = tokenHref ?? base.tokenHref
         case .isNamedCreature: isNamedCreature = base.isNamedCreature
         case .isNPC: isNPC = base.isNPC
         case .habitat: habitat = base.habitat
