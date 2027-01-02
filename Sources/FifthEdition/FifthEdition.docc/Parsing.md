@@ -187,7 +187,7 @@ These containers have copies:
 | ``MagicVariants`` | ``CopyDecodingConfiguration`` of ``MagicVariant`` |
 | ``Psionics`` | ``CopyDecodingConfiguration`` of ``Psionic`` |
 | ``Recipes`` | ``Recipes/DecodingConfiguration``, for recipes and their fluff |
-| ``Rewards`` | ``CopyDecodingConfiguration`` of ``Reward`` |
+| ``Rewards`` | ``Rewards/DecodingConfiguration``, for rewards and their fluff |
 | ``Spells`` | ``Spells/DecodingConfiguration``, for spells and their fluff |
 | ``Taxonomy`` | ``Taxonomy/DecodingConfiguration``, for species, subspecies, and their fluff |
 
