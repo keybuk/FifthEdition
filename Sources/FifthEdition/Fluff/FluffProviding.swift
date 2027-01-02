@@ -8,7 +8,8 @@
 /// Content that may have fluff, which is lore about it and images of it.
 ///
 /// Fluff isn't needed to use the content, so it is kept apart from it. The content says only whether there is any, with
-/// ``hasFluff`` and ``hasFluffImages``, and has the ``fluffIdentifiers`` to find it by.
+/// ``hasFluff`` and ``hasFluffImages``, and has the ``fluffIdentifiers`` to find it by. See <doc:LoreAndImages> for
+/// more.
 public protocol FluffProviding: CodableContent {
     /// Kind of content that the fluff is.
     static var fluffEntity: Entity { get }
