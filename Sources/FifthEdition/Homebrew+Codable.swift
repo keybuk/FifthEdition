@@ -59,7 +59,8 @@ extension Homebrew: Encodable {
         case languages = "language"
         // TODO: languageFluff, monsterfeatures.
         case nameTableGroups = "name"
-        // TODO: object, objectFluff.
+        case objects = "object"
+        // TODO: objectFluff.
         case optionalFeatures = "optionalfeature"
         // TODO: optionalfeatureFluff.
         case psionics = "psionic"
@@ -71,7 +72,10 @@ extension Homebrew: Encodable {
         case rewards = "reward"
         // TODO: rewardFluff.
         case tables = "table"
-        // TODO: trap, trapFluff, hazard, hazardFluff.
+        case traps = "trap"
+        // TODO: trapFluff.
+        case hazards = "hazard"
+        // TODO: hazardFluff.
         case rules = "variantrule"
         // TODO: vehicle, vehicleUpgrade, vehicleFluff.
         case skills = "skill"
@@ -124,6 +128,7 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!feats.isEmpty ? feats : nil, forKey: .feats)
         try container.encodeIfPresent(!languages.isEmpty ? languages : nil, forKey: .languages)
         try container.encodeIfPresent(!nameTableGroups.isEmpty ? nameTableGroups : nil, forKey: .nameTableGroups)
+        try container.encodeIfPresent(!objects.isEmpty ? objects : nil, forKey: .objects)
         try container.encodeIfPresent(!optionalFeatures.isEmpty ? optionalFeatures : nil, forKey: .optionalFeatures)
         try container.encodeIfPresent(!psionics.isEmpty ? psionics : nil, forKey: .psionics)
         try container.encodeIfPresent(!species.isEmpty ? species : nil, forKey: .species)
@@ -131,6 +136,8 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!recipes.isEmpty ? recipes : nil, forKey: .recipes)
         try container.encodeIfPresent(!rewards.isEmpty ? rewards : nil, forKey: .rewards)
         try container.encodeIfPresent(!tables.isEmpty ? tables : nil, forKey: .tables)
+        try container.encodeIfPresent(!traps.isEmpty ? traps : nil, forKey: .traps)
+        try container.encodeIfPresent(!hazards.isEmpty ? hazards : nil, forKey: .hazards)
         try container.encodeIfPresent(!rules.isEmpty ? rules : nil, forKey: .rules)
         try container.encodeIfPresent(!skills.isEmpty ? skills : nil, forKey: .skills)
         try container.encodeIfPresent(!senses.isEmpty ? senses : nil, forKey: .senses)
@@ -305,6 +312,7 @@ extension Homebrew: DecodableWithConfiguration {
             forKey: .nameTableGroups,
             editions: editions,
         )
+        objects = try container.decodeContentsIfPresent(Object.self, forKey: .objects, editions: editions)
         optionalFeatures = try container.decodeContentsIfPresent(
             OptionalFeature.self,
             forKey: .optionalFeatures,
@@ -337,6 +345,8 @@ extension Homebrew: DecodableWithConfiguration {
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         tables = try container.decodeContentsIfPresent(Table.self, forKey: .tables, editions: editions)
+        traps = try container.decodeContentsIfPresent(Trap.self, forKey: .traps, editions: editions)
+        hazards = try container.decodeContentsIfPresent(Hazard.self, forKey: .hazards, editions: editions)
         rules = try container.decodeContentsIfPresent(Rule.self, forKey: .rules, editions: editions)
         skills = try container.decodeContentsIfPresent(Skill.Rules.self, forKey: .skills, editions: editions)
         senses = try container.decodeContentsIfPresent(Sense.Rules.self, forKey: .senses, editions: editions)
