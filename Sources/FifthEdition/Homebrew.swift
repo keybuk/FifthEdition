@@ -15,7 +15,7 @@ import MemberwiseInit
 /// ## Copies
 /// Content of many kinds, such as a creature or spell, may be a ``Copy`` of another, its parent, which may come from a
 /// book or from other homebrew. Content that has versions, such as a creature or a class, is followed by them, as it
-/// is in the container of its kind.
+/// is in the container of its kind. The versions of a subspecies are species, and come after the rest of those.
 ///
 /// Decode with a ``DecodingConfiguration``, which holds templates, and the parents that are in other files. Decoding
 /// resolves every copy, or throws ``UnresolvedCopiesError`` when some are missing, which lists every one that the
@@ -150,6 +150,12 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of psionics.
     public var psionics: [Psionic] = []
 
+    /// List of species.
+    public var species: [Species] = []
+
+    /// List of subspecies, which may be of species from another source.
+    public var subspecies: [Subspecies] = []
+
     /// List of recipes.
     public var recipes: [Recipe] = []
 
@@ -216,6 +222,8 @@ extension Homebrew: ContentContainer {
         .init(\.nameTableGroups),
         .init(\.optionalFeatures),
         .init(\.psionics),
+        .init(\.species),
+        .init(\.subspecies),
         .init(\.recipes),
         .init(\.rewards),
         .init(\.tables),
