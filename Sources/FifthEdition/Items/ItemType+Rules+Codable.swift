@@ -18,6 +18,7 @@ extension ItemType.Rules: Codable {
         case reprintedAs
         case copy = "_copy"
         case entries
+        case entriesTemplate
 
         /// Added by FifthEdition, and not part of the schema.
         case edition = "_edition"
@@ -47,7 +48,10 @@ extension ItemType.Rules: Codable {
                 source: copyContainer.decode(String.self, forKey: .source),
             )
         }
-        entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
+        entries = try container.decodeItemRulesEntriesIfPresent(
+            forKey: .entries,
+            orTemplateForKey: .entriesTemplate,
+        )
         _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
@@ -67,7 +71,11 @@ extension ItemType.Rules: Codable {
             try copyContainer.encode(copyOf.value, forKey: .type, configuration: .tag)
             try copyContainer.encode(copyOf.source, forKey: .source)
         }
-        try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
+        try container.encodeItemRulesEntriesIfPresent(
+            entries,
+            forKey: .entries,
+            orTemplateForKey: .entriesTemplate,
+        )
         try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

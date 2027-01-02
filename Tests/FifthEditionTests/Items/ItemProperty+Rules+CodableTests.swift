@@ -107,4 +107,26 @@ struct ItemPropertyRulesCodableTests {
             value: ItemProperty.Rules(name: "Finesse", source: "PHB", property: .finesse),
         )
     }
+
+    @Test
+    func `Rules with values of the item`() throws {
+        try testCodable(
+            json: """
+            {
+                "abbreviation": "S",
+                "source": "HB",
+                "name": "Extended Reach",
+                "entriesTemplate": [
+                    "This weapon adds {{item.reach}} feet to your reach."
+                ]
+            }
+            """,
+            value: ItemProperty.Rules(
+                name: "Extended Reach",
+                source: "HB",
+                property: .special,
+                entries: ["This weapon adds {{item.reach}} feet to your reach."],
+            ),
+        )
+    }
 }

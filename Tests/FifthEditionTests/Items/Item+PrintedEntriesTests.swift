@@ -187,4 +187,34 @@ struct ItemPrintedEntriesTests {
         #expect(item.printedEntries(using: Self.baseItems, locale: Self.locale) == item.entries)
         #expect(item.printedEntries(locale: Self.locale) == item.entries)
     }
+
+    @Test
+    func `Rules with values of the item`() {
+        let baseItems = BaseItems(
+            properties: [.init(
+                name: "Reach",
+                source: "HB",
+                property: .reach,
+                entries: [
+                    "Adds {{item.reach}} feet, for {{item.customProperties.elemental}} damage.",
+                    "{{item.strength}}!",
+                ],
+            )],
+            types: [.init(name: "Tool", source: "HB", type: .tool, entries: ["Does {{item.dmg1}} damage."])],
+        )
+        let item = Item(
+            name: "Lash",
+            source: "HB",
+            classification: .init(type: Sourced(.tool, source: "HB")),
+            damage: .init(roll: 2 * .d4),
+            properties: .init(values: [Sourced(.reach, source: "HB")]),
+            reach: 20,
+            customProperties: ["elemental": "{@damage 1d6} fire"],
+        )
+        #expect(item.printedEntries(using: baseItems, locale: Self.locale) == [
+            "Does 2d4 damage.",
+            "Adds 20 feet, for {@damage 1d6} fire damage.",
+            "!",
+        ])
+    }
 }

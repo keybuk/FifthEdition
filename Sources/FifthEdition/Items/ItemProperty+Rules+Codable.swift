@@ -17,6 +17,7 @@ extension ItemProperty.Rules: Codable {
         case reprintedAs
         case template
         case entries
+        case entriesTemplate
         case name
 
         /// Added by FifthEdition, and not part of the schema.
@@ -34,7 +35,10 @@ extension ItemProperty.Rules: Codable {
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         template = try container.decodeIfPresent(String.self, forKey: .template)
-        entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
+        entries = try container.decodeItemRulesEntriesIfPresent(
+            forKey: .entries,
+            orTemplateForKey: .entriesTemplate,
+        )
         name = try container.decodeIfPresent(String.self, forKey: .name) ?? Self.defaultName(
             property: property,
             entries: entries,
@@ -53,7 +57,11 @@ extension ItemProperty.Rules: Codable {
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try container.encodeIfPresent(template, forKey: .template)
-        try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
+        try container.encodeItemRulesEntriesIfPresent(
+            entries,
+            forKey: .entries,
+            orTemplateForKey: .entriesTemplate,
+        )
         try container.encodeIfPresent(
             name != Self.defaultName(property: property, entries: entries) ? name : nil,
             forKey: .name,

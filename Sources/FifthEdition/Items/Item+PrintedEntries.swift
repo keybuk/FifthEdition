@@ -102,9 +102,6 @@ private extension Item {
     func descriptionEntries(using baseItems: BaseItems?, locale: Locale) -> [Entry] {
         guard let baseItems, hasReferences else { return entries }
 
-        let resistances = damageResistances.sorted().formatted(
-            .list(memberStyle: .susceptible(case: .lowercased).locale(locale), type: .and).locale(locale),
-        )
         return entries.flatMap { entry in
             // {#itemEntry Ring of Resistance|DMG}
             guard case let .string(string) = entry,
@@ -114,15 +111,40 @@ private extension Item {
                   })
             else { return [entry] }
 
-            return itemEntry.entries.map { entry in
-                entry
-                    // {{item.resist}}, {{getFullImmRes item.resist}}
-                    .replacing("{{item.resist}}", with: resistances)
-                    .replacing("{{getFullImmRes item.resist}}", with: resistances)
-                    // {{item.detail1}}, {{item.detail2}}
-                    .replacing("{{item.detail1}}", with: primaryDetail ?? "")
-                    .replacing("{{item.detail2}}", with: secondaryDetail ?? "")
+            return filling(itemEntry.entries, locale: locale)
+        }
+    }
+
+    /// Returns text that items share, with the values of this one filled in.
+    /// - Parameters:
+    ///   - entries: Text to fill in.
+    ///   - locale: Locale of the values.
+    /// - Returns: Entries to display.
+    func filling(_ entries: [Entry], locale: Locale) -> [Entry] {
+        let resistances = damageResistances.sorted().formatted(
+            .list(memberStyle: .susceptible(case: .lowercased).locale(locale), type: .and).locale(locale),
+        )
+        var values: [String: String] = [
+            // {{item.resist}}, {{getFullImmRes item.resist}}
+            "{{item.resist}}": resistances,
+            "{{getFullImmRes item.resist}}": resistances,
+            // {{item.detail1}}, {{item.detail2}}
+            "{{item.detail1}}": primaryDetail ?? "",
+            "{{item.detail2}}": secondaryDetail ?? "",
+            // {{item.reach}}, {{item.strength}}, {{item.dmg1}}
+            "{{item.reach}}": reach?.formatted(.number.locale(locale)) ?? "",
+            "{{item.strength}}": armor?.strength?.formatted(.number.locale(locale)) ?? "",
+            "{{item.dmg1}}": damage?.roll?.formatted(.dice.locale(locale)) ?? "",
+        ]
+        for (name, value) in customProperties {
+            // {{item.customProperties.elemental}}
+            values["{{item.customProperties.\(name)}}"] = switch value {
+            case let .string(string): string // Keep its markup, which is formatted with that of the text.
+            case .boolean, .number: value.formatted(.customProperty.locale(locale))
             }
+        }
+        return values.reduce(entries) { entries, element in
+            entries.map { $0.replacing(element.key, with: element.value) }
         }
     }
 
@@ -168,7 +190,7 @@ private extension Item {
         let additions = baseItems.typeAdditions
             .filter { $0.appliesTo.uid == type?.uid }
             .flatMap(\.entries)
-        return typeEntries + propertyEntries + masteryEntries + additions
+        return filling(typeEntries + propertyEntries, locale: locale) + masteryEntries + additions
     }
 
     /// Returns the values of the item that its text may stand for.

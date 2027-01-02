@@ -58,6 +58,9 @@ public extension ItemProperty {
         // MARK: Entry
 
         /// Rules text, which is empty when the property has none.
+        ///
+        /// The text may stand for a value of the item, such as `{{item.reach}}` for its ``Item/reach``, which
+        /// ``Item/printedEntries(using:edition:locale:)`` fills in.
         public var entries: [Entry] = []
     }
 }

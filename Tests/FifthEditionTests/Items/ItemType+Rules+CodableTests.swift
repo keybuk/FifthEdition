@@ -67,4 +67,58 @@ struct ItemTypeRulesCodableTests {
             ),
         )
     }
+
+    @Test
+    func `Rules with values of the item`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Tool",
+                "abbreviation": "T",
+                "source": "HB",
+                "entriesTemplate": [
+                    "It does {{item.dmg1}} damage."
+                ]
+            }
+            """,
+            value: ItemType.Rules(
+                name: "Tool",
+                source: "HB",
+                type: .tool,
+                entries: ["It does {{item.dmg1}} damage."],
+            ),
+        )
+    }
+
+    @Test
+    func `Rules with a template that has no values`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Tool",
+                "abbreviation": "T",
+                "source": "HB",
+                "entriesTemplate": [
+                    "Use it."
+                ]
+            }
+            """,
+            value: ItemType.Rules(
+                name: "Tool",
+                source: "HB",
+                type: .tool,
+                entries: ["Use it."],
+            ),
+            encodedJson: """
+            {
+                "name": "Tool",
+                "abbreviation": "T",
+                "source": "HB",
+                "entries": [
+                    "Use it."
+                ]
+            }
+            """,
+        )
+    }
 }

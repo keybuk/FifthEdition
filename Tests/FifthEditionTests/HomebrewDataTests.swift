@@ -270,8 +270,6 @@ struct HomebrewDataTests {
         "feat": ["itemMasteries"],
         "item": ["currencyConversion"],
         "itemGroup": ["currencyConversion"],
-        "itemProperty": ["entriesTemplate"],
-        "itemType": ["entriesTemplate"],
         // A variant's rarity is that of the item it makes, so one beside it does nothing.
         "magicvariant": ["rarity"],
         "monster": ["_isCopy"],
