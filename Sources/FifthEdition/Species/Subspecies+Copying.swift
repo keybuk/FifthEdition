@@ -84,6 +84,7 @@ extension Subspecies: CopyDecodable {
         case .blindsight: senses[.blindsight] = parent.senses[.blindsight]
         case .feats: feats = parent.feats
         case .traits: traits = parent.traits
+        case .soundClip: soundClip = parent.soundClip
         case .languageProficiencies: languageProficiencies = parent.languageProficiencies
         case .skillProficiencies: skillProficiencies = parent.skillProficiencies
         case .toolProficiencies: toolProficiencies = parent.toolProficiencies

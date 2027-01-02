@@ -27,6 +27,7 @@ struct SpeciesMergingTests {
         languageProficiencies: [Proficiencies([.common, .elvish])],
         skillProficiencies: [Proficiencies([.perception])],
         traits: [.improvedResting],
+        soundClip: .path("races/elf.opus"),
     )
 
     @Test
@@ -54,6 +55,7 @@ struct SpeciesMergingTests {
         #expect(species.languageProficiencies == Self.elf.languageProficiencies)
         #expect(species.skillProficiencies == [Proficiencies([.arcana, .perception])])
         #expect(species.traits == [.improvedResting, .weaponProficiency])
+        #expect(species.soundClip == .path("races/elf.opus"))
     }
 
     @Test

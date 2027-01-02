@@ -107,6 +107,7 @@ public extension Species {
                 .union(subspecies.traits),
             typeTags: typeTags.replaced(by: subspecies.typeTags),
             weaponProficiencies: weaponProficiencies.replaced(by: subspecies.weaponProficiencies),
+            soundClip: subspecies.soundClip ?? soundClip,
             hasFluff: subspecies.hasFluff,
             hasFluffImages: subspecies.hasFluffImages,
         )

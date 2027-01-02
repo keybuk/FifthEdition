@@ -237,6 +237,10 @@ struct SpeciesCodableTests {
                 "traitTags": [
                     "Improved Resting"
                 ],
+                "soundClip": {
+                    "type": "internal",
+                    "path": "races/elf.opus"
+                },
                 "languageProficiencies": [
                     {
                         "common": true
@@ -379,6 +383,7 @@ struct SpeciesCodableTests {
                 traits: [.improvedResting],
                 typeTags: ["elf"],
                 weaponProficiencies: [WeaponProficiencies([.firearms])],
+                soundClip: .path("races/elf.opus"),
                 hasFluff: true,
                 hasFluffImages: true,
             ),

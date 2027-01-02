@@ -194,6 +194,9 @@ public struct Subspecies: Equatable, Hashable, Sendable {
 
     // MARK: Media
 
+    /// Recording of the name of the subspecies being pronounced, as a path or URL.
+    public var soundClip: MediaHref?
+
     /// Whether there is lore about the subspecies.
     public var hasFluff: Bool = false
 

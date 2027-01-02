@@ -1238,8 +1238,7 @@ struct DataTests {
             at: directory.appending(path: Taxonomy.location.path),
             for: Species.CodingKeys.self,
         )
-        // Sounds aren't decoded.
-        #expect(unknownKeys == ["soundClip"])
+        #expect(unknownKeys == [])
     }
 
     @Test
@@ -1258,8 +1257,7 @@ struct DataTests {
             at: directory.appending(path: Taxonomy.location.path),
             for: Subspecies.CodingKeys.self,
         )
-        // Sounds aren't decoded.
-        #expect(unknownKeys == ["soundClip"])
+        #expect(unknownKeys == [])
     }
 
     @Test

@@ -30,7 +30,7 @@ extension Species: Codable {
         case blindsight
         case feats
         case traits = "traitTags"
-        // TODO: soundClip.
+        case soundClip
         case languageProficiencies
         case skillProficiencies
         case toolProficiencies
@@ -96,6 +96,7 @@ extension Species: Codable {
         senses[.blindsight] = try container.decodeIfPresent(Int.self, forKey: .blindsight)
         feats = try container.decodeIfPresent([AdditionalFeats].self, forKey: .feats) ?? []
         traits = try container.decodeIfPresent(Set<CharacterTrait>.self, forKey: .traits) ?? []
+        soundClip = try container.decodeIfPresent(MediaHref.self, forKey: .soundClip)
         languageProficiencies = try container.decodeIfPresent(
             [Proficiencies<Language>].self,
             forKey: .languageProficiencies,
@@ -186,6 +187,7 @@ extension Species: Codable {
         try container.encodeIfPresent(senses[.blindsight], forKey: .blindsight)
         try container.encodeIfPresent(!feats.isEmpty ? feats : nil, forKey: .feats)
         try container.encodeIfPresent(!traits.isEmpty ? traits : nil, forKey: .traits)
+        try container.encodeIfPresent(soundClip, forKey: .soundClip)
         try container.encodeIfPresent(
             !languageProficiencies.isEmpty ? languageProficiencies : nil,
             forKey: .languageProficiencies,

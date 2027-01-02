@@ -189,6 +189,9 @@ public struct Species: Equatable, Hashable, Sendable {
 
     // MARK: Media
 
+    /// Recording of the name of the species being pronounced, as a path or URL.
+    public var soundClip: MediaHref?
+
     /// Whether there is lore about the species.
     public var hasFluff: Bool = false
 
