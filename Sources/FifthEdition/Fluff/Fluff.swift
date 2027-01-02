@@ -10,7 +10,8 @@ import MemberwiseInit
 /// Lore about some content, and images of it.
 ///
 /// Fluff has the name and source of the content it is about, which it is found by. It is of the kind that the content
-/// says, so the lore of a ``Creature`` is a `Fluff<Creature>`.
+/// says, so the lore of a ``Creature`` is a `Fluff<Creature>`. See <doc:LoreAndImages> for how to load, find and
+/// show it.
 ///
 /// Not much of it helps to win a fight, but it does help to know what is trying to eat you.
 @MemberwiseInit(.public, optionalsDefaultNil: true)

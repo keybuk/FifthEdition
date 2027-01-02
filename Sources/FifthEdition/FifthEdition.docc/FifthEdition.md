@@ -7,6 +7,7 @@ Swift support for 5etools schema.
 ### Parsing 5etools Data
 
 - <doc:Parsing>
+- <doc:LoreAndImages>
 - ``Actions``
 - ``Adventures``
 - ``Backgrounds``
