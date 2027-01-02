@@ -460,4 +460,29 @@ struct HomebrewDecodingConfigurationTests {
         let homebrew = try JSONDecoder().decode(Homebrew.self, from: data, configuration: configuration)
         #expect(homebrew.backgrounds.map(\.entries) == [acolyte.entries])
     }
+
+    @Test
+    func `Copies and versions of feats`() throws {
+        let data = Self.data(#"""
+        "feat": [
+            {"name": "Bigger Alert", "source": "HB", "_copy": {"name": "Alert", "source": "XPHB"}},
+            {
+                "name": "Loud",
+                "source": "HB",
+                "entries": ["You are loud."],
+                "_versions": [{"name": "Loud (Louder)", "source": "HB"}]
+            }
+        ]
+        """#)
+        let alert = Feat(name: "Alert", source: "XPHB", entries: ["Did you hear that?"])
+        #expect(throws: UnresolvedCopiesError([.feat: ["Alert|XPHB"]])) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        var configuration = Homebrew.emptyConfiguration()
+        Homebrew.addParents([alert], of: .feat, to: &configuration)
+        let homebrew = try JSONDecoder().decode(Homebrew.self, from: data, configuration: configuration)
+        #expect(homebrew.feats.map(\.name) == ["Bigger Alert", "Loud", "Loud (Louder)"])
+        #expect(homebrew.feats.map(\.entries) == [alert.entries, ["You are loud."], ["You are loud."]])
+    }
 }

@@ -1355,6 +1355,82 @@ struct HomebrewCodableTests {
     }
 
     @Test
+    func `Homebrew with feats and optional features`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "feat": [
+                    {
+                        "name": "Sand Walker",
+                        "source": "SandsOfDoom",
+                        "_edition": "one",
+                        "entries": [
+                            "You walk without rhythm."
+                        ]
+                    }
+                ],
+                "optionalfeature": [
+                    {
+                        "name": "Gritty Spell",
+                        "source": "SandsOfDoom",
+                        "_edition": "one",
+                        "featureType": [
+                            "MM"
+                        ],
+                        "entries": [
+                            "It crunches."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                feats: [
+                    Feat(
+                        name: "Sand Walker",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        entries: ["You walk without rhythm."],
+                    ),
+                ],
+                optionalFeatures: [
+                    OptionalFeature(
+                        name: "Gritty Spell",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        types: [.metamagic],
+                        entries: ["It crunches."],
+                    ),
+                ],
+            ),
+        )
+    }
+
+    @Test
     func `Homebrew with psionics and bastion facilities`() throws {
         try testCodable(
             json: """

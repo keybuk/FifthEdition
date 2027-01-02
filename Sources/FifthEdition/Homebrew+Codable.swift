@@ -54,11 +54,14 @@ extension Homebrew: Encodable {
         case boons = "boon"
         case deities = "deity"
         case encounterTableGroups = "encounter"
-        // TODO: feat, featFluff.
+        case feats = "feat"
+        // TODO: featFluff.
         case languages = "language"
         // TODO: languageFluff, monsterfeatures.
         case nameTableGroups = "name"
-        // TODO: object, objectFluff, optionalfeature, optionalfeatureFluff.
+        // TODO: object, objectFluff.
+        case optionalFeatures = "optionalfeature"
+        // TODO: optionalfeatureFluff.
         case psionics = "psionic"
         // TODO: race, subrace, raceFluff.
         case recipes = "recipe"
@@ -116,8 +119,10 @@ extension Homebrew: Encodable {
             !encounterTableGroups.isEmpty ? encounterTableGroups : nil,
             forKey: .encounterTableGroups,
         )
+        try container.encodeIfPresent(!feats.isEmpty ? feats : nil, forKey: .feats)
         try container.encodeIfPresent(!languages.isEmpty ? languages : nil, forKey: .languages)
         try container.encodeIfPresent(!nameTableGroups.isEmpty ? nameTableGroups : nil, forKey: .nameTableGroups)
+        try container.encodeIfPresent(!optionalFeatures.isEmpty ? optionalFeatures : nil, forKey: .optionalFeatures)
         try container.encodeIfPresent(!psionics.isEmpty ? psionics : nil, forKey: .psionics)
         try container.encodeIfPresent(!recipes.isEmpty ? recipes : nil, forKey: .recipes)
         try container.encodeIfPresent(!rewards.isEmpty ? rewards : nil, forKey: .rewards)
@@ -284,10 +289,21 @@ extension Homebrew: DecodableWithConfiguration {
             forKey: .encounterTableGroups,
             editions: editions,
         )
+        feats = try container.decodeCopiesAndVersions(
+            Feat.self,
+            forKey: .feats,
+            configuration: configuration.feats.feats,
+            unresolved: &unresolved,
+        ).inferringEditions(from: editions)
         languages = try container.decodeContentsIfPresent(Language.Rules.self, forKey: .languages, editions: editions)
         nameTableGroups = try container.decodeContentsIfPresent(
             NameTableGroup.self,
             forKey: .nameTableGroups,
+            editions: editions,
+        )
+        optionalFeatures = try container.decodeContentsIfPresent(
+            OptionalFeature.self,
+            forKey: .optionalFeatures,
             editions: editions,
         )
         psionics = try container.decodeCopies(
