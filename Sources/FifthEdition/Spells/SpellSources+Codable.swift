@@ -29,6 +29,14 @@ extension SpellSources.Classes: Codable {
     enum CodingKeys: String, CodingKey {
         case classes = "class"
         case classVariants = "classVariant"
+
+        /// Added by FifthEdition, and not part of the schema.
+        case subclasses = "_subclasses"
+        case species = "_species"
+        case backgrounds = "_backgrounds"
+        case feats = "_feats"
+        case optionalFeatures = "_optionalFeatures"
+        case groups = "_groups"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -38,12 +46,30 @@ extension SpellSources.Classes: Codable {
             Set<SpellSources.SpellClass>.self,
             forKey: .classVariants,
         ) ?? []
+        subclasses = try container.decodeIfPresent(
+            Set<SpellSources.SpellSubclass>.self,
+            forKey: .subclasses,
+        ) ?? []
+        species = try container.decodeIfPresent(Set<SpellSources.SpellSpecies>.self, forKey: .species) ?? []
+        backgrounds = try container.decodeIfPresent(Set<UID>.self, forKey: .backgrounds) ?? []
+        feats = try container.decodeIfPresent(Set<UID>.self, forKey: .feats) ?? []
+        optionalFeatures = try container.decodeIfPresent(
+            Set<SpellSources.SpellOptionalFeature>.self,
+            forKey: .optionalFeatures,
+        ) ?? []
+        groups = try container.decodeIfPresent(Set<UID>.self, forKey: .groups) ?? []
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(!classes.isEmpty ? classes : nil, forKey: .classes)
         try container.encodeIfPresent(!classVariants.isEmpty ? classVariants : nil, forKey: .classVariants)
+        try container.encodeIfPresent(!subclasses.isEmpty ? subclasses : nil, forKey: .subclasses)
+        try container.encodeIfPresent(!species.isEmpty ? species : nil, forKey: .species)
+        try container.encodeIfPresent(!backgrounds.isEmpty ? backgrounds : nil, forKey: .backgrounds)
+        try container.encodeIfPresent(!feats.isEmpty ? feats : nil, forKey: .feats)
+        try container.encodeIfPresent(!optionalFeatures.isEmpty ? optionalFeatures : nil, forKey: .optionalFeatures)
+        try container.encodeIfPresent(!groups.isEmpty ? groups : nil, forKey: .groups)
     }
 }
 

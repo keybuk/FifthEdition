@@ -9,7 +9,8 @@ import MemberwiseInit
 
 /// Classes able to learn each spell.
 ///
-/// Maps the ``UID`` of each spell to the classes, and class variants, whose spell lists include it.
+/// Maps the ``UID`` of each spell to the classes, and class variants, whose spell lists include it. Homebrew also gives
+/// the subclasses, species, and others that have it.
 ///
 /// ## Parsing
 /// The classes that can learn each spell are not part of ``Spell``, and are instead parsed from the file at
@@ -40,7 +41,7 @@ extension SpellSources: ExpressibleByDictionaryLiteral {
 }
 
 public extension SpellSources {
-    /// Classes able to learn a spell.
+    /// Classes able to learn a spell, and others that have it.
     @MemberwiseInit(.public)
     struct Classes: Equatable, Hashable, Sendable {
         /// Classes whose spell list includes the spell.
@@ -48,6 +49,36 @@ public extension SpellSources {
 
         /// Classes whose spell list includes the spell through an optional class variant rule.
         public var classVariants: Set<SpellClass> = []
+
+        /// Subclasses that have the spell.
+        ///
+        /// For homebrew use only.
+        public var subclasses: Set<SpellSubclass> = []
+
+        /// Species that have the spell.
+        ///
+        /// For homebrew use only.
+        public var species: Set<SpellSpecies> = []
+
+        /// Backgrounds that have the spell.
+        ///
+        /// For homebrew use only.
+        public var backgrounds: Set<UID> = []
+
+        /// Feats that have the spell.
+        ///
+        /// For homebrew use only.
+        public var feats: Set<UID> = []
+
+        /// Optional features that have the spell.
+        ///
+        /// For homebrew use only.
+        public var optionalFeatures: Set<SpellOptionalFeature> = []
+
+        /// Groups that the spell is in, such as the spells of an organization.
+        ///
+        /// For homebrew use only.
+        public var groups: Set<UID> = []
     }
 }
 

@@ -56,6 +56,71 @@ struct SpellSourcesCodableTests {
             ]),
         )
     }
+
+    @Test
+    func `Spell sources with everything that homebrew gives`() throws {
+        try testCodable(
+            json: """
+            {
+                "HB": {
+                    "Codball": {
+                        "_subclasses": [
+                            {
+                                "class": {
+                                    "name": "Wizard",
+                                    "source": "PHB"
+                                },
+                                "subclass": {
+                                    "name": "School of Codfishing",
+                                    "shortName": "Codfishing",
+                                    "source": "HB"
+                                }
+                            }
+                        ],
+                        "_species": [
+                            {
+                                "name": "Codfolk",
+                                "source": "HB"
+                            }
+                        ],
+                        "_backgrounds": [
+                            "Fisher|HB"
+                        ],
+                        "_feats": [
+                            "Cod Initiate|HB"
+                        ],
+                        "_optionalFeatures": [
+                            {
+                                "name": "Pact of the Net",
+                                "source": "HB"
+                            }
+                        ],
+                        "_groups": [
+                            "Fish|HB"
+                        ]
+                    }
+                }
+            }
+            """,
+            value: SpellSources([
+                "Codball|HB": .init(
+                    subclasses: [
+                        .init(
+                            name: "School of Codfishing",
+                            shortName: "Codfishing",
+                            characterClass: .init(name: "Wizard", source: "PHB"),
+                            source: "HB",
+                        ),
+                    ],
+                    species: [.init(name: "Codfolk", source: "HB")],
+                    backgrounds: ["Fisher|HB"],
+                    feats: ["Cod Initiate|HB"],
+                    optionalFeatures: [.init(name: "Pact of the Net", source: "HB")],
+                    groups: ["Fish|HB"],
+                ),
+            ]),
+        )
+    }
 }
 
 struct SpellSourcesSpellClassComparableTests {
@@ -103,5 +168,19 @@ struct SpellSourcesTests {
     func `Spell class has a UID`() {
         let reference = SpellSources.SpellClass(name: "Wizard", source: "XPHB")
         #expect(reference.uid == "wizard|xphb")
+    }
+
+    @Test
+    func `Spell subclass, species, and optional feature have identifiers`() {
+        let subclass = SpellSources.SpellSubclass(
+            name: "Circle of the Land",
+            shortName: "Land",
+            characterClass: .init(name: "Druid", source: "PHB"),
+            source: "PHB",
+        )
+        #expect(subclass.identifier == "Land|Druid")
+        #expect(SpellSources.SpellSpecies(name: "Goblin", source: "VGM").uid == "goblin|vgm")
+        #expect(SpellSources.SpellOptionalFeature(name: "Pact of the Tome", source: "PHB")
+            .uid == "pact of the tome|phb")
     }
 }
