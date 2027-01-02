@@ -95,6 +95,11 @@ public struct Species: Equatable, Hashable, Sendable {
     /// Creature type of the species, or `nil` for the usual ``CreatureType/humanoid``.
     public var types: CreatureTypes?
 
+    /// Text that is printed in place of ``types``, usually because the type is a choice.
+    ///
+    /// For homebrew use only.
+    public var typeEntry: Entry?
+
     /// Size of the species.
     public var sizes: Sizes?
 
@@ -104,8 +109,18 @@ public struct Species: Equatable, Hashable, Sendable {
     /// Speeds of the species.
     public var speeds: Speeds?
 
+    /// Text that is printed in place of ``speeds``, usually because they depend on something.
+    ///
+    /// For homebrew use only.
+    public var speedEntry: Entry?
+
     /// Increases to ability scores that the species gives, of which the player chooses one.
     public var abilityScoreIncreases: [AbilityScoreIncrease] = []
+
+    /// Text that is printed in place of ``abilityScoreIncreases``.
+    ///
+    /// For homebrew use only.
+    public var abilityScoreIncreaseEntry: Entry?
 
     /// Range in feet of the senses that the species gives.
     public var senses: [Sense: Int] = [:]

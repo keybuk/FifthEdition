@@ -48,7 +48,9 @@ public struct LegacySpeciesStats: View {
                 .fontWeight(.semibold)
                 .foregroundStyle(.tint)
 
-            if !species.printedAbilityScoreIncreases.isEmpty {
+            if let abilityScoreIncreaseEntry = species.abilityScoreIncreaseEntry {
+                Stat("Ability Scores:", "\(entry: abilityScoreIncreaseEntry, style: markupStyle, locale: locale)")
+            } else if !species.printedAbilityScoreIncreases.isEmpty {
                 Stat(
                     "Ability Scores:",
                     "\(species.printedAbilityScoreIncreases, format: .abilityScoreIncreases(memberStyle: .abilityScoreIncrease(width: .narrow)), style: markupStyle, locale: locale)",
@@ -56,7 +58,9 @@ public struct LegacySpeciesStats: View {
             }
 
             // The 2014 books only give the type of a species that isn't humanoid.
-            if let types = species.types, types != [.humanoid] {
+            if let typeEntry = species.typeEntry {
+                Stat("Creature Type:", "\(entry: typeEntry, style: markupStyle, locale: locale)")
+            } else if let types = species.types, types != [.humanoid] {
                 Stat("Creature Type:", "\(types, style: markupStyle, locale: locale)")
             }
 
@@ -66,7 +70,9 @@ public struct LegacySpeciesStats: View {
                 Stat("Size:", "\(sizes, style: markupStyle, locale: locale)")
             }
 
-            if let speeds = species.speeds {
+            if let speedEntry = species.speedEntry {
+                Stat("Speed:", "\(entry: speedEntry, style: markupStyle, locale: locale)")
+            } else if let speeds = species.speeds {
                 Stat(
                     "Speed:",
                     "\(speeds, format: .speeds(case: .lowercased, unit: .full), style: markupStyle, locale: locale)",

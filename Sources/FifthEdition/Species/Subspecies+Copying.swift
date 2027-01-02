@@ -73,7 +73,10 @@ extension Subspecies: CopyDecodable {
         case .abilityScoreIncreases: abilityScoreIncreases = parent.abilityScoreIncreases
         case .sizes: sizes = parent.sizes
         case .speeds: speeds = parent.speeds
+        case .abilityScoreIncreaseEntry: abilityScoreIncreaseEntry = parent.abilityScoreIncreaseEntry
+        case .typeEntry: typeEntry = parent.typeEntry
         case .sizeEntry: sizeEntry = parent.sizeEntry
+        case .speedEntry: speedEntry = parent.speedEntry
         case .entries:
             entries = parent.entries
             replacedTraits = parent.replacedTraits

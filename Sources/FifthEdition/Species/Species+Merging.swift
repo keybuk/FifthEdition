@@ -27,7 +27,9 @@ public extension Species {
     /// - Parameter subspecies: Subspecies of this species.
     /// - Returns: The species with the subspecies.
     func merging(_ subspecies: Subspecies) -> Self {
-        Self(
+        let keepsAbilityScoreIncreases = subspecies.abilityScoreIncreases.isEmpty
+            && !subspecies.replacedProperties.contains(.abilityScoreIncreases)
+        return Self(
             name: Subspecies.Identifier(subspecies.name, species: uid, source: subspecies.source).mergedName,
             alias: subspecies.alias,
             source: subspecies.source,
@@ -46,13 +48,17 @@ public extension Species {
             versions: subspecies.versions,
             subspecies: subspecies.identifier,
             types: subspecies.types ?? types,
+            // Text that describes a stat of the species would be wrong beside that of the subspecies.
+            typeEntry: subspecies.typeEntry ?? (subspecies.types == nil ? typeEntry : nil),
             sizes: subspecies.sizes ?? sizes,
-            // Text that describes the size of the species would be wrong beside another size.
             sizeEntry: subspecies.sizeEntry ?? (subspecies.sizes == nil ? sizeEntry : nil),
             speeds: subspecies.speeds ?? speeds,
+            speedEntry: subspecies.speedEntry ?? (subspecies.speeds == nil ? speedEntry : nil),
             abilityScoreIncreases: subspecies.replacedProperties.contains(.abilityScoreIncreases)
                 ? subspecies.abilityScoreIncreases
                 : abilityScoreIncreases.merging(subspecies.abilityScoreIncreases),
+            abilityScoreIncreaseEntry: subspecies.abilityScoreIncreaseEntry
+                ?? (keepsAbilityScoreIncreases ? abilityScoreIncreaseEntry : nil),
             senses: senses.merging(subspecies.senses) { _, range in range },
             lineage: subspecies.lineage ?? lineage,
             age: subspecies.age ?? age,

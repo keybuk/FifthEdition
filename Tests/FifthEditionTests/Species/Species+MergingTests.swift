@@ -76,6 +76,31 @@ struct SpeciesMergingTests {
     }
 
     @Test
+    func `Subspecies keeps text only for the stats that it leaves out`() {
+        var elf = Self.elf
+        elf.typeEntry = "Fey, or as you choose"
+        elf.speedEntry = "30 feet, or 40 feet at night"
+        elf.abilityScoreIncreaseEntry = "Dexterity by 2"
+
+        var subspecies = Subspecies(name: "High", species: "Elf|PHB", source: "HB", entries: [])
+        let same = elf.merging(subspecies)
+        #expect(same.typeEntry == elf.typeEntry)
+        #expect(same.speedEntry == elf.speedEntry)
+        #expect(same.abilityScoreIncreaseEntry == elf.abilityScoreIncreaseEntry)
+
+        subspecies.types = [.humanoid]
+        subspecies.speeds = 35
+        subspecies.abilityScoreIncreases = [AbilityScoreIncrease([.intelligence: 1])]
+        let different = elf.merging(subspecies)
+        #expect(different.typeEntry == nil)
+        #expect(different.speedEntry == nil)
+        #expect(different.abilityScoreIncreaseEntry == nil)
+
+        subspecies.speedEntry = "35 feet, or 40 feet after level 10"
+        #expect(elf.merging(subspecies).speedEntry == subspecies.speedEntry)
+    }
+
+    @Test
     func `Subspecies replaces the properties it says to`() {
         let species = Self.elf.merging(Subspecies(
             name: "Pallid",

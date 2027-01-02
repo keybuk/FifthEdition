@@ -176,11 +176,32 @@ struct SubspeciesCodableTests {
                     "walk": 30,
                     "swim": true
                 },
+                "abilityEntry": {
+                    "type": "item",
+                    "name": "Ability Scores:",
+                    "entries": [
+                        "Any one by 2"
+                    ]
+                },
+                "creatureTypesEntry": {
+                    "type": "item",
+                    "name": "Creature Type:",
+                    "entries": [
+                        "Fey, or as you choose"
+                    ]
+                },
                 "sizeEntry": {
                     "type": "item",
                     "name": "Size:",
                     "entries": [
                         "Medium or Small"
+                    ]
+                },
+                "speedEntry": {
+                    "type": "item",
+                    "name": "Speed:",
+                    "entries": [
+                        "30 feet, or 40 feet at night"
                     ]
                 },
                 "entries": [
@@ -318,10 +339,13 @@ struct SubspeciesCodableTests {
                 reprintedAs: ["Elf|XPHB"],
                 edition: .modern,
                 types: [.fey],
+                typeEntry: "Fey, or as you choose",
                 sizes: [.small, .medium],
                 sizeEntry: "Medium or Small",
                 speeds: [.walk: [30], .swim: [.walkingSpeed]],
+                speedEntry: "30 feet, or 40 feet at night",
                 abilityScoreIncreases: [AbilityScoreIncrease([.dexterity: 2])],
+                abilityScoreIncreaseEntry: "Any one by 2",
                 senses: [.darkvision: 60, .blindsight: 10],
                 lineage: .ravenloft,
                 age: .init(mature: 100, maximum: 750),

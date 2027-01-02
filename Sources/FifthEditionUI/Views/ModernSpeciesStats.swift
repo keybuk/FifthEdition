@@ -47,14 +47,20 @@ public struct ModernSpeciesStats: View {
                 .fontWeight(.bold)
                 .foregroundStyle(.tint)
 
-            if !species.printedAbilityScoreIncreases.isEmpty {
+            if let abilityScoreIncreaseEntry = species.abilityScoreIncreaseEntry {
+                Stat("Ability Scores:", "\(entry: abilityScoreIncreaseEntry, style: markupStyle, locale: locale)")
+            } else if !species.printedAbilityScoreIncreases.isEmpty {
                 Stat(
                     "Ability Scores:",
                     "\(species.printedAbilityScoreIncreases, format: .abilityScoreIncreases(memberStyle: .abilityScoreIncrease(width: .narrow)), style: markupStyle, locale: locale)",
                 )
             }
 
-            Stat("Creature Type:", "\(species.types ?? [.humanoid], style: markupStyle, locale: locale)")
+            if let typeEntry = species.typeEntry {
+                Stat("Creature Type:", "\(entry: typeEntry, style: markupStyle, locale: locale)")
+            } else {
+                Stat("Creature Type:", "\(species.types ?? [.humanoid], style: markupStyle, locale: locale)")
+            }
 
             if let sizeEntry = species.sizeEntry {
                 Stat("Size:", "\(entry: sizeEntry, style: markupStyle, locale: locale)")
@@ -62,7 +68,9 @@ public struct ModernSpeciesStats: View {
                 Stat("Size:", "\(sizes, style: markupStyle, locale: locale)")
             }
 
-            if let speeds = species.speeds {
+            if let speedEntry = species.speedEntry {
+                Stat("Speed:", "\(entry: speedEntry, style: markupStyle, locale: locale)")
+            } else if let speeds = species.speeds {
                 Stat("Speed:", "\(speeds, format: .speeds(unit: .full), style: markupStyle, locale: locale)")
             }
         }

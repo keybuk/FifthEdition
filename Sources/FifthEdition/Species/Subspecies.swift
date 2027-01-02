@@ -89,6 +89,11 @@ public struct Subspecies: Equatable, Hashable, Sendable {
     /// Creature type of the subspecies, or `nil` for that of the species.
     public var types: CreatureTypes?
 
+    /// Text that is printed in place of ``types``, usually because the type is a choice.
+    ///
+    /// For homebrew use only.
+    public var typeEntry: Entry?
+
     /// Size of the subspecies, or `nil` for that of the species.
     public var sizes: Sizes?
 
@@ -98,8 +103,18 @@ public struct Subspecies: Equatable, Hashable, Sendable {
     /// Speeds of the subspecies, or `nil` for that of the species.
     public var speeds: Speeds?
 
+    /// Text that is printed in place of ``speeds``, usually because they depend on something.
+    ///
+    /// For homebrew use only.
+    public var speedEntry: Entry?
+
     /// Increases to ability scores that the subspecies gives, of which the player chooses one.
     public var abilityScoreIncreases: [AbilityScoreIncrease] = []
+
+    /// Text that is printed in place of ``abilityScoreIncreases``.
+    ///
+    /// For homebrew use only.
+    public var abilityScoreIncreaseEntry: Entry?
 
     /// Range in feet of the senses that the subspecies gives.
     public var senses: [Sense: Int] = [:]

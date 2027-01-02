@@ -21,10 +21,10 @@ extension Species: Codable {
         case abilityScoreIncreases = "ability"
         case sizes = "size"
         case speeds = "speed"
-        // TODO: abilityEntry.
-        // TODO: creatureTypesEntry.
+        case abilityScoreIncreaseEntry = "abilityEntry"
+        case typeEntry = "creatureTypesEntry"
         case sizeEntry
-        // TODO: speedEntry.
+        case speedEntry
         case entries
         case darkvision
         case blindsight
@@ -87,10 +87,10 @@ extension Species: Codable {
             self.sizes = Sizes(sizes)
         }
         speeds = try container.decodeIfPresent(Speeds.self, forKey: .speeds)
-        // {"type": "item", "name": "Size:", "entries": ["Medium (about 5-7 feet tall)"]}
-        if case let .item(item) = try container.decodeIfPresent(Entry.self, forKey: .sizeEntry) {
-            sizeEntry = item.entry ?? item.entries.first
-        }
+        abilityScoreIncreaseEntry = try container.decodeStatEntryIfPresent(forKey: .abilityScoreIncreaseEntry)
+        typeEntry = try container.decodeStatEntryIfPresent(forKey: .typeEntry)
+        sizeEntry = try container.decodeStatEntryIfPresent(forKey: .sizeEntry)
+        speedEntry = try container.decodeStatEntryIfPresent(forKey: .speedEntry)
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
         senses[.darkvision] = try container.decodeIfPresent(Int.self, forKey: .darkvision)
         senses[.blindsight] = try container.decodeIfPresent(Int.self, forKey: .blindsight)
@@ -173,9 +173,14 @@ extension Species: Codable {
         )
         try container.encodeIfPresent(sizes?.sizes, forKey: .sizes)
         try container.encodeIfPresent(speeds, forKey: .speeds)
-        if let sizeEntry {
-            try container.encode(Entry.item(.init(name: "Size:", entries: [sizeEntry])), forKey: .sizeEntry)
-        }
+        try container.encodeStatEntryIfPresent(
+            abilityScoreIncreaseEntry,
+            title: "Ability Scores:",
+            forKey: .abilityScoreIncreaseEntry,
+        )
+        try container.encodeStatEntryIfPresent(typeEntry, title: "Creature Type:", forKey: .typeEntry)
+        try container.encodeStatEntryIfPresent(sizeEntry, title: "Size:", forKey: .sizeEntry)
+        try container.encodeStatEntryIfPresent(speedEntry, title: "Speed:", forKey: .speedEntry)
         try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
         try container.encodeIfPresent(senses[.darkvision], forKey: .darkvision)
         try container.encodeIfPresent(senses[.blindsight], forKey: .blindsight)
