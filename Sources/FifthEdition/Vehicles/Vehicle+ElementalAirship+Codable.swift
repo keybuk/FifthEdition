@@ -28,6 +28,7 @@ extension Vehicle.ElementalAirship: Codable {
         case token
         case tokenUrl
         case tokenHref
+        case tokenHref3D = "tokenHref3d"
         case tokenCredit
         case isTokenCustom = "tokenCustom"
         case hasToken
@@ -63,6 +64,7 @@ extension Vehicle.ElementalAirship: Codable {
         stations = try container.decodeIfPresent([Vehicle.Station].self, forKey: .stations) ?? []
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
         tokenHref = try container.decodeTokenHrefIfPresent(forKey: .tokenHref, orURLForKey: .tokenUrl)
+        tokenHref3D = try container.decodeIfPresent(MediaHref.self, forKey: .tokenHref3D)
         tokenCredit = try container.decodeIfPresent(String.self, forKey: .tokenCredit)
         isTokenCustom = try container.decodeIfPresent(Bool.self, forKey: .isTokenCustom) ?? false
         hasToken = try container.decodeIfPresent(Bool.self, forKey: .hasToken) ?? false
@@ -97,6 +99,7 @@ extension Vehicle.ElementalAirship: Codable {
         try container.encodeIfPresent(!stations.isEmpty ? stations : nil, forKey: .stations)
         try container.encodeIfPresent(token, forKey: .token)
         try container.encodeIfPresent(tokenHref, forKey: .tokenHref)
+        try container.encodeIfPresent(tokenHref3D, forKey: .tokenHref3D)
         try container.encodeIfPresent(tokenCredit, forKey: .tokenCredit)
         try container.encodeIfPresent(isTokenCustom ? true : nil, forKey: .isTokenCustom)
         try container.encodeIfPresent(hasToken ? true : nil, forKey: .hasToken)

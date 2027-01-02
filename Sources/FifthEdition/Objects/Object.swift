@@ -116,6 +116,11 @@ public struct Object: Equatable, Hashable, Sendable {
     /// For homebrew use only.
     public var tokenHref: MediaHref?
 
+    /// Three-dimensional model of the token, as a path or URL.
+    ///
+    /// For homebrew use only.
+    public var tokenHref3D: MediaHref?
+
     /// Scale applied to token in Foundry.
     public var foundryTokenScale: Float?
 

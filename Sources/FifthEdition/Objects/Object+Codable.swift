@@ -35,6 +35,7 @@ extension Object: Codable {
         case token
         case tokenUrl
         case tokenHref
+        case tokenHref3D = "tokenHref3d"
         case tokenCredit
         case isTokenCustom = "tokenCustom"
         case foundryTokenScale
@@ -96,6 +97,7 @@ extension Object: Codable {
         actionEntries = try container.decodeIfPresent([Entry].self, forKey: .actionEntries) ?? []
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
         tokenHref = try container.decodeTokenHrefIfPresent(forKey: .tokenHref, orURLForKey: .tokenUrl)
+        tokenHref3D = try container.decodeIfPresent(MediaHref.self, forKey: .tokenHref3D)
         tokenCredit = try container.decodeIfPresent(String.self, forKey: .tokenCredit)
         isTokenCustom = try container.decodeIfPresent(Bool.self, forKey: .isTokenCustom) ?? false
         foundryTokenScale = try container.decodeIfPresent(Float.self, forKey: .foundryTokenScale)
@@ -154,6 +156,7 @@ extension Object: Codable {
         try container.encodeIfPresent(!actionEntries.isEmpty ? actionEntries : nil, forKey: .actionEntries)
         try container.encodeIfPresent(token, forKey: .token)
         try container.encodeIfPresent(tokenHref, forKey: .tokenHref)
+        try container.encodeIfPresent(tokenHref3D, forKey: .tokenHref3D)
         try container.encodeIfPresent(tokenCredit, forKey: .tokenCredit)
         try container.encodeIfPresent(isTokenCustom ? true : nil, forKey: .isTokenCustom)
         try container.encodeIfPresent(foundryTokenScale, forKey: .foundryTokenScale)

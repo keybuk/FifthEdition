@@ -794,7 +794,6 @@ public struct Creature: Equatable, Hashable, Sendable {
     // TODO: brew foundryAdvice.
     // TODO: brew foundryPrototypeToken.
 
-    // TODO: brew tokenHref3d.
     // TODO: brew foundryTokenSubjectHref.
     // TODO: brew foundryTokenSubjectScale.
 
@@ -814,6 +813,11 @@ public struct Creature: Equatable, Hashable, Sendable {
     ///
     /// For homebrew use only.
     public var tokenHref: MediaHref?
+
+    /// Three-dimensional model of the token, as a path or URL.
+    ///
+    /// For homebrew use only.
+    public var tokenHref3D: MediaHref?
 
     /// Scale applied to token in Foundry.
     public var foundryTokenScale: Float?

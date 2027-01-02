@@ -127,6 +127,10 @@ struct VehicleShipCodableTests {
                     "type": "external",
                     "url": "https://example.com/token.webp"
                 },
+                "tokenHref3d": {
+                    "type": "external",
+                    "url": "https://example.com/token.glb"
+                },
                 "tokenCredit": "An artist",
                 "tokenCustom": true,
                 "hasToken": true,
@@ -206,6 +210,7 @@ struct VehicleShipCodableTests {
                 isTokenCustom: true,
                 token: CreatureToken(name: "Boat", source: "DMG"),
                 tokenHref: .url(#require(URL(string: "https://example.com/token.webp"))),
+                tokenHref3D: .url(#require(URL(string: "https://example.com/token.glb"))),
                 hasFluff: true,
                 hasFluffImages: true,
             ),

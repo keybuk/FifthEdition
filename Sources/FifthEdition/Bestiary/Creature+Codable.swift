@@ -82,6 +82,7 @@ extension Creature: Codable {
         case token
         case tokenUrl
         case tokenHref
+        case tokenHref3D = "tokenHref3d"
         case isNamedCreature
         case isNPC = "isNpc"
         case habitat = "environment"
@@ -277,6 +278,7 @@ extension Creature: Codable {
         resources = try container.decodeIfPresent(Resources.self, forKey: .resources) ?? [:]
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
         tokenHref = try container.decodeTokenHrefIfPresent(forKey: .tokenHref, orURLForKey: .tokenUrl)
+        tokenHref3D = try container.decodeIfPresent(MediaHref.self, forKey: .tokenHref3D)
         isNamedCreature = try container.decodeIfPresent(Bool.self, forKey: .isNamedCreature) ?? false
         isNPC = try container.decodeIfPresent(Bool.self, forKey: .isNPC) ?? false
         habitat = try container.decodeIfPresent(Set<Habitat>.self, forKey: .habitat) ?? []
@@ -498,6 +500,7 @@ extension Creature: Codable {
         try container.encodeIfPresent(resources != [:] ? resources : nil, forKey: .resources)
         try container.encodeIfPresent(token, forKey: .token)
         try container.encodeIfPresent(tokenHref, forKey: .tokenHref)
+        try container.encodeIfPresent(tokenHref3D, forKey: .tokenHref3D)
         try container.encodeIfPresent(isNamedCreature ? true : nil, forKey: .isNamedCreature)
         try container.encodeIfPresent(isNPC ? true : nil, forKey: .isNPC)
         try container.encodeIfPresent(!habitat.isEmpty ? habitat : nil, forKey: .habitat)

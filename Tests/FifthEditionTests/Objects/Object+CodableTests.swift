@@ -120,6 +120,10 @@ struct ObjectCodableTests {
                     "type": "external",
                     "url": "https://example.com/token.webp"
                 },
+                "tokenHref3d": {
+                    "type": "external",
+                    "url": "https://example.com/token.glb"
+                },
                 "tokenCredit": "An artist",
                 "tokenCustom": true,
                 "foundryTokenScale": 2,
@@ -175,6 +179,7 @@ struct ObjectCodableTests {
                 isTokenCustom: true,
                 token: CreatureToken(name: "Ballista", source: "DMG"),
                 tokenHref: .url(#require(URL(string: "https://example.com/token.webp"))),
+                tokenHref3D: .url(#require(URL(string: "https://example.com/token.glb"))),
                 foundryTokenScale: 2,
                 art: [ArtItem(name: "Statue (Top-Down)", source: "HB")],
                 hasFluff: true,

@@ -904,4 +904,23 @@ struct CreatureCodableTests {
             """,
         )
     }
+
+    @Test
+    func `Creature with three-dimensional token`() throws {
+        try testCodable(
+            json: """
+            {
+                "name": "Gremlin",
+                "source": "Homebrew",
+                "tokenHref3d": {
+                    "type": "external",
+                    "url": "https://example.com/gremlin.glb"
+                }
+            }
+            """,
+            value: Creature(name: "Gremlin",
+                            source: "Homebrew",
+                            tokenHref3D: .url(#require(URL(string: "https://example.com/gremlin.glb")))),
+        )
+    }
 }

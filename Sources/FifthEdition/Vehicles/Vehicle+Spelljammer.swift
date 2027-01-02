@@ -104,6 +104,11 @@ public extension Vehicle {
         /// For homebrew use only.
         public var tokenHref: MediaHref?
 
+        /// Three-dimensional model of the token, as a path or URL.
+        ///
+        /// For homebrew use only.
+        public var tokenHref3D: MediaHref?
+
         /// Whether there is lore about the spelljammer.
         public var hasFluff: Bool = false
 
