@@ -23,6 +23,7 @@ struct ParseTool: ParsableCommand {
         Feats.self,
         Items.self,
         MagicVariants.self,
+        Objects.self,
         Psionics.self,
         Recipes.self,
         Rewards.self,

@@ -8,7 +8,7 @@
 import Foundation
 
 extension Object: Codable {
-    enum CodingKeys: String, CodingKey {
+    enum CodingKeys: String, CaseIterable, CodingKey {
         case name
         case source
         case page
@@ -48,8 +48,10 @@ extension Object: Codable {
         case srd52
         case basicRules
         case basicRules2024
+        case copy = "_copy"
 
         /// Added by FifthEdition, and not part of the schema.
+        case copyOf = "_copyOf"
         case edition = "_edition"
     }
 
@@ -110,6 +112,7 @@ extension Object: Codable {
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
         basicRules2024 = try container.decodeIfPresent(Reference.self, forKey: .basicRules2024)
+        copyOf = try container.decodeIfPresent(UID.self, forKey: .copyOf)
         _edition = try container.decodeIfPresent(Edition.self, forKey: .edition)
     }
 
@@ -169,6 +172,7 @@ extension Object: Codable {
         try container.encodeIfPresent(srd52, forKey: .srd52)
         try container.encodeIfPresent(basicRules, forKey: .basicRules)
         try container.encodeIfPresent(basicRules2024, forKey: .basicRules2024)
+        try container.encodeIfPresent(copyOf, forKey: .copyOf, configuration: .object)
         try container.encodeIfPresent(_edition, forKey: .edition)
     }
 }

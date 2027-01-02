@@ -53,7 +53,7 @@ struct ObjectsCodableTests {
                 {"name": "Barrel", "source": "HB", "entries": ["Not a mimic. Probably."]}
             ]
         }
-        """.utf8), configuration: [:])
+        """.utf8), configuration: Objects.emptyConfiguration(editions: [:]))
         #expect(objects.objects.isEmpty)
         #expect(objects.fluff.map(\.entries) == [["Not a mimic. Probably."], ["Not a mimic. Probably."]])
         #expect(objects.fluff.map(\.copyOf) == ["Barrel|HB", nil])
@@ -68,7 +68,7 @@ struct ObjectsCodableTests {
                     {"name": "Keg", "source": "HB", "_copy": {"name": "Barrel", "source": "HB"}}
                 ]
             }
-            """.utf8), configuration: [:])
+            """.utf8), configuration: Objects.emptyConfiguration(editions: [:]))
         }
     }
 }

@@ -99,7 +99,6 @@ struct DataTests {
         Languages.self,
         LootTables.self,
         NameTables.self,
-        Objects.self,
         OptionalFeatures.self,
         Rules.self,
         Senses.self,
@@ -120,6 +119,7 @@ struct DataTests {
         Feats.self,
         Items.self,
         MagicVariants.self,
+        Objects.self,
         Psionics.self,
         Recipes.self,
         Rewards.self,
@@ -1179,8 +1179,8 @@ struct DataTests {
 
     @Test
     func `Every object that has fluff finds it`() throws {
-        let containers = try Self.urls(of: Objects.self).map { try Self.decode(Objects.self, at: $0) }
-        Self.checkFluff(of: containers.flatMap(\.objects), in: containers.flatMap(\.fluff))
+        let containers = try Self.decodeResolvingCopies(Objects.self)
+        Self.checkFluff(of: containers.values.flatMap(\.objects), in: containers.values.flatMap(\.fluff))
     }
 
     @Test

@@ -316,7 +316,12 @@ extension Homebrew: DecodableWithConfiguration {
             forKey: .nameTableGroups,
             editions: editions,
         )
-        objects = try container.decodeContentsIfPresent(Object.self, forKey: .objects, editions: editions)
+        objects = try container.decodeCopies(
+            Object.self,
+            forKey: .objects,
+            configuration: configuration.objects.objects,
+            unresolved: &unresolved,
+        ).inferringEditions(from: editions)
         optionalFeatures = try container.decodeContentsIfPresent(
             OptionalFeature.self,
             forKey: .optionalFeatures,

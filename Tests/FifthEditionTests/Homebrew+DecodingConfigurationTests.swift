@@ -285,6 +285,26 @@ struct HomebrewDecodingConfigurationTests {
     }
 
     @Test
+    func `Copies of objects`() throws {
+        let data = Self.data(#"""
+        "object": [{"name": "Keg", "source": "HB", "_copy": {"name": "Barrel", "source": "HF"}}]
+        """#)
+        let barrel = Object(name: "Barrel", source: "HF", type: .generic, entries: ["It rolls."])
+        #expect(throws: UnresolvedCopiesError([.object: ["Barrel|HF"]])) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        let homebrew = try JSONDecoder().decode(
+            Homebrew.self,
+            from: data,
+            configuration: Homebrew.DecodingConfiguration(
+                objects: .init(objects: CopyDecodingConfiguration([barrel.uid: barrel], editions: [:])),
+            ),
+        )
+        #expect(homebrew.objects.map(\.entries) == [barrel.entries])
+    }
+
+    @Test
     func `Copies of decks and cards`() throws {
         let data = Self.data(#"""
         "deck": [{"name": "Shuffled Deck", "source": "HB", "_copy": {"name": "Tarokka Deck", "source": "CoS"}}],
