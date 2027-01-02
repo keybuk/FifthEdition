@@ -131,6 +131,17 @@ struct CopyableContentContainerTests {
     }
 
     @Test
+    func `Adding parents of recipes keeps them and fluff apart`() {
+        let recipe = Recipe(name: "Iron Rations", source: "HF", ingredients: [], instructions: [])
+        let fluff = Fluff<Recipe>(name: recipe.name, source: recipe.source)
+
+        var configuration = Recipes.emptyConfiguration(editions: [:])
+        Recipes(recipes: [recipe], fluff: [fluff]).addParents(to: &configuration)
+        #expect(configuration.recipes.parents == [recipe.uid: recipe])
+        #expect(configuration.fluff.parents == [fluff.identifier: fluff])
+    }
+
+    @Test
     func `Adding parents of a taxonomy keeps species and subspecies apart`() {
         let species = Species(name: "Elf", source: "PHB")
         let subspecies = Subspecies(name: "High", species: "Elf|PHB", source: "PHB")

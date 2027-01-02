@@ -42,6 +42,7 @@ Parses and generates data conforming to the 5etools schema <https://github.com/T
  * `schema-template/fluff-objects.json`: 1.0.0
  * `schema-template/fluff-optionalfeatures.json`: 1.0.0
  * `schema-template/fluff-races.json`: 2.4.0
+ * `schema-template/fluff-recipes.json`: 1.2.0
  * `schema-template/fluff-trapshazards.json`: 1.0.0
  * `schema-template/fluff-vehicles.json`: 1.4.0
  * `schema-template/homebrew.json`: 1.12.0

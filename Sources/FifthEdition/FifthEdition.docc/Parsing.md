@@ -186,7 +186,7 @@ These containers have copies:
 | ``LegendaryGroups`` | ``CopyDecodingConfiguration`` of ``LegendaryGroup`` |
 | ``MagicVariants`` | ``CopyDecodingConfiguration`` of ``MagicVariant`` |
 | ``Psionics`` | ``CopyDecodingConfiguration`` of ``Psionic`` |
-| ``Recipes`` | ``CopyDecodingConfiguration`` of ``Recipe`` |
+| ``Recipes`` | ``Recipes/DecodingConfiguration``, for recipes and their fluff |
 | ``Rewards`` | ``CopyDecodingConfiguration`` of ``Reward`` |
 | ``Spells`` | ``Spells/DecodingConfiguration``, for spells and their fluff |
 | ``Taxonomy`` | ``Taxonomy/DecodingConfiguration``, for species, subspecies, and their fluff |

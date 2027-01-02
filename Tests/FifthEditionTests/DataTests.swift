@@ -1394,6 +1394,12 @@ struct DataTests {
     }
 
     @Test
+    func `Every recipe that has fluff finds it`() throws {
+        let containers = try Self.decodeResolvingCopies(Recipes.self)
+        Self.checkFluff(of: containers.values.flatMap(\.recipes), in: containers.values.flatMap(\.fluff))
+    }
+
+    @Test
     func `Recipe keys are all known`() throws {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(

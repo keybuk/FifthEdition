@@ -10,7 +10,7 @@ import Testing
 
 struct RecipesCodableTests {
     @Test
-    func `Recipes with recipes`() throws {
+    func `Recipes with recipes and fluff`() throws {
         try testCodable(
             json: """
             {
@@ -21,11 +21,21 @@ struct RecipesCodableTests {
                         "ingredients": [],
                         "instructions": []
                     }
+                ],
+                "recipeFluff": [
+                    {
+                        "name": "Iron Rations",
+                        "source": "HF",
+                        "entries": [
+                            "Contains no iron."
+                        ]
+                    }
                 ]
             }
             """,
             value: Recipes(
                 recipes: [Recipe(name: "Iron Rations", source: "HF", ingredients: [], instructions: [])],
+                fluff: [Fluff(name: "Iron Rations", source: "HF", entries: ["Contains no iron."])],
             ),
         )
     }
