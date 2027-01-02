@@ -13,18 +13,12 @@ struct VersionDecodableTests {
     typealias Note = KeyedDecodingContainerCopiesTests.Note
 
     /// Notes of a file, each followed by its versions.
-    struct Notes: Decodable, DecodableWithConfiguration {
+    struct Notes: DecodableWithConfiguration {
         enum CodingKeys: String, CodingKey {
             case note
         }
 
         var note: [Note]
-
-        init(from decoder: any Decoder) throws {
-            var unresolved = UnresolvedCopiesError()
-            note = try decoder.container(keyedBy: CodingKeys.self)
-                .decodeCopiesAndVersions(Note.self, forKey: .note, configuration: nil, unresolved: &unresolved)
-        }
 
         init(from decoder: any Decoder, configuration: CopyDecodingConfiguration<Note>) throws {
             note = try decoder.container(keyedBy: CodingKeys.self)
@@ -35,12 +29,11 @@ struct VersionDecodableTests {
     /// Decodes the notes of a file, with their versions.
     /// - Parameters:
     ///   - json: JSON of the notes, separated by commas.
-    ///   - templates: Templates that versions may apply, or `nil` to decode without a configuration.
+    ///   - templates: Templates that versions may apply, by identity.
     /// - Returns: The decoded notes, each followed by its versions.
     /// - Throws: Any error from decoding.
-    static func decode(_ json: String, templates: [UID: Note.Template]? = nil) throws -> [Note] {
+    static func decode(_ json: String, templates: [UID: Note.Template] = [:]) throws -> [Note] {
         let data = Data(#"{"note": [\#(json)]}"#.utf8)
-        guard let templates else { return try JSONDecoder().decode(Notes.self, from: data).note }
         return try JSONDecoder().decode(
             Notes.self,
             from: data,
@@ -170,9 +163,8 @@ struct VersionDecodableTests {
         let uid = UID("Signed", source: "HB")
         #expect(try Self.decode(json, templates: [uid: Note.Template(entry: "Yours, Volo.")])[1].entries
             == ["One.", "Two.", "Yours, Volo."])
-        #expect(try Self.decode(json).map(\.name) == ["First"])
         #expect(throws: UnresolvedCopiesError(templates: [uid])) {
-            try Self.decode(json, templates: [:])
+            try Self.decode(json)
         }
     }
 

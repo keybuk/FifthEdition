@@ -193,7 +193,6 @@ These containers have copies:
 | ``Taxonomy`` | ``Taxonomy/DecodingConfiguration``, for species, subspecies, and their fluff |
 
 Every one conforms to ``CopyableContentContainer``, so that the same code can resolve the copies in any of them.
-``Homebrew`` can also be decoded without a configuration, which leaves out the copies whose parents are in other files.
 
 The fluff in some other containers, such as ``OptionalFeatures``, may be a copy too. All of it is in one file, so those
 need no parents, and decode with only the editions.

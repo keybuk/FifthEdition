@@ -77,9 +77,6 @@ func testCodable(
 }
 
 /// Tests decoding and encoding a container whose copies all have their parents in it.
-///
-/// This is disfavored because ``Homebrew`` can also be decoded without a configuration, and its tests do that.
-@_disfavoredOverload
 func testCodable<Container: CopyableContentContainer & Equatable & Encodable>(
     json: String,
     value expectedValue: Container,
