@@ -69,6 +69,11 @@ private extension ItemProperty.Rules {
     ///   - entries: Rules text.
     /// - Returns: The heading of the text, or the usual name of the property when it has none.
     static func defaultName(property: ItemProperty, entries: [Entry]) -> String {
-        if let name = entries.first?.name, !name.isEmpty { name } else { property.rawValue }
+        // The name of plain text is all of it, which isn't a heading.
+        if let entry = entries.first, !entry.isText, !entry.name.isEmpty {
+            entry.name
+        } else {
+            property.rawValue
+        }
     }
 }
