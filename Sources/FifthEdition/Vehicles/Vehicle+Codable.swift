@@ -18,7 +18,7 @@ extension Vehicle: Codable {
     }
 
     /// Kind of vehicle.
-    private enum VehicleType: String, Codable {
+    enum VehicleType: String, Codable {
         case creature = "CREATURE"
         case elementalAirship = "ELEMENTAL_AIRSHIP"
         case infernalWarMachine = "INFWAR"

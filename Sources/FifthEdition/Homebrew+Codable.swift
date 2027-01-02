@@ -357,7 +357,12 @@ extension Homebrew: DecodableWithConfiguration {
         traps = try container.decodeContentsIfPresent(Trap.self, forKey: .traps, editions: editions)
         hazards = try container.decodeContentsIfPresent(Hazard.self, forKey: .hazards, editions: editions)
         rules = try container.decodeContentsIfPresent(Rule.self, forKey: .rules, editions: editions)
-        vehicles = try container.decodeContentsIfPresent(Vehicle.self, forKey: .vehicles, editions: editions)
+        vehicles = try container.decodeCopies(
+            Vehicle.self,
+            forKey: .vehicles,
+            configuration: configuration.vehicles.vehicles,
+            unresolved: &unresolved,
+        ).inferringEditions(from: editions)
         vehicleUpgrades = try container.decodeCopies(
             VehicleUpgrade.self,
             forKey: .vehicleUpgrades,

@@ -52,6 +52,12 @@ public extension Vehicle {
         @Init(.public, label: "edition")
         var _edition: Edition?
 
+        /// Airship that this is a copy of.
+        ///
+        /// Set when the airship is decoded as a ``Copy`` of its parent. It is encoded along with every property that
+        /// was taken from the parent.
+        public var copyOf: UID?
+
         // MARK: Stats
 
         /// Where the airship travels.

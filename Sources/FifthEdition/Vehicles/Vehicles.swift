@@ -34,10 +34,10 @@ import MemberwiseInit
 /// The fluff is in another file, at ``fluffLocation``, which also decodes to this container.
 ///
 /// ## Copies
-/// An upgrade may be a ``Copy`` of another, its parent, and so may fluff. Decoding with a ``DecodingConfiguration``
-/// resolves every copy, or throws ``UnresolvedCopiesError`` when neither the file nor the configuration holds its
-/// parent. No copy in the 5etools data has a parent in another file, so an empty configuration is enough. See
-/// <doc:Parsing#Resolving-Copies> for more.
+/// A vehicle may be a ``Copy`` of another, its parent, and so may upgrades and fluff. Decoding with a
+/// ``DecodingConfiguration`` resolves every copy, or throws ``UnresolvedCopiesError`` when neither the file nor the
+/// configuration holds its parent. No copy in the 5etools data has a parent in another file, so an empty configuration
+/// is enough. See <doc:Parsing#Resolving-Copies> for more.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Vehicles: Encodable, Equatable, Hashable, Sendable {
     /// Collection of vehicles.
@@ -91,6 +91,7 @@ extension Vehicles: CopyableContentContainer {
         to configuration: inout DecodingConfiguration,
     ) {
         switch entity {
+        case .vehicle: configuration.vehicles.addParents(contents)
         case .vehicleUpgrade: configuration.upgrades.addParents(contents)
         case .vehicleFluff: configuration.fluff.addParents(contents)
         default: break

@@ -62,7 +62,7 @@ public extension Homebrew {
         /// Rewards that may be copied, by their identifiers.
         public var rewards: Rewards.DecodingConfiguration = .init(editions: [:])
 
-        /// Upgrades to vehicles that may be copied, by their identifiers.
+        /// Vehicles, and upgrades to them, that may be copied, by their identifiers.
         public var vehicles: Vehicles.DecodingConfiguration = .init(editions: [:])
 
         /// Decks and cards that may be copied, by their identifiers.

@@ -54,6 +54,12 @@ public extension Vehicle {
         @Init(.public, label: "edition")
         var _edition: Edition?
 
+        /// Spelljammer that this is a copy of.
+        ///
+        /// Set when the spelljammer is decoded as a ``Copy`` of its parent. It is encoded along with every property
+        /// that was taken from the parent.
+        public var copyOf: UID?
+
         // MARK: Stats
 
         /// How long and wide the spelljammer is.

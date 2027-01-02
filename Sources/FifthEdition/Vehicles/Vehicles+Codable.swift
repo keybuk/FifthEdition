@@ -28,10 +28,11 @@ extension Vehicles: DecodableWithConfiguration {
 
         // List everything that is missing at once, whatever kind it is.
         var unresolved = UnresolvedCopiesError()
-        vehicles = try container.decodeContentsIfPresent(
+        vehicles = try container.decodeCopies(
             Vehicle.self,
             forKey: .vehicles,
-            editions: configuration.upgrades.editions,
+            configuration: configuration.vehicles,
+            unresolved: &unresolved,
         )
         upgrades = try container.decodeCopies(
             VehicleUpgrade.self,

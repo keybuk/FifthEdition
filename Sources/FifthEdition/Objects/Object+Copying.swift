@@ -65,6 +65,7 @@ extension Object: CopyDecodable {
         case .entries: entries = parent.entries
         case .actionEntries: actionEntries = parent.actionEntries
         case .token: token = parent.token
+        // A copy may have its own under either key.
         case .tokenUrl, .tokenHref: tokenHref = tokenHref ?? parent.tokenHref
         case .tokenHref3D: tokenHref3D = parent.tokenHref3D
         case .tokenCredit: tokenCredit = parent.tokenCredit

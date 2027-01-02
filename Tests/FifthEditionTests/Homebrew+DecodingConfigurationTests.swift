@@ -305,6 +305,30 @@ struct HomebrewDecodingConfigurationTests {
     }
 
     @Test
+    func `Copies of vehicles and their upgrades`() throws {
+        let data = Self.data(#"""
+        "vehicle": [{"name": "Galleon", "source": "HB", "_copy": {"name": "Galley", "source": "HF"}}],
+        "vehicleUpgrade": [
+            {"name": "Smoother Sails", "source": "HB", "_copy": {"name": "Smooth Sails", "source": "HF"}}
+        ]
+        """#)
+        let galley = Vehicle.ship(.init(name: "Galley", source: "HF", size: .gargantuan))
+        let sails = VehicleUpgrade(name: "Smooth Sails", source: "HF", types: [.shipMovement], entries: ["Faster."])
+        #expect(throws: UnresolvedCopiesError([
+            .vehicle: ["Galley|HF"],
+            .vehicleUpgrade: ["Smooth Sails|HF"],
+        ])) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        var configuration = Homebrew.DecodingConfiguration()
+        Vehicles(vehicles: [galley], upgrades: [sails]).addParents(to: &configuration.vehicles)
+        let homebrew = try JSONDecoder().decode(Homebrew.self, from: data, configuration: configuration)
+        #expect(homebrew.vehicles.map(\.copyOf) == [galley.uid])
+        #expect(homebrew.vehicleUpgrades.map(\.types) == [[.shipMovement]])
+    }
+
+    @Test
     func `Copies of decks and cards`() throws {
         let data = Self.data(#"""
         "deck": [{"name": "Shuffled Deck", "source": "HB", "_copy": {"name": "Tarokka Deck", "source": "CoS"}}],

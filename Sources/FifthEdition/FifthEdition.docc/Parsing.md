@@ -192,7 +192,7 @@ These containers have copies:
 | ``Rewards`` | ``Rewards/DecodingConfiguration``, for rewards and their fluff |
 | ``Spells`` | ``Spells/DecodingConfiguration``, for spells and their fluff |
 | ``Taxonomy`` | ``Taxonomy/DecodingConfiguration``, for species, subspecies, and their fluff |
-| ``Vehicles`` | ``Vehicles/DecodingConfiguration``, for upgrades to vehicles, and the fluff of vehicles |
+| ``Vehicles`` | ``Vehicles/DecodingConfiguration``, for vehicles, upgrades, and the fluff of vehicles |
 
 Every one conforms to ``CopyableContentContainer``, so that the same code can resolve the copies in any of them.
 

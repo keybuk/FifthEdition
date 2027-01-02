@@ -8,9 +8,13 @@
 import MemberwiseInit
 
 public extension Vehicles {
-    /// Configuration for decoding upgrades, and fluff about vehicles, that may be copies of those in another file.
+    /// Configuration for decoding vehicles, upgrades to them, and fluff about them, that may be copies of those in
+    /// another file.
     @MemberwiseInit(.public)
     struct DecodingConfiguration: Equatable, Hashable, Sendable {
+        /// Vehicles from other files that copies may start from.
+        public var vehicles: CopyDecodingConfiguration<Vehicle>
+
         /// Upgrades from other files that copies may start from.
         public var upgrades: CopyDecodingConfiguration<VehicleUpgrade>
 
@@ -25,6 +29,9 @@ public extension Vehicles.DecodingConfiguration {
     /// Creates a configuration that holds no parents.
     /// - Parameter editions: Edition of each source, for the content that doesn't say which it is for.
     init(editions: SourceEditions) {
-        self.init(upgrades: CopyDecodingConfiguration(editions: editions))
+        self.init(
+            vehicles: CopyDecodingConfiguration(editions: editions),
+            upgrades: CopyDecodingConfiguration(editions: editions),
+        )
     }
 }
