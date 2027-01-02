@@ -39,7 +39,11 @@ extension Homebrew: Encodable {
         case itemMasteries = "itemMastery"
         case magicVariants = "magicvariant"
         case linkedLootTables
-        // TODO: itemFluff, background, backgroundFluff, charoption, charoptionFluff.
+        // TODO: itemFluff.
+        case backgrounds = "background"
+        // TODO: backgroundFluff.
+        case characterOptions = "charoption"
+        // TODO: charoptionFluff.
         case conditions = "condition"
         // TODO: conditionFluff.
         case diseases = "disease"
@@ -100,6 +104,8 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!itemMasteries.isEmpty ? itemMasteries : nil, forKey: .itemMasteries)
         try container.encodeIfPresent(!magicVariants.isEmpty ? magicVariants : nil, forKey: .magicVariants)
         try container.encodeLootTables(linkedLootTables, forKey: .linkedLootTables)
+        try container.encodeIfPresent(!backgrounds.isEmpty ? backgrounds : nil, forKey: .backgrounds)
+        try container.encodeIfPresent(!characterOptions.isEmpty ? characterOptions : nil, forKey: .characterOptions)
         try container.encodeIfPresent(!conditions.isEmpty ? conditions : nil, forKey: .conditions)
         try container.encodeIfPresent(!diseases.isEmpty ? diseases : nil, forKey: .diseases)
         try container.encodeIfPresent(!statuses.isEmpty ? statuses : nil, forKey: .statuses)
@@ -237,6 +243,17 @@ extension Homebrew: DecodableWithConfiguration {
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         linkedLootTables = try container.decodeLootTables(forKey: .linkedLootTables)
+        backgrounds = try container.decodeCopies(
+            Background.self,
+            forKey: .backgrounds,
+            configuration: configuration.backgrounds.backgrounds,
+            unresolved: &unresolved,
+        ).inferringEditions(from: editions)
+        characterOptions = try container.decodeContentsIfPresent(
+            CharacterOption.self,
+            forKey: .characterOptions,
+            editions: editions,
+        )
         conditions = try container.decodeContentsIfPresent(
             Condition.Rules.self,
             forKey: .conditions,

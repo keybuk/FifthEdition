@@ -108,6 +108,12 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// Tables of treasure that items with magic are in, by the identifiers of the items.
     public var linkedLootTables: [UID: Set<UID>] = [:]
 
+    /// List of backgrounds.
+    public var backgrounds: [Background] = []
+
+    /// List of character options.
+    public var characterOptions: [CharacterOption] = []
+
     /// List of rules for conditions.
     public var conditions: [Condition.Rules] = []
 
@@ -190,6 +196,8 @@ extension Homebrew: ContentContainer {
         .init(\.itemTypeAdditions),
         .init(\.itemMasteries),
         .init(\.magicVariants),
+        .init(\.backgrounds),
+        .init(\.characterOptions),
         .init(\.conditions),
         .init(\.diseases),
         .init(\.statuses),
