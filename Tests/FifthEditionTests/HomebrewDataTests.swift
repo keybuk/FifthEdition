@@ -271,7 +271,6 @@ struct HomebrewDataTests {
         "magicvariant": ["rarity"],
         "monster": ["_isCopy"],
         "spell": ["backgrounds", "classes", "feats", "groups", "optionalfeatures", "races", "roll20Spell"],
-        "table": ["parentEntity"],
     ]
 
     /// Returns the homebrew files, by their paths in the repository.

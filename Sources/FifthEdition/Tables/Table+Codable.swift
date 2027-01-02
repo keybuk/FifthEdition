@@ -18,6 +18,7 @@ extension Table: Codable {
         case referenceSources
         case reprintedAs
         case chapter
+        case parent = "parentEntity"
         case srd
         case srd52
         case basicRules
@@ -59,6 +60,7 @@ extension Table: Codable {
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
         chapter = try container.decodeIfPresent(Chapter.self, forKey: .chapter)
+        parent = try container.decodeIfPresent(Parent.self, forKey: .parent)
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
         srd52 = try container.decodeIfPresent(Reference.self, forKey: .srd52)
         basicRules = try container.decodeIfPresent(Reference.self, forKey: .basicRules)
@@ -98,6 +100,7 @@ extension Table: Codable {
         try container.encodeIfPresent(!referenceSources.isEmpty ? referenceSources : nil, forKey: .referenceSources)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
         try container.encodeIfPresent(chapter, forKey: .chapter)
+        try container.encodeIfPresent(parent, forKey: .parent)
         try container.encodeIfPresent(srd, forKey: .srd)
         try container.encodeIfPresent(srd52, forKey: .srd52)
         try container.encodeIfPresent(basicRules, forKey: .basicRules)

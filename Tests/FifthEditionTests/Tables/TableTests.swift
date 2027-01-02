@@ -41,6 +41,10 @@ struct TableCodableTests {
                     },
                     "index": 6
                 },
+                "parentEntity": {
+                    "prop": "subclass",
+                    "uid": "Wild Magic|Barbarian|XPHB|HB"
+                },
                 "caption": "Major Adaptations",
                 "colLabels": [
                     "d8",
@@ -77,6 +81,7 @@ struct TableCodableTests {
                     ordinal: .chapter(5),
                     index: 6,
                 ),
+                parent: .subclass("Wild Magic|Barbarian|XPHB|HB"),
                 content: .table(Entry.Table(
                     caption: "Major Adaptations",
                     colLabels: [.string("d8"), .string("Major Adaptation")],

@@ -61,6 +61,11 @@ public struct Table: Equatable, Hashable, Sendable {
     /// Chapter of ``source`` that the table is found in.
     public var chapter: Chapter?
 
+    /// Content whose text the table is found in, for one that isn't from a ``chapter``.
+    ///
+    /// For homebrew use only.
+    public var parent: Parent?
+
     // MARK: Entry
 
     /// Table, or group of tables.
