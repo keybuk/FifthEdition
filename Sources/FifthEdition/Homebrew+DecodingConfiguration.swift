@@ -32,6 +32,9 @@ public extension Homebrew {
         /// Mundane items that may be copied, by their identifiers.
         public var baseItems: CopyDecodingConfiguration<Item> = .init(editions: [:])
 
+        /// Magic variants that may be copied, by their identifiers.
+        public var magicVariants: MagicVariants.DecodingConfiguration = .init(editions: [:])
+
         /// Cults and boons that may be copied, by their identifiers.
         public var cultsAndBoons: CultsAndBoons.DecodingConfiguration = .init(editions: [:])
 
@@ -66,6 +69,7 @@ public extension Homebrew.DecodingConfiguration {
             spells: .init(editions: editions),
             items: .init(editions: editions),
             baseItems: .init(editions: editions),
+            magicVariants: .init(editions: editions),
             cultsAndBoons: .init(editions: editions),
             deities: .init(editions: editions),
             psionics: .init(editions: editions),
@@ -108,6 +112,7 @@ extension Homebrew: CopyableContentContainer {
         Classes.addParents(contents, of: entity, to: &configuration.classes)
         Spells.addParents(contents, of: entity, to: &configuration.spells)
         Items.addParents(contents, of: entity, to: &configuration.items)
+        MagicVariants.addParents(contents, of: entity, to: &configuration.magicVariants)
         CultsAndBoons.addParents(contents, of: entity, to: &configuration.cultsAndBoons)
         Deities.addParents(contents, of: entity, to: &configuration.deities)
         Psionics.addParents(contents, of: entity, to: &configuration.psionics)
