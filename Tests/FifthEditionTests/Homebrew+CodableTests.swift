@@ -606,6 +606,66 @@ struct HomebrewCodableTests {
     }
 
     @Test
+    func `Homebrew with items, groups of them, and mundane ones`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "item": [
+                    {
+                        "name": "Sand in a Bottle",
+                        "source": "SandsOfDoom",
+                        "edition": "one"
+                    }
+                ],
+                "itemGroup": [
+                    {
+                        "name": "Bottled Things",
+                        "source": "SandsOfDoom",
+                        "edition": "one"
+                    }
+                ],
+                "baseitem": [
+                    {
+                        "name": "Bottle Knife",
+                        "source": "SandsOfDoom",
+                        "edition": "one"
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                items: [Item(name: "Sand in a Bottle", source: "SandsOfDoom", edition: .modern)],
+                itemGroups: [Item(name: "Bottled Things", source: "SandsOfDoom", edition: .modern)],
+                baseItems: [Item(name: "Bottle Knife", source: "SandsOfDoom", edition: .modern)],
+            ),
+        )
+    }
+
+    @Test
     func `Homebrew with languages, tables, and rules`() throws {
         try testCodable(
             json: """

@@ -26,6 +26,12 @@ public extension Homebrew {
         /// Spells that may be copied, by their identifiers.
         public var spells: Spells.DecodingConfiguration = .init(editions: [:])
 
+        /// Items, and groups of them, that may be copied, by their identifiers.
+        public var items: Items.DecodingConfiguration = .init(editions: [:])
+
+        /// Mundane items that may be copied, by their identifiers.
+        public var baseItems: CopyDecodingConfiguration<Item> = .init(editions: [:])
+
         /// Cults and boons that may be copied, by their identifiers.
         public var cultsAndBoons: CultsAndBoons.DecodingConfiguration = .init(editions: [:])
 
@@ -58,6 +64,8 @@ public extension Homebrew.DecodingConfiguration {
             legendaryGroups: .init(editions: editions),
             classes: .init(editions: editions),
             spells: .init(editions: editions),
+            items: .init(editions: editions),
+            baseItems: .init(editions: editions),
             cultsAndBoons: .init(editions: editions),
             deities: .init(editions: editions),
             psionics: .init(editions: editions),
@@ -91,11 +99,15 @@ public extension Homebrew {
         of entity: Entity,
         to configuration: inout DecodingConfiguration,
     ) {
+        // The books have no copies of mundane items, so no container adds them.
+        if entity == .baseItem { configuration.baseItems.addParents(contents) }
+
         // Each container ignores the kinds of content that it doesn't hold.
         Bestiary.addParents(contents, of: entity, to: &configuration.creatures)
         LegendaryGroups.addParents(contents, of: entity, to: &configuration.legendaryGroups)
         Classes.addParents(contents, of: entity, to: &configuration.classes)
         Spells.addParents(contents, of: entity, to: &configuration.spells)
+        Items.addParents(contents, of: entity, to: &configuration.items)
         CultsAndBoons.addParents(contents, of: entity, to: &configuration.cultsAndBoons)
         Deities.addParents(contents, of: entity, to: &configuration.deities)
         Psionics.addParents(contents, of: entity, to: &configuration.psionics)

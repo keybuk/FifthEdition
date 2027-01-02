@@ -76,6 +76,15 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of rules for actions.
     public var actions: [Action.Rules] = []
 
+    /// List of items.
+    public var items: [Item] = []
+
+    /// List of groups of items.
+    public var itemGroups: [Item] = []
+
+    /// List of mundane items.
+    public var baseItems: [Item] = []
+
     /// List of rules for conditions.
     public var conditions: [Condition.Rules] = []
 
@@ -150,6 +159,9 @@ public extension Homebrew {
         .init(\.subclassFeatures),
         .init(\.spells),
         .init(\.actions),
+        .init(\.items),
+        .init(\.itemGroups, entity: .itemGroup),
+        .init(\.baseItems, entity: .baseItem),
         .init(\.conditions),
         .init(\.diseases),
         .init(\.statuses),
