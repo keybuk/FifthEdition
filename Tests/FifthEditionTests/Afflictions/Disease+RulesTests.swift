@@ -39,6 +39,7 @@ struct DiseaseRulesCodableTests {
                 "entries": [
                     "This disease targets humanoids, although gnomes are strangely immune."
                 ],
+                "color": "ff00ff",
                 "hasFluff": true,
                 "hasFluffImages": true
             }
@@ -55,6 +56,7 @@ struct DiseaseRulesCodableTests {
                 reprintedAs: ["Cackle Fever|XPHB"],
                 type: .magicalContagion,
                 entries: ["This disease targets humanoids, although gnomes are strangely immune."],
+                color: "ff00ff",
                 hasFluff: true,
                 hasFluffImages: true,
             ),

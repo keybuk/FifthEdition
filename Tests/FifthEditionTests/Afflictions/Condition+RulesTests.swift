@@ -38,6 +38,7 @@ struct ConditionRulesCodableTests {
                 "entries": [
                     "A blinded creature can't see and automatically fails checks that require sight."
                 ],
+                "color": "ff00ff",
                 "hasFluff": true,
                 "hasFluffImages": true
             }
@@ -53,6 +54,7 @@ struct ConditionRulesCodableTests {
                 referenceSources: ["XGE"],
                 reprintedAs: ["Blinded|XPHB"],
                 entries: ["A blinded creature can't see and automatically fails checks that require sight."],
+                color: "ff00ff",
                 hasFluff: true,
                 hasFluffImages: true,
             ),

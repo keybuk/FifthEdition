@@ -70,6 +70,11 @@ public extension Disease {
 
         // MARK: Media
 
+        /// Color to show the disease in, as the three or six hexadecimal digits of an HTML color such as `ff00ff`.
+        ///
+        /// For homebrew use only.
+        public var color: String?
+
         /// Whether there is lore about the disease.
         public var hasFluff: Bool = false
 

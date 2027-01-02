@@ -15,6 +15,7 @@ extension Condition.Rules: Codable {
         case otherSources
         case referenceSources
         case reprintedAs
+        case color
         case hasFluff
         case hasFluffImages
         case srd
@@ -36,6 +37,7 @@ extension Condition.Rules: Codable {
         otherSources = try container.decodeIfPresent(Set<Citation>.self, forKey: .otherSources) ?? []
         referenceSources = try container.decodeIfPresent(Set<String>.self, forKey: .referenceSources) ?? []
         reprintedAs = try container.decodeIfPresent(Set<Reprint>.self, forKey: .reprintedAs) ?? []
+        color = try container.decodeIfPresent(String.self, forKey: .color)
         hasFluff = try container.decodeIfPresent(Bool.self, forKey: .hasFluff) ?? false
         hasFluffImages = try container.decodeIfPresent(Bool.self, forKey: .hasFluffImages) ?? false
         srd = try container.decodeIfPresent(Reference.self, forKey: .srd)
@@ -55,6 +57,7 @@ extension Condition.Rules: Codable {
         try container.encodeIfPresent(!otherSources.isEmpty ? otherSources : nil, forKey: .otherSources)
         try container.encodeIfPresent(!referenceSources.isEmpty ? referenceSources : nil, forKey: .referenceSources)
         try container.encodeIfPresent(!reprintedAs.isEmpty ? reprintedAs : nil, forKey: .reprintedAs)
+        try container.encodeIfPresent(color, forKey: .color)
         try container.encodeIfPresent(hasFluff ? true : nil, forKey: .hasFluff)
         try container.encodeIfPresent(hasFluffImages ? true : nil, forKey: .hasFluffImages)
         try container.encodeIfPresent(srd, forKey: .srd)

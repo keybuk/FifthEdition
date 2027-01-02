@@ -265,8 +265,6 @@ struct HomebrewDataTests {
     /// Remove a key from here when implementing it.
     static let unhandledKeys: [String: Set<String>] = [
         "baseitem": ["currencyConversion"],
-        "condition": ["color"],
-        "disease": ["color"],
         "item": ["currencyConversion"],
         "itemGroup": ["currencyConversion"],
         // A variant's rarity is that of the item it makes, so one beside it does nothing.

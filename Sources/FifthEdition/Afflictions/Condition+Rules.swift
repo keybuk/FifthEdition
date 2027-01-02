@@ -65,6 +65,11 @@ public extension Condition {
 
         // MARK: Media
 
+        /// Color to show the condition in, as the three or six hexadecimal digits of an HTML color such as `ff00ff`.
+        ///
+        /// For homebrew use only.
+        public var color: String?
+
         /// Whether there is lore about the condition.
         public var hasFluff: Bool = false
 

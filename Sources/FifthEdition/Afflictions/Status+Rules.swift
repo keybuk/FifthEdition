@@ -67,6 +67,11 @@ public extension Status {
 
         // MARK: Media
 
+        /// Color to show the status in, as the three or six hexadecimal digits of an HTML color such as `ff00ff`.
+        ///
+        /// For homebrew use only.
+        public var color: String?
+
         /// Whether there is lore about the status.
         public var hasFluff: Bool = false
 

@@ -38,6 +38,7 @@ struct StatusRulesCodableTests {
                 "entries": [
                     "A surprised creature can't move or take an action on its first turn of the combat."
                 ],
+                "color": "ff00ff",
                 "hasFluff": true,
                 "hasFluffImages": true
             }
@@ -53,6 +54,7 @@ struct StatusRulesCodableTests {
                 referenceSources: ["XGE"],
                 reprintedAs: ["Surprised|XPHB"],
                 entries: ["A surprised creature can't move or take an action on its first turn of the combat."],
+                color: "ff00ff",
                 hasFluff: true,
                 hasFluffImages: true,
             ),
