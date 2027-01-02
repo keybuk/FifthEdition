@@ -71,6 +71,8 @@ swiftformat --lint .
 - Data tests: `DataTests` is skipped unless `FIFTHEDITION_DATA` points at a 5etools source checkout. On Scotty's Mac
   that is `~/Developer/5etools-src`. In CI the pinned release in `.github/5etools-version` is fetched by
   `.github/scripts/fetch-5etools.sh`, which also works in a cloud container for checking data shapes with a script.
+- `HomebrewDataTests` is skipped unless `FIFTHEDITION_HOMEBREW` points at a homebrew checkout as well
+  (`~/Developer/homebrew` on Scotty's Mac). CI doesn't run it, so run it when changing what homebrew decodes to.
 - Lint with SwiftFormat using the repository's `.swiftformat` before every push. The Linux release binary
   (`swiftformat_linux.zip` from the SwiftFormat GitHub releases) runs in a cloud container. CI's SwiftFormat may be
   a different version (for example it enforces `wrapIfStatementBodies`), so treat a local pass as necessary, not
