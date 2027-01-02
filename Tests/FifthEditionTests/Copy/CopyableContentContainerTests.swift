@@ -142,6 +142,17 @@ struct CopyableContentContainerTests {
     }
 
     @Test
+    func `Adding parents of rewards keeps them and fluff apart`() {
+        let reward = Reward(name: "Charm of Heroism", source: "DMG", type: .charm, entries: [])
+        let fluff = Fluff<Reward>(name: reward.name, source: reward.source)
+
+        var configuration = Rewards.emptyConfiguration(editions: [:])
+        Rewards(rewards: [reward], fluff: [fluff]).addParents(to: &configuration)
+        #expect(configuration.rewards.parents == [reward.uid: reward])
+        #expect(configuration.fluff.parents == [fluff.identifier: fluff])
+    }
+
+    @Test
     func `Adding parents of a taxonomy keeps species and subspecies apart`() {
         let species = Species(name: "Elf", source: "PHB")
         let subspecies = Subspecies(name: "High", species: "Elf|PHB", source: "PHB")

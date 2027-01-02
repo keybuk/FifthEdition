@@ -128,7 +128,7 @@ struct DataTests {
     ]
 
     /// Kinds of content that the schema has, but the data has none of.
-    static let unusedEntities: Set<Entity> = [.diseaseFluff, .statusFluff]
+    static let unusedEntities: Set<Entity> = [.diseaseFluff, .rewardFluff, .statusFluff]
 
     /// Creature keys present in the data that ``Creature`` is known not to handle yet.
     ///
@@ -180,7 +180,8 @@ struct DataTests {
     static func checkCollections<Container: ContentContainer>(of containers: [URL: Container]) throws {
         let keys = try containers.keys.reduce(into: Set<String>()) { keys, url in
             let json = try JSONSerialization.jsonObject(with: Data(contentsOf: url))
-            try keys.formUnion(#require(json as? [String: Any]).keys)
+            // Some files have a key for content, but none of it.
+            try keys.formUnion(#require(json as? [String: Any]).filter { ($0.value as? [Any])?.isEmpty != true }.keys)
         }
 
         // The kind of each collection is the key that the data has it under.

@@ -10,7 +10,7 @@ import Testing
 
 struct RewardsCodableTests {
     @Test
-    func `Rewards with rewards`() throws {
+    func `Rewards with rewards and fluff`() throws {
         try testCodable(
             json: """
             {
@@ -21,11 +21,21 @@ struct RewardsCodableTests {
                         "type": "Charm",
                         "entries": []
                     }
+                ],
+                "rewardFluff": [
+                    {
+                        "name": "Charm of Heroism",
+                        "source": "DMG",
+                        "entries": [
+                            "Some courage required."
+                        ]
+                    }
                 ]
             }
             """,
             value: Rewards(
                 rewards: [Reward(name: "Charm of Heroism", source: "DMG", type: .charm, entries: [])],
+                fluff: [Fluff(name: "Charm of Heroism", source: "DMG", entries: ["Some courage required."])],
             ),
         )
     }
