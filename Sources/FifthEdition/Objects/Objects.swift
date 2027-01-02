@@ -9,7 +9,8 @@ import MemberwiseInit
 
 /// Objects that can be damaged or put to use.
 ///
-/// Each object is parsed as an ``Object`` and available through the ``objects`` property.
+/// Each object is parsed as an ``Object`` and available through the ``objects`` property. The lore and images of
+/// objects are in the ``fluff`` property.
 ///
 /// ## Parsing
 /// The collection of objects in the 5etools data can be obtained by parsing the file at ``location``. See <doc:Parsing>
@@ -25,11 +26,17 @@ import MemberwiseInit
 ///     // ...
 /// }
 /// ```
+///
+/// The fluff is in another file, at ``fluffLocation``, which also decodes to this container. Some of it may be a
+/// ``Copy`` of other fluff in the same file.
 @MemberwiseInit(.public, optionalsDefaultNil: true)
 public struct Objects: Encodable, Equatable, Hashable, Sendable {
     /// Collection of objects.
     @Init(label: "_")
-    public var objects: [Object]
+    public var objects: [Object] = []
+
+    /// Lore about objects, and images of them.
+    public var fluff: [Fluff<Object>] = []
 
     /// Metadata.
     public var meta: Meta?
@@ -44,7 +51,13 @@ extension Objects: ExpressibleByArrayLiteral {
 
 extension Objects: PublishedContentContainer {
     /// Collections of content in the container.
-    public static let collections: [ContentCollection<Self>] = [.init(\.objects)]
+    public static let collections: [ContentCollection<Self>] = [
+        .init(\.objects),
+        .init(\.fluff, location: fluffLocation),
+    ]
+
+    /// Where the data file of the ``fluff`` is found.
+    public static let fluffLocation: ContentLocation = .shared(path: "data/fluff-objects.json")
 
     /// Where the data files of the container are found.
     public static let location: ContentLocation = .shared(path: "data/objects.json")
