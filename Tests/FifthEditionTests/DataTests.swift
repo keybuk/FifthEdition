@@ -1294,6 +1294,13 @@ struct DataTests {
     }
 
     @Test
+    func `Every trap and hazard that has fluff finds it`() throws {
+        let containers = try Self.urls(of: TrapsAndHazards.self).map { try Self.decode(TrapsAndHazards.self, at: $0) }
+        Self.checkFluff(of: containers.flatMap(\.traps), in: containers.flatMap(\.trapFluff))
+        Self.checkFluff(of: containers.flatMap(\.hazards), in: containers.flatMap(\.hazardFluff))
+    }
+
+    @Test
     func `Trap keys are all known`() throws {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
