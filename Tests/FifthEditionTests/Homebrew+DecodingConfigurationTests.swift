@@ -337,4 +337,40 @@ struct HomebrewDecodingConfigurationTests {
         #expect(configuration.recipes.recipes.parents == [rations.uid: rations])
         #expect(configuration.rewards.rewards.parents == [charm.uid: charm])
     }
+
+    @Test
+    func `Content is added to the parents of its kind`() {
+        var configuration = Homebrew.emptyConfiguration()
+        Homebrew.addParents([Self.goblin], of: .creature, to: &configuration)
+        Homebrew.addParents([Self.fireball], of: .spell, to: &configuration)
+        #expect(configuration == Homebrew.DecodingConfiguration(
+            creatures: .init(creatures: CopyDecodingConfiguration([Self.goblin.uid: Self.goblin], editions: [:])),
+            spells: .init(spells: CopyDecodingConfiguration([Self.fireball.uid: Self.fireball], editions: [:])),
+        ))
+    }
+
+    @Test
+    func `Copies are resolved with parents from other homebrew`() throws {
+        let other = try JSONDecoder().decode(Homebrew.self, from: Self.data(#"""
+        "monster": [{"name": "Goblin", "source": "MM", "passive": 9}],
+        "spell": [
+            {
+                "name": "Fireball",
+                "source": "PHB",
+                "level": 3,
+                "school": "V",
+                "time": [{"number": 1, "unit": "action"}],
+                "range": {"type": "point", "distance": {"type": "feet", "amount": 150}},
+                "components": {"v": true},
+                "duration": [{"type": "instant"}],
+                "entries": ["Everything explodes."]
+            }
+        ]
+        """#))
+        var configuration = Homebrew.emptyConfiguration()
+        other.addParents(to: &configuration)
+        let homebrew = try JSONDecoder().decode(Homebrew.self, from: Self.data, configuration: configuration)
+        #expect(homebrew.creatures.map(\.name) == ["Bigger Goblin", "Biggest Goblin"])
+        #expect(homebrew.spells.map(\.level) == [9])
+    }
 }

@@ -21,7 +21,8 @@ let sourceURL = URL(filePath: "5etools-src", directoryHint: .isDirectory)
 ```
 
 ``Homebrew`` holds content of many kinds that is published together, and isn't found at a fixed place in the data, so
-doesn't conform. Nor does ``SpellSources``, which holds no content of its own.
+doesn't conform, but it has the same ``Homebrew/collections``. Nor does ``SpellSources``, which holds no content of
+its own.
 
 ## Finding Files
 
@@ -280,6 +281,8 @@ Those bestiaries may hold copies too, so decode them in the same way.
 bestiary.addParents(to: &configuration.creatures)
 spells.addParents(to: &configuration.spells)
 ```
+
+``Homebrew/addParents(_:of:to:)`` adds content of any kind to the right part, without naming each.
 
 Keep the ``ContentCollection/location`` of every collection by its kind, to know which files those are:
 
