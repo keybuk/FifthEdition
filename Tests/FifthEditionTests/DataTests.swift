@@ -1177,6 +1177,12 @@ struct DataTests {
     }
 
     @Test
+    func `Every object that has fluff finds it`() throws {
+        let containers = try Self.urls(of: Objects.self).map { try Self.decode(Objects.self, at: $0) }
+        Self.checkFluff(of: containers.flatMap(\.objects), in: containers.flatMap(\.fluff))
+    }
+
+    @Test
     func `Object keys are all known`() throws {
         let directory = try #require(Self.directory)
         let unknownKeys = try Self.unknownKeys(
