@@ -17,7 +17,7 @@ extension Homebrew: Encodable {
         case adventureEntries = "adventureData"
         case creatures = "monster"
         // TODO: monsterFluff.
-        // TODO: legendaryGroup.
+        case legendaryGroups = "legendaryGroup"
         case books = "book"
         case bookEntries = "bookData"
         case classes = "class"
@@ -72,6 +72,7 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!adventures.isEmpty ? adventures : nil, forKey: .adventures)
         try container.encodeText(of: adventures, forKey: .adventureEntries)
         try container.encodeIfPresent(!creatures.isEmpty ? creatures : nil, forKey: .creatures)
+        try container.encodeIfPresent(!legendaryGroups.isEmpty ? legendaryGroups : nil, forKey: .legendaryGroups)
         try container.encodeIfPresent(!books.isEmpty ? books : nil, forKey: .books)
         try container.encodeText(of: books, forKey: .bookEntries)
         try container.encodeIfPresent(!classes.isEmpty ? classes : nil, forKey: .classes)
@@ -154,6 +155,12 @@ private extension Homebrew {
         )
         self.creatures = creatures.creatures.inferringEditions(from: editions)
         unresolved.formUnion(creatures.unresolved)
+        legendaryGroups = try container.decodeCopiesAndVersions(
+            LegendaryGroup.self,
+            forKey: .legendaryGroups,
+            configuration: configuration?.legendaryGroups,
+            unresolved: &unresolved,
+        ).inferringEditions(from: editions)
         books = try container.decodeText(
             forKey: .bookEntries,
             of: container.decodeIfPresent([Book].self, forKey: .books) ?? [],

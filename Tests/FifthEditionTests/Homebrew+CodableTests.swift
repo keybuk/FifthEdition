@@ -252,6 +252,60 @@ struct HomebrewCodableTests {
     }
 
     @Test
+    func `Homebrew with legendary group`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "legendaryGroup": [
+                    {
+                        "name": "Sand Lich",
+                        "source": "SandsOfDoom",
+                        "_edition": "one",
+                        "lairActions": [
+                            "The dunes shift."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                legendaryGroups: [
+                    LegendaryGroup(
+                        "Sand Lich",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        lairActions: ["The dunes shift."],
+                    ),
+                ],
+            ),
+        )
+    }
+
+    @Test
     func `Version of another source takes the edition of the homebrew`() throws {
         let homebrew = try JSONDecoder().decode(Homebrew.self, from: Data("""
         {

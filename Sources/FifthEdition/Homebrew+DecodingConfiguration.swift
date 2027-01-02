@@ -17,6 +17,9 @@ public extension Homebrew {
         /// Creatures that may be copied, and templates that copies may apply, by their identifiers.
         public var creatures: Bestiary.DecodingConfiguration = .init(editions: [:])
 
+        /// Legendary groups that may be copied, and templates that copies may apply, by their identifiers.
+        public var legendaryGroups: LegendaryGroups.DecodingConfiguration = .init(editions: [:])
+
         /// Classes, subclasses, and the features of both, that may be copied, by their identifiers.
         public var classes: Classes.DecodingConfiguration = .init(editions: [:])
 
@@ -52,6 +55,7 @@ public extension Homebrew.DecodingConfiguration {
     init(editions: SourceEditions) {
         self.init(
             creatures: .init(editions: editions),
+            legendaryGroups: .init(editions: editions),
             classes: .init(editions: editions),
             spells: .init(editions: editions),
             cultsAndBoons: .init(editions: editions),
@@ -89,6 +93,7 @@ public extension Homebrew {
     ) {
         // Each container ignores the kinds of content that it doesn't hold.
         Bestiary.addParents(contents, of: entity, to: &configuration.creatures)
+        LegendaryGroups.addParents(contents, of: entity, to: &configuration.legendaryGroups)
         Classes.addParents(contents, of: entity, to: &configuration.classes)
         Spells.addParents(contents, of: entity, to: &configuration.spells)
         CultsAndBoons.addParents(contents, of: entity, to: &configuration.cultsAndBoons)

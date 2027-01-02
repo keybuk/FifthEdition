@@ -373,4 +373,32 @@ struct HomebrewDecodingConfigurationTests {
         #expect(homebrew.creatures.map(\.name) == ["Bigger Goblin", "Biggest Goblin"])
         #expect(homebrew.spells.map(\.level) == [9])
     }
+
+    @Test
+    func `Copies and versions of legendary groups, with a template`() throws {
+        let data = Self.data(#"""
+        "legendaryGroup": [
+            {
+                "name": "Bigger Lich",
+                "source": "HB",
+                "_copy": {"name": "Lich", "source": "MM", "_templates": [{"name": "Angry", "source": "HB"}]}
+            }
+        ]
+        """#)
+        let lich = LegendaryGroup("Lich", source: "MM", lairActions: ["The dead rise."])
+        let template = LegendaryGroupTemplate(
+            "Angry",
+            source: "HB",
+            changes: .init(lairActions: [.append(["They are cross."])]),
+        )
+        #expect(throws: UnresolvedCopiesError([.legendaryGroup: ["Lich|MM"]], templates: ["Angry|HB"])) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        var configuration = Homebrew.emptyConfiguration()
+        configuration.legendaryGroups.templates = [template.uid: template]
+        Homebrew.addParents([lich], of: .legendaryGroup, to: &configuration)
+        let homebrew = try JSONDecoder().decode(Homebrew.self, from: data, configuration: configuration)
+        #expect(homebrew.legendaryGroups.map(\.lairActions) == [["The dead rise.", "They are cross."]])
+    }
 }

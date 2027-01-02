@@ -14,9 +14,9 @@ import MemberwiseInit
 ///
 /// ## Copies
 /// Content of many kinds, such as a creature or spell, may be a ``Copy`` of another, its parent, which may come from a
-/// book or from other homebrew. Creatures are followed by their versions, as they are in a ``Bestiary``, and so are
-/// classes and subclasses, as they are in ``Classes``. Decoding resolves each copy whose parent is in the same file,
-/// and leaves out any whose parent is not, or that applies a template.
+/// book or from other homebrew. Content that has versions, such as a creature or a class, is followed by them, as it
+/// is in the container of its kind. Decoding resolves each copy whose parent is in the same file, and leaves out any
+/// whose parent is not, or that applies a template.
 ///
 /// To resolve those too, decode with a ``DecodingConfiguration`` that holds the parents and templates. Decoding then
 /// throws ``UnresolvedCopiesError`` when some are missing, which lists every one that the file needs:
@@ -51,6 +51,9 @@ public struct Homebrew: Equatable, Hashable, Sendable {
 
     /// List of creatures.
     public var creatures: [Creature] = []
+
+    /// List of legendary groups.
+    public var legendaryGroups: [LegendaryGroup] = []
 
     /// List of books.
     public var books: [Book] = []
@@ -139,6 +142,7 @@ public extension Homebrew {
     static let collections: [ContentCollection<Self>] = [
         .init(\.adventures),
         .init(\.creatures),
+        .init(\.legendaryGroups),
         .init(\.books),
         .init(\.classes),
         .init(\.subclasses),
