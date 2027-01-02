@@ -26,4 +26,11 @@ struct EntryListChangeableTests {
                 items: ["wolf"],
             ))
     }
+
+    @Test
+    func `applying(_:) changes the items of a change in the items`() throws {
+        let value = Entry.List(name: "wolf", items: ["wolf"])
+        let change = TextChange.replace(Replacement("wolf", replacement: "dog"), in: [.items])
+        #expect(try value.applying(change) == Entry.List(name: "wolf", items: ["dog"]))
+    }
 }

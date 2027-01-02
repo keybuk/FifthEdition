@@ -46,7 +46,11 @@ extension TextChange: Codable {
                     case "entries": .entries
                     case "footerEntries": .footerEntries
                     case "headerEntries": .headerEntries
+                    case "hpNote": .hitPointsNote
+                    case "items": .items
+                    case "locomotion": .locomotion
                     case "name": .name
+                    case "speed": .speeds
                     case let prop?:
                         throw DecodingError.dataCorruptedError(forKey: .props,
                                                                in: container,
@@ -101,7 +105,11 @@ extension TextChange: Codable {
                     case .entries: "entries"
                     case .footerEntries: "footerEntries"
                     case .headerEntries: "headerEntries"
+                    case .hitPointsNote: "hpNote"
+                    case .items: "items"
+                    case .locomotion: "locomotion"
                     case .name: "name"
+                    case .speeds: "speed"
                     case .text: nil
                     }
                 }

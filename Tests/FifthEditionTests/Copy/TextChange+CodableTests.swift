@@ -37,6 +37,25 @@ struct TextChangeCodableTests {
     }
 
     @Test
+    func `replaceTxt codes the props of ships`() throws {
+        let json = #"""
+        {
+            "mode": "replaceTxt",
+            "replace": "wolf",
+            "with": "dog",
+            "props": ["hpNote", "items", "locomotion", "speed"]
+        }
+        """#
+        try testCodable(
+            json: json,
+            value: TextChange.replace(
+                Replacement("wolf", replacement: "dog"),
+                in: [.hitPointsNote, .items, .locomotion, .speeds],
+            ),
+        )
+    }
+
+    @Test
     func `flags decode g as changing nothing`() throws {
         let json = #"{"mode": "replaceTxt", "replace": "wolf", "with": "dog", "flags": "gi"}"#
         let change = try JSONDecoder().decode(TextChange.self, from: Data(json.utf8))

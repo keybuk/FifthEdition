@@ -12,7 +12,7 @@ extension Entry.List: Changeable {
     /// - Throws: ``CopyError`` when the change can't be made.
     public func applying(_ change: TextChange) throws(CopyError) -> Self {
         var list = try applyingToName(change)
-        if change.changes(.entries) {
+        if change.changes(.entries) || change.changes(.items) {
             list.items = try items.applying(each: change.nested)
         }
         return list

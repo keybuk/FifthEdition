@@ -28,15 +28,27 @@ public enum TextProperty: CaseIterable, Equatable, Hashable, Sendable {
     /// Entries shown before the spells of a spellcasting entry.
     case headerEntries
 
+    /// Note on the hit points of part of a ship, see ``Vehicle/HitPoints/note``.
+    case hitPointsNote
+
+    /// Items of a list, which also count as its ``entries``.
+    case items
+
+    /// Ways that part of a ship moves it, see ``Vehicle/Ship/Component/locomotion``.
+    case locomotion
+
     /// Name of the value.
     case name
+
+    /// How fast part of a ship moves it, see ``Vehicle/Ship/Component/speeds``.
+    case speeds
 
     /// The value itself, when it is a string.
     case text
 }
 
 public extension TextProperty {
-    /// Properties a text change reaches unless it names others: every property except
-    /// ``columnLabels`` and ``name``.
+    /// Properties a text change reaches unless it names others: the entries of the value, with any that come before or
+    /// after them, and the value itself.
     static let defaults: Set<Self> = [.caption, .entries, .footerEntries, .headerEntries, .text]
 }
