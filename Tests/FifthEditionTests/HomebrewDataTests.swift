@@ -238,7 +238,10 @@ struct HomebrewDataTests {
         "reward": { Reward.CodingKeys(stringValue: $0) != nil },
         "sense": { Sense.Rules.CodingKeys(stringValue: $0) != nil },
         "skill": { Skill.Rules.CodingKeys(stringValue: $0) != nil },
-        "spell": { Spell.CodingKeys(stringValue: $0) != nil },
+        "spell": {
+            Spell.CodingKeys(stringValue: $0) != nil
+                || SpellSources.Classes.SpellCodingKeys(stringValue: $0) != nil
+        },
         "status": { Status.Rules.CodingKeys(stringValue: $0) != nil },
         "subclass": { Subclass.CodingKeys(stringValue: $0) != nil },
         "subclassFeature": { SubclassFeature.CodingKeys(stringValue: $0) != nil },
@@ -270,7 +273,7 @@ struct HomebrewDataTests {
         // A variant's rarity is that of the item it makes, so one beside it does nothing.
         "magicvariant": ["rarity"],
         "monster": ["_isCopy"],
-        "spell": ["backgrounds", "classes", "feats", "groups", "optionalfeatures", "races", "roll20Spell"],
+        "spell": ["roll20Spell"],
     ]
 
     /// Returns the homebrew files, by their paths in the repository.

@@ -463,7 +463,15 @@ struct HomebrewCodableTests {
                         ],
                         "entries": [
                             "Sand whirls around the target."
-                        ]
+                        ],
+                        "classes": {
+                            "fromClassList": [
+                                {
+                                    "name": "Druid",
+                                    "source": "XPHB"
+                                }
+                            ]
+                        }
                     }
                 ]
             }
@@ -493,8 +501,20 @@ struct HomebrewCodableTests {
                         entries: ["Sand whirls around the target."],
                     ),
                 ],
+                spellSources: ["Dust Devil|SandsOfDoom": .init(classes: [.init(name: "Druid", source: "XPHB")])],
             ),
         )
+    }
+
+    @Test
+    func `Classes of a spell that isn't in the homebrew can't be encoded`() {
+        let homebrew = Homebrew(
+            meta: .init(sources: [], added: .distantPast, lastModified: .distantPast, edition: .one),
+            spellSources: ["Dust Devil|SandsOfDoom": .init(classes: [.init(name: "Druid", source: "XPHB")])],
+        )
+        #expect(throws: EncodingError.self) {
+            try JSONEncoder().encode(homebrew)
+        }
     }
 
     @Test

@@ -103,7 +103,7 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!subclasses.isEmpty ? subclasses : nil, forKey: .subclasses)
         try container.encodeIfPresent(!classFeatures.isEmpty ? classFeatures : nil, forKey: .classFeatures)
         try container.encodeIfPresent(!subclassFeatures.isEmpty ? subclassFeatures : nil, forKey: .subclassFeatures)
-        try container.encodeIfPresent(!spells.isEmpty ? spells : nil, forKey: .spells)
+        try container.encodeSpells(spells, sources: spellSources, forKey: .spells)
         try container.encodeIfPresent(!actions.isEmpty ? actions : nil, forKey: .actions)
         try container.encodeIfPresent(!items.isEmpty ? items : nil, forKey: .items)
         try container.encodeIfPresent(!itemGroups.isEmpty ? itemGroups : nil, forKey: .itemGroups)
@@ -218,6 +218,7 @@ extension Homebrew: DecodableWithConfiguration {
             configuration: configuration.spells.spells,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
+        spellSources = try container.decodeSpellSources(forKey: .spells)
         actions = try container.decodeContentsIfPresent(Action.Rules.self, forKey: .actions, editions: editions)
         items = try container.decodeCopies(
             Item.self,

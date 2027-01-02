@@ -73,6 +73,12 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of spells.
     public var spells: [Spell] = []
 
+    /// Classes, and others, that have each of the ``spells``.
+    ///
+    /// Use this as you do the ``SpellSources`` for the spells of the books. Encoding throws when it has a spell that
+    /// isn't in ``spells``.
+    public var spellSources: SpellSources = [:]
+
     /// List of rules for actions.
     public var actions: [Action.Rules] = []
 

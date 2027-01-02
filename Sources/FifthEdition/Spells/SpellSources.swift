@@ -23,6 +23,8 @@ import MemberwiseInit
 ///
 /// let classes = sources.spells[spell.uid]?.classes
 /// ```
+///
+/// Homebrew spells aren't in that file. ``Homebrew/spellSources`` has the same for them.
 @MemberwiseInit(.public)
 public struct SpellSources: Equatable, Hashable, Sendable {
     /// Where the data file is found.
