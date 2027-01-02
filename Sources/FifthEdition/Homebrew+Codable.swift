@@ -234,13 +234,13 @@ private extension Homebrew {
         recipes = try container.decodeCopies(
             Recipe.self,
             forKey: .recipes,
-            configuration: configuration?.recipes,
+            configuration: configuration?.recipes.recipes,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         rewards = try container.decodeCopies(
             Reward.self,
             forKey: .rewards,
-            configuration: configuration?.rewards,
+            configuration: configuration?.rewards.rewards,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         tables = try container.decodeContentsIfPresent(Table.self, forKey: .tables, editions: editions)
@@ -262,7 +262,7 @@ private extension Homebrew {
         facilities = try container.decodeCopies(
             BastionFacility.self,
             forKey: .facilities,
-            configuration: configuration?.facilities,
+            configuration: configuration?.facilities.facilities,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
 

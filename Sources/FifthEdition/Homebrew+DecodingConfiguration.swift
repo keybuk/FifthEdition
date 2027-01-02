@@ -32,15 +32,15 @@ public extension Homebrew {
         public var psionics: CopyDecodingConfiguration<Psionic> = .init(editions: [:])
 
         /// Recipes that may be copied, by their identifiers.
-        public var recipes: CopyDecodingConfiguration<Recipe> = .init(editions: [:])
+        public var recipes: Recipes.DecodingConfiguration = .init(editions: [:])
 
         /// Rewards that may be copied, by their identifiers.
-        public var rewards: CopyDecodingConfiguration<Reward> = .init(editions: [:])
+        public var rewards: Rewards.DecodingConfiguration = .init(editions: [:])
 
         /// Decks and cards that may be copied, by their identifiers.
         public var decks: Decks.DecodingConfiguration = .init(editions: [:])
 
         /// Bastion facilities that may be copied, by their identifiers.
-        public var facilities: CopyDecodingConfiguration<BastionFacility> = .init(editions: [:])
+        public var facilities: BastionFacilities.DecodingConfiguration = .init(editions: [:])
     }
 }
