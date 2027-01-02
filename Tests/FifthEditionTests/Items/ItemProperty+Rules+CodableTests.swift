@@ -75,6 +75,27 @@ struct ItemPropertyRulesCodableTests {
     }
 
     @Test
+    func `Plain text isn't a name`() throws {
+        try testCodable(
+            json: """
+            {
+                "abbreviation": "Integrated",
+                "source": "HFN25",
+                "entries": [
+                    "It can't be removed."
+                ]
+            }
+            """,
+            value: ItemProperty.Rules(
+                name: "Integrated",
+                source: "HFN25",
+                property: ItemProperty(rawValue: "Integrated"),
+                entries: ["It can't be removed."],
+            ),
+        )
+    }
+
+    @Test
     func `Name comes from the property`() throws {
         try testCodable(
             json: """
