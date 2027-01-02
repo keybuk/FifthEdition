@@ -77,7 +77,9 @@ extension Homebrew: Encodable {
         case hazards = "hazard"
         // TODO: hazardFluff.
         case rules = "variantrule"
-        // TODO: vehicle, vehicleUpgrade, vehicleFluff.
+        case vehicles = "vehicle"
+        case vehicleUpgrades = "vehicleUpgrade"
+        // TODO: vehicleFluff.
         case skills = "skill"
         case senses = "sense"
         // TODO: spellList.
@@ -139,6 +141,8 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!traps.isEmpty ? traps : nil, forKey: .traps)
         try container.encodeIfPresent(!hazards.isEmpty ? hazards : nil, forKey: .hazards)
         try container.encodeIfPresent(!rules.isEmpty ? rules : nil, forKey: .rules)
+        try container.encodeIfPresent(!vehicles.isEmpty ? vehicles : nil, forKey: .vehicles)
+        try container.encodeIfPresent(!vehicleUpgrades.isEmpty ? vehicleUpgrades : nil, forKey: .vehicleUpgrades)
         try container.encodeIfPresent(!skills.isEmpty ? skills : nil, forKey: .skills)
         try container.encodeIfPresent(!senses.isEmpty ? senses : nil, forKey: .senses)
         try container.encodeIfPresent(!decks.isEmpty ? decks : nil, forKey: .decks)
@@ -348,6 +352,12 @@ extension Homebrew: DecodableWithConfiguration {
         traps = try container.decodeContentsIfPresent(Trap.self, forKey: .traps, editions: editions)
         hazards = try container.decodeContentsIfPresent(Hazard.self, forKey: .hazards, editions: editions)
         rules = try container.decodeContentsIfPresent(Rule.self, forKey: .rules, editions: editions)
+        vehicles = try container.decodeContentsIfPresent(Vehicle.self, forKey: .vehicles, editions: editions)
+        vehicleUpgrades = try container.decodeContentsIfPresent(
+            VehicleUpgrade.self,
+            forKey: .vehicleUpgrades,
+            editions: editions,
+        )
         skills = try container.decodeContentsIfPresent(Skill.Rules.self, forKey: .skills, editions: editions)
         senses = try container.decodeContentsIfPresent(Sense.Rules.self, forKey: .senses, editions: editions)
         decks = try container.decodeCopies(

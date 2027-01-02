@@ -177,6 +177,12 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of rules.
     public var rules: [Rule] = []
 
+    /// List of vehicles.
+    public var vehicles: [Vehicle] = []
+
+    /// List of upgrades for vehicles.
+    public var vehicleUpgrades: [VehicleUpgrade] = []
+
     /// List of rules for skills.
     public var skills: [Skill.Rules] = []
 
@@ -240,6 +246,8 @@ extension Homebrew: ContentContainer {
         .init(\.traps),
         .init(\.hazards),
         .init(\.rules),
+        .init(\.vehicles),
+        .init(\.vehicleUpgrades),
         .init(\.skills),
         .init(\.senses),
         .init(\.decks),
