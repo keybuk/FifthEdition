@@ -63,7 +63,9 @@ extension Homebrew: Encodable {
         case optionalFeatures = "optionalfeature"
         // TODO: optionalfeatureFluff.
         case psionics = "psionic"
-        // TODO: race, subrace, raceFluff.
+        case species = "race"
+        case subspecies = "subrace"
+        // TODO: raceFluff.
         case recipes = "recipe"
         // TODO: recipeFluff.
         case rewards = "reward"
@@ -124,6 +126,8 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!nameTableGroups.isEmpty ? nameTableGroups : nil, forKey: .nameTableGroups)
         try container.encodeIfPresent(!optionalFeatures.isEmpty ? optionalFeatures : nil, forKey: .optionalFeatures)
         try container.encodeIfPresent(!psionics.isEmpty ? psionics : nil, forKey: .psionics)
+        try container.encodeIfPresent(!species.isEmpty ? species : nil, forKey: .species)
+        try container.encodeIfPresent(!subspecies.isEmpty ? subspecies : nil, forKey: .subspecies)
         try container.encodeIfPresent(!recipes.isEmpty ? recipes : nil, forKey: .recipes)
         try container.encodeIfPresent(!rewards.isEmpty ? rewards : nil, forKey: .rewards)
         try container.encodeIfPresent(!tables.isEmpty ? tables : nil, forKey: .tables)
@@ -312,6 +316,14 @@ extension Homebrew: DecodableWithConfiguration {
             configuration: configuration.psionics,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
+        let taxonomy = try container.decodeSpecies(
+            forKey: .species,
+            subspeciesKey: .subspecies,
+            configuration: configuration.species,
+            unresolved: &unresolved,
+        )
+        species = taxonomy.species.inferringEditions(from: editions)
+        subspecies = taxonomy.subspecies.inferringEditions(from: editions)
         recipes = try container.decodeCopies(
             Recipe.self,
             forKey: .recipes,

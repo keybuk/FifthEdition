@@ -1498,6 +1498,81 @@ struct HomebrewCodableTests {
     }
 
     @Test
+    func `Homebrew with species and subspecies`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "race": [
+                    {
+                        "name": "Sandfolk",
+                        "source": "SandsOfDoom",
+                        "edition": "one",
+                        "entries": [
+                            "You have been here all along."
+                        ]
+                    }
+                ],
+                "subrace": [
+                    {
+                        "name": "Dune",
+                        "source": "SandsOfDoom",
+                        "edition": "one",
+                        "raceName": "Dwarf",
+                        "raceSource": "PHB",
+                        "entries": [
+                            "You dig sideways."
+                        ]
+                    }
+                ]
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                species: [
+                    Species(
+                        name: "Sandfolk",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        entries: ["You have been here all along."],
+                    ),
+                ],
+                subspecies: [
+                    Subspecies(
+                        name: "Dune",
+                        species: "Dwarf|PHB",
+                        source: "SandsOfDoom",
+                        edition: .modern,
+                        entries: ["You dig sideways."],
+                    ),
+                ],
+            ),
+        )
+    }
+
+    @Test
     func `Homebrew with recipes and rewards`() throws {
         try testCodable(
             json: """

@@ -485,4 +485,50 @@ struct HomebrewDecodingConfigurationTests {
         #expect(homebrew.feats.map(\.name) == ["Bigger Alert", "Loud", "Loud (Louder)"])
         #expect(homebrew.feats.map(\.entries) == [alert.entries, ["You are loud."], ["You are loud."]])
     }
+
+    @Test
+    func `Copies of species and subspecies, and versions of both`() throws {
+        let data = Self.data(#"""
+        "race": [
+            {"name": "Bigger Orc", "source": "HB", "_copy": {"name": "Orc", "source": "VGM"}},
+            {
+                "name": "Sandfolk",
+                "source": "HB",
+                "entries": ["You are sand."],
+                "_versions": [{"name": "Sandfolk (Wet)", "source": "HB"}]
+            }
+        ],
+        "subrace": [
+            {
+                "name": "Dune",
+                "source": "HB",
+                "raceName": "Dwarf",
+                "raceSource": "PHB",
+                "entries": ["You dig sideways."],
+                "_versions": [{"name": "Dwarf (Dune; Wet)", "source": "HB"}]
+            },
+            {
+                "name": "Bigger Hill",
+                "source": "HB",
+                "raceName": "Dwarf",
+                "raceSource": "PHB",
+                "_copy": {"name": "Hill", "source": "PHB", "raceName": "Dwarf", "raceSource": "PHB"}
+            }
+        ]
+        """#)
+        let dwarf = Species(name: "Dwarf", source: "PHB", entries: ["You dig down."])
+        let hill = Subspecies(name: "Hill", species: "Dwarf|PHB", source: "PHB", entries: ["You are wise."])
+        let orc = Species(name: "Orc", source: "VGM", entries: ["You are strong."])
+        #expect(throws: UnresolvedCopiesError([.species: ["Dwarf|PHB", "Orc|VGM"], .subspecies: ["Hill|PHB"]])) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        var configuration = Homebrew.emptyConfiguration()
+        Homebrew.addParents([dwarf, orc], of: .species, to: &configuration)
+        Homebrew.addParents([hill], of: .subspecies, to: &configuration)
+        let homebrew = try JSONDecoder().decode(Homebrew.self, from: data, configuration: configuration)
+        #expect(homebrew.species.map(\.name) == ["Bigger Orc", "Sandfolk", "Sandfolk (Wet)", "Dwarf (Dune; Wet)"])
+        #expect(homebrew.species.map(\.edition) == [.modern, .modern, .modern, .modern])
+        #expect(homebrew.subspecies.map(\.entries) == [["You dig sideways."], hill.entries])
+    }
 }

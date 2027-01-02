@@ -50,6 +50,9 @@ public extension Homebrew {
         /// Psionics that may be copied, by their identifiers.
         public var psionics: CopyDecodingConfiguration<Psionic> = .init(editions: [:])
 
+        /// Species and subspecies that may be copied, and species that subspecies may belong to, by their identifiers.
+        public var species: Taxonomy.DecodingConfiguration = .init(editions: [:])
+
         /// Recipes that may be copied, by their identifiers.
         public var recipes: Recipes.DecodingConfiguration = .init(editions: [:])
 
@@ -81,6 +84,7 @@ public extension Homebrew.DecodingConfiguration {
             deities: .init(editions: editions),
             feats: .init(editions: editions),
             psionics: .init(editions: editions),
+            species: .init(editions: editions),
             recipes: .init(editions: editions),
             rewards: .init(editions: editions),
             decks: .init(editions: editions),
@@ -126,6 +130,7 @@ extension Homebrew: CopyableContentContainer {
         Deities.addParents(contents, of: entity, to: &configuration.deities)
         Feats.addParents(contents, of: entity, to: &configuration.feats)
         Psionics.addParents(contents, of: entity, to: &configuration.psionics)
+        Taxonomy.addParents(contents, of: entity, to: &configuration.species)
         Recipes.addParents(contents, of: entity, to: &configuration.recipes)
         Rewards.addParents(contents, of: entity, to: &configuration.rewards)
         Decks.addParents(contents, of: entity, to: &configuration.decks)
