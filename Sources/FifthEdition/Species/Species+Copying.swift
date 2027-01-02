@@ -68,6 +68,7 @@ extension Species: CopyDecodable {
         case .isLegacy: isLegacy = parent.isLegacy
         case .lineage: lineage = parent.lineage
         case .heightAndWeight: heightAndWeight = parent.heightAndWeight
+        case .startingEquipment: startingEquipment = parent.startingEquipment
         case .additionalSpells: additionalSpells = parent.additionalSpells
         case .damageResistances: damageResistances = parent.damageResistances
         case .damageImmunities: damageImmunities = parent.damageImmunities

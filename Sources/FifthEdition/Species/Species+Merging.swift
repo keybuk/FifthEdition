@@ -102,6 +102,7 @@ public extension Species {
                 : skillProficiencies.merging(subspecies.skillProficiencies),
             skillToolLanguageProficiencies: skillToolLanguageProficiencies
                 .replaced(by: subspecies.skillToolLanguageProficiencies),
+            startingEquipment: startingEquipment.replaced(by: subspecies.startingEquipment),
             toolProficiencies: toolProficiencies.replaced(by: subspecies.toolProficiencies),
             traits: subspecies.replacedProperties.contains(.traits) ? subspecies.traits : traits
                 .union(subspecies.traits),

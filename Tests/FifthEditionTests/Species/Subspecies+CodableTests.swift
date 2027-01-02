@@ -282,6 +282,13 @@ struct SubspeciesCodableTests {
                     "baseWeight": 90,
                     "weightMod": "1d4"
                 },
+                "startingEquipment": [
+                    {
+                        "_": [
+                            "backpack|phb"
+                        ]
+                    }
+                ],
                 "additionalSpells": [
                     {
                         "known": {
@@ -380,6 +387,7 @@ struct SubspeciesCodableTests {
                 skillToolLanguageProficiencies: [
                     Proficiencies(choices: [.init(from: [.group(.skill), .group(.tool)], count: 3)]),
                 ],
+                startingEquipment: [.all([.init(.item("backpack|phb"))])],
                 toolProficiencies: [Proficiencies(choices: [.init(from: [.group(.artisansTools)])])],
                 traits: [.improvedResting],
                 typeTags: ["elf"],

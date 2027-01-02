@@ -175,6 +175,11 @@ public struct Species: Equatable, Hashable, Sendable {
     /// Proficiencies that the species gives among skills, tools, and languages together.
     public var skillToolLanguageProficiencies: [Proficiencies<SkillToolOrLanguage>] = []
 
+    /// Equipment that a character of the species starts with.
+    ///
+    /// For homebrew use only.
+    public var startingEquipment: [StartingEquipment] = []
+
     /// Proficiencies with tools that the species gives, with a set for each choice that the player has.
     public var toolProficiencies: [Proficiencies<Tool>] = []
 

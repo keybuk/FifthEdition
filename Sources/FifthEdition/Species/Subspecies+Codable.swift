@@ -43,7 +43,7 @@ extension Subspecies: Codable {
         case isLegacy = "legacy"
         case lineage
         case heightAndWeight
-        // TODO: startingEquipment.
+        case startingEquipment
         case additionalSpells
         case damageResistances = "resist"
         case damageImmunities = "immune"
@@ -139,6 +139,7 @@ extension Subspecies: Codable {
         isLegacy = try container.decodeIfPresent(Bool.self, forKey: .isLegacy) ?? false
         lineage = try container.decodeIfPresent(Species.Lineage.self, forKey: .lineage)
         heightAndWeight = try container.decodeIfPresent(Species.HeightAndWeight.self, forKey: .heightAndWeight)
+        startingEquipment = try container.decodeIfPresent([StartingEquipment].self, forKey: .startingEquipment) ?? []
         additionalSpells = try container.decodeIfPresent([AdditionalSpells].self, forKey: .additionalSpells) ?? []
         damageResistances = if try container.decodeNilIfPresent(forKey: .damageResistances) {
             []
@@ -277,6 +278,10 @@ extension Subspecies: Codable {
         try container.encodeIfPresent(isLegacy ? true : nil, forKey: .isLegacy)
         try container.encodeIfPresent(lineage, forKey: .lineage)
         try container.encodeIfPresent(heightAndWeight, forKey: .heightAndWeight)
+        try container.encodeIfPresent(
+            !startingEquipment.isEmpty ? startingEquipment : nil,
+            forKey: .startingEquipment,
+        )
         try container.encodeIfPresent(!additionalSpells.isEmpty ? additionalSpells : nil, forKey: .additionalSpells)
         try container.encodeIfPresent(
             !damageResistances.isEmpty ? damageResistances : nil,
