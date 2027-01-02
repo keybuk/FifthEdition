@@ -33,6 +33,7 @@ extension Object: Codable {
         case entries
         case actionEntries
         case token
+        case tokenHref
         case tokenCredit
         case isTokenCustom = "tokenCustom"
         case foundryTokenScale
@@ -93,6 +94,7 @@ extension Object: Codable {
         entries = try container.decodeIfPresent([Entry].self, forKey: .entries) ?? []
         actionEntries = try container.decodeIfPresent([Entry].self, forKey: .actionEntries) ?? []
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
+        tokenHref = try container.decodeIfPresent(MediaHref.self, forKey: .tokenHref)
         tokenCredit = try container.decodeIfPresent(String.self, forKey: .tokenCredit)
         isTokenCustom = try container.decodeIfPresent(Bool.self, forKey: .isTokenCustom) ?? false
         foundryTokenScale = try container.decodeIfPresent(Float.self, forKey: .foundryTokenScale)
@@ -150,6 +152,7 @@ extension Object: Codable {
         try container.encodeIfPresent(!entries.isEmpty ? entries : nil, forKey: .entries)
         try container.encodeIfPresent(!actionEntries.isEmpty ? actionEntries : nil, forKey: .actionEntries)
         try container.encodeIfPresent(token, forKey: .token)
+        try container.encodeIfPresent(tokenHref, forKey: .tokenHref)
         try container.encodeIfPresent(tokenCredit, forKey: .tokenCredit)
         try container.encodeIfPresent(isTokenCustom ? true : nil, forKey: .isTokenCustom)
         try container.encodeIfPresent(foundryTokenScale, forKey: .foundryTokenScale)

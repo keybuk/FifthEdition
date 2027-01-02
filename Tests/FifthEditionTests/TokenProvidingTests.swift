@@ -123,11 +123,13 @@ struct TokenProvidingTokenPathTests {
         var vehicle: Vehicle = .ship(.init(name: "Galley", source: "GoS"))
         vehicle.hasToken = true
         vehicle.token = CreatureToken(name: "Keelboat", source: "GoS")
+        vehicle.tokenHref = .path("vehicles/tokens/GoS/Keelboat.webp")
         #expect(vehicle == .ship(.init(
             name: "Galley",
             source: "GoS",
             hasToken: true,
             token: CreatureToken(name: "Keelboat", source: "GoS"),
+            tokenHref: .path("vehicles/tokens/GoS/Keelboat.webp"),
         )))
     }
 }

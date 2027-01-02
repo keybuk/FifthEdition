@@ -5,6 +5,7 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
@@ -122,6 +123,10 @@ struct VehicleShipCodableTests {
                     "name": "Boat",
                     "source": "DMG"
                 },
+                "tokenHref": {
+                    "type": "external",
+                    "url": "https://example.com/token.webp"
+                },
                 "tokenCredit": "An artist",
                 "tokenCustom": true,
                 "hasToken": true,
@@ -200,6 +205,7 @@ struct VehicleShipCodableTests {
                 tokenCredit: "An artist",
                 isTokenCustom: true,
                 token: CreatureToken(name: "Boat", source: "DMG"),
+                tokenHref: .url(#require(URL(string: "https://example.com/token.webp"))),
                 hasFluff: true,
                 hasFluffImages: true,
             ),

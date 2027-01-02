@@ -123,6 +123,11 @@ public extension Vehicle {
         /// Vehicle whose token image this war machine uses.
         public var token: CreatureToken?
 
+        /// Token image, as a path or URL.
+        ///
+        /// For homebrew use only.
+        public var tokenHref: MediaHref?
+
         /// Whether there is lore about the war machine.
         public var hasFluff: Bool = false
 

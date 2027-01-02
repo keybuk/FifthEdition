@@ -43,6 +43,7 @@ extension Vehicle.Ship: Codable {
         case otherComponents = "other"
         case traits = "trait"
         case token
+        case tokenHref
         case tokenCredit
         case isTokenCustom = "tokenCustom"
         case hasToken
@@ -108,6 +109,7 @@ extension Vehicle.Ship: Codable {
         otherComponents = try container.decodeIfPresent([Vehicle.Ship.Component].self, forKey: .otherComponents) ?? []
         traits = try container.decodeIfPresent([Creature.Trait].self, forKey: .traits) ?? []
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
+        tokenHref = try container.decodeIfPresent(MediaHref.self, forKey: .tokenHref)
         tokenCredit = try container.decodeIfPresent(String.self, forKey: .tokenCredit)
         isTokenCustom = try container.decodeIfPresent(Bool.self, forKey: .isTokenCustom) ?? false
         hasToken = try container.decodeIfPresent(Bool.self, forKey: .hasToken) ?? false
@@ -170,6 +172,7 @@ extension Vehicle.Ship: Codable {
         try container.encodeIfPresent(!otherComponents.isEmpty ? otherComponents : nil, forKey: .otherComponents)
         try container.encodeIfPresent(!traits.isEmpty ? traits : nil, forKey: .traits)
         try container.encodeIfPresent(token, forKey: .token)
+        try container.encodeIfPresent(tokenHref, forKey: .tokenHref)
         try container.encodeIfPresent(tokenCredit, forKey: .tokenCredit)
         try container.encodeIfPresent(isTokenCustom ? true : nil, forKey: .isTokenCustom)
         try container.encodeIfPresent(hasToken ? true : nil, forKey: .hasToken)

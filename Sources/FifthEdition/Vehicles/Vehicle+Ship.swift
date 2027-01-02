@@ -130,6 +130,11 @@ public extension Vehicle {
         /// Vehicle whose token image this ship uses.
         public var token: CreatureToken?
 
+        /// Token image, as a path or URL.
+        ///
+        /// For homebrew use only.
+        public var tokenHref: MediaHref?
+
         /// Whether there is lore about the ship.
         public var hasFluff: Bool = false
 

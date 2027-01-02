@@ -182,4 +182,12 @@ extension Vehicle: TokenProviding {
         get { content.token }
         set { content.token = newValue }
     }
+
+    /// Token image, as a path or URL.
+    ///
+    /// For homebrew use only.
+    public var tokenHref: MediaHref? {
+        get { content.tokenHref }
+        set { content.tokenHref = newValue }
+    }
 }

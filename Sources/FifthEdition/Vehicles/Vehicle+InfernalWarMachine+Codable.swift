@@ -38,6 +38,7 @@ extension Vehicle.InfernalWarMachine: Codable {
         case actionStations = "actionStation"
         case reactions = "reaction"
         case token
+        case tokenHref
         case tokenCredit
         case isTokenCustom = "tokenCustom"
         case hasToken
@@ -99,6 +100,7 @@ extension Vehicle.InfernalWarMachine: Codable {
         actionStations = try container.decodeIfPresent([Creature.Action].self, forKey: .actionStations) ?? []
         reactions = try container.decodeIfPresent([Creature.Action].self, forKey: .reactions) ?? []
         token = try container.decodeIfPresent(CreatureToken.self, forKey: .token)
+        tokenHref = try container.decodeIfPresent(MediaHref.self, forKey: .tokenHref)
         tokenCredit = try container.decodeIfPresent(String.self, forKey: .tokenCredit)
         isTokenCustom = try container.decodeIfPresent(Bool.self, forKey: .isTokenCustom) ?? false
         hasToken = try container.decodeIfPresent(Bool.self, forKey: .hasToken) ?? false
@@ -162,6 +164,7 @@ extension Vehicle.InfernalWarMachine: Codable {
         try container.encodeIfPresent(!actionStations.isEmpty ? actionStations : nil, forKey: .actionStations)
         try container.encodeIfPresent(!reactions.isEmpty ? reactions : nil, forKey: .reactions)
         try container.encodeIfPresent(token, forKey: .token)
+        try container.encodeIfPresent(tokenHref, forKey: .tokenHref)
         try container.encodeIfPresent(tokenCredit, forKey: .tokenCredit)
         try container.encodeIfPresent(isTokenCustom ? true : nil, forKey: .isTokenCustom)
         try container.encodeIfPresent(hasToken ? true : nil, forKey: .hasToken)

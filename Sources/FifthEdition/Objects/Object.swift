@@ -111,6 +111,11 @@ public struct Object: Equatable, Hashable, Sendable {
     /// Object whose token image this object uses.
     public var token: CreatureToken?
 
+    /// Token image, as a path or URL.
+    ///
+    /// For homebrew use only.
+    public var tokenHref: MediaHref?
+
     /// Scale applied to token in Foundry.
     public var foundryTokenScale: Float?
 

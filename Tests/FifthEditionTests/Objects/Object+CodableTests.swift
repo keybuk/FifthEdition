@@ -5,6 +5,7 @@
 //  Created by Scott James Remnant on 12/24/26.
 //
 
+import Foundation
 import Testing
 @testable import FifthEdition
 
@@ -115,6 +116,10 @@ struct ObjectCodableTests {
                     "name": "Ballista",
                     "source": "DMG"
                 },
+                "tokenHref": {
+                    "type": "external",
+                    "url": "https://example.com/token.webp"
+                },
                 "tokenCredit": "An artist",
                 "tokenCustom": true,
                 "foundryTokenScale": 2,
@@ -169,6 +174,7 @@ struct ObjectCodableTests {
                 tokenCredit: "An artist",
                 isTokenCustom: true,
                 token: CreatureToken(name: "Ballista", source: "DMG"),
+                tokenHref: .url(#require(URL(string: "https://example.com/token.webp"))),
                 foundryTokenScale: 2,
                 art: [ArtItem(name: "Statue (Top-Down)", source: "HB")],
                 hasFluff: true,

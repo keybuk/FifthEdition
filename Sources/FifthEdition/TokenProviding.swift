@@ -17,6 +17,8 @@ import Foundation
 /// creature.tokenPath
 /// // "bestiary/tokens/XMM/Blink Dog.webp"
 /// ```
+///
+/// Homebrew has images of its own, so it may give the ``tokenHref`` of one instead, which has no ``tokenPath``.
 public protocol TokenProviding: CodableContent {
     /// Relative path, within the 5etools image archive, of the directory with the tokens of this kind of content.
     static var tokenDirectory: String { get }
@@ -26,6 +28,11 @@ public protocol TokenProviding: CodableContent {
 
     /// Other content whose token image this content uses.
     var token: CreatureToken? { get set }
+
+    /// Token image, as a path or URL.
+    ///
+    /// For homebrew use only.
+    var tokenHref: MediaHref? { get set }
 
     /// Name of the token image, which is that of the content with only the characters that are used in file names.
     var tokenName: String { get }

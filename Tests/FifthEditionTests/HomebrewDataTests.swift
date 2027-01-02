@@ -275,7 +275,6 @@ struct HomebrewDataTests {
         // A variant's rarity is that of the item it makes, so one beside it does nothing.
         "magicvariant": ["rarity"],
         "monster": ["_isCopy", "tokenHref3d", "tokenUrl"],
-        "object": ["tokenHref"],
         "race": ["creatureTypesEntry", "soundClip", "speedEntry", "startingEquipment"],
         "spell": ["backgrounds", "classes", "feats", "groups", "optionalfeatures", "races", "roll20Spell"],
         "subrace": ["soundClip", "speedEntry", "startingEquipment"],
