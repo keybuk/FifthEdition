@@ -401,4 +401,32 @@ struct HomebrewDecodingConfigurationTests {
         let homebrew = try JSONDecoder().decode(Homebrew.self, from: data, configuration: configuration)
         #expect(homebrew.legendaryGroups.map(\.lairActions) == [["The dead rise.", "They are cross."]])
     }
+
+    @Test
+    func `Copies of items, groups of them, and mundane ones`() throws {
+        let data = Self.data(#"""
+        "item": [{"name": "Bigger Rope", "source": "HB", "_copy": {"name": "Rope", "source": "PHB"}}],
+        "itemGroup": [{"name": "Bigger Ropes", "source": "HB", "_copy": {"name": "Ropes", "source": "PHB"}}],
+        "baseitem": [{"name": "Bigger Dagger", "source": "HB", "_copy": {"name": "Dagger", "source": "PHB"}}]
+        """#)
+        let rope = Item(name: "Rope", source: "PHB", entries: ["It is long."])
+        let ropes = Item(name: "Ropes", source: "PHB", entries: ["They are long."])
+        let dagger = Item(name: "Dagger", source: "PHB", entries: ["It is short."])
+        #expect(throws: UnresolvedCopiesError([
+            .baseItem: ["Dagger|PHB"],
+            .item: ["Rope|PHB"],
+            .itemGroup: ["Ropes|PHB"],
+        ])) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        var configuration = Homebrew.emptyConfiguration()
+        Homebrew.addParents([rope], of: .item, to: &configuration)
+        Homebrew.addParents([ropes], of: .itemGroup, to: &configuration)
+        Homebrew.addParents([dagger], of: .baseItem, to: &configuration)
+        let homebrew = try JSONDecoder().decode(Homebrew.self, from: data, configuration: configuration)
+        #expect(homebrew.items.map(\.entries) == [rope.entries])
+        #expect(homebrew.itemGroups.map(\.entries) == [ropes.entries])
+        #expect(homebrew.baseItems.map(\.entries) == [dagger.entries])
+    }
 }

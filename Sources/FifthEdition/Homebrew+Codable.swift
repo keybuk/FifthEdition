@@ -29,8 +29,11 @@ extension Homebrew: Encodable {
         case spells = "spell"
         // TODO: spellFluff.
         case actions = "action"
-        // TODO: item, itemGroup, baseitem, itemProperty, itemType, itemEntry, itemTypeAdditionalEntries, itemMastery,
-        // magicvariant, linkedLootTables, itemFluff, background, backgroundFluff, charoption, charoptionFluff.
+        case items = "item"
+        case itemGroups = "itemGroup"
+        case baseItems = "baseitem"
+        // TODO: itemProperty, itemType, itemEntry, itemTypeAdditionalEntries, itemMastery, magicvariant, linkedLootTables,
+        // itemFluff, background, backgroundFluff, charoption, charoptionFluff.
         case conditions = "condition"
         // TODO: conditionFluff.
         case diseases = "disease"
@@ -81,6 +84,9 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!subclassFeatures.isEmpty ? subclassFeatures : nil, forKey: .subclassFeatures)
         try container.encodeIfPresent(!spells.isEmpty ? spells : nil, forKey: .spells)
         try container.encodeIfPresent(!actions.isEmpty ? actions : nil, forKey: .actions)
+        try container.encodeIfPresent(!items.isEmpty ? items : nil, forKey: .items)
+        try container.encodeIfPresent(!itemGroups.isEmpty ? itemGroups : nil, forKey: .itemGroups)
+        try container.encodeIfPresent(!baseItems.isEmpty ? baseItems : nil, forKey: .baseItems)
         try container.encodeIfPresent(!conditions.isEmpty ? conditions : nil, forKey: .conditions)
         try container.encodeIfPresent(!diseases.isEmpty ? diseases : nil, forKey: .diseases)
         try container.encodeIfPresent(!statuses.isEmpty ? statuses : nil, forKey: .statuses)
@@ -196,6 +202,26 @@ private extension Homebrew {
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
         actions = try container.decodeContentsIfPresent(Action.Rules.self, forKey: .actions, editions: editions)
+        items = try container.decodeCopies(
+            Item.self,
+            forKey: .items,
+            configuration: configuration?.items.items,
+            unresolved: &unresolved,
+        ).inferringEditions(from: editions)
+        itemGroups = try container.decodeCopies(
+            Item.self,
+            forKey: .itemGroups,
+            entity: .itemGroup,
+            configuration: configuration?.items.groups,
+            unresolved: &unresolved,
+        ).inferringEditions(from: editions)
+        baseItems = try container.decodeCopies(
+            Item.self,
+            forKey: .baseItems,
+            entity: .baseItem,
+            configuration: configuration?.baseItems,
+            unresolved: &unresolved,
+        ).inferringEditions(from: editions)
         conditions = try container.decodeContentsIfPresent(
             Condition.Rules.self,
             forKey: .conditions,
