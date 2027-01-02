@@ -429,4 +429,26 @@ struct HomebrewDecodingConfigurationTests {
         #expect(homebrew.itemGroups.map(\.entries) == [ropes.entries])
         #expect(homebrew.baseItems.map(\.entries) == [dagger.entries])
     }
+
+    @Test
+    func `Copies of magic variants`() throws {
+        let data = Self.data(#"""
+        "magicvariant": [
+            {"name": "+4 Shield", "source": "HB", "_copy": {"name": "+3 Shield", "source": "DMG"}}
+        ]
+        """#)
+        let shield = MagicVariant(
+            requirements: [.init(type: Sourced(.shield))],
+            inherited: Item(name: "+3 Shield", source: "DMG", rarity: .veryRare),
+        )
+        #expect(throws: UnresolvedCopiesError([.magicVariant: ["+3 Shield|DMG"]])) {
+            try JSONDecoder().decode(Homebrew.self, from: data, configuration: Homebrew.DecodingConfiguration())
+        }
+
+        var configuration = Homebrew.emptyConfiguration()
+        Homebrew.addParents([shield], of: .magicVariant, to: &configuration)
+        let homebrew = try JSONDecoder().decode(Homebrew.self, from: data, configuration: configuration)
+        #expect(homebrew.magicVariants.map(\.requirements) == [shield.requirements])
+        #expect(homebrew.magicVariants.map(\.inherited.rarity) == [.veryRare])
+    }
 }

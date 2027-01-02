@@ -32,8 +32,10 @@ extension Homebrew: Encodable {
         case items = "item"
         case itemGroups = "itemGroup"
         case baseItems = "baseitem"
-        // TODO: itemProperty, itemType, itemEntry, itemTypeAdditionalEntries, itemMastery, magicvariant, linkedLootTables,
-        // itemFluff, background, backgroundFluff, charoption, charoptionFluff.
+        // TODO: itemProperty, itemType, itemEntry, itemTypeAdditionalEntries, itemMastery.
+        case magicVariants = "magicvariant"
+        case linkedLootTables
+        // TODO: itemFluff, background, backgroundFluff, charoption, charoptionFluff.
         case conditions = "condition"
         // TODO: conditionFluff.
         case diseases = "disease"
@@ -87,6 +89,8 @@ extension Homebrew: Encodable {
         try container.encodeIfPresent(!items.isEmpty ? items : nil, forKey: .items)
         try container.encodeIfPresent(!itemGroups.isEmpty ? itemGroups : nil, forKey: .itemGroups)
         try container.encodeIfPresent(!baseItems.isEmpty ? baseItems : nil, forKey: .baseItems)
+        try container.encodeIfPresent(!magicVariants.isEmpty ? magicVariants : nil, forKey: .magicVariants)
+        try container.encodeLootTables(linkedLootTables, forKey: .linkedLootTables)
         try container.encodeIfPresent(!conditions.isEmpty ? conditions : nil, forKey: .conditions)
         try container.encodeIfPresent(!diseases.isEmpty ? diseases : nil, forKey: .diseases)
         try container.encodeIfPresent(!statuses.isEmpty ? statuses : nil, forKey: .statuses)
@@ -222,6 +226,13 @@ private extension Homebrew {
             configuration: configuration?.baseItems,
             unresolved: &unresolved,
         ).inferringEditions(from: editions)
+        magicVariants = try container.decodeCopies(
+            MagicVariant.self,
+            forKey: .magicVariants,
+            configuration: configuration?.magicVariants,
+            unresolved: &unresolved,
+        ).inferringEditions(from: editions)
+        linkedLootTables = try container.decodeLootTables(forKey: .linkedLootTables)
         conditions = try container.decodeContentsIfPresent(
             Condition.Rules.self,
             forKey: .conditions,

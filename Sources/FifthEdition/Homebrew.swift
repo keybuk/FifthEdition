@@ -85,6 +85,14 @@ public struct Homebrew: Equatable, Hashable, Sendable {
     /// List of mundane items.
     public var baseItems: [Item] = []
 
+    /// List of magic that mundane items may have.
+    ///
+    /// Use ``MagicVariants/items(from:)`` to make the items, which also needs ``linkedLootTables``.
+    public var magicVariants: [MagicVariant] = []
+
+    /// Tables of treasure that items with magic are in, by the identifiers of the items.
+    public var linkedLootTables: [UID: Set<UID>] = [:]
+
     /// List of rules for conditions.
     public var conditions: [Condition.Rules] = []
 
@@ -161,6 +169,7 @@ extension Homebrew: ContentContainer {
         .init(\.items),
         .init(\.itemGroups, entity: .itemGroup),
         .init(\.baseItems, entity: .baseItem),
+        .init(\.magicVariants),
         .init(\.conditions),
         .init(\.diseases),
         .init(\.statuses),

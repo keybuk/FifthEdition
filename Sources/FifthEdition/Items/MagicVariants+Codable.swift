@@ -28,17 +28,8 @@ extension MagicVariants: DecodableWithConfiguration {
     public init(from decoder: any Decoder, configuration: CopyDecodingConfiguration<MagicVariant>) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         variants = try container.decodeCopies(MagicVariant.self, forKey: .variants, configuration: configuration)
+        lootTables = try container.decodeLootTables(forKey: .lootTables)
         meta = try container.decodeIfPresent(Meta.self, forKey: .meta)
-
-        // {"DMG": {"Shield +1": ["Magic Item Table F"]}}
-        let tables = try container.decodeIfPresent([String: [String: [String]]].self, forKey: .lootTables) ?? [:]
-        lootTables = tables.reduce(into: [:]) { lootTables, tables in
-            for (name, tableNames) in tables.value {
-                lootTables[UID(name, source: tables.key)] = Set(tableNames.map { tableName in
-                    UID(string: tableName) ?? UID(tableName, source: "DMG")
-                })
-            }
-        }
     }
 }
 
@@ -46,13 +37,7 @@ extension MagicVariants: Encodable {
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(variants, forKey: .variants)
+        try container.encodeLootTables(lootTables, forKey: .lootTables)
         try container.encodeIfPresent(meta, forKey: .meta)
-
-        let tables = lootTables.reduce(into: [String: [String: [String]]]()) { tables, element in
-            tables[element.key.source, default: [:]][element.key.name] = element.value.map { table in
-                table.source == "DMG" ? table.name : table.string
-            }.sorted()
-        }
-        try container.encodeIfPresent(!tables.isEmpty ? tables : nil, forKey: .lootTables)
     }
 }

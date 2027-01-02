@@ -666,6 +666,76 @@ struct HomebrewCodableTests {
     }
 
     @Test
+    func `Homebrew with magic variants, and the tables of treasure they are in`() throws {
+        try testCodable(
+            json: """
+            {
+                "_meta": {
+                    "sources": [
+                        {
+                            "json": "SandsOfDoom",
+                            "abbreviation": "SoD'24",
+                            "full": "Sands of Doom",
+                            "version": "1.0"
+                        }
+                    ],
+                    "dateAdded": 1763070112,
+                    "dateLastModified": 1773323977,
+                    "edition": "one"
+                },
+                "magicvariant": [
+                    {
+                        "name": "Sandy Shield",
+                        "edition": "one",
+                        "requires": [
+                            {
+                                "type": "S"
+                            }
+                        ],
+                        "inherits": {
+                            "source": "SandsOfDoom",
+                            "rarity": "uncommon"
+                        }
+                    }
+                ],
+                "linkedLootTables": {
+                    "SandsOfDoom": {
+                        "Sandy Shield": [
+                            "Magic Item Table F"
+                        ]
+                    }
+                }
+            }
+            """,
+            value: Homebrew(
+                meta: .init(
+                    sources: [.init(
+                        source: "SandsOfDoom",
+                        abbreviation: "SoD'24",
+                        name: "Sands of Doom",
+                        version: "1.0",
+                    )],
+                    added: Date(timeIntervalSince1970: 1_763_070_112),
+                    lastModified: Date(timeIntervalSince1970: 1_773_323_977),
+                    edition: .one,
+                ),
+                magicVariants: [
+                    MagicVariant(
+                        requirements: [.init(type: Sourced(.shield))],
+                        inherited: Item(
+                            name: "Sandy Shield",
+                            source: "SandsOfDoom",
+                            edition: .modern,
+                            rarity: .uncommon,
+                        ),
+                    ),
+                ],
+                linkedLootTables: ["Sandy Shield|SandsOfDoom": ["Magic Item Table F|DMG"]],
+            ),
+        )
+    }
+
+    @Test
     func `Homebrew with languages, tables, and rules`() throws {
         try testCodable(
             json: """
